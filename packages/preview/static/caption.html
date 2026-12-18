@@ -1,0 +1,76 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Caption style</title>
+<style>
+  html, body { margin: 0; height: 100%; background: #111; overflow: hidden; }
+  #stage { position: absolute; left: 0; top: 0; width: 1080px; height: 1920px; transform-origin: 0 0; }
+  video { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+  #layer { position: absolute; inset: 0; }
+</style>
+</head>
+<body>
+<div id="stage"><video id="clip" muted loop playsinline preload="metadata"></video><div id="layer"></div></div>
+<script type="module">
+// One caption style of one theme, drawn live over the sample footage: what the
+// open-source dashboard shows on each caption card (dashboard/app.js, captionCard).
+//   /embed/caption.html?theme=<theme>&style=<id>
+import { mountCaptions } from '/library/_shared/captions.js';
+import { loadThemeFonts } from '/library/_shared/loader.js';
+import { themePath } from '/library/_shared/themes.js';
+
+const params = new URLSearchParams(location.search);
+const theme = params.get('theme') ?? '';
+const id = params.get('style') ?? '';
+const stage = document.getElementById('stage'), video = document.getElementById('clip');
+// ?frame=band crops to the caption: the frame fills the width and slides so the band the caption has used so far sits in
+// the middle, for a card wider than the 9:16 frame. Without it the whole frame is shown.
+const band = params.get('frame') === 'band';
+const used = { top: Infinity, bottom: -Infinity };
+const fit = () => {
+  if (!band) { stage.style.transform = `scale(${Math.min(innerWidth / 1080, innerHeight / 1920)})`; return; }
+  const scale = innerWidth / 1080, view = innerHeight / scale;
+  const middle = Number.isFinite(used.top) ? (used.top + used.bottom) / 2 : 1565;
+  const top = Math.max(0, Math.min(1920 - view, middle - view / 2));
+  stage.style.transform = `scale(${scale}) translateY(${-top}px)`;
+};
+addEventListener('resize', fit); fit();
+if (band) stage.style.transition = 'transform .35s cubic-bezier(.22,1,.36,1)';
+/** Grows the used band by what is drawn now, in frame pixels. */
+const measure = () => {
+  const layer = document.getElementById('layer'), frame = stage.getBoundingClientRect(), scale = frame.width / 1080;
+  let grew = false;
+  // Only what carries words: a wrapper can span the whole frame. A little air is kept round a backed word's tab.
+  for (const node of layer.querySelectorAll('*')) {
+    if (![...node.childNodes].some((child) => child.nodeType === 3 && child.textContent.trim())) continue;
+    const box = node.getBoundingClientRect();
+    if (!box.height || !box.width || getComputedStyle(node).opacity === '0') continue;
+    const top = (box.top - frame.top) / scale - 40, bottom = (box.bottom - frame.top) / scale + 40;
+    if (top < used.top) { used.top = top; grew = true; }
+    if (bottom > used.bottom) { used.bottom = bottom; grew = true; }
+  }
+  if (grew) fit();
+};
+
+if (/^(ui\/)?[a-z0-9][a-z0-9-]{0,39}$/.test(theme)) {
+  const [{ styles, sampleTone }, sample] = await Promise.all([
+    import(`/library/${themePath(theme)}/captions/styles.js`),
+    fetch('/library/_shared/sample/words.json').then((response) => response.json()),
+    loadThemeFonts(theme).catch(() => undefined),
+  ]);
+  const style = styles.find((entry) => entry.id === id);
+  if (style) {
+    // A theme whose captions follow the picture's tone (ink on a light stage) names the sample footage's tone.
+    const words = sampleTone ? sample.words.map((word) => ({ ...word, tone: word.tone ?? sampleTone })) : sample.words;
+    const captions = mountCaptions(document.getElementById('layer'), style, words);
+    video.src = '/library/_shared/sample/clip.mp4';
+    video.play().catch(() => {});
+    let frames = 0;
+    requestAnimationFrame(function tick() { captions.seek(video.currentTime); if (band && frames++ % 15 === 0 && video.currentTime < 3) measure(); requestAnimationFrame(tick); });
+  }
+}
+</script>
+</body>
+</html>

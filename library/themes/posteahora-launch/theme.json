@@ -1,0 +1,55 @@
+{
+ "id": "posteahora-launch",
+ "title": "PosteAhora Launch",
+ "summary": "PosteAhora's own launch look: Launch Day in the brand colours. A cool light-grey stage, white cards edged by a hairline, near-black ink (#14161C) and one violet accent (#824CFF), with lime (#E6F75A) as a field for a beat that needs to jump. Product UI as the hero: app cards, chips, a pointer that clicks, big numbers ticking up. Akt for everything. No shadows, no glows, no gradients. Brand rules: the logo is always the violet tile with the white mark, on brand black, never recoloured; lime is an accent, never a background. Shared effects whose colours are not violet, black, white or lime (layers_3d and other warm-toned edit effects) are not used with this theme.",
+ "categories": [
+  "scenes",
+  "transitions",
+  "fonts",
+  "captions",
+  "voiceover"
+ ],
+ "pieceFonts": [
+  "400 20px Akt",
+  "500 20px Akt",
+  "700 20px Akt",
+  "800 20px Akt",
+  "900 20px Akt",
+  "700 20px Redaction",
+  "500 20px \"Intel One Mono\"",
+  "700 20px Firjar",
+  "600 20px Xmind",
+  "700 20px \"Miranda Sans\"",
+  "600 20px \"Finlandica Headline\"",
+  "500 20px \"Libre Caslon Condensed\"",
+  "700 20px \"Libre Caslon Condensed\"",
+  "500 20px \"SUSE Mono\""
+ ],
+ "look": {
+  "surface": "#f6f7f9",
+  "ink": "#14161c",
+  "dim": "#66666c",
+  "line": "#e6e8ee",
+  "accent": "#824cff",
+  "accent2": "#14161c",
+  "head": "Akt",
+  "headWeight": 700,
+  "body": "Akt",
+  "mono": "Intel One Mono",
+  "card": "flat",
+  "radius": 24
+ },
+ "colors": {
+  "paper": "#f6f7f9",
+  "card": "#ffffff",
+  "ink": "#14161c",
+  "dim": "#66666c",
+  "line": "#e6e8ee",
+  "blue": "#824cff"
+ },
+ "frame": {
+  "background": "#f6f7f9",
+  "headingFont": "Akt",
+  "headingColor": "#14161c"
+ }
+}

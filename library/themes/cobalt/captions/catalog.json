@@ -1,0 +1,80 @@
+{
+ "id": "captions",
+ "title": "Captions",
+ "summary": "Nine caption styles in the Cobalt look, square and flat with lime as the only accent: the grid line at the top, a lime block under the spoken word, ink bars, a white panel, one notched word at a time, a row of tags, a terminal line, stacked condensed lines and a clean sentence.",
+ "usage": "In a storyboard: {\"captions\": \"top-line\", \"captionPlacement\": \"fixed\"} (top-line, terminal and stack-lines sit at the top; the rest low). Per shot: \"emphasis\": {\"word\": 1|2|3}: top-line draws heavy white, lime and a lime block; the other styles turn an emphasised word lime. \"tone\": \"light\" on light shots (top-line). Styles: library/themes/cobalt/captions/styles.js.",
+ "groups": [
+  "Word highlight",
+  "Build-up",
+  "One word"
+ ],
+ "items": [
+  {
+   "id": "top-line",
+   "name": "Grid line",
+   "group": "Build-up",
+   "piece": "captions/top-line",
+   "description": "One line at the top, flush left, word by word; emphasis levels heavy white / lime / black on a lime block; dark ink on light shots."
+  },
+  {
+   "id": "lime-block",
+   "name": "Lime block",
+   "group": "Word highlight",
+   "piece": "captions/lime-block",
+   "description": "White headline type; a lime block slides under the spoken word."
+  },
+  {
+   "id": "ink-bar",
+   "name": "Ink bar",
+   "group": "Word highlight",
+   "piece": "captions/ink-bar",
+   "description": "Flush-left ink bars; the spoken word lights up lime.",
+   "backed": true
+  },
+  {
+   "id": "white-panel",
+   "name": "White panel",
+   "group": "Word highlight",
+   "piece": "captions/white-panel",
+   "description": "Ink words on a square white panel; the spoken word on a lime block.",
+   "backed": true
+  },
+  {
+   "id": "clean-sentence",
+   "name": "Clean sentence",
+   "group": "Word highlight",
+   "piece": "captions/clean-sentence",
+   "description": "A calm round sans, centred low; the current word lime."
+  },
+  {
+   "id": "tag-row",
+   "name": "Tag row",
+   "group": "Build-up",
+   "piece": "captions/tag-row",
+   "description": "Each word drops in as a rectangular mono tag; the current one lime.",
+   "backed": true
+  },
+  {
+   "id": "terminal",
+   "name": "Terminal",
+   "group": "Build-up",
+   "piece": "captions/terminal",
+   "description": "Typed letter by letter on an ink panel at the top, with a lime cursor.",
+   "backed": true
+  },
+  {
+   "id": "stack-lines",
+   "name": "Stacked lines",
+   "group": "Build-up",
+   "piece": "captions/stack-lines",
+   "description": "Heavy condensed lines stacked at the top, word by word."
+  },
+  {
+   "id": "notch-word",
+   "name": "Notch word",
+   "group": "One word",
+   "piece": "captions/notch-word",
+   "description": "One big notched word at a time; emphasised words lime."
+  }
+ ]
+}

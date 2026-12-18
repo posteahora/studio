@@ -1,0 +1,100 @@
+{
+ "source": "\"Hook 5\" from the PosteAhora promo footage (the platform's own recording), cut to 6.1 s",
+ "transcriber": "whisper.cpp ggml-small, language es, word timings",
+ "language": "es",
+ "duration": 6.1,
+ "words": [
+  {
+   "text": "Te",
+   "start": 0.16,
+   "end": 0.24
+  },
+  {
+   "text": "voy",
+   "start": 0.25,
+   "end": 0.38
+  },
+  {
+   "text": "a",
+   "start": 0.4,
+   "end": 0.48
+  },
+  {
+   "text": "contar",
+   "start": 0.48,
+   "end": 0.96
+  },
+  {
+   "text": "cómo",
+   "start": 0.98,
+   "end": 1.28
+  },
+  {
+   "text": "publico",
+   "start": 1.3,
+   "end": 1.85
+  },
+  {
+   "text": "en",
+   "start": 1.87,
+   "end": 2.01
+  },
+  {
+   "text": "4",
+   "start": 2.03,
+   "end": 2.24
+  },
+  {
+   "text": "plataformas",
+   "start": 2.26,
+   "end": 3.32,
+   "emph": 2
+  },
+  {
+   "text": "sin",
+   "start": 3.34,
+   "end": 3.42
+  },
+  {
+   "text": "tener",
+   "start": 3.44,
+   "end": 3.75
+  },
+  {
+   "text": "que",
+   "start": 3.77,
+   "end": 3.93
+  },
+  {
+   "text": "subir",
+   "start": 3.95,
+   "end": 4.21
+  },
+  {
+   "text": "el",
+   "start": 4.23,
+   "end": 4.32
+  },
+  {
+   "text": "mismo",
+   "start": 4.34,
+   "end": 4.62,
+   "emph": 1
+  },
+  {
+   "text": "video",
+   "start": 4.64,
+   "end": 5.09
+  },
+  {
+   "text": "4",
+   "start": 5.11,
+   "end": 5.35
+  },
+  {
+   "text": "veces.",
+   "start": 5.37,
+   "end": 5.84
+  }
+ ]
+}

@@ -1,0 +1,48 @@
+# Machine-local dependencies and generated caches
+node_modules/
+.tools/
+.venv/
+__pycache__/
+*.py[cod]
+node-compile-cache/
+.cache/
+.DS_Store
+*.log
+.ses
+.playwright-mcp/
+# A browser's profile folder, left by a tool that took screenshots here: it holds cookies
+/shot-*/
+
+# Running the service: this install's own data (the user's videos, the database, its tokens), the pipeline's run
+# folder (a copy of library/, pipeline/ and templates/ that jobs write into), and what a build or a type check leaves
+/.data/
+/.pipeline/
+/.pipeline-quick/
+.turbo/
+dist/
+*.tsbuildinfo
+next-env.d.ts
+
+# Credentials
+.env
+.env.*
+!.env.example
+*.key
+*.pem
+
+# User workspaces and generated output; 
+/projects/
+/test-runs/
+/settings/user.json
+/style/profile.json
+/style/profile.before-brand-os.json
+/style/references/
+/style/active.json
+/style/assets/
+/style/carousels/
+/style/videos/
+/brand-brief.md
+/weeks/
+/references/
+/raw-videos/
+/post-ready-to-paste.txt

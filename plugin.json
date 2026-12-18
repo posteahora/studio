@@ -1,0 +1,13 @@
+{
+  "name": "posteahora-studio",
+  "version": "1.0.0",
+  "description": "PosteAhora Studio: make and publish content with a coding agent. Short vertical videos, reviewed and approved in a web app on your computer, plus writing skills and scheduling through PosteAhora. Built on ContentSkills by Blotato (MIT).",
+  "author": {
+    "name": "PosteAhora",
+    "url": "https://posteahora.com"
+  },
+  "homepage": "https://posteahora.com/studio",
+  "repository": "https://github.com/posteahora/studio",
+  "skills": "./skills/",
+  "license": "MIT"
+}

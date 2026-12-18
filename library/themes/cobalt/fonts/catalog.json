@@ -1,0 +1,109 @@
+{
+ "id": "fonts",
+ "title": "Fonts",
+ "summary": "SN Pro, a clear 2026 grotesque, for the pieces, from panel titles to giant numbers; Cascadia Mono for tiny labels, tags and counters. Six newer faces carry the caption styles: Stack Sans Headline and its notched cut, Zalando Sans, Clarity City, Geomini and Strichpunkt Sans. All bundled locally with open licences.",
+ "usage": "Kit names: F.sans = SN Pro (UI text 500-800, the top caption line, giant numbers at 800), F.serif = SN Pro (the accent word, weight 800 on a lime block), F.mono = \"Cascadia Mono\" (tags, tiny labels, counters), F.tight = SN Pro. Caption styles name their own face (captions/styles.js).",
+ "groups": [
+  "Sans",
+  "Display",
+  "Mono"
+ ],
+ "items": [
+  {
+   "id": "sn-pro",
+   "family": "SN Pro",
+   "file": "files/SNPro-Variable.ttf",
+   "group": "Sans",
+   "weights": [
+    200,
+    900
+   ],
+   "note": "Theme face: the top caption line, panel titles, giant ticking numbers (800). Added to Google Fonts in 2026.",
+   "license": "OFL-1.1"
+  },
+  {
+   "id": "stack-sans-headline",
+   "family": "Stack Sans Headline",
+   "file": "files/StackSansHeadline-Variable.ttf",
+   "group": "Display",
+   "weights": [
+    200,
+    700
+   ],
+   "note": "The Lime block caption. A compact headline grotesque, added to Google Fonts in 2025.",
+   "license": "OFL-1.1"
+  },
+  {
+   "id": "stack-sans-notch",
+   "family": "Stack Sans Notch",
+   "file": "files/StackSansNotch-Variable.ttf",
+   "group": "Display",
+   "weights": [
+    200,
+    700
+   ],
+   "note": "The Notch word caption: Stack Sans with notches cut into the letters. Added in 2025.",
+   "license": "OFL-1.1"
+  },
+  {
+   "id": "zalando-sans",
+   "family": "Zalando Sans",
+   "file": "files/ZalandoSans-Variable.ttf",
+   "group": "Sans",
+   "weights": [
+    200,
+    900
+   ],
+   "note": "The Stacked lines caption, condensed (wdth 75) at 900. Width axis 75-125. Added in 2025.",
+   "license": "OFL-1.1"
+  },
+  {
+   "id": "clarity-city",
+   "family": "Clarity City",
+   "file": "files/ClarityCity-Variable.ttf",
+   "group": "Sans",
+   "weights": [
+    100,
+    900
+   ],
+   "note": "The Clean sentence caption: a round geometric sans. Added in 2026.",
+   "license": "OFL-1.1"
+  },
+  {
+   "id": "geomini",
+   "family": "Geomini",
+   "file": "files/Geomini-Variable.ttf",
+   "group": "Sans",
+   "weights": [
+    200,
+    800
+   ],
+   "note": "The White panel caption: a compact geometric sans. Added in 2026.",
+   "license": "OFL-1.1"
+  },
+  {
+   "id": "strichpunkt-sans",
+   "family": "Strichpunkt Sans",
+   "file": "files/StrichpunktSans-Variable.ttf",
+   "group": "Sans",
+   "weights": [
+    400,
+    900
+   ],
+   "note": "The Ink bar caption: a sturdy grotesque. Added in 2026.",
+   "license": "OFL-1.1"
+  },
+  {
+   "id": "cascadia-mono",
+   "family": "Cascadia Mono",
+   "file": "files/CascadiaMono-Variable.ttf",
+   "group": "Mono",
+   "weights": [
+    200,
+    700
+   ],
+   "note": "Rectangular tags, tiny labels and counters. Added to Google Fonts in 2025.",
+   "license": "OFL-1.1"
+  }
+ ]
+}

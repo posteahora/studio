@@ -1,0 +1,21 @@
+{
+  "name": "posteahora-studio",
+  "version": "1.0.0",
+  "description": "PosteAhora Studio: make and publish content with a coding agent. Short vertical videos (faceless narrated videos and talking-head edits, rendered on your computer) plus writing skills: brand brief, post writer, grader, hooks, repurpose and scheduling through PosteAhora. Built on ContentSkills by Blotato (MIT).",
+  "author": {
+    "name": "PosteAhora",
+    "url": "https://posteahora.com"
+  },
+  "homepage": "https://posteahora.com/studio",
+  "repository": "https://github.com/posteahora/studio",
+  "license": "MIT",
+  "keywords": [
+    "video",
+    "video-editing",
+    "reels",
+    "tiktok",
+    "shorts",
+    "captions",
+    "content"
+  ]
+}

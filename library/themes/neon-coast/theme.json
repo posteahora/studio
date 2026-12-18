@@ -1,0 +1,57 @@
+{
+  "id": "neon-coast",
+  "title": "Neon Coast",
+  "summary": "A neon coast at dusk: tilted panels with cut corners on a black page, each framed by a dark edge and a thin light rim; tall layered lettering with a dark extruded edge, a light rim and a sunset fill; violet-to-orange skies, palm silhouettes, lit skylines and neon script. All original artwork drawn in code.",
+  "categories": [
+    "panels",
+    "text",
+    "effects",
+    "transitions",
+    "fonts",
+    "captions",
+    "voiceover",
+    "d3",
+    "three",
+    "lottie"
+  ],
+  "pieceFonts": [
+    "900 20px \"Big Shoulders\"",
+    "400 20px \"Momo Signature\"",
+    "900 20px \"Winky Sans\"",
+    "400 20px \"Scoutie Sans\"",
+    "700 20px \"Scoutie Sans\""
+  ],
+  "look": {
+    "surface": "#1a0b2e",
+    "ink": "#ffffff",
+    "dim": "#ffe0f7",
+    "line": "#2a0b45",
+    "accent": "#cd37c2",
+    "accent2": "#ff9944",
+    "head": "Big Shoulders",
+    "headWeight": 900,
+    "body": "Scoutie Sans",
+    "mono": "Scoutie Sans",
+    "card": "flat",
+    "radius": 0
+  },
+  "colors": {
+    "ink": "#12041f",
+    "edge": "#2a0b45",
+    "paper": "#ffe0f7",
+    "night": "#1a0b2e",
+    "plum": "#2e1650",
+    "dusk": "#5b2e8c",
+    "violet": "#8a3fd8",
+    "magenta": "#cd37c2",
+    "pink": "#ff4fa8",
+    "orange": "#ff9944",
+    "yellow": "#ffd166",
+    "aqua": "#3fe0f0"
+  },
+  "frame": {
+    "background": "linear-gradient(180deg,#2a1050 0%,#5b2e8c 32%,#cd37c2 62%,#ff9944 86%,#ffd166 100%)",
+    "headingFont": "\"Big Shoulders\"",
+    "headingColor": "#ffffff"
+  }
+}

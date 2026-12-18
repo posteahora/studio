@@ -1,0 +1,60 @@
+{
+  "id": "fonts",
+  "title": "Fonts",
+  "summary": "Four faces for a neon coast at dusk: tall condensed capitals for layered titles and numbers, a neon-tube script, chunky rounded stamp capitals, and a clean sans for small print. All from the newest Google Fonts, bundled locally with open licenses.",
+  "usage": "The theme uses Big Shoulders (900) for headings, numbers and captions, Momo Signature for neon signs, Winky Sans (900) for stamps and chips, Scoutie Sans for small print.",
+  "groups": [
+    "Display",
+    "Script",
+    "Stamp",
+    "Body"
+  ],
+  "items": [
+    {
+      "id": "big-shoulders",
+      "family": "Big Shoulders",
+      "file": "files/BigShoulders-Black.ttf",
+      "group": "Display",
+      "weights": [
+        900
+      ],
+      "note": "Theme heading, number and caption face, set at its black weight. Tall condensed capitals that take the dark edge, light rim and sunset fill.",
+      "license": "OFL-1.1"
+    },
+    {
+      "id": "momo-signature",
+      "family": "Momo Signature",
+      "file": "files/MomoSignature-Regular.ttf",
+      "group": "Script",
+      "weights": [
+        400
+      ],
+      "note": "Monoline script that reads as bent neon tube: signs, captions for night shots, small accents.",
+      "license": "OFL-1.1"
+    },
+    {
+      "id": "winky-sans",
+      "family": "Winky Sans",
+      "file": "files/WinkySans-Black.ttf",
+      "group": "Stamp",
+      "weights": [
+        900
+      ],
+      "note": "Chunky rounded capitals at the black weight, for stamps, chips and the night caption strip.",
+      "license": "OFL-1.1"
+    },
+    {
+      "id": "scoutie-sans",
+      "family": "Scoutie Sans",
+      "file": "files/ScoutieSans-Variable.ttf",
+      "group": "Body",
+      "weights": [
+        400,
+        600,
+        700
+      ],
+      "note": "Clean sans for small print, prices and long labels.",
+      "license": "OFL-1.1"
+    }
+  ]
+}

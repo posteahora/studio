@@ -1,0 +1,54 @@
+{
+ "id": "cobalt",
+ "title": "Cobalt Grid",
+ "summary": "Swiss product explainer on a cobalt stage ruled by three hairline columns: one hero object under a caption line set flush left, revealed word by word, the key word heavy white, lime, or black on a square lime block. Heroes are product UI with every corner square: flat app tiles, white panels with no edge, rectangular tags, a pointer that clicks, big numbers ticking up, segmented meters and bars. SN Pro for the pieces, Cascadia Mono for tiny labels and counters, and nine caption styles in six newer faces. Lime is the only accent: a good state is lime, a bad one ink. No shadows, no glows, no gradients. Pops with a slight overshoot.",
+ "categories": [
+  "scenes",
+  "transitions",
+  "fonts",
+  "captions",
+  "voiceover"
+ ],
+ "pieceFonts": [
+  "400 20px SN Pro",
+  "500 20px SN Pro",
+  "700 20px SN Pro",
+  "800 20px SN Pro",
+  "900 20px SN Pro",
+  "500 20px \"Cascadia Mono\"",
+  "700 20px \"Stack Sans Headline\"",
+  "700 20px \"Stack Sans Notch\"",
+  "900 20px \"Zalando Sans\"",
+  "600 20px \"Clarity City\"",
+  "700 20px \"Geomini\"",
+  "800 20px \"Strichpunkt Sans\""
+ ],
+ "look": {
+  "surface": "#2440e8",
+  "ink": "#ffffff",
+  "dim": "#c9d1ff",
+  "line": "#e2e4ea",
+  "accent": "#d7ff3d",
+  "accent2": "#121318",
+  "head": "SN Pro",
+  "headWeight": 800,
+  "body": "SN Pro",
+  "mono": "Cascadia Mono",
+  "card": "flat",
+  "radius": 0
+ },
+ "colors": {
+  "cobalt": "#2440e8",
+  "card": "#ffffff",
+  "ink": "#121318",
+  "dim": "#5a5e6b",
+  "line": "#e2e4ea",
+  "white": "#ffffff",
+  "lime": "#d7ff3d"
+ },
+ "frame": {
+  "background": "#2440e8",
+  "headingFont": "SN Pro",
+  "headingColor": "#ffffff"
+ }
+}

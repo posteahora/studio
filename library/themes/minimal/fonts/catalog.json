@@ -1,0 +1,120 @@
+{
+  "id": "fonts",
+  "title": "Fonts",
+  "summary": "Akt, a clean 2025 grotesque, for everything; Redaction Bold, an upright serif, for the one accent word; Intel One Mono for tiny subtitles. Six more faces added to Google Fonts in 2025-2026 for the caption styles and headlines: Firjar, Xmind, Miranda Sans, Finlandica Headline, Libre Caslon Condensed and SUSE Mono. All bundled locally with open licences.",
+  "usage": "Kit names: F.sans = Akt (UI text 500-700, the top caption line, giant numbers at 800), F.serif = Redaction (accent words, weight 700, upright), F.mono = \"Intel One Mono\" (tiny subtitles, URLs, counters in chips), F.tight = Akt (tracked small capitals labels).",
+  "groups": [
+    "Sans",
+    "Serif",
+    "Mono"
+  ],
+  "items": [
+    {
+      "id": "akt",
+      "family": "Akt",
+      "file": "files/Akt-Variable.ttf",
+      "group": "Sans",
+      "weights": [
+        100,
+        900
+      ],
+      "note": "Theme face: the top caption line, card titles, chips, giant ticking numbers (800), tracked labels. Added to Google Fonts in 2026.",
+      "license": "OFL-1.1"
+    },
+    {
+      "id": "redaction",
+      "family": "Redaction",
+      "file": "files/Redaction-Bold.ttf",
+      "group": "Serif",
+      "weights": [
+        700
+      ],
+      "note": "The accent word in the caption line, set upright in bold.",
+      "license": "OFL-1.1"
+    },
+    {
+      "id": "intel-one-mono",
+      "family": "Intel One Mono",
+      "file": "files/IntelOneMono-Variable.ttf",
+      "group": "Mono",
+      "weights": [
+        300,
+        700
+      ],
+      "note": "Tiny subtitles under card titles, URLs and counters.",
+      "license": "OFL-1.1"
+    },
+    {
+      "id": "firjar",
+      "family": "Firjar",
+      "file": "files/Firjar-Variable.ttf",
+      "group": "Sans",
+      "weights": [
+        100,
+        800
+      ],
+      "note": "A sturdy grotesque with a width axis; the blue-chip captions. Added to Google Fonts in November 2026.",
+      "license": "OFL-1.1"
+    },
+    {
+      "id": "xmind",
+      "family": "Xmind",
+      "file": "files/Xmind-Variable.ttf",
+      "group": "Sans",
+      "weights": [
+        100,
+        900
+      ],
+      "note": "A friendly product sans; the underline captions and calm headlines. Added in 2026.",
+      "license": "OFL-1.1"
+    },
+    {
+      "id": "miranda-sans",
+      "family": "Miranda Sans",
+      "file": "files/MirandaSans-Variable.ttf",
+      "group": "Sans",
+      "weights": [
+        400,
+        700
+      ],
+      "note": "A soft humanist sans; the white-pill captions. Added in 2026.",
+      "license": "OFL-1.1"
+    },
+    {
+      "id": "finlandica-headline",
+      "family": "Finlandica Headline",
+      "file": "files/FinlandicaHeadline-Variable.ttf",
+      "group": "Sans",
+      "weights": [
+        100,
+        900
+      ],
+      "note": "A compact headline sans; the chat-bubble captions. Added in 2026.",
+      "license": "OFL-1.1"
+    },
+    {
+      "id": "libre-caslon-condensed",
+      "family": "Libre Caslon Condensed",
+      "file": "files/LibreCaslonCondensed-Variable.ttf",
+      "group": "Serif",
+      "weights": [
+        400,
+        700
+      ],
+      "note": "A condensed book serif; the serif-quote captions and quotations. Added in 2026.",
+      "license": "OFL-1.1"
+    },
+    {
+      "id": "suse-mono",
+      "family": "SUSE Mono",
+      "file": "files/SUSEMono-Variable.ttf",
+      "group": "Mono",
+      "weights": [
+        100,
+        800
+      ],
+      "note": "A clear mono; the search-bar captions. Added in 2025.",
+      "license": "OFL-1.1"
+    }
+  ]
+}

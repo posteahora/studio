@@ -1,0 +1,8 @@
+# Media is committed as plain files (no Git LFS), so a clone needs nothing extra and never hits a bandwidth quota.
+*.mov binary
+*.mp4 binary
+*.webm binary
+*.m4v binary
+*.mkv binary
+*.mp3 binary
+*.onnx binary
