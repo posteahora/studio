@@ -1,0 +1,55 @@
+{
+ "id": "modern",
+ "title": "Cutline",
+ "summary": "Fast opener cuts: a black frame around full-bleed vertical pictures, colour only from the footage and one signal yellow on the beat. The frame splits into 2-3 staggered vertical strips, a 2x2 mosaic, a slot that widens or a centred card that punches up to full frame. One big off-white word in Pliant Black builds and drops out letter by letter through a clean outlined ghost. Small tracked Valley Sans labels, Lilex numbers. Flat colour only, no gradients. Hard cuts, expo-out arrivals, a 0.2 s beat grid.",
+ "categories": [
+  "overlays",
+  "text",
+  "effects",
+  "transitions",
+  "fonts",
+  "captions",
+  "voiceover",
+  "d3",
+  "three",
+  "lottie"
+ ],
+ "pieceFonts": [
+  "900 20px Pliant",
+  "800 20px Pliant",
+  "600 20px \"Valley Sans\"",
+  "800 20px \"Valley Sans\"",
+  "600 20px Lilex",
+  "400 20px \"Archivo Black\"",
+  "400 20px Anton"
+ ],
+ "look": {
+  "surface": "#2b2a27",
+  "ink": "#f4f2ed",
+  "dim": "#9a978f",
+  "line": "#5e5b55",
+  "accent": "#ffd23f",
+  "accent2": "#d9d5cb",
+  "head": "Pliant",
+  "headWeight": 900,
+  "body": "Valley Sans",
+  "mono": "Lilex",
+  "card": "flat",
+  "radius": 28
+ },
+ "colors": {
+  "bg": "#111111",
+  "ink": "#0a0a0a",
+  "graphite": "#2b2a27",
+  "white": "#f4f2ed",
+  "bone": "#d9d5cb",
+  "dim": "#9a978f",
+  "mute": "#5e5b55",
+  "signal": "#ffd23f"
+ },
+ "frame": {
+  "background": "#111111",
+  "headingFont": "Pliant",
+  "headingColor": "#f4f2ed"
+ }
+}

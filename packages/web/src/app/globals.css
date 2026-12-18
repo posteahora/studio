@@ -1,0 +1,3215 @@
+/* PosteAhora's app design (ui_v2): a pale page with white cards, hairlines instead of shadows, ink pills for
+   actions, purple for making and choosing, lime for what is done well. Every colour is a token with a light and a
+   dark value; nothing below names a colour of its own unless it sits on a picture. */
+@font-face {
+  font-family: 'Dash Mono';
+  src: url('/fonts/JetBrainsMono-Variable.ttf');
+  font-weight: 100 800;
+  font-display: swap;
+}
+
+:root {
+  color-scheme: light;
+  --cs-page: #f6f7f9;
+  --cs-side: #f6f7f9;
+  --cs-surface: #ffffff;
+  --cs-panel-2: #eff0f3;
+  --cs-hover: #e9ebef;
+  --cs-segment: #e9ebef;
+  --cs-media: #e9ebef;
+  /* The dark stage a video or a live piece sits on, the text on it, and a quiet chip on a panel. */
+  --cs-stage: #14161c;
+  --cs-on-stage: #b9bdc7;
+  --cs-chip: #dcdfe5;
+  --cs-line: #eceef2;
+  --cs-divider: #e1e4e9;
+  --cs-field: #dcdfe5;
+  --cs-line-strong: #c9ccd3;
+  --cs-ink: #14161c;
+  --cs-ink-hover: #2a2d36;
+  --cs-on-ink: #ffffff;
+  --cs-nav: #3a3f4b;
+  --cs-muted: #5a5f6b;
+  --cs-faint: #a0a4ad;
+  /* Purple: what is chosen on a timeline, and the buttons that make something. */
+  --cs-accent: #824cff;
+  --cs-accent-dark: #6a35e8;
+  --cs-accent-soft: #efe7ff;
+  --cs-accent-text: #6a35e8;
+  --cs-coral: #824cff;
+  --cs-coral-deep: #6a35e8;
+  --cs-coral-soft: #efe7ff;
+  --cs-lime: #e6f75a;
+  --cs-lime-hover: #dcef3b;
+  --cs-lime-ink: #191b10;
+  --cs-lime-soft: #f4fac8;
+  --cs-yellow: #95560e;
+  --cs-yellow-soft: #fff1d6;
+  --cs-pink: #2257c9;
+  --cs-pink-soft: #e3ebfb;
+  --cs-danger: #d23c3c;
+  --cs-danger-soft: #fdf0f0;
+  --cs-blue: #6a35e8;
+  --cs-green: #1e7a45;
+  --cs-green-soft: #e6f5ec;
+  --cs-night: #14161c;
+  --cs-overlay: rgb(20 22 28 / 0.4);
+  --cs-radius: 24px;
+  --cs-open: cubic-bezier(0.34, 1.28, 0.64, 1);
+  --cs-spring: cubic-bezier(0.34, 1.56, 0.64, 1);
+  --cs-out: cubic-bezier(0.22, 1, 0.36, 1);
+}
+:root[data-theme='dark'] {
+  color-scheme: dark;
+  --cs-page: #101217;
+  --cs-side: #101217;
+  --cs-surface: #191b21;
+  --cs-panel-2: #25272d;
+  --cs-hover: #2a2c33;
+  --cs-segment: #272930;
+  --cs-media: #25272d;
+  --cs-stage: #0a0b0d;
+  --cs-chip: #3a3d46;
+  --cs-line: #292b32;
+  --cs-divider: #272930;
+  --cs-field: #3a3d46;
+  --cs-line-strong: #50545e;
+  --cs-ink: #ebedf0;
+  --cs-ink-hover: #c7cad1;
+  --cs-on-ink: #16181d;
+  --cs-nav: #c1c5cd;
+  --cs-muted: #a4a8b2;
+  --cs-faint: #6c707a;
+  --cs-accent: #9466ff;
+  --cs-accent-dark: #824cff;
+  --cs-accent-soft: #30214b;
+  --cs-accent-text: #b799ff;
+  --cs-coral: #9466ff;
+  --cs-coral-deep: #824cff;
+  --cs-coral-soft: #30214b;
+  --cs-lime-soft: #313419;
+  --cs-yellow: #f7b64f;
+  --cs-yellow-soft: #382b12;
+  --cs-pink: #84a7f5;
+  --cs-pink-soft: #1c2742;
+  --cs-danger: #ee6c6c;
+  --cs-danger-soft: #361616;
+  --cs-blue: #b799ff;
+  --cs-green: #52c47e;
+  --cs-green-soft: #17301f;
+  --cs-night: #2a2d34;
+  --cs-overlay: rgb(0 0 0 / 0.6);
+}
+
+body {
+  background: var(--cs-page);
+  color: var(--cs-ink);
+  font-size: 15px;
+  line-height: 1.5;
+  -webkit-font-smoothing: antialiased;
+}
+::selection {
+  background: var(--cs-lime);
+  color: var(--cs-lime-ink);
+}
+:focus-visible {
+  outline: 3px solid var(--cs-accent);
+  outline-offset: 2px;
+}
+p,
+.ui-Text-root {
+  text-wrap: pretty;
+}
+
+h1,
+h2,
+h3,
+h4,
+.ui-Title-root {
+  font-family: 'Outfit Variable', 'Manrope Variable', system-ui, sans-serif;
+  font-weight: 600;
+  letter-spacing: -0.02em;
+  text-wrap: balance;
+}
+h1.ui-Title-root {
+  font-size: 30px;
+  line-height: 1.15;
+}
+h4.ui-Title-root {
+  font-size: 20px;
+  line-height: 1.2;
+}
+@media (max-width: 48em) {
+  h1.ui-Title-root {
+    font-size: 25px;
+  }
+}
+
+/* A page's heading: the title, one line about it, its actions on the right, and the line under them. */
+.cs-page-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  flex-wrap: wrap;
+  margin: -24px -28px 4px;
+  padding: 18px 28px;
+  border-bottom: 1px solid var(--cs-divider);
+}
+.cs-page-head p {
+  margin: 4px 0 0;
+  color: var(--cs-muted);
+  font-size: 15px;
+}
+@media (max-width: 48em) {
+  .cs-page-head {
+    margin: -16px -16px 4px;
+    padding: 16px;
+  }
+}
+
+/* Cards: white, a hairline, 24px corners. One that can be opened darkens its line. */
+.ui-Card-root,
+.ui-Paper-root {
+  background: var(--cs-surface);
+  color: var(--cs-ink);
+  border: 1px solid var(--cs-line) !important;
+  border-radius: var(--cs-radius);
+  box-shadow: none;
+  transition: border-color 0.18s;
+}
+.ui-Card-root {
+  --card-padding: 20px;
+}
+a.ui-Card-root:hover,
+a.ui-Card-root:focus-visible,
+button.ui-Card-root:hover {
+  border-color: var(--cs-line-strong) !important;
+}
+
+/* Buttons are pills: ink for the main one, white with a hairline for the rest, purple for making something. */
+.ui-Button-root {
+  border-radius: 999px;
+  font-weight: 700;
+  transition:
+    background-color 0.18s,
+    box-shadow 0.18s,
+    color 0.18s,
+    transform 0.18s;
+}
+.ui-Button-root:active:not(:disabled, [data-disabled]) {
+  transform: scale(0.97);
+}
+.ui-Button-root[data-size='sm'],
+.ui-Button-root:not([data-size]) {
+  --button-height: 40px;
+  --button-padding-x: 18px;
+  --button-fz: 14.5px;
+}
+.ui-Button-root[data-size='md'] {
+  --button-height: 46px;
+  --button-padding-x: 22px;
+  --button-fz: 15px;
+}
+.ui-Button-root[data-size='compact-md'] {
+  --button-height: 40px;
+  --button-padding-x: 18px;
+  --button-fz: 14.5px;
+}
+.ui-Button-root[data-size='xs'],
+.ui-Button-root[data-size='compact-sm'] {
+  --button-height: 34px;
+  --button-padding-x: 14px;
+  --button-fz: 13.5px;
+}
+.ui-Button-root[data-size='compact-xs'] {
+  --button-height: 28px;
+  --button-padding-x: 11px;
+  --button-fz: 12.5px;
+}
+.ui-Button-section[data-position='left'] {
+  margin-inline-end: 7px;
+}
+.ui-Button-section[data-position='right'] {
+  margin-inline-start: 7px;
+}
+.ui-Button-root[data-variant='filled']:not([data-danger]) {
+  background: var(--cs-ink);
+  border: 0;
+  color: var(--cs-on-ink);
+}
+.ui-Button-root[data-variant='filled']:not([data-danger]):hover:not(:disabled, [data-disabled]) {
+  background: var(--cs-ink-hover);
+}
+.ui-Button-root[data-variant='filled']:disabled,
+.ui-Button-root[data-variant='filled'][data-disabled] {
+  background: var(--cs-segment);
+  color: var(--cs-faint);
+}
+.ui-Button-root[data-variant='filled'].cs-create:not(:disabled, [data-disabled]) {
+  background: var(--cs-accent);
+  color: #fff;
+}
+.ui-Button-root[data-variant='filled'].cs-create:hover:not(:disabled, [data-disabled]) {
+  background: var(--cs-accent-dark);
+}
+.ui-Button-root[data-danger] {
+  background: var(--cs-danger);
+  color: #fff;
+}
+.ui-Button-root[data-variant='default'] {
+  background: var(--cs-surface);
+  border: 0;
+  box-shadow: inset 0 0 0 1px var(--cs-field);
+  color: var(--cs-ink);
+}
+.ui-Button-root[data-variant='default']:hover:not(:disabled, [data-disabled]) {
+  background: var(--cs-surface);
+  box-shadow: inset 0 0 0 1px var(--cs-line-strong);
+}
+.ui-Button-root[data-variant='default']:disabled,
+.ui-Button-root[data-variant='default'][data-disabled] {
+  background: transparent;
+  color: var(--cs-faint);
+}
+/* A filter or toggle that is on: filled with ink. */
+.ui-Button-root[aria-pressed='true'] {
+  background: var(--cs-ink) !important;
+  box-shadow: none;
+  color: var(--cs-on-ink);
+}
+.ui-ActionIcon-root {
+  --ai-radius: 10px;
+}
+.ui-ActionIcon-root.cs-play {
+  background: var(--cs-ink);
+  color: var(--cs-on-ink);
+}
+.ui-ActionIcon-root.cs-play:hover {
+  background: var(--cs-ink-hover);
+}
+.cs-scene-pic {
+  border-radius: 23px 0 0 23px;
+}
+.ui-ActionIcon-root[data-variant='subtle'] {
+  color: var(--cs-muted);
+}
+.ui-ActionIcon-root[data-variant='subtle']:hover:not(:disabled, [data-disabled]) {
+  background: var(--cs-hover);
+  color: var(--cs-ink);
+}
+.ui-ActionIcon-root[data-variant='default'] {
+  background: var(--cs-surface);
+  border-color: var(--cs-field);
+  color: var(--cs-ink);
+}
+
+/* Fields. */
+.ui-Input-input {
+  background: var(--cs-surface);
+  color: var(--cs-ink);
+  border: 1px solid var(--cs-field);
+  border-radius: 12px;
+  font-size: 15px;
+  transition: border-color 0.15s;
+}
+.ui-Input-input:not(textarea) {
+  min-height: 42px;
+}
+.ui-Input-input:hover {
+  border-color: var(--cs-line-strong);
+}
+.ui-Input-input:focus,
+.ui-Input-input:focus-within {
+  border-color: var(--cs-accent);
+  outline: 0;
+}
+.ui-InputWrapper-label {
+  font-weight: 700;
+  font-size: 13.5px;
+  margin-bottom: 6px;
+}
+.ui-InputWrapper-description {
+  color: var(--cs-muted);
+  font-size: 12.5px;
+}
+.ui-Select-dropdown,
+.ui-Menu-dropdown,
+.ui-Popover-dropdown {
+  background: var(--cs-surface);
+  border: 1px solid var(--cs-line);
+  border-radius: 20px;
+  padding: 6px;
+  box-shadow: none;
+}
+.ui-Menu-item,
+.ui-Select-option {
+  min-height: 40px;
+  border-radius: 12px;
+  padding: 8px 12px;
+  color: var(--cs-nav);
+  font-size: 14px;
+  font-weight: 600;
+}
+.ui-Menu-item:hover,
+.ui-Menu-item[data-highlighted],
+.ui-Select-option:hover,
+.ui-Select-option[data-highlighted] {
+  background: var(--cs-page);
+  color: var(--cs-ink);
+}
+.ui-Select-option[data-selected] {
+  background: var(--cs-ink);
+  color: var(--cs-on-ink);
+}
+.ui-Menu-item[data-danger] {
+  color: var(--cs-danger) !important;
+}
+.ui-Menu-divider {
+  margin: 4px 6px;
+  border-color: var(--cs-line);
+}
+.ui-Tooltip-tooltip {
+  background: var(--cs-night);
+  color: #fff;
+  border-radius: 10px;
+  padding: 7px 11px;
+  font-size: 12.5px;
+  font-weight: 600;
+}
+
+/* Each sideways row (segments, steps, frames, filters) scrolls in a Base UI scroll area as wide as its row. */
+.cs-seg-scroll {
+  display: inline-flex;
+  max-width: 100%;
+  vertical-align: middle;
+}
+.cs-steps-scroll {
+  max-width: 100%;
+  min-width: 0;
+}
+/* Tabs are a segmented control: a grey track with one ink pill that slides to the open tab. */
+.cs-seg {
+  position: relative;
+  display: inline-flex;
+  padding: 3px;
+  border-radius: 999px;
+  background: var(--cs-segment);
+}
+.cs-seg > i {
+  position: absolute;
+  top: 3px;
+  bottom: 3px;
+  border-radius: 999px;
+  background: var(--cs-ink);
+  transition:
+    left 0.45s var(--cs-out),
+    width 0.45s var(--cs-out);
+}
+.cs-seg > button {
+  position: relative;
+  flex: none;
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  height: 34px;
+  padding: 0 15px;
+  border: 0;
+  border-radius: 999px;
+  background: none;
+  color: var(--cs-muted);
+  font: 700 13.5px/1 'Manrope Variable', system-ui, sans-serif;
+  white-space: nowrap;
+  cursor: pointer;
+  transition: color 0.25s;
+}
+.cs-seg > button:hover {
+  color: var(--cs-ink);
+}
+.cs-seg > button[aria-selected='true'],
+.cs-seg > button[aria-pressed='true'] {
+  color: var(--cs-on-ink);
+}
+.cs-seg > button:disabled {
+  color: var(--cs-faint);
+  cursor: not-allowed;
+}
+.cs-seg > button:focus-visible {
+  outline-offset: -3px;
+}
+.cs-seg small {
+  font-size: 12px;
+  font-weight: 700;
+  opacity: 0.65;
+  font-variant-numeric: tabular-nums;
+}
+@media (prefers-reduced-motion: reduce) {
+  .cs-seg > i {
+    transition: none;
+  }
+}
+/* Mantine's own tabs (a theme's categories, the second level): words with an ink line under the open one. */
+.ui-Tabs-list {
+  gap: 4px;
+  border-bottom: 1px solid var(--cs-divider);
+}
+.ui-Tabs-tab {
+  min-height: 42px;
+  margin-bottom: -1px;
+  padding: 0 12px;
+  border: 0;
+  border-bottom: 2px solid transparent;
+  border-radius: 0;
+  background: none;
+  color: var(--cs-muted);
+  font-size: 14.5px;
+  font-weight: 700;
+}
+.ui-Tabs-tab:hover {
+  background: none;
+  color: var(--cs-ink);
+}
+.ui-Tabs-tab[data-active] {
+  border-bottom-color: var(--cs-ink);
+  color: var(--cs-ink);
+}
+.cs-tab-count {
+  min-width: 20px;
+  padding: 2px 6px;
+  border-radius: 999px;
+  background: var(--cs-segment);
+  color: var(--cs-muted);
+  font-weight: 700;
+  text-align: center;
+  font-variant-numeric: tabular-nums;
+}
+.ui-SegmentedControl-root {
+  background: var(--cs-segment);
+  border-radius: 999px;
+}
+.ui-SegmentedControl-indicator {
+  background: var(--cs-ink);
+  border-radius: 999px;
+  box-shadow: none;
+}
+.ui-SegmentedControl-label {
+  color: var(--cs-muted);
+  font-weight: 700;
+}
+.ui-SegmentedControl-label[data-pressed] {
+  color: var(--cs-on-ink) !important;
+}
+
+.ui-Code-root {
+  background: var(--cs-panel-2);
+  color: var(--cs-ink);
+  border: 0;
+  border-radius: 10px;
+}
+.ui-Modal-overlay {
+  background: var(--cs-overlay);
+}
+.ui-Modal-content {
+  background: var(--cs-surface);
+  border: 0 !important;
+  border-radius: 28px;
+  box-shadow: none;
+  /* The sticky header paints its own square background: clip it, so the top corners stay as round as the bottom ones. */
+  overflow: hidden;
+}
+.ui-Modal-header {
+  background: var(--cs-surface);
+  padding: 24px 24px 10px;
+}
+.ui-Modal-body {
+  padding: 4px 24px 24px;
+}
+.ui-Modal-title {
+  font: 600 24px/1.15 'Outfit Variable', 'Manrope Variable', system-ui, sans-serif;
+  letter-spacing: -0.02em;
+}
+.ui-Modal-close {
+  width: 36px;
+  height: 36px;
+  border-radius: 999px;
+  color: var(--cs-muted);
+}
+.ui-Modal-close:hover {
+  background: var(--cs-hover);
+}
+.ui-Alert-root {
+  border: 0;
+  border-radius: 18px;
+}
+.ui-Alert-root .ui-Alert-title {
+  color: inherit;
+  font-weight: 700;
+}
+.ui-Notification-root {
+  background: var(--cs-night);
+  border: 0;
+  border-radius: 18px;
+  box-shadow: none;
+  padding: 14px 18px;
+}
+.ui-Notification-title {
+  color: #fff;
+  font-weight: 700;
+}
+.ui-Notification-description {
+  color: #fff;
+  font-size: 14px;
+  font-weight: 600;
+}
+.ui-Notification-title + .ui-Notification-description {
+  color: #c1c5cd;
+  font-weight: 500;
+}
+.ui-Notification-closeButton,
+.ui-Notification-closeButton:hover {
+  background: transparent;
+  color: #c1c5cd;
+}
+.ui-Skeleton-root {
+  border-radius: 24px;
+}
+.ui-Slider-track {
+  background: var(--cs-segment);
+}
+.ui-Slider-bar {
+  background: var(--cs-ink);
+}
+.ui-Slider-thumb {
+  background: var(--cs-surface);
+  border-color: var(--cs-ink);
+}
+.ui-Spoiler-control {
+  color: var(--cs-ink);
+  font-weight: 700;
+}
+
+/* ---- The sidebar ---- */
+.cs-mark {
+  flex: none;
+  color: var(--cs-accent);
+  rotate: -10deg;
+}
+.cs-logo {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font: 500 20px/1 'Outfit Variable', system-ui, sans-serif;
+  letter-spacing: -0.03em;
+  color: var(--cs-ink);
+}
+.cs-logo > span {
+  margin-top: -3px;
+}
+.cs-logo small {
+  padding: 3px 7px 4px;
+  border-radius: 999px;
+  background: var(--cs-lime);
+  color: var(--cs-lime-ink);
+  font: 600 11.5px/1 'Outfit Variable', system-ui, sans-serif;
+  letter-spacing: 0;
+}
+.cs-side {
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+  min-height: 0;
+  height: 100%;
+}
+.cs-new {
+  display: grid;
+  place-items: center;
+  flex: none;
+  width: 36px;
+  height: 36px;
+  border: 0;
+  border-radius: 11px;
+  background: var(--cs-accent);
+  color: #fff;
+  cursor: pointer;
+  transition:
+    background-color 0.2s,
+    transform 0.2s;
+}
+.cs-new:hover {
+  background: var(--cs-accent-dark);
+}
+.cs-new:active {
+  transform: scale(0.95);
+}
+.cs-nav {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+.cs-nav a {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  height: 40px;
+  padding: 0 12px;
+  border-radius: 12px;
+  color: var(--cs-nav);
+  text-decoration: none;
+  font-size: 14.5px;
+  font-weight: 600;
+  transition:
+    background-color 0.2s,
+    color 0.2s;
+}
+.cs-nav a:hover {
+  background: var(--cs-hover);
+  color: var(--cs-ink);
+}
+.cs-nav a[data-active] {
+  background: var(--cs-ink);
+  color: var(--cs-on-ink);
+}
+.cs-nav svg {
+  flex: none;
+}
+/* "Post it everywhere": the one PosteAhora card in the sidebar, in the brand lime in both themes. */
+.cs-pa-banner {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  margin: 0 2px;
+  padding: 12px 12px 12px 14px;
+  border-radius: 18px;
+  background: var(--cs-lime);
+  color: var(--cs-lime-ink);
+}
+.cs-pa-banner-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 2px;
+}
+.cs-pa-banner b {
+  font: 700 15px/1.25 'Outfit Variable', 'Manrope Variable', system-ui, sans-serif;
+  letter-spacing: -0.01em;
+}
+.cs-pa-banner p {
+  margin: 0;
+  font-size: 12.5px;
+  line-height: 1.4;
+  color: color-mix(in srgb, var(--cs-lime-ink) 74%, transparent);
+}
+.cs-pa-banner-close {
+  display: grid;
+  place-items: center;
+  width: 26px;
+  height: 26px;
+  margin: -4px -4px 0 0;
+  padding: 0;
+  border: 0;
+  border-radius: 999px;
+  background: transparent;
+  color: inherit;
+  cursor: pointer;
+  transition: background-color 0.15s;
+}
+.cs-pa-banner-close:hover {
+  background: color-mix(in srgb, var(--cs-lime-ink) 10%, transparent);
+}
+.cs-pa-banner-cta {
+  display: inline-flex;
+  align-items: center;
+  align-self: flex-start;
+  gap: 6px;
+  height: 32px;
+  margin-top: 8px;
+  padding: 0 14px;
+  border-radius: 999px;
+  background: var(--cs-lime-ink);
+  color: var(--cs-lime);
+  font-size: 13px;
+  font-weight: 700;
+  text-decoration: none;
+  transition: background-color 0.15s;
+}
+.cs-pa-banner-cta:hover {
+  background: #000;
+}
+.cs-pa-banner-cta svg {
+  transition: translate 0.2s var(--ui-ease);
+}
+.cs-pa-banner-cta:hover svg {
+  translate: 2px 0;
+}
+@media (prefers-reduced-motion: reduce) {
+  .cs-pa-banner-cta svg {
+    transition: none;
+  }
+}
+.cs-side-h {
+  margin: 0 0 4px;
+  padding: 0 12px;
+  font: 700 12.5px/1.4 'Manrope Variable', system-ui, sans-serif;
+  letter-spacing: 0;
+  color: var(--cs-muted);
+}
+.cs-vid {
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 7px 10px 7px 12px;
+  border-radius: 12px;
+  color: var(--cs-nav);
+  text-decoration: none;
+  transition: background-color 0.2s;
+}
+.cs-vid:hover {
+  background: var(--cs-hover);
+  color: var(--cs-ink);
+}
+.cs-vid[data-active] {
+  background: var(--cs-surface);
+  box-shadow: inset 0 0 0 1px var(--cs-line);
+  color: var(--cs-ink);
+}
+.cs-vid > span {
+  flex: none;
+  width: 24px;
+  height: 36px;
+  border-radius: 6px;
+  overflow: hidden;
+  background: var(--cs-segment);
+}
+.cs-vid > span img,
+.cs-vid > span video {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+.cs-vid > div {
+  flex: 1;
+  min-width: 0;
+}
+.cs-vid b {
+  display: block;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  font-size: 13.5px;
+  font-weight: 600;
+  line-height: 1.35;
+}
+.cs-vid small {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 12px;
+  line-height: 1.4;
+  color: var(--cs-muted);
+}
+.cs-vid small i {
+  flex: none;
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: var(--cs-faint);
+}
+.cs-vid small > span {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.cs-vid[data-state='ask'] small i {
+  background: var(--cs-pink);
+}
+.cs-vid[data-state='done'] small i {
+  background: var(--cs-green);
+}
+.cs-collapse {
+  position: fixed;
+  z-index: 102;
+  top: 50%;
+  display: grid;
+  place-items: center;
+  width: 28px;
+  height: 28px;
+  padding: 0;
+  border: 1px solid var(--cs-line);
+  border-radius: 50%;
+  background: var(--cs-surface);
+  color: var(--cs-muted);
+  cursor: pointer;
+  transform: translate(-50%, -50%);
+  transition:
+    left 0.2s,
+    color 0.15s,
+    border-color 0.15s;
+}
+@media (max-width: 47.99em) {
+  .cs-collapse {
+    display: none;
+  }
+}
+.cs-collapse:hover {
+  border-color: var(--cs-line-strong);
+  color: var(--cs-ink);
+}
+
+/* Status chips: a soft fill, and a dot in the colour of the words. */
+.cs-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  height: 24px;
+  padding: 0 10px;
+  border-radius: 999px;
+  font-size: 12px;
+  font-weight: 800;
+  line-height: 1;
+  white-space: nowrap;
+  background: var(--cs-panel-2);
+  color: var(--cs-muted);
+}
+.cs-pill[data-tone='ok'] {
+  background: var(--cs-green-soft);
+  color: var(--cs-green);
+}
+.cs-pill[data-tone='todo'] {
+  background: var(--cs-pink-soft);
+  color: var(--cs-pink);
+}
+.cs-pill[data-tone='wait'] {
+  background: var(--cs-yellow-soft);
+  color: var(--cs-yellow);
+}
+.cs-pill[data-tone='run'] {
+  background: var(--cs-accent-soft);
+  color: var(--cs-accent-text);
+}
+.cs-pill[data-tone='fail'] {
+  background: var(--cs-danger-soft);
+  color: var(--cs-danger);
+}
+.cs-count {
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--cs-muted);
+  font-variant-numeric: tabular-nums;
+}
+.cs-reply {
+  background: var(--cs-page);
+  border-radius: 14px;
+  padding: 10px 12px;
+}
+
+/* An empty place: what will be here and the one way to fill it. */
+.cs-empty {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 8px;
+  padding: 56px 24px;
+  border: 1px solid var(--cs-line);
+  border-radius: 28px;
+  background: var(--cs-surface);
+  text-align: center;
+}
+.cs-empty > span:first-child,
+.cs-plate {
+  display: grid;
+  place-items: center;
+  flex: none;
+  width: 56px;
+  height: 56px;
+  border-radius: 18px;
+  background: var(--cs-lime);
+  color: var(--cs-lime-ink);
+}
+.cs-empty h2 {
+  margin: 10px 0 0;
+  font-size: 24px;
+  line-height: 1.2;
+}
+.cs-empty p {
+  margin: 0;
+  max-width: 440px;
+  color: var(--cs-muted);
+}
+
+/* The four steps of a video, joined by lines: done in ink, the one being worked on in lime. */
+.cs-steps {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  width: max-content;
+}
+.cs-steps li {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex: none;
+  color: var(--cs-faint);
+  font-size: 13.5px;
+  font-weight: 700;
+}
+.cs-steps li + li::before {
+  content: '';
+  width: 26px;
+  height: 2px;
+  border-radius: 2px;
+  background: var(--cs-divider);
+}
+.cs-steps li[data-done] + li::before {
+  background: var(--cs-ink);
+}
+.cs-steps li > i {
+  display: grid;
+  place-items: center;
+  width: 26px;
+  height: 26px;
+  border-radius: 50%;
+  background: var(--cs-segment);
+  color: var(--cs-muted);
+  font-size: 12.5px;
+  font-style: normal;
+  font-weight: 800;
+}
+.cs-steps li[data-done] {
+  color: var(--cs-muted);
+}
+.cs-steps li[data-done] > i {
+  background: var(--cs-ink);
+  color: var(--cs-on-ink);
+}
+.cs-steps li[data-current] {
+  color: var(--cs-ink);
+}
+.cs-steps li[data-current] > i {
+  background: var(--cs-lime);
+  color: var(--cs-lime-ink);
+}
+
+/* Numbered instructions on one panel, with the values to copy on white plates. */
+.cs-howto {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  margin: 0;
+  padding: 16px;
+  border-radius: 18px;
+  background: var(--cs-page);
+  list-style: none;
+  counter-reset: howto;
+}
+.cs-howto > li {
+  position: relative;
+  padding: 3px 0 0 36px;
+  counter-increment: howto;
+  color: var(--cs-muted);
+  font-size: 13.5px;
+  line-height: 1.45;
+}
+.cs-howto > li::before {
+  content: counter(howto);
+  position: absolute;
+  left: 0;
+  top: 0;
+  display: grid;
+  place-items: center;
+  width: 24px;
+  height: 24px;
+  border-radius: 50%;
+  background: var(--cs-surface);
+  color: var(--cs-ink);
+  font-size: 12px;
+  font-weight: 800;
+}
+.cs-value {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  margin-top: 8px;
+  padding: 4px 4px 4px 12px;
+  border-radius: 12px;
+  background: var(--cs-surface);
+}
+.cs-page-card .cs-value,
+.ui-Card-root .cs-value:not(.cs-howto *) {
+  background: var(--cs-page);
+}
+.cs-value code {
+  flex: 1;
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  font: 600 12.5px/1.5 'Dash Mono', ui-monospace, monospace;
+  color: var(--cs-ink);
+}
+.cs-value button {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  height: 32px;
+  padding: 0 10px;
+  border: 0;
+  border-radius: 9px;
+  background: none;
+  color: var(--cs-muted);
+  font: 700 12.5px/1 'Manrope Variable', system-ui, sans-serif;
+  cursor: pointer;
+}
+.cs-value button:hover {
+  background: var(--cs-hover);
+  color: var(--cs-ink);
+}
+.cs-value button[data-copied] {
+  color: var(--cs-green);
+}
+
+/* ---- The storyboard and review pages, after the open-source ones ---- */
+.cs-phone {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 9 / 16;
+  background: var(--cs-stage);
+  border-radius: 22px;
+  overflow: hidden;
+}
+.cs-phone img,
+.cs-phone video,
+.cs-phone iframe {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  border: 0;
+  object-fit: cover;
+}
+.cs-scene {
+  display: flex;
+  flex-direction: row !important;
+  gap: 16px;
+  align-items: stretch;
+  padding: 0 !important;
+  overflow: hidden;
+}
+.cs-scene[data-current] {
+  border-color: var(--cs-ink) !important;
+}
+.cs-scene-pic {
+  position: relative;
+  flex: none;
+  width: 112px;
+  aspect-ratio: 9 / 16;
+  background: repeating-linear-gradient(135deg, var(--cs-panel-2) 0 12px, var(--cs-media) 12px 24px);
+  cursor: pointer;
+  border: 0;
+  padding: 0;
+}
+.cs-scene-pic img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+.cs-scene-pic b {
+  position: absolute;
+  left: 8px;
+  top: 8px;
+  z-index: 1;
+  min-width: 22px;
+  padding: 2px 6px;
+  border-radius: 6px;
+  background: color-mix(in srgb, var(--cs-ink) 78%, transparent);
+  color: var(--cs-page);
+  font-size: 11px;
+  text-align: center;
+}
+.cs-bar {
+  position: sticky;
+  bottom: 0;
+  z-index: 5;
+  margin: 24px -28px -24px;
+  padding: 14px 28px;
+  background: var(--cs-page);
+  border-top: 1px solid var(--cs-line);
+}
+@media (max-width: 48em) {
+  .cs-bar {
+    margin: 16px -16px -16px;
+    padding: 12px 16px;
+  }
+}
+.cs-timeline {
+  position: relative;
+  display: flex;
+  gap: 2px;
+  height: 56px;
+  border-radius: 6px;
+  overflow: hidden;
+  background: var(--cs-panel-2);
+}
+.cs-timeline button {
+  position: relative;
+  min-width: 0;
+  border: 0;
+  padding: 6px 8px;
+  background: #2a2a2e;
+  color: #fff;
+  text-align: left;
+  cursor: pointer;
+  overflow: hidden;
+}
+.cs-timeline button[data-current] {
+  background: var(--cs-ink);
+  box-shadow: inset 0 -3px 0 var(--cs-accent);
+}
+.cs-timeline button span {
+  display: block;
+  font-size: 12px;
+  color: #e6f75a;
+  white-space: nowrap;
+}
+.cs-timeline button b {
+  display: block;
+  font-size: 12px;
+  font-weight: 600;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.cs-playhead {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  width: 2px;
+  background: var(--cs-accent);
+  pointer-events: none;
+}
+.cs-kicker {
+  font: 700 13px/1.3 'Manrope Variable', system-ui, sans-serif;
+  color: var(--cs-muted);
+}
+.cs-progress {
+  height: 4px;
+  border-radius: 999px;
+  background: var(--cs-panel-2);
+  overflow: hidden;
+}
+.cs-progress i {
+  display: block;
+  height: 100%;
+  width: 40%;
+  border-radius: 999px;
+  background: var(--cs-accent);
+  animation: cs-slide 1.4s ease-in-out infinite;
+}
+@keyframes cs-slide {
+  0% {
+    margin-left: -40%;
+  }
+  100% {
+    margin-left: 100%;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .cs-progress i {
+    animation: none;
+    width: 100%;
+  }
+}
+
+.cs-zoom {
+  padding-bottom: 4px;
+}
+.cs-row {
+  display: flex;
+  align-items: stretch;
+  gap: 8px;
+  margin-top: 3px;
+}
+.cs-row > b {
+  position: sticky;
+  left: 0;
+  z-index: 3;
+  flex: none;
+  width: 76px;
+  padding-right: 4px;
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--cs-muted);
+  background: var(--cs-page);
+}
+/* Without named rows the timeline runs the full width. */
+.cs-zoom[data-plain] .cs-row > b {
+  display: none;
+}
+.cs-row > div {
+  flex: 1;
+  min-width: 0;
+}
+.cs-ruler {
+  position: relative;
+  height: 24px;
+  border-radius: 6px;
+  background: var(--cs-panel-2);
+  cursor: crosshair;
+  touch-action: none;
+  user-select: none;
+  overflow: hidden;
+}
+.cs-ruler:focus-visible {
+  outline: 2px solid var(--cs-accent);
+  outline-offset: 1px;
+}
+.cs-ruler em {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  padding-left: 4px;
+  border-left: 1px solid var(--cs-line);
+  font: 500 10px/24px 'Manrope Variable', system-ui, sans-serif;
+  color: var(--cs-muted);
+  pointer-events: none;
+}
+.cs-ruler i {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  background: color-mix(in srgb, var(--cs-accent) 30%, transparent);
+  border-left: 2px solid var(--cs-accent);
+  border-right: 2px solid var(--cs-accent);
+  pointer-events: none;
+}
+.cs-marks {
+  position: relative;
+  height: 20px;
+}
+.cs-marks button {
+  position: absolute;
+  top: 2px;
+  height: 16px;
+  padding: 0;
+  border: 0;
+  border-radius: 4px;
+  background: var(--cs-accent);
+  cursor: pointer;
+}
+.cs-marks button[data-done] {
+  background: var(--cs-green);
+  opacity: 0.55;
+}
+.cs-timeline button u {
+  position: absolute;
+  top: 5px;
+  right: 6px;
+  min-width: 16px;
+  padding: 0 4px;
+  border-radius: 8px;
+  background: var(--cs-accent);
+  color: var(--cs-page);
+  font: 700 10px/16px 'Manrope Variable', system-ui, sans-serif;
+  text-align: center;
+  text-decoration: none;
+}
+.cs-lane {
+  position: relative;
+  border-radius: 6px;
+  background: var(--cs-panel-2);
+  overflow: hidden;
+}
+.cs-lane button {
+  position: absolute;
+  height: 20px;
+  padding: 0 4px;
+  border: 0;
+  border-radius: 4px;
+  background: var(--cs-chip);
+  color: var(--cs-ink);
+  font-size: 11px;
+  line-height: 20px;
+  white-space: nowrap;
+  overflow: hidden;
+  cursor: pointer;
+}
+.cs-lane button:hover {
+  background: var(--cs-ink);
+  color: var(--cs-page);
+  z-index: 1;
+}
+.cs-specimen {
+  font-size: 34px;
+  line-height: 1.1;
+  min-height: 78px;
+  overflow-wrap: anywhere;
+}
+
+/* The picture column beside the scenes: it follows the page on a wide screen and sits above the list on a phone. */
+@media (min-width: 48em) {
+  .cs-sticky-sm {
+    position: sticky;
+    top: 24px;
+  }
+}
+
+/* The scenes as a strip under the storyboard's live preview: numbered, as long as they last, with the playhead. */
+.cs-strip {
+  position: relative;
+  display: flex;
+  gap: 2px;
+  height: 28px;
+  border-radius: 6px;
+  overflow: hidden;
+}
+.cs-strip button {
+  min-width: 0;
+  padding: 0;
+  border: 0;
+  background: var(--cs-panel-2);
+  color: var(--cs-muted);
+  font: 600 10px/28px 'Manrope Variable', system-ui, sans-serif;
+  cursor: pointer;
+  overflow: hidden;
+}
+.cs-strip button[data-current] {
+  background: var(--cs-ink);
+  color: var(--cs-page);
+}
+.cs-strip i {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  width: 2px;
+  background: var(--cs-accent);
+  pointer-events: none;
+}
+
+.cs-vid small time {
+  margin-left: auto;
+  font-variant-numeric: tabular-nums;
+}
+.cs-vid[data-state='working'] small i {
+  background: var(--cs-blue);
+  animation: cs-pulse 1.2s ease-in-out infinite;
+}
+.cs-vid[data-state='failed'] small i {
+  background: var(--cs-danger);
+}
+@keyframes cs-pulse {
+  50% {
+    opacity: 0.25;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .cs-vid[data-state='working'] small i {
+    animation: none;
+  }
+}
+
+/* A stretch marked to be cut, on the ruler: hatched red, as on the open-source timeline. */
+.cs-ruler s {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  background: repeating-linear-gradient(135deg, color-mix(in srgb, var(--cs-danger) 55%, transparent) 0 5px, color-mix(in srgb, var(--cs-danger) 20%, transparent) 5px 10px);
+  pointer-events: none;
+}
+/* A section's still behind its name, and what is happening to it. */
+.cs-timeline button img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  opacity: 0.35;
+  pointer-events: none;
+}
+.cs-timeline button span,
+.cs-timeline button b,
+.cs-timeline button u {
+  position: relative;
+}
+.cs-timeline button u {
+  position: absolute;
+}
+.cs-timeline button[data-state='working'] {
+  box-shadow: inset 0 0 0 2px var(--cs-blue);
+}
+.cs-timeline button[data-state='failed'] {
+  box-shadow: inset 0 0 0 2px var(--cs-danger);
+}
+
+/* On a scene's picture: its clip while the pointer is on it, and a badge saying where it stands. */
+.cs-scene-pic video {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+.cs-scene-pic em {
+  position: absolute;
+  left: 6px;
+  right: 6px;
+  bottom: 6px;
+  z-index: 1;
+  padding: 3px 6px;
+  border-radius: 8px;
+  font: 600 12px/1.2 'Manrope Variable', system-ui, sans-serif;
+  font-style: normal;
+  text-align: center;
+  color: var(--cs-page);
+  background: var(--cs-green);
+}
+.cs-scene-pic em[data-tone='ask'] {
+  background: var(--cs-pink);
+}
+.cs-scene-pic em[data-tone='new'] {
+  background: var(--cs-blue);
+}
+/* The storyboard itself: a grid of frames in order, each with its line and what the edit adds to it. */
+.cs-frames {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(128px, 1fr));
+  gap: 14px 12px;
+}
+.cs-frames > button {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  min-width: 0;
+  padding: 0;
+  border: 0;
+  background: none;
+  text-align: left;
+  cursor: pointer;
+  color: inherit;
+  font: inherit;
+}
+.cs-frames-pic {
+  position: relative;
+  display: block;
+  width: 100%;
+  aspect-ratio: 9 / 16;
+  border-radius: 8px;
+  overflow: hidden;
+  background: repeating-linear-gradient(135deg, var(--cs-panel-2) 0 12px, var(--cs-media) 12px 24px);
+  outline: 2px solid transparent;
+  outline-offset: 2px;
+}
+.cs-frames > button[data-current] .cs-frames-pic,
+.cs-frames > button:focus-visible .cs-frames-pic {
+  outline-color: var(--cs-ink);
+}
+.cs-frames > button:focus-visible {
+  outline: none;
+}
+.cs-frames-pic img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+.cs-frames-pic b,
+.cs-frames-pic i {
+  position: absolute;
+  top: 6px;
+  padding: 2px 7px;
+  border-radius: 8px;
+  font: 600 12px/1.3 'Manrope Variable', system-ui, sans-serif;
+  font-style: normal;
+  color: var(--cs-page);
+  background: var(--cs-ink);
+}
+.cs-frames-pic b {
+  left: 6px;
+}
+.cs-frames-pic i {
+  right: 6px;
+  font-weight: 500;
+  font-variant-numeric: tabular-nums;
+}
+.cs-frames-line {
+  font-size: 13px;
+  font-weight: 600;
+  line-height: 1.3;
+  overflow-wrap: anywhere;
+  display: -webkit-box;
+  -webkit-line-clamp: 3;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+.cs-frames-edit {
+  font-size: 12px;
+  line-height: 1.3;
+  color: var(--cs-muted);
+  overflow-wrap: anywhere;
+}
+/* The review page's to-do list: a column beside the note box, as tall as the video at most, scrolling inside itself. */
+.cs-notes-side {
+  flex: 1 1 280px;
+  min-width: 260px;
+  max-width: 440px;
+}
+/* A note keeps its full height in the list: the list scrolls, the notes are never squeezed. */
+.cs-notes-list > * {
+  flex-shrink: 0;
+}
+/* The review page fits one screen: the video is as tall as the window allows, so the timeline under it stays in view. */
+.cs-review-stage {
+  flex: none;
+  width: 100%;
+}
+@media (min-width: 48em) {
+  .cs-review {
+    --cs-review-h: clamp(392px, calc(100dvh - 344px), 533px);
+  }
+  .cs-review-stage {
+    width: calc(var(--cs-review-h) * 9 / 16);
+  }
+  /* The note card and the to-do list are exactly as tall as the video with its controls, so the three end on one line above the timeline. */
+  .cs-review {
+    --cs-review-col: calc(var(--cs-review-h) + 42px);
+  }
+  .cs-review .cs-review-panel {
+    min-height: var(--cs-review-col);
+  }
+  .cs-review .cs-notes-side {
+    display: flex;
+    flex-direction: column;
+    height: var(--cs-review-col);
+  }
+  .cs-review .cs-notes-list {
+    flex: 1;
+    min-height: 0;
+    max-height: none;
+    padding-bottom: 28px;
+    /* The list fades out where it scrolls on, instead of ending in half a note. */
+    mask-image: linear-gradient(to bottom, #000 calc(100% - 32px), transparent);
+  }
+}
+.cs-notes-list {
+  max-height: min(600px, 70dvh);
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  /* Room for a note's focus ring, taken back outside so the notes line up with the heading above. */
+  margin: 0 -2px;
+  padding: 2px;
+}
+@media (max-width: 48em) {
+  .cs-notes-side {
+    max-width: none;
+  }
+  .cs-notes-list {
+    max-height: 360px;
+  }
+}
+/* "Your video at a glance": a row of small frames that scrolls sideways. */
+.cs-glance {
+  display: flex;
+  gap: 6px;
+  width: max-content;
+  padding-bottom: 4px;
+}
+.cs-glance button {
+  flex: none;
+  width: 72px;
+  padding: 0;
+  border: 0;
+  background: none;
+  cursor: pointer;
+}
+.cs-glance img {
+  display: block;
+  width: 100%;
+  aspect-ratio: 9 / 16;
+  object-fit: cover;
+  border-radius: 8px;
+  background: var(--cs-media);
+}
+.cs-glance span {
+  display: block;
+  margin-top: 2px;
+  font-size: 10px;
+  color: var(--cs-muted);
+  text-align: center;
+}
+
+/* The Brand Studio: the week's posts beside the one being looked at and its copy. */
+.cs-board {
+  display: grid;
+  grid-template-columns: minmax(200px, 260px) minmax(260px, 420px) minmax(240px, 1fr);
+  gap: 24px;
+  align-items: start;
+}
+@media (max-width: 75em) {
+  .cs-board {
+    grid-template-columns: 1fr;
+  }
+}
+.cs-post {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  width: 100%;
+  padding: 10px 12px;
+  border: 1px solid var(--cs-line);
+  border-radius: 8px;
+  background: var(--cs-surface);
+  color: var(--cs-ink);
+  text-align: left;
+  cursor: pointer;
+}
+.cs-post:hover {
+  background: var(--cs-hover);
+}
+.cs-post[data-current] {
+  border-color: var(--cs-ink);
+}
+.cs-post b {
+  font-size: 13px;
+}
+.cs-post small {
+  font-size: 12px;
+  color: var(--cs-accent-text);
+  font-weight: 600;
+}
+.cs-post > span {
+  font-size: 13px;
+  color: var(--cs-muted);
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+.cs-slides {
+  position: relative;
+  width: 100%;
+  border-radius: 8px;
+  overflow: hidden;
+  background: var(--cs-media);
+}
+.cs-slides:focus-visible {
+  outline: 2px solid var(--cs-accent);
+  outline-offset: 2px;
+}
+.cs-slides img {
+  display: block;
+  width: 100%;
+}
+.cs-dot {
+  width: 10px;
+  height: 10px;
+  padding: 0;
+  border: 0;
+  border-radius: 50%;
+  background: var(--cs-line);
+  cursor: pointer;
+}
+.cs-dot[data-current] {
+  width: 22px;
+  border-radius: 5px;
+  background: var(--cs-ink);
+}
+.cs-clip {
+  width: min(100%, 300px);
+  aspect-ratio: 9 / 16;
+  border-radius: 8px;
+  background: var(--cs-stage);
+}
+/* A theme's picture at the top of its card. */
+.cs-thumb {
+  display: block;
+  width: 100%;
+  aspect-ratio: 9 / 16;
+  object-fit: cover;
+  background: var(--cs-media);
+}
+
+/* The picture at the top of a library card: a whole phone frame, since that is what the previews are. */
+.cs-cover {
+  display: block;
+  width: 100%;
+  aspect-ratio: 9 / 16;
+  object-fit: cover;
+  background: var(--cs-media);
+}
+
+/* A video's preview on its card in My videos: the phone frame it will be watched in. */
+.cs-preview {
+  position: relative;
+  aspect-ratio: 9 / 16;
+  background: var(--cs-media);
+  display: grid;
+  place-items: center;
+}
+.cs-preview video,
+.cs-preview img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+.cs-preview span {
+  font-size: 12px;
+  color: var(--cs-muted);
+}
+
+
+/* The storyboard's phone must fit above the bar that stays at the bottom, with its controls. */
+@media (min-width: 48em) {
+  .cs-sticky-sm .cs-phone {
+    width: min(100%, calc((100dvh - 390px) * 9 / 16));
+    align-self: center;
+  }
+}
+
+/* A file in a list: its picture, or a mark for what kind it is. */
+.cs-file-thumb {
+  flex: none;
+  width: 40px;
+  height: 40px;
+  border-radius: 8px;
+  object-fit: cover;
+  background: var(--cs-panel-2);
+  display: grid;
+  place-items: center;
+  color: var(--cs-muted);
+  font-size: 14px;
+}
+
+/* On a narrow screen the video is as big as a phone, not as wide as the page: the notes and scenes stay within reach. */
+@media (max-width: 48em) {
+  .cs-phone {
+    max-width: 300px;
+    margin-inline: auto;
+  }
+}
+
+/* The focus ring of a button that fills its track is drawn inside it, where the track's edge cannot clip it. */
+.cs-timeline button:focus-visible,
+.cs-strip button:focus-visible,
+.cs-lane button:focus-visible,
+.cs-scene button:focus-visible {
+  outline-offset: -2px;
+}
+
+
+/* The review editor: the video, what to say about the chosen shot, and every instruction with its state, side by side.
+   Thin dividers, no cards: the three columns end on one line and the shot strip spans the page under them. */
+.cs-slim-head {
+  /* The page's top padding is for pages with a heading of their own; this row sits close to the top edge. */
+  margin-top: -12px;
+  padding-bottom: 10px;
+  margin-bottom: 14px;
+  border-bottom: 1px solid var(--cs-line);
+}
+.cs-edit {
+  display: grid;
+  gap: 20px;
+}
+.cs-edit-stage {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  width: min(100%, 320px);
+  margin-inline: auto;
+}
+.cs-edit-composer {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  min-width: 0;
+}
+.cs-edits {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  min-height: 0;
+}
+@media (min-width: 62em) {
+  .cs-edit {
+    /* As tall as the window allows, leaving the header above and the shot strip below in view. */
+    --cs-edit-h: clamp(380px, calc(100dvh - 256px), 780px);
+    /* The player keeps its controls inside its own column; the edit list takes a little over a third. */
+    grid-template-columns: auto minmax(280px, 1fr) minmax(300px, 38%);
+    gap: 0;
+    height: var(--cs-edit-h);
+  }
+  .cs-edit-stage {
+    width: max(300px, calc((var(--cs-edit-h) - 52px) * 9 / 16));
+    margin: 0 20px 0 0;
+  }
+  .cs-edit-stage .cs-phone {
+    width: calc((var(--cs-edit-h) - 52px) * 9 / 16);
+    margin-inline: auto;
+  }
+  /* The prompt does not stretch into a banner on a wide screen. */
+  .cs-edit-composer > * {
+    max-width: 560px;
+  }
+  .cs-edit-composer {
+    padding: 0 20px;
+  }
+  .cs-edit-composer-scroll {
+    border-left: 1px solid var(--cs-line);
+  }
+  .cs-edits {
+    padding-left: 20px;
+    border-left: 1px solid var(--cs-line);
+  }
+}
+.cs-edit-controls .cs-count {
+  font-variant-numeric: tabular-nums;
+}
+.cs-edits-head {
+  padding-bottom: 10px;
+  border-bottom: 1px solid var(--cs-line);
+}
+.cs-edits-working {
+  display: flex;
+  align-items: center;
+  margin-top: 6px;
+  font-size: 12px;
+  color: color-mix(in srgb, var(--cs-ink) 62%, transparent);
+}
+.cs-edits-list {
+  flex: 1;
+  min-height: 0;
+}
+@media (max-width: 62em) {
+  .cs-edits-list {
+    max-height: 420px;
+  }
+}
+.cs-edits-group {
+  padding: 8px 0 6px 10px;
+  border-left: 3px solid transparent;
+  border-bottom: 1px solid var(--cs-line);
+}
+/* The chosen shot's instructions are marked; the rest of the list stays where it is. */
+.cs-edits-group[data-current] {
+  border-bottom-color: transparent;
+  border-radius: 10px;
+  background: color-mix(in srgb, var(--cs-coral) 7%, transparent);
+}
+.cs-edits-group {
+  position: relative;
+}
+/* The mark of the chosen shot: a short rounded bar set in from the row's corners. */
+.cs-edits-group[data-current]::before {
+  content: '';
+  position: absolute;
+  left: 3px;
+  top: 10px;
+  bottom: 10px;
+  width: 3px;
+  border-radius: 3px;
+  background: var(--cs-coral);
+}
+.cs-edits-shot {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  width: 100%;
+  min-height: 24px;
+  padding: 0 8px 0 0;
+  border: 0;
+  background: none;
+  color: var(--cs-ink);
+  font: inherit;
+  font-size: 13px;
+  text-align: left;
+}
+button.cs-edits-shot {
+  cursor: pointer;
+}
+.cs-edits-shot b {
+  font-weight: 700;
+  white-space: nowrap;
+}
+.cs-edits-shot time {
+  margin-left: auto;
+  font-size: 12px;
+  font-variant-numeric: tabular-nums;
+  color: var(--cs-muted);
+  white-space: nowrap;
+}
+.cs-edits-shot .cs-pill {
+  font-size: 12px;
+}
+.cs-edit-row {
+  padding: 2px 8px 4px 0;
+}
+.cs-edit-row + .cs-edit-row {
+  border-top: 1px solid var(--cs-line);
+  padding-top: 6px;
+}
+.cs-spin {
+  display: inline-block;
+  width: 10px;
+  height: 10px;
+  margin-right: 5px;
+  border: 2px solid currentColor;
+  border-right-color: transparent;
+  border-radius: 50%;
+  vertical-align: -1px;
+  animation: cs-spin 0.8s linear infinite;
+}
+@keyframes cs-spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .cs-spin {
+    animation: none;
+  }
+}
+.cs-pin {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+.cs-pin img {
+  display: block;
+  height: 56px;
+  border: 1px solid var(--cs-line);
+  border-radius: 6px;
+}
+.cs-more {
+  padding-top: 8px;
+  border-top: 1px solid var(--cs-line);
+}
+.cs-more summary {
+  font-size: 13px;
+  font-weight: 600;
+  color: color-mix(in srgb, var(--cs-ink) 62%, transparent);
+  cursor: pointer;
+}
+.cs-more[open] summary {
+  margin-bottom: 8px;
+}
+/* The chosen shot has the strongest outline on the strip, whatever else is happening to it. */
+.cs-timeline button[data-current] {
+  box-shadow: inset 0 0 0 3px var(--cs-coral);
+}
+/* Coral is for the shot being edited and the way to start an edit; the counts on the other shots stay grey. */
+.cs-review .cs-timeline button u {
+  background: rgba(255, 255, 255, 0.82);
+  color: #3a3a3f;
+}
+.cs-review .cs-playhead {
+  background: var(--cs-coral);
+}
+.cs-edit-composer .ui-Input-input:focus {
+  border-color: var(--cs-coral);
+  box-shadow: 0 0 0 3px color-mix(in srgb, var(--cs-coral) 30%, transparent);
+  outline: 0;
+}
+.ui-Button-root.cs-go[data-variant='filled']:not(:disabled, [data-disabled]) {
+  background: var(--cs-coral);
+}
+.ui-Button-root.cs-go[data-variant='filled']:hover:not(:disabled, [data-disabled]) {
+  background: color-mix(in srgb, var(--cs-coral) 90%, #000);
+}
+/* Taking the finished video away: green, so it is found at a glance beside the header's other button. */
+.ui-Button-root.cs-save[data-variant='filled']:not(:disabled, [data-disabled]) {
+  background: var(--cs-green);
+  color: #fff;
+}
+.ui-Button-root.cs-save[data-variant='filled']:hover:not(:disabled, [data-disabled]) {
+  background: color-mix(in srgb, var(--cs-green) 90%, #000);
+}
+.cs-timeline button[data-current] img {
+  opacity: 0.6;
+}
+
+/* The review editor's buttons come in three sizes, so a label never fills its button: the main actions, the ones around
+   the work, and the one in each edit row. */
+.ui-Button-root.cs-b1.cs-b1 {
+  height: 40px;
+  padding-inline: 16px;
+  font-size: 14px;
+  font-weight: 600;
+}
+.ui-Button-root.cs-b2.cs-b2 {
+  height: 36px;
+  padding-inline: 14px;
+  font-size: 14px;
+  font-weight: 500;
+}
+.ui-Button-root.cs-b3.cs-b3 {
+  height: 30px;
+  padding-inline: 10px;
+  font-size: 13px;
+  font-weight: 500;
+}
+/* In the editor's slim header the tabs are quiet: the open one has a soft grey fill, so the prompt is what draws the eye. */
+.cs-slim-head .ui-Tabs-tab.ui-Tabs-tab {
+  min-height: 36px;
+  padding: 0 14px;
+  background: transparent;
+  color: var(--cs-muted);
+  font-size: 14px;
+  font-weight: 500;
+}
+.cs-slim-head .ui-Tabs-tab.ui-Tabs-tab[data-active] {
+  background: var(--cs-panel-2);
+  color: var(--cs-ink);
+}
+.cs-slim-head .ui-Tabs-tab.ui-Tabs-tab:hover:not([data-active], :disabled) {
+  background: var(--cs-hover);
+}
+/* A state that is not a button: a dot and quiet words. */
+.cs-status {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 13px;
+  color: var(--cs-muted);
+  white-space: nowrap;
+}
+.cs-status::before {
+  content: '';
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: var(--cs-faint);
+}
+
+/* The keys that press a button, shown on it. */
+.cs-keys {
+  padding: 1px 5px;
+  border-radius: 4px;
+  background: rgba(255, 255, 255, 0.22);
+  font: 500 12px/16px 'Manrope Variable', system-ui, sans-serif;
+  letter-spacing: 0.02em;
+}
+/* The shot strip takes whatever height is left under the editor, down to near the bottom edge of the window:
+   no band of empty page below it, and bigger thumbnails on a tall screen. */
+@media (min-width: 62em) {
+  .cs-review {
+    margin-bottom: -24px;
+  }
+  .cs-review .cs-timeline {
+    height: clamp(80px, calc(100dvh - 256px - 780px + 80px), 248px);
+  }
+}
+
+/* A quieter editor. Two solid buttons say what to do next ("Finish video", "Add note"); every other button is words
+   alone until the pointer is on it. */
+.ui-Button-root.cs-ghost[data-variant='default'] {
+  background: transparent;
+}
+.ui-Button-root.cs-ghost[data-variant='default']:hover:not(:disabled, [data-disabled]) {
+  background: var(--cs-hover);
+}
+.ui-Button-root.cs-ghost[data-variant='default']:disabled,
+.ui-Button-root.cs-ghost[data-variant='default'][data-disabled] {
+  background: transparent;
+  opacity: 0.4;
+  cursor: not-allowed;
+}
+/* What can be done with an instruction shows when the pointer is on its shot, when the shot is the chosen one, or when
+   the keyboard is in it. A state other than "to do" always shows. Without a pointer that hovers, everything shows. */
+@media (hover: hover) {
+  .cs-edit-actions:not([data-keep]) {
+    opacity: 0;
+    transition: opacity 0.12s;
+  }
+  .cs-edits-group:hover .cs-edit-actions,
+  .cs-edits-group[data-current] .cs-edit-actions,
+  .cs-edits-group:focus-within .cs-edit-actions {
+    opacity: 1;
+  }
+}
+/* The shot strip: each shot is its own rounded picture with a small gap, bright, with only a shade along the bottom
+   behind its name. */
+.cs-review .cs-timeline {
+  gap: 3px;
+  overflow: visible;
+  border-radius: 0;
+  background: transparent;
+}
+.cs-review .cs-timeline button {
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+  border-radius: 6px;
+  background: #2a2a2e;
+}
+.cs-review .cs-timeline button img {
+  opacity: 1;
+}
+.cs-review .cs-timeline button::after {
+  content: '';
+  position: absolute;
+  inset: auto 0 0 0;
+  height: 40%;
+  background: linear-gradient(to top, rgba(0, 0, 0, 0.3), rgba(0, 0, 0, 0));
+  pointer-events: none;
+}
+.cs-review .cs-timeline button b,
+.cs-review .cs-timeline button span {
+  z-index: 1;
+}
+.cs-review .cs-timeline button u {
+  z-index: 1;
+}
+/* The chosen shot on the strip, as in the edit list: a light coral wash and a rounded coral edge. */
+.cs-review .cs-timeline button[data-current] {
+  background: #2a2a2e;
+  box-shadow: 0 0 0 2px var(--cs-page), 0 0 0 4px var(--cs-coral);
+  z-index: 1;
+}
+.cs-review .cs-timeline button[data-current] img {
+  opacity: 1;
+}
+/* One thin line through the ruler and the shots, with a small handle at the top. */
+.cs-review .cs-playhead {
+  width: 1.5px;
+  z-index: 2;
+}
+.cs-review .cs-timeline .cs-playhead {
+  top: -4px;
+}
+.cs-review .cs-ruler .cs-playhead::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 50%;
+  width: 9px;
+  height: 9px;
+  border-radius: 50%;
+  background: var(--cs-coral);
+  transform: translateX(-50%);
+}
+/* The player's controls: no boxes, the time in plain even figures. Colour is kept for what is chosen and for the main action. */
+.cs-edit-controls .cs-count {
+  color: var(--cs-muted);
+  font-variant-numeric: tabular-nums;
+}
+.cs-edit-controls .ui-Input-input {
+  border-color: transparent;
+  background: transparent;
+}
+.cs-edit-controls .ui-Input-input:hover {
+  background: var(--cs-hover);
+}
+.cs-scrub {
+  margin: 0 2px;
+}
+.cs-edit-controls {
+  flex-wrap: nowrap;
+}
+.cs-edits-shot time,
+.cs-edit-row .cs-count {
+  color: var(--cs-muted);
+  font-variant-numeric: tabular-nums;
+}
+
+/* The review editor uses the full width of the window but keeps the page's gutter: the player, the "Shots" heading and
+   the strip all start on the same line, and the strip stops a little above the bottom edge. */
+@media (min-width: 62em) {
+  /* The player column is exactly as wide as the picture, so the line and the controls under it share its two edges. */
+  .cs-edit-stage {
+    width: max(264px, calc((var(--cs-edit-h) - 52px) * 9 / 16));
+    margin-right: 20px;
+  }
+  .cs-edit-stage .cs-phone {
+    width: 100%;
+    margin-inline: 0;
+  }
+  .cs-edit-controls {
+    margin-inline: 0;
+  }
+  /* The slider keeps 3px each side for its handle; taken back, its line runs the picture's full width. */
+  .cs-edit-stage .cs-scrub {
+    margin-inline: -3px;
+  }
+  .cs-review .cs-zoom {
+    padding-bottom: 0;
+  }
+  .cs-review .cs-timeline {
+    height: clamp(71px, calc(100dvh - 256px - 780px + 71px), 239px);
+  }
+}
+/* A shot's name sits on a small dark pill, so it reads over any picture and beside the playhead. */
+.cs-review .cs-timeline button b {
+  display: block;
+  width: fit-content;
+  max-width: 100%;
+  padding: 2px 8px;
+  border-radius: 999px;
+  background: rgba(0, 0, 0, 0.62);
+  vertical-align: bottom;
+}
+.cs-speed {
+  flex: none;
+  min-width: 30px;
+  font-variant-numeric: tabular-nums;
+  color: var(--cs-ink);
+}
+/* On a short window the picture is narrow: the frame-by-frame buttons give way (the arrow keys still step), so the row ends where the picture does. */
+@media (min-width: 62em) and (max-height: 860px) {
+  .cs-edit-controls .cs-step {
+    display: none;
+  }
+}
+
+/* A service's mark on the Connections page, when it is drawn here and not a picture. */
+.cs-service-brand,
+.cs-service-initials {
+  display: grid;
+  place-items: center;
+  flex: none;
+  width: 44px;
+  height: 44px;
+  border-radius: 14px;
+  background: var(--cs-accent-soft);
+}
+.cs-service-initials {
+  background: var(--cs-ink);
+  color: var(--cs-on-ink);
+  font: 600 16px/1 'Outfit Variable', system-ui, sans-serif;
+}
+
+/* A video on "My videos": the picture opens it, the row under it says where it stands and takes the file away. */
+.cs-video-card {
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+}
+.cs-video-card:hover {
+  border-color: var(--cs-line-strong) !important;
+}
+.cs-video-card > a {
+  display: block;
+  padding: 8px 8px 0;
+}
+.cs-video-card .cs-preview {
+  border-radius: 17px;
+  overflow: hidden;
+}
+.cs-video-card .cs-preview > span {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 8px;
+}
+.cs-video-card-body {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 10px;
+  padding: 12px 10px 12px 14px;
+}
+.cs-video-card-body > a {
+  color: inherit;
+  text-decoration: none;
+  font-size: 14.5px;
+  line-height: 1.35;
+}
+
+/* How a video comes about, under the empty list. */
+.cs-flow {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+  gap: 0;
+  margin: 8px 0 0;
+  padding: 0;
+  list-style: none;
+  counter-reset: flow;
+}
+.cs-flow li {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  padding: 40px 24px 0 0;
+  counter-increment: flow;
+}
+.cs-flow li::before {
+  content: counter(flow);
+  position: absolute;
+  z-index: 1;
+  top: 0;
+  left: 0;
+  display: grid;
+  place-items: center;
+  width: 28px;
+  height: 28px;
+  border-radius: 50%;
+  background: var(--cs-ink);
+  color: var(--cs-on-ink);
+  font-size: 13px;
+  font-weight: 800;
+}
+.cs-flow li:not(:last-child)::after {
+  content: '';
+  position: absolute;
+  top: 13px;
+  left: 38px;
+  right: 10px;
+  height: 2px;
+  border-radius: 2px;
+  background: var(--cs-divider);
+}
+.cs-flow b {
+  font: 600 17px/1.3 'Outfit Variable', system-ui, sans-serif;
+}
+.cs-flow span {
+  color: var(--cs-muted);
+  font-size: 14px;
+}
+
+/* Settings: the form and the music beside it, and one column where that is too tight. */
+.cs-settings {
+  display: grid;
+  grid-template-columns: minmax(0, 3fr) minmax(300px, 2fr);
+  align-items: start;
+  gap: 16px;
+}
+@media (max-width: 68em) {
+  .cs-settings {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+/* A video's header: who it is on the left, its views in the middle, what to do with it on the right. */
+.cs-project-head {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr);
+}
+.cs-project-head[data-slim] {
+  padding-top: 12px;
+  padding-bottom: 12px;
+}
+.cs-project-title {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  min-width: 0;
+}
+.cs-project-title h1.ui-Title-root {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  font-size: 21px;
+  line-height: 1.25;
+  margin-bottom: 3px;
+}
+.cs-project-actions {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 8px;
+}
+@media (max-width: 82em) {
+  .cs-project-head {
+    grid-template-columns: minmax(0, 1fr) auto;
+  }
+  .cs-project-head > .cs-seg-scroll {
+    grid-row: 2;
+    grid-column: 1 / -1;
+    justify-self: start;
+  }
+}
+@media (max-width: 48em) {
+  .cs-project-head {
+    gap: 12px 8px;
+  }
+}
+
+.ui-Badge-root {
+  height: 24px;
+  border: 0;
+  font-size: 12px;
+  font-weight: 800;
+  letter-spacing: 0;
+  text-transform: none;
+}
+
+/* The review editor: the video stands on the page, the note box and the list of edits are cards beside it. */
+.cs-edit-composer,
+.cs-edits {
+  padding: 18px;
+  border: 1px solid var(--cs-line);
+  border-radius: var(--cs-radius);
+  background: var(--cs-surface);
+}
+@media (min-width: 62em) {
+  .cs-edit {
+    gap: 14px;
+  }
+  .cs-edit-stage {
+    margin: 0 6px 0 0;
+  }
+  .cs-edit-composer,
+  .cs-edits {
+    padding: 18px;
+    border: 1px solid var(--cs-line);
+  }
+}
+.cs-timeline {
+  height: 60px;
+  gap: 4px;
+  border-radius: 0;
+  background: none;
+  overflow: visible;
+}
+.cs-timeline button {
+  border-radius: 12px;
+}
+.cs-timeline button:focus-visible {
+  outline-offset: 2px;
+}
+
+/* ---- A style's page (library/[slug]): one header card, a grouped rail of sections, even card grids. */
+.cs-style-head {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 28px;
+  padding: 20px;
+  border-radius: 28px;
+  background: var(--cs-surface);
+}
+.cs-style-cover {
+  flex: 0 0 150px;
+  height: 266px;
+  border-radius: 18px;
+  object-fit: cover;
+  background: var(--cs-stage);
+  display: block;
+}
+.cs-style-head-body {
+  flex: 999 1 420px;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+.cs-style-head-top {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+.cs-style-back {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  min-height: 44px;
+  color: var(--cs-muted);
+  font-size: 14px;
+  font-weight: 600;
+  text-decoration: none;
+}
+.cs-style-back:hover {
+  color: var(--cs-ink);
+}
+.cs-style-title {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 12px;
+}
+.cs-style-title h1 {
+  margin: 0;
+  font-size: 34px;
+  letter-spacing: -0.03em;
+}
+.cs-style-brief {
+  margin: 0;
+  max-width: 760px;
+  color: var(--cs-muted);
+  font-size: 15px;
+  line-height: 1.55;
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+.cs-style-brief[data-open] {
+  display: block;
+  -webkit-line-clamp: unset;
+}
+.cs-style-meta {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 18px;
+}
+.cs-style-fonts {
+  color: var(--cs-muted);
+  font-size: 14px;
+}
+.cs-style-more {
+  min-height: 32px;
+  padding: 0;
+  border: 0;
+  background: none;
+  color: var(--cs-accent-text);
+  font: inherit;
+  font-size: 14px;
+  font-weight: 700;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+  cursor: pointer;
+}
+.cs-style-facts {
+  margin-top: auto;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+.cs-style-facts span {
+  padding: 8px 12px;
+  border-radius: 12px;
+  background: var(--cs-page);
+  font-size: 13px;
+  font-weight: 600;
+}
+
+.cs-style-browse {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-start;
+  gap: 20px;
+  container: style-browse / inline-size;
+}
+
+.cs-style-rail {
+  flex: 0 0 236px;
+  min-width: 0;
+  max-width: 100%;
+  box-sizing: border-box;
+  position: sticky;
+  top: 20px;
+  padding: 14px;
+  border-radius: 24px;
+  background: var(--cs-surface);
+}
+.cs-style-search {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  height: 44px;
+  margin-bottom: 6px;
+  padding: 0 12px;
+  border-radius: 14px;
+  background: var(--cs-page);
+  color: var(--cs-muted);
+}
+.cs-style-search:focus-within {
+  box-shadow: 0 0 0 2px var(--cs-accent);
+}
+.cs-style-search input {
+  width: 100%;
+  border: 0;
+  outline: 0;
+  background: none;
+  color: var(--cs-ink);
+  font: inherit;
+  font-size: 14px;
+}
+.cs-rail-list {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+.cs-rail-group {
+  padding: 12px 12px 4px;
+  color: var(--cs-muted);
+  font-size: 12px;
+  font-weight: 700;
+}
+.cs-rail-tab {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  height: 40px;
+  padding: 0 12px;
+  border: 0;
+  border-radius: 12px;
+  background: transparent;
+  color: var(--cs-nav);
+  font: inherit;
+  font-size: 14px;
+  font-weight: 600;
+  text-align: left;
+  cursor: pointer;
+  transition: color 0.3s var(--cs-out), background-color 0.18s;
+}
+.cs-rail-tab:hover:not([data-active]) {
+  background: var(--cs-panel-2);
+}
+.cs-rail-tab[data-active] {
+  color: var(--cs-on-ink);
+  font-weight: 700;
+}
+.cs-rail-tab:focus-visible {
+  outline: 2px solid var(--cs-accent);
+  outline-offset: 2px;
+}
+.cs-rail-tab .cs-tab-count {
+  background: transparent;
+}
+.cs-rail-tab[data-active] .cs-tab-count {
+  background: var(--cs-lime);
+  color: var(--cs-lime-ink);
+}
+/* One ink pill that slides to the open section. */
+.cs-rail-indicator {
+  position: absolute;
+  left: var(--active-tab-left);
+  top: var(--active-tab-top);
+  width: var(--active-tab-width);
+  height: var(--active-tab-height);
+  border-radius: 12px;
+  background: var(--cs-ink);
+  transition:
+    top 0.45s var(--cs-out),
+    left 0.45s var(--cs-out),
+    width 0.45s var(--cs-out),
+    height 0.45s var(--cs-out);
+}
+.cs-style-panel {
+  flex: 999 1 520px;
+  min-width: 0;
+  outline: 0;
+}
+
+.cs-section-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 14px;
+}
+.cs-section-head > div {
+  flex: 1 1 420px;
+  min-width: 0;
+}
+.cs-section-head h2 {
+  margin: 0 0 6px;
+  font-size: 24px;
+  font-weight: 800;
+  letter-spacing: -0.02em;
+}
+.cs-section-head p {
+  margin: 0;
+  max-width: 720px;
+  color: var(--cs-muted);
+  font-size: 14px;
+  line-height: 1.5;
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+.cs-section-filter {
+  align-self: flex-start;
+  max-width: 100%;
+}
+.cs-filter-count {
+  margin-left: 4px;
+  color: var(--cs-faint);
+  font-weight: 600;
+  transition: color 0.25s;
+}
+/* The group filter: a grey track with a white pill, as on the canvas; the picked group reads in ink. */
+.cs-section-filter.ui-SegmentedControl-root {
+  background: var(--cs-hover);
+}
+.cs-section-filter .ui-SegmentedControl-indicator {
+  background: var(--cs-surface);
+  box-shadow: 0 1px 3px rgb(20 22 28 / 0.1);
+}
+.cs-section-filter .ui-SegmentedControl-label {
+  height: 36px;
+  color: var(--cs-muted);
+}
+.cs-section-filter .ui-SegmentedControl-label[data-pressed] {
+  color: var(--cs-ink) !important;
+}
+.cs-section-filter .ui-SegmentedControl-label[data-pressed] .cs-filter-count {
+  color: var(--cs-accent-text);
+}
+
+.cs-item-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+  gap: 18px;
+}
+.cs-item-grid[data-kind='caption'] {
+  /* Vertical 9:16 cards: the whole short, captions where they sit in it. */
+  grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+}
+.cs-item-grid[data-kind='voice'],
+.cs-item-grid[data-kind='sound'],
+.cs-item-grid[data-kind='font'] {
+  grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+  gap: 16px;
+}
+.cs-item-card {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  min-width: 0;
+  padding: 8px;
+  border: 0;
+  border-radius: 22px;
+  background: var(--cs-surface);
+  color: var(--cs-ink);
+  font: inherit;
+  text-align: left;
+  transition:
+    transform 0.25s var(--cs-out),
+    box-shadow 0.25s var(--cs-out);
+}
+button.cs-item-card {
+  cursor: pointer;
+}
+button.cs-item-card:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 10px 30px rgb(20 22 28 / 0.08);
+}
+button.cs-item-card:focus-visible {
+  outline: 2px solid var(--cs-accent);
+  outline-offset: 2px;
+}
+.cs-font-stage {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 14px;
+  height: 168px;
+  box-sizing: border-box;
+  padding: 18px 18px 14px;
+  border-radius: 16px;
+  background: var(--cs-page);
+  color: var(--cs-ink);
+  transition: opacity 0.2s;
+}
+.cs-font-sample {
+  font-size: 32px;
+  line-height: 1.12;
+  letter-spacing: -0.01em;
+  overflow-wrap: anywhere;
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+.cs-font-scale {
+  display: flex;
+  gap: 18px;
+}
+.cs-font-scale span {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+.cs-font-scale b {
+  font-size: 20px;
+  line-height: 1;
+}
+.cs-font-scale small {
+  color: var(--cs-muted);
+  font-family: var(--cs-mono);
+  font-size: 11px;
+}
+.cs-font-facts {
+  color: var(--cs-muted);
+  font-size: 13px;
+  font-weight: 600;
+}
+.cs-item-media {
+  position: relative;
+  display: block;
+  width: 100%;
+  border-radius: 16px;
+  overflow: hidden;
+}
+.cs-item-body {
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+  min-width: 0;
+  padding: 0 8px 8px;
+}
+.cs-item-kind {
+  color: var(--cs-accent-text);
+  font-size: 12px;
+  font-weight: 700;
+}
+.cs-item-name {
+  overflow: hidden;
+  font-size: 15px;
+  font-weight: 800;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+}
+.cs-item-desc {
+  color: var(--cs-muted);
+  font-size: 13px;
+  line-height: 1.45;
+  overflow-wrap: anywhere;
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+.cs-item-audio {
+  width: 100%;
+}
+
+.cs-voice-group {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+.cs-voice-group-head {
+  display: flex;
+  align-items: baseline;
+  gap: 10px;
+}
+.cs-voice-group-head h3 {
+  margin: 0;
+  font-size: 17px;
+  font-weight: 800;
+}
+.cs-voice-group-head span {
+  color: var(--cs-muted);
+  font-size: 13px;
+  font-weight: 600;
+}
+.cs-voice-card {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  min-width: 0;
+  padding: 18px;
+  border-radius: 22px;
+  background: var(--cs-surface);
+  box-shadow: 0 0 0 0 transparent;
+  transition: box-shadow 0.25s var(--cs-out);
+}
+.cs-voice-card[data-playing] {
+  box-shadow: 0 0 0 2px var(--cs-accent);
+}
+.cs-voice-top {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+}
+.cs-voice-play {
+  flex: none;
+  display: grid;
+  place-items: center;
+  width: 48px;
+  height: 48px;
+  border: 0;
+  border-radius: 50%;
+  background: var(--cs-accent-soft);
+  color: var(--cs-accent-text);
+  cursor: pointer;
+  transition: background-color 0.2s, color 0.2s;
+}
+.cs-voice-play:hover,
+.cs-voice-card[data-playing] .cs-voice-play {
+  background: var(--cs-accent);
+  color: var(--cs-on-ink);
+}
+.cs-voice-play:focus-visible {
+  outline: 2px solid var(--cs-accent);
+  outline-offset: 2px;
+}
+.cs-voice-play:disabled {
+  opacity: 0.4;
+  cursor: default;
+}
+.cs-voice-who {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+.cs-voice-who div {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+.cs-voice-who b {
+  font-size: 17px;
+  font-weight: 800;
+}
+.cs-voice-who > span {
+  overflow: hidden;
+  color: var(--cs-muted);
+  font-size: 13px;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+}
+.cs-voice-default {
+  padding: 2px 8px;
+  border-radius: 999px;
+  background: var(--cs-lime);
+  color: var(--cs-lime-ink);
+  font-size: 11px;
+  font-weight: 800;
+}
+.cs-voice-time {
+  flex: none;
+  color: var(--cs-muted);
+  font-size: 13px;
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+}
+.cs-voice-wave {
+  display: flex;
+  align-items: center;
+  gap: 3px;
+  height: 30px;
+}
+.cs-voice-wave i {
+  flex: 1;
+  border-radius: 2px;
+  background: var(--cs-chip);
+  transition: background-color 0.2s;
+}
+.cs-voice-wave i[data-done] {
+  background: var(--cs-accent);
+}
+.cs-voice-script {
+  margin: 0;
+  color: var(--cs-muted);
+  font-size: 13px;
+  line-height: 1.5;
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+.cs-voice-foot {
+  margin-top: auto;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  padding-top: 12px;
+  border-top: 1px solid var(--cs-line);
+}
+.cs-voice-foot code {
+  padding: 5px 8px;
+  border-radius: 8px;
+  background: var(--cs-page);
+  font-family: var(--cs-mono);
+  font-size: 12.5px;
+}
+.cs-voice-copy {
+  min-height: 32px;
+  padding: 0 4px;
+  border: 0;
+  background: none;
+  color: var(--cs-accent-text);
+  font: inherit;
+  font-size: 13px;
+  font-weight: 700;
+  cursor: pointer;
+}
+.cs-voice-more {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 14px;
+  padding: 16px 18px;
+  border-radius: 22px;
+  background: var(--cs-surface);
+}
+.cs-voice-more-icon {
+  display: grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  border-radius: 14px;
+  background: var(--cs-lime-soft);
+  color: var(--cs-ink);
+}
+.cs-voice-more > div {
+  flex: 1;
+  min-width: 220px;
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+.cs-voice-more > div > b {
+  font-size: 15px;
+  font-weight: 800;
+}
+.cs-voice-more > div > span {
+  color: var(--cs-muted);
+  font-size: 13px;
+}
+
+@media (max-width: 48em) {
+  .cs-style-cover {
+    display: none;
+  }
+  .cs-style-head-body {
+    flex-basis: 100%;
+  }
+  .cs-style-rail {
+    position: static;
+    flex: 1 1 100%;
+  }
+  .cs-rail-list {
+    flex-direction: row;
+    flex-wrap: nowrap;
+    width: max-content;
+  }
+  .cs-rail-group {
+    display: none;
+  }
+  .cs-rail-tab {
+    flex: none;
+  }
+}
+/* The rail and the grid sit side by side only when both fit (236 + 20 + 520 px). Narrower, the grid wraps under the
+   rail, so the rail must stop being sticky and become a row of tabs, or the grid scrolls over it. This follows the
+   width of this block, not of the window: the studio's pane can be narrow in a wide window. */
+@container style-browse (max-width: 800px) {
+  .cs-style-rail {
+    position: static;
+    flex: 1 1 100%;
+  }
+  .cs-rail-list {
+    flex-direction: row;
+    flex-wrap: nowrap;
+    width: max-content;
+  }
+  .cs-rail-group {
+    display: none;
+  }
+  .cs-rail-tab {
+    flex: none;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .cs-rail-indicator,
+  .cs-item-card,
+  .cs-voice-card {
+    transition: none;
+  }
+}
+
+/* An effect's card: a still that plays under the pointer, with a small badge saying which. */
+.cs-clip-wrap {
+  display: flex;
+  min-width: 0;
+}
+.cs-clip-wrap > .cs-item-card {
+  flex: 1;
+}
+.cs-clip-badge {
+  position: absolute;
+  right: 10px;
+  bottom: 10px;
+  display: grid;
+  place-items: center;
+  width: 28px;
+  height: 28px;
+  border-radius: 50%;
+  background: rgb(20 22 28 / 0.62);
+  color: rgb(255 255 255);
+  backdrop-filter: blur(6px);
+  transition: background-color 0.2s;
+}
+.cs-clip-badge[data-playing] {
+  background: var(--cs-accent);
+}
+.cs-item-grid[data-kind='clip'] {
+  grid-template-columns: repeat(auto-fill, minmax(210px, 1fr));
+}
+
+/* "Fix with Claude Code": what the user's own Claude Code is doing on this video. Flat: a line, no shadow. */
+.cs-agent-run {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  padding: 14px 16px;
+  border: 1px solid var(--cs-line);
+  border-radius: 20px;
+  background: var(--cs-surface);
+}
+.cs-agent-run[data-status='running'] {
+  border-color: var(--cs-accent);
+}
+.cs-agent-run-steps {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.cs-agent-run-steps li {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 13px;
+  color: var(--cs-muted);
+}
+.cs-agent-run-steps li[data-current] {
+  color: var(--cs-ink);
+  font-weight: 600;
+}
+.cs-agent-run-steps li[data-kind='warn'],
+.cs-agent-run-steps li[data-kind='error'] {
+  color: var(--cs-danger);
+}
+.cs-agent-run-steps li[data-kind='more'] {
+  padding-left: 24px;
+  font-size: 12px;
+}
+.cs-agent-run-mark {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 16px;
+  height: 16px;
+  flex: none;
+  color: var(--cs-green);
+}
+.cs-agent-run-steps li[data-current] .cs-agent-run-mark {
+  color: var(--cs-accent);
+}
+.cs-agent-run-steps li[data-kind='warn'] .cs-agent-run-mark,
+.cs-agent-run-steps li[data-kind='error'] .cs-agent-run-mark {
+  color: var(--cs-danger);
+}
+.cs-agent-run-reply {
+  white-space: pre-wrap;
+  color: var(--cs-ink);
+}

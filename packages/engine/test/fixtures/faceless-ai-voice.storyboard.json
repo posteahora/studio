@@ -1,0 +1,1740 @@
+{
+ "title": "Plan a week of posts in one sitting",
+ "theme": "minimal",
+ "format": {
+  "width": 1080,
+  "height": 1920,
+  "fps": 30
+ },
+ "captions": "top-line",
+ "captionPlacement": "fixed",
+ "lead": 0,
+ "presenter": {
+  "name": "mushroom",
+  "x": 220,
+  "height": 460,
+  "bottom": -20,
+  "room": 0.8
+ },
+ "voice": {
+  "provider": "recorded",
+  "speed": 1.1,
+  "model": "eleven_multilingual_v2"
+ },
+ "sections": [
+  {
+   "id": "hook",
+   "title": "Hook",
+   "shots": [
+    "hook",
+    "how",
+    "skip",
+    "skipped"
+   ],
+   "job": "hook"
+  },
+  {
+   "id": "steps",
+   "title": "Five steps",
+   "shots": [
+    "one",
+    "chatgpt",
+    "type",
+    "install",
+    "two",
+    "inputs",
+    "phone",
+    "three",
+    "scenes",
+    "extras",
+    "four",
+    "play",
+    "change",
+    "fixes",
+    "five",
+    "face",
+    "note"
+   ],
+   "job": "demo"
+  },
+  {
+   "id": "ask",
+   "title": "Payoff and call to action",
+   "shots": [
+    "director",
+    "editor",
+    "cta"
+   ],
+   "job": "ask"
+  }
+ ],
+ "shots": [
+  {
+   "id": "hook",
+   "narration": "You can plan a week of posts in one sitting.",
+   "duration": 2.154,
+   "emphasis": {
+    "week": 2,
+    "sitting": 3
+   },
+   "tone": "charcoal",
+   "camera": {
+    "push": 0.05,
+    "kicks": [
+     {
+      "at": 0,
+      "amp": 0.3
+     },
+     {
+      "at": 0.63,
+      "amp": 0.55
+     },
+     {
+      "at": 1.802,
+      "amp": 0.9
+     }
+    ]
+   },
+   "sounds": [
+    {
+     "name": "whoosh_fast",
+     "at": 0,
+     "gain": -14
+    },
+    {
+     "name": "impact",
+     "at": 0.63,
+     "gain": -15
+    },
+    {
+     "name": "sparkle",
+     "at": 1.252,
+     "gain": -18
+    },
+    {
+     "name": "stamp",
+     "at": 1.802,
+     "gain": -13
+    },
+    {
+     "name": "coin",
+     "at": 2.052,
+     "gain": -16
+    }
+   ],
+   "candidates": [
+    {
+     "background": {
+      "piece": "scenes/real-wall",
+      "props": {
+       "clips": [
+        {
+         "raw": "projects/faceless-ai-voice/assets/clips/0-raw.jpg",
+         "edited": "projects/faceless-ai-voice/assets/clips/0-edited.jpg"
+        },
+        {
+         "raw": "projects/faceless-ai-voice/assets/clips/1-raw.jpg",
+         "edited": "projects/faceless-ai-voice/assets/clips/1-edited.jpg"
+        },
+        {
+         "raw": "projects/faceless-ai-voice/assets/clips/2-raw.jpg",
+         "edited": "projects/faceless-ai-voice/assets/clips/2-edited.jpg"
+        },
+        {
+         "raw": "projects/faceless-ai-voice/assets/clips/3-raw.jpg",
+         "edited": "projects/faceless-ai-voice/assets/clips/3-edited.jpg"
+        },
+        {
+         "raw": "projects/faceless-ai-voice/assets/clips/4-raw.jpg",
+         "edited": "projects/faceless-ai-voice/assets/clips/4-edited.jpg"
+        },
+        {
+         "raw": "projects/faceless-ai-voice/assets/clips/5-raw.jpg",
+         "edited": "projects/faceless-ai-voice/assets/clips/5-edited.jpg"
+        }
+       ],
+       "clipW": 260,
+       "y": 100,
+       "editAt": 0.1,
+       "editDone": 1.552,
+       "stamp": "1 WEEK",
+       "stampAt": 1.802,
+       "popAt": 0,
+       "mode": "charcoal"
+      }
+     },
+     "status": "usable"
+    }
+   ]
+  },
+  {
+   "id": "how",
+   "narration": "Here's the routine, start to finish.",
+   "duration": 1.354,
+   "emphasis": {
+    "routine": 3,
+    "finish": 1
+   },
+   "tone": "charcoal",
+   "transition": {
+    "name": "punch_zoom",
+    "seconds": 0.2
+   },
+   "camera": {
+    "push": 0.05,
+    "kicks": [
+     {
+      "at": 0.631,
+      "amp": 0.9
+     }
+    ]
+   },
+   "sounds": [
+    {
+     "name": "whoosh_fast",
+     "at": -0.12,
+     "gain": -16
+    },
+    {
+     "name": "swish",
+     "at": 0.298,
+     "gain": -16
+    },
+    {
+     "name": "thump",
+     "at": 0.631,
+     "gain": -15
+    },
+    {
+     "name": "sparkle",
+     "at": 1.038,
+     "gain": -18
+    }
+   ],
+   "candidates": [
+    {
+     "background": {
+      "piece": "scenes/before-after",
+      "props": {
+       "raw": "projects/faceless-ai-voice/assets/clips/big-raw.jpg",
+       "edited": "projects/faceless-ai-voice/assets/clips/big-edited.jpg",
+       "splitAt": 0.298,
+       "popAt": 0,
+       "mode": "charcoal"
+      }
+     },
+     "status": "usable"
+    }
+   ]
+  },
+  {
+   "id": "skip",
+   "narration": "One step decides if the week holds up.",
+   "duration": 2.037,
+   "emphasis": {
+    "step": 1,
+    "holds": 3
+   },
+   "tone": "charcoal",
+   "transition": {
+    "name": "punch_zoom",
+    "seconds": 0.2
+   },
+   "camera": {
+    "push": 0.05,
+    "kicks": [
+     {
+      "at": 0.311,
+      "amp": 0.3
+     },
+     {
+      "at": 1.559,
+      "amp": 0.9
+     }
+    ]
+   },
+   "sounds": [
+    {
+     "name": "pop",
+     "at": 0.05,
+     "gain": -18
+    },
+    {
+     "name": "pop",
+     "at": 0.3,
+     "gain": -18
+    },
+    {
+     "name": "pop",
+     "at": 0.55,
+     "gain": -18
+    },
+    {
+     "name": "pop",
+     "at": 0.8,
+     "gain": -18
+    },
+    {
+     "name": "pop",
+     "at": 1.05,
+     "gain": -18
+    },
+    {
+     "name": "thump",
+     "at": 1.559,
+     "gain": -15
+    }
+   ],
+   "candidates": [
+    {
+     "background": {
+      "piece": "scenes/step-rail",
+      "props": {
+       "title": "5 steps",
+       "steps": [
+        {
+         "label": "Three ideas",
+         "at": 0.05
+        },
+        {
+         "label": "Who it is for",
+         "at": 0.3
+        },
+        {
+         "label": "Outline",
+         "at": 0.55
+        },
+        {
+         "label": "Lay it out",
+         "at": 0.8
+        },
+        {
+         "label": "Schedule",
+         "at": 1.05
+        }
+       ],
+       "popAt": 0,
+       "mode": "charcoal"
+      }
+     },
+     "status": "usable"
+    }
+   ]
+  },
+  {
+   "id": "skipped",
+   "narration": "And most people leave it out.",
+   "duration": 1.719,
+   "emphasis": {
+    "most": 1,
+    "out": 3
+   },
+   "tone": "charcoal",
+   "camera": {
+    "push": 0.05,
+    "kicks": [
+     {
+      "at": 0.757,
+      "amp": 0.3
+     },
+     {
+      "at": 1.223,
+      "amp": 0.9
+     }
+    ]
+   },
+   "sounds": [
+    {
+     "name": "whoosh_fast",
+     "at": -0.12,
+     "gain": -16
+    },
+    {
+     "name": "stamp",
+     "at": 1.223,
+     "gain": -14
+    }
+   ],
+   "candidates": [
+    {
+     "background": {
+      "piece": "scenes/step-rail",
+      "props": {
+       "title": "5 steps",
+       "steps": [
+        {
+         "label": "Three ideas",
+         "at": 0
+        },
+        {
+         "label": "Who it is for",
+         "at": 0
+        },
+        {
+         "label": "Outline",
+         "at": 0
+        },
+        {
+         "label": "Lay it out",
+         "at": 0
+        },
+        {
+         "label": "Schedule",
+         "at": 0
+        }
+       ],
+       "tagIndex": 3,
+       "tag": "SKIPPED",
+       "tagAt": 1.223,
+       "popAt": 0,
+       "mode": "charcoal"
+      }
+     },
+     "status": "usable"
+    }
+   ]
+  },
+  {
+   "id": "one",
+   "narration": "Step one. Open your notes,",
+   "duration": 1.957,
+   "emphasis": {
+    "one": 1,
+    "notes": 3
+   },
+   "tone": "charcoal",
+   "transition": {
+    "name": "punch_zoom",
+    "seconds": 0.2
+   },
+   "camera": {
+    "push": 0.05,
+    "kicks": [
+     {
+      "at": 0.501,
+      "amp": 0.3
+     },
+     {
+      "at": 1.294,
+      "amp": 0.9
+     }
+    ]
+   },
+   "sounds": [
+    {
+     "name": "whoosh_fast",
+     "at": -0.12,
+     "gain": -16
+    },
+    {
+     "name": "click",
+     "at": 1.038,
+     "gain": -15
+    },
+    {
+     "name": "pop_hi",
+     "at": 1.294,
+     "gain": -18
+    }
+   ],
+   "candidates": [
+    {
+     "background": {
+      "piece": "scenes/glow-icon",
+      "props": {
+       "icon": "✳",
+       "tile": [
+        "#ff9a3d",
+        "#f05a14"
+       ],
+       "glow": "rgba(255,122,26,.75)",
+       "label": "Notes",
+       "sub": "step one",
+       "popAt": 0,
+       "mode": "charcoal"
+      }
+     },
+     "status": "usable"
+    }
+   ]
+  },
+  {
+   "id": "chatgpt",
+   "narration": "or your calendar,",
+   "duration": 1.159,
+   "emphasis": {
+    "calendar": 3
+   },
+   "tone": "charcoal",
+   "camera": {
+    "push": 0.05,
+    "kicks": [
+     {
+      "at": 0.199,
+      "amp": 0.9
+     }
+    ]
+   },
+   "sounds": [
+    {
+     "name": "swish",
+     "at": 0.099,
+     "gain": -16
+    }
+   ],
+   "candidates": [
+    {
+     "background": {
+      "piece": "scenes/app-pair",
+      "props": {
+       "a": {
+        "icon": "✳",
+        "tile": [
+         "#ff9a3d",
+         "#f05a14"
+        ],
+        "label": "Notes"
+       },
+       "b": {
+        "icon": "icon:bolt",
+        "tile": [
+         "#34d399",
+         "#10a37f"
+        ],
+        "label": "Calendar"
+       },
+       "inAt": 0.099,
+       "mode": "charcoal"
+      }
+     },
+     "status": "usable"
+    }
+   ]
+  },
+  {
+   "id": "type",
+   "narration": "and write: three ideas for this week.",
+   "duration": 2.728,
+   "emphasis": {
+    "write": 1,
+    "three": 3
+   },
+   "tone": "charcoal",
+   "camera": {
+    "push": 0.05,
+    "kicks": [
+     {
+      "at": 0.617,
+      "amp": 0.9
+     }
+    ]
+   },
+   "sounds": [
+    {
+     "name": "whoosh_fast",
+     "at": -0.12,
+     "gain": -16
+    },
+    {
+     "name": "key_run",
+     "at": 0.517,
+     "gain": -16
+    },
+    {
+     "name": "click",
+     "at": 2.097,
+     "gain": -15
+    }
+   ],
+   "candidates": [
+    {
+     "background": {
+      "piece": "overlays/terminal",
+      "theme": "ui/claude",
+      "props": {
+       "command": "three ideas for this week",
+       "reply": "Writing three ideas…",
+       "launchAt": 0,
+       "typeAt": 0.312,
+       "typeFor": 1.2,
+       "sendAt": 2.097,
+       "dropAt": 99,
+       "y": 440
+      }
+     },
+     "status": "usable"
+    }
+   ]
+  },
+  {
+   "id": "install",
+   "narration": "Now the blank page is gone.",
+   "duration": 1.633,
+   "emphasis": {
+    "blank": 1,
+    "gone": 3
+   },
+   "tone": "light",
+   "transition": {
+    "name": "punch_zoom",
+    "seconds": 0.2
+   },
+   "camera": {
+    "push": 0.05,
+    "kicks": [
+     {
+      "at": 0.278,
+      "amp": 0.3
+     },
+     {
+      "at": 0.631,
+      "amp": 0.9
+     }
+    ]
+   },
+   "sounds": [
+    {
+     "name": "whoosh_fast",
+     "at": -0.12,
+     "gain": -16
+    },
+    {
+     "name": "ding",
+     "at": 0.278,
+     "gain": -19
+    },
+    {
+     "name": "ding",
+     "at": 0.631,
+     "gain": -19
+    },
+    {
+     "name": "ding",
+     "at": 1.291,
+     "gain": -19
+    }
+   ],
+   "candidates": [
+    {
+     "background": {
+      "piece": "scenes/check-rows",
+      "props": {
+       "title": "This week",
+       "sub": "ideas · draft",
+       "status": "running",
+       "settle": 0.25,
+       "badge": null,
+       "popAt": 0,
+       "rows": [
+        {
+         "icon": "bolt",
+         "label": "A how-to",
+         "chip": "READY",
+         "tone": "green",
+         "at": 0.278
+        },
+        {
+         "icon": "star",
+         "label": "A mistake",
+         "chip": "READY",
+         "tone": "green",
+         "at": 0.631
+        },
+        {
+         "icon": "doc",
+         "label": "A before and after",
+         "chip": "READY",
+         "tone": "green",
+         "at": 1.291
+        }
+       ],
+       "mode": "claude"
+      }
+     },
+     "status": "usable"
+    }
+   ]
+  },
+  {
+   "id": "two",
+   "narration": "Step two. Pick who it is for.",
+   "duration": 1.659,
+   "emphasis": {
+    "two": 1,
+    "pick": 2,
+    "for": 3
+   },
+   "tone": "charcoal",
+   "transition": {
+    "name": "punch_zoom",
+    "seconds": 0.2
+   },
+   "camera": {
+    "push": 0.05,
+    "kicks": [
+     {
+      "at": 0.188,
+      "amp": 0.3
+     },
+     {
+      "at": 0.732,
+      "amp": 0.55
+     },
+     {
+      "at": 1.359,
+      "amp": 0.9
+     }
+    ]
+   },
+   "sounds": [
+    {
+     "name": "whoosh_fast",
+     "at": -0.12,
+     "gain": -16
+    },
+    {
+     "name": "key_run",
+     "at": 0.732,
+     "gain": -18
+    },
+    {
+     "name": "pop",
+     "at": 1.359,
+     "gain": -16
+    }
+   ],
+   "candidates": [
+    {
+     "background": {
+      "piece": "overlays/prompt",
+      "theme": "ui/claude",
+      "props": {
+       "text": "Posts for people starting out",
+       "typeAt": 0.074,
+       "typeFor": 0.9,
+       "sendAt": 1.459,
+       "y": 820
+      }
+     },
+     "status": "usable"
+    }
+   ]
+  },
+  {
+   "id": "inputs",
+   "narration": "A beginner, a regular, or a customer",
+   "duration": 1.862,
+   "emphasis": {
+    "beginner": 1,
+    "regular": 1,
+    "customer": 3
+   },
+   "tone": "light",
+   "transition": {
+    "name": "punch_zoom",
+    "seconds": 0.2
+   },
+   "camera": {
+    "push": 0.05,
+    "kicks": [
+     {
+      "at": 0.205,
+      "amp": 0.3
+     },
+     {
+      "at": 0.682,
+      "amp": 0.3
+     },
+     {
+      "at": 1.268,
+      "amp": 0.9
+     }
+    ]
+   },
+   "sounds": [
+    {
+     "name": "whoosh_fast",
+     "at": -0.12,
+     "gain": -16
+    },
+    {
+     "name": "pop",
+     "at": 0.205,
+     "gain": -15
+    },
+    {
+     "name": "pop",
+     "at": 0.682,
+     "gain": -15
+    },
+    {
+     "name": "pop",
+     "at": 1.268,
+     "gain": -15
+    }
+   ],
+   "candidates": [
+    {
+     "background": {
+      "piece": "scenes/tile-pool",
+      "props": {
+       "title": "Who is it for",
+       "sub": "pick one",
+       "cols": 3,
+       "popAt": 0,
+       "tiles": [
+        {
+         "icon": "icon:star",
+         "label": "A beginner",
+         "at": 0.205
+        },
+        {
+         "icon": "icon:doc",
+         "label": "A regular",
+         "at": 0.682
+        },
+        {
+         "icon": "icon:user",
+         "label": "A customer",
+         "at": 1.268
+        }
+       ],
+       "mode": "claude"
+      }
+     },
+     "status": "usable"
+    }
+   ]
+  },
+  {
+   "id": "phone",
+   "narration": "asking you a real question.",
+   "duration": 1.364,
+   "emphasis": {
+    "asking": 1,
+    "question": 3
+   },
+   "tone": "light",
+   "camera": {
+    "push": 0.05,
+    "kicks": [
+     {
+      "at": 0.01,
+      "amp": 0.3
+     },
+     {
+      "at": 0.919,
+      "amp": 0.9
+     }
+    ]
+   },
+   "sounds": [
+    {
+     "name": "blip_up",
+     "at": 0.05,
+     "gain": -18
+    },
+    {
+     "name": "pop",
+     "at": 0.919,
+     "gain": -16
+    }
+   ],
+   "candidates": [
+    {
+     "background": {
+      "piece": "scenes/phone-talk",
+      "props": {
+       "chipText": "Answer that",
+       "chipAt": 0.919,
+       "popAt": 0,
+       "mode": "claude"
+      }
+     },
+     "status": "usable"
+    }
+   ]
+  },
+  {
+   "id": "three",
+   "narration": "Step three. Outline every post,",
+   "duration": 1.808,
+   "emphasis": {
+    "three": 1,
+    "outline": 2,
+    "every": 3
+   },
+   "tone": "charcoal",
+   "transition": {
+    "name": "punch_zoom",
+    "seconds": 0.2
+   },
+   "camera": {
+    "push": 0.05,
+    "kicks": [
+     {
+      "at": 0.279,
+      "amp": 0.3
+     },
+     {
+      "at": 0.776,
+      "amp": 0.55
+     },
+     {
+      "at": 1.207,
+      "amp": 0.9
+     }
+    ]
+   },
+   "sounds": [
+    {
+     "name": "whoosh_fast",
+     "at": -0.12,
+     "gain": -16
+    },
+    {
+     "name": "key_run",
+     "at": 0.776,
+     "gain": -20
+    },
+    {
+     "name": "tick",
+     "at": 1.026,
+     "gain": -18
+    },
+    {
+     "name": "tick",
+     "at": 1.276,
+     "gain": -18
+    },
+    {
+     "name": "tick",
+     "at": 1.526,
+     "gain": -18
+    }
+   ],
+   "candidates": [
+    {
+     "background": {
+      "piece": "overlays/worklog",
+      "theme": "ui/claude",
+      "props": {
+       "title": "Outlining the week...",
+       "label": "OUTLINE",
+       "doneAt": 1.735,
+       "done": "Ready",
+       "steps": [
+        {
+         "label": "Write the hooks",
+         "detail": "",
+         "at": 0.149
+        },
+        {
+         "label": "Pick the pictures",
+         "detail": "",
+         "at": 0.776
+        },
+        {
+         "label": "Write the captions",
+         "detail": "",
+         "at": 1.207
+        },
+        {
+         "label": "Add one ask",
+         "detail": "",
+         "at": 1.435
+        }
+       ]
+      }
+     },
+     "status": "usable"
+    }
+   ]
+  },
+  {
+   "id": "scenes",
+   "narration": "line by line,",
+   "duration": 0.848,
+   "emphasis": {
+    "line": 2
+   },
+   "tone": "light",
+   "camera": {
+    "push": 0.05,
+    "kicks": [
+     {
+      "at": 0.01,
+      "amp": 0.55
+     }
+    ]
+   },
+   "sounds": [
+    {
+     "name": "swish",
+     "at": 0.02,
+     "gain": -18
+    },
+    {
+     "name": "swish",
+     "at": 0.36,
+     "gain": -18
+    }
+   ],
+   "candidates": [
+    {
+     "background": {
+      "piece": "scenes/scene-deck",
+      "props": {
+       "cards": [
+        {
+         "label": "Hook",
+         "at": 0.02
+        },
+        {
+         "label": "Point 1",
+         "at": 0.19
+        },
+        {
+         "label": "Point 2",
+         "at": 0.36000000000000004
+        },
+        {
+         "label": "Ending",
+         "at": 0.53
+        }
+       ],
+       "popAt": 0,
+       "mode": "claude"
+      }
+     },
+     "status": "usable"
+    }
+   ]
+  },
+  {
+   "id": "extras",
+   "narration": "with a hook, a picture, a caption, and one ask.",
+   "duration": 2.695,
+   "emphasis": {
+    "hook": 1,
+    "picture": 1,
+    "caption": 1,
+    "ask": 3
+   },
+   "tone": "light",
+   "camera": {
+    "push": 0.05,
+    "kicks": [
+     {
+      "at": 0.215,
+      "amp": 0.3
+     },
+     {
+      "at": 0.911,
+      "amp": 0.3
+     },
+     {
+      "at": 1.486,
+      "amp": 0.3
+     },
+     {
+      "at": 2.175,
+      "amp": 0.9
+     }
+    ]
+   },
+   "sounds": [
+    {
+     "name": "whoosh_fast",
+     "at": -0.12,
+     "gain": -16
+    },
+    {
+     "name": "swish",
+     "at": 0.215,
+     "gain": -18
+    },
+    {
+     "name": "swish",
+     "at": 0.911,
+     "gain": -18
+    },
+    {
+     "name": "swish",
+     "at": 1.486,
+     "gain": -18
+    },
+    {
+     "name": "swish",
+     "at": 1.95,
+     "gain": -18
+    }
+   ],
+   "candidates": [
+    {
+     "background": {
+      "piece": "scenes/doc-burst",
+      "props": {
+       "source": "Your week",
+       "popAt": 0,
+       "items": [
+        {
+         "icon": "star",
+         "title": "Hook",
+         "sub": "first line",
+         "at": 0.215
+        },
+        {
+         "icon": "doc",
+         "title": "Caption",
+         "sub": "short lines",
+         "at": 0.911
+        },
+        {
+         "icon": "bolt",
+         "title": "Picture",
+         "sub": "one per post",
+         "at": 1.486
+        },
+        {
+         "icon": "send",
+         "title": "One ask",
+         "sub": "at the end",
+         "at": 1.95
+        }
+       ],
+       "mode": "claude"
+      }
+     },
+     "status": "usable"
+    }
+   ]
+  },
+  {
+   "id": "four",
+   "narration": "Step four. Lay out the week,",
+   "duration": 1.483,
+   "emphasis": {
+    "four": 1,
+    "week": 3
+   },
+   "tone": "light",
+   "transition": {
+    "name": "punch_zoom",
+    "seconds": 0.2
+   },
+   "camera": {
+    "push": 0.05,
+    "kicks": [
+     {
+      "at": 0.277,
+      "amp": 0.3
+     },
+     {
+      "at": 1.057,
+      "amp": 0.9
+     }
+    ]
+   },
+   "sounds": [
+    {
+     "name": "whoosh_fast",
+     "at": -0.12,
+     "gain": -16
+    },
+    {
+     "name": "click",
+     "at": 0.691,
+     "gain": -15
+    },
+    {
+     "name": "whoosh_fast",
+     "at": 1.057,
+     "gain": -18
+    }
+   ],
+   "candidates": [
+    {
+     "background": {
+      "piece": "scenes/screenshot",
+      "props": {
+       "src": "projects/faceless-ai-voice/assets/week-page.png",
+       "aspect": 0.8533333333333334,
+       "title": "Your week",
+       "height": 900,
+       "zoom": [
+        1,
+        1.15
+       ],
+       "from": [
+        0,
+        0
+       ],
+       "to": [
+        0,
+        0.2
+       ],
+       "moveFor": 1.4,
+       "chips": [
+        {
+         "text": "Your week",
+         "tone": "blue",
+         "at": 1.057
+        }
+       ],
+       "mode": "claude"
+      }
+     },
+     "status": "usable"
+    }
+   ]
+  },
+  {
+   "id": "play",
+   "narration": "read it through,",
+   "duration": 0.724,
+   "emphasis": {
+    "through": 3
+   },
+   "tone": "charcoal",
+   "camera": {
+    "push": 0.05,
+    "kicks": [
+     {
+      "at": 0.409,
+      "amp": 0.9
+     }
+    ]
+   },
+   "sounds": [
+    {
+     "name": "whoosh_fast",
+     "at": -0.12,
+     "gain": -16
+    },
+    {
+     "name": "click",
+     "at": 0.359,
+     "gain": -14
+    }
+   ],
+   "candidates": [
+    {
+     "background": {
+      "piece": "scenes/player-scrub",
+      "props": {
+       "title": "Read through",
+       "playAt": 0.359,
+       "total": 42,
+       "popAt": 0,
+       "mode": "charcoal"
+      }
+     },
+     "status": "usable"
+    }
+   ]
+  },
+  {
+   "id": "change",
+   "narration": "and move any post that repeats the one before.",
+   "duration": 2.411,
+   "emphasis": {
+    "move": 3,
+    "post": 1,
+    "repeats": 1
+   },
+   "tone": "light",
+   "camera": {
+    "push": 0.05,
+    "kicks": [
+     {
+      "at": 0.539,
+      "amp": 0.9
+     },
+     {
+      "at": 1.494,
+      "amp": 0.3
+     }
+    ]
+   },
+   "sounds": [
+    {
+     "name": "whoosh_fast",
+     "at": -0.12,
+     "gain": -16
+    },
+    {
+     "name": "click",
+     "at": 0.539,
+     "gain": -14
+    }
+   ],
+   "candidates": [
+    {
+     "background": {
+      "piece": "scenes/timeline-fix",
+      "props": {
+       "title": "Your week",
+       "index": 1,
+       "markAt": 0.539,
+       "popAt": 0,
+       "mode": "claude"
+      }
+     },
+     "status": "usable"
+    }
+   ]
+  },
+  {
+   "id": "fixes",
+   "narration": "That takes a minute.",
+   "duration": 1.233,
+   "emphasis": {
+    "takes": 2,
+    "minute": 3
+   },
+   "tone": "light",
+   "camera": {
+    "push": 0.05,
+    "kicks": [
+     {
+      "at": 0.169,
+      "amp": 0.55
+     },
+     {
+      "at": 0.832,
+      "amp": 0.9
+     }
+    ]
+   },
+   "sounds": [
+    {
+     "name": "whoosh_fast",
+     "at": -0.12,
+     "gain": -16
+    },
+    {
+     "name": "key_run",
+     "at": 0.169,
+     "gain": -19
+    },
+    {
+     "name": "ding",
+     "at": 0.832,
+     "gain": -14
+    }
+   ],
+   "candidates": [
+    {
+     "background": {
+      "piece": "scenes/timeline-fix",
+      "props": {
+       "title": "Your week",
+       "index": 1,
+       "markAt": -1,
+       "fixAt": 0.169,
+       "fixFor": 0.5,
+       "doneAt": 0.832,
+       "seconds": "3",
+       "popAt": -1,
+       "mode": "claude"
+      }
+     },
+     "status": "usable"
+    }
+   ]
+  },
+  {
+   "id": "five",
+   "narration": "Step five. Put it on the calendar.",
+   "duration": 2.015,
+   "emphasis": {
+    "five": 1,
+    "put": 2,
+    "calendar": 3
+   },
+   "tone": "light",
+   "transition": {
+    "name": "punch_zoom",
+    "seconds": 0.2
+   },
+   "camera": {
+    "push": 0.05,
+    "kicks": [
+     {
+      "at": 0.368,
+      "amp": 0.3
+     },
+     {
+      "at": 0.746,
+      "amp": 0.55
+     },
+     {
+      "at": 1.642,
+      "amp": 0.9
+     }
+    ]
+   },
+   "sounds": [
+    {
+     "name": "whoosh_fast",
+     "at": -0.12,
+     "gain": -16
+    },
+    {
+     "name": "pop_hi",
+     "at": 0.746,
+     "gain": -20
+    },
+    {
+     "name": "click",
+     "at": 1.642,
+     "gain": -14
+    }
+   ],
+   "candidates": [
+    {
+     "background": {
+      "piece": "scenes/submit-button",
+      "props": {
+       "title": "Your week",
+       "fields": [
+        "Monday",
+        "Wednesday",
+        "Friday",
+        "Caption"
+       ],
+       "button": "Schedule the week",
+       "done": "Scheduling…",
+       "lock": "Your call",
+       "ai": "Claude",
+       "you": "You",
+       "popAt": 0,
+       "fieldStep": 0.07,
+       "blockAt": 0.368,
+       "youAt": 1.642,
+       "mode": "claude"
+      }
+     },
+     "status": "usable"
+    }
+   ]
+  },
+  {
+   "id": "face",
+   "narration": "Check that each day has one clear job.",
+   "duration": 2.027,
+   "emphasis": {
+    "check": 1,
+    "day": 1,
+    "job": 3
+   },
+   "tone": "charcoal",
+   "transition": {
+    "name": "punch_zoom",
+    "seconds": 0.2
+   },
+   "camera": {
+    "push": 0.05,
+    "kicks": [
+     {
+      "at": 0.227,
+      "amp": 0.3
+     },
+     {
+      "at": 0.807,
+      "amp": 0.3
+     },
+     {
+      "at": 1.696,
+      "amp": 0.9
+     }
+    ]
+   },
+   "sounds": [
+    {
+     "name": "whoosh_fast",
+     "at": -0.12,
+     "gain": -16
+    },
+    {
+     "name": "blip_up",
+     "at": 0.227,
+     "gain": -17
+    },
+    {
+     "name": "swish",
+     "at": 1.596,
+     "gain": -16
+    }
+   ],
+   "candidates": [
+    {
+     "background": {
+      "piece": "scenes/face-scan",
+      "props": {
+       "caption": "ONE JOB",
+       "scanAt": 0.227,
+       "moveAt": 1.596,
+       "rows": [
+        {
+         "label": "Day has a post",
+         "at": 0.807
+        },
+        {
+         "label": "Post has a job",
+         "at": 1.696
+        }
+       ],
+       "popAt": 0,
+       "mode": "charcoal"
+      }
+     },
+     "status": "usable"
+    }
+   ]
+  },
+  {
+   "id": "note",
+   "narration": "And when a better idea comes, write it down.",
+   "duration": 2.3,
+   "emphasis": {
+    "better": 2,
+    "down": 3
+   },
+   "tone": "charcoal",
+   "transition": {
+    "name": "punch_zoom",
+    "seconds": 0.2
+   },
+   "camera": {
+    "push": 0.05,
+    "kicks": [
+     {
+      "at": 1.039,
+      "amp": 0.55
+     },
+     {
+      "at": 1.968,
+      "amp": 0.9
+     }
+    ]
+   },
+   "sounds": [
+    {
+     "name": "whoosh_fast",
+     "at": -0.12,
+     "gain": -16
+    },
+    {
+     "name": "key_run",
+     "at": 0.579,
+     "gain": -18
+    },
+    {
+     "name": "pop_hi",
+     "at": 1.039,
+     "gain": -20
+    },
+    {
+     "name": "whoosh",
+     "at": 2.168,
+     "gain": -17
+    },
+    {
+     "name": "ding",
+     "at": 2.768,
+     "gain": -17
+    }
+   ],
+   "candidates": [
+    {
+     "background": {
+      "piece": "scenes/note-fly",
+      "props": {
+       "text": "film the behind the scenes",
+       "typeAt": 0.579,
+       "typeFor": 0.8,
+       "sendAt": 2.018,
+       "target": "Friday",
+       "done": "Updated",
+       "popAt": 0,
+       "mode": "charcoal"
+      }
+     },
+     "status": "usable"
+    }
+   ]
+  },
+  {
+   "id": "director",
+   "narration": "You have a plan now.",
+   "duration": 1.179,
+   "emphasis": {
+    "plan": 3,
+    "now": 1
+   },
+   "tone": "charcoal",
+   "transition": {
+    "name": "punch_zoom",
+    "seconds": 0.2
+   },
+   "camera": {
+    "push": 0.05,
+    "kicks": [
+     {
+      "at": 0.582,
+      "amp": 0.9
+     }
+    ]
+   },
+   "sounds": [
+    {
+     "name": "whoosh_fast",
+     "at": -0.12,
+     "gain": -16
+    },
+    {
+     "name": "punch",
+     "at": 0.582,
+     "gain": -14
+    }
+   ],
+   "candidates": [
+    {
+     "background": {
+      "piece": "scenes/clapper",
+      "props": {
+       "role": "PLANNER",
+       "name": "YOU",
+       "scene": "WEEK 1",
+       "snapAt": 0.582,
+       "popAt": 0,
+       "mode": "charcoal"
+      }
+     },
+     "status": "usable"
+    }
+   ]
+  },
+  {
+   "id": "editor",
+   "narration": "Not a guess.",
+   "duration": 0.798,
+   "emphasis": {
+    "not": 1,
+    "guess": 3
+   },
+   "tone": "charcoal",
+   "camera": {
+    "push": 0.05,
+    "kicks": [
+     {
+      "at": 0.01,
+      "amp": 0.3
+     },
+     {
+      "at": 0.416,
+      "amp": 0.9
+     }
+    ]
+   },
+   "sounds": [
+    {
+     "name": "whoosh_fast",
+     "at": -0.12,
+     "gain": -16
+    },
+    {
+     "name": "glitch",
+     "at": 0.366,
+     "gain": -16
+    },
+    {
+     "name": "thump",
+     "at": 0.866,
+     "gain": -16
+    }
+   ],
+   "candidates": [
+    {
+     "background": {
+      "piece": "scenes/timeline-kill",
+      "props": {
+       "title": "Guesswork",
+       "killAt": 0.366,
+       "popAt": 0,
+       "mode": "charcoal"
+      }
+     },
+     "status": "usable"
+    }
+   ]
+  },
+  {
+   "id": "cta",
+   "narration": "Comment WEEK, and I will send the checklist!",
+   "duration": 3.294,
+   "emphasis": {
+    "week": 3,
+    "checklist": 1
+   },
+   "tone": "charcoal",
+   "transition": {
+    "name": "punch_zoom",
+    "seconds": 0.2
+   },
+   "camera": {
+    "push": 0.05,
+    "kicks": [
+     {
+      "at": 0.453,
+      "amp": 0.9
+     },
+     {
+      "at": 1.594,
+      "amp": 0.3
+     }
+    ]
+   },
+   "sounds": [
+    {
+     "name": "key_run",
+     "at": 0.01,
+     "gain": -20
+    },
+    {
+     "name": "thump",
+     "at": 0.453,
+     "gain": -15
+    },
+    {
+     "name": "whoosh_fast",
+     "at": 0.77,
+     "gain": -17
+    },
+    {
+     "name": "ding",
+     "at": 1.185,
+     "gain": -15
+    }
+   ],
+   "candidates": [
+    {
+     "background": {
+      "piece": "scenes/comment-cta",
+      "props": {
+       "word": "WEEK",
+       "popAt": 0,
+       "typeAt": 0.01,
+       "sendAt": 0.77,
+       "replyAt": 1.185,
+       "mode": "charcoal"
+      }
+     },
+     "status": "usable"
+    }
+   ]
+  }
+ ]
+}

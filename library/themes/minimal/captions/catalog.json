@@ -1,0 +1,80 @@
+{
+ "id": "captions",
+ "title": "Captions",
+ "summary": "Nine caption styles in the Launch Day look, rounded like its chips and flat, with one electric blue as the only accent: the line at the top, a blue chip under the spoken word, a white pill, a growing underline, a chat bubble, a search bar, a serif quote, one word on a card and a marker on key words.",
+ "usage": "In a storyboard: {\"captions\": \"top-line\", \"captionPlacement\": \"fixed\"} (top-line, search-bar and serif-quote sit at the top; the rest low). Per shot: \"emphasis\": {\"word\": 1|2|3}: top-line draws bold, a Redaction serif and a blue highlight; marker and word-card put key words on blue; serif-quote sets them bold. \"tone\": \"dark\" on dark pictures turns ink type white (top-line, blue-chip, underline, serif-quote, marker); without it they are ink for the paper stage. Styles: library/themes/minimal/captions/styles.js.",
+ "groups": [
+  "Word highlight",
+  "Build-up",
+  "One word"
+ ],
+ "items": [
+  {
+   "id": "top-line",
+   "name": "Top line",
+   "group": "Build-up",
+   "piece": "captions/top-line",
+   "description": "One line at the top, word by word; emphasis levels bold / Redaction serif / white on a blue highlight; ink on paper, white on dark shots."
+  },
+  {
+   "id": "blue-chip",
+   "name": "Blue chip",
+   "group": "Word highlight",
+   "piece": "captions/blue-chip",
+   "description": "The spoken word jumps onto a solid blue rounded chip."
+  },
+  {
+   "id": "pill",
+   "name": "White pill",
+   "group": "Word highlight",
+   "piece": "captions/pill",
+   "description": "Ink words on a fully rounded white pill; the spoken word blue.",
+   "backed": true
+  },
+  {
+   "id": "underline",
+   "name": "Underline",
+   "group": "Word highlight",
+   "piece": "captions/underline",
+   "description": "A thick rounded blue line grows under each spoken word."
+  },
+  {
+   "id": "marker",
+   "name": "Key marker",
+   "group": "Word highlight",
+   "piece": "captions/marker",
+   "description": "Bold words build up; only key words get a blue marker behind them."
+  },
+  {
+   "id": "chat-bubble",
+   "name": "Chat bubble",
+   "group": "Build-up",
+   "piece": "captions/chat-bubble",
+   "description": "A white message bubble fills word by word, with blue typing dots.",
+   "backed": true
+  },
+  {
+   "id": "search-bar",
+   "name": "Search bar",
+   "group": "Build-up",
+   "piece": "captions/search-bar",
+   "description": "Typed into a white rounded search bar at the top, behind a blue search button.",
+   "backed": true
+  },
+  {
+   "id": "serif-quote",
+   "name": "Serif quote",
+   "group": "Build-up",
+   "piece": "captions/serif-quote",
+   "description": "A condensed serif quotation at the top behind a round blue quote mark."
+  },
+  {
+   "id": "word-card",
+   "name": "Word card",
+   "group": "One word",
+   "piece": "captions/word-card",
+   "description": "One word at a time on a rounded white card; key words on a blue card.",
+   "backed": true
+  }
+ ]
+}

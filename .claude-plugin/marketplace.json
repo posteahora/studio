@@ -1,0 +1,17 @@
+{
+  "name": "posteahora-studio",
+  "owner": {
+    "name": "PosteAhora",
+    "url": "https://posteahora.com"
+  },
+  "plugins": [
+    {
+      "name": "posteahora-studio",
+      "source": "./",
+      "description": "PosteAhora Studio: videos made on your computer, plus skills for writing, grading, repurposing and scheduling posts."
+    }
+  ],
+  "metadata": {
+    "description": "PosteAhora Studio: skills for making short vertical videos with a coding agent."
+  }
+}

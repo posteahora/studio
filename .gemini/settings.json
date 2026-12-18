@@ -1,0 +1,7 @@
+{
+  "mcpServers": {
+    "posteahora-studio": {
+      "httpUrl": "http://localhost:3302/mcp"
+    }
+  }
+}
