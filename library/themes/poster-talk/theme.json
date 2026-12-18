@@ -1,0 +1,56 @@
+{
+ "id": "poster-talk",
+ "title": "Poster Talk",
+ "summary": "A talking-head look where the graphics live in the speaker's room. Huge condensed capitals in one hot red stand behind the head, a thin stretched magazine masthead turns a shot into a cover, posters circle the speaker in 3D and a stack of frames rushes in behind; grey message bubbles and a chain of rounded orange tiles sit beside the face; screens and logos cut away to a deep blue-black field with film grain. Captions are small white serif words with the key word slammed in as a red capital. Cuts are camera-like: whip pans, zoom blur, a warm light leak, an RGB split. Flat: no shadows or glows on type; depth comes from the person cutting through it.",
+ "categories": [
+  "scenes",
+  "transitions",
+  "fonts",
+  "captions",
+  "voiceover"
+ ],
+ "pieceFonts": [
+  "900 20px \"Sofia Sans Extra Condensed\"",
+  "800 20px \"Sofia Sans Extra Condensed\"",
+  "400 20px \"Playfair Display\"",
+  "400 20px \"Old Standard TT\"",
+  "400 20px \"Old Standard TT Italic\"",
+  "500 20px \"Inter Tight\"",
+  "600 20px \"Inter Tight\""
+ ],
+ "fonts": {
+  "head": "Sofia Sans Extra Condensed",
+  "masthead": "Playfair Display",
+  "serif": "Old Standard TT",
+  "italic": "Old Standard TT Italic",
+  "body": "Inter Tight"
+ },
+ "look": {
+  "surface": "#0e0f12",
+  "ink": "#ffffff",
+  "dim": "#b8b8bd",
+  "line": "#2a2c33",
+  "accent": "#f4231b",
+  "accent2": "#ea6a3c",
+  "head": "Sofia Sans Extra Condensed",
+  "headWeight": 900,
+  "body": "Inter Tight",
+  "mono": "Inter Tight",
+  "card": "flat",
+  "radius": 24
+ },
+ "colors": {
+  "paper": "#f4f1ea",
+  "ink": "#0e0f12",
+  "white": "#ffffff",
+  "red": "#f4231b",
+  "orange": "#ea6a3c",
+  "yellow": "#ffc928",
+  "night": "#0b0f18"
+ },
+ "frame": {
+  "background": "#0e0f12",
+  "headingFont": "Sofia Sans Extra Condensed",
+  "headingColor": "#f4231b"
+ }
+}
