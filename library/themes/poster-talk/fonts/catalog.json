@@ -1,0 +1,14 @@
+{
+  "id": "fonts",
+  "title": "Fonts",
+  "summary": "Sofia Sans Extra Condensed at its heaviest for the poster capitals, Playfair Display for the thin magazine masthead, Old Standard TT for the small serif captions and notes, Inter Tight for interface bits (bubbles, labels). All bundled locally with open licences, all with Cyrillic.",
+  "usage": "Kit names: F.cond = \"Sofia Sans Extra Condensed\" (900, capitals), F.mag = \"Playfair Display\" (400, the masthead), F.serif = \"Old Standard TT\" (captions), F.italic = \"Old Standard TT Italic\" (notes, key words), F.ui = \"Inter Tight\" (500-600, bubbles and labels).",
+  "groups": ["Display", "Serif", "Sans"],
+  "items": [
+    {"id": "sofia-sans-extra-condensed", "family": "Sofia Sans Extra Condensed", "file": "files/SofiaSansExtraCondensed-Variable.ttf", "group": "Display", "weights": [100, 900], "note": "Poster capitals behind the speaker, the slam word in the captions.", "license": "OFL-1.1"},
+    {"id": "playfair-display", "family": "Playfair Display", "file": "files/PlayfairDisplay-Variable.ttf", "group": "Display", "weights": [400, 900], "note": "The magazine masthead, set thin and stretched tall.", "license": "OFL-1.1"},
+    {"id": "old-standard-tt", "family": "Old Standard TT", "file": "files/OldStandardTT-Regular.ttf", "group": "Serif", "weights": [400], "note": "Small captions and notes.", "license": "OFL-1.1"},
+    {"id": "old-standard-tt-italic", "family": "Old Standard TT Italic", "file": "files/OldStandardTT-Italic.ttf", "group": "Serif", "weights": [400], "note": "Italic notes and key words.", "license": "OFL-1.1"},
+    {"id": "inter-tight", "family": "Inter Tight", "file": "files/InterTight-Variable.ttf", "group": "Sans", "weights": [100, 900], "note": "Message bubbles, labels, the orange plate.", "license": "OFL-1.1"}
+  ]
+}
