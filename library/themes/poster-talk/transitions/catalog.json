@@ -1,0 +1,13 @@
+{
+  "id": "transitions",
+  "title": "Transitions",
+  "summary": "Fast, camera-like cuts: a whip pan, a hard zoom blur, a warm light leak and an RGB split. Keep them 0.25-0.45 s; use one where the shot changes (a cutaway starts or ends, the speaker moves to a new framing).",
+  "usage": "In a footage storyboard: {\"at\": 4.2, \"name\": \"whip_pan\", \"seconds\": 0.35}. Shaders: transitions/theme_transitions.py.",
+  "groups": ["Camera", "Light", "Digital"],
+  "items": [
+    {"id": "whip_pan", "name": "whip pan", "group": "Camera", "description": "The camera whips sideways, both shots smeared along the move."},
+    {"id": "zoom_blur", "name": "zoom blur", "group": "Camera", "description": "A hard push into the centre that streaks outwards; the next shot lands out of the streaks."},
+    {"id": "light_leak", "name": "light leak", "group": "Light", "description": "A warm orange and gold leak washes across while the shots cross under it."},
+    {"id": "rgb_split", "name": "RGB split", "group": "Digital", "description": "Rows tear sideways, the colour channels split, the next shot shows through block by block."}
+  ]
+}

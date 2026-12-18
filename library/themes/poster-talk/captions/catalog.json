@@ -1,0 +1,12 @@
+{
+  "id": "captions",
+  "title": "Captions",
+  "summary": "Quiet small serif captions with loud key words: the default sets a word with emphasis as a huge red condensed capital on its own line. Also a plain small serif and a rounded orange plate.",
+  "usage": "In a storyboard: {\"captions\": \"serif-slam\"}. \"emphasis\": {\"<word index>\": 1} makes that word the slam. Over pale backgrounds (a white shirt, a light wall) give the phrase tone \"light\" in captionTrack and the serif turns ink. Styles: library/themes/poster-talk/captions/styles.js.",
+  "groups": ["Serif", "Plate"],
+  "items": [
+    {"id": "serif-slam", "name": "Serif and slam", "group": "Serif", "piece": "captions/serif-slam", "description": "Small serif words, key words slam in as huge red capitals.", "inkOnLight": true},
+    {"id": "serif-small", "name": "Small serif", "group": "Serif", "piece": "captions/serif-small", "description": "Small serif words only; key words in italic.", "inkOnLight": true},
+    {"id": "orange-plate", "name": "Orange plate", "group": "Plate", "piece": "captions/orange-plate", "description": "The phrase on a rounded orange plate; key words in italic serif with a wavy underline.", "backed": true}
+  ]
+}
