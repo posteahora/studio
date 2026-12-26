@@ -262,7 +262,7 @@ function captionProblems(project, storyboard) {
   const used = [storyboard.captions, ...objectsOf(storyboard.captionTrack).filter(c => !c.theme).map(c => c.style)].filter(Boolean);
   // inkOnLight: a style that draws dark ink over a bright picture by itself (it reads the picture's tone) is fine too.
   const ok = i => i.backed || i.inkOnLight;
-  const backed = styles.filter(ok).map(i => i.id);
+  const quality = readQuality(join(root, 'library')), backed = styles.filter(i => ok(i) && statusOf(quality, qualityName('captions', i), storyboard.theme ?? DEFAULT_THEME) !== 'hidden').map(i => i.id);
   const weak = [...new Set(used)].filter(id => styles.some(i => i.id === id && !ok(i)));
   return weak.length && backed.length ? [`captions "${weak.join('", "')}": plain letters with no box, and the picture behind the captions is ${bandText(band)}, so they would be hard to read. Use a style with its own box or outline: ${backed.join(', ')}.`] : [];
 }

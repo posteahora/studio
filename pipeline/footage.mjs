@@ -15,6 +15,7 @@ import {effectsPython} from './tools.mjs';
 import {DEFAULT_THEME} from './timeline.js';
 import {transcribe} from './cut.mjs';
 import {checkMedia} from './inputs.mjs';
+import {qualityName, readQuality, statusOf} from './quality.mjs';
 import {captionBand, needsBacking} from './caption-band.mjs';
 
 try {
@@ -47,7 +48,8 @@ try {
     // A neutral starting point that exists in every theme: its first caption style and two text effects.
     const themeDir = join(root, 'library', themePath(theme));
     if (!existsSync(themeDir)) throw Error(`No such theme "${theme}".`);
-    const styles = JSON.parse(readFileSync(join(themeDir, 'captions/catalog.json'), 'utf8')).items;
+    const styles = JSON.parse(readFileSync(join(themeDir, 'captions/catalog.json'), 'utf8')).items
+      .filter(i => statusOf(readQuality(join(root, 'library')), qualityName('captions', i), theme) !== 'hidden');
     const captions = (needsBacking(faces.captionBand) && styles.find(i => i.backed) || styles[0]).id;      // bright or busy behind the captions: start on a style with its own box or outline
     const hasText = existsSync(join(themeDir, 'text/catalog.json'));
     writeFileSync(file, JSON.stringify({

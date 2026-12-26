@@ -343,7 +343,7 @@ function captionProblems(input: CheckInput, ctx: Context): string[] {
     return [];
   }
   const used: string[] = [storyboard.captions, ...objectsOf(storyboard.captionTrack).filter((c) => !c.theme).map((c) => c.style)].filter(Boolean);
-  const backed = styles.filter((style) => style.backed).map((style) => style.id);
+  const backed = styles.filter((style) => style.backed && !isHidden('captionTrack', { style: style.id }, ctx.theme(), input.shared)).map((style) => style.id);
   const weak = [...new Set(used)].filter((id) => styles.some((style) => style.id === id && !style.backed));
   return weak.length && backed.length
     ? [`captions "${weak.join('", "')}": plain letters with no box, and the picture behind the captions is ${why}, so they would be hard to read. Use a style with its own box or outline: ${backed.join(', ')}.`]

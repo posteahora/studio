@@ -213,7 +213,7 @@ describe('a theme’s own caption styles', () => {
     };
 
     // Until there is a file, the parent's.
-    expect(await problemsWith('before', { captions: 'marker-slip' })).toEqual(['Unknown caption style "marker-slip". Options: top-line, blue-chip, pill, underline, marker, chat-bubble, search-bar, serif-quote, word-card.']);
+    expect(await problemsWith('before', { captions: 'marker-slip' })).toEqual(['Unknown caption style "marker-slip". Options: top-line, blue-chip, pill, marker, chat-bubble, serif-quote, word-card, underline, search-bar.']);
 
     const own = `const boxed = (id, name) => ({id, name, font: 'Caveat', backed: true, css: '', render: () => ''});
       export const styles = [{id: 'marker-slip', name: 'Marker slip', font: 'Caveat', css: '', render: () => ''}, boxed('marker-box', 'Marker box')];`;
@@ -243,7 +243,7 @@ describe('a theme’s own caption styles', () => {
     // Taken away, the theme is back to its parent's.
     const files = await h.api.library.listThemeFiles({ params });
     await h.api.library.deleteThemeFile({ params: { ...params, id: files.ok ? files.data.files[0]!.id : '' } });
-    expect(await problemsWith('after', { captions: 'marker-slip' })).toEqual(['Unknown caption style "marker-slip". Options: top-line, blue-chip, pill, underline, marker, chat-bubble, search-bar, serif-quote, word-card.']);
+    expect(await problemsWith('after', { captions: 'marker-slip' })).toEqual(['Unknown caption style "marker-slip". Options: top-line, blue-chip, pill, marker, chat-bubble, serif-quote, word-card, underline, search-bar.']);
     await h.close();
   });
 
@@ -298,7 +298,7 @@ describe('a theme’s own caption styles', () => {
     const theme = await h.db.selectFrom('themes').select('id').where('slug', '=', 'my-brand').executeTakeFirstOrThrow();
     await h.db.insertInto('theme_files').values({ theme_id: theme.id, owner_id: USER_A, kind: 'captions', category: 'captions', item_id: 'styles', name: 'Captions', meta: JSON.stringify({ items: [{ id: 'mine' }] }), file_name: 'styles.js', storage_key: 'old', status: 'ready' }).execute();
     const captions = await h.api.library.listItems({ params: { slug: 'my-brand', category: 'captions' }, query: {} });
-    expect(captions.ok && captions.data.items.map((item) => item.id)).toEqual(['top-line', 'blue-chip', 'pill', 'underline', 'marker', 'chat-bubble', 'search-bar', 'serif-quote', 'word-card']);
+    expect(captions.ok && captions.data.items.map((item) => item.id)).toEqual(['top-line', 'blue-chip', 'pill', 'marker', 'chat-bubble', 'serif-quote', 'word-card']);
     // The kit runs only in the browser that draws the pieces.
     expect(await h.api.library.saveThemeCode({ params, body: { kind: 'kit', itemId: 'kit', name: 'Kit', code: 'export const C = {ink: "#111"};' } })).toMatchObject({ ok: true });
     await h.close();
