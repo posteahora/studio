@@ -37,7 +37,8 @@ export function route<R extends RouteSpec>(
       response: { 200: spec.response },
       ...(spec.auth === 'public' ? {} : { security: [{ bearer: [] }] }),
     },
-    preValidation: spec.auth === 'user' ? app.authenticate : spec.auth === 'session' ? app.requireSession : undefined,
+    // Before the body is read, so a caller who is refused cannot make the server parse one.
+    onRequest: spec.auth === 'user' ? app.authenticate : spec.auth === 'session' ? app.requireSession : app.countRequest,
     handler: async (request) => {
       if (spec.auth !== 'public' && !request.user) throw unauthorized();
       return handler({

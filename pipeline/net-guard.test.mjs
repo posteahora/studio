@@ -6,7 +6,7 @@ import {test} from 'node:test';
 import {guardBrowser, guardPage, isPrivateAddress, refusal} from './net-guard.mjs';
 
 test('addresses on this computer, the local network, link-local and metadata are private', () => {
-  for (const ip of ['127.0.0.1', '127.8.9.10', '0.0.0.0', '10.1.2.3', '172.16.0.1', '172.31.255.255', '192.168.1.1', '169.254.169.254', '100.64.0.1', '224.0.0.1',
+  for (const ip of ['127.0.0.1', '127.8.9.10', '0.0.0.0', '10.1.2.3', '172.16.0.1', '172.31.255.255', '192.168.1.1', '169.254.169.254', '100.64.0.1', '224.0.0.1', '168.63.129.16', '192.0.2.1', '203.0.113.9',
     '::1', '::', 'fd00::1', 'fc12::3', 'fe80::1', '::ffff:127.0.0.1', '::ffff:192.168.0.10', '::ffff:7f00:1', '::ffff:a9fe:a9fe', '0:0:0:0:0:ffff:c0a8:1', '::7f00:1',
     '64:ff9b::7f00:1', '2002:7f00:1::', 'fec0::1', 'fe80::1%en0', 'not-an-ip']) {
     assert.equal(isPrivateAddress(ip), true, ip);

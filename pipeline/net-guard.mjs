@@ -11,7 +11,9 @@ import {BlockList, connect, isIP} from 'node:net';
 
 const privateV4 = new BlockList(), publicV6 = new BlockList(), tunnelV6 = new BlockList();
 for (const [base, bits] of [['0.0.0.0', 8], ['10.0.0.0', 8], ['100.64.0.0', 10], ['127.0.0.0', 8], ['169.254.0.0', 16], ['172.16.0.0', 12],
-  ['192.0.0.0', 24], ['192.168.0.0', 16], ['198.18.0.0', 15], ['224.0.0.0', 4], ['240.0.0.0', 4]]) privateV4.addSubnet(base, bits, 'ipv4');
+  ['192.0.0.0', 24], ['192.168.0.0', 16], ['198.18.0.0', 15], ['224.0.0.0', 4], ['240.0.0.0', 4],
+  ['168.63.129.16', 32],      // Azure's own service, reached from inside a machine there
+  ['192.0.2.0', 24], ['198.51.100.0', 24], ['203.0.113.0', 24], ['192.88.99.0', 24]]) privateV4.addSubnet(base, bits, 'ipv4');
 publicV6.addSubnet('2000::', 3, 'ipv6');      // the only range the public internet uses
 for (const [base, bits] of [['2001::', 32], ['2001:db8::', 32], ['2002::', 16]]) tunnelV6.addSubnet(base, bits, 'ipv6');      // carries an IPv4 address inside, or is for examples
 

@@ -1,5 +1,6 @@
 import { bearerToken, type TokenVerifier } from '@contentskills/shared';
-import type { FastifyRequest } from 'fastify';
+import { createHash } from 'node:crypto';
+import type { FastifyInstance, FastifyReply, FastifyRequest, onRequestAsyncHookHandler } from 'fastify';
 import fp from 'fastify-plugin';
 import { ClientError, unauthorized } from '../lib/errors';
 import { API_KEY_PREFIX, type ApiKeyService } from '../services/api-key.service';
@@ -18,8 +19,12 @@ export interface AuthUser {
 
 declare module 'fastify' {
   interface FastifyInstance {
-    authenticate: (request: FastifyRequest) => Promise<void>;
-    requireSession: (request: FastifyRequest) => Promise<void>;
+    authenticate: (request: FastifyRequest, reply: FastifyReply) => Promise<void>;
+    requireSession: (request: FastifyRequest, reply: FastifyReply) => Promise<void>;
+    /** Counts a request against its caller's limit, and refuses it with 429 once that is used up. */
+    countRequest: onRequestAsyncHookHandler;
+    /** Counts the API keys an address sent that turned out not to exist. */
+    wrongKeys: ReturnType<FastifyInstance['createRateLimit']>;
   }
   interface FastifyRequest {
     user: AuthUser | undefined;
@@ -30,12 +35,34 @@ declare module 'fastify' {
 export const authPlugin = fp<{ verifier: TokenVerifier; apiKeys: ApiKeyService }>(async (app, { verifier, apiKeys }) => {
   app.decorateRequest('user', undefined);
 
-  const authenticate = async (request: FastifyRequest) => {
+  // Keys that worked lately, by hash, so that they still get through when somebody else at their address (the MCP
+  // server's, say) has used up its guesses. Only that: every request still looks its key up.
+  const worked = new Set<string>();
+
+  /** Looks a key up, unless its address has sent too many wrong ones. Counted before the lookup and given back unless the key was wrong. */
+  const lookUp = async (request: FastifyRequest, key: string) => {
+    const hash = createHash('sha256').update(key).digest('hex');
+    const guesses = await app.wrongKeys(request);
+    if (!guesses.isAllowed && guesses.isExceeded && !worked.has(hash)) throw new ClientError(429, 'rate_limited', 'Too many requests. Try again shortly.');
+    let wrong = false;
+    try {
+      const owner = await apiKeys.authenticate(key);
+      wrong = !owner;
+      worked.delete(hash);
+      if (owner) worked.add(hash);
+      if (worked.size > 10_000) worked.delete(worked.values().next().value!);
+      return owner;
+    } finally {
+      if (!wrong) await app.wrongKeys(request, { refund: true });
+    }
+  };
+
+  const identify = async (request: FastifyRequest) => {
     const token = bearerToken(request.headers.authorization);
     if (!token) throw unauthorized();
 
     if (token.startsWith(API_KEY_PREFIX)) {
-      const owner = await apiKeys.authenticate(token);
+      const owner = await lookUp(request, token);
       if (!owner) throw unauthorized('That API key is not valid. It may have been revoked.');
       request.user = { ...owner, via: 'api_key' };
     } else {
@@ -50,9 +77,18 @@ export const authPlugin = fp<{ verifier: TokenVerifier; apiKeys: ApiKeyService }
     request.log = request.log.child({ userId: request.user.userId, via: request.user.via });
   };
 
+  const authenticate = async (request: FastifyRequest, reply: FastifyReply) => {
+    try {
+      await identify(request);
+    } finally {
+      // Refused callers are counted too, by address; past the limit they get 429 in place of 401.
+      await app.countRequest(request, reply);
+    }
+  };
+
   app.decorate('authenticate', authenticate);
-  app.decorate('requireSession', async (request: FastifyRequest) => {
-    await authenticate(request);
+  app.decorate('requireSession', async (request: FastifyRequest, reply: FastifyReply) => {
+    await authenticate(request, reply);
     if (request.user?.via !== 'session') {
       throw new ClientError(403, 'session_required', 'Only the account owner can do this, signed in to the web app.');
     }
