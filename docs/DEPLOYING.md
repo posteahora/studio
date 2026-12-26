@@ -45,7 +45,7 @@ key.
    ```
 
    It starts Supabase if it is down and Redis (your own `redis-server` if you have one, otherwise a small Docker
-   container), then the API on 4000, the MCP server on 4100, the preview on 4200, the web app on 3000 and one render
+   container), then the API on 3301, the MCP server on 3302, the preview on 3303, the web app on 3000 and one render
    worker.
 4. Open `http://localhost:3000` and create an account. Connect an agent to `http://localhost:3302/mcp`: it opens the
    browser for you to sign in and allow it.
@@ -62,9 +62,9 @@ key.
 | Service | Package | What it does | Port |
 | --- | --- | --- | --- |
 | Web app | `packages/web` | Where people review, approve and manage their videos (Next.js) | 3000 |
-| API | `packages/api` | Everything the web app and the MCP server ask for goes through it | 4000 |
-| MCP server | `packages/mcp-server` | What a person's agent connects to; calls the API as that person | 4100 |
-| Preview | `packages/preview` | Plays a storyboard live. On an address of its own, because it runs pieces that users' agents wrote | 4200 |
+| API | `packages/api` | Everything the web app and the MCP server ask for goes through it | 3301 |
+| MCP server | `packages/mcp-server` | What a person's agent connects to; calls the API as that person | 3302 |
+| Preview | `packages/preview` | Plays a storyboard live. On an address of its own, because it runs pieces that users' agents wrote | 3303 |
 | Render worker | `packages/worker-render` | Takes jobs from the queue and runs the pipeline that makes the video | none |
 
 Outside them: a Supabase project (accounts, Postgres, file storage) and a Redis (the queue).
