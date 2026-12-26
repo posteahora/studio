@@ -11,18 +11,20 @@ import { meQuery } from '@/lib/queries/me';
 import { Profile } from './profile';
 import { MusicBeds } from './music-beds';
 import { env } from '@/lib/env';
+import { useT } from '@/lib/i18n';
 
 const keysQuery = queryOptions({
   queryKey: ['api-keys'],
   queryFn: async () => (await unwrap(api.apiKeys.list())).keys,
 });
 
-function Copy({ value, label = 'Copy' }: { value: string; label?: string }) {
+function Copy({ value, label }: { value: string; label?: string }) {
+  const t = useT();
   return (
     <CopyButton value={value}>
       {({ copied, copy }) => (
         <Button size="compact-sm" variant="default" onClick={copy}>
-          {copied ? 'Copied' : label}
+          {copied ? t('Copied') : (label ?? t('Copy'))}
         </Button>
       )}
     </CopyButton>
@@ -30,6 +32,7 @@ function Copy({ value, label = 'Copy' }: { value: string; label?: string }) {
 }
 
 function Account() {
+  const t = useT();
   const queryClient = useQueryClient();
   const me = useQuery(meQuery);
   const [name, setName] = useState('');
@@ -40,12 +43,12 @@ function Account() {
     mutationFn: (displayName: string | null) => unwrap(api.me.update({ body: { displayName } })),
     onSuccess: (user) => {
       queryClient.setQueryData(meQuery.queryKey, user);
-      notifications.show({ message: 'Saved.' });
+      notifications.show({ message: t('Saved.') });
     },
     onError: (error) => notifications.show({ color: 'red', message: error.message }),
   });
   if (me.isPending) return <Skeleton h={120} />;
-  if (me.isError) return <LoadError title="Could not load your account" error={me.error} onRetry={() => me.refetch()} />;
+  if (me.isError) return <LoadError title={t('Could not load your account')} error={me.error} onRetry={() => me.refetch()} />;
   const trimmed = name.trim();
   return (
     <Card>
@@ -57,15 +60,15 @@ function Account() {
       >
         <Stack gap="sm">
           <div>
-            <Text fw={700}>Your account</Text>
+            <Text fw={700}>{t('Your account')}</Text>
             <Text size="sm" c="dimmed">
-              {me.data.email ?? 'No email on this account'}
+              {me.data.email ?? t('No email on this account')}
             </Text>
           </div>
           <Group align="flex-end">
-            <TextInput label="Display name" maxLength={80} value={name} onChange={(event) => setName(event.currentTarget.value)} style={{ flex: 1 }} />
+            <TextInput label={t('Display name')} maxLength={80} value={name} onChange={(event) => setName(event.currentTarget.value)} style={{ flex: 1 }} />
             <Button type="submit" variant="default" loading={save.isPending} disabled={trimmed === (me.data.displayName ?? '')}>
-              Save
+              {t('Save')}
             </Button>
           </Group>
         </Stack>
@@ -75,6 +78,7 @@ function Account() {
 }
 
 function ApiKeys() {
+  const t = useT();
   const queryClient = useQueryClient();
   const keys = useQuery(keysQuery);
   const [name, setName] = useState('');
@@ -106,44 +110,44 @@ function ApiKeys() {
     <Card>
       <Stack gap="sm">
         <div>
-          <Text fw={700}>API keys</Text>
+          <Text fw={700}>{t('API keys')}</Text>
           <Text size="sm" c="dimmed">
-            For agents that cannot sign in through the browser. A key acts as you, except that it cannot approve storyboards or make more keys.
+            {t('For agents that cannot sign in through the browser. A key acts as you, except that it cannot approve storyboards or make more keys.')}
           </Text>
         </div>
         {fresh && (
-          <Alert color="green" title="Copy your new key now" withCloseButton onClose={() => setFresh(null)}>
+          <Alert color="green" title={t('Copy your new key now')} withCloseButton onClose={() => setFresh(null)}>
             <Stack gap="xs" align="flex-start">
-              <Text size="sm">It is shown only this once.</Text>
+              <Text size="sm">{t('It is shown only this once.')}</Text>
               <Code style={{ overflowWrap: 'anywhere' }}>{fresh}</Code>
-              <Copy value={fresh} label="Copy key" />
+              <Copy value={fresh} label={t('Copy key')} />
             </Stack>
           </Alert>
         )}
         <form onSubmit={submit}>
           <Group align="flex-end">
-            <TextInput label="Name" placeholder="Claude Code on my laptop" maxLength={80} value={name} onChange={(event) => setName(event.currentTarget.value)} style={{ flex: 1 }} />
+            <TextInput label={t('Name')} placeholder={t('Claude Code on my laptop')} maxLength={80} value={name} onChange={(event) => setName(event.currentTarget.value)} style={{ flex: 1 }} />
             <Button type="submit" variant="default" loading={create.isPending} disabled={!name.trim()}>
-              Create key
+              {t('Create key')}
             </Button>
           </Group>
         </form>
         {keys.isPending ? (
           <Skeleton h={60} />
         ) : keys.isError ? (
-          <LoadError title="Could not load your keys" error={keys.error} onRetry={() => keys.refetch()} />
+          <LoadError title={t('Could not load your keys')} error={keys.error} onRetry={() => keys.refetch()} />
         ) : keys.data.length === 0 ? (
           <Text size="sm" c="dimmed">
-            You have no API keys.
+            {t('You have no API keys.')}
           </Text>
         ) : (
           <Table.ScrollContainer minWidth={480}>
             <Table verticalSpacing={6}>
               <Table.Thead>
                 <Table.Tr>
-                  <Table.Th>Name</Table.Th>
-                  <Table.Th>Key</Table.Th>
-                  <Table.Th>Last used</Table.Th>
+                  <Table.Th>{t('Name')}</Table.Th>
+                  <Table.Th>{t('Key')}</Table.Th>
+                  <Table.Th>{t('Last used')}</Table.Th>
                   <Table.Th />
                 </Table.Tr>
               </Table.Thead>
@@ -152,20 +156,20 @@ function ApiKeys() {
                   <Table.Tr key={key.id}>
                     <Table.Td style={{ overflowWrap: 'anywhere' }}>{key.name}</Table.Td>
                     <Table.Td ff="monospace">{key.prefix}…</Table.Td>
-                    <Table.Td>{key.lastUsedAt ? when(key.lastUsedAt) : 'Never'}</Table.Td>
+                    <Table.Td>{key.lastUsedAt ? when(key.lastUsedAt, t.locale) : t('Never')}</Table.Td>
                     <Table.Td ta="right">
                       {asking === key.id ? (
                         <Group gap={4} wrap="nowrap" justify="flex-end">
                           <Button size="compact-sm" color="red" data-danger loading={revoke.isPending && revoke.variables === key.id} onClick={() => revoke.mutate(key.id)}>
-                            Revoke
+                            {t('Revoke')}
                           </Button>
                           <Button size="compact-sm" variant="default" onClick={() => setAsking(null)}>
-                            Keep
+                            {t('Keep')}
                           </Button>
                         </Group>
                       ) : (
                         <Button size="compact-sm" variant="default" c="red" onClick={() => setAsking(key.id)}>
-                          Revoke
+                          {t('Revoke')}
                         </Button>
                       )}
                     </Table.Td>
@@ -181,12 +185,13 @@ function ApiKeys() {
 }
 
 export function Settings() {
+  const t = useT();
   return (
     <Stack gap="lg">
       <header className="cs-page-head">
         <div>
-          <Title order={1}>Settings</Title>
-          <p>Used in every new video.</p>
+          <Title order={1}>{t('Settings')}</Title>
+          <p>{t('Used in every new video.')}</p>
         </div>
       </header>
       <div className="cs-settings">

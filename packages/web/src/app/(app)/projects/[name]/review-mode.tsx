@@ -14,8 +14,10 @@ import { Icon, V2Icon } from '@/components/icons';
 import { saveLink } from '@/lib/save-link';
 import { publishVideo } from './agent-request';
 import { Edits, shotName } from './edits';
+import { noteWords } from './note-words';
 import { marksQuery } from './notes';
 import { jobWords, useJobs } from './use-jobs';
+import { useT } from '@/lib/i18n';
 
 /** What is being written about one shot and not yet sent: kept per shot, so switching shots loses nothing. */
 type Draft = { note: string; range: { start: number; end: number } | null; pin: { blob: Blob; preview: string; at: number } | null; pinOff: boolean };
@@ -55,6 +57,7 @@ function Row({ label, children }: { label?: string; children: ReactNode }) {
  * instruction now or keep it for later, and follow every instruction's state while the video keeps playing.
  */
 export function ReviewMode({ project }: { project: Project }) {
+  const t = useT();
   const queryClient = useQueryClient();
   const jobs = useJobs(project.name);
   const video = useRef<HTMLVideoElement>(null);
@@ -264,7 +267,7 @@ export function ReviewMode({ project }: { project: Project }) {
           await unwrap(api.files.completeUpload({ params: { name: project.name, id: file.id } }));
           pictures.push(path);
         } catch {
-          notifications.show({ color: 'yellow', message: 'The frame could not be attached, so this instruction was saved without its picture.' });
+          notifications.show({ color: 'yellow', message: t('The frame could not be attached, so this instruction was saved without its picture.') });
         }
         if (frame !== held.pin) URL.revokeObjectURL(frame.preview);
       }
@@ -284,7 +287,7 @@ export function ReviewMode({ project }: { project: Project }) {
         return next;
       });
       await queryClient.invalidateQueries({ queryKey: marksQuery(project.name).queryKey });
-      notifications.show({ id: 'note-saved', message: 'Note saved. Add more, then send them all to Claude.' });
+      notifications.show({ id: 'note-saved', message: t('Note saved. Add more, then send them all to Claude.') });
     },
     onError: (error) => notifications.show({ color: 'red', message: error.message }),
   });
@@ -292,7 +295,7 @@ export function ReviewMode({ project }: { project: Project }) {
     mutationFn: (finished: boolean) => unwrap(finished ? api.projects.finish({ params: { name: project.name }, body: earlier ? { file: earlier.path } : {} }) : api.projects.reopen({ params: { name: project.name } })),
     onSuccess: (next) => {
       queryClient.setQueryData(projectKeys.one(project.name), next);
-      notifications.show({ message: next.finishedAt ? 'Finished. This version is kept as it is.' : 'Reopened.' });
+      notifications.show({ message: next.finishedAt ? t('Finished. This version is kept as it is.') : t('Reopened.') });
       setVersion('latest');
       void files.refetch();
     },
@@ -373,13 +376,13 @@ export function ReviewMode({ project }: { project: Project }) {
         <Group justify="flex-end" gap="xs" wrap="nowrap">
           {versions.length > 0 && !project.finishedAt && (
             <Select
-              aria-label="Which version to watch"
+              aria-label={t('Which version to watch')}
               size="xs"
               w={180}
               allowDeselect={false}
               value={version}
               onChange={(value) => value && setVersion(value)}
-              data={[{ value: 'latest', label: 'Watching: latest' }, ...versions.map((file) => ({ value: file.path, label: `Earlier: version ${file.path.match(/\d+/)?.[0]}` }))]}
+              data={[{ value: 'latest', label: t('Watching: latest') }, ...versions.map((file) => ({ value: file.path, label: t('Earlier: version {value}', { value: file.path.match(/\d+/)?.[0] }) }))]}
             />
           )}
           <Button
@@ -388,19 +391,19 @@ export function ReviewMode({ project }: { project: Project }) {
             variant="default"
             leftSection={project.finishedAt ? undefined : <Icon.Tick size={15} />}
             loading={setFinal.isPending}
-            title={project.finishedAt ? undefined : 'Marks this version as the finished one. You can reopen it.'}
+            title={project.finishedAt ? undefined : t('Marks this version as the finished one. You can reopen it.')}
             onClick={() => (project.finishedAt ? setFinal.mutate(false) : open.length > 0 || earlier ? finishModal.open() : setFinal.mutate(true))}
           >
-            {project.finishedAt ? 'Reopen' : 'Finish'}
+            {project.finishedAt ? t('Reopen') : t('Finish')}
           </Button>
           {/* In plain sight, not in the "more" menu: it is what people come here for. */}
           {source?.url && (
             <>
               <Button size="compact-md" className="cs-b1" variant="default" component="a" href={saveLink(source.url, downloadName)} download={downloadName} leftSection={<Icon.Download size={17} />}>
-                Download
+                {t('Download')}
               </Button>
-              <Button size="compact-md" className="cs-b1" leftSection={<Icon.Send size={17} />} onClick={() => void publishVideo(project.name, project.title ?? project.name)}>
-                Publish
+              <Button size="compact-md" className="cs-b1" leftSection={<Icon.Send size={17} />} onClick={() => void publishVideo(project.name, project.title ?? project.name, t)}>
+                {t('Publish')}
               </Button>
             </>
           )}
@@ -423,7 +426,7 @@ export function ReviewMode({ project }: { project: Project }) {
                 muted={muted}
                 loop={loop && !range}
                 preload="metadata"
-                aria-label="The video"
+                aria-label={t('The video')}
                 onClick={(event) => {
                   if (!event.currentTarget.controls) toggle();
                 }}
@@ -443,43 +446,43 @@ export function ReviewMode({ project }: { project: Project }) {
             ) : (
               <Stack align="center" justify="center" h="100%" p="lg" gap="xs" style={{ position: 'absolute', inset: 0 }}>
                 <Text c="var(--cs-on-stage)" size="sm" ta="center">
-                  {files.isError ? 'The video could not be loaded.' : 'The video could not be found. Make it again from the storyboard.'}
+                  {files.isError ? t('The video could not be loaded.') : t('The video could not be found. Make it again from the storyboard.')}
                 </Text>
                 {files.isError && (
                   <Button size="compact-sm" variant="default" onClick={() => void files.refetch()}>
-                    Try again
+                    {t('Try again')}
                   </Button>
                 )}
               </Stack>
             )}
           </div>
           {/* A thin line under the picture to see and move where the video is. */}
-          <Slider className="cs-scrub" aria-label="Position in the video" size={3} thumbSize={11} color="var(--cs-coral)" label={null} min={0} max={Math.max(0.1, duration)} step={0.01} value={Math.min(time, duration)} onChange={seek} disabled={!source?.url} />
+          <Slider className="cs-scrub" aria-label={t('Position in the video')} size={3} thumbSize={11} color="var(--cs-coral)" label={null} min={0} max={Math.max(0.1, duration)} step={0.01} value={Math.min(time, duration)} onChange={seek} disabled={!source?.url} />
           {/* One row of playback controls, and no second set drawn over the picture. */}
           <Group gap={2} className="cs-edit-controls">
-            <ActionIcon size="md" variant="subtle" color="dark" aria-label={playing ? 'Pause' : 'Play'} title={playing ? 'Pause (Space)' : 'Play (Space)'} disabled={!source?.url} onClick={toggle}>
+            <ActionIcon size="md" variant="subtle" color="dark" aria-label={playing ? t('Pause') : t('Play')} title={playing ? t('Pause (Space)') : t('Play (Space)')} disabled={!source?.url} onClick={toggle}>
               {playing ? <Icon.Pause size={20} /> : <Icon.Play size={20} />}
             </ActionIcon>
-            <ActionIcon size="sm" variant="subtle" color="gray" className="cs-step" aria-label="Back one frame" title="Back one frame (←)" onClick={() => seek(Math.max(0, time - 1 / fps))}>
+            <ActionIcon size="sm" variant="subtle" color="gray" className="cs-step" aria-label={t('Back one frame')} title={t('Back one frame (←)')} onClick={() => seek(Math.max(0, time - 1 / fps))}>
               <V2Icon.ChevronLeft size={16} />
             </ActionIcon>
-            <ActionIcon size="sm" variant="subtle" color="gray" className="cs-step" aria-label="Forward one frame" title="Forward one frame (→)" onClick={() => seek(time + 1 / fps)}>
+            <ActionIcon size="sm" variant="subtle" color="gray" className="cs-step" aria-label={t('Forward one frame')} title={t('Forward one frame (→)')} onClick={() => seek(time + 1 / fps)}>
               <V2Icon.ChevronRight size={16} />
             </ActionIcon>
-            <ActionIcon size="sm" variant={loop ? 'light' : 'subtle'} color={loop ? 'dark' : 'gray'} aria-pressed={loop} aria-label={range ? 'Loop the marked range' : 'Loop the video'} title={range ? 'Play the marked range over and over (L)' : 'Play the video over and over (L)'} onClick={() => setLoop(!loop)}>
+            <ActionIcon size="sm" variant={loop ? 'light' : 'subtle'} color={loop ? 'dark' : 'gray'} aria-pressed={loop} aria-label={range ? t('Loop the marked range') : t('Loop the video')} title={range ? t('Play the marked range over and over (L)') : t('Play the video over and over (L)')} onClick={() => setLoop(!loop)}>
               <Icon.Loop size={16} />
             </ActionIcon>
             {/* One press moves to the next speed, so the control is a single small button. */}
-            <Button size="compact-xs" variant="subtle" color="gray" px={5} className="cs-speed" aria-label={`Playback speed ${speed}×. Press to change it.`} title="Playback speed" onClick={() => setSpeed(SPEEDS[(SPEEDS.indexOf(speed) + 1) % SPEEDS.length] ?? '1')}>
+            <Button size="compact-xs" variant="subtle" color="gray" px={5} className="cs-speed" aria-label={t('Playback speed {speed}×. Press to change it.', { speed })} title={t('Playback speed')} onClick={() => setSpeed(SPEEDS[(SPEEDS.indexOf(speed) + 1) % SPEEDS.length] ?? '1')}>
               {speed}×
             </Button>
-            <Text className="cs-count" size="xs" mx="auto" style={{ whiteSpace: 'nowrap' }} title={earlier ? 'An earlier version' : undefined}>
+            <Text className="cs-count" size="xs" mx="auto" style={{ whiteSpace: 'nowrap' }} title={earlier ? t('An earlier version') : undefined}>
               {clock(time)} / {clock(duration)}
             </Text>
-            <ActionIcon size="sm" variant="subtle" color="gray" aria-pressed={muted} aria-label={muted ? 'Turn the sound on' : 'Turn the sound off'} title={muted ? 'Turn the sound on' : 'Turn the sound off'} onClick={() => setMuted(!muted)}>
+            <ActionIcon size="sm" variant="subtle" color="gray" aria-pressed={muted} aria-label={muted ? t('Turn the sound on') : t('Turn the sound off')} title={muted ? t('Turn the sound on') : t('Turn the sound off')} onClick={() => setMuted(!muted)}>
               {muted ? <Icon.Muted /> : <Icon.Sound />}
             </ActionIcon>
-            <ActionIcon size="sm" variant="subtle" color="gray" aria-label="Full screen" title="Full screen" disabled={!source?.url} onClick={fullScreen}>
+            <ActionIcon size="sm" variant="subtle" color="gray" aria-label={t('Full screen')} title={t('Full screen')} disabled={!source?.url} onClick={fullScreen}>
               <Icon.FullScreen />
             </ActionIcon>
           </Group>
@@ -489,19 +492,19 @@ export function ReviewMode({ project }: { project: Project }) {
         <div className="cs-edit-composer">
           <div>
             <Text fw={700} fz={18} lh={1.25}>
-              {section ? `Shot ${shotNumber} · ${shotName(section)}` : 'Whole video'}
+              {section ? t('Shot {shotNumber} · {section}', { shotNumber, section: shotName(section, t) }) : t('Whole video')}
             </Text>
             {/* When and, if anything is said there, what: the words tell the user which moment this is better than a label would. */}
             <Text size="xs" c="dimmed" className="cs-count" lineClamp={2} title={said || undefined}>
               {clock(span.start)} – {clock(span.end)}
-              {range ? ' · part of this shot' : ''}
+              {range ? t(' · part of this shot') : ''}
               {said ? ` · “${said.trim().replace(/[,;:]$/, '')}”` : ''}
             </Text>
           </div>
           <Textarea
             ref={noteBox}
-            aria-label="What should change in this shot?"
-            placeholder="What should change here? e.g. make this chart bigger"
+            aria-label={t('What should change in this shot?')}
+            placeholder={t('What should change here? e.g. make this chart bigger')}
             autosize
             minRows={3}
             maxRows={8}
@@ -520,14 +523,14 @@ export function ReviewMode({ project }: { project: Project }) {
           {draft.pin ? (
             <div className="cs-pin">
               {/* eslint-disable-next-line @next/next/no-img-element */}
-              <img src={draft.pin.preview} alt={`The frame at ${clock(draft.pin.at)}, pinned to this edit`} />
+              <img src={draft.pin.preview} alt={t('The frame at {at}, pinned to this edit', { at: clock(draft.pin.at) })} />
               <div style={{ minWidth: 0 }}>
                 <Text size="xs" c="dimmed">
-                  Frame at {clock(draft.pin.at)} goes with this edit
+                  {t('Frame at {at} goes with this edit', { at: clock(draft.pin.at) })}
                 </Text>
                 <Group gap={4} mt={2}>
-                  <Button size="compact-xs" className="cs-ghost" variant="default" title="Pin the frame on screen now instead" onClick={() => void pinFrame()}>
-                    Replace
+                  <Button size="compact-xs" className="cs-ghost" variant="default" title={t('Pin the frame on screen now instead')} onClick={() => void pinFrame()}>
+                    {t('Replace')}
                   </Button>
                   <Button
                     size="compact-xs"
@@ -538,7 +541,7 @@ export function ReviewMode({ project }: { project: Project }) {
                       patch({ pin: null, pinOff: true });
                     }}
                   >
-                    Remove
+                    {t('Remove')}
                   </Button>
                 </Group>
               </div>
@@ -547,7 +550,7 @@ export function ReviewMode({ project }: { project: Project }) {
             note.trim() &&
             source?.url && (
               <Button size="compact-xs" variant="subtle" color="gray" w="fit-content" onClick={() => void pinFrame()}>
-                + Pin the frame on screen
+                {t('+ Pin the frame on screen')}
               </Button>
             )
           )}
@@ -560,28 +563,28 @@ export function ReviewMode({ project }: { project: Project }) {
               rightSection={note.trim() ? <kbd className="cs-keys">{typeof navigator !== 'undefined' && /Mac|iPhone|iPad/.test(navigator.platform) ? '⌘↵' : 'Ctrl ↵'}</kbd> : undefined}
               loading={add.isPending && add.variables?.kind === 'change'}
               disabled={!note.trim() || add.isPending}
-              title="Saves this note. Add as many as you like, then send them to Claude together."
+              title={t('Saves this note. Add as many as you like, then send them to Claude together.')}
               onClick={() => submit('change')}
             >
-              Add note
+              {t('Add note')}
             </Button>
           </Group>
 
           <details className="cs-more">
-            <summary>Adjust range</summary>
+            <summary>{t('Adjust range')}</summary>
             <Text size="xs" c="dimmed" mb={6}>
-              Feedback is about the whole shot unless you mark a part: play to a moment and set where it starts or ends.
+              {t('Feedback is about the whole shot unless you mark a part: play to a moment and set where it starts or ends.')}
             </Text>
             <Group gap={6}>
               <Button size="compact-sm" variant="default" onClick={() => setRange({ start: Math.max(0, Math.min(time, span.end - 0.1)), end: range?.end ?? span.end })}>
-                Start at {clock(time)}
+                {t('Start at {time}', { time: clock(time) })}
               </Button>
               <Button size="compact-sm" variant="default" onClick={() => setRange({ start: range?.start ?? span.start, end: Math.max(time, span.start + 0.1) })}>
-                End at {clock(time)}
+                {t('End at {time}', { time: clock(time) })}
               </Button>
               {range && (
                 <Button size="compact-sm" variant="subtle" color="gray" onClick={() => setRange(null)}>
-                  Whole shot
+                  {t('Whole shot')}
                 </Button>
               )}
             </Group>
@@ -595,24 +598,24 @@ export function ReviewMode({ project }: { project: Project }) {
               leftSection={<Icon.Delete size={16} />}
               loading={add.isPending && add.variables?.kind === 'cut'}
               disabled={span.end <= span.start || add.isPending}
-              title="Saves a note to remove this stretch. Nothing is cut until Claude has the notes."
+              title={t('Saves a note to remove this stretch. Nothing is cut until Claude has the notes.')}
               onClick={() => submit('cut')}
             >
-              Remove {clock(span.start)} – {clock(span.end)}
+              {t('Remove {start} – {end}', { start: clock(span.start), end: clock(span.end) })}
             </Button>
           </details>
           {section && (
             <details className="cs-more">
-              <summary>Transcript and details</summary>
+              <summary>{t('Transcript and details')}</summary>
               <Text size="sm">{section.title}</Text>
               {said && (
                 <Text size="sm" c="dimmed" mt={4}>
-                  <b>What was said:</b> {said}
+                  <b>{t('What was said:')}</b> {said}
                 </Text>
               )}
               {onScreen.length > 0 && (
                 <Text size="sm" c="dimmed" mt={4}>
-                  <b>On screen:</b> {onScreen.join(', ')}
+                  <b>{t('On screen:')}</b> {onScreen.join(', ')}
                 </Text>
               )}
             </details>
@@ -630,7 +633,7 @@ export function ReviewMode({ project }: { project: Project }) {
           shotState={stateOf}
           jobs={jobs.list}
           videoBehind={(jobs.list.find((job) => ['make', 'patch', 'trim', 'undo'].includes(job.kind) && job.finishedAt)?.revision ?? project.revision) < project.revision}
-          working={jobs.active ? jobWords(jobs.active) : null}
+          working={jobs.active ? jobWords(jobs.active, t) : null}
           emphasis={!note.trim()}
           onSelect={selectShot}
           onReview={(mark) => {
@@ -646,7 +649,7 @@ export function ReviewMode({ project }: { project: Project }) {
         <div>
           <Group justify="space-between" mb={6} mt={-6} className="cs-shots-head">
             <Group gap={8} align="baseline">
-              <Text fw={700}>Shots</Text>
+              <Text fw={700}>{t('Shots')}</Text>
               <Text size="xs" c="dimmed" className="cs-count">
                 {project.sections.length} · {clock(duration)}
               </Text>
@@ -655,20 +658,20 @@ export function ReviewMode({ project }: { project: Project }) {
               {/* Trimming a shot to where the video is paused is always one click away; zoom comes with the detail rows. */}
               {project.kind === 'footage' && (
                 <>
-                  <Button size="compact-sm" className="cs-b3 cs-ghost" variant="default" disabled={!canTrim || !playingShot || time - playingShot.start < 0.1} title="Cut the shot that is playing from its start to where the video is now" onClick={() => playingShot && markCut(playingShot.start, time)}>
-                    Cut up to here
+                  <Button size="compact-sm" className="cs-b3 cs-ghost" variant="default" disabled={!canTrim || !playingShot || time - playingShot.start < 0.1} title={t('Cut the shot that is playing from its start to where the video is now')} onClick={() => playingShot && markCut(playingShot.start, time)}>
+                    {t('Cut up to here')}
                   </Button>
-                  <Button size="compact-sm" className="cs-b3 cs-ghost" variant="default" disabled={!canTrim || !playingShot || playingShot.end - time < 0.1} title="Cut the shot that is playing from where the video is now to its end" onClick={() => playingShot && markCut(time, playingShot.end)}>
-                    Cut from here
+                  <Button size="compact-sm" className="cs-b3 cs-ghost" variant="default" disabled={!canTrim || !playingShot || playingShot.end - time < 0.1} title={t('Cut the shot that is playing from where the video is now to its end')} onClick={() => playingShot && markCut(time, playingShot.end)}>
+                    {t('Cut from here')}
                   </Button>
                 </>
               )}
               {rows && (
                 <>
                   <Text size="xs" c="dimmed">
-                    Zoom
+                    {t('Zoom')}
                   </Text>
-                  <Slider aria-label="Zoom the timeline" w={110} size="sm" min={1} max={8} step={0.5} value={zoom} onChange={setZoom} label={(value) => `${value}×`} />
+                  <Slider aria-label={t('Zoom the timeline')} w={110} size="sm" min={1} max={8} step={0.5} value={zoom} onChange={setZoom} label={(value) => `${value}×`} />
                 </>
               )}
               <Tooltip
@@ -676,21 +679,22 @@ export function ReviewMode({ project }: { project: Project }) {
                 w={300}
                 label={
                   <>
-                    Space: play or pause · ← →: one frame (Shift: one second)
+                    {t('Space: play or pause · ← →: one frame (Shift: one second)')}
                     <br />
-                    ↑ ↓: shots (on the strip) · M: write · L: loop · Esc: whole shot
+                    {t('↑ ↓: shots (on the strip) · M: write · L: loop · Esc: whole shot')}
                     <br />
-                    Drag on the ruler to mark a part of the video.
-                    <br />“Send notes to Claude” sends all of them together.
+                    {t('Drag on the ruler to mark a part of the video.')}
+                    <br />
+                    {t('“Send notes to Claude” sends all of them together.')}
                   </>
                 }
               >
-                <ActionIcon size="sm" variant="default" aria-label="Keyboard shortcuts" visibleFrom="sm">
+                <ActionIcon size="sm" variant="default" aria-label={t('Keyboard shortcuts')} visibleFrom="sm">
                   <Icon.Keyboard size={16} />
                 </ActionIcon>
               </Tooltip>
-              <Button size="compact-sm" className="cs-b3 cs-ghost" variant="default" aria-pressed={rows} title="Show or hide zoom and the graphics, captions and sound under each shot" onClick={() => setRows(!rows)}>
-                {rows ? 'Less detail' : 'More detail'}
+              <Button size="compact-sm" className="cs-b3 cs-ghost" variant="default" aria-pressed={rows} title={t('Show or hide zoom and the graphics, captions and sound under each shot')} onClick={() => setRows(!rows)}>
+                {rows ? t('Less detail') : t('More detail')}
               </Button>
             </Group>
           </Group>
@@ -703,7 +707,7 @@ export function ReviewMode({ project }: { project: Project }) {
                   className="cs-ruler"
                   role="slider"
                   tabIndex={0}
-                  aria-label="Timeline: drag to mark a range for a note, arrow keys to move"
+                  aria-label={t('Timeline: drag to mark a range for a note, arrow keys to move')}
                   aria-valuemin={0}
                   aria-valuemax={Math.round(duration)}
                   aria-valuenow={Math.round(time)}
@@ -740,15 +744,15 @@ export function ReviewMode({ project }: { project: Project }) {
                 </div>
               </Row>
               {rows && videoMarks.length > 0 && (
-                <Row label="Edits">
+                <Row label={t('Edits')}>
                   <div className="cs-marks">
                     {videoMarks.map((mark) => (
                       <button
                         key={mark.id}
                         type="button"
                         data-done={mark.status === 'done' || undefined}
-                        aria-label={`${mark.note} (${mark.status === 'done' ? 'done' : 'open'})`}
-                        title={`${mark.note} (${clock(mark.start)} – ${clock(mark.end)})`}
+                        aria-label={`${noteWords(mark.note, t)} (${mark.status === 'done' ? t('done') : t('open')})`}
+                        title={`${noteWords(mark.note, t)} (${clock(mark.start)} – ${clock(mark.end)})`}
                         style={{ left: pct(mark.start), width: `max(6px, ${pct(Math.max(0, mark.end - mark.start))})` }}
                         onClick={() => {
                           setRange({ start: mark.start, end: mark.end });
@@ -782,11 +786,11 @@ export function ReviewMode({ project }: { project: Project }) {
                       >
                         {/* eslint-disable-next-line @next/next/no-img-element */}
                         {thumb && <img src={thumb} alt="" loading="lazy" />}
-                        {state && <span>{state === 'working' ? 'Editing…' : 'Failed'}</span>}
+                        {state && <span>{state === 'working' ? t('Editing…') : t('Failed')}</span>}
                         <b>
-                          {project.sections.indexOf(entry) + 1} · {shotName(entry)}
+                          {project.sections.indexOf(entry) + 1} · {shotName(entry, t)}
                         </b>
-                        {waiting > 0 && <u title={`${waiting} edit${waiting === 1 ? '' : 's'} waiting on this shot`}>{waiting}</u>}
+                        {waiting > 0 && <u title={t('{n} edit waiting on this shot | {n} edits waiting on this shot', { n: waiting })}>{waiting}</u>}
                       </button>
                     );
                   })}
@@ -797,13 +801,13 @@ export function ReviewMode({ project }: { project: Project }) {
                 project.lanes.map((entry) => {
                   const { rows: height, placed } = stack(entry.items);
                   return (
-                    <Row key={entry.id} label={entry.label}>
+                    <Row key={entry.id} label={t.server(entry.label)}>
                       <div className="cs-lane" style={{ height: height * 22 + 2 }}>
                         {placed.map((item, index) => (
                           <button
                             key={index}
                             type="button"
-                            title={`${item.label}${item.detail ? ` · ${item.detail}` : ''} (${clock(item.start)} – ${clock(item.end)}) · double-click to mark it`}
+                            title={`${item.label}${item.detail ? ` · ${item.detail}` : ''} (${clock(item.start)} – ${clock(item.end)}) · ${t('double-click to mark it')}`}
                             style={{ left: pct(item.start), width: `max(3px, ${pct(item.end - item.start)})`, top: 2 + item.row * 22 }}
                             onClick={() => seek(item.start)}
                             onDoubleClick={() => setRange({ start: item.start, end: Math.max(item.end, item.start + 0.1) })}
@@ -821,13 +825,13 @@ export function ReviewMode({ project }: { project: Project }) {
           {cuts.length > 0 && (
             <Group gap="xs" mt={8}>
               <Text size="sm">
-                {cuts.length} cut{cuts.length === 1 ? '' : 's'} marked ({cutSeconds.toFixed(1)} s). The video plays without them.
+                {t('{n} cut marked ({seconds} s). The video plays without it. | {n} cuts marked ({seconds} s). The video plays without them.', { n: cuts.length, seconds: cutSeconds.toFixed(1) })}
               </Text>
               <Button size="compact-sm" disabled={jobs.busy} onClick={trimModal.open}>
-                Make the cut{cuts.length === 1 ? '' : 's'}
+                {t('Make the cut | Make the cuts', { n: cuts.length })}
               </Button>
               <Button size="compact-sm" variant="default" onClick={() => setCuts([])}>
-                Clear
+                {t('Clear')}
               </Button>
             </Group>
           )}
@@ -837,7 +841,7 @@ export function ReviewMode({ project }: { project: Project }) {
       {project.kind === 'footage' && history.data && (history.data.changes.length > 0 || history.data.versions.length > 0) && (
         <Card>
           <Stack gap="sm">
-            <div className="cs-kicker">Changes made</div>
+            <div className="cs-kicker">{t('Changes made')}</div>
             {history.data.changes.map((change, index) => (
               <Group key={change.id} justify="space-between" wrap="nowrap">
                 <Text size="sm" style={{ minWidth: 0, overflowWrap: 'anywhere' }}>
@@ -847,29 +851,33 @@ export function ReviewMode({ project }: { project: Project }) {
                   </Text>
                 </Text>
                 <Button size="compact-sm" variant="default" disabled={jobs.busy || Boolean(project.finishedAt)} onClick={() => jobs.start.mutate({ kind: 'undo', change: index === 0 ? 'last' : change.id })}>
-                  Undo
+                  {t('Undo')}
                 </Button>
               </Group>
             ))}
             {versions.length > 0 && (
               <Text size="sm" c="dimmed">
-                {versions.length} earlier version{versions.length === 1 ? ' is' : 's are'} kept. Choose one under “Watching” at the top to see it again.
+                {t('{n} earlier version is kept. Choose it under “Watching” at the top to see it again. | {n} earlier versions are kept. Choose one under “Watching” at the top to see it again.', { n: versions.length })}
               </Text>
             )}
           </Stack>
         </Card>
       )}
 
-      <Modal opened={confirmingFinish} onClose={finishModal.close} title="Finish this video?">
+      <Modal opened={confirmingFinish} onClose={finishModal.close} title={t('Finish this video?')}>
         <Stack>
           <Text size="sm">
-            {earlier ? `You are watching version ${earlier.path.match(/\d+/)?.[0]}, not the latest: this is the one that will be kept as the finished video. ` : ''}
-            {open.length > 0 ? `${open.length} edit${open.length === 1 ? ' is' : 's are'} still waiting and will not be applied. ` : ''}
-            You can reopen it later.
+            {[
+              earlier && t('You are watching version {number}, not the latest: this is the one that will be kept as the finished video.', { number: earlier.path.match(/\d+/)?.[0] }),
+              open.length > 0 && t('{n} edit is still waiting and will not be applied. | {n} edits are still waiting and will not be applied.', { n: open.length }),
+              t('You can reopen it later.'),
+            ]
+              .filter(Boolean)
+              .join(' ')}
           </Text>
           <Group justify="flex-end">
             <Button variant="default" onClick={finishModal.close}>
-              Keep reviewing
+              {t('Keep reviewing')}
             </Button>
             <Button
               loading={setFinal.isPending}
@@ -878,20 +886,23 @@ export function ReviewMode({ project }: { project: Project }) {
                 finishModal.close();
               }}
             >
-              Finish video
+              {t('Finish video')}
             </Button>
           </Group>
         </Stack>
       </Modal>
 
-      <Modal opened={confirmingTrim} onClose={trimModal.close} title={cuts.length === 1 ? 'Cut this stretch out?' : `Cut these ${cuts.length} stretches out?`}>
+      <Modal opened={confirmingTrim} onClose={trimModal.close} title={cuts.length === 1 ? t('Cut this stretch out?') : t('Cut these {n} stretches out?', { n: cuts.length })}>
         <Stack>
           <Text size="sm">
-            {cuts.map((cut) => `${clock(cut.start)} to ${clock(cut.end)}`).join(', ')} ({cutSeconds.toFixed(1)} seconds in all) will be removed from the video. Graphics, captions and your notes move with it. The video before the cut is kept.
+            {t('{parts} ({seconds} seconds in all) will be removed from the video. Graphics, captions and your notes move with it. The video before the cut is kept.', {
+              parts: cuts.map((cut) => `${clock(cut.start)} – ${clock(cut.end)}`).join(', '),
+              seconds: cutSeconds.toFixed(1),
+            })}
           </Text>
           <Group justify="flex-end">
             <Button variant="default" onClick={trimModal.close}>
-              Keep it
+              {t('Keep it')}
             </Button>
             <Button
               loading={jobs.start.isPending}
@@ -900,7 +911,7 @@ export function ReviewMode({ project }: { project: Project }) {
                 trimModal.close();
               }}
             >
-              Cut it out
+              {t('Cut it out')}
             </Button>
           </Group>
         </Stack>

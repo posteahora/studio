@@ -4,8 +4,9 @@ import { Anchor, Button, CopyButton, Group, Modal, Stack, Text, Textarea } from 
 import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query';
 import { useEffect, useState } from 'react';
 import { agentAvailableQuery, agentKeys, startAgentRun } from '@/lib/agent-run';
-import { claudeAppLink, claudeCliLink, onHandover, type Handover } from '@/lib/hand-to-agent';
+import { claudeAppLink, claudeCliLink, inLanguage, onHandover, type Handover } from '@/lib/hand-to-agent';
 import { Icon } from './icons';
+import { Rich, useT } from '@/lib/i18n';
 
 /**
  * One place where every request leaves for Claude. On the user's own computer, a request about one video is run by
@@ -13,6 +14,7 @@ import { Icon } from './icons';
  * other agent, it is opened in Claude ready to send or copied into a chat already open.
  */
 export function HandDialog() {
+  const t = useT();
   const queryClient = useQueryClient();
   const [handover, setHandover] = useState<Handover | null>(null);
   const [opened, setOpened] = useState(false);
@@ -30,11 +32,11 @@ export function HandDialog() {
     () =>
       onHandover((next) => {
         setHandover(next);
-        setText(next.request);
+        setText(inLanguage(next.request, t.locale));
         setOpened(true);
         reset();
       }),
-    [reset],
+    [reset, t.locale],
   );
   const available = useQuery({ ...agentAvailableQuery, enabled: opened });
   const runHere = Boolean(project && available.data?.available);
@@ -49,24 +51,24 @@ export function HandDialog() {
       <Stack gap="md">
         <Text size="sm" c="dimmed" mt={-6}>
           {runHere
-            ? 'Claude Code on this computer does it now, with the studio’s tools only. You see each step on this page.'
-            : (handover?.message ?? 'Claude does this part. It opens with the request typed in: press Enter there to start.')}
+            ? t('Claude Code on this computer does it now, with the studio’s tools only. You see each step on this page.')
+            : (handover?.message ?? t('Claude does this part. It opens with the request typed in: press Enter there to start.'))}
         </Text>
-        <Textarea aria-label="The request" autosize minRows={3} maxRows={9} value={text} onChange={(event) => setText(event.currentTarget.value)} />
+        <Textarea aria-label={t('The request')} autosize minRows={3} maxRows={9} value={text} onChange={(event) => setText(event.currentTarget.value)} />
         {signedOut && (
           <Text size="sm" c="red" role="alert">
-            Claude Code is signed out on this computer. In a terminal, run <code>claude auth login</code>, then press the button.
+            <Rich text="Claude Code is signed out on this computer. In a terminal, run {command}, then press the button." command={<code>claude auth login</code>} />
           </Text>
         )}
         {run.isError && (
           <Text size="sm" c="red" role="alert">
-            {run.error.message}
+            {t.server(run.error.message)}
           </Text>
         )}
         <Group justify="space-between" gap="xs">
           {cli && !runHere ? (
             <Anchor href={cli} size="sm" c="dimmed" onClick={close}>
-              Open in a terminal
+              {t('Open in a terminal')}
             </Anchor>
           ) : (
             <span />
@@ -75,18 +77,18 @@ export function HandDialog() {
             <CopyButton value={text}>
               {({ copied, copy }) => (
                 <Button variant="default" leftSection={copied ? <Icon.Tick size={15} /> : <Icon.Copy size={16} />} onClick={copy}>
-                  {copied ? 'Copied' : runHere ? 'Copy for another agent' : 'Copy'}
+                  {copied ? t('Copied') : runHere ? t('Copy for another agent') : t('Copy')}
                 </Button>
               )}
             </CopyButton>
             {runHere ? (
               <Button leftSection={<Icon.Sparkles size={16} />} loading={run.isPending} disabled={!text.trim()} onClick={() => (signedOut ? void available.refetch().then((next) => next.data?.signedIn && run.mutate()) : run.mutate())}>
-                Fix with Claude Code
+                {t('Fix with Claude Code')}
               </Button>
             ) : (
               app && (
                 <Button component="a" href={app} rightSection={<Icon.Out size={16} />} onClick={close}>
-                  Open in Claude
+                  {t('Open in Claude')}
                 </Button>
               )
             )}

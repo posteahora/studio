@@ -23,8 +23,10 @@ import { ReviewMode } from './review-mode';
 import { useReviewFocus } from '@/lib/review-focus';
 import { StoryboardMode } from './storyboard-mode';
 import { AgentRunPanel } from './agent-run-panel';
+import { useT } from '@/lib/i18n';
 
 function History({ name, revision }: { name: string; revision: number }) {
+  const t = useT();
   const queryClient = useQueryClient();
   const revisions = useQuery(revisionsQuery(name));
   const restore = useMutation({
@@ -33,39 +35,39 @@ function History({ name, revision }: { name: string; revision: number }) {
       setAsking(null);
       queryClient.setQueryData(projectKeys.one(name), project);
       await queryClient.invalidateQueries({ queryKey: projectKeys.revisions(name) });
-      notifications.show({ message: 'Storyboard restored.' });
+      notifications.show({ message: t('Storyboard restored.') });
     },
     onError: (error) => notifications.show({ color: 'red', message: error.message }),
   });
   // Restoring replaces the storyboard on the page: ask first, in place.
   const [asking, setAsking] = useState<number | null>(null);
   if (revisions.isPending) return <Skeleton h={120} />;
-  if (revisions.isError) return <LoadError title="Could not load the history" error={revisions.error} onRetry={() => revisions.refetch()} />;
-  const who = (source: string) => (source === 'mcp' ? 'Claude' : source === 'web' ? 'you' : source === 'worker' ? 'a change to the video' : 'Claude');
+  if (revisions.isError) return <LoadError title={t('Could not load the history')} error={revisions.error} onRetry={() => revisions.refetch()} />;
+  const who = (source: string) => (source === 'web' ? t('by you') : source === 'worker' ? t('by a change to the video') : t('by Claude'));
   return (
     <Stack gap="xs" maw={640}>
       {revisions.data.map((entry) => (
         <Group key={entry.revision} justify="space-between">
           <Text size="sm">
-            <span className="cs-count">Version {entry.revision}</span> {when(entry.createdAt)} · by {who(entry.source)}
+            <span className="cs-count">{t('Version {revision}', { revision: entry.revision })}</span> {when(entry.createdAt, t.locale)} · {who(entry.source)}
           </Text>
           {entry.revision === revision ? (
             <span className="cs-pill" data-tone="plain">
-              Current
+              {t('Current')}
             </span>
           ) : asking === entry.revision ? (
             <Group gap={6}>
-              <Text size="sm">Replace the current storyboard with version {entry.revision}?</Text>
+              <Text size="sm">{t('Replace the current storyboard with version {revision}?', { revision: entry.revision })}</Text>
               <Button size="compact-sm" loading={restore.isPending && restore.variables === entry.revision} onClick={() => restore.mutate(entry.revision)}>
-                Restore
+                {t('Restore')}
               </Button>
               <Button size="compact-sm" variant="default" onClick={() => setAsking(null)}>
-                Keep
+                {t('Keep')}
               </Button>
             </Group>
           ) : (
             <Button size="compact-sm" variant="default" onClick={() => setAsking(entry.revision)}>
-              Restore
+              {t('Restore')}
             </Button>
           )}
         </Group>
@@ -76,14 +78,15 @@ function History({ name, revision }: { name: string; revision: number }) {
 
 /** Everything behind the two main screens: the user's files, what was made, all notes, the history, and what the agent reads. */
 function Details({ project }: { project: Project }) {
+  const t = useT();
   return (
     <Tabs defaultValue="renders" keepMounted={false}>
       <Tabs.List mb="md" className="cs-subtabs">
-        <Tabs.Tab value="files">Your files</Tabs.Tab>
-        <Tabs.Tab value="renders">What was made</Tabs.Tab>
-        <Tabs.Tab value="notes">All notes</Tabs.Tab>
-        <Tabs.Tab value="history">Earlier storyboards</Tabs.Tab>
-        <Tabs.Tab value="agent">For Claude</Tabs.Tab>
+        <Tabs.Tab value="files">{t('Your files')}</Tabs.Tab>
+        <Tabs.Tab value="renders">{t('What was made')}</Tabs.Tab>
+        <Tabs.Tab value="notes">{t('All notes')}</Tabs.Tab>
+        <Tabs.Tab value="history">{t('Earlier storyboards')}</Tabs.Tab>
+        <Tabs.Tab value="agent">{t('For Claude')}</Tabs.Tab>
       </Tabs.List>
       <Tabs.Panel value="renders">
         <Renders project={project} />
@@ -101,14 +104,14 @@ function Details({ project }: { project: Project }) {
         <Stack gap="md">
           {project.check.summary && (
             <div>
-              <div className="cs-kicker">Scene by scene</div>
+              <div className="cs-kicker">{t('Scene by scene')}</div>
               <Code block mt={6}>
                 {project.check.summary}
               </Code>
             </div>
           )}
           <div>
-            <div className="cs-kicker">Storyboard file</div>
+            <div className="cs-kicker">{t('Storyboard file')}</div>
             <ScrollArea.Autosize mah={640} mt={6}>
               <Code block>{JSON.stringify(project.storyboard, null, 2)}</Code>
             </ScrollArea.Autosize>
@@ -122,6 +125,7 @@ function Details({ project }: { project: Project }) {
 type View = 'storyboard' | 'review' | 'details';
 
 export function ProjectView({ name }: { name: string }) {
+  const t = useT();
   const router = useRouter();
   const queryClient = useQueryClient();
   const project = useQuery(projectQuery(name));
@@ -132,7 +136,7 @@ export function ProjectView({ name }: { name: string }) {
   const remove = useMutation({
     mutationFn: () => unwrap(api.projects.delete({ params: { name } })),
     onSuccess: async () => {
-      notifications.show({ message: 'Video deleted.' });
+      notifications.show({ message: t('Video deleted.') });
       router.replace('/');
       queryClient.removeQueries({ queryKey: projectKeys.one(name) });
       await queryClient.invalidateQueries({ queryKey: projectKeys.list });
@@ -153,12 +157,12 @@ export function ProjectView({ name }: { name: string }) {
   };
   const change = useMutation({
     mutationFn: (body: { name?: string; archived?: boolean }) => unwrap(api.projects.update({ params: { name }, body })),
-    onSuccess: (next, body) => done(next, body.name ? 'Renamed.' : next.archivedAt ? 'Put away. Find it under “Archived” in My videos.' : 'Back in My videos.'),
+    onSuccess: (next, body) => done(next, body.name ? t('Renamed.') : next.archivedAt ? t('Put away. Find it under “Archived” in My videos.') : t('Back in My videos.')),
     onError: (error) => notifications.show({ color: 'red', message: error.message }),
   });
   const copy = useMutation({
     mutationFn: () => unwrap(api.projects.duplicate({ params: { name }, body: { name: newName } })),
-    onSuccess: (next) => done(next, 'Copied. This is the copy: its storyboard and uploads, ready to change.'),
+    onSuccess: (next) => done(next, t('Copied. This is the copy: its storyboard and uploads, ready to change.')),
     onError: (error) => notifications.show({ color: 'red', message: error.message }),
   });
 
@@ -166,9 +170,9 @@ export function ProjectView({ name }: { name: string }) {
   if (project.isError) {
     return (
       <Stack align="flex-start">
-        <LoadError title="Could not load this video" error={project.error} onRetry={() => project.refetch()} />
+        <LoadError title={t('Could not load this video')} error={project.error} onRetry={() => project.refetch()} />
         <Anchor component={Link} href="/" size="sm">
-          Back to my videos
+          {t('Back to my videos')}
         </Anchor>
       </Stack>
     );
@@ -185,13 +189,13 @@ export function ProjectView({ name }: { name: string }) {
           <Group gap="xs" wrap="nowrap">
             {data.finishedAt ? (
               <span className="cs-pill" data-tone="ok">
-                Finished
+                {t('Finished')}
               </span>
             ) : (
               <ApprovalBadge approval={data.approval} valid={valid} made={made} />
             )}
             <Text size="sm" c="dimmed" truncate>
-              {data.kind === 'footage' ? 'Talking head' : 'Faceless'}
+              {data.kind === 'footage' ? t('Talking head') : t('Faceless')}
               {data.duration ? ` · ${Math.round(data.duration)} s` : ''}
               {data.theme && (
                 <>
@@ -207,7 +211,7 @@ export function ProjectView({ name }: { name: string }) {
   const menu = (
         <Menu position="bottom-end" withinPortal>
           <Menu.Target>
-            <ActionIcon variant="default" size={40} radius="xl" aria-label="More">
+            <ActionIcon variant="default" size={40} radius="xl" aria-label={t('More')}>
               <V2Icon.More size={18} />
             </ActionIcon>
           </Menu.Target>
@@ -215,7 +219,7 @@ export function ProjectView({ name }: { name: string }) {
             {/* What the review editor offers for the whole video, kept out of its slim header. */}
             {focus?.sheet && (
               <Menu.Item component="a" href={focus.sheet} target="_blank" rel="noreferrer">
-                Quality check picture
+                {t('Quality check picture')}
               </Menu.Item>
             )}
             {focus?.sheet && <Menu.Divider />}
@@ -226,7 +230,7 @@ export function ProjectView({ name }: { name: string }) {
                 setNaming('rename');
               }}
             >
-              Rename
+              {t('Rename')}
             </Menu.Item>
             <Menu.Item
               leftSection={<Icon.Copy />}
@@ -235,30 +239,30 @@ export function ProjectView({ name }: { name: string }) {
                 setNaming('copy');
               }}
             >
-              Make a copy
+              {t('Make a copy')}
             </Menu.Item>
             {/* Putting a video away is offered on its Storyboard and Details views, not in the review editor's menu. One already put away can be brought back from anywhere. */}
             {project.data.archivedAt ? (
-              <Menu.Item leftSection={<Icon.Undo />} onClick={() => change.mutate({ archived: false })}>Bring back from the archive</Menu.Item>
+              <Menu.Item leftSection={<Icon.Undo />} onClick={() => change.mutate({ archived: false })}>{t('Bring back from the archive')}</Menu.Item>
             ) : (
-              view !== 'review' && <Menu.Item leftSection={<Icon.Archive />} onClick={() => change.mutate({ archived: true })}>Archive</Menu.Item>
+              view !== 'review' && <Menu.Item leftSection={<Icon.Archive />} onClick={() => change.mutate({ archived: true })}>{t('Archive')}</Menu.Item>
             )}
             <Menu.Divider />
             <Menu.Item data-danger leftSection={<Icon.Delete />} onClick={confirm.open}>
-              Delete this video
+              {t('Delete this video')}
             </Menu.Item>
           </Menu.Dropdown>
         </Menu>
   );
   const tabs = (
     <Segment
-      label="This video"
+      label={t('This video')}
       value={view}
       onChange={(value) => setChosen(value)}
       items={[
-        { value: 'storyboard', label: 'Storyboard' },
-        { value: 'review', label: 'Video', disabled: !made, title: made ? undefined : 'Available once the video is made' },
-        { value: 'details', label: 'Files and history' },
+        { value: 'storyboard', label: t('Storyboard') },
+        { value: 'review', label: t('Video'), disabled: !made, title: made ? undefined : t('Available once the video is made') },
+        { value: 'details', label: t('Files and history') },
       ]}
     />
   );
@@ -269,8 +273,8 @@ export function ProjectView({ name }: { name: string }) {
       {/* One header for every view: back, the title, the views, then the open view's own actions and the menu. */}
       <header className="cs-page-head cs-project-head" data-slim={reviewing || undefined}>
         <div className="cs-project-title">
-          <Tooltip label="My videos">
-            <ActionIcon component={Link} href="/" variant="default" size={40} radius="xl" aria-label="Back to my videos">
+          <Tooltip label={t('My videos')}>
+            <ActionIcon component={Link} href="/" variant="default" size={40} radius="xl" aria-label={t('Back to my videos')}>
               <V2Icon.ArrowLeft size={18} />
             </ActionIcon>
           </Tooltip>
@@ -293,7 +297,7 @@ export function ProjectView({ name }: { name: string }) {
       {view === 'review' && <ReviewMode project={data} />}
       {view === 'details' && <Details project={data} />}
 
-      <Modal opened={naming !== null} onClose={() => setNaming(null)} title={naming === 'copy' ? 'Make a copy of this video' : 'Rename this video'}>
+      <Modal opened={naming !== null} onClose={() => setNaming(null)} title={naming === 'copy' ? t('Make a copy of this video') : t('Rename this video')}>
         <form
           onSubmit={(event) => {
             event.preventDefault();
@@ -304,39 +308,39 @@ export function ProjectView({ name }: { name: string }) {
         >
           <Stack>
             <TextInput
-              label={naming === 'copy' ? 'Name of the copy' : 'New name'}
-              description="Lowercase letters, numbers and hyphens. Claude refers to the video by this name; its title comes from the storyboard."
+              label={naming === 'copy' ? t('Name of the copy') : t('New name')}
+              description={t('Lowercase letters, numbers and hyphens. Claude refers to the video by this name; its title comes from the storyboard.')}
               value={newName}
               onChange={(event) => setNewName(event.currentTarget.value.toLowerCase())}
-              error={newName && !nameOk ? 'Use lowercase letters, numbers and hyphens, starting with a letter or number.' : undefined}
+              error={newName && !nameOk ? t('Use lowercase letters, numbers and hyphens, starting with a letter or number.') : undefined}
               data-autofocus
             />
             {naming === 'copy' && (
               <Text size="sm" c="dimmed">
-                The copy gets the storyboard and the files you uploaded. Videos already made, notes and your approval stay with the original.
+                {t('The copy gets the storyboard and the files you uploaded. Videos already made, notes and your approval stay with the original.')}
               </Text>
             )}
             <Group justify="flex-end">
               <Button variant="default" onClick={() => setNaming(null)}>
-                Cancel
+                {t('Cancel')}
               </Button>
               <Button type="submit" disabled={!nameOk || (naming === 'rename' && newName === name)} loading={change.isPending || copy.isPending}>
-                {naming === 'copy' ? 'Make the copy' : 'Rename'}
+                {naming === 'copy' ? t('Make the copy') : t('Rename')}
               </Button>
             </Group>
           </Stack>
         </form>
       </Modal>
 
-      <Modal opened={confirming} onClose={confirm.close} title={`Delete ${data.title ?? data.name}?`}>
+      <Modal opened={confirming} onClose={confirm.close} title={t('Delete {title}?', { title: data.title ?? data.name })}>
         <Stack>
-          <Text size="sm">The storyboard, its history and its videos will be deleted. This cannot be undone.</Text>
+          <Text size="sm">{t('The storyboard, its history and its videos will be deleted. This cannot be undone.')}</Text>
           <Group justify="flex-end">
             <Button variant="default" onClick={confirm.close}>
-              Keep it
+              {t('Keep it')}
             </Button>
             <Button color="red" data-danger loading={remove.isPending} onClick={() => remove.mutate()}>
-              Delete video
+              {t('Delete video')}
             </Button>
           </Group>
         </Stack>

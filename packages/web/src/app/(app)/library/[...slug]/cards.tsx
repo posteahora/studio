@@ -5,6 +5,7 @@ import { CopyButton, Text } from '@/ui';
 import { Icon } from '@/components/icons';
 import { createContext, useContext, useEffect, useRef, useState, type ReactNode } from 'react';
 import { env } from '@/lib/env';
+import { useT } from '@/lib/i18n';
 
 /**
  * True while the element is on screen (or about to be). The open-source dashboard
@@ -103,6 +104,7 @@ const Clickable = ({ onOpen, children, innerRef }: { onOpen?: () => void; childr
  * card (or, on a phone, while the card is on screen). A grid of clips all moving at once is noise.
  */
 export function ClipCard({ item, onOpen }: { item: LibraryItem; onOpen: () => void }) {
+  const t = useT();
   const [ref, inView] = useInView<HTMLButtonElement & HTMLDivElement>();
   const [hovered, setHovered] = useState(false);
   const [hover] = useState(canHover);
@@ -123,7 +125,7 @@ export function ClipCard({ item, onOpen }: { item: LibraryItem; onOpen: () => vo
             </>
           ) : (
             <Text size="xs" c="dimmed" style={{ position: 'absolute', inset: 0, display: 'grid', placeItems: 'center', padding: 12, textAlign: 'center' }}>
-              {item.group === 'Yours' ? 'No preview: it shows in a video that uses it' : 'Preview unavailable'}
+              {item.group === 'Yours' ? t('No preview: it shows in a video that uses it') : t('Preview unavailable')}
             </Text>
           )}
         </Frame>
@@ -145,6 +147,7 @@ export function useLivePage() {
 
 /** A piece drawn live by the open-source stage page, in the short's own 9:16 frame; an overlay is shown over the sample footage, as it would be used. */
 export function PieceCard({ theme, item, onOpen }: { theme: string; item: LibraryItem; onOpen: () => void }) {
+  const t = useT();
   const [ref, inView] = useInView<HTMLButtonElement & HTMLDivElement>();
   const over = item.extra?.over === true;
   const live = Boolean(env.previewUrl && item.ref);
@@ -157,7 +160,7 @@ export function PieceCard({ theme, item, onOpen }: { theme: string; item: Librar
           {inView && (
             <iframe
               src={page(`/library/_shared/stage.html?theme=${encodeURIComponent(theme)}&piece=${encodeURIComponent(item.ref!)}${over ? '&clear=1' : ''}`)}
-              title={`${item.name} preview`}
+              title={t('{name} preview', { name: item.name })}
               tabIndex={-1}
               style={framed}
             />
@@ -171,6 +174,7 @@ export function PieceCard({ theme, item, onOpen }: { theme: string; item: Librar
 
 /** A caption style, live over the whole vertical sample video (9:16), as it sits in a finished short. */
 export function CaptionCard({ theme, item, onOpen }: { theme: string; item: LibraryItem; onOpen: () => void }) {
+  const t = useT();
   const [ref, inView] = useInView<HTMLButtonElement & HTMLDivElement>();
   const page = useLivePage();
   return (
@@ -180,7 +184,7 @@ export function CaptionCard({ theme, item, onOpen }: { theme: string; item: Libr
           {inView && (
             <iframe
               src={page(`/embed/caption.html?theme=${encodeURIComponent(theme)}&style=${encodeURIComponent(item.id)}`)}
-              title={`${item.name} caption style`}
+              title={t('{name} caption style', { name: item.name })}
               tabIndex={-1}
               allow="autoplay"
               style={framed}
@@ -214,6 +218,7 @@ let playingNow: HTMLAudioElement | null = null;
 
 /** A voice: one button to hear it, who it is, and the line to give Claude. */
 export function VoiceCard({ item }: { item: LibraryItem }) {
+  const t = useT();
   const extra = (item.extra ?? {}) as Record<string, unknown>;
   const audio = useRef<HTMLAudioElement>(null);
   const [playing, setPlaying] = useState(false);
@@ -237,7 +242,7 @@ export function VoiceCard({ item }: { item: LibraryItem }) {
         <div className="cs-voice-who">
           <div>
             <b>{item.name}</b>
-            {extra.default === true && <span className="cs-voice-default">Default</span>}
+            {extra.default === true && <span className="cs-voice-default">{t('Default')}</span>}
           </div>
           {typeof extra.kind === 'string' && <span>{extra.kind}</span>}
         </div>
@@ -254,7 +259,7 @@ export function VoiceCard({ item }: { item: LibraryItem }) {
         <CopyButton value={voiceSnippet(extra)}>
           {({ copied, copy }) => (
             <button type="button" className="cs-voice-copy" onClick={copy}>
-              {copied ? 'Copied' : 'Copy for Claude'}
+              {copied ? t('Copied') : t('Copy for Claude')}
             </button>
           )}
         </CopyButton>

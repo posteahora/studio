@@ -10,8 +10,10 @@ import { LoadError } from '@/components/query-state';
 import { Swatches } from '@/components/swatches';
 import { themeHref, themesQuery } from '@/lib/queries/library';
 import { ThemeFormModal } from './theme-form';
+import { useT } from '@/lib/i18n';
 
 function ThemeCard({ theme }: { theme: ThemeSummary }) {
+  const t = useT();
   return (
     <Card component={Link} href={themeHref(theme.slug)} h="100%" p={0} style={{ overflow: 'hidden' }}>
       {theme.previewUrl && /\.(mp4|webm)$/i.test(theme.previewUrl.split('?')[0]!) ? (
@@ -31,7 +33,7 @@ function ThemeCard({ theme }: { theme: ThemeSummary }) {
           </Text>
           {theme.source === 'custom' && (
             <span className="cs-pill" data-tone="todo" style={{ flexShrink: 0 }}>
-              Yours
+              {t('Yours')}
             </span>
           )}
         </Group>
@@ -61,6 +63,7 @@ function Section({ title, hint, themes }: { title: string; hint: string; themes:
 }
 
 export function Library() {
+  const t = useT();
   const themes = useQuery(themesQuery);
   const [creating, { open, close }] = useDisclosure(false);
 
@@ -74,7 +77,7 @@ export function Library() {
     );
   }
   if (themes.isError) {
-    return <LoadError title="Could not load the library" error={themes.error} onRetry={() => themes.refetch()} />;
+    return <LoadError title={t('Could not load the library')} error={themes.error} onRetry={() => themes.refetch()} />;
   }
 
   const of = (filter: (theme: ThemeSummary) => boolean) => themes.data.filter(filter);
@@ -85,19 +88,19 @@ export function Library() {
     <Stack gap="xl">
       <header className="cs-page-head">
         <div>
-          <Title order={1}>Styles</Title>
-          <p>Every style is a full look: graphics, text, effects, transitions, sounds and captions.</p>
+          <Title order={1}>{t('Styles')}</Title>
+          <p>{t('Every style is a full look: graphics, text, effects, transitions, sounds and captions.')}</p>
         </div>
         <Button leftSection={<Icon.Colors size={17} />} onClick={open}>
-          Make your own
+          {t('Make your own')}
         </Button>
       </header>
 
-      <Section title="Your styles" hint="Built-in styles with your colours and fonts." themes={own} />
+      <Section title={t('Your styles')} hint={t('Built-in styles with your colours and fonts.')} themes={own} />
 
-      <Section title="Built in" hint="Pick one when you start a video, or let Claude choose." themes={builtin} />
-      <Section title="App screens" hint="Interfaces to show in a video, in any style." themes={of((theme) => theme.kind === 'kit')} />
-      <Section title="For every style" hint="Effects, transitions, sounds and voices that work everywhere." themes={of((theme) => theme.kind === 'shared')} />
+      <Section title={t('Built in')} hint={t('Pick one when you start a video, or let Claude choose.')} themes={builtin} />
+      <Section title={t('App screens')} hint={t('Interfaces to show in a video, in any style.')} themes={of((theme) => theme.kind === 'kit')} />
+      <Section title={t('For every style')} hint={t('Effects, transitions, sounds and voices that work everywhere.')} themes={of((theme) => theme.kind === 'shared')} />
 
       <ThemeFormModal opened={creating} onClose={close} bases={builtin} />
     </Stack>

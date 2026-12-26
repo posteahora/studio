@@ -1,4 +1,5 @@
 import { handToAgent } from '@/lib/hand-to-agent';
+import type { Translate } from '@/lib/i18n';
 import type { Mark } from '@contentskills/api-schema';
 
 /**
@@ -67,7 +68,7 @@ export const publishRequest = (project: string) =>
     'Post or schedule only after I say yes to the final text, the accounts and the time.',
   ].join('\n');
 
-export const publishVideo = (project: string, title: string) =>
-  handToAgent(publishRequest(project), `Publish “${title}”`, 'Claude writes the captions and posts through PosteAhora. It asks you before anything goes out.');
+export const publishVideo = (project: string, title: string, t: Translate) =>
+  handToAgent(publishRequest(project), t('Publish “{title}”', { title }), t('Claude writes the captions and posts through PosteAhora. It asks you before anything goes out.'));
 
 export { handToAgent };

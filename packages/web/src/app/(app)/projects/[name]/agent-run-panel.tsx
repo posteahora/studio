@@ -6,21 +6,23 @@ import { useEffect, useRef, useState } from 'react';
 import { V2Icon } from '@/components/icons';
 import { agentKeys, agentRunQuery, canRunHere, stopAgentRun, type AgentRun } from '@/lib/agent-run';
 import { projectKeys } from '@/lib/queries/projects';
+import { useT, type TextKey } from '@/lib/i18n';
 
-const TITLE: Record<AgentRun['status'], string> = {
+const TITLE: Record<AgentRun['status'], TextKey> = {
   running: 'Claude Code is working on this video',
   done: 'Claude Code is done',
   failed: 'Claude Code could not finish',
   stopped: 'You stopped Claude Code',
 };
 const TONE: Record<AgentRun['status'], string> = { running: 'run', done: 'ok', failed: 'fail', stopped: 'wait' };
-const PILL: Record<AgentRun['status'], string> = { running: 'Working', done: 'Done', failed: 'Failed', stopped: 'Stopped' };
+const PILL: Record<AgentRun['status'], TextKey> = { running: 'Working#now', done: 'Done', failed: 'Failed', stopped: 'Stopped' };
 
 /**
  * What the user's own Claude Code is doing on this video ("Fix with Claude Code" in the request dialog): each step as
  * it happens, a Stop button, and Claude's answer when it is done. The storyboard and the notes on the page follow along.
  */
 export function AgentRunPanel({ name }: { name: string }) {
+  const t = useT();
   const queryClient = useQueryClient();
   const query = useQuery(agentRunQuery(name));
   const run = query.data ?? null;
@@ -51,25 +53,25 @@ export function AgentRunPanel({ name }: { name: string }) {
         <Group gap={10} wrap="nowrap">
           {running ? <Loader size={16} /> : null}
           <Text fw={700} size="sm">
-            {TITLE[run.status]}
+            {t(TITLE[run.status])}
           </Text>
           <span className="cs-pill" data-tone={TONE[run.status]}>
-            {PILL[run.status]}
+            {t(PILL[run.status])}
           </span>
         </Group>
         {running ? (
           <Button size="compact-sm" variant="default" loading={stop.isPending} onClick={() => stop.mutate()}>
-            Stop
+            {t('Stop')}
           </Button>
         ) : (
           <Button size="compact-sm" variant="default" leftSection={<V2Icon.Close size={14} />} onClick={() => setHidden(run.id)}>
-            Close
+            {t('Close')}
           </Button>
         )}
       </Group>
       {shown.length > 0 && (
         <ol className="cs-agent-run-steps">
-          {steps.length > shown.length && <li data-kind="more">{steps.length - shown.length} earlier steps</li>}
+          {steps.length > shown.length && <li data-kind="more">{t('{n} earlier step | {n} earlier steps', { n: steps.length - shown.length })}</li>}
           {shown.map((step, index) => {
             const current = running && index === shown.length - 1;
             return (
@@ -77,7 +79,7 @@ export function AgentRunPanel({ name }: { name: string }) {
                 <span className="cs-agent-run-mark" aria-hidden>
                   {current ? <Loader size={12} /> : step.kind === 'warn' || step.kind === 'error' ? <V2Icon.Warning size={13} /> : <V2Icon.Check size={12} />}
                 </span>
-                {step.text}
+                {t.server(step.text)}
               </li>
             );
           })}
@@ -90,12 +92,12 @@ export function AgentRunPanel({ name }: { name: string }) {
       )}
       {run.error && (
         <Text size="sm" c="red" role="alert">
-          {run.error}
+          {t.server(run.error)}
         </Text>
       )}
       {run.status === 'done' && (
         <Text size="xs" c="dimmed">
-          Look over the changes. Nothing is approved or posted without you.
+          {t('Look over the changes. Nothing is approved or posted without you.')}
         </Text>
       )}
     </section>
