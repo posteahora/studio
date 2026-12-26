@@ -114,7 +114,7 @@ from the signed-in session).
 ### 4. Settings
 
 [env.example](../env.example) explains every setting. Locally one `.env` at the repository root feeds every service.
-In production set them in each service's environment: `npm run start` for the API, the MCP server and the preview does
+In production set them in each service's environment, with `NODE_ENV=production`: `npm run start` for the API, the MCP server and the preview does
 not read `.env` (the web app does, when the file is there).
 
 | Service | Must have | Also reads |
@@ -184,16 +184,19 @@ things keep that contained:
 
 - **Chrome's own sandbox**, which needs both the seccomp profile and `CHROME_SANDBOX=1` shown above. Without both, the
   image runs Chrome without its sandbox.
-- **A filtering proxy inside the worker.** The browser's traffic goes through it and reaches public addresses on ports
-  80 and 443 only.
-- **Your network.** Give the workers no route to private addresses all the same: the proxy covers the browser, not a
-  process that has escaped it.
+- **A filtering proxy inside the worker.** The browser's traffic and the download of a reference reel go through it and
+  reach public addresses on ports 80 and 443 only.
+- **Your network.** Give the workers no route to private addresses all the same: the proxy covers what is sent to it,
+  not a process that has escaped the browser.
 
 Two switches decide what users' agents may send:
 
 - `ALLOW_CUSTOM_CODE=false` turns off pieces and shaders written by users' agents.
 - `ALLOW_THEME_PYTHON=true` lets a user's own theme carry Python effects and caption styles. These run inside the
-  pipeline's own process, not in the browser: turn it on only when every job runs in a container of its own.
+  pipeline's own process, not in the browser: turn it on only when every job runs in a container of its own. Such a
+  worker checks when it starts that this code could not read its keys, and stops with the reason if it could: run it
+  from the image, as the image's own user. Do not
+  `docker exec` into it or give it a health check that runs a command: such a process carries the same keys, readable.
 
 ### 7. The library's previews
 

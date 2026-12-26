@@ -1,12 +1,13 @@
 import { createDb } from '@contentskills/db';
 import { createJobWorker, RENDER_QUEUE } from '@contentskills/queue';
-import { readEnv } from '@contentskills/shared';
+import { isLocalHost, readEnv } from '@contentskills/shared';
 import { createSupabaseStorage } from '@contentskills/storage';
 import { existsSync, readFileSync } from 'node:fs';
 import { resolve } from 'node:path';
 import pino from 'pino';
 import { startEgressProxy } from './egress-proxy';
-import { runPipelineCommand } from './run-command';
+import { themePythonProblem } from './own-secrets';
+import { pipelineEnv, runPipelineCommand } from './run-command';
 import { runJob } from './run-job';
 import { builtinThemesOf } from './workspace';
 
@@ -37,6 +38,17 @@ const pipelineDir = resolve(env.PIPELINE_DIR);
 if (!existsSync(resolve(pipelineDir, 'pipeline/make.mjs'))) {
   log.error({ pipelineDir }, 'PIPELINE_DIR is not a checkout of the pipeline');
   process.exit(1);
+}
+
+if (env.ALLOW_THEME_PYTHON === 'true') {
+  const { SUPABASE_DB_POSTGRES_URL, SUPABASE_DB_SECRET_KEY, SECRETS_KEY, REDIS_URL } = env;
+  const problem = await themePythonProblem({ SUPABASE_DB_POSTGRES_URL, SUPABASE_DB_SECRET_KEY, SECRETS_KEY, REDIS_URL }, pipelineEnv());
+  // `npm run dev` against a Supabase on this same computer has nobody else's work to protect.
+  if (problem && env.NODE_ENV !== 'production' && [env.SUPABASE_DB_URL, env.SUPABASE_DB_POSTGRES_URL].every((address) => isLocalHost(new URL(address).host))) log.warn(problem);
+  else if (problem) {
+    log.error(problem);
+    process.exit(1);
+  }
 }
 
 // Pages the renderer draws go out through this, to public sites only. The Chrome

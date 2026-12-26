@@ -1,0 +1,25 @@
+# Security checks
+
+Every security check of this repository gets a row here, newest first, whether it found something or not.
+
+- **Weekly**, on Mondays: the past week's changes, and the dependencies against published advisories (`npm audit`).
+- **Monthly**, on the 1st: the whole code base, against [SECURITY.md](SECURITY.md).
+
+| Date | Check | Commit checked | Result |
+|---|---|---|---|
+| 2026-12-26 | Whole code base (first check) | `454952d` | Problems found, all fixed: [#6](https://github.com/posteahora/studio/pull/6), [#7](https://github.com/posteahora/studio/pull/7), [#8](https://github.com/posteahora/studio/pull/8). Dependencies: 0 known vulnerabilities. Not covered: a hosted install, and the worker's Docker image. |
+
+## What a result means
+
+- **No new problems**: the check found nothing that was not already known and fixed.
+- **Problems found, all fixed**: the fixes are in `main`, with links.
+- **Fixes in progress**: something was found and is not fixed yet. What it is stays private until the fix is in `main`;
+  then the row changes.
+
+The checks are done by an AI agent (Claude) that did not write the code, following
+[the procedure](../.claude/skills/security-audit/SKILL.md), and the maintainer reviews what it finds. This is not an
+audit by an outside company, and no check can promise that nothing is left. A row speaks for the commit it names, not
+for a changed copy or for how somebody hosts it.
+
+Found something yourself? Please do not open a public issue with the details: open one that only asks for a private way
+to report it.
