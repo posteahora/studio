@@ -52,16 +52,26 @@ COPY --chown=worker packages/worker-render/chrome-wrapper.sh /home/worker/chrome
 RUN chmod +x /home/worker/chrome \
     && echo "$(find /home/worker/pipeline/.tools/browser -name chrome-headless-shell -type f | head -1)" > /home/worker/chrome-bin
 
-COPY --from=build --chown=worker /app/node_modules ./app/node_modules
-COPY --from=build --chown=worker /app/packages/worker-render/dist ./app/packages/worker-render/dist
-COPY --from=build --chown=worker /app/packages/worker-render/package.json ./app/packages/worker-render/package.json
+# The worker itself belongs to root and lives outside its user's home, so nothing a job runs can change it.
+COPY --from=build /app/node_modules /app/node_modules
+COPY --from=build /app/packages/worker-render/dist /app/packages/worker-render/dist
+COPY --from=build /app/packages/worker-render/package.json /app/packages/worker-render/package.json
 ENV NODE_ENV=production \
     PIPELINE_DIR=/home/worker/pipeline \
     WORKER_CACHE_DIR=/home/worker/cache \
     CHROME_PATH=/home/worker/chrome
-WORKDIR /home/worker/app/packages/worker-render
+WORKDIR /app/packages/worker-render
 # Start a virtual display first, so the shader engine can open an OpenGL context,
 # then become the worker (so it receives the stop signal and can finish its job).
-RUN printf '#!/bin/sh\nXvfb :99 -screen 0 1280x1024x24 -nolisten tcp >/dev/null 2>&1 &\nexport DISPLAY=:99\nexport CHROME_BIN="$(cat /home/worker/chrome-bin)"\nexec node dist/index.js\n' > /home/worker/start \
-    && chmod +x /home/worker/start
-CMD ["/home/worker/start"]
+# The worker's settings hold its database and storage keys. Linux lets a process
+# read the environment of any other of the same user, except one started from a
+# file that user may run but not read: so the worker runs from such a copy of
+# Node, and the display is started without the settings. --disable-sigusr1: no
+# other process may open the worker's debugger. own-secrets.ts checks all this.
+# The start script belongs to root too: a restarted container runs it again.
+USER root
+RUN install -o root -g root -m 0711 "$(command -v node)" /usr/local/bin/worker-node \
+    && printf '#!/bin/sh\nenv -i PATH="$PATH" HOME="$HOME" Xvfb :99 -screen 0 1280x1024x24 -nolisten tcp >/dev/null 2>&1 &\nexport DISPLAY=:99\nexport CHROME_BIN="$(cat /home/worker/chrome-bin)"\nexec /usr/local/bin/worker-node --disable-sigusr1 dist/index.js\n' > /usr/local/bin/start-worker \
+    && chmod 0755 /usr/local/bin/start-worker
+USER worker
+CMD ["/usr/local/bin/start-worker"]
