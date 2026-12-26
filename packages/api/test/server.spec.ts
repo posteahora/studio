@@ -1,5 +1,5 @@
-import { afterAll, beforeAll, describe, expect, it } from 'vitest';
-import { sign, startHarness, USER_A, type Harness } from './harness';
+import { afterAll, afterEach, beforeAll, beforeEach, describe, expect, it } from 'vitest';
+import { sign, startHarness, USER_A, USER_B, type Harness } from './harness';
 
 const USER_ID = USER_A;
 let h: Harness;
@@ -95,5 +95,69 @@ describe('API on a person’s own computer', () => {
       expect(me.statusCode, host).toBe(403);
     }
     expect(await local.db.selectFrom('users').select('id').execute()).toEqual([]);
+  });
+});
+
+describe('the request limit', () => {
+  let limited: Harness;
+
+  beforeEach(async () => {
+    limited = await startHarness({ rateLimitPerMinute: 3 });
+  });
+
+  afterEach(() => limited.close());
+
+  const me = async (token: string) => (await limited.app.inject({ method: 'GET', url: '/v1/me', headers: { authorization: `Bearer ${token}` } })).statusCode;
+
+  it('stops one person without stopping another at the same address, as everyone on the MCP server is', async () => {
+    const [a, b] = [await sign(USER_A), await sign(USER_B)];
+    expect([await me(a), await me(a), await me(a), await me(a)]).toEqual([200, 200, 200, 429]);
+    expect(await me(b)).toBe(200);
+  });
+
+  it('is one limit per person, whichever of their credentials they use', async () => {
+    const agent = await sign(USER_A, { clientId: 'an-mcp-client' });
+    const web = await sign(USER_A);
+    expect([await me(agent), await me(web), await me(agent), await me(web)]).toEqual([200, 200, 200, 429]);
+  });
+
+  it('counts refused tokens by address, however many are made up, and never against a real person', async () => {
+    const guesses = [];
+    for (let i = 0; i < 4; i++) guesses.push(await me(`csk_made-up-${i}`));
+    expect(guesses).toEqual([401, 401, 401, 429]);
+    expect(await me(await sign(USER_A))).toBe(200);
+  });
+
+  it('stops looking keys up for an address that only guesses, even all at once, but lets the others there through', async () => {
+    const session = await sign(USER_A);
+    const made = await limited.app.inject({ method: 'POST', url: '/v1/api-keys', headers: { authorization: `Bearer ${session}` }, payload: { name: 'mine' } });
+    const key = made.json().key as string;
+    expect(await me(key)).toBe(200);
+    let lookups = 0;
+    const query = limited.pg.query.bind(limited.pg);
+    limited.pg.query = ((...args: Parameters<typeof query>) => (String(args[0]).includes('api_keys') && lookups++, query(...args))) as typeof limited.pg.query;
+    const codes = await Promise.all(Array.from({ length: 60 }, (_, i) => me(`csk_made-up-${i}`)));
+    expect(codes.every((code) => code === 401 || code === 429)).toBe(true);
+    expect(lookups).toBeGreaterThan(0);
+    expect(lookups).toBeLessThanOrEqual(30);
+    // The address is out of guesses; a key that worked before, and any session, still get in.
+    expect(await me(key)).toBe(200);
+    expect(await me(await sign(USER_B))).toBe(200);
+  });
+
+  it('does not take a failing database for a wrong key', async () => {
+    const query = limited.pg.query;
+    limited.pg.query = (() => Promise.reject(new Error('down'))) as typeof limited.pg.query;
+    for (let i = 0; i < 40; i++) await me('csk_somebody-real');
+    limited.pg.query = query;
+    // Not turned away unlooked: 429 only comes from the ordinary limit, which a real person does not share.
+    const made = await limited.app.inject({ method: 'POST', url: '/v1/api-keys', headers: { authorization: `Bearer ${await sign(USER_A)}` }, payload: { name: 'mine' } });
+    expect(await me(made.json().key as string)).toBe(200);
+  });
+
+  it('still limits public routes', async () => {
+    const codes = [];
+    for (let i = 0; i < 4; i++) codes.push((await limited.app.inject({ method: 'GET', url: '/health' })).statusCode);
+    expect(codes).toEqual([200, 200, 200, 429]);
   });
 });

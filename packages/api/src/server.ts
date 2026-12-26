@@ -2,10 +2,10 @@ import type { ErrorResponse } from '@contentskills/api-schema';
 import { isLocalHost, type TokenVerifier } from '@contentskills/shared';
 import cors from '@fastify/cors';
 import helmet from '@fastify/helmet';
-import rateLimit from '@fastify/rate-limit';
+import rateLimit, { normalizeIP } from '@fastify/rate-limit';
 import swagger from '@fastify/swagger';
 import { TypeBoxValidatorCompiler } from '@fastify/type-provider-typebox';
-import Fastify, { type FastifyInstance } from 'fastify';
+import Fastify, { type FastifyInstance, type FastifyRequest } from 'fastify';
 import { ClientError } from './lib/errors';
 import { authPlugin } from './plugins/auth';
 import { apiKeyRoutes } from './routes/api-key.routes';
@@ -126,7 +126,22 @@ export async function buildServer(deps: ServerDeps, options: ServerOptions): Pro
     methods: ['GET', 'POST', 'PUT', 'PATCH', 'DELETE'],
     allowedHeaders: ['authorization', 'content-type'],
   });
-  await app.register(rateLimit, { max: options.rateLimitPerMinute ?? 300, timeWindow: '1 minute' });
+  // Counted per person, not per address: everyone who comes through the MCP server shares its address. A request that
+  // proves nobody (a public route, a refused token) counts for the address it came from. The auth plugin and the public
+  // routes do the counting (lib/route.ts), because only they know which of the two it is.
+  await app.register(rateLimit, {
+    global: false,
+    max: options.rateLimitPerMinute ?? 300,
+    timeWindow: '1 minute',
+    keyGenerator: (request) => (request.user ? `user:${request.user.userId}` : `address:${normalizeIP(request.ip)}`),
+  });
+  app.decorate('countRequest', app.rateLimit());
+  // An address that keeps guessing API keys is turned away before the next one is looked up (plugins/auth.ts). Ten times
+  // the limit, and only wrong keys count, because that address may be the MCP server's, with everyone else behind it.
+  app.decorate(
+    'wrongKeys',
+    app.createRateLimit({ max: 10 * (options.rateLimitPerMinute ?? 300), timeWindow: '1 minute', keyGenerator: (request: FastifyRequest) => normalizeIP(request.ip) }),
+  );
   await app.register(swagger, {
     openapi: {
       info: { title: 'PosteAhora Studio API', version: API_VERSION },
@@ -147,7 +162,7 @@ export async function buildServer(deps: ServerDeps, options: ServerOptions): Pro
   settingsRoutes(app, { settings: deps.settings, users: deps.users });
   secretRoutes(app, { secrets: deps.secrets, users: deps.users });
   musicRoutes(app, { music: deps.music, users: deps.users });
-  app.get('/openapi.json', { schema: { hide: true } }, async () => app.swagger());
+  app.get('/openapi.json', { schema: { hide: true }, onRequest: app.countRequest }, async () => app.swagger());
 
   return app;
 }
