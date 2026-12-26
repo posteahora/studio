@@ -759,7 +759,7 @@ export const es = {
   // video-state
   'Being changed…': 'Cambiándose…',
   'Being made…': 'Haciéndose…',
-  'A change failed': 'Falló un cambio',
+  'A change failed': 'Algo falló',
   'The video was not made': 'El video no se hizo',
   Approved: 'Aprobado',
   'Changed: needs your approval': 'Cambió: por aprobar',
