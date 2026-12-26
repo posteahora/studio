@@ -6,10 +6,11 @@ import { queryOptions, useMutation, useQuery, useQueryClient } from '@tanstack/r
 import { useEffect, useState, type FormEvent } from 'react';
 import { LoadError } from '@/components/query-state';
 import { api, unwrap } from '@/lib/api';
+import { useT, type TextKey } from '@/lib/i18n';
 
 /* eslint-disable @typescript-eslint/no-explicit-any */
 /** The mix settings (audio.* in the pipeline's settings): key, label, default, hint, range. */
-const MIX: [string, string, number, string, number, number][] = [
+const MIX: [string, TextKey, number, TextKey, number, number][] = [
   ['music.gain', 'Music level', -15, 'Against the voice', -40, 0],
   ['music.duck', 'Music dip under speech', 6, 'How far it drops', 0, 20],
   ['music.max', 'Music at its loudest', -10, 'A ceiling', -40, 0],
@@ -30,10 +31,11 @@ const ME = [
   ['role', 'Role', 'Founder · Example Co'],
   ['brand', 'Brand', 'Example Co'],
   ['keyword', 'Comment keyword', 'GUIDE'],
-] as const;
+] as const satisfies [string, TextKey, string][];
 
 /** Who the user is on screen, and how their videos sound: the open-source `settings/user.json`. */
 export function Profile() {
+  const t = useT();
   const queryClient = useQueryClient();
   const settings = useQuery(settingsQuery);
   const [me, setMe] = useState<Record<string, string>>({});
@@ -74,13 +76,13 @@ export function Profile() {
     },
     onSuccess: (next) => {
       queryClient.setQueryData(settingsQuery.queryKey, next);
-      notifications.show({ message: 'Saved. New videos will use these.' });
+      notifications.show({ message: t('Saved. New videos will use these.') });
     },
     onError: (error) => notifications.show({ color: 'red', message: error.message }),
   });
 
   if (settings.isPending) return <Skeleton h={220} />;
-  if (settings.isError) return <LoadError title="Could not load your settings" error={settings.error} onRetry={() => settings.refetch()} />;
+  if (settings.isError) return <LoadError title={t('Could not load your settings')} error={settings.error} onRetry={() => settings.refetch()} />;
 
   function submit(event: FormEvent) {
     event.preventDefault();
@@ -91,16 +93,16 @@ export function Profile() {
       <form onSubmit={submit}>
         <Stack gap="sm">
           <div>
-            <Text fw={700}>You, on screen</Text>
+            <Text fw={700}>{t('You, on screen')}</Text>
             <Text size="sm" c="dimmed">
-              Pieces that show a name, a handle or a call to action use these.
+              {t('Pieces that show a name, a handle or a call to action use these.')}
             </Text>
           </div>
           <SimpleGrid cols={{ base: 1, sm: 2 }}>
             {ME.map(([key, label, placeholder]) => (
               <TextInput
                 key={key}
-                label={label}
+                label={t(label)}
                 placeholder={placeholder}
                 maxLength={200}
                 value={me[key] ?? ''}
@@ -112,40 +114,40 @@ export function Profile() {
             ))}
           </SimpleGrid>
           <Text fw={700} mt="xs">
-            Sound and captions
+            {t('Sound and captions')}
           </Text>
           <SimpleGrid cols={{ base: 1, sm: 3 }}>
-            <NumberInput label="Voice loudness" description="-14 suits most apps (LUFS)" min={-30} max={-5} value={lufs} onChange={setLufs} />
-            <NumberInput label="Lowest caption line" description="Pixels from the top, of 1920" min={800} max={1700} step={10} value={bottom} onChange={setBottom} />
+            <NumberInput label={t('Voice loudness')} description={t('-14 suits most apps (LUFS)')} min={-30} max={-5} value={lufs} onChange={setLufs} />
+            <NumberInput label={t('Lowest caption line')} description={t('Pixels from the top, of 1920')} min={800} max={1700} step={10} value={bottom} onChange={setBottom} />
             <Select
-              label="Voice"
-              description="For videos from a script"
+              label={t('Voice')}
+              description={t('For videos from a script')}
               allowDeselect={false}
               value={provider}
               onChange={(value) => value && setProvider(value)}
               data={[
-                { value: 'kokoro', label: 'Built-in voice' },
-                { value: 'recorded', label: 'My own recording' },
-                { value: 'elevenlabs', label: 'ElevenLabs (your own key)' },
+                { value: 'kokoro', label: t('Built-in voice') },
+                { value: 'recorded', label: t('My own recording') },
+                { value: 'elevenlabs', label: t('ElevenLabs (your own key)') },
               ]}
             />
           </SimpleGrid>
           <details>
             <Text component="summary" fw={700} style={{ cursor: 'pointer' }}>
-              Advanced sound
+              {t('Advanced sound')}
             </Text>
             <Text size="sm" c="dimmed" mt={4} mb="sm">
-              The mix: how loud music and sound effects sit against your voice, in decibels. The defaults suit most videos.
+              {t('The mix: how loud music and sound effects sit against your voice, in decibels. The defaults suit most videos.')}
             </Text>
             <SimpleGrid cols={{ base: 2, sm: 4 }}>
               {MIX.map(([key, label, , hint, min, max]) => (
-                <NumberInput key={key} label={label} description={hint} min={min} max={max} step={0.5} value={mix[key] ?? ''} onChange={(value) => setMix((current) => ({ ...current, [key]: value }))} />
+                <NumberInput key={key} label={t(label)} description={t(hint)} min={min} max={max} step={0.5} value={mix[key] ?? ''} onChange={(value) => setMix((current) => ({ ...current, [key]: value }))} />
               ))}
             </SimpleGrid>
           </details>
           <Group>
             <Button type="submit" variant="default" loading={save.isPending}>
-              Save settings
+              {t('Save settings')}
             </Button>
           </Group>
         </Stack>

@@ -1,9 +1,9 @@
-import type { Metadata } from 'next';
 import { connection } from 'next/server';
 import { mcpAddress } from '@/lib/mcp-address';
 import { Connections } from './connections';
+import { pageTitle } from '@/lib/i18n/server';
 
-export const metadata: Metadata = { title: 'Connections' };
+export const generateMetadata = () => pageTitle('Connections');
 
 export default async function ConnectionsPage() {
   await connection();

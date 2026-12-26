@@ -7,6 +7,7 @@ import { useEffect, useImperativeHandle, useRef, useState, type ReactNode, type 
 import { Icon } from '@/components/icons';
 import { api, ApiError, unwrap } from '@/lib/api';
 import { env } from '@/lib/env';
+import { useT, type TextKey } from '@/lib/i18n';
 
 export interface PlayerHandle {
   /** Play from where a scene starts: "click a scene to watch it". `fallback` is used until the preview knows the scene. */
@@ -17,7 +18,7 @@ export interface PlayerHandle {
   pause(): void;
 }
 type Voice = 'none' | 'draft' | 'own' | 'recording';
-const VOICE: Record<Voice, string> = {
+const VOICE: Record<Voice, TextKey> = {
   none: 'No voice yet · timing is estimated',
   draft: '● Built-in voice (free)',
   own: '● Your voice',
@@ -48,6 +49,7 @@ export function StoryboardPlayer({
   onTime?: (seconds: number, sceneId: string | null) => void;
   ref?: Ref<PlayerHandle>;
 }) {
+  const t = useT();
   const frame = useRef<HTMLIFrameElement>(null);
   const [ready, setReady] = useState<{ duration: number; voice: Voice; shots: { id: string; start: number; end: number }[] } | null>(null);
   const [time, setTime] = useState(0);
@@ -130,11 +132,11 @@ export function StoryboardPlayer({
         {!unavailable && (
           <Group gap="xs">
             <Text size="xs" c="red">
-              {failed ?? 'The live preview could not be opened.'}
+              {failed ?? t('The live preview could not be opened.')}
             </Text>
             {/* Clearing the failure draws the live picture again, from the start. */}
             <Anchor component="button" type="button" size="xs" onClick={() => (failed ? setFailed(null) : void link.refetch())}>
-              Try again
+              {t('Try again')}
             </Anchor>
           </Group>
         )}
@@ -152,7 +154,7 @@ export function StoryboardPlayer({
             ref={frame}
             key={link.data.url}
             src={`${link.data.url}&view=storyboard`}
-            title="Live preview of the storyboard"
+            title={t('Live preview of the storyboard')}
             allow="autoplay"
             style={{ position: 'absolute', inset: 0, width: '100%', height: '100%', border: 0 }}
           />
@@ -160,20 +162,20 @@ export function StoryboardPlayer({
         {cover}
       </div>
       <Group gap="xs" wrap="nowrap">
-        <ActionIcon size={40} radius="xl" variant="filled" color="dark" className="cs-play" aria-label={playing ? 'Pause' : 'Play'} disabled={!ready} onClick={toggle}>
+        <ActionIcon size={40} radius="xl" variant="filled" color="dark" className="cs-play" aria-label={playing ? t('Pause') : t('Play')} disabled={!ready} onClick={toggle}>
           {playing ? <Icon.Pause size={18} /> : <Icon.Play size={18} />}
         </ActionIcon>
-        <Slider aria-label="Move through the video" style={{ flex: 1 }} size="sm" min={0} max={Math.max(0.1, duration)} step={0.05} value={Math.min(time, duration)} label={null} disabled={!ready} onChange={(value) => tell({ seek: value })} />
+        <Slider aria-label={t('Move through the video')} style={{ flex: 1 }} size="sm" min={0} max={Math.max(0.1, duration)} step={0.05} value={Math.min(time, duration)} label={null} disabled={!ready} onChange={(value) => tell({ seek: value })} />
       </Group>
       {ready && project.sections.length > 1 && (
-        <div className="cs-strip" role="group" aria-label="The scenes, in order">
+        <div className="cs-strip" role="group" aria-label={t('The scenes, in order')}>
           {project.sections.map((section, index) => (
             <button
               key={section.id}
               type="button"
               style={{ flex: `${Math.max(0.01, section.end - section.start)} 0 0` }}
               data-current={section.id === current?.id || undefined}
-              title={`Scene ${index + 1}: ${section.title}`}
+              title={t('Scene {index}: {title}', { index: index + 1, title: section.title })}
               onClick={() => tell({ seek: section.start, play: true })}
             >
               {index + 1}
@@ -188,7 +190,7 @@ export function StoryboardPlayer({
         </Text>
         {ready && (
           <Text size="xs" c="dimmed">
-            {VOICE[ready.voice]}
+            {t(VOICE[ready.voice])}
           </Text>
         )}
       </Group>
@@ -204,7 +206,7 @@ export function StoryboardPlayer({
             setSafe(!safe);
           }}
         >
-          {safe ? 'Hide the app buttons' : 'Show what Instagram and TikTok cover'}
+          {safe ? t('Hide the app buttons') : t('Show what Instagram and TikTok cover')}
         </Anchor>
       </Group>
     </Stack>

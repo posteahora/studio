@@ -18,15 +18,16 @@ import { projectsQuery } from '@/lib/queries/projects';
 import { saveLink } from '@/lib/save-link';
 import { ago, videoState, type VideoState } from '@/lib/video-state';
 import { publishVideo } from './[name]/agent-request';
+import { useT, type Translate } from '@/lib/i18n';
 
 const TONE: Record<VideoState, string> = { working: 'run', failed: 'fail', ask: 'todo', done: 'ok', idle: 'plain' };
 type Filter = 'all' | 'progress' | 'final' | 'archived';
 
 /** Saves the finished file from a card: its link is made when asked for, since it works for an hour. */
-export async function downloadVideo(project: Pick<ProjectSummary, 'name'>) {
+export async function downloadVideo(project: Pick<ProjectSummary, 'name'>, t: Translate) {
   try {
     const file = await finishedVideo(project.name);
-    if (!file) throw new Error('This video has no finished file yet.');
+    if (!file) throw new Error(t('This video has no finished file yet.'));
     const name = `${project.name}.mp4`;
     const link = document.createElement('a');
     link.href = saveLink(file.url, name);
@@ -38,7 +39,8 @@ export async function downloadVideo(project: Pick<ProjectSummary, 'name'>) {
 }
 
 function VideoCard({ project }: { project: ProjectSummary }) {
-  const { state, label } = videoState(project);
+  const t = useT();
+  const { state, label } = videoState(project, t);
   const title = project.title ?? project.name;
   return (
     <Card p={0} className="cs-video-card">
@@ -53,7 +55,7 @@ function VideoCard({ project }: { project: ProjectSummary }) {
           ) : (
             <span>
               <Icon.Film size={22} />
-              {project.title ? 'Not drawn yet' : 'Just started'}
+              {project.title ? t('Not drawn yet') : t('Just started')}
             </span>
           )}
         </div>
@@ -68,20 +70,20 @@ function VideoCard({ project }: { project: ProjectSummary }) {
           </span>
           {project.madeAt ? (
             <Group gap={2} wrap="nowrap">
-              <Tooltip label="Download">
-                <ActionIcon variant="subtle" size="md" aria-label={`Download ${title}`} onClick={() => void downloadVideo(project)}>
+              <Tooltip label={t('Download')}>
+                <ActionIcon variant="subtle" size="md" aria-label={t('Download {title}', { title })} onClick={() => void downloadVideo(project, t)}>
                   <Icon.Download size={17} />
                 </ActionIcon>
               </Tooltip>
-              <Tooltip label="Publish">
-                <ActionIcon variant="subtle" size="md" aria-label={`Publish ${title}`} onClick={() => void publishVideo(project.name, title)}>
+              <Tooltip label={t('Publish')}>
+                <ActionIcon variant="subtle" size="md" aria-label={t('Publish {title}', { title })} onClick={() => void publishVideo(project.name, title, t)}>
                   <Icon.Send size={17} />
                 </ActionIcon>
               </Tooltip>
             </Group>
           ) : (
-            <Text size="xs" c="dimmed" title={when(project.updatedAt)} style={{ whiteSpace: 'nowrap' }}>
-              {ago(project.updatedAt)}
+            <Text size="xs" c="dimmed" title={when(project.updatedAt, t.locale)} style={{ whiteSpace: 'nowrap' }}>
+              {ago(project.updatedAt, t)}
             </Text>
           )}
         </Group>
@@ -91,6 +93,7 @@ function VideoCard({ project }: { project: ProjectSummary }) {
 }
 
 export function Projects() {
+  const t = useT();
   const projects = useQuery({ ...projectsQuery, refetchInterval: 8000 });
   const [creating, create] = useDisclosure(false);
   const [filter, setFilter] = useState<Filter>('all');
@@ -105,11 +108,11 @@ export function Projects() {
     <Stack gap="lg">
       <header className="cs-page-head">
         <div>
-          <Title order={1}>My videos</Title>
-          <p>Claude writes the storyboard, you approve it here.</p>
+          <Title order={1}>{t('My videos')}</Title>
+          <p>{t('Claude writes the storyboard, you approve it here.')}</p>
         </div>
         <Button className="cs-create" leftSection={<Icon.Plus size={16} />} onClick={create.open}>
-          New video
+          {t('New video')}
         </Button>
       </header>
       {projects.isPending ? (
@@ -119,27 +122,27 @@ export function Projects() {
           ))}
         </SimpleGrid>
       ) : projects.isError ? (
-        <LoadError title="Could not load your videos" error={projects.error} onRetry={() => projects.refetch()} />
+        <LoadError title={t('Could not load your videos')} error={projects.error} onRetry={() => projects.refetch()} />
       ) : projects.data.length === 0 ? (
         <>
           <div className="cs-empty">
             <span>
               <Icon.Videos size={26} />
             </span>
-            <h2>Make your first video</h2>
-            <p>Give it a topic. Claude writes the script and draws every shot, and nothing is made until you say it looks right.</p>
+            <h2>{t('Make your first video')}</h2>
+            <p>{t('Give it a topic. Claude writes the script and draws every shot, and nothing is made until you say it looks right.')}</p>
             <Group gap="sm" mt="md" justify="center">
               <Button className="cs-create" leftSection={<Icon.Plus size={16} />} onClick={create.open}>
-                New video
+                {t('New video')}
               </Button>
             </Group>
           </div>
           <ol className="cs-flow">
             {[
-              ['Topic', 'You say what the video is about and how long it runs.'],
-              ['Storyboard', 'Claude splits it into shots. Leave a note on any of them.'],
-              ['Video', 'Approve it and it is made on this computer, with voice, music and sounds.'],
-              ['Publish', 'Download the file or send it to your networks with PosteAhora.'],
+              [t('Topic'), t('You say what the video is about and how long it runs.')],
+              [t('Storyboard'), t('Claude splits it into shots. Leave a note on any of them.')],
+              [t('Video'), t('Approve it and it is made on this computer, with voice, music and sounds.')],
+              [t('Publish'), t('Download the file or send it to your networks with PosteAhora.')],
             ].map(([name, line]) => (
               <li key={name}>
                 <b>{name}</b>
@@ -153,14 +156,14 @@ export function Projects() {
           <Group justify="space-between">
             <Segment
               as="filter"
-              label="Which videos to show"
+              label={t('Which videos to show')}
               value={filter}
               onChange={setFilter}
               items={[
-                { value: 'all', label: 'All', count: live.length },
-                { value: 'progress', label: 'In progress', count: live.length - final.length },
-                { value: 'final', label: 'Finished', count: final.length },
-                ...(archived.length ? [{ value: 'archived' as const, label: 'Archived', count: archived.length }] : []),
+                { value: 'all', label: t('All#videos'), count: live.length },
+                { value: 'progress', label: t('In progress'), count: live.length - final.length },
+                { value: 'final', label: t('Finished#videos'), count: final.length },
+                ...(archived.length ? [{ value: 'archived' as const, label: t('Archived'), count: archived.length }] : []),
               ]}
             />
           </Group>
@@ -169,8 +172,8 @@ export function Projects() {
               <span>
                 <Icon.Videos size={26} />
               </span>
-              <h2>{filter === 'final' ? 'Nothing finished yet' : filter === 'progress' ? 'Nothing in progress' : 'All of them are archived'}</h2>
-              <p>{filter === 'final' ? 'Press “Finish” on a video you are happy with and it moves here.' : filter === 'progress' ? 'Start a new one and it shows up here while Claude works on it.' : 'Open “Archived” to bring one back.'}</p>
+              <h2>{filter === 'final' ? t('Nothing finished yet') : filter === 'progress' ? t('Nothing in progress') : t('All of them are archived')}</h2>
+              <p>{filter === 'final' ? t('Press “Finish” on a video you are happy with and it moves here.') : filter === 'progress' ? t('Start a new one and it shows up here while Claude works on it.') : t('Open “Archived” to bring one back.')}</p>
             </div>
           ) : (
             <SimpleGrid cols={grid}>

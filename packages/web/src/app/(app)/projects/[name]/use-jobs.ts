@@ -6,6 +6,7 @@ import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query';
 import { api, unwrap } from '@/lib/api';
 import { isActive, jobKeys, jobsQuery } from '@/lib/queries/jobs';
 import { projectKeys } from '@/lib/queries/projects';
+import type { TextKey, Translate } from '@/lib/i18n';
 
 type StartInput = { kind: JobKind; cuts?: { start: number; end: number }[]; mode?: 'scenes' | 'strip' | 'ideas'; change?: string; scale?: 0.5 | 1 };
 
@@ -25,7 +26,7 @@ export function useJobs(name: string) {
   return { list, active, latest, start, busy: Boolean(active) || start.isPending, loaded: jobs.isSuccess };
 }
 
-const WORDS: Record<JobKind, string> = {
+const WORDS: Record<JobKind, TextKey> = {
   stills: 'Drawing the scenes',
   sketch: 'Drawing the storyboard sheet',
   make: 'Making the video',
@@ -51,4 +52,4 @@ const WORDS: Record<JobKind, string> = {
 };
 
 /** What a running job is doing, in a sentence. */
-export const jobWords = (job: Job) => (job.status === 'queued' ? `${WORDS[job.kind]}: waiting its turn` : `${WORDS[job.kind]}${job.step ? `: ${job.step.toLowerCase()}` : ''}`);
+export const jobWords = (job: Job, t: Translate) => (job.status === 'queued' ? `${t(WORDS[job.kind])}: ${t('waiting its turn')}` : `${t(WORDS[job.kind])}${job.step ? `: ${t.server(job.step).toLowerCase()}` : ''}`);
