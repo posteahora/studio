@@ -7,6 +7,7 @@ import { Children, createContext, isValidElement, useContext, useEffect, useStat
 import { createPortal } from 'react-dom';
 import { ScrollArea } from './misc';
 import { color, cx } from './style';
+import { useT } from '@/lib/i18n';
 
 type Side = 'top' | 'bottom' | 'left' | 'right';
 type Align = 'start' | 'center' | 'end';
@@ -39,6 +40,7 @@ export interface ModalProps {
 
 /** A centred dialog: white, 28px corners, a backdrop, the title and a close button on top. */
 export function Modal({ opened, onClose, title, children, size = 'md', withCloseButton = true, closeOnClickOutside = true, className }: ModalProps) {
+  const t = useT();
   const width = typeof size === 'number' ? `${size}px` : (WIDTH[size] ?? size);
   return (
     <Dialog.Root
@@ -57,7 +59,7 @@ export function Modal({ opened, onClose, title, children, size = 'md', withClose
             <header className="ui-Modal-header">
               {title ? <Dialog.Title className="ui-Modal-title">{title}</Dialog.Title> : <span />}
               {withCloseButton && (
-                <Dialog.Close className="ui-Modal-close" aria-label="Close">
+                <Dialog.Close className="ui-Modal-close" aria-label={t('Close')}>
                   <Close />
                 </Dialog.Close>
               )}

@@ -6,6 +6,7 @@ import { queryOptions, useMutation, useQuery, useQueryClient } from '@tanstack/r
 import { useState, type FormEvent } from 'react';
 import { api, unwrap } from '@/lib/api';
 import { libraryKeys } from '@/lib/queries/library';
+import { useT } from '@/lib/i18n';
 
 const filesQuery = (slug: string) =>
   queryOptions({
@@ -19,6 +20,7 @@ const safeName = (name: string) => name.replace(/[^A-Za-z0-9_.-]+/g, '-').replac
 
 /** The fonts (and, where allowed, pieces) a user has added to their own theme. */
 export function ThemeFiles({ slug }: { slug: string }) {
+  const t = useT();
   const queryClient = useQueryClient();
   const files = useQuery(filesQuery(slug));
   const [file, setFile] = useState<File | null>(null);
@@ -32,7 +34,7 @@ export function ThemeFiles({ slug }: { slug: string }) {
 
   const add = useMutation({
     mutationFn: async () => {
-      if (!file) throw new Error('Choose a file first.');
+      if (!file) throw new Error(t('Choose a file first.'));
       const fileName = safeName(file.name);
       const { file: record, upload } = await unwrap(
         api.library.addThemeFile({
@@ -46,14 +48,14 @@ export function ThemeFiles({ slug }: { slug: string }) {
       const sent = await fetch(upload.url, { method: upload.method, headers: upload.headers, body: file });
       if (!sent.ok) {
         await api.library.deleteThemeFile({ params: { slug, id: record.id } });
-        throw new Error('The upload did not go through. Try again.');
+        throw new Error(t('The upload did not go through. Try again.'));
       }
       return unwrap(api.library.completeThemeFile({ params: { slug, id: record.id } }));
     },
     onSuccess: async () => {
       setFile(null);
       setName('');
-      notifications.show({ message: 'Added to the theme.' });
+      notifications.show({ message: t('Added to the theme.') });
       await refresh();
     },
     onError: (error) => notifications.show({ color: 'red', message: error.message }),
@@ -69,10 +71,10 @@ export function ThemeFiles({ slug }: { slug: string }) {
     return (
       <Group gap="sm">
         <Text size="sm" c="red">
-          Your fonts and pieces could not be loaded.
+          {t('Your fonts and pieces could not be loaded.')}
         </Text>
         <Button size="compact-sm" variant="default" onClick={() => void files.refetch()}>
-          Try again
+          {t('Try again')}
         </Button>
       </Group>
     );
@@ -87,33 +89,33 @@ export function ThemeFiles({ slug }: { slug: string }) {
     <Card>
       <Stack gap="sm">
         <div>
-          <Text fw={700}>{piecesAllowed ? 'What this theme adds' : 'Your fonts'}</Text>
+          <Text fw={700}>{piecesAllowed ? t('What this theme adds') : t('Your fonts')}</Text>
           <Text size="sm" c="dimmed">
-            Add a font, then name its family in the theme’s look. {piecesAllowed && 'A piece is a .js file that draws one graphic. Claude adds the rest: transitions, effects, animations, a kit.'}
+            {t('Add a font, then name its family in the theme’s look.')} {piecesAllowed && t('A piece is a .js file that draws one graphic. Claude adds the rest: transitions, effects, animations, a kit.')}
           </Text>
         </div>
         {files.data.files.map((entry) => (
           <Group key={entry.id} justify="space-between" wrap="nowrap">
             <Group gap="xs" style={{ minWidth: 0 }}>
               <Badge variant="default">{entry.kind}</Badge>
-              <Text truncate>{entry.kind === 'piece' || entry.kind === 'lottie' ? `${entry.category}/${entry.itemId}` : entry.kind === 'kit' ? 'Its own kit' : entry.kind === 'captions' ? 'Its own caption styles' : entry.kind === 'effects' ? 'Its own effects' : entry.kind === 'transitions' ? 'Its own transitions' : entry.name}</Text>
+              <Text truncate>{entry.kind === 'piece' || entry.kind === 'lottie' ? `${entry.category}/${entry.itemId}` : entry.kind === 'kit' ? t('Its own kit') : entry.kind === 'captions' ? t('Its own caption styles') : entry.kind === 'effects' ? t('Its own effects') : entry.kind === 'transitions' ? t('Its own transitions') : entry.name}</Text>
               <Text size="xs" c="dimmed" truncate>
                 {entry.fileName}
-                {entry.status === 'pending' ? ' · not uploaded' : ''}
+                {entry.status === 'pending' ? t(' · not uploaded') : ''}
               </Text>
             </Group>
             {asking === entry.id ? (
               <Group gap={4} wrap="nowrap">
                 <Button size="compact-sm" color="red" data-danger loading={remove.isPending && remove.variables === entry.id} onClick={() => remove.mutate(entry.id)}>
-                  Remove
+                  {t('Remove')}
                 </Button>
                 <Button size="compact-sm" variant="default" onClick={() => setAsking(null)}>
-                  Keep
+                  {t('Keep')}
                 </Button>
               </Group>
             ) : (
               <Button size="compact-sm" variant="default" c="red" onClick={() => setAsking(entry.id)}>
-                Remove
+                {t('Remove')}
               </Button>
             )}
           </Group>
@@ -121,18 +123,18 @@ export function ThemeFiles({ slug }: { slug: string }) {
         <form onSubmit={submit}>
           <Group align="flex-end">
             <FileInput
-              label="File"
-              placeholder={piecesAllowed ? '.ttf, .otf, .woff2 or .js' : '.ttf, .otf or .woff2'}
+              label={t('File')}
+              placeholder={piecesAllowed ? t('.ttf, .otf, .woff2 or .js') : t('.ttf, .otf or .woff2')}
               accept={piecesAllowed ? '.ttf,.otf,.woff2,.js' : '.ttf,.otf,.woff2'}
               value={file}
               onChange={setFile}
               clearable
               w={260}
             />
-            <TextInput label={isPiece ? 'Name' : 'Font family'} placeholder={isPiece ? 'My card' : 'Sora'} required={!isPiece} maxLength={80} value={name} onChange={(event) => setName(event.currentTarget.value)} w={200} />
-            {isPiece && <Select label="Category" data={PIECE_CATEGORIES} value={category} onChange={setCategory} allowDeselect={false} w={150} />}
+            <TextInput label={isPiece ? t('Name') : t('Font family')} placeholder={isPiece ? t('My card') : 'Sora'} required={!isPiece} maxLength={80} value={name} onChange={(event) => setName(event.currentTarget.value)} w={200} />
+            {isPiece && <Select label={t('Category')} data={PIECE_CATEGORIES} value={category} onChange={setCategory} allowDeselect={false} w={150} />}
             <Button type="submit" variant="default" loading={add.isPending} disabled={!file || (!isPiece && !name.trim())}>
-              Add
+              {t('Add')}
             </Button>
           </Group>
         </form>

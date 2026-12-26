@@ -4,6 +4,7 @@ import { Button, FileButton, type ButtonProps } from '@/ui';
 import { notifications } from '@/ui';
 import { useMutation } from '@tanstack/react-query';
 import type { ReactNode } from 'react';
+import { useT } from '@/lib/i18n';
 
 interface Target {
   url: string;
@@ -40,19 +41,20 @@ export function UploadButton({
   confirm: (id: string) => Promise<unknown>;
   onDone?: () => void;
 } & ButtonProps) {
+  const t = useT();
   const send = useMutation({
     mutationFn: async (files: File[]) => {
       for (const file of files) {
-        if (file.size > maxMegabytes * 1024 * 1024) throw new Error(`${file.name} is too large: the limit is ${maxMegabytes} MB.`);
+        if (file.size > maxMegabytes * 1024 * 1024) throw new Error(t('{name} is too large: the limit is {maxMegabytes} MB.', { name: file.name, maxMegabytes }));
         const { id, upload } = await begin(file);
         const sent = await fetch(upload.url, { method: upload.method, headers: upload.headers, body: file });
-        if (!sent.ok) throw new Error(`${file.name} could not be uploaded. Try again.`);
+        if (!sent.ok) throw new Error(t('{name} could not be uploaded. Try again.', { name: file.name }));
         await confirm(id);
       }
       return files.length;
     },
     onSuccess: (count) => {
-      notifications.show({ message: count === 1 ? 'Uploaded.' : `${count} files uploaded.` });
+      notifications.show({ message: count === 1 ? t('Uploaded.') : t('{count} files uploaded.', { count }) });
       onDone?.();
     },
     onError: (error) => {
