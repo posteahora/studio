@@ -27,7 +27,7 @@ export default async function build(ctx) {
     ctx.run('node', args, 'Preparing the footage');
   }
   const words = JSON.parse(readFileSync(join(dir, 'words.json'), 'utf8')).words, faces = JSON.parse(readFileSync(join(dir, 'faces.json'), 'utf8'));
-  const duration = faces.duration, win = {...WINDOW, ...spec.window}, height = cardHeight(win.width);
+  const duration = faces.duration, win = {...WINDOW, ...spec.window}, height = cardHeight(ctx.number(win.width, 'window.width', {min: 100, max: 1080}));
 
   // 2. When each item starts: "at" (seconds), or the spoken word that opens it ("says", default the item's number).
   let from = 0;
@@ -51,7 +51,7 @@ export default async function build(ctx) {
   mkdirSync(assets, {recursive: true});
   const copyIn = (path, name) => { if (!path) return ''; const file = name + (extname(path) || '.jpg').toLowerCase(); copyFileSync(ctx.resolve(path), join(assets, file)); return url(file); };
   let frames = [];
-  const hook = spec.hook ?? {}, fps = hook.fps ?? 12;
+  const hook = spec.hook ?? {}, fps = ctx.number(hook.fps, 'hook.fps', {min: 1, max: 30, fallback: 12});
   if (hook.clip) {
     const out = join(assets, 'hook'); rmSync(out, {recursive: true, force: true}); mkdirSync(out, {recursive: true});
     const seconds = Math.min(hook.seconds ?? 4, 6);                             // it loops: a few seconds is plenty

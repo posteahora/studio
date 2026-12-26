@@ -18,6 +18,7 @@ import {basename, extname, join, relative, resolve, sep} from 'node:path';
 import {root, readStoryboard} from './check.mjs';
 import {levelVoice, measureLoudness, transcribe} from './cut.mjs';
 import {houseLufs} from './settings.mjs';
+import {checkMedia} from './inputs.mjs';
 
 // ---------------------------------------------------------------- words as they are said
 const ONES = 'zero one two three four five six seven eight nine ten eleven twelve thirteen fourteen fifteen sixteen seventeen eighteen nineteen'.split(' ');
@@ -333,6 +334,7 @@ export function clipsOf(found, heard, sound) {
 function levelled(dir, take, target) {
   const src = join(dir, 'src'), file = join(src, `${take.name}.levelled.wav`), rough = join(src, '.levelled.wav');
   if (!existsSync(file)) {
+    checkMedia(join(dir, take.file));
     levelVoice(join(dir, take.file), join(src, `${take.name}.words.json`), rough, target, src);
     const trim = Math.max(-3, Math.min(3, target - Number(measureLoudness(rough).input_i)));
     const r = spawnSync('ffmpeg', ['-v', 'error', '-y', '-i', rough, '-ac', '1', '-ar', String(RATE), '-af', `volume=${trim.toFixed(2)}dB,alimiter=limit=${(10 ** (-2.5 / 20)).toFixed(4)}:attack=3:release=60:level=false`, '-c:a', 'pcm_s16le', file], {encoding: 'utf8'});
@@ -459,6 +461,7 @@ export function cutTake(project, recording, {only = null, accept = [], list = fa
   if (unknown.length) throw Error(`No narrated shot called ${unknown.join(', ')}. The narrated shots are: ${lines.map(l => l.id).join(', ')}.`);
   const source = resolve(recording);
   if (!existsSync(source)) throw Error(`No such recording: ${recording}`);
+  checkMedia(source);
   mkdirSync(src, {recursive: true});
 
   // The take, kept in the project as plain sound (voice/src/<name>.wav, 48 kHz mono) with its transcript beside it,
@@ -475,6 +478,7 @@ export function cutTake(project, recording, {only = null, accept = [], list = fa
     take = {name, file: `src/${name}.wav`, from: basename(source), sha1};
   }
   const sound = join(dir, take.file), wordsFile = join(src, `${take.name}.words.json`);
+  checkMedia(sound);      // named by voice.json, which may have come with the project
   if (!existsSync(sound)) {
     // first_pts=0: a video's sound often starts a little after its picture; pad that so times are the file's times
     const r = spawnSync('ffmpeg', ['-v', 'error', '-y', '-i', source, '-vn', '-ac', '1', '-ar', String(RATE), '-af', 'aresample=async=1:first_pts=0', '-c:a', 'pcm_s16le', sound], {encoding: 'utf8'});

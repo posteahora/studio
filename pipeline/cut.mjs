@@ -20,6 +20,7 @@ import {spawnSync} from 'node:child_process';
 import {copyFileSync, existsSync, mkdirSync, readFileSync, rmSync, writeFileSync} from 'node:fs';
 import {join, relative, resolve} from 'node:path';
 import {fileURLToPath} from 'node:url';
+import {checkMedia, numberOf} from './inputs.mjs';
 import {root} from './check.mjs';
 import {effectsPython, transcribePython, transcribeModels} from './tools.mjs';
 import {houseLufs} from './settings.mjs';
@@ -36,6 +37,7 @@ export function measureLoudness(file, filters = [], target = '') {
 }
 /** Transcribe a recording locally into {words: [{text, start, end}]}. */
 export function transcribe(video, output, {flags = [], quiet = false} = {}) {
+  checkMedia(video);
   const r = spawnSync(transcribePython(), [join(root, 'pipeline/transcribe.py'), video, output, transcribeModels(), ...flags], {stdio: ['ignore', quiet ? 'ignore' : 'inherit', quiet ? 'ignore' : 'inherit']});
   if (r.status !== 0) throw Error('Transcribing failed.');
 }
@@ -92,6 +94,7 @@ function finishAudio(rough, words, clean, target, dir) {
  * normalised to `target` LUFS, written to `out` (48 kHz WAV, same length). Returns what the levelling did. Shared by
  * the footage cut above and a recorded voiceover (pipeline/voice-recorded.mjs). */
 export function levelVoice(media, words, out, target, dir) {
+  numberOf(target, 'voiceLufs', {min: -70, max: -5});      // loudnorm's own range; it becomes part of a filter below
   const rode = join(dir, '.rode.wav'), report = join(dir, '.level.json');
   console.log(run(effectsPython(), [join(root, 'pipeline/level.py'), media, words, rode, '--report', report], 'Levelling the voice').stdout.trim());
   const levelling = JSON.parse(readFileSync(report, 'utf8')); rmSync(report);
@@ -123,7 +126,7 @@ else if (process.argv[1] === fileURLToPath(import.meta.url)) try {
   const plain = argv.filter((a, i) => !a.startsWith('--') && !valued.includes(argv[i - 1])), [project, video, given] = plain;
   if (!/^[a-z0-9-]+$/.test(project || '') || !video) throw Error('Usage: node pipeline/cut.mjs <project> <video file> [words.json] [--list] [--gap 0.15] [--drop 12-15,40] [--keep 3-4] [--sounds 12.3-12.9]');
   const source = resolve(video), dir = join(root, 'projects', project, 'edit'), target = Number(argv[argv.indexOf('--lufs') + 1]) || HOUSE();
-  mkdirSync(dir, {recursive: true});
+  checkMedia(source); mkdirSync(dir, {recursive: true});
   const rawWords = join(dir, 'raw-words.json'), planFile = join(dir, '.plan.json'), rough = join(dir, '.rough.mov'), clean = join(dir, 'clean.mp4');
   if (given) copyFileSync(resolve(given), rawWords); else if (!existsSync(rawWords)) transcribe(source, rawWords);
   if (!given) refine(source, rawWords, dir);

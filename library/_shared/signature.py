@@ -702,7 +702,8 @@ def _frames(path):
     """A clip decoded once at card size, 15 fps, cover-cropped (RGB uint8, n x RF_BH x RF_BW x 3)."""
     frame_bytes = RF_BW * RF_BH * 3
     fit = f'fps=15,scale={RF_BW}:{RF_BH}:force_original_aspect_ratio=increase,crop={RF_BW}:{RF_BH}'
-    decode = ['ffmpeg', '-v', 'error', '-i', path, '-vf', fit, '-pix_fmt', 'rgb24', '-f', 'rawvideo', 'pipe:1']
+    formats = 'mov,matroska,webm,avi,mpegts'                                  # a clip of its own, never a playlist that points at other files
+    decode = ['ffmpeg', '-v', 'error', '-format_whitelist', formats, '-i', path, '-vf', fit, '-pix_fmt', 'rgb24', '-f', 'rawvideo', 'pipe:1']
     data = subprocess.run(decode, capture_output=True, check=True).stdout
     count = len(data) // frame_bytes
     return np.frombuffer(data[:count * frame_bytes], np.uint8).reshape(count, RF_BH, RF_BW, 3)
