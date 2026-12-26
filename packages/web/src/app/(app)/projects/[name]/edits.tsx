@@ -309,7 +309,7 @@ export function Edits({
           </div>
         )}
       </div>
-      <ScrollArea className="cs-edits-list" viewportProps={{ tabIndex: 0, role: 'region', 'aria-label': 'Edits' }}>
+      <ScrollArea className="cs-edits-list" viewportProps={{ tabIndex: 0, role: 'region', 'aria-label': t('Edits') }}>
         {loading ? null : failed ? (
           <Group gap="sm" p="sm">
             <Text size="sm" c="red">
