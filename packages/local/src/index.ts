@@ -165,7 +165,7 @@ const TYPES: Record<string, string> = {
 // Turning a private theme into a base theme: the theme, as the whole folder a job would run it from, written into
 // this repository's library/themes/ and listed in its index. Only on this computer, for the person or their agent
 // here; `npm run theme:export -- <name>` calls it.
-api.post('/local/themes/:slug/export', async (request, reply) => {
+api.post('/local/themes/:slug/export', { onRequest: api.countRequest }, async (request, reply) => {
   const token = /^Bearer (.+)$/.exec(request.headers.authorization ?? '')?.[1];
   if (token !== identity.userToken && token !== identity.agentToken) return reply.status(401).send({ message: 'This is only for this computer’s own user.' });
   const { slug } = request.params as { slug: string };

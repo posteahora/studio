@@ -140,18 +140,18 @@ export function agentRunRoutes(api: FastifyInstance, options: { root: string; mc
     options.isUser(tokenOf(request.headers.authorization)) ? null : reply.status(401).send({ message: 'This is only for this computer’s own user.' });
 
   // "available": installed. "signedIn": able to run now; when it is false the page says how to sign in.
-  api.get('/local/agent', async (request, reply) => {
+  api.get('/local/agent', { onRequest: api.countRequest }, async (request, reply) => {
     if (refused(request, reply)) return reply;
     const status = await claudeStatus();
     return { available: status !== 'missing', signedIn: status === 'ready' };
   });
 
-  api.get('/local/agent/runs/:project', async (request, reply) => {
+  api.get('/local/agent/runs/:project', { onRequest: api.countRequest }, async (request, reply) => {
     const { project } = request.params as { project: string };
     return refused(request, reply) ?? { run: runs.get(project) ?? null };
   });
 
-  api.post('/local/agent/runs/:project', async (request, reply) => {
+  api.post('/local/agent/runs/:project', { onRequest: api.countRequest }, async (request, reply) => {
     if (refused(request, reply)) return reply;
     const { project } = request.params as { project: string };
     const body = (request.body ?? {}) as { request?: unknown };
@@ -256,7 +256,7 @@ export function agentRunRoutes(api: FastifyInstance, options: { root: string; mc
     return run;
   });
 
-  api.delete('/local/agent/runs/:project', async (request, reply) => {
+  api.delete('/local/agent/runs/:project', { onRequest: api.countRequest }, async (request, reply) => {
     if (refused(request, reply)) return reply;
     const { project } = request.params as { project: string };
     stops.get(project)?.();
