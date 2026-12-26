@@ -19,7 +19,7 @@ import {join} from 'node:path';
 import {themePath} from '../library/_shared/themes.js';
 import {cpus} from 'node:os';
 import {fileURLToPath} from 'node:url';
-import {DEFAULT_THEME, buildTimeline, effectPlan, transitionPlan, pickOf, buildFootageTimeline, zoomAt, windowsAt, voiceRuns} from './timeline.js';
+import {DEFAULT_THEME, buildTimeline, effectPlan, transitionPlan, pickOf, buildFootageTimeline, zoomAt, windowsAt, shutterStates, voiceRuns} from './timeline.js';
 import {sectionsOf, resolveRange, secs} from './sections.js';
 import {root, problemsOf, readStoryboard, readVoice, readProjectJson, sfxDir} from './check.mjs';
 import {effectsPython, browserBinary} from './tools.mjs';
@@ -128,10 +128,12 @@ export async function combineFootage(project, storyboard, scale, {only = null, s
   const round = n => Math.round(n * 1000) / 1000;
   // With "layouts", the clip's windows for every frame (null where it simply fills the frame).
   const layout = timeline.layouts ? Array.from({length: frames}, (_, i) => windowsAt(storyboard, timeline.track, i / fps, timeline.format)) : null;
+  // Frames in which the camera moves carry its positions while the shutter is open, so the move is blurred like a real one.
+  const zoomOf = z => [z.scale, z.cx, z.cy], shutter = Array.from({length: frames}, (_, i) => shutterStates(storyboard, timeline.track, i / fps, timeline.format, layout ? t => windowsAt(storyboard, timeline.track, t, timeline.format) : t => zoomOf(zoomAt(storyboard, timeline.track, t))));
   const accents = [...new Set(timeline.events.map(e => e.theme).filter(Boolean))].map(themeDir), footage = join(dir, storyboard.footage.file);
   const plan = {themeDir: themeDir(), accentThemeDirs: accents, fps, frames, width: W, height: H, formatWidth: width, footage,
     // a style's grade ("style" in the storyboard, library/_shared/style.js) takes the place of the theme's look
-    look: readStyle(storyboard)?.grade ? {name: 'style_grade', amount: 1, props: readStyle(storyboard).grade} : storyboard.footage.look ?? null, events: timeline.events, layout, zoom: Array.from({length: frames}, (_, i) => { const z = zoomAt(storyboard, timeline.track, i / fps); return [z.scale, z.cx, z.cy]; })};
+    look: readStyle(storyboard)?.grade ? {name: 'style_grade', amount: 1, props: readStyle(storyboard).grade} : storyboard.footage.look ?? null, events: timeline.events, layout, shutter, zoom: Array.from({length: frames}, (_, i) => { const z = zoomAt(storyboard, timeline.track, i / fps); return [z.scale, z.cx, z.cy]; })};
   const draw = (wanted, total = wanted.length) => drawFrames({wanted, keys, store, noCache, jobs, quiet: Boolean(only), total, layers: frame => ['', ...(under[frame] ? ['.u'] : []), ...(person[frame] ? ['.p'] : [])], open: () => openDraft(project, {width, height, scale, transparent: true}),
     shoot: async (draft, frame) => {
       await draft.evaluate(`window.draft.seek(${frame / fps})`);
@@ -164,7 +166,7 @@ export async function combineFootage(project, storyboard, scale, {only = null, s
     : sha([W, H, fps, width, footage, fileStamp(footage), plan.look, passStamp(['pipeline/composite.py', 'library/_shared/effects_engine.py', 'library/_shared/lighting.py', 'library/_shared/signature.py', 'library/_shared/signature_kit.py'], [themeDir(), ...accents]), accents]);
   const chunks = Array.from({length: Math.ceil(frames / SIZE)}, (_, n) => {
     const first = n * SIZE, end = Math.min(frames, first + SIZE), made = [];
-    for (let i = first; i < end; i++) made.push([i, keys[i], under[i], layout ? layout[i] : plan.zoom[i], timeline.events.filter(e => e.start <= i && i < e.end).map(e => [e, fxStamp(e.effect)])]);
+    for (let i = first; i < end; i++) made.push([i, keys[i], under[i], layout ? layout[i] : plan.zoom[i], shutter[i], timeline.events.filter(e => e.start <= i && i < e.end).map(e => [e, fxStamp(e.effect)])]);
     const key = sha([engine, made]);
     return {n, first, end, key, file: chunkStore.path(key)};
   });
