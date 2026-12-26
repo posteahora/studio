@@ -24,6 +24,7 @@ import {sectionsOf, resolveRange, secs} from './sections.js';
 import {root, problemsOf, projectFile, readStoryboard, readVoice, readProjectJson, sfxDir} from './check.mjs';
 import {effectsPython, browserBinary} from './tools.mjs';
 import {openDraft} from './browser.mjs';
+import {checkMedia} from './inputs.mjs';
 import {cacheDir, effectStamps, fileStamp, fingerprint, footageFrameKeys, frameStore, passStamp, prune, readStyle, sha, shotFrameKeys} from './cache.mjs';
 import {requireApproval} from './approve.mjs';
 import {lockProject} from './lock.mjs';
@@ -127,6 +128,7 @@ export async function combineFootage(project, storyboard, scale, {only = null, s
 
   const round = n => Math.round(n * 1000) / 1000;
   // With "layouts", the clip's windows for every frame (null where it simply fills the frame).
+  checkMedia(join(dir, storyboard.footage.file));
   const layout = timeline.layouts ? Array.from({length: frames}, (_, i) => windowsAt(storyboard, timeline.track, i / fps, timeline.format)) : null;
   // Frames in which the camera moves carry its positions while the shutter is open, so the move is blurred like a real one.
   const zoomOf = z => [z.scale, z.cx, z.cy], shutter = Array.from({length: frames}, (_, i) => shutterStates(storyboard, timeline.track, i / fps, timeline.format, layout ? t => windowsAt(storyboard, timeline.track, t, timeline.format) : t => zoomOf(zoomAt(storyboard, timeline.track, t))));
@@ -373,6 +375,7 @@ export async function combine(project, {all = false, partial = false, scale = .5
       picture = blended;
     }
 
+    checkMedia(...new Set(voiceRuns(shots).map(r => join(root, 'projects', project, 'voice', r.file))));
     // Narration: each stretch of it starts where the timeline says it does. A clip per shot is a stretch each; the user's
     // recording is one track.
     const voiced = shots.filter(shot => shot.audio), runs = voiceRuns(shots);

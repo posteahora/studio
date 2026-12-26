@@ -262,6 +262,8 @@ function eventSoundProblems(storyboard, sfx) {
   for (const [kind] of EVENT_LISTS) (Array.isArray(storyboard[kind]) ? storyboard[kind] : []).forEach((x, i) => {
     if (isObject(x) && x.sound && sfx && sfx.size && !sfx.has(x.sound)) problems.push(`${kind} ${i + 1}: "sound": "${x.sound}" is not in library/_shared/sfx. Options: ${[...sfx].join(', ')}, or null for none.`);
   });
+  const level = storyboard.voiceLufs;
+  if (level !== undefined && level !== null && !(typeof level === 'number' && level >= -30 && level <= -5)) problems.push(`"voiceLufs" is the voice's loudness, a number from -30 to -5 (leave it out for the user's own level), got ${JSON.stringify(level).slice(0, 60)}.`);
   return problems;
 }
 

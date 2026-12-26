@@ -11,6 +11,7 @@ import {dirname, isAbsolute, join, resolve} from 'node:path';
 import {pathToFileURL} from 'node:url';
 import {root} from './check.mjs';
 import {effectsPython} from './tools.mjs';
+import {checkMedia, isChecked, numberOf} from './inputs.mjs';
 
 const dir = join(root, 'templates');
 const list = () => readdirSync(dir).filter(n => existsSync(join(dir, n, 'template.json'))).map(n => JSON.parse(readFileSync(join(dir, n, 'template.json'), 'utf8')));
@@ -27,9 +28,15 @@ try {
   const spec = JSON.parse(readFileSync(resolve(specFile), 'utf8')), specDir = dirname(resolve(specFile));
   const out = join(root, 'projects', project); mkdirSync(out, {recursive: true});
   const meta = JSON.parse(readFileSync(join(dir, name, 'template.json'), 'utf8'));
+  const looked = new Set();
   const ctx = {
     spec, specDir, project, dir: out, root, templateDir: join(dir, name),
-    resolve: p => (isAbsolute(p) ? p : resolve(specDir, p)),
+    resolve(p) {
+      const file = isAbsolute(p) ? p : resolve(specDir, p);
+      if (isChecked(file) && !looked.has(file)) { checkMedia(file); looked.add(file); }
+      return file;
+    },
+    number: numberOf,      // every number of the spec that goes into an FFmpeg filter
     python: () => effectsPython(),
     run(cmd, args, label = cmd) {
       const r = spawnSync(cmd, args, {stdio: 'inherit', cwd: root});
