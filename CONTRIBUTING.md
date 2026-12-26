@@ -1,7 +1,9 @@
 # Contributing to ContentSkills
 
 This page is for people changing the code. To just run it, see [README.md](README.md).
-The rules the code follows are in [AGENTS.md](AGENTS.md); they apply to people as much as to agents.
+The rules the code follows are in [AGENTS.md](AGENTS.md); they apply to people as much as to agents. How the code is laid
+out is in [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md), the web app's look in [docs/DESIGN.md](docs/DESIGN.md), and what the
+product is and is not in [docs/PRODUCT.md](docs/PRODUCT.md).
 
 ## Packages
 
