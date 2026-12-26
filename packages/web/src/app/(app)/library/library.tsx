@@ -98,7 +98,7 @@ export function Library() {
 
       <Section title={t('Your styles')} hint={t('Built-in styles with your colours and fonts.')} themes={own} />
 
-      <Section title={t('Built in')} hint={t('Pick one when you start a video, or let Claude choose.')} themes={builtin} />
+      <Section title={t('Built in#styles')} hint={t('Pick one when you start a video, or let Claude choose.')} themes={builtin} />
       <Section title={t('App screens')} hint={t('Interfaces to show in a video, in any style.')} themes={of((theme) => theme.kind === 'kit')} />
       <Section title={t('For every style')} hint={t('Effects, transitions, sounds and voices that work everywhere.')} themes={of((theme) => theme.kind === 'shared')} />
 

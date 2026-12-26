@@ -160,9 +160,9 @@ export function Projects() {
               value={filter}
               onChange={setFilter}
               items={[
-                { value: 'all', label: t('All'), count: live.length },
+                { value: 'all', label: t('All#videos'), count: live.length },
                 { value: 'progress', label: t('In progress'), count: live.length - final.length },
-                { value: 'final', label: t('Finished'), count: final.length },
+                { value: 'final', label: t('Finished#videos'), count: final.length },
                 ...(archived.length ? [{ value: 'archived' as const, label: t('Archived'), count: archived.length }] : []),
               ]}
             />
