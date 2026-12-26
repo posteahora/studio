@@ -78,6 +78,7 @@ Running it as a hosted service for many people (accounts, Supabase, Redis, worke
 | Finding your way in the code: how a request flows, what is in each package | `docs/ARCHITECTURE.md` |
 | What the product is, who it is for, what it does not do | `docs/PRODUCT.md` |
 | Any screen of the web app: component, page, text, animation | `docs/DESIGN.md` |
+| Sign-in, API keys, OAuth, stored secrets, uploads, database access, the MCP server, the preview, the worker, or code users' agents write | `docs/SECURITY.md` |
 | How a video must look and move | `docs/VIDEO-RULES.md`, `docs/REFERENCE.md` |
 | Hosting it for other people | `docs/DEPLOYING.md` |
 
@@ -89,6 +90,7 @@ Procedures for contributors are skills in `.claude/skills/<name>/SKILL.md`; open
 | `extend-service` | an endpoint, service, table, MCP tool, job kind, check rule or page: where each goes |
 | `change-worker` | anything in `packages/worker-render`, job kinds, how the pipeline is run |
 | `change-library` | anything in `library/`, `pipeline/`, `templates/` or `skills/` |
+| `security-audit` | a security review of a change or the whole codebase, with proof |
 
 **What this is.** PosteAhora Studio, whole: the library (`library/`: themes, pieces, effects, transitions, sounds), the
 pipeline that turns a storyboard into a video (`pipeline/`), the templates, and the service
