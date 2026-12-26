@@ -11,6 +11,7 @@ import { afterAll, beforeAll, describe, expect, it } from 'vitest';
 import type { PipelineCommand } from '../src/commands';
 import { pipelineEnv, type RunCommand } from '../src/run-command';
 import { commandsFor } from '../src/commands';
+import { MEDIA_FORMATS } from '../src/media';
 import { runJob, timingsReport, type JobDeps } from '../src/run-job';
 
 const USER = '7b0b6a7e-5d1c-4a0e-9a53-0d6c3a1f2b10';
@@ -490,6 +491,28 @@ describe('a render job', () => {
     expect(ran[0]!.seen.brandPiece).toBe('export const piece = 1;');
     expect(ran[0]!.seen.style).toBeNull();
     expect(existsSync(join(pipelineDir, 'projects/their-project'))).toBe(false);
+  });
+
+  it.each([
+    ['raw/take.mp4', 'is not a video, sound or picture file'],
+    ['assets/data.json', 'is not JSON'],
+  ])('refuses %s when it is not what its name says, before the pipeline opens it', async (path, said) => {
+    const key = storageKey(USER, projectId, path);
+    storage.put(key, '<?xml version="1.0"?><MPD xmlns="urn:mpeg:dash:schema:mpd:2011" type="static" profiles="urn:mpeg:dash:profile:isoff-on-demand:2011"></MPD>');
+    const file = await db.insertInto('files').values({ owner_id: USER, project_id: projectId, path, role: 'upload', storage_key: key, status: 'ready' }).returning('id').executeTakeFirstOrThrow();
+    const id = await queueJob('stills');
+    await runJob(deps(), id);
+    await db.deleteFrom('files').where('id', '=', file.id).execute();
+    const row = await jobRow(id);
+    expect(row.status).toBe('failed');
+    expect(row.error).toContain(`${path} ${said}`);
+    expect(ran).toHaveLength(0);
+    expect(existsSync(join(pipelineDir, 'projects/video'))).toBe(false);
+  });
+
+  it('knows the same media formats as the pipeline', () => {
+    const source = readFileSync(join(import.meta.dirname, '../../../pipeline/inputs.mjs'), 'utf8');
+    expect([.../MEDIA_FORMATS = \[([^\]]+)\]/.exec(source)![1]!.matchAll(/'([^']+)'/g)].map((m) => m[1])).toEqual(MEDIA_FORMATS);
   });
 
   it('cleans up after itself when getting the project ready fails', async () => {

@@ -25,10 +25,11 @@ function probe(file) {
 }
 
 /** The filters that put one source picture into the 9:16 frame, and the box it lands in (null when it fills the frame). */
-function place(info, part, frame, backdrop) {
-  const chain = [], c = part.crop;
+function place(info, part, frame, backdrop, number) {
+  const share = (key, min) => number(part.crop[key], `crop.${key}`, {min, max: 1, fallback: key === 'x' || key === 'y' ? 0 : 1});
+  const chain = [], c = part.crop && {width: share('width', .01), height: share('height', .01), x: share('x', 0), y: share('y', 0)};
   let w = info.width, h = info.height;
-  if (c) { chain.push(`crop=iw*${c.width ?? 1}:ih*${c.height ?? 1}:iw*${c.x ?? 0}:ih*${c.y ?? 0}`); w *= c.width ?? 1; h *= c.height ?? 1; }
+  if (c) { chain.push(`crop=iw*${c.width}:ih*${c.height}:iw*${c.x}:ih*${c.y}`); w *= c.width; h *= c.height; }
   const fit = part.fit ?? (w / h > .7 ? 'fit' : 'fill');        // a tall picture fills the frame; a wide or square one is shown whole
   if (fit === 'fill') return {chain: [...chain, 'scale=1080:1920:force_original_aspect_ratio=increase', 'crop=1080:1920'], box: null};
   const width = even(frame.width), height = even(Math.min(1400, width * h / w)), y = even(clamp(frame.centre - height / 2, 300, 1920 - 360 - height));
@@ -42,6 +43,8 @@ export default async function build(ctx) {
   if (!demo.length || demo.some(d => !d.clip)) throw Error('The spec needs "demo": one or more {"clip": "<screen recording>", "start", "end", "seconds"} steps.');
   if (!outcome.clip) throw Error('The spec needs "outcome": {"clip": "<the finished video>", "moments": [seconds, ...]}.');
   const frame = {...FRAME, ...spec.frame}, backdrop = spec.backdrop ?? BACKDROP;
+  ctx.number(frame.x, 'frame.x', {min: 0, max: 1080}); ctx.number(frame.width, 'frame.width', {min: 100, max: 1080}); ctx.number(frame.centre, 'frame.centre', {min: 0, max: 1920});
+  if (!/^#?[0-9a-f]{6}$/i.test(backdrop)) throw Error(`"backdrop" is a "#rrggbb" colour, got ${JSON.stringify(backdrop).slice(0, 60)}.`);
 
   // 1. Every beat becomes one or more parts: a stretch of a source clip, how fast it plays and where it sits.
   const parts = [];
@@ -49,7 +52,7 @@ export default async function build(ctx) {
     const file = ctx.resolve(source.clip), info = probe(file);
     if (from >= info.duration) throw Error(`${beat}: starts at ${from}s, but ${source.clip} is only ${info.duration.toFixed(1)}s long.`);
     length = Math.min(length ?? info.duration - from, info.duration - from);
-    parts.push({beat, file, info, from, length, seconds: seconds ?? length, ...place(info, source, frame, backdrop), ...extra});
+    parts.push({beat, file, info, from, length, seconds: seconds ?? length, ...place(info, source, frame, backdrop, ctx.number), ...extra});
   };
   add('reaction', reaction, reaction.start ?? 0, reaction.seconds ?? 3, reaction.seconds ?? 3);
   demo.forEach((step, i) => {
@@ -64,6 +67,7 @@ export default async function build(ctx) {
   const work = join(dir, 'assets', 'reaction-demo'); rmSync(work, {recursive: true, force: true}); mkdirSync(work, {recursive: true});
   let at = 0;
   parts.forEach((p, i) => {
+    ctx.number(p.length, `the length of a ${p.beat} part`, {min: .01}); ctx.number(p.seconds, `the seconds of a ${p.beat} part`, {min: .01});
     const file = join(work, `part-${String(i + 1).padStart(2, '0')}.mp4`), speed = p.length / p.seconds;
     ctx.run('ffmpeg', ['-v', 'error', '-y', '-ss', String(p.from), '-t', String(p.length), '-i', p.file, '-an',
       '-vf', [`setpts=(PTS-STARTPTS)/${speed}`, ...p.chain, 'setsar=1', `fps=${FPS}`].join(','), '-t', String(p.seconds),
@@ -77,7 +81,7 @@ export default async function build(ctx) {
   // 3. Sound: a music bed of your own for the whole video, or the reaction's own sound and then silence.
   const music = spec.music, first = parts[0];
   const sound = music?.file
-    ? {input: ['-ss', String(music.start ?? 0), '-i', ctx.resolve(music.file)], filter: `loudnorm=I=${-14 + (music.gain ?? 0)}:TP=-1.5:LRA=11,afade=t=out:st=${Math.max(0, total - .4)}:d=.4,apad`}
+    ? {input: ['-ss', String(music.start ?? 0), '-i', ctx.resolve(music.file)], filter: `loudnorm=I=${-14 + ctx.number(music.gain, 'music.gain', {min: -30, max: 9, fallback: 0})}:TP=-1.5:LRA=11,afade=t=out:st=${Math.max(0, total - .4)}:d=.4,apad`}
     : first.info.audio && reaction.sound !== false
       ? {input: ['-ss', String(first.from), '-t', String(first.length), '-i', first.file], filter: 'apad'}
       : {input: ['-f', 'lavfi', '-i', 'anullsrc=r=48000:cl=stereo'], filter: 'anull'};
