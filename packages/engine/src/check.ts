@@ -1,5 +1,5 @@
 import type { Collection } from '@contentskills/library';
-import { checkSections, sectionsOf, secs } from '../vendor/sections.js';
+import { checkIdeas, checkSections, editMoves, mostMoves, ROOM, sectionsOf, secs } from '../vendor/sections.js';
 import {
   buildTimeline,
   checkFootageStoryboard,
@@ -197,33 +197,7 @@ function planProblems(input: CheckInput, ctx: Context): string[] {
   return problems;
 }
 
-/**
- * The moves of a talking-head edit, in order: graphics, layout changes, eased zooms and effects. Moves within 0.3 s of each
- * other are one move (a card that lands with its layout). A hard punch-in hides a jump cut, an effect over the whole
- * clip is a look, and going back to the full frame ends a move: none is counted. Ported from `editMoves`.
- */
-function editMoves(storyboard: Storyboard): { at: number; names: string[] }[] {
-  const D = storyboard.footage.duration;
-  const times = (
-    [
-      ...objectsOf(storyboard.overlays).filter((o) => o.end - o.start < D * 0.8).map((o) => [o.start, o.piece]),
-      ...objectsOf(storyboard.layouts).filter((l) => l.at > 0.05 && l.to !== 'full').map((l) => [l.at, `layout ${l.to ?? 'change'}`]),
-      ...objectsOf(storyboard.zooms).filter((z) => (z.rampIn ?? z.ramp ?? 0.22) > 0).map((z) => [z.start, 'zoom']),
-      ...objectsOf(storyboard.effects).filter((e) => (e.seconds ?? 0.3) < D * 0.8).map((e) => [e.at, e.name]),
-    ] as [number, string][]
-  )
-    .filter(([at]) => typeof at === 'number')
-    .sort((a, b) => a[0] - b[0]);
-  return times.reduce((out: { at: number; names: string[] }[], [at, name]) => {
-    const last = out.at(-1);
-    if (last && at - last.at <= 0.3) last.names.push(name);
-    else out.push({ at, names: [name] });
-    return out;
-  }, []);
-}
-
-/** The seconds of talking head one move needs, on average, and the longest stretch without any. */
-const ROOM = 2;
+/** The longest stretch of a talking head without any move, in seconds. */
 const QUIET = 8;
 
 /**
@@ -235,7 +209,7 @@ function talkingHeadProblems(input: CheckInput, ctx: Context, read: [any, number
   const problems: string[] = [];
   const moves = editMoves(storyboard);
   const D = storyboard.footage.duration;
-  const most = Math.max(2, Math.floor(D / ROOM));
+  const most = mostMoves(storyboard);
   for (const [b, i] of read) {
     if (b.kind !== 'talk' && !b.why) problems.push(`Plan beat ${i + 1}${b.said ? ` ("${String(b.said).slice(0, 40)}")` : ''}: needs "why": what the viewer would miss without this move. If there is no answer, make it a "talk" beat.`);
   }
@@ -503,6 +477,15 @@ export function checkProject(input: CheckInput): CheckResult {
       ...shotVisualProblems(input, ctx),
       ...storyboardProblems(input, ctx),
     ];
+    // Ideas are judged once the storyboard itself is sound: each as the storyboard would be with it in place.
+    if (!problems.length) {
+      problems.push(
+        ...checkIdeas(storyboard, (tried, full) => {
+          const next = { ...input, storyboard: tried };
+          return [...captionProblems(next, ctx), ...storyboardProblems(next, ctx), ...(!full || input.made ? [] : talkingHeadProblems(next, ctx, []))];
+        }),
+      );
+    }
     if (problems.length) return { problems, summary: null };
     return { problems: [], summary: summarise(input) };
   } catch (error) {

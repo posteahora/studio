@@ -12,6 +12,7 @@ import { env } from '@/lib/env';
 import { projectKeys } from '@/lib/queries/projects';
 import { handToAgent, storyboardNotesRequest } from './agent-request';
 import { marksQuery } from './notes';
+import { SceneChoices, useChoices } from './scene-choices';
 import { StoryboardPlayer, type PlayerHandle } from './storyboard-player';
 import { jobWords, useJobs } from './use-jobs';
 
@@ -240,6 +241,42 @@ export function StoryboardMode({ project }: { project: Project }) {
     asked.current = project.revision;
     startJob(drawKind === 'stills' ? { kind: 'stills' } : { kind: 'frames', mode: 'scenes' });
   }, [undrawn, outdated, jobs.loaded, jobs.busy, tried, project.revision, drawKind, startJob]);
+  // A talking-head video has ready choices under each scene; a video from a script has a note box on each.
+  const footage = project.kind === 'footage';
+  const choices = useChoices(project, scenes, jobs, footage, stills.isSuccess && !undrawn && !outdated);
+  const { changed } = choices;
+  // The phone holds the moment being chosen, as a picture, until the video is played.
+  const [covered, setCovered] = useState(true);
+  const [watching, setWatching] = useState(false);
+  const choose = (index: number) => {
+    player.current?.pause();
+    setCurrent(index);
+    setCovered(true);
+    setWatching(false);
+  };
+  const idea = selected ? choices.chosenOf(selected.id) : null;
+  const drawnIdea = selected && idea ? choices.pictureOf(selected.id, idea.id) : null;
+  const shown = drawnIdea?.picture ?? picture;
+  const watch = () => {
+    if (!selected) return;
+    // An idea is not in the video yet: its own short loop is what there is to watch.
+    if (drawnIdea?.loop) setWatching(true);
+    else player.current?.watch(selected.id, selected.start);
+  };
+  const cover =
+    footage && covered && shown ? (
+      <div className="cs-cover">
+        {/* eslint-disable-next-line @next/next/no-img-element */}
+        <img src={shown} alt={`Frame ${current + 1}${idea ? `: ${idea.title}` : ''}`} />
+        {watching && drawnIdea?.loop ? (
+          <video src={drawnIdea.loop} muted loop autoPlay playsInline />
+        ) : (
+          <Button size="compact-sm" variant="default" leftSection={<Icon.Play size={16} />} onClick={watch}>
+            Watch this moment
+          </Button>
+        )}
+      </div>
+    ) : null;
   // Where this video is on its way: Story → Pictures → Preview → Your video.
   const done = [scenes.length > 0 && valid, Boolean(stills.data?.length), project.approval.approved || made, made];
   const step = done.indexOf(false);
@@ -298,13 +335,16 @@ export function StoryboardMode({ project }: { project: Project }) {
       </Group>
 
       <Group align="flex-start" gap={28} wrap="nowrap" style={{ flexWrap: 'wrap' }}>
-        <Stack gap="sm" w={{ base: '100%', sm: 280 }} className="cs-sticky-sm" style={{ flex: 'none' }}>
+        <Stack gap="sm" w={{ base: '100%', sm: footage ? 260 : 280 }} className={footage ? 'cs-sticky-sm cs-wide-only' : 'cs-sticky-sm'} style={{ flex: 'none' }}>
           {valid && scenes.length > 0 ? (
             <StoryboardPlayer
               ref={player}
               project={project}
+              cover={cover}
+              onMove={() => setCovered(false)}
               // While it plays, the scene on screen is the one marked in the list.
               onTime={(seconds, sceneId) => {
+                if (cover) return;
                 const at = sceneId ? scenes.findIndex((scene) => scene.id === sceneId) : scenes.findIndex((scene) => seconds >= scene.start - 0.001 && seconds < scene.end);
                 if (at >= 0 && (sceneId || project.kind === 'footage')) setCurrent(at);
               }}
@@ -347,6 +387,16 @@ export function StoryboardMode({ project }: { project: Project }) {
               )}
             </div>
           )}
+          {footage && selected && (
+            <div>
+              <Text fw={700}>
+                Frame {current + 1} of {scenes.length}
+              </Text>
+              <Text size="sm" c="dimmed" className="cs-pretty">
+                {selected.line ? `“${selected.line}”` : selected.title}
+              </Text>
+            </div>
+          )}
         </Stack>
 
         <Stack gap="sm" style={{ flex: 1 }} miw="min(320px, 100%)">
@@ -360,11 +410,11 @@ export function StoryboardMode({ project }: { project: Project }) {
           ) : (
             <>
             <Group justify="space-between" align="flex-start" wrap="wrap">
-              <div>
+              <div style={{ flex: '1 1 240px' }}>
                 <Title order={4}>
-                  {scenes.length} shot{scenes.length === 1 ? '' : 's'}
+                  {footage ? 'Choose how each moment looks' : `${scenes.length} shot${scenes.length === 1 ? '' : 's'}`}
                 </Title>
-                <Text size="sm" c="dimmed">
+                <Text size="sm" c="dimmed" className="cs-pretty">
                   {stills.isError
                     ? 'The pictures could not be loaded.'
                     : undrawn
@@ -375,7 +425,9 @@ export function StoryboardMode({ project }: { project: Project }) {
                         ? jobs.active
                           ? 'The storyboard has changed since these were drawn. Drawing them again…'
                           : 'The storyboard has changed since these were drawn. Press “Draw again” to refresh them.'
-                        : 'Leave a note on any shot. Nothing is made until you approve.'}
+                        : footage
+                          ? 'Tap a picture you like, or leave it as it is. Nothing is made until you approve.'
+                          : 'Leave a note on any shot. Nothing is made until you approve.'}
                 </Text>
               </div>
               <Group gap="xs">
@@ -385,7 +437,7 @@ export function StoryboardMode({ project }: { project: Project }) {
                   value={layout}
                   onChange={setLayout}
                   items={[
-                    { value: 'list', label: <Icon.List size={16} />, title: 'One by one, with notes' },
+                    { value: 'list', label: <Icon.List size={16} />, title: footage ? 'One by one, with ideas' : 'One by one, with notes' },
                     { value: 'grid', label: <Icon.Grid size={16} />, title: 'All at a glance' },
                   ]}
                 />
@@ -434,6 +486,8 @@ export function StoryboardMode({ project }: { project: Project }) {
                 );
               })}
             </div>
+            ) : footage ? (
+              <SceneChoices project={project} scenes={scenes} choices={choices} current={current} onCurrent={choose} stillOf={stillOf} clipOf={clipOf} />
             ) : (
             scenes.map((scene, index) => {
               const still = stillOf(scene.id);
@@ -605,6 +659,10 @@ export function StoryboardMode({ project }: { project: Project }) {
                   Ask Claude to fix it
                 </Button>
               </Group>
+            ) : changed > 0 ? (
+              <Text fw={600} className="cs-pretty">
+                {changed === 1 ? '1 frame to change. Claude will redraw only this one.' : `${changed} frames to change. Claude will redraw only these.`}
+              </Text>
             ) : waiting > 0 ? (
               <Text fw={600}>
                 {waiting} note{waiting === 1 ? '' : 's'} waiting. Send them to Claude, then approve once they are done.
@@ -619,10 +677,14 @@ export function StoryboardMode({ project }: { project: Project }) {
                 </Anchor>
               </Text>
             ) : (
-              <Text fw={600}>{project.approval.state === 'changed' ? 'This changed after you approved it. Happy with it now?' : 'Happy with every scene?'}</Text>
+              <Text fw={600}>{project.approval.state === 'changed' ? 'This changed after you approved it. Happy with it now?' : footage ? 'Happy with every frame?' : 'Happy with every scene?'}</Text>
             )}
           </div>
-          {waiting > 0 && !made ? (
+          {changed > 0 ? (
+            <Button size="md" w={{ base: '100%', sm: 'auto' }} leftSection={<Icon.Send size={17} />} disabled={!valid} loading={choices.send.isPending} onClick={() => choices.send.mutate()}>
+              Redraw with my choices
+            </Button>
+          ) : waiting > 0 && !made ? (
             <Button size="md" w={{ base: '100%', sm: 'auto' }} leftSection={<Icon.Send size={17} />} onClick={() => void handToAgent(storyboardNotesRequest(project.name), 'Send my notes', undefined, project.name)}>
               Send notes to Claude
             </Button>

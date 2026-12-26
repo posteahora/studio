@@ -9,18 +9,24 @@
 //                                                    edit shows best, with its graphics and effects drawn in (out/review/NN-<id>.jpg
 //                                                    and board.json, which says when each one is). One frame a section and no quality
 //                                                    check, so a storyboard round takes seconds: the storyboard is a plan, not the edit
+//   node pipeline/frames.mjs <project> --ideas       the ready choices of the storyboard page ("ideas", pipeline/sections.js): each one
+//                                                    drawn on the person's own video, as a picture and a short silent loop
+//                                                    (out/review/ideas/ and ideas.json). What has not changed is not drawn again
 // Graphics come from the frame cache where nothing changed (pipeline/cache.mjs), and what is drawn here is kept for the next make.
 // Writes projects/<project>/out/frames/<frame number>.jpg; --sheet also joins them into sheet.jpg, labelled with their times.
 // Then runs the preview quality check over the whole clip (npm run qa <project> --preview); --no-check skips it, and
 // --scenes and --strip on their own never run it (the full check belongs to the make).
 import {spawnSync} from 'node:child_process';
-import {join} from 'node:path';
-import {rmSync, mkdirSync, readdirSync, writeFileSync} from 'node:fs';
-import {root, readStoryboard} from './check.mjs';
+import {createHash} from 'node:crypto';
+import {join, sep} from 'node:path';
+import {copyFileSync, createReadStream, existsSync, linkSync, lstatSync, readFileSync, rmSync, mkdirSync, readdirSync, writeFileSync} from 'node:fs';
+import {ideaProblems, root, readStoryboard} from './check.mjs';
 import {combineFootage} from './combine.mjs';
 import {preview} from './qa.mjs';
 import {clockedSync} from './timing.mjs';
-import {DEFAULT_FORMAT} from './timeline.js';
+import {DEFAULT_FORMAT, DEFAULT_THEME, objectsOf} from './timeline.js';
+import {ideasOf, withIdea} from './sections.js';
+import {sha} from './cache.mjs';
 
 const args = process.argv.slice(2), flag = (name, fallback) => args.includes(name) ? Number(args[args.indexOf(name) + 1]) : fallback;
 const flags = ['--scale', '--from', '--to', '--fps', '--cols', '--width', '--strip'], project = args.find((a, i) => !a.startsWith('--') && !flags.includes(args[i - 1]));
@@ -32,6 +38,7 @@ const small = (from, width, quality, to, at) => {
 try {
   const storyboard = readStoryboard(project);
   if (!storyboard.footage) throw Error('npm run frames is for footage projects. For shot storyboards use: npm run stills <project>');
+  if (args.includes('--ideas')) { await drawIdeas(project, storyboard); process.exit(process.exitCode ?? 0); }
   const fps = storyboard.format?.fps ?? DEFAULT_FORMAT.fps, total = Math.floor(storyboard.footage.duration * fps);
   let times = args.filter((a, i) => a !== project && !a.startsWith('--') && !flags.includes(args[i - 1])).map(Number).filter(Number.isFinite);
   let scenes = null;
@@ -101,4 +108,79 @@ function sceneMoment(storyboard, s) {
   if (x.e.name === 'text_behind_slice') t = x.a + Number(x.e.props?.at ?? (x.b - x.a) * .6) * .85;
   if (x.e.name === 'reel_flythrough') t = x.a + (x.b - x.a) * .3;
   return Math.max(s.start + .02, Math.min(s.end - .05, t));
+}
+
+/**
+ * The ideas, drawn on the clip itself. An idea is a storyboard of its own, so it is drawn from a scratch project beside this one
+ * (projects/<project>--ideas-<pid>, removed afterwards). Sections do not overlap, so one scratch storyboard holds the first idea
+ * of every section, the next one the second, and so on: three passes draw them all, however long the video is.
+ */
+async function drawIdeas(project, storyboard) {
+  const problems = ideaProblems(project, storyboard);
+  if (problems.length) throw Error('Fix the ideas first:\n' + problems.map(p => '  - ' + p).join('\n'));
+  const LOOP = {seconds: 1.4, fps: 10, width: 270}, home = join(root, 'projects', project), dir = join(home, 'out', 'review', 'ideas'), index = join(dir, 'ideas.json');
+  const fps = storyboard.format?.fps ?? DEFAULT_FORMAT.fps, total = Math.floor(storyboard.footage.duration * fps);
+  mkdirSync(dir, {recursive: true});
+  let last = []; try { last = JSON.parse(readFileSync(index, 'utf8')).ideas ?? []; } catch {}
+  const footage = join(home, storyboard.footage.file);
+  if (!footage.startsWith(home + sep) || !existsSync(footage) || !lstatSync(footage).isFile()) throw Error('The footage is not in the project. Prepare it first: npm run footage <project> <video>');
+  // By what is in it, not by its date: a worker fetches the files anew for every job.
+  const clip = createHash('sha1'); for await (const part of createReadStream(footage)) clip.update(part);
+  const stamps = [clip.digest('hex'), ...[join(home, 'words.json'), join(home, 'faces.json'), join(root, 'library/themes', storyboard.theme ?? DEFAULT_THEME, 'theme.json'), join(root, 'style/profile.json')].map(f => existsSync(f) ? sha(readFileSync(f)) : null)];
+  const all = ideasOf(storyboard).map(({section, idea}) => {
+    const tried = withIdea(storyboard, section, idea), name = `${section.id}.${idea.id}`;     // no id holds a dot
+    return {section, idea, name, t: ideaMoment(tried, section, idea), key: sha([stamps, LOOP, section.start, section.end, sectionLook(tried, section)])};
+  });
+  const kept = new Map(last.map(e => [`${e.section}.${e.id}`, e])), ready = x => kept.get(x.name)?.key === x.key && [x.name + '.jpg', x.name + '.mp4'].every(f => existsSync(join(dir, f)));
+  const todo = all.filter(x => !ready(x)), rounds = [];
+  for (const x of todo) { const round = rounds.find(r => !r.some(y => y.section.id === x.section.id)); if (round) round.push(x); else rounds.push([x]); }
+  for (const [n, round] of rounds.entries()) {
+    console.log(`Ideas: ${round.length} of ${todo.length} (${n + 1}/${rounds.length})`);
+    const scratch = `${project}--ideas-${process.pid}`, place = join(root, 'projects', scratch);
+    rmSync(place, {recursive: true, force: true}); mkdirSync(place, {recursive: true});
+    try {
+      // Written first: a file that is there is never linked over, nor written through a link to the project's own.
+      const board = round.reduce((sb, x) => withIdea(sb, x.section, x.idea), storyboard); delete board.ideas;
+      writeFileSync(join(place, 'storyboard.json'), JSON.stringify(board));
+      for (const f of [storyboard.footage.file, 'words.json', 'faces.json', 'edit/edl.json']) {
+        const from = join(home, f), to = join(place, f); if (!existsSync(from) || existsSync(to)) continue;
+        mkdirSync(join(to, '..'), {recursive: true}); try { linkSync(from, to); } catch { copyFileSync(from, to); }
+      }
+      // The loop runs up to the picture's moment and a little past it, inside the section.
+      const at = t => Math.max(0, Math.min(total - 1, Math.round(t * fps)));
+      for (const x of round) {
+        const length = Math.min(LOOP.seconds, x.section.end - x.section.start), from = Math.max(x.section.start, Math.min(x.section.end - length, x.t - length * .6));
+        x.loop = Array.from({length: Math.max(1, Math.floor(length * LOOP.fps))}, (_, i) => at(from + i / LOOP.fps)); x.frame = at(x.t);
+      }
+      const only = [...new Set(round.flatMap(x => [x.frame, ...x.loop]))].sort((a, b) => a - b);
+      const {output} = await combineFootage(scratch, board, .35, {only}), jpg = f => join(output, String(f).padStart(5, '0') + '.jpg');
+      for (const x of round) {
+        small(jpg(x.frame), 378, 3, join(dir, x.name + '.jpg'), x.t);
+        const list = join(place, x.name + '.txt'); writeFileSync(list, x.loop.map(f => `file '${jpg(f).replaceAll("'", "'\\''")}'\nduration ${1 / LOOP.fps}\n`).join(''));
+        const made = spawnSync('ffmpeg', ['-v', 'error', '-y', '-f', 'concat', '-safe', '0', '-i', list, '-vf', `scale=${LOOP.width}:-2`, '-r', String(LOOP.fps), '-c:v', 'libx264', '-crf', '27', '-pix_fmt', 'yuv420p', '-movflags', '+faststart', join(dir, x.name + '.mp4')], {stdio: 'inherit'});
+        if (made.status !== 0) throw Error(`The idea "${x.idea.id}" of section "${x.section.id}" could not be drawn.`);
+      }
+    } finally { rmSync(place, {recursive: true, force: true}); }
+  }
+  for (const f of readdirSync(dir)) if (f !== 'ideas.json' && !all.some(x => f.startsWith(x.name + '.'))) rmSync(join(dir, f));
+  writeFileSync(index, JSON.stringify({made: Date.now(), ideas: all.map(x => ({section: x.section.id, id: x.idea.id, t: +x.t.toFixed(2), key: x.key, picture: x.name + '.jpg', loop: x.name + '.mp4'}))}));
+  console.log(`Ideas: projects/${project}/out/review/ideas/ (${all.length}, ${todo.length} drawn now)`);
+}
+/** Everything that decides how a section looks: its entries, and what holds for the whole video. */
+function sectionLook(storyboard, s) {
+  const {title, sections, plan, sounds, music, ideas, ...board} = storyboard, meets = (a, b) => a < s.end && b > s.start;
+  const lists = {overlays: o => meets(o.start, o.end), zooms: z => meets(z.start, z.end), captionTrack: c => meets(c.start, c.end), effects: e => meets(e.at, e.at + (e.seconds ?? .3)), transitions: t => meets(t.at - 1, t.at + 1)};
+  for (const [list, on] of Object.entries(lists)) board[list] = objectsOf(board[list]).filter(on);
+  const layouts = objectsOf(board.layouts).sort((a, b) => a.at - b.at); board.layouts = layouts.filter((l, i) => l.at < s.end && (layouts[i + 1]?.at ?? Infinity) > s.start);
+  return board;
+}
+/** The moment an idea shows best: on the graphic or effect it brings, else well into its zoom or layout, else where the section itself is shown. */
+function ideaMoment(tried, s, idea) {
+  const {overlays, effects, zooms, layouts} = idea.change, drawn = [...objectsOf(overlays), ...objectsOf(effects)];
+  const clamp = t => Math.max(s.start + .02, Math.min(s.end - .05, t));
+  if (drawn.length) return sceneMoment({overlays: objectsOf(overlays), effects: objectsOf(effects)}, s);
+  const zoom = objectsOf(zooms)[0], layout = objectsOf(layouts).find(l => l.to !== 'full');
+  if (zoom) return clamp(zoom.start + (Math.min(zoom.end, s.end) - zoom.start) * .6);
+  if (layout) return clamp((layout.at + s.end) / 2);
+  return sceneMoment(tried, s);
 }

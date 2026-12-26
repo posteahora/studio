@@ -16,6 +16,8 @@ round of notes.
 3. **Picture the frame without each graphic.** If the line lands as well, delete the graphic.
 4. **Fix and draw again only the moments you changed.**
 5. **Draw the storyboard's frames** for the user's page: `{"kind": "frames", "mode": "scenes"}`.
+6. **Draw the ideas**: `{"kind": "frames", "mode": "ideas"}`. Open the pictures (`contentskills_list_files` with prefix
+   `out/review/ideas/`) and put each through the same questions. Fix or drop one that fails: a bad idea costs the user a round.
 
 You cannot see motion or hear sound here. Say so rather than calling them good.
 
