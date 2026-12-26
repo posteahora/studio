@@ -1,6 +1,6 @@
 ---
 name: make-video
-description: Use when making or editing short vertical videos with PosteAhora Studio — writing or changing a storyboard, editing a talking-head clip (cut, transcribe, layouts, zooms, captions, effects, transitions, sounds), choosing or building theme pieces, re-making one section, or acting on the user's review notes.
+description: Use when making a short vertical video from a topic or a script with PosteAhora Studio (writing or changing a storyboard of shots, choosing or building theme pieces, re-making one section, acting on the user's review notes), and to look up which tool does what. To edit a recorded clip of someone talking, use edit-talking-head.
 ---
 
 # Making videos: the working playbook
@@ -34,7 +34,7 @@ Also stop for things that cost money or publish something, or when the brief is 
 
 **Storyboard rounds must be fast (the user's rule).** At the storyboard stage do not render the video: no
 `"kind": "preview"` section, no `"kind": "qa"` with `"preview": true`,
-no frame sheets for every beat. Edit the storyboard, save it (the save runs the check and returns `problems`), run
+no frame sheets for every beat (a talking head: one sheet of its few moves). Edit the storyboard, save it (the save runs the check and returns `problems`), run
 `"kind": "frames"` with `"mode": "scenes"` (one frame per scene with its graphics, no quality check, seconds: the grid of
 frames at the top of the project page), `"kind": "sketch"` if needed, send the link. One still only for a face-placement question. Python picture effects
 (cut-outs, poster, fly-through, 3D behind the speaker, grades) are rendered by `make`, after approval.
@@ -44,7 +44,7 @@ frames at the top of the project page), `"kind": "sketch"` if needed, send the l
 | You are given | Workflow | Storyboard has |
 | --- | --- | --- |
 | A topic or a script, no footage | **Shot storyboard**: one shot per spoken line, narrated by the service | `"shots": [...]` |
-| A recorded clip (a talking head) | **Footage edit**: the clip runs throughout, graphics on top | `"footage": {...}` |
+| A recorded clip (a talking head) | **Footage edit**: the playbook `edit-talking-head`, not this one | `"footage": {...}` |
 
 A project is made with `contentskills_create_project` `{"name"}` (lowercase letters, digits, dashes), with or without
 its first storyboard and plan. Everything it needs lives in it. A file on the user's machine (a raw take, pictures, a
@@ -118,7 +118,7 @@ before choosing a theme or writing a storyboard. Reading its script or notes is 
   in, so change only what each piece's props take (`contentskills_list_library_items` `{"slug": "ui/claude",
   "category": "overlays"}`).
 
-## 3. The storyboard standard
+## 3. The storyboard standard (videos without footage)
 
 1. **Lots of visuals by default.** Unless the user asks for a minimal or text-led video, most beats show a picture that
    explains the line (chart, 3D scene, lottie, drawing, UI), never only the sentence in big type. If the theme has nothing
@@ -175,78 +175,17 @@ kind "make"                                     # check + voice + combine -> out
 
 2–3 candidates per shot. If none works, write a better one and go round again for that shot.
 
-## 5. Footage edit, start to finish
+## 5. Footage edit (a talking head)
 
-1. **Cut** a raw take: upload it to `raw/<file>` (section 1), then `contentskills_start_job` `{"name", "kind": "cut",
-   "raw": "raw/<file>", "list": true}` and read the numbered transcript in the job's `log`; then the same without
-   `"list"` (with `"drop"` / `"keep"` word numbers such as `"12-15,40"` for your own decisions: read the listed
-   transcript for false starts and restarted sentences the detector missed). It writes `edit/clean.mp4`,
-   `edit/words.json`, `edit/edl.json`. Never skip it: a `footage` job is refused without a cut take and the check and
-   `make` fail without `edit/edl.json` (only `"uncut": true` with `"video"`, for an already edited or few-second clip,
-   skips it).
-   The user wants it tight: every pause over 0.15 s goes (`"gap"`, the default), but never the tail of a sentence
-   (`"padEnd"`, 0.22 s). Whisper hides false starts and pauses inside stretched words, so the cut re-transcribes every
-   word over 0.7 s, cuts silences measured in the sound, and prints "Check by ear" in the `log` for anything still
-   suspicious. Read that line before building the storyboard.
-   **Never judge a cut by its transcript alone**: a transcript folds a repeated word into one, gives no word to a
-   cough or a click, and stretches a word over the breath after it. So both logs also report the sound itself:
-   - the `"list"` log ends with the **sounds no word accounts for** in what would be kept (a short burst, or a gap
-     between words that is not quiet: a breath or a cough, unless words are there that the transcript missed) and
-     **words said twice in a row**, each take with its loudness. Take a stray sound out with
-     `"sounds": "12.3-12.9,40.1-40.6"` (seconds in the recording, as printed); of two takes keep the later, louder
-     one with `"drop"`.
-   - the cut's log ends with **"Scan of the cut"**: clean, or what is still in the clip (stray sounds, pauses left
-     in, repeats), each with its time in the recording. Fix what is a mistake and cut again; **repeat until the scan
-     is clean** or lists only what you mean to keep.
-   - after every dropped take the log prints **how the sentence now reads across the join**. Read each one: a cut
-     that takes the sense with it is worse than the repeat (`"keep"` puts words back).
-   A sentence ending is never clipped: the cut waits until the sound has been at room tone for 0.08 s, at least
-   0.12 s after the last word, on top of `"padEnd"`.
-   **Report honestly.** The scan measures; it does not listen. Tell the user what you did not hear or check (the
-   joins, anything the scan still lists, any "Check by ear" word) instead of calling the cut clean.
-   Audio: the cut levels every phrase to the same loudness (they move nearer and further from the mic), then
-   normalises to the house voice level (`audio.voiceLufs` in the user's settings, -14 LUFS by default). For an existing cut, redo only the
-   audio with `{"kind": "cut", "relevel": true}` (optional `"lufs"`), then `"kind": "footage"` and `"kind": "make"`.
-   Trims after the cut: on the project page, "Review the video", the user pauses on the moment in a scene, presses
-   "Cut start → here" or "Cut here → end", then "Make the cut"; or you start `{"kind": "trim", "cuts": [{"start": a,
-   "end": b}, …]}` (seconds on the current video). It cuts `edit/clean.mp4` and the finished video, moves words, edl
-   and the storyboard, records `edit/trims.json`, and keeps every graphic on its word. The service saves the moved
-   storyboard as a new revision: read the project again with `contentskills_get_project` before any further edit, or
-   your next save undoes the user's trims. To re-make everything after a trim as well, start `"kind": "make"`.
-2. **Prepare**: `contentskills_start_job` `{"name", "kind": "footage"}`. It takes the cut take and its words (for an
-   uncut clip it transcribes), uses the project's theme when the storyboard already names one, and writes `faces.json`,
-   `words.json` and, when the project has no storyboard yet, a starter storyboard as a new revision: read it with
-   `contentskills_get_project`.
-3. **Read the words** with `contentskills_get_words` `{"name"}` and place everything on the words: a counter when a
-   number is said, list items as they are named, a chart when a quantity or comparison is spoken.
-4. **Face clearance.** `faces.json` `bounds` is the area to keep clear (`contentskills_list_files` `{"name", "prefix":
-   "faces.json"}` gives the link to read it). Nothing may sit on the face. Put panels above or below it; use
-   face-following pieces (`props.locate`) when a graphic should track the head.
-5. **Layouts** move the clip itself (card, half frame, small window over a chart, split). Use them for contrast between
-   beats; a hard switch (`"ramp": 0`) on a jump cut, a short move elsewhere.
-6. **Zooms** on stressed words and turns in the argument; vary the sizes; `rampIn`/`rampOut: 0` for a punch on a cut.
-7. **Captions** run throughout. `captionTrack` switches style for a stretch (dark type on a light backdrop), moves the
-   captions (`dy`) or hides them under a busy card. `emphasis` marks the words that matter; level 2 puts a word alone.
-8. **Effects** change the footage only, so type stays sharp. Add `"layer": "all"` only when the whole picture,
-   captions included, should be hit (a strobe, a grade the script calls for).
-   **Edit effects** are full-frame looks with the person kept in front (`giant_city`, `claw_machine`, `poll_glass`,
-   `myth_marker` and the rest: `contentskills_list_library_items` `{"slug": "shared", "category": "edit-fx"}`, the
-   names in `docs/REFERENCE.md`, "Edit effects"). Users ask for one by name or in plain words ("put the poll look at
-   4 seconds"). Find it in that list, then add it as one entry spanning the moment, every word on screen in
-   `"props"`: `{"name": "poll_glass", "at": 4, "seconds": 3.4, "where": "all", "amount": 1, "props": {...}}`.
-9. **Transitions** sit exactly on a cut in the picture (`at` = the cut). Put a punch-in change or an effect on every
-   jump cut in `edit/edl.json` (its link: `contentskills_list_files` `{"name", "prefix": "edit/"}`) so the cuts read as
-   intended.
-10. **Sounds are automatic**: each cut, transition, layout move and graphic brings its own sound, thinned so they never
-    crowd (`video-rules`, "Sound effects follow the picture"). Do not write a `sounds` list by hand; override one moment with
-    `"sound": "<sfx id>"` / `null` on that entry (`contentskills_list_library_items` `{"slug": "shared", "category":
-    "sfx"}`, `gain` −10 to −20 dB, `siren` about −24).
-    The voice is never altered; check `out/sound-report.json` after a make.
-11. **Approval.** Save the storyboard and fix every problem it returns, check the layout with `"kind": "sketch"` (no
-    rendering at this stage), then send the user the `reviewUrl` and a beat-by-beat summary, and stop. After they
-    approve on the project page: `contentskills_start_job` `{"name", "kind": "make"}` (their "Approve and make the
-    video" button starts it for you). Fixing a FAIL in the final quality check needs no new approval.
-    Approval is needed once: after the first video, the user's notes are applied and the video re-made directly.
+This has a playbook of its own, `edit-talking-head`, read one step at a time: `contentskills_get_skill`
+`{"id": "edit-talking-head"}`. Go there now. Its rules are different on purpose: a person on screen carries the video, so
+the edit is few moves with a reason each, not many pictures. Sections 1 to 4 here are for videos without footage. Sections
+6 to 10 hold for both, as something to look things up in.
+
+**Edit effects** are full-frame looks with the person kept in front (`giant_city`, `claw_machine`, `poll_glass`,
+`myth_marker` and the rest: `contentskills_list_library_items` `{"slug": "shared", "category": "edit-fx"}`). Use one when the
+user asks for it by name or in plain words ("put the poll look at 4 seconds"): one entry spanning the moment, every word
+on screen in `"props"`: `{"name": "poll_glass", "at": 4, "seconds": 3.4, "where": "all", "amount": 1, "props": {...}}`.
 
 ## 6. Sections, the cache and quick looks
 

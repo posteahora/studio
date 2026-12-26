@@ -15,7 +15,9 @@ export const SERVER_INFO = { name: 'posteahora-studio', version: '0.0.0' };
 /** Sent to every client on connect: how the tools fit together. */
 export const INSTRUCTIONS = `PosteAhora Studio makes short vertical videos (1080x1920) from a storyboard.
 
-Before the first video in a conversation, read the playbooks "make-video" and "video-rules" with contentskills_get_skill: they hold the method (the visual plan, pacing, variety, the safe zone) that the checks below enforce.
+Before the first video in a conversation, read the playbook for it with contentskills_get_skill:
+- a recorded clip of someone talking: "edit-talking-head". It is short, and each of its steps is a page you fetch when you reach it. Do not read the other video playbooks first; their rules are for videos without footage.
+- a topic or a script: "make-video" and "video-rules" (the visual plan, pacing, variety, the safe zone).
 
 How to work:
 1. Choose a theme: contentskills_list_themes, then contentskills_get_theme for its rules and categories. The user may have their own themes; create one with contentskills_create_theme when they want a brand look.

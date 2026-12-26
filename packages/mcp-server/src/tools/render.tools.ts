@@ -1,6 +1,7 @@
 import type { Job } from '@contentskills/api-schema';
 import { JobKind } from '@contentskills/api-schema';
 import { Type } from 'typebox';
+import { step } from './project.tools';
 import { defineTool, unwrap, type ToolContext } from './tool';
 
 const name = Type.String({ description: 'Project name.' });
@@ -11,6 +12,8 @@ function jobReport(job: Job, context: ToolContext) {
   if (running) next = 'Still working. Call contentskills_get_job again in about 20 seconds.';
   else if (job.status === 'failed') next = 'It failed. Read "error", fix the storyboard, save it and start the job again.';
   else if (job.kind === 'make') next = `The video is made. Send the user to ${context.webUrl}/projects/${job.project} to watch it.`;
+  else if (job.kind === 'cut') next = `Done. Read the log before going on: ${step('1-cut', 'says what to look for')}`;
+  else if (job.kind === 'footage') next = `The clip is ready. Decide the moves before writing the storyboard: ${step('2-plan', 'says how')}`;
   else next = 'Done. Look at the outputs before going on.';
   return {
     jobId: job.id,

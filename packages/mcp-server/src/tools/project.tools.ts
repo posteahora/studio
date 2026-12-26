@@ -12,18 +12,22 @@ const storyboard = Type.Record(Type.String(), Type.Unknown(), {
 });
 const plan = Type.Record(Type.String(), Type.Unknown(), {
   description:
-    'The visual plan, written before the storyboard: {"beats": [{"at", "said", "idea", "visual", "kind": talk|text|ui|diagram|chart|object|demo|footage, "piece"}]}.',
+    'The visual plan, written before the storyboard: {"beats": [{"at", "said", "idea", "visual", "kind": talk|text|ui|diagram|chart|object|demo|footage, "piece", "why"}]}. For a talking head every beat that is not "talk" needs "why": what the viewer would miss without the move.',
 });
+
+/** Points at one page of the talking-head playbook, at the moment it is needed. */
+export const step = (page: string, does: string) => `"steps/${page}.md" of the playbook "edit-talking-head" ${does} (contentskills_get_skill_file).`;
 
 /** What the agent should do next, so it stops for the user's approval instead of pressing on. */
 function report(project: Project, context: ToolContext) {
   const reviewUrl = `${context.webUrl}/projects/${project.name}`;
   const { problems, summary } = project.check;
+  const footage = project.kind === 'footage';
   let next: string;
   if (problems.length > 0) {
-    next = `Fix the ${problems.length} problem(s) listed in "problems" and save the storyboard again.`;
+    next = `Fix the ${problems.length} problem(s) listed in "problems" and save the storyboard again.${footage ? ` ${step('3-storyboard', 'has the rules behind them')}` : ''}`;
   } else if (!project.approval.approved) {
-    next = `The storyboard is valid but not approved. Send the user this link with a short beat-by-beat summary, then stop and wait: ${reviewUrl} . Only the user can approve, on that page; you cannot approve for them.`;
+    next = `The storyboard is valid but not approved. ${footage ? `If you have not looked at a frame of every move yet, do that first: ${step('4-look', 'says how')} Then send` : 'Send'} the user this link with a short beat-by-beat summary, then stop and wait: ${reviewUrl} . Only the user can approve, on that page; you cannot approve for them.`;
   } else {
     next = 'The storyboard is valid and approved. Make the video with contentskills_start_job, kind "make".';
   }
