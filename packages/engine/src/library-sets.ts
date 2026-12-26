@@ -55,6 +55,12 @@ export function pieceLimitsOf(theme: Collection, shared: Collection): Map<string
   return limits;
 }
 
+/** The props a piece fills with sample words and figures when a storyboard leaves them out (see pipeline/sample-keys.mjs). */
+export function samplePropsOf(theme: Collection, shared: Collection, piece: string): string[] {
+  const found = [...everyItem(theme), ...everyItem(shared, 'overlays')].find(({ item }) => item.ref === piece)?.item.extra?.sampleProps;
+  return Array.isArray(found) ? found : [];
+}
+
 /** Caption styles of a theme, and whether each has its own box or outline. */
 export const captionStylesOf = (theme: Collection) =>
   everyItem(theme, 'captions').map(({ item }) => ({ id: item.id, backed: item.extra?.backed === true || item.extra?.inkOnLight === true }));

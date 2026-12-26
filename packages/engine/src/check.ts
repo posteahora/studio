@@ -20,6 +20,7 @@ import {
   librarySetsOf,
   musicOf,
   pieceLimitsOf,
+  samplePropsOf,
   soundsOf,
   wordPiecesOf,
   type ThemeLookup,
@@ -143,6 +144,8 @@ function planProblems(input: CheckInput, ctx: Context): string[] {
     }
   });
 
+  if (storyboard.footage) return [...problems, ...(input.made ? [] : talkingHeadProblems(input, ctx, read))];
+
   // Variety: consecutive beats with the same piece count as one moment.
   const groups = read.reduce((g: { kind: string; n: number[] }[], [b, i]) => {
     const last = g.at(-1);
@@ -190,6 +193,71 @@ function planProblems(input: CheckInput, ctx: Context): string[] {
   const needed = Math.ceil(read.length / (input.made ? 4 : 3));
   if (!minimal && read.length >= 4 && pictures < needed) {
     problems.push(`Only ${pictures} of ${read.length} beats explain with a picture (ui, diagram, chart, object, demo). Lots of visuals is the default: give at least ${needed} of the beats a visual that clarifies the idea. Only if the user asked for a minimal, text-led video, set "visuals": "minimal" in the storyboard.`);
+  }
+  return problems;
+}
+
+/**
+ * The moves of a talking-head edit, in order: graphics, layout changes, eased zooms and effects. Moves within 0.3 s of each
+ * other are one move (a card that lands with its layout). A hard punch-in hides a jump cut, an effect over the whole
+ * clip is a look, and going back to the full frame ends a move: none is counted. Ported from `editMoves`.
+ */
+function editMoves(storyboard: Storyboard): { at: number; names: string[] }[] {
+  const D = storyboard.footage.duration;
+  const times = (
+    [
+      ...objectsOf(storyboard.overlays).filter((o) => o.end - o.start < D * 0.8).map((o) => [o.start, o.piece]),
+      ...objectsOf(storyboard.layouts).filter((l) => l.at > 0.05 && l.to !== 'full').map((l) => [l.at, `layout ${l.to ?? 'change'}`]),
+      ...objectsOf(storyboard.zooms).filter((z) => (z.rampIn ?? z.ramp ?? 0.22) > 0).map((z) => [z.start, 'zoom']),
+      ...objectsOf(storyboard.effects).filter((e) => (e.seconds ?? 0.3) < D * 0.8).map((e) => [e.at, e.name]),
+    ] as [number, string][]
+  )
+    .filter(([at]) => typeof at === 'number')
+    .sort((a, b) => a[0] - b[0]);
+  return times.reduce((out: { at: number; names: string[] }[], [at, name]) => {
+    const last = out.at(-1);
+    if (last && at - last.at <= 0.3) last.names.push(name);
+    else out.push({ at, names: [name] });
+    return out;
+  }, []);
+}
+
+/** The seconds of talking head one move needs, on average, and the longest stretch without any. */
+const ROOM = 2;
+const QUIET = 8;
+
+/**
+ * A talking head is carried by the person, so its plan is judged the other way round from a faceless video: few moves,
+ * each with a reason in the words, and no quota of pictures or kinds. Ported from `talkingHeadProblems`.
+ */
+function talkingHeadProblems(input: CheckInput, ctx: Context, read: [any, number][]): string[] {
+  const { storyboard } = input;
+  const problems: string[] = [];
+  const moves = editMoves(storyboard);
+  const D = storyboard.footage.duration;
+  const most = Math.max(2, Math.floor(D / ROOM));
+  for (const [b, i] of read) {
+    if (b.kind !== 'talk' && !b.why) problems.push(`Plan beat ${i + 1}${b.said ? ` ("${String(b.said).slice(0, 40)}")` : ''}: needs "why": what the viewer would miss without this move. If there is no answer, make it a "talk" beat.`);
+  }
+  if (moves.length > most) {
+    problems.push(`${moves.length} moves in ${D} s of talking head (${moves.map((m) => `${+m.at.toFixed(1)}s ${m.names.join(' + ')}`).join(', ')}): at most ${most}, one per ${ROOM} s on average. Keep the ones on the strongest words and cut the rest.`);
+  }
+  const stops = [0, ...moves.map((m) => m.at), D];
+  let worst = { gap: 0, at: 0 };
+  for (let i = 1; i < stops.length; i++) {
+    const gap = stops[i]! - stops[i - 1]!;
+    if (gap > worst.gap) worst = { gap, at: stops[i - 1]! };
+  }
+  if (worst.gap > QUIET) problems.push(`Nothing changes for ${worst.gap.toFixed(1)} s after ${+worst.at.toFixed(1)}s. Give the strongest word in that stretch one move, or trim the stretch.`);
+  for (const o of objectsOf(storyboard.overlays)) {
+    let theme: Collection;
+    try {
+      theme = ctx.theme(o.theme);
+    } catch {
+      continue; // An unknown accent theme is reported with the overlay itself.
+    }
+    const left = samplePropsOf(theme, input.shared, o.piece).filter((key) => !(key in (o.props ?? {})));
+    if (left.length) problems.push(`overlay "${o.piece}" at ${o.start}s: nothing is set for ${left.map((key) => `"${key}"`).join(', ')}, so the piece would show its sample words and figures as if they were true. Set each in "props" ("" leaves a label out).`);
   }
   return problems;
 }

@@ -7,6 +7,8 @@ import {join} from 'node:path';
 import {themePath, COMMON} from '../library/_shared/themes.js';
 import {SAFE} from '../library/_shared/placement.js';
 import {houseLufs} from './settings.mjs';
+import {sampleKeys} from './sample-keys.mjs';
+import {themeFile} from './tools.mjs';
 import {describe, buildTimeline, buildFootageTimeline, checkStoryboard, checkFootageStoryboard, entriesOf, isObject, objectsOf, pickOf, soundCues, DEFAULT_THEME, LAYOUT_PRESETS} from './timeline.js';
 import {checkSections, sectionsOf, secs} from './sections.js';
 
@@ -127,6 +129,7 @@ function planProblems(project, storyboard) {
     if (b.kind !== 'text' && !b.theme && words.has(b.piece)) problems.push(`${name}: "${b.visual}" is a picture, but "${b.piece}" only sets words. Show the idea, not the sentence.`);
     if (b.at != null && storyboard.footage && !overlays.some(o => o.piece === b.piece && o.start <= b.at + 1.5 && o.end >= b.at - .5)) problems.push(`${name}: the storyboard does not show "${b.piece}" around ${b.at}s.`);
   });
+  if (storyboard.footage) return [...problems, ...(made(project) ? [] : talkingHeadProblems(storyboard, read))];
   // Variety: the plan exists to keep the video moving between kinds of moment. A beat is a phrase, so one visual can span
   // two or three beats: consecutive beats with the same piece count as one moment here.
   const groups = read.reduce((g, [b, i]) => { const last = g.at(-1); if (last && b.piece && b.piece === beats[i - 1]?.piece) last.n.push(i + 1); else g.push({kind: b.kind, n: [i + 1], at: b.at}); return g; }, []);
@@ -150,6 +153,47 @@ function planProblems(project, storyboard) {
   if (!minimal && read.length >= 4 && pictures < needed)
     problems.push(`Only ${pictures} of ${read.length} beats explain with a picture (ui, diagram, chart, object, demo). Lots of visuals is the default: give at least ${needed} of the beats a visual that clarifies the idea. Only if the user asked for a minimal, text-led video, set "visuals": "minimal" in the storyboard.`);
   return problems;
+}
+
+/** The moves of a talking-head edit, in order: graphics, layout changes, eased zooms and effects. Moves within 0.3 s of each
+ * other are one move (a card that lands with its layout). A hard punch-in hides a jump cut, an effect over the whole clip is
+ * a look, and going back to the full frame ends a move: none is counted. */
+export function editMoves(storyboard) {
+  const D = storyboard.footage.duration, times = [
+    ...objectsOf(storyboard.overlays).filter(o => o.end - o.start < D * .8).map(o => [o.start, o.piece]),
+    ...objectsOf(storyboard.layouts).filter(l => l.at > .05 && l.to !== 'full').map(l => [l.at, `layout ${l.to ?? 'change'}`]),
+    ...objectsOf(storyboard.zooms).filter(z => (z.rampIn ?? z.ramp ?? .22) > 0).map(z => [z.start, 'zoom']),
+    ...objectsOf(storyboard.effects).filter(e => (e.seconds ?? .3) < D * .8).map(e => [e.at, e.name]),
+  ].filter(([t]) => typeof t === 'number').sort((a, b) => a[0] - b[0]);
+  return times.reduce((out, [at, name]) => { const last = out.at(-1); if (last && at - last.at <= .3) last.names.push(name); else out.push({at, names: [name]}); return out; }, []);
+}
+/** The seconds of talking head one move needs, on average, and the longest stretch without any. */
+const ROOM = 2, QUIET = 8;
+/**
+ * A talking head is carried by the person, so its plan is judged the other way round from a faceless video: few moves, each
+ * with a reason in the words. There is no quota of pictures or kinds. Every beat that is not plain talking says "why" (what the
+ * viewer would miss without it), the edit has at most one move per two seconds, and a piece never shows its sample words or figures.
+ */
+function talkingHeadProblems(storyboard, read) {
+  const problems = [], moves = editMoves(storyboard), D = storyboard.footage.duration, most = Math.max(2, Math.floor(D / ROOM));
+  for (const [b, i] of read) if (b.kind !== 'talk' && !b.why) problems.push(`Plan beat ${i + 1}${b.said ? ` ("${String(b.said).slice(0, 40)}")` : ''}: needs "why": what the viewer would miss without this move. If there is no answer, make it a "talk" beat.`);
+  if (moves.length > most) problems.push(`${moves.length} moves in ${D} s of talking head (${moves.map(m => `${+m.at.toFixed(1)}s ${m.names.join(' + ')}`).join(', ')}): at most ${most}, one per ${ROOM} s on average. Keep the ones on the strongest words and cut the rest.`);
+  const stops = [0, ...moves.map(m => m.at), D]; let worst = {gap: 0, at: 0};
+  for (let i = 1; i < stops.length; i++) if (stops[i] - stops[i - 1] > worst.gap) worst = {gap: stops[i] - stops[i - 1], at: stops[i - 1]};
+  if (worst.gap > QUIET) problems.push(`Nothing changes for ${worst.gap.toFixed(1)} s after ${+worst.at.toFixed(1)}s. Give the strongest word in that stretch one move, or trim the stretch.`);
+  for (const o of objectsOf(storyboard.overlays)) { const left = sampleLeft(storyboard, o); if (left.length) problems.push(`overlay "${o.piece}" at ${o.start}s: nothing is set for ${left.map(key => `"${key}"`).join(', ')}, so the piece would show its sample words and figures as if they were true. Set each in "props" ("" leaves a label out).`); }
+  return problems;
+}
+/** The base themes, by folder name. */
+const baseThemes = () => JSON.parse(readFileSync(join(root, 'library/themes/index.json'), 'utf8'));
+/** The props a piece would fill with its sample words and figures: named in its defaults, and not set in this entry. */
+function sampleLeft(storyboard, o) {
+  const [category, name] = String(o.piece ?? '').split('/'), at = dir => join(root, 'library', dir, category, 'pieces', `${name}.js`);
+  if (!name) return [];
+  const own = themeFile(at(themePath(o.theme ?? storyboard.theme ?? DEFAULT_THEME))), file = existsSync(own) ? own : at(COMMON);      // the theme's piece wins over the shared one
+  // A user's own piece is left to them: the service cannot read its defaults, so it could not warn before the approval.
+  const theme = /[\\/]themes[\\/]([^\\/]+)[\\/]/.exec(file)?.[1]; if (theme && !baseThemes().includes(theme)) return [];
+  return existsSync(file) ? sampleKeys(readFileSync(file, 'utf8')).filter(key => !(key in (o.props ?? {}))) : [];
 }
 
 /** A video that already exists keeps the picture counts it was made under, so a note on a finished video never fails on a newer rule. */

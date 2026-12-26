@@ -7,6 +7,7 @@ import { existsSync, mkdtempSync, readdirSync, readFileSync, rmSync, writeFileSy
 import { tmpdir } from 'node:os';
 import { dirname, join, posix, resolve } from 'node:path';
 import { pathToFileURL } from 'node:url';
+import { sampleKeys } from '../../../pipeline/sample-keys.mjs';
 
 const here = import.meta.dirname;
 const sourceDir = resolve(process.env.CONTENTSKILLS_DIR ?? join(here, '../../..'));
@@ -25,12 +26,26 @@ const subdirs = (dir) =>
 
 const KNOWN = new Set(['id', 'name', 'family', 'title', 'group', 'description', 'note', 'prompt', 'piece', 'src', 'file', 'sample']);
 
+/** The props a piece fills with made-up words and figures when a storyboard leaves them out (the piece's own file, or its parent theme's). */
+function sampleProps(categoryPath, piece) {
+  let theme = dirname(categoryPath);
+  for (let hop = 0; theme && hop < 4; hop++) {
+    const file = join(libraryDir, theme, dirname(piece), 'pieces', `${posix.basename(piece)}.js`);
+    if (existsSync(file)) return sampleKeys(readFileSync(file, 'utf8'));
+    const parent = existsSync(join(libraryDir, theme, 'theme.json')) ? readJson(join(libraryDir, theme, 'theme.json')).extends : null;
+    theme = typeof parent === 'string' ? `themes/${parent}` : null;
+  }
+  return [];
+}
+
 /** One catalog entry, whatever its original spelling, in the shared item shape. */
 function normaliseItem(raw, categoryPath) {
   const file = raw.src ?? raw.file ?? raw.sample ?? null;
   const asset = file ? posix.join(categoryPath, file) : null;
   const extra = Object.fromEntries(Object.entries(raw).filter(([key]) => !KNOWN.has(key)));
   const id = String(raw.id ?? raw.file);
+  const demo = raw.piece?.includes('/') ? sampleProps(categoryPath, raw.piece) : [];
+  if (demo.length) extra.sampleProps = demo;
   return {
     id,
     name: String(raw.name ?? raw.family ?? raw.title ?? id),
