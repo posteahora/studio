@@ -742,6 +742,8 @@ export const pt: Record<keyof typeof es, string> = {
   'Schedule your videos to TikTok, Reels, Shorts and 12 more networks with PosteAhora.': 'Agende seus vídeos no TikTok, Reels, Shorts e mais 12 redes com o PosteAhora.',
   'Open PosteAhora': 'Abrir o PosteAhora',
   // shell
+  'Language: {name}': 'Idioma: {name}',
+  'Your browser did not keep the language. Allow cookies for this page and try again.': 'Seu navegador não guardou o idioma. Permita os cookies desta página e tente de novo.',
   'Light theme': 'Tema claro',
   'Dark theme': 'Tema escuro',
   Menu: 'Menu',
@@ -749,7 +751,7 @@ export const pt: Record<keyof typeof es, string> = {
   'Latest videos': 'Últimos vídeos',
   'Your videos could not be loaded.': 'Não foi possível carregar seus vídeos.',
   Setup: 'Configuração',
-  'Runs on this computer': 'Roda neste computador',
+  'On this computer': 'Neste computador',
   'Sign out': 'Sair',
   'Show the menu': 'Mostrar o menu',
   'Hide the menu': 'Esconder o menu',

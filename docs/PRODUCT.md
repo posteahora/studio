@@ -43,8 +43,8 @@ a browser cannot install it.
 **Voices:** the built-in voice speaks English, Spanish and Brazilian Portuguese. Others: ElevenLabs with the user's own key, or
 their own recording.
 
-**The web app** is in Spanish, Brazilian Portuguese and English. It follows the browser's language, and is in English for any
-other. Requests handed to an agent ask it to write in the same language. Still in English: the storyboard checker's messages,
+**The web app** is in Spanish, Brazilian Portuguese and English. It opens in the browser's language (English for
+any other), and the button at the foot of the menu changes it. Requests handed to an agent ask it to write in the same language. Still in English: the storyboard checker's messages,
 and the names and descriptions of what is in the library.
 
 ## Two ways to run it
