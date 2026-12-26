@@ -23,7 +23,7 @@
 import {spawn, spawnSync} from 'node:child_process';
 import {cpSync, existsSync, mkdirSync, mkdtempSync, realpathSync, renameSync, rmSync, writeFileSync} from 'node:fs';
 import {basename, dirname, join, resolve} from 'node:path';
-import {root, problemsOf, readProjectJson, readStoryboard, sfxDir} from './check.mjs';
+import {root, problemsOf, projectFile, readProjectJson, readStoryboard, sfxDir} from './check.mjs';
 import {buildFootageTimeline, DEFAULT_THEME} from './timeline.js';
 import {openDraft} from './browser.mjs';
 import {effectsPython} from './tools.mjs';
@@ -150,7 +150,7 @@ try {
       console.log(`Captions: subtitle burn-in of the "${storyboard.captions}" style (${look.font}, highlight ${look.highlight === false ? 'off' : look.highlight}, ${look.position})`);
     }
     const ffmpeg = spawn('ffmpeg', ['-v', 'error', '-y',
-      '-ss', (from / fps).toFixed(6), '-i', join(dir, storyboard.footage.file),
+      '-ss', (from / fps).toFixed(6), '-i', projectFile(project, storyboard.footage.file),
       '-f', 'image2pipe', '-c:v', 'png', '-framerate', String(fps), '-i', '-',
       // At another --scale the footage is sized to the graphics first: they are drawn at W x H, and laid over
       // full-size footage a half-size draft showed them at half size in the top left corner. (Even numbers:
