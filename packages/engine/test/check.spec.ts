@@ -125,6 +125,7 @@ describe('what the checker catches', () => {
       return check(story).problems;
     };
     const isOverlay = 'An overlay is an object with "piece", "start" and "end" (seconds).';
+    expect(footage((s) => (s.footage.file = '../other/footage.mp4'))).toEqual(['"footage": "file" is a file in the project\'s own folder, e.g. "footage.mp4".']);
     expect(footage((s) => (s.overlays[0] = null))).toEqual([`Overlay 1: is null, not an overlay. ${isOverlay}`]);
     expect(footage((s) => (s.overlays[2] = 'overlays/terminal'))).toEqual([`Overlay 3: is the text "overlays/terminal", not an overlay. ${isOverlay}`]);
     expect(footage((s) => (s.overlays = {}))).toEqual([`"overlays" is an object, not a list of overlays. ${isOverlay}`]);
