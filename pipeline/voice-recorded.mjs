@@ -15,7 +15,7 @@ import {spawnSync} from 'node:child_process';
 import {createHash} from 'node:crypto';
 import {closeSync, existsSync, mkdirSync, openSync, readFileSync, readSync, rmSync, statSync, writeFileSync} from 'node:fs';
 import {basename, extname, join, relative, resolve, sep} from 'node:path';
-import {root, readStoryboard} from './check.mjs';
+import {root, checkVoiceFiles, readStoryboard} from './check.mjs';
 import {levelVoice, measureLoudness, transcribe} from './cut.mjs';
 import {houseLufs} from './settings.mjs';
 
@@ -379,7 +379,7 @@ function assemble(project, index, lines, target) {
 
 // ---------------------------------------------------------------- the project's files
 const voiceDir = project => join(root, 'projects', project, 'voice');
-const readIndex = project => { const file = join(voiceDir(project), 'voice.json'); return existsSync(file) ? JSON.parse(readFileSync(file, 'utf8')) : null; };
+const readIndex = project => { const file = join(voiceDir(project), 'voice.json'); return existsSync(file) ? checkVoiceFiles(JSON.parse(readFileSync(file, 'utf8'))) : null; };
 const narrated = storyboard => (storyboard.shots ?? []).map(s => ({id: s.id, text: (s.narration ?? '').trim()})).filter(l => l.text.split(/\s+/).some(w => said(w).length));      // "…" or an emoji says nothing: no clip
 /** The narrated shots whose words are not on the voice track, or are there for other words. */
 export function staleShots(project, storyboard = readStoryboard(project), index = readIndex(project)) {

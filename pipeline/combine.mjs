@@ -21,7 +21,7 @@ import {cpus} from 'node:os';
 import {fileURLToPath} from 'node:url';
 import {DEFAULT_THEME, buildTimeline, effectPlan, transitionPlan, pickOf, buildFootageTimeline, zoomAt, windowsAt, shutterStates, voiceRuns} from './timeline.js';
 import {sectionsOf, resolveRange, secs} from './sections.js';
-import {root, problemsOf, readStoryboard, readVoice, readProjectJson, sfxDir} from './check.mjs';
+import {root, problemsOf, projectFile, readStoryboard, readVoice, readProjectJson, sfxDir} from './check.mjs';
 import {effectsPython, browserBinary} from './tools.mjs';
 import {openDraft} from './browser.mjs';
 import {cacheDir, effectStamps, fileStamp, fingerprint, footageFrameKeys, frameStore, passStamp, prune, readStyle, sha, shotFrameKeys} from './cache.mjs';
@@ -130,7 +130,7 @@ export async function combineFootage(project, storyboard, scale, {only = null, s
   const layout = timeline.layouts ? Array.from({length: frames}, (_, i) => windowsAt(storyboard, timeline.track, i / fps, timeline.format)) : null;
   // Frames in which the camera moves carry its positions while the shutter is open, so the move is blurred like a real one.
   const zoomOf = z => [z.scale, z.cx, z.cy], shutter = Array.from({length: frames}, (_, i) => shutterStates(storyboard, timeline.track, i / fps, timeline.format, layout ? t => windowsAt(storyboard, timeline.track, t, timeline.format) : t => zoomOf(zoomAt(storyboard, timeline.track, t))));
-  const accents = [...new Set(timeline.events.map(e => e.theme).filter(Boolean))].map(themeDir), footage = join(dir, storyboard.footage.file);
+  const accents = [...new Set(timeline.events.map(e => e.theme).filter(Boolean))].map(themeDir), footage = projectFile(project, storyboard.footage.file);
   const plan = {themeDir: themeDir(), accentThemeDirs: accents, fps, frames, width: W, height: H, formatWidth: width, footage,
     // a style's grade ("style" in the storyboard, library/_shared/style.js) takes the place of the theme's look
     look: readStyle(storyboard)?.grade ? {name: 'style_grade', amount: 1, props: readStyle(storyboard).grade} : storyboard.footage.look ?? null, events: timeline.events, layout, shutter, zoom: Array.from({length: frames}, (_, i) => { const z = zoomAt(storyboard, timeline.track, i / fps); return [z.scale, z.cx, z.cy]; })};
@@ -377,7 +377,7 @@ export async function combine(project, {all = false, partial = false, scale = .5
     // recording is one track.
     const voiced = shots.filter(shot => shot.audio), runs = voiceRuns(shots);
     if (voiced.length) {
-      const inputs = runs.flatMap(r => [...(r.offset != null ? ['-ss', r.offset.toFixed(3), '-t', r.duration.toFixed(3)] : []), '-i', join(root, 'projects', project, 'voice', r.file)]);
+      const inputs = runs.flatMap(r => [...(r.offset != null ? ['-ss', r.offset.toFixed(3), '-t', r.duration.toFixed(3)] : []), '-i', projectFile(project, r.file, 'voice')]);
       const delays = runs.map((r, i) => `[${i + 1}:a]${r.offset != null ? `afade=t=in:d=0.008,afade=t=out:st=${Math.max(0, r.duration - .008).toFixed(3)}:d=0.008,` : ''}adelay=${Math.max(0, Math.round((r.at - from / fps) * 1000))}:all=1[a${i}]`).join(';');
       const mix = `${delays};${runs.map((_, i) => `[a${i}]`).join('')}amix=inputs=${runs.length}:normalize=0[voice]`;
       const voicedFile = join(outDir, `.voiced-${tag}.mp4`); scratch.push(voicedFile);
