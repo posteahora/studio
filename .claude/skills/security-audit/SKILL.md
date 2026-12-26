@@ -75,5 +75,10 @@ sign-off be forged, can code or content a user supplies escape where it runs, an
 - Say in the pull request only that the review was done and its findings fixed. Put nothing exploitable —
   no unfixed-weakness detail — into a pull request, issue, commit or any file in this public repository.
 - Give the details of anything still open to the maintainer privately.
+- After a weekly, monthly or other whole-codebase check, add a row at the top of the table in
+  `docs/SECURITY-LOG.md`, in a draft pull request of its own: the date, the kind of check, the commit checked,
+  and one of the three results that file explains. Write only what is true on the day: while anything is
+  unfixed the result is "Fixes in progress", with no word on what or where. When the fixes are merged, change
+  the row and link them. Say what was not covered.
 - For a critical or important finding, prepare a draft fix with a test, but ask the maintainer before you
   publish the fix. End with what you could not check.

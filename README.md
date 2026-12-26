@@ -133,6 +133,8 @@ This all runs on your own computer, using any AI agent and only its tokens. Ther
 Your own themes, music, your name and handle and your voice settings are under **Library** and **Connect and
 settings**; your week of posts and carousels is under **Brand and posts**.
 
+Security is checked every week, and every check is listed in [docs/SECURITY-LOG.md](docs/SECURITY-LOG.md).
+
 The full guide, with more prompts, is [docs/GUIDE.md](docs/GUIDE.md). The storyboard reference your agent works from is
 [docs/REFERENCE.md](docs/REFERENCE.md); the playbooks it follows are in [skills/](skills/).
 
