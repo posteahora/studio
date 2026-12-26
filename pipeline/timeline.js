@@ -478,6 +478,25 @@ export function windowsAt(storyboard, track, t, format = DEFAULT_FORMAT) {
   return {backdrop, full, panes: panes.map(p => ({x: round(p.x), y: round(p.y), width: round(p.width), height: round(p.height), rotate: round(p.rotate), radius: round(p.radius),
     shadow: round(p.shadow), border: round(p.border), k: round(p.k), raw: p.raw, m: p.m.map(v => Math.round(v * 1e5) / 1e5)}))};
 }
+/**
+ * Motion blur for the camera: the clip's position at a few moments while the shutter is open (half a frame, 180 degrees),
+ * for a frame in which a zoom or a layout move carries the picture more than a couple of pixels; null when it stands still.
+ * pipeline/composite.py averages the picture over them, as a camera would. A hard punch or a hard layout switch (ramp 0) is
+ * a cut, not a move, so it stays sharp. `at(t)` gives the state to hand over: a zoom, or the clip's windows.
+ */
+export function shutterStates(storyboard, track, t, format = DEFAULT_FORMAT, at = null) {
+  const open = .5 / format.fps, from = t - open, e = 1e-6;
+  if (from < 0) return null;
+  const inside = x => x > from + e && x <= t + e;
+  for (const z of storyboard.zooms ?? []) if ((inside(z.start) && (z.rampIn ?? z.ramp ?? .22) <= 0) || (inside(z.end) && (z.rampOut ?? z.ramp ?? .22) <= 0)) return null;
+  for (const l of storyboard.layouts ?? []) if (inside(l.at) && (l.ramp ?? .3) <= 0) return null;
+  // how far the four corners of the clip travel while the shutter is open
+  const corners = time => panesAt(storyboard, track, time, format).panes.flatMap(({m: [a, b, c, d, x, y]}) => [[0, 0], [format.width, 0], [0, format.height], [format.width, format.height]].map(([u, v]) => [a * u + c * v + x, b * u + d * v + y]));
+  const A = corners(from), B = corners(t), far = Math.max(...B.map((p, i) => A[i] ? Math.hypot(p[0] - A[i][0], p[1] - A[i][1]) : 0));
+  if (far < 2) return null;
+  const n = Math.max(3, Math.min(12, Math.ceil(far / 5)));
+  return Array.from({length: n}, (_, i) => (at ?? (time => zoomAt(storyboard, track, time)))(from + open * i / (n - 1)));
+}
 /** Where the face is in the finished frame at time t (0..1 of the frame), after zooms and layouts. */
 export function faceInFrame(storyboard, track, t, format = DEFAULT_FORMAT) {
   const face = faceAt(track, t), {panes} = panesAt(storyboard, track, t, format), [a, b, c, d, e, f] = panes[0].m, W = format.width, H = format.height;
