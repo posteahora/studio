@@ -60,7 +60,8 @@ If setup stops, it says what is missing in plain words: fix that and run it agai
 which. Never delete `.data/` or `.pipeline/` to "start clean" without asking: the user's videos live in `.data/`.
 
 **Once it runs, making videos is the MCP server's job, not this file's.** Its tools carry their own instructions and the
-playbooks (`contentskills_list_skills`): read `make-video` and `video-rules` there before the first video. The same
+playbooks (`contentskills_list_skills`): for a clip of someone talking read `edit-talking-head`, one step at a time; for a
+video from a topic or script read `make-video` and `video-rules`. The same
 playbooks are in `skills/` in this folder, and the storyboard reference in `docs/REFERENCE.md`.
 
 Running it as a hosted service for many people (accounts, Supabase, Redis, workers in containers) is Part 2,
