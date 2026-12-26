@@ -264,6 +264,61 @@ describe('what the checker catches', () => {
   });
 });
 
+describe('ideas', () => {
+  const real = { edl: { duration: { after: 36.167 } }, faces: { duration: 36.167 } };
+  const [first] = talkingHead.sections as { id: string }[];
+  /** The example with nothing in its first 3 seconds, and one idea there: a big word. */
+  const withIdeas = (...ideas: Record<string, unknown>[]) => ({ ...copy(talkingHead), ideas }) as Storyboard;
+  const idea = (more: Record<string, unknown> = {}) => ({
+    section: first!.id,
+    id: 'closer',
+    title: 'Closer on you',
+    why: 'The viewer looks at your face at the most important word.',
+    change: { zooms: [], overlays: [] },
+    ...more,
+  });
+
+  it('accepts an idea the video could be made with, and says nothing of it in the summary of the video', () => {
+    const result = check(withIdeas(idea()), real);
+    expect(result.problems).toEqual([]);
+    expect(result.summary).toEqual(check(talkingHead, real).summary);
+  });
+
+  it('refuses an idea that could not be drawn, naming the idea and what is wrong', () => {
+    const { problems } = check(withIdeas(idea({ change: { overlays: [{ piece: 'text/does-not-exist', start: 0.2, end: 1 }] } })), real);
+    expect(problems.length).toBeGreaterThan(0);
+    expect(problems.every((problem) => problem.startsWith('Idea 1 "closer", once chosen:'))).toBe(true);
+    expect(problems.join(' ')).toContain('text/does-not-exist');
+  });
+
+  it('holds the way back ("before") to the same pieces, so nothing unknown is ever loaded', () => {
+    const back = idea({ id: 'before', title: 'As it was before', change: { overlays: [{ piece: '../../secret', start: 0.2, end: 1 }] } });
+    expect(check(withIdeas(back), real).problems.join(' ')).toContain('../../secret');
+  });
+
+  it('keeps an idea inside its section, and to the lists it may change', () => {
+    expect(check(withIdeas(idea({ change: { zooms: [{ start: 30, end: 31, scale: 1.1 }] } })), real).problems[0]).toContain('outside section');
+    expect(check(withIdeas(idea({ change: { theme: 'modern' } })), real).problems[0]).toContain('not "theme"');
+    expect(check(withIdeas(idea({ section: 'nowhere' })), real).problems[0]).toContain('"section" is one of hook, prompt');
+  });
+
+  it('allows three ideas a section and one suggested, and the way back beside them', () => {
+    const many = ['a', 'b', 'c'].map((id) => idea({ id }));
+    expect(check(withIdeas(...many, idea({ id: 'before' })), real).problems).toEqual([]);
+    expect(check(withIdeas(...many, idea({ id: 'd' })), real).problems[0]).toContain('more than 3 ideas');
+    expect(check(withIdeas(idea({ id: 'a', suggested: true }), idea({ id: 'b', suggested: true })), real).problems[0]).toContain('already has a suggested idea');
+  });
+
+  it('says how many ideas a storyboard may hold', () => {
+    const { problems } = check(withIdeas(...Array.from({ length: 121 }, (_, n) => idea({ id: `i${n}` }))), real);
+    expect(problems).toEqual([expect.stringContaining('at most 120')]);
+  });
+
+  it('is for a talking head only', () => {
+    expect(check({ ...faceless, ideas: [idea()] }).problems[0]).toContain('talking-head');
+  });
+});
+
 describe('styles', () => {
   it('lets a style repaint only the theme it was made for', () => {
     const colours = { colors: { accent: '#FFD23F' }, fonts: { display: 'Montserrat' } };

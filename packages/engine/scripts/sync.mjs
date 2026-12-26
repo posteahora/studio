@@ -27,7 +27,8 @@ copyFileSync(join(sourceDir, 'settings/defaults.json'), join(here, '../vendor/se
 const fixtures = join(here, '../test/fixtures');
 mkdirSync(fixtures, { recursive: true });
 for (const example of ['faceless-ai-voice', 'talking-head']) {
-  copyFileSync(join(sourceDir, 'examples', example, 'storyboard.json'), join(fixtures, `${example}.storyboard.json`));
+  const source = join(sourceDir, 'examples', example, 'storyboard.json');
+  if (existsSync(source)) copyFileSync(source, join(fixtures, `${example}.storyboard.json`));
 }
 // The worked examples are not part of PosteAhora Studio: the fixture vendored from them stays as it is.
 if (existsSync(join(sourceDir, 'examples/talking-head/words.json'))) copyFileSync(join(sourceDir, 'examples/talking-head/words.json'), join(fixtures, 'talking-head.words.json'));

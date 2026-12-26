@@ -7,7 +7,7 @@ import { api, unwrap } from '@/lib/api';
 import { isActive, jobKeys, jobsQuery } from '@/lib/queries/jobs';
 import { projectKeys } from '@/lib/queries/projects';
 
-type StartInput = { kind: JobKind; cuts?: { start: number; end: number }[]; mode?: 'scenes' | 'strip'; change?: string; scale?: 0.5 | 1 };
+type StartInput = { kind: JobKind; cuts?: { start: number; end: number }[]; mode?: 'scenes' | 'strip' | 'ideas'; change?: string; scale?: 0.5 | 1 };
 
 /** A project's jobs, the one running now, and a way to start one. Shared by the storyboard and review screens. */
 export function useJobs(name: string) {

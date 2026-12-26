@@ -175,6 +175,12 @@ describe('writing skills through MCP', () => {
     const note = (await call('contentskills_add_note', { name: 'demo', note: 'make the chart bigger', start: 3, end: 5 })).json();
     await call('contentskills_update_note', { name: 'demo', id: note.id, status: 'done', reply: 'Chart is bigger.' });
     expect((await call('contentskills_list_notes', { name: 'demo', status: 'done' })).json()).toMatchObject([{ id: note.id, reply: 'Chart is bigger.' }]);
+    // A ready choice picked on the storyboard page names the idea; any other reference of a note is not passed on.
+    for (const ref of ['idea:big-number', 'idea:../../etc', 'intro']) {
+      await harness.api.marks.add({ params: { name: 'demo' }, body: { note: 'Use this', stage: 'storyboard', ref, start: 0, end: 1 } });
+    }
+    const open = (await call('contentskills_list_notes', { name: 'demo', status: 'open' })).json() as { idea?: string }[];
+    expect(open.map((entry) => entry.idea)).toEqual(['big-number', undefined, undefined]);
     expect((await call('contentskills_list_templates')).json()).toHaveLength(6);
   });
 });
