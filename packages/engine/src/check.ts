@@ -20,7 +20,7 @@ import {
   librarySetsOf,
   musicOf,
   pieceLimitsOf,
-  samplePropsOf,
+  samplePropsByPiece,
   soundsOf,
   wordPiecesOf,
   type ThemeLookup,
@@ -249,6 +249,7 @@ function talkingHeadProblems(input: CheckInput, ctx: Context, read: [any, number
     if (gap > worst.gap) worst = { gap, at: stops[i - 1]! };
   }
   if (worst.gap > QUIET) problems.push(`Nothing changes for ${worst.gap.toFixed(1)} s after ${+worst.at.toFixed(1)}s. Give the strongest word in that stretch one move, or trim the stretch.`);
+  const samples = new Map<Collection, Map<string, string[]>>();
   for (const o of objectsOf(storyboard.overlays)) {
     let theme: Collection;
     try {
@@ -256,7 +257,9 @@ function talkingHeadProblems(input: CheckInput, ctx: Context, read: [any, number
     } catch {
       continue; // An unknown accent theme is reported with the overlay itself.
     }
-    const left = samplePropsOf(theme, input.shared, o.piece).filter((key) => !(key in (o.props ?? {})));
+    const byPiece = samples.get(theme) ?? samplePropsByPiece(theme, input.shared);
+    samples.set(theme, byPiece);
+    const left = (byPiece.get(o.piece) ?? []).filter((key) => !(key in (o.props ?? {})));
     if (left.length) problems.push(`overlay "${o.piece}" at ${o.start}s: nothing is set for ${left.map((key) => `"${key}"`).join(', ')}, so the piece would show its sample words and figures as if they were true. Set each in "props" ("" leaves a label out).`);
   }
   return problems;

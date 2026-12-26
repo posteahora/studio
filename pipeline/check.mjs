@@ -188,8 +188,8 @@ function talkingHeadProblems(storyboard, read) {
 const baseThemes = () => JSON.parse(readFileSync(join(root, 'library/themes/index.json'), 'utf8'));
 /** The props a piece would fill with its sample words and figures: named in its defaults, and not set in this entry. */
 function sampleLeft(storyboard, o) {
-  const [category, name] = String(o.piece ?? '').split('/'), at = dir => join(root, 'library', dir, category, 'pieces', `${name}.js`);
-  if (!name) return [];
+  if (!/^[a-z0-9-]+\/[a-z0-9-]+$/i.test(String(o.piece ?? ''))) return [];      // the name becomes a path: anything else is checkStoryboard's to report
+  const [category, name] = o.piece.split('/'), at = dir => join(root, 'library', dir, category, 'pieces', `${name}.js`);
   const own = themeFile(at(themePath(o.theme ?? storyboard.theme ?? DEFAULT_THEME))), file = existsSync(own) ? own : at(COMMON);      // the theme's piece wins over the shared one
   // A user's own piece is left to them: the service cannot read its defaults, so it could not warn before the approval.
   const theme = /[\\/]themes[\\/]([^\\/]+)[\\/]/.exec(file)?.[1]; if (theme && !baseThemes().includes(theme)) return [];
