@@ -7,7 +7,8 @@ a user's agent can write (pieces, shaders, caption styles, Python effects, story
 model, not every line; the code is the source of truth, and `docs/DEPLOYING.md` covers the operator's part.
 
 This is a public repository. Keep it that way: never commit a user's footage, voice, face or notes, and
-never write the details of an unfixed weakness here. Report a weakness only with proof — file, line, how
+never write the details of an unfixed weakness here. Every check that was done is listed in
+[SECURITY-LOG.md](SECURITY-LOG.md). Report a weakness only with proof — file, line, how
 it is abused, what the attacker gets — and keep that report out of the repository.
 
 ## What we protect
@@ -58,7 +59,8 @@ The `authorization` header is redacted in every log.
 
 **Limits on everything a user can create or send** (`packages/api/src/services/*`, the schema patterns in
 `packages/api-schema/src/modules/*`): a cap on projects, files, notes, themes, theme files, styles, music
-and waiting jobs, a 2 MB body, and a request-per-minute limit.
+and waiting jobs, a 2 MB body, and a request-per-minute limit that counts per person, or per address for a
+caller who is nobody yet (`packages/api/src/server.ts`, `packages/api/src/plugins/auth.ts`).
 
 **Uploads** go only to a small set of path shapes and media content types, validated by schema pattern, and
 are served by short-lived signed links (`packages/api-schema/src/modules/files.ts`,
@@ -66,8 +68,8 @@ are served by short-lived signed links (`packages/api-schema/src/modules/files.t
 theme, project, sound, style or music name — is matched against a strict pattern (`^[a-z0-9-]+$` or close to
 it), and arguments reach pipeline scripts as a validated argument list, never a shell string. A storyboard
 is authored JSON, typed loosely in the contract and judged by the checker rather than the schema
-(`packages/engine/src/check.ts`, `pipeline/timeline.js`), so a path or value it carries is only as safe as
-the checker and the loader that reads it make it — treat each new field a storyboard can carry as untrusted.
+(`packages/engine/src/check.ts`, `pipeline/timeline.js`, `pipeline/check.mjs`): files it names must be inside
+its own project, and numbers that reach FFmpeg must be numbers. Give each new field the same treatment.
 
 **Code users' agents write is gated and contained.**
 - `ALLOW_CUSTOM_CODE` turns pieces and shaders on or off; `ALLOW_THEME_PYTHON` turns Python effects,
@@ -78,14 +80,16 @@ the checker and the loader that reads it make it — treat each new field a stor
 - The worker spawns each pipeline step with an argument list, never a shell string, and with only a
   whitelist of environment variables — never the database or storage credentials
   (`packages/worker-render/src/run-command.ts`). A stuck step is killed with its whole process group.
+- With `ALLOW_THEME_PYTHON=true` the worker checks at start that such code could not read its settings, and
+  stops if it could (`packages/worker-render/src/own-secrets.ts`); its image is built so that it cannot.
 
 **The render machine's network is filtered.** Chrome is pointed at a filtering proxy that resolves each
 host itself and connects only to public addresses on ports 80 and 443
 (`packages/worker-render/src/egress-proxy.ts`, `chrome-wrapper.sh`); the pipeline's own page guard does the
-same for pages it drives (`pipeline/net-guard.mjs`). A storyboard URL submitted to the API is checked
+same for pages it drives (`pipeline/net-guard.mjs`), and a reference reel is downloaded through the
+worker's proxy (`pipeline/style.mjs`). A storyboard URL submitted to the API is checked
 against `isPublicUrl` / `isPrivateAddress` (`packages/shared/src/public-url.ts`) before a job runs. The
-operator must also deny the worker any route to private addresses, because a host name can resolve
-differently the second time it is asked, and not every pipeline subprocess goes through the proxy.
+operator must also deny the worker any route to private addresses: the proxy covers only what is sent to it.
 
 **Stored secrets** are sealed with AES-256-GCM (`packages/shared/src/secret-box.ts`); the key is opened only
 to run the owner's own paid-voice job. Pino redaction and the worker's env whitelist keep keys out of logs
@@ -116,8 +120,8 @@ config and a tool allowlist, under a time cap.
   shaders need `ALLOW_CUSTOM_CODE`, and Python effects need `ALLOW_THEME_PYTHON` *and* a container per job
   with no route to private addresses and no shared secrets a subprocess can read. Turn Python on only when
   that holds.
-- **The filtering proxy covers the browser, not every subprocess.** The operator's network policy is the
-  real boundary for anything the pipeline fetches outside the browser; deny private egress.
+- **The filtering proxy covers what is sent to it**: the browser and the reel download, not code that has
+  escaped them. The operator's network policy is the real boundary; deny private egress.
 - **The preview shares one origin across projects.** Isolation between projects rests on the per-project
   cookie and the policy above, not on a separate origin per project.
 - **A host name can resolve differently the second time it is asked.** The address checks are a first line;
@@ -128,8 +132,8 @@ config and a tool allowlist, under a time cap.
 - New table: RLS on, no policies; scope every query by owner; add the second-user-gets-404 test.
 - New endpoint: check the owner on the server; a human-only action is `auth: 'session'` and gets a test
   that an API key and an OAuth client get 403.
-- New place that fetches a URL a user supplied: check it against `isPublicUrl`, and remember the subprocess
-  may not go through the proxy.
+- New place that fetches a URL a user supplied: check it against `isPublicUrl`, and send a subprocess through
+  the worker's proxy.
 - Never print, log or commit a secret or user data. Never send a pipeline or database error straight to a
   client.
 - For a change here, run a security review with a fresh agent that did not write the code (see the
