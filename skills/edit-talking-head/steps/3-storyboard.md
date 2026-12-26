@@ -4,7 +4,8 @@ Read the project again first (`contentskills_get_project`) and pass its `revisio
 The fields are in `reference`, section "Footage projects": fetch that section once, now.
 
 **One theme, one caption style.** Choose the theme that fits the speaker (`contentskills_list_themes`), and find pieces
-with `contentskills_list_library_items`. The hue that marks an important word is the same all the way through.
+with `contentskills_list_library_items`. Where one marked `"status": "passed"` does the job, take it: it has been judged
+on real clips. The hue that marks an important word is the same all the way through.
 
 **Timing.** Take times from the words. A graphic lands on its word, not before it: a picture that arrives early gives
 the line away. Its slot holds the entrance plus time to read it twice, about 1.2 s at the least.

@@ -1,0 +1,40 @@
+{
+  "about": "How far each item has got: draft, passed or hidden (pipeline/quality.mjs). \"bench\" is how npm run effect:bench tries it: a theme, what the item adds to a storyboard, and \"base\", what is there with and without it. Times are seconds into a test clip.",
+  "items": {
+    "captions/pill@minimal": {"status": "draft", "bench": {"theme": "minimal", "add": {"captions": "pill"}}},
+    "captions/word-card@minimal": {"status": "draft", "bench": {"theme": "minimal", "add": {"captions": "word-card"}}},
+    "captions/ink-bar@cobalt": {"status": "draft", "bench": {"theme": "cobalt", "add": {"captions": "ink-bar"}}},
+    "captions/box-big@editorial": {"status": "draft", "bench": {"theme": "editorial", "add": {"captions": "box-big"}}},
+
+    "camera/push-in": {"status": "draft", "bench": {"theme": "minimal", "add": {"zooms": [{"start": 1.3, "end": 4, "scale": 1.15, "rampIn": 0.4}]}}},
+    "camera/punch": {"status": "draft", "bench": {"theme": "minimal", "add": {"zooms": [{"start": 1.3, "end": 4, "scale": 1.15, "rampIn": 0}]}}},
+
+    "layouts/card": {"status": "draft", "bench": {"theme": "minimal", "add": {"layouts": [{"at": 1.3, "to": "card", "backdrop": "#111111"}, {"at": 4, "to": "full"}]}}},
+    "layouts/top": {"status": "draft", "bench": {"theme": "minimal", "add": {"layouts": [{"at": 1.3, "to": "top", "backdrop": "#111111"}, {"at": 4, "to": "full"}]}}},
+    "layouts/bottom": {"status": "draft", "bench": {"theme": "minimal", "add": {"layouts": [{"at": 1.3, "to": "bottom", "backdrop": "#111111"}, {"at": 4, "to": "full"}]}}},
+    "layouts/pip": {"status": "draft", "bench": {"theme": "minimal", "add": {"layouts": [{"at": 1.3, "to": "pip", "backdrop": "#111111"}, {"at": 4, "to": "full"}]}}},
+    "layouts/split": {"status": "draft", "bench": {"theme": "minimal", "add": {"layouts": [{"at": 1.3, "to": "split", "backdrop": "#111111"}, {"at": 4, "to": "full"}]}}},
+
+    "overlays/label-tabs": {"status": "draft", "bench": {"theme": "minimal", "add": {"overlays": [{"piece": "overlays/label-tabs", "start": 1.3, "end": 4, "props": {"lines": ["4 plataformas", "1 solo video"]}}]}}},
+    "overlays/stat-card": {"status": "draft", "bench": {"theme": "minimal", "add": {"overlays": [{"piece": "overlays/stat-card", "start": 1.3, "end": 4, "props": {"value": 4, "suffix": "", "label": "plataformas"}}]}}},
+    "overlays/count-slam@glass": {"status": "draft", "bench": {"theme": "glass", "add": {"overlays": [{"piece": "overlays/count-slam", "start": 1.3, "end": 4, "props": {"value": 4, "label": "plataformas"}}]}}},
+    "overlays/ui-checklist@glass": {"status": "draft", "bench": {"theme": "glass", "add": {"overlays": [{"piece": "overlays/ui-checklist", "start": 1.3, "end": 4, "props": {"title": "Publicar", "items": [{"label": "Instagram", "at": 0.4}, {"label": "TikTok", "at": 0.9}, {"label": "YouTube", "at": 1.4}]}}]}}},
+    "overlays/ui-notify@glass": {"status": "draft", "bench": {"theme": "glass", "add": {"overlays": [{"piece": "overlays/ui-notify", "start": 1.3, "end": 4, "props": {"items": [{"title": "Instagram", "text": "Publicado", "at": 0.1}, {"title": "TikTok", "text": "Publicado", "at": 0.7}]}}]}}},
+    "overlays/fx-headline-box@tech": {"status": "draft", "bench": {"theme": "tech", "add": {"overlays": [{"piece": "overlays/fx-headline-box", "start": 1.3, "end": 4, "props": {"line1": "4 PLATAFORMAS", "line2": "1 VIDEO"}}]}}},
+    "text/highlight-swipe@modern": {"status": "draft", "bench": {"theme": "modern", "add": {"overlays": [{"piece": "text/highlight-swipe", "start": 1.3, "end": 4, "props": {"text": "sin subir el mismo video", "mark": "el mismo video"}}]}}},
+    "text/lower-third@modern": {"status": "draft", "bench": {"theme": "modern", "add": {"overlays": [{"piece": "text/lower-third", "start": 1.3, "end": 4, "props": {"name": "Ana Ruiz", "role": "Crea videos"}}]}}},
+
+    "effects/editorial_grade@modern": {"status": "draft", "bench": {"theme": "modern", "add": {"effects": [{"name": "editorial_grade", "at": 1.3, "seconds": 2.7, "where": "all", "amount": 0.8}]}}},
+    "effects/color_grade": {"status": "draft", "bench": {"theme": "modern", "add": {"effects": [{"name": "color_grade", "at": 1.3, "seconds": 2.7, "where": "all", "amount": 1, "props": {"grade": "warm"}}]}}},
+    "effects/light_spotlight": {"status": "draft", "bench": {"theme": "modern", "add": {"effects": [{"name": "light_spotlight", "at": 1.3, "seconds": 2.7, "where": "all", "amount": 0.8}]}}},
+    "effects/exposure@modern": {"status": "draft", "bench": {"theme": "modern", "add": {"effects": [{"name": "exposure", "at": 1.3, "seconds": 2.7, "where": "all", "amount": 1}]}}},
+
+    "transitions/white_dip": {"status": "draft", "bench": {"theme": "minimal", "base": {"zooms": [{"start": 2, "end": 4, "scale": 1.15, "rampIn": 0}]}, "add": {"transitions": [{"name": "white_dip", "at": 2, "seconds": 0.4}]}}},
+    "transitions/punch_zoom": {"status": "draft", "bench": {"theme": "minimal", "base": {"zooms": [{"start": 2, "end": 4, "scale": 1.15, "rampIn": 0}]}, "add": {"transitions": [{"name": "punch_zoom", "at": 2, "seconds": 0.4}]}}},
+    "transitions/whip_pan": {"status": "draft", "bench": {"theme": "glass", "base": {"zooms": [{"start": 2, "end": 4, "scale": 1.15, "rampIn": 0}]}, "add": {"transitions": [{"name": "whip_pan", "at": 2, "seconds": 0.4}]}}},
+
+    "overlays/big-word@modern": {"status": "draft", "bench": {"theme": "modern", "add": {"overlays": [{"piece": "overlays/big-word", "start": 1.3, "end": 4, "behind": "person", "props": {"word": "4 veces", "y": 430}}]}}},
+    "effects/text_behind_slice": {"status": "draft", "bench": {"theme": "minimal", "add": {"effects": [{"name": "text_behind_slice", "at": 1.3, "seconds": 2.7, "where": "all", "amount": 1, "props": {"text": "4|VECES"}}]}}},
+    "effects/hook_bigtype": {"status": "draft", "bench": {"theme": "minimal", "add": {"effects": [{"name": "hook_bigtype", "at": 1.3, "seconds": 2.7, "where": "all", "amount": 1, "props": {"kicker": "Tip", "sub": "redes", "line1": "4 VECES", "line2": "EL MISMO", "setup": "Un video.", "payoff": "Cuatro", "accent": "redes.", "note": "1 subida"}}]}}}
+  }
+}

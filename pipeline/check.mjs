@@ -11,6 +11,7 @@ import {SAFE} from '../library/_shared/placement.js';
 import {houseLufs} from './settings.mjs';
 import {sampleKeys} from './sample-keys.mjs';
 import {themeFile} from './tools.mjs';
+import {qualityName, readQuality, statusOf} from './quality.mjs';
 import {describe, buildTimeline, buildFootageTimeline, checkStoryboard, checkFootageStoryboard, entriesOf, isObject, objectsOf, pickOf, soundCues, DEFAULT_THEME, LAYOUT_PRESETS} from './timeline.js';
 import {checkIdeas, checkSections, editMoves, mostMoves, ROOM, sectionsOf, secs} from './sections.js';
 
@@ -182,7 +183,15 @@ function talkingHeadProblems(storyboard, read) {
   return problems;
 }
 /** Problems with the storyboard's "ideas" (pipeline/sections.js), each judged as the storyboard would be with it in place. */
-export const ideaProblems = (project, storyboard) => checkIdeas(storyboard, (tried, full) => [...captionProblems(project, tried), ...problemsOf(tried), ...(!full || made(project) ? [] : talkingHeadProblems(tried, []))]);
+export const ideaProblems = (project, storyboard) => checkIdeas(storyboard, (tried, full) => [...captionProblems(project, tried), ...problemsOf(tried), ...(!full || made(project) ? [] : talkingHeadProblems(tried, []))], (list, entry) => isHidden(list, entry, entry.theme || storyboard.theme || DEFAULT_THEME));
+/** Whether an entry of a storyboard's "overlays", "effects" or "captionTrack" names an item that is off the menu: hidden in library/quality.json, or retired in its catalog. */
+function isHidden(list, entry, theme) {
+  const name = {overlays: entry.piece, effects: entry.name && `effects/${entry.name}`, captionTrack: entry.style && `captions/${entry.style}`}[list];
+  if (!name) return false;
+  if (statusOf(readQuality(join(root, 'library')), name, theme) === 'hidden') return true;
+  const all = catalogFiles(theme).map(({category, file}) => ({category, ...JSON.parse(readFileSync(file, 'utf8'))})), has = key => all.some(c => (c[key] ?? []).some(item => qualityName(c.category, item) === name));
+  return has('retired') && !has('items');
+}
 /** The base themes, by folder name. */
 const baseThemes = () => JSON.parse(readFileSync(join(root, 'library/themes/index.json'), 'utf8'));
 /** The props a piece would fill with its sample words and figures: named in its defaults, and not set in this entry. */

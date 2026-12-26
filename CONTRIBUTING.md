@@ -166,6 +166,25 @@ Open a pull request with the folder. Videos and audio are committed as plain fil
 must be original work or carry its licence beside the file (fonts: `<family>-LICENSE.txt`), and be listed in
 `THIRD_PARTY_NOTICES.md` when it comes from another project.
 
+## Improving an effect
+
+One item at a time (a caption style, a graphic, an effect, a layout, a transition), judged by looking at it on several clips:
+
+```sh
+npm run effect:bench                                    # the items being worked on, and their status
+npm run effect:bench -- overlays/stat-card              # on every test clip: without it | on main | here
+npm run effect:bench -- overlays/stat-card --props '{"y": 1240}'     # try an option before writing it down
+```
+
+Look at `.bench/<item>/compare.mp4` and `sheet.jpg`. The test clips are your own, 5 to 10 seconds each, in
+`raw-videos/bench/` (git ignores it: never commit them). Without any, the bench uses four versions of the sample clip.
+On Linux without a screen, transitions need `xvfb-run -a` in front.
+
+`library/quality.json` holds each item's recipe for the bench and its status. `draft`: not judged yet (so is anything not
+listed). `passed`: on every clip the words read at a glance, the face is clear, the motion is clean, and the clip is
+better with it than without. `hidden`: it is off the menu for new videos, and old storyboards that name it still work.
+Run `npm run library:build` after a change to it.
+
 ## Adding an endpoint
 
 1. Declare it in `packages/api-schema/src/modules/<module>.ts` with `defineRoute`.

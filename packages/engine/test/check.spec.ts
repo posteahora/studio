@@ -296,6 +296,18 @@ describe('ideas', () => {
     expect(check(withIdeas(back), real).problems.join(' ')).toContain('../../secret');
   });
 
+  it('refuses an idea that brings in an item taken off the menu, which a storyboard may still show', () => {
+    const shared = copy(base.shared);
+    const overlays = shared.categories.find((category) => category.id === 'overlays')!;
+    overlays.retired.push(...overlays.items.splice(overlays.items.findIndex((item) => item.ref === 'overlays/mark-circle'), 1));
+    const entry = { piece: 'overlays/mark-circle', start: 0.2, end: 1 };
+    const tried = withIdeas(idea({ change: { overlays: [entry] } }));
+    expect(check(tried, real).problems).toEqual([]);
+    expect(check(tried, { ...real, shared }).problems).toEqual(['Idea 1 "closer": "overlays/mark-circle" is off the menu. Choose one that the library still lists.']);
+    const shown = { ...copy(talkingHead), overlays: [...talkingHead.overlays, entry] } as unknown as Storyboard;
+    expect(check(shown, { ...real, shared }).problems.join(' ')).not.toContain('off the menu');
+  });
+
   it('keeps an idea inside its section, and to the lists it may change', () => {
     expect(check(withIdeas(idea({ change: { zooms: [{ start: 30, end: 31, scale: 1.1 }] } })), real).problems[0]).toContain('outside section');
     expect(check(withIdeas(idea({ change: { theme: 'modern' } })), real).problems[0]).toContain('not "theme"');

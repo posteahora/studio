@@ -53,7 +53,7 @@ const listItems = defineTool({
   title: 'List the items in a theme category',
   description:
     'Lists the items in one category of a theme (overlays, text, effects, transitions, fonts, captions, d3, three, lottie, scenes, panels, hud, sfx, signature, voiceover …): ' +
-    'each with the name a storyboard uses for it, what it does and the props it takes. Use search to narrow a long category.',
+    'each with the name a storyboard uses for it, what it does and the props it takes. An item with "status": "passed" in its extra has been judged on real clips of people talking: prefer it where it does the job. Use search to narrow a long category.',
   input: Type.Object(
     {
       slug,

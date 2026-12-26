@@ -7,6 +7,7 @@ import { existsSync, mkdtempSync, readdirSync, readFileSync, rmSync, writeFileSy
 import { tmpdir } from 'node:os';
 import { dirname, join, posix, resolve } from 'node:path';
 import { pathToFileURL } from 'node:url';
+import { qualityName, qualityProblems, readQuality, statusOf } from '../../../pipeline/quality.mjs';
 import { sampleKeys } from '../../../pipeline/sample-keys.mjs';
 
 const here = import.meta.dirname;
@@ -92,23 +93,35 @@ async function readCaptionStyles() {
 }
 const captionStyles = await readCaptionStyles();
 
+// How far each item has got (library/quality.json): a passed one says so, a hidden one goes with the retired.
+const quality = readQuality(libraryDir);
+const known = new Set();
+
 function readCategory(categoryPath, id) {
   const file = join(libraryDir, categoryPath, 'catalog.json');
   if (!existsSync(file)) return null;
   const raw = readJson(file);
   const list = Array.isArray(raw) ? raw : (raw.items ?? raw.images ?? raw.voices ?? []);
+  const theme = /^themes\/([^/]+)\//.exec(categoryPath)?.[1] ?? null;
+  const status = (item) => statusOf(quality, qualityName(id, item), theme);
+  for (const item of list) {
+    known.add(qualityName(id, item));
+    if (theme) known.add(`${qualityName(id, item)}@${theme}`);
+  }
+  const hidden = list.filter((item) => status(item) === 'hidden');
   return {
     id,
     title: (!Array.isArray(raw) && raw.title) || id,
     summary: (!Array.isArray(raw) && (raw.summary ?? raw.note)) || null,
     usage: (!Array.isArray(raw) && raw.usage) || null,
     groups: (!Array.isArray(raw) && raw.groups) || [],
-    items: list.map((item) => {
+    items: list.filter((item) => !hidden.includes(item)).map((item) => {
       const style = captionStyles.get(categoryPath)?.get(item.id);
-      return normaliseItem(style ? { name: style.name, description: style.description, ...item } : item, categoryPath);
+      const passed = status(item) === 'passed' ? { status: 'passed' } : {};
+      return normaliseItem({ ...(style ? { name: style.name, description: style.description } : {}), ...item, ...passed }, categoryPath);
     }),
     // Off the menu for new storyboards, still valid in old ones.
-    retired: (Array.isArray(raw) ? [] : (raw.retired ?? [])).map((item) => normaliseItem(item, categoryPath)),
+    retired: [...(Array.isArray(raw) ? [] : (raw.retired ?? [])), ...hidden].map((item) => normaliseItem(item, categoryPath)),
   };
 }
 
@@ -183,6 +196,12 @@ const shared = {
   rules: null,
   categories: sharedCategories,
 };
+
+const misfits = qualityProblems(quality, known);
+if (misfits.length) {
+  console.error(`Fix library/quality.json:\n${misfits.map((problem) => `  - ${problem}`).join('\n')}`);
+  process.exit(1);
+}
 
 let commit = null;
 try {
