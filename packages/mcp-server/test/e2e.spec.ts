@@ -140,6 +140,22 @@ describe('writing skills through MCP', () => {
     expect(video.playbook).toContain('contentskills_start_job');
     expect(video.playbook).not.toContain('written for a local checkout');
     expect(video.playbook.length).toBeGreaterThan(15_000);
+
+    // A talking head is read one page at a time, and a long playbook one section at a time.
+    const edit = (await call('contentskills_get_skill', { id: 'edit-talking-head' })).json();
+    expect(edit.files).toHaveLength(7);
+    for (const page of edit.files) {
+      expect(edit.playbook).toContain(page);
+      const { text } = (await call('contentskills_get_skill_file', { id: 'edit-talking-head', path: page })).json();
+      expect(text.length).toBeLessThan(6_000);
+      for (const [, id, section] of text.matchAll(/`(reference|make-video)`,\s+section\s+"([^"]+)"/g)) {
+        expect((await call('contentskills_get_skill', { id, section })).isError, `${page} → ${id}, ${section}`).toBeFalsy();
+      }
+    }
+    const part = (await call('contentskills_get_skill', { id: 'reference', section: 'Footage projects' })).json().playbook;
+    expect(part).toContain('"zooms"');
+    expect(part).not.toContain('### Transitions');
+    expect((await call('contentskills_get_skill', { id: 'reference', section: 'Nothing like it' })).text).toContain('"Footage projects"');
     expect((await call('contentskills_get_skill', { id: 'video-rules' })).json().playbook).toContain('visual plan');
     // A look is a theme, not a playbook: asking for one by a theme's name says where its rules are.
     const look = await call('contentskills_get_skill', { id: 'collage' });

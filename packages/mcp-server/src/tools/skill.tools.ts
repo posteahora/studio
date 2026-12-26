@@ -48,13 +48,34 @@ const BRAND = `How to follow this playbook with PosteAhora Studio (hosted). Ther
 /** Prepended to every skill: where the local version's commands, files and sibling skills are found here. */
 export const prefaceFor = (kind: 'writing' | 'video' | 'local', id?: string, ported = false) => (ported ? '' : id === 'personal-brand-os' ? BRAND : kind === 'writing' ? WRITING : kind === 'video' ? VIDEO : LOCAL);
 
+/** The headings of a playbook, outside its code blocks. */
+function headingsOf(body: string) {
+  let fenced = false;
+  return body.split('\n').flatMap((text, line) => {
+    if (text.startsWith('```')) fenced = !fenced;
+    const heading = fenced ? null : /^(#{2,4})\s+(.+?)\s*$/.exec(text);
+    return heading ? [{ line, level: heading[1]!.length, title: heading[2]! }] : [];
+  });
+}
+
+/** One section with everything under it, by its heading ("Footage projects"; "5. Footage edit" is also found without its number). */
+function sectionOf(body: string, wanted: string): string | null {
+  const plain = (title: string) => title.toLowerCase().replace(/^\d+\.\s*/, '').trim();
+  const headings = headingsOf(body);
+  const at = headings.findIndex((heading) => plain(heading.title) === plain(wanted));
+  if (at < 0) return null;
+  const { line, level } = headings[at]!;
+  const end = headings.slice(at + 1).find((heading) => heading.level <= level)?.line;
+  return body.split('\n').slice(line, end).join('\n').trim();
+}
+
 const listSkills = defineTool({
   name: 'contentskills_list_skills',
   title: 'List skills',
   description:
-    'Lists the playbooks. Video: "make-video" (the full method for a faceless or talking-head video), "video-rules" (the standing rules: visual plan, pacing, safe zone, approval), "reference" (every storyboard key), "quality-check". There is none per look: a look is a theme, and contentskills_get_theme returns its rules. ' +
+    'Lists the playbooks. Video: "edit-talking-head" (editing a recorded clip, one short page per step), "make-video" (a video from a topic or script), "video-rules" (the standing rules: visual plan, pacing, safe zone, approval), "reference" (every storyboard key), "quality-check". There is none per look: a look is a theme, and contentskills_get_theme returns its rules. ' +
     'Writing: a brand brief, what to post, writing and grading a post, hooks from 100 proven frameworks, repurposing. Local: AI-generated footage and the brand studio, which run on the user’s machine. ' +
-    'Before the first video in a conversation, read "make-video" and "video-rules". When the user asks for any of the others, fetch it with contentskills_get_skill and follow it.',
+    'Before the first video in a conversation, read "edit-talking-head" for a recorded clip, or "make-video" and "video-rules" for a topic or script. When the user asks for any of the others, fetch it with contentskills_get_skill and follow it.',
   input: Type.Object({}, { additionalProperties: false }),
   readOnly: true,
   run: async (_input, { api }) => unwrap(await api.library.listSkills()).skills,
@@ -63,8 +84,13 @@ const listSkills = defineTool({
 const getSkill = defineTool({
   name: 'contentskills_get_skill',
   title: 'Get a skill',
-  description: 'Returns one playbook in full, with a note on how its steps map to the tools here, and the names of any recipe or script files it comes with. Follow it step by step.',
-  input: Type.Object({ id: Type.String({ description: 'Skill id from contentskills_list_skills, for example "post-writer".' }) }, { additionalProperties: false }),
+  description:
+    'Returns one playbook, and the names of any step, recipe or script files it comes with. Follow it step by step, and fetch a step page when you reach that step, not before. ' +
+    'For a long one ("reference", "video-rules", "make-video") give "section" to get only the part you need.',
+  input: Type.Object({
+    id: Type.String({ description: 'Skill id from contentskills_list_skills, for example "post-writer".' }),
+    section: Type.Optional(Type.String({ maxLength: 120, description: 'One heading of the playbook, for example "Footage projects". Returns that part alone.' })),
+  }, { additionalProperties: false }),
   readOnly: true,
   run: async (input, { api }) => {
     const found = await api.library.getSkill({ params: { id: input.id } });
@@ -75,6 +101,11 @@ const getSkill = defineTool({
       );
     }
     const skill = unwrap(found);
+    if (input.section !== undefined) {
+      const part = sectionOf(skill.body, input.section);
+      if (part === null) throw new ToolError(`"${input.section}" is not a section of "${skill.id}". Its sections are: ${headingsOf(skill.body).map((heading) => `"${heading.title}"`).join(', ')}.`);
+      return { id: skill.id, section: input.section, playbook: part };
+    }
     return { id: skill.id, playbook: prefaceFor(skill.kind, skill.id, skill.ported) + skill.body, files: skill.files.map((file) => file.path) };
   },
 });

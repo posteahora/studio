@@ -159,6 +159,9 @@ small mushroom presenter talking along at the bottom.
 
 ### Walkthrough: a talking-head video, in and out of Neon Coast
 
+This walkthrough shows what the format can do, not how much to use: most talking heads want far fewer moves
+(`edit-talking-head`).
+
 One raw take of someone talking to their phone, 80 seconds long, edited down to 36 seconds in the Neon Coast theme. The idea
 of the edit: the speaker keeps stepping into a neon coast world (cel-shaded, sunset grade, a 3D scene behind them that shows
 what they are saying) and back out to the real kitchen, where the real tools are the proof. It has 18 graphics, 16
@@ -264,7 +267,14 @@ Effects change the footage only, so captions and graphics are never reframed or 
 floats a diagram in part of the frame, and `"cutaway": true` shows it full screen while the voice
 and captions carry on. Zooms push in toward the speaker's face, which `faces.json` tracks; they ease
 in and out over `ramp` seconds (0.22), or set `rampIn` / `rampOut` separately — `0` is a hard punch,
-for a zoom that starts or ends on a jump cut.
+for a zoom that starts or ends on a jump cut. Eased zooms and layout moves get motion blur by themselves (a 180° shutter);
+a hard punch stays sharp.
+
+**The plan of a footage project** gives every beat that is not `"talk"` a `"why"`: what the viewer would miss without the
+move. The check allows one move per 2 seconds on average (at least two) and no stretch over 8 seconds without one; it does not
+count hard punches, returns to full frame, or effects and graphics that stay up for the whole clip. Every prop of a
+graphic that holds words or figures must be set (`""` leaves a label out), so that no sample text is shown as fact.
+Videos that already exist keep the rules they were made under.
 The talking-head walkthrough above uses everything below.
 
 **Layouts: moving the clip itself.** `"layouts"` puts the footage in a window — a card, half the frame,

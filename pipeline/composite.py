@@ -163,6 +163,24 @@ def place(canvas, source, pane):
     mask = mask[..., None] * k
     return (out * (1 - mask) + picture * mask).astype(np.uint8)
 
+def averaged(pictures):
+    """The mean of the pictures the open shutter saw: motion blur."""
+    total, n = None, 0
+    for picture in pictures: total = picture.astype(np.uint16) if total is None else cv2.add(total, picture.astype(np.uint16)); n += 1
+    return cv2.convertScaleAbs(total, alpha=1 / n)
+def zoomed_in(image, zoom):
+    scale, cx, cy = zoom
+    return cv2.warpAffine(image, np.float32([[scale, 0, cx * w * (1 - scale)], [0, scale, cy * h * (1 - scale)]]), (w, h), flags=cv2.INTER_LINEAR) if scale > 1.001 else image
+def arranged(state, graded, raw, below):
+    """The clip in its windows for one state of the layout (None: it simply fills the frame)."""
+    if state is None: return graded
+    if state.get('full'): a, b, c, d, e, f = state['panes'][0]['m']; return cv2.warpAffine(graded, np.float32([[a, c, e * unit], [b, d, f * unit]]), (w, h), flags=cv2.INTER_LINEAR)      # only zoomed
+    canvas = backdrop_of(graded, state['backdrop'])
+    if below is not None: canvas = over(canvas, below)
+    for pane in state['panes']: canvas = place(canvas, raw if pane.get('raw') else graded, pane)
+    return canvas
+
+shutter = plan.get('shutter') or []        # per frame: None, or the camera's states while the shutter is open (motion blur)
 layout = plan.get('layout')        # per frame: None (the clip fills the frame, unzoomed) or {panes, backdrop}
 last = None
 layers, unders, persons = plan['layers'], plan.get('under') or [], plan.get('person') or []
@@ -179,8 +197,8 @@ for index in range(max(needed) + 1 if needed else 0):
     top = cv2.imread(layers[index], cv2.IMREAD_UNCHANGED)
     if top is None: sys.exit(f'The graphics picture of frame {index} is missing or unreadable: {layers[index]}')
     if layout is None:
-        scale, cx, cy = plan['zoom'][index]
-        if scale > 1.001: image = cv2.warpAffine(image, np.float32([[scale, 0, cx * w * (1 - scale)], [0, scale, cy * h * (1 - scale)]]), (w, h), flags=cv2.INTER_LINEAR)
+        states = (shutter[index] if index < len(shutter) else None) or [plan['zoom'][index]]
+        image = averaged(zoomed_in(image, z) for z in states) if len(states) > 1 else zoomed_in(image, states[0])
         if plan.get('look'): image = effect(plan['look']['name'], image, 0, plan['look'].get('amount', .6), index, 1, props=plan['look'].get('props'))
         image = timed_effects(image, index, 'footage')     # before the graphics, so captions are never reframed or distorted
     elif top.shape[2] == 3: pass                     # a full-screen cutaway covers everything: nothing underneath to draw
@@ -188,14 +206,10 @@ for index in range(max(needed) + 1 if needed else 0):
         raw = image
         if plan.get('look'): image = effect(plan['look']['name'], image, 0, plan['look'].get('amount', .6), index, 1, props=plan['look'].get('props'))
         graded = timed_effects(image, index, 'footage')
-        state = layout[index]
-        if state is None: image = graded
-        elif state.get('full'): a, b, c, d, e, f = state['panes'][0]['m']; image = cv2.warpAffine(graded, np.float32([[a, c, e * unit], [b, d, f * unit]]), (w, h), flags=cv2.INTER_LINEAR)      # only zoomed
-        else:
-            image = backdrop_of(graded, state['backdrop'])
-            below = unders[index] if index < len(unders) else None
-            if below: image = over(image, cv2.imread(below, cv2.IMREAD_UNCHANGED))
-            for pane in state['panes']: image = place(image, raw if pane.get('raw') else graded, pane)
+        below = unders[index] if index < len(unders) else None
+        below = cv2.imread(below, cv2.IMREAD_UNCHANGED) if below else None
+        states = (shutter[index] if index < len(shutter) else None) or [layout[index]]
+        image = averaged(arranged(s, graded, raw, below) for s in states) if len(states) > 1 else arranged(states[0], graded, raw, below)
     cut = persons[index] if index < len(persons) else None          # graphics behind the person ("behind": "person"): a third picture
     if cut and top.shape[2] == 4: image = behind_person(image, cv2.imread(cut, cv2.IMREAD_UNCHANGED), index)
     image = over(image, top)
