@@ -13,6 +13,8 @@ export interface PlayerHandle {
   watch(sceneId: string, fallback: number): void;
   /** Show one moment, without playing. */
   seek(seconds: number): void;
+  /** Stop where it is. */
+  pause(): void;
 }
 type Voice = 'none' | 'draft' | 'own' | 'recording';
 const VOICE: Record<Voice, string> = {
@@ -29,7 +31,23 @@ const secs = (seconds: number) => seconds.toFixed(1);
  * the voice, the sound effects and the music, a scrubber, the scenes as a strip, and the app safe zones. The
  * picture and its sound run on the preview origin (static/storyboard-player.html); this draws what is around it.
  */
-export function StoryboardPlayer({ project, fallback, onTime, ref }: { project: Project; fallback: ReactNode; onTime?: (seconds: number, sceneId: string | null) => void; ref?: Ref<PlayerHandle> }) {
+export function StoryboardPlayer({
+  project,
+  fallback,
+  cover,
+  onMove,
+  onTime,
+  ref,
+}: {
+  project: Project;
+  fallback: ReactNode;
+  /** Drawn over the live picture: one chosen moment, until the video is played or moved. */
+  cover?: ReactNode;
+  /** The user has played the video or moved in it. */
+  onMove?: () => void;
+  onTime?: (seconds: number, sceneId: string | null) => void;
+  ref?: Ref<PlayerHandle>;
+}) {
   const frame = useRef<HTMLIFrameElement>(null);
   const [ready, setReady] = useState<{ duration: number; voice: Voice; shots: { id: string; start: number; end: number }[] } | null>(null);
   const [time, setTime] = useState(0);
@@ -44,7 +62,10 @@ export function StoryboardPlayer({ project, fallback, onTime, ref }: { project: 
     retry: false,
   });
   const origin = env.previewUrl ? new URL(env.previewUrl).origin : '';
-  const tell = (message: Record<string, unknown>) => frame.current?.contentWindow?.postMessage(message, origin);
+  const tell = (message: Record<string, unknown>) => {
+    if ('play' in message || 'seek' in message) onMove?.();
+    frame.current?.contentWindow?.postMessage(message, origin);
+  };
   const notify = useRef(onTime);
   notify.current = onTime;
   const shotsNow = useRef<{ id: string; start: number; end: number }[]>([]);
@@ -77,7 +98,7 @@ export function StoryboardPlayer({ project, fallback, onTime, ref }: { project: 
   shotsNow.current = ready?.shots ?? [];
   const duration = ready?.duration ?? 0;
   const toggle = () => tell(playing ? { pause: true } : { play: true });
-  useImperativeHandle(ref, () => ({ seek: (seconds) => tell({ seek: seconds }), watch: (sceneId, fallback) => tell({ seek: ready?.shots.find((shot) => shot.id === sceneId)?.start ?? fallback, play: true }) }));
+  useImperativeHandle(ref, () => ({ pause: () => tell({ pause: true }), seek: (seconds) => tell({ seek: seconds }), watch: (sceneId, fallback) => tell({ seek: ready?.shots.find((shot) => shot.id === sceneId)?.start ?? fallback, play: true }) }));
 
   // Space plays, the arrows step: as on the open-source page.
   const keys = useRef<(event: KeyboardEvent) => void>(() => undefined);
@@ -136,6 +157,7 @@ export function StoryboardPlayer({ project, fallback, onTime, ref }: { project: 
             style={{ position: 'absolute', inset: 0, width: '100%', height: '100%', border: 0 }}
           />
         )}
+        {cover}
       </div>
       <Group gap="xs" wrap="nowrap">
         <ActionIcon size={40} radius="xl" variant="filled" color="dark" className="cs-play" aria-label={playing ? 'Pause' : 'Play'} disabled={!ready} onClick={toggle}>

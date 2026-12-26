@@ -1477,6 +1477,253 @@ button.ui-Card-root:hover {
 .cs-scene-pic em[data-tone='new'] {
   background: var(--cs-blue);
 }
+/* A talking-head storyboard: each scene with the ways it could look side by side, to choose by tapping one. */
+.cs-choose {
+  padding: 20px !important;
+  transition: border-color 0.18s;
+}
+.cs-choose[data-current] {
+  border-color: var(--cs-ink) !important;
+}
+.cs-choose-head {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  width: 100%;
+  margin-bottom: 14px;
+  padding: 0;
+  border: 0;
+  background: none;
+  color: inherit;
+  font: inherit;
+  text-align: left;
+  cursor: pointer;
+}
+.cs-choose-head > b {
+  display: grid;
+  place-items: center;
+  flex: none;
+  min-width: 24px;
+  height: 24px;
+  padding: 0 6px;
+  border-radius: 7px;
+  background: var(--cs-ink);
+  color: var(--cs-on-ink);
+  font-size: 12px;
+  font-weight: 800;
+}
+.cs-choose-head > span {
+  min-width: 0;
+}
+.cs-choose-head small {
+  display: block;
+  font-size: 13px;
+  font-weight: 700;
+  line-height: 1.3;
+  color: var(--cs-muted);
+}
+.cs-choose-head strong {
+  display: block;
+  font-size: 16px;
+  font-weight: 700;
+  line-height: 1.35;
+  overflow-wrap: anywhere;
+  text-wrap: pretty;
+}
+.cs-choose-in {
+  display: grid;
+  grid-template-columns: minmax(0, 1.35fr) minmax(0, 1fr);
+  gap: 24px;
+}
+.cs-choose-in[data-few] {
+  grid-template-columns: max-content minmax(0, 1fr);
+}
+.cs-choices {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 12px;
+  align-content: start;
+}
+.cs-choose-in[data-few] .cs-choices {
+  display: flex;
+}
+.cs-choose-in[data-few] .cs-choice {
+  width: 104px;
+}
+.cs-choice {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  min-width: 0;
+  padding: 0;
+  border: 0;
+  background: none;
+  color: inherit;
+  font: inherit;
+  text-align: left;
+}
+button.cs-choice {
+  cursor: pointer;
+  -webkit-touch-callout: none;
+  touch-action: manipulation;
+  user-select: none;
+}
+.cs-choice > b {
+  font-size: 13.5px;
+  font-weight: 700;
+  line-height: 1.3;
+  text-wrap: balance;
+}
+.cs-choice > .cs-pill {
+  align-self: flex-start;
+}
+.cs-choice-pic {
+  position: relative;
+  display: block;
+  width: 100%;
+  aspect-ratio: 9 / 16;
+  border-radius: 14px;
+  background: repeating-linear-gradient(135deg, var(--cs-panel-2) 0 12px, var(--cs-media) 12px 24px);
+  outline: 2.5px solid transparent;
+  outline-offset: 2.5px;
+  transition: outline-color 0.18s;
+}
+/* Still being drawn: the skeleton alone, without the hatching of an empty picture. */
+div.cs-choice .cs-choice-pic {
+  background: none;
+}
+button.cs-choice:hover .cs-choice-pic {
+  outline-color: var(--cs-line-strong);
+}
+.cs-choice[aria-pressed='true'] .cs-choice-pic,
+.cs-choice[aria-pressed='true']:hover .cs-choice-pic {
+  outline-color: var(--cs-accent);
+}
+.cs-choice-pic img,
+.cs-choice-pic video {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  border-radius: inherit;
+}
+.cs-choice-pic i {
+  position: absolute;
+  top: -9px;
+  right: -9px;
+  z-index: 1;
+  display: grid;
+  place-items: center;
+  width: 28px;
+  height: 28px;
+  border: 2.5px solid var(--cs-surface);
+  border-radius: 50%;
+  background: var(--cs-accent-dark);
+  color: #fff;
+}
+.cs-choice-pic em {
+  position: absolute;
+  left: 7px;
+  bottom: 7px;
+  z-index: 1;
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  height: 22px;
+  padding: 0 9px;
+  border-radius: 999px;
+  background: #fff;
+  color: #14161c;
+  font-size: 11.5px;
+  font-style: normal;
+  font-weight: 800;
+}
+.cs-swatch {
+  width: 30px;
+  height: 30px;
+  padding: 0;
+  border: 1px solid var(--cs-line-strong);
+  border-radius: 50%;
+  outline: 2px solid transparent;
+  outline-offset: 2px;
+  cursor: pointer;
+}
+.cs-swatch[aria-pressed='true'] {
+  outline-color: var(--cs-accent);
+}
+/* A word from the page about what was chosen, or about what did not load, with what can be done. */
+.cs-hint {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 10px;
+  padding: 14px;
+  border-radius: 16px;
+  background: var(--cs-yellow-soft);
+  color: var(--cs-yellow);
+}
+.cs-choose > .cs-hint {
+  margin-top: 16px;
+}
+.cs-hint[data-tone='fail'] {
+  background: var(--cs-danger-soft);
+  color: var(--cs-danger);
+}
+.cs-hint .ui-Button-root {
+  color: var(--cs-ink);
+}
+.cs-pretty {
+  text-wrap: pretty;
+}
+/* On the phone beside the scenes: the moment being chosen, over the live video until it is played. */
+.cs-cover {
+  position: absolute;
+  inset: 0;
+}
+.cs-cover .ui-Button-root {
+  position: absolute;
+  left: 12px;
+  right: 12px;
+  bottom: 12px;
+  background: #fff;
+  color: #14161c;
+}
+@media (max-width: 48em) {
+  /* The row's scrollbar sits under the steps, not over them. */
+  .cs-steps-scroll {
+    padding-bottom: 12px;
+  }
+  .cs-wide-only {
+    display: none !important;
+  }
+  .cs-choose {
+    padding: 16px !important;
+  }
+  .cs-choose-in,
+  .cs-choose-in[data-few] {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 14px;
+  }
+  .cs-choices,
+  .cs-choose-in[data-few] .cs-choices {
+    display: flex;
+    overflow-x: auto;
+    margin: 0 -16px;
+    padding: 11px 16px 5px;
+    scrollbar-width: none;
+  }
+  .cs-choices > .cs-choice {
+    flex: 0 0 112px;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .cs-choose,
+  .cs-choice-pic {
+    transition: none;
+  }
+}
 /* The storyboard itself: a grid of frames in order, each with its line and what the edit adds to it. */
 .cs-frames {
   display: grid;

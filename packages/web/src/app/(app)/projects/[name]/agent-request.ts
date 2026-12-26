@@ -43,8 +43,19 @@ export const storyboardNotesRequest = (project: string) =>
   [
     `Apply my storyboard notes on the PosteAhora Studio project "${project}".`,
     `List them with contentskills_list_notes (status "open"); each is on one scene.`,
-    `Change only what each note asks, save the storyboard with contentskills_save_storyboard, and redraw the scenes (contentskills_start_job with kind "stills", or "frames" for a talking-head video).`,
+    `A note with "idea" is a ready choice I picked: put the "change" of that entry of the storyboard's "ideas" into that section, in the colour the note names if it names one, and give its plan beat the idea's "why".`,
+    `Then replace the section's ideas with an idea "before" that holds what the section had until now, so I can go back, and up to 3 new ones. If the check says there are too many moves, keep the ones I picked, take out weaker ones and tell me which.`,
+    `Change only what each note asks, save the storyboard with contentskills_save_storyboard, and redraw the scenes (contentskills_start_job with kind "stills", or "frames" for a talking-head video, and again with mode "ideas" when it has ideas).`,
     `Mark each note done with contentskills_update_note and a reply saying what you changed, then stop and wait for my approval.`,
+  ].join(' ');
+
+/** "Get ideas" and, on one scene, "More ideas": pictures to choose from, for someone who does not know what to ask for. */
+export const ideasRequest = (project: string, section?: string) =>
+  [
+    `On the PosteAhora Studio project "${project}", suggest ${section ? `new ideas for section "${section}", different from the ones it has` : 'ideas for how each moment could look'}, for me to choose from.`,
+    `Read "Ideas" in step 3 of the playbook edit-talking-head (contentskills_get_skill_file, "steps/3-storyboard.md") and the project (contentskills_get_project).`,
+    `Write them into the storyboard's "ideas"${section ? ', keep the ideas of the other sections,' : ''} and change nothing else in it. Save it with contentskills_save_storyboard.`,
+    `Draw them with contentskills_start_job (kind "frames", mode "ideas"), look at the pictures and fix any that is wrong. Then stop: I choose on the page.`,
   ].join(' ');
 
 /** "Publish": the finished video to the user's own accounts, through the PosteAhora connector they added to Claude. */
