@@ -3476,3 +3476,34 @@ button.cs-item-card:focus-visible {
   white-space: pre-wrap;
   color: var(--cs-ink);
 }
+
+/* The current one of a menu's choices. */
+.ui-Menu-item[data-checked] {
+  color: var(--cs-ink);
+  font-weight: 800;
+}
+.ui-Menu-item[data-checked] .ui-Menu-itemSection {
+  color: var(--cs-accent-text);
+}
+
+/* The language button: its code beside a globe, as quiet as the theme button next to it. */
+.cs-lang.ui-Button-root {
+  --button-padding-x: 11px;
+  --button-fz: 13px;
+}
+.cs-lang.ui-Button-root .ui-Button-section {
+  margin-inline-end: 6px;
+}
+.cs-lang.ui-Button-root[data-popup-open] {
+  background: var(--cs-hover);
+}
+.cs-lang-corner {
+  position: absolute;
+  top: 20px;
+  right: 20px;
+}
+@media (max-width: 48em) {
+  .cs-lang.ui-Button-root {
+    --button-height: 44px;
+  }
+}

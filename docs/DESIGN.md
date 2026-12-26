@@ -38,6 +38,7 @@ spacing) goes straight to code.
 
 The app is in English, Spanish and Brazilian Portuguese. The code is in `packages/web/src/lib/i18n/`.
 
+- The language is the browser's until the user picks one with `LanguageButton`, which keeps it in the `cs-locale` cookie.
 - Write the text in English where it is used: `const t = useT()`, then `t('Make the video')`. The English is the key. Add the
   same line to `es.ts` and `pt.ts`: a text that is missing there is a type error. Give `aria-label`, `title` and
   `placeholder` the same treatment.

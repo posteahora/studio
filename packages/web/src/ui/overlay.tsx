@@ -23,6 +23,12 @@ const Close = ({ size = 18 }: { size?: number }) => (
   </svg>
 );
 
+const Tick = () => (
+  <svg width={16} height={16} viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth={2.8} strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+    <path d="m5 12.5 4.5 4.5L19 7.5" />
+  </svg>
+);
+
 const WIDTH: Record<string, string> = { xs: '320px', sm: '380px', md: '440px', lg: '620px', xl: '780px' };
 
 export interface ModalProps {
@@ -101,8 +107,9 @@ function PlaceContext({ side, align, children }: { side: Side; align: Align; chi
   return <Placement.Provider value={{ side, align }}>{children}</Placement.Provider>;
 }
 
-function MenuTarget({ children }: { children: ReactElement }) {
-  return <BaseMenu.Trigger render={children} />;
+/** Takes what a Tooltip around it hands down, so the button that opens a menu can have one. */
+function MenuTarget({ children, ...props }: { children: ReactElement }) {
+  return <BaseMenu.Trigger {...props} render={children} />;
 }
 
 function MenuDropdown({ children, className, style, p }: { children: ReactNode; className?: string; style?: CSSProperties; p?: string | number }) {
@@ -151,10 +158,36 @@ function MenuItem({ children, onClick, leftSection, rightSection, color: tone, d
   );
 }
 
+interface MenuChoicesProps<Value extends string> {
+  label: string;
+  value: Value;
+  onChange: (value: Value) => void;
+  /** `lang` when a choice is written in a language of its own, so a screen reader says it right. */
+  choices: { value: Value; label: string; lang?: string }[];
+}
+
+/** One of a few, with a tick on the current one. */
+function MenuChoices<Value extends string>({ label, value, onChange, choices }: MenuChoicesProps<Value>) {
+  return (
+    <BaseMenu.RadioGroup aria-label={label} value={value} onValueChange={(next: Value) => onChange(next)}>
+      {choices.map((choice) => (
+        <BaseMenu.RadioItem key={choice.value} value={choice.value} className="ui-Menu-item" closeOnClick>
+          <span className="ui-Menu-itemLabel" lang={choice.lang}>
+            {choice.label}
+          </span>
+          <BaseMenu.RadioItemIndicator className="ui-Menu-itemSection" data-position="right">
+            <Tick />
+          </BaseMenu.RadioItemIndicator>
+        </BaseMenu.RadioItem>
+      ))}
+    </BaseMenu.RadioGroup>
+  );
+}
+
 const MenuDivider = () => <BaseMenu.Separator className="ui-Menu-divider" />;
 const MenuLabel = ({ children }: { children: ReactNode }) => <div className="ui-Menu-label">{children}</div>;
 
-export const Menu = Object.assign(MenuRoot, { Target: MenuTarget, Dropdown: MenuDropdown, Item: MenuItem, Divider: MenuDivider, Label: MenuLabel });
+export const Menu = Object.assign(MenuRoot, { Target: MenuTarget, Dropdown: MenuDropdown, Item: MenuItem, Choices: MenuChoices, Divider: MenuDivider, Label: MenuLabel });
 
 /* ---------------------------------------------------------------- tooltips */
 

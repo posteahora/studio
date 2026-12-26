@@ -740,6 +740,8 @@ export const es = {
   'Schedule your videos to TikTok, Reels, Shorts and 12 more networks with PosteAhora.': 'Programa tus videos en TikTok, Reels, Shorts y 12 redes más con PosteAhora.',
   'Open PosteAhora': 'Abrir PosteAhora',
   // shell
+  'Language: {name}': 'Idioma: {name}',
+  'Your browser did not keep the language. Allow cookies for this page and try again.': 'Tu navegador no guardó el idioma. Permite las cookies de esta página e inténtalo de nuevo.',
   'Light theme': 'Tema claro',
   'Dark theme': 'Tema oscuro',
   Menu: 'Menú',
@@ -747,7 +749,7 @@ export const es = {
   'Latest videos': 'Últimos videos',
   'Your videos could not be loaded.': 'No se pudieron cargar tus videos.',
   Setup: 'Configuración',
-  'Runs on this computer': 'Funciona en esta computadora',
+  'On this computer': 'En esta computadora',
   'Sign out': 'Cerrar sesión',
   'Show the menu': 'Mostrar el menú',
   'Hide the menu': 'Ocultar el menú',

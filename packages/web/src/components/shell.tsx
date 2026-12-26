@@ -16,6 +16,7 @@ import { HandDialog } from './hand-dialog';
 import { Icon, V2Icon } from './icons';
 import { PosteAhoraBanner } from './posteahora-banner';
 import { NewVideoDialog } from './new-video';
+import { LanguageButton } from './language-button';
 import { useT } from '@/lib/i18n';
 
 const MAKE = [
@@ -160,11 +161,12 @@ export function Shell({ children }: { children: ReactNode }) {
 
           {menu(SETUP, t('Setup'))}
 
-          <Group justify="space-between" wrap="nowrap" pl={12} pr={4}>
+          {/* A long name takes a row of its own, with the two buttons under it. */}
+          <Group justify="space-between" gap={6} pl={12} pr={4} wrap={env.localToken ? 'nowrap' : 'wrap'}>
             {env.localToken ? (
               // Running on the user's own computer: no account, so nothing to sign out of.
               <Text size="xs" c="dimmed">
-                {t('Runs on this computer')}
+                {t('On this computer')}
               </Text>
             ) : (
               <Group gap="xs" wrap="nowrap" style={{ minWidth: 0 }}>
@@ -176,7 +178,10 @@ export function Shell({ children }: { children: ReactNode }) {
                 </Button>
               </Group>
             )}
-            <ThemeButton />
+            <Group gap={2} wrap="nowrap" ml="auto" style={{ flex: 'none' }}>
+              <LanguageButton />
+              <ThemeButton />
+            </Group>
           </Group>
         </div>
       </aside>
