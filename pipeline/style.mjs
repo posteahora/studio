@@ -64,8 +64,14 @@ function from(input, opts) {
     // the sites a reel comes from: yt-dlp sends the cookies of whatever site it is given, so any other address gets none.
     const social = /(^|\.)(instagram\.com|tiktok\.com|youtube\.com|youtu\.be|facebook\.com|x\.com|twitter\.com)$/i.test(new URL(input).hostname);
     const cookies = social ? opts.cookies || settings().style?.cookiesBrowser || '' : '';
-    const args = ['-q', '--no-warnings', '--no-playlist', '-f', 'mp4/best', '-o', join(dir, 'reel.%(ext)s'), ...(cookies ? ['--cookies-from-browser', cookies] : []), input];
-    const r = spawnSync('yt-dlp', args, {stdio: 'inherit'});
+    // A worker's filtering proxy, which every address the download is sent on to goes through.
+    const proxy = process.env.CONTENTSKILLS_EGRESS_PROXY;
+    // Only formats sent over http(s): another protocol would not go through it.
+    const overWeb = format => `${format}[protocol~='^(https?|m3u8(_native)?|http_dash_segments)$']`;
+    const args = ['-q', '--no-warnings', '--no-playlist', '-f', overWeb('mp4') + '/' + overWeb('best'), '-o', join(dir, 'reel.%(ext)s'), ...(cookies ? ['--cookies-from-browser', cookies] : []), ...(proxy ? ['--proxy', proxy] : []), '--', input];
+    // In the environment too, for a helper yt-dlp starts itself (ffmpeg, for a stream).
+    const env = proxy ? {...process.env, http_proxy: proxy, https_proxy: proxy, HTTP_PROXY: proxy, HTTPS_PROXY: proxy, no_proxy: '', NO_PROXY: ''} : process.env;
+    const r = spawnSync('yt-dlp', args, {stdio: 'inherit', env});
     if (r.status !== 0 || !existsSync(video)) throw Error(`Could not download ${input}.${cookies ? '' : ' Instagram usually needs a login: ask the user, then add --cookies <their browser> (or set style.cookiesBrowser in settings/user.json).'} Or save the reel yourself and run: npm run style -- from <file> --name ${name}`);
   }
   if (!existsSync(video)) throw Error(`No such file: ${input}`);
