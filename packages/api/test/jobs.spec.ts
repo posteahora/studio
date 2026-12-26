@@ -246,6 +246,23 @@ describe('jobs that stop without finishing', () => {
     await h.db.updateTable('jobs').set({ status: 'failed' }).where('project_id', '=', id).execute();
   });
 
+  it('draws the ideas of a storyboard that has some, and says what is missing in one that has none', async () => {
+    const drawIdeas = () => api.jobs.start({ params: { name: 'sections' }, body: { kind: 'frames', mode: 'ideas' } });
+    const none = await drawIdeas();
+    expect(none).toMatchObject({ status: 422 });
+    expect(!none.ok && none.error.message).toContain('no "ideas" to draw');
+    const project = await api.projects.get({ params: { name: 'sections' } });
+    if (!project.ok) throw new Error(project.error.message);
+    const [section] = project.data.sections;
+    const ideas = [{ section: section!.id, id: 'just-you', title: 'Just you', why: 'Nothing gets in the way.', change: { overlays: [] } }];
+    const saved = await api.projects.saveStoryboard({ params: { name: 'sections' }, body: { storyboard: { ...project.data.storyboard, ideas } } });
+    if (!saved.ok) throw new Error(saved.error.message);
+    expect(saved.data.check.problems).toEqual([]);
+    expect(await drawIdeas()).toMatchObject({ ok: true, data: { status: 'queued' } });
+    const id = (await h.db.selectFrom('projects').select('id').where('name', '=', 'sections').executeTakeFirstOrThrow()).id;
+    await h.db.updateTable('jobs').set({ status: 'failed' }).where('project_id', '=', id).execute();
+  });
+
   it('offers the lean draft only for a talking-head video', async () => {
     await api.projects.create({ body: { name: 'from-a-script', storyboard: faceless as Record<string, unknown> } });
     const refused = await api.jobs.start({ params: { name: 'from-a-script' }, body: { kind: 'lean' } });

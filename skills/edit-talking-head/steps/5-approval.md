@@ -6,6 +6,12 @@ screen and why. Say what you could not check (motion, sound, any join you were u
 - **They leave notes on the storyboard**: `contentskills_list_notes` `{"name", "status": "open"}`. Change what they ask
   for and nothing else, save, look again (step 4, only the moments you changed), close each note with
   `contentskills_update_note` `{"name", "id", "status": "done", "reply"}`, send the link, stop again.
+- **They pick ideas on the storyboard**: a note with `idea` is a choice they made. For each: put that idea's `change` into
+  its section, in the colour the note names if it names one, then do what the note adds. Give its beat in the plan the
+  idea's `why`. Replace the section's ideas with one whose `id` is `before` (title "As it was before", in their language),
+  its `change` holding every list as the section had it until now (an empty list where it had nothing), and up to 3 new
+  ones. If the check finds too many moves, keep what they picked, take out weaker moves elsewhere and tell them which.
+  Draw the scenes and the ideas again. Choosing `before` later is the same: put it back.
 - **They press "Approve and make the video"**: the video is being made. Go to step 6 when it is ready.
 - **They say "approved" in the chat**: you cannot record it. Ask them to press the button on the page. If `approval` in
   `contentskills_get_project` already says approved, start `{"name", "kind": "make"}`.

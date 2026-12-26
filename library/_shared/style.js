@@ -12,10 +12,15 @@
 // (style/references/<name>/style.json) or an inline object. Everything here is pure: no timers, no randomness.
 import {esc, bare, activeIndex, clamp} from './captions.js';
 
+/** "profile", or the name of a reference style (the folder style/references/<name>/): never a path. */
+export const isStyleName = name => typeof name === 'string' && /^[A-Za-z0-9_-][A-Za-z0-9_. -]{0,119}$/.test(name) && !name.includes('..');
+export const STYLE_NAME = '"style" is "profile", the name of a reference style, or a style object.';
+
 /** The style a storyboard asks for, or null. `getJson(path)` reads a file relative to the repository root (fetch in a page, fs in node). */
 export async function resolveStyle(spec, getJson) {
   if (!spec) return null;
   if (typeof spec === 'object') return spec;
+  if (!isStyleName(spec)) throw Error(STYLE_NAME);
   const path = spec === 'profile' ? 'style/profile.json' : `style/references/${spec}/style.json`;
   const found = await getJson(path);
   if (!found) throw Error(`No such style: "${spec}" (looked for ${path}). Make one with npm run style -- from <reel>`);

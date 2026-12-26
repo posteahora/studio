@@ -5,12 +5,14 @@ import {readFileSync, readdirSync, existsSync} from 'node:fs';
 import {fileURLToPath} from 'node:url';
 import {join} from 'node:path';
 import {themePath, COMMON} from '../library/_shared/themes.js';
+import {STYLE_NAME, isStyleName} from '../library/_shared/style.js';
+import {isProjectFile} from './timeline.js';
 import {SAFE} from '../library/_shared/placement.js';
 import {houseLufs} from './settings.mjs';
 import {sampleKeys} from './sample-keys.mjs';
 import {themeFile} from './tools.mjs';
 import {describe, buildTimeline, buildFootageTimeline, checkStoryboard, checkFootageStoryboard, entriesOf, isObject, objectsOf, pickOf, soundCues, DEFAULT_THEME, LAYOUT_PRESETS} from './timeline.js';
-import {checkSections, sectionsOf, secs} from './sections.js';
+import {checkIdeas, checkSections, editMoves, mostMoves, ROOM, sectionsOf, secs} from './sections.js';
 
 export const root = fileURLToPath(new URL('..', import.meta.url));
 
@@ -73,9 +75,15 @@ export function readStoryboard(project) {
   return JSON.parse(readFileSync(file, 'utf8'));
 }
 
+/** The full path of a file a storyboard or a data file names, always inside the project's folder (or one folder of it: `inside`). */
+export function projectFile(project, file, inside = '') {
+  if (!isProjectFile(file)) throw Error(`${JSON.stringify(String(file).slice(0, 80))} is not a file of projects/${project}: name one in the project's own folder, e.g. "footage.mp4".`);
+  return join(root, 'projects', project, inside, file);
+}
+
 /** A project's json file (words.json, faces.json, edit/edl.json …), or null if it is not there. */
 export function readProjectJson(project, file) {
-  const path = join(root, 'projects', project, file);
+  const path = projectFile(project, file);
   return existsSync(path) ? JSON.parse(readFileSync(path, 'utf8')) : null;
 }
 
@@ -105,6 +113,7 @@ const MOMENT = ['a moment', 'moments', 'A moment is an object with "at" (seconds
  */
 function planProblems(project, storyboard) {
   if (!storyboard.plan) return [];
+  if (!isProjectFile(storyboard.plan)) return ['"plan" is a file in the project\'s own folder, e.g. "plan.json".'];
   const plan = readProjectJson(project, storyboard.plan), where = `projects/${project}/${storyboard.plan}`;
   if (!plan) return [`No visual plan at ${where}. Write it first (AGENTS.md, "The visual plan"): one beat per idea, with what is said, the idea and the visual that explains it.`];
   // read: each beat that is an object, with its position. A beat that is not an object, or "beats" that is not a list, is one problem, and the rest of the plan is still checked.
@@ -155,27 +164,15 @@ function planProblems(project, storyboard) {
   return problems;
 }
 
-/** The moves of a talking-head edit, in order: graphics, layout changes, eased zooms and effects. Moves within 0.3 s of each
- * other are one move (a card that lands with its layout). A hard punch-in hides a jump cut, an effect over the whole clip is
- * a look, and going back to the full frame ends a move: none is counted. */
-export function editMoves(storyboard) {
-  const D = storyboard.footage.duration, times = [
-    ...objectsOf(storyboard.overlays).filter(o => o.end - o.start < D * .8).map(o => [o.start, o.piece]),
-    ...objectsOf(storyboard.layouts).filter(l => l.at > .05 && l.to !== 'full').map(l => [l.at, `layout ${l.to ?? 'change'}`]),
-    ...objectsOf(storyboard.zooms).filter(z => (z.rampIn ?? z.ramp ?? .22) > 0).map(z => [z.start, 'zoom']),
-    ...objectsOf(storyboard.effects).filter(e => (e.seconds ?? .3) < D * .8).map(e => [e.at, e.name]),
-  ].filter(([t]) => typeof t === 'number').sort((a, b) => a[0] - b[0]);
-  return times.reduce((out, [at, name]) => { const last = out.at(-1); if (last && at - last.at <= .3) last.names.push(name); else out.push({at, names: [name]}); return out; }, []);
-}
-/** The seconds of talking head one move needs, on average, and the longest stretch without any. */
-const ROOM = 2, QUIET = 8;
+/** The longest stretch of a talking head without any move, in seconds. */
+const QUIET = 8;
 /**
  * A talking head is carried by the person, so its plan is judged the other way round from a faceless video: few moves, each
  * with a reason in the words. There is no quota of pictures or kinds. Every beat that is not plain talking says "why" (what the
  * viewer would miss without it), the edit has at most one move per two seconds, and a piece never shows its sample words or figures.
  */
 function talkingHeadProblems(storyboard, read) {
-  const problems = [], moves = editMoves(storyboard), D = storyboard.footage.duration, most = Math.max(2, Math.floor(D / ROOM));
+  const problems = [], moves = editMoves(storyboard), D = storyboard.footage.duration, most = mostMoves(storyboard);
   for (const [b, i] of read) if (b.kind !== 'talk' && !b.why) problems.push(`Plan beat ${i + 1}${b.said ? ` ("${String(b.said).slice(0, 40)}")` : ''}: needs "why": what the viewer would miss without this move. If there is no answer, make it a "talk" beat.`);
   if (moves.length > most) problems.push(`${moves.length} moves in ${D} s of talking head (${moves.map(m => `${+m.at.toFixed(1)}s ${m.names.join(' + ')}`).join(', ')}): at most ${most}, one per ${ROOM} s on average. Keep the ones on the strongest words and cut the rest.`);
   const stops = [0, ...moves.map(m => m.at), D]; let worst = {gap: 0, at: 0};
@@ -184,6 +181,8 @@ function talkingHeadProblems(storyboard, read) {
   for (const o of objectsOf(storyboard.overlays)) { const left = sampleLeft(storyboard, o); if (left.length) problems.push(`overlay "${o.piece}" at ${o.start}s: nothing is set for ${left.map(key => `"${key}"`).join(', ')}, so the piece would show its sample words and figures as if they were true. Set each in "props" ("" leaves a label out).`); }
   return problems;
 }
+/** Problems with the storyboard's "ideas" (pipeline/sections.js), each judged as the storyboard would be with it in place. */
+export const ideaProblems = (project, storyboard) => checkIdeas(storyboard, (tried, full) => [...captionProblems(project, tried), ...problemsOf(tried), ...(!full || made(project) ? [] : talkingHeadProblems(tried, []))]);
 /** The base themes, by folder name. */
 const baseThemes = () => JSON.parse(readFileSync(join(root, 'library/themes/index.json'), 'utf8'));
 /** The props a piece would fill with its sample words and figures: named in its defaults, and not set in this entry. */
@@ -268,6 +267,7 @@ export function styleProblems(project, storyboard) {
   const spec = storyboard.style; if (!spec) return [];
   let style = spec, name = 'inline style';
   if (typeof spec === 'string') {
+    if (!isStyleName(spec)) return [STYLE_NAME];
     const file = join(root, spec === 'profile' ? 'style/profile.json' : `style/references/${spec}/style.json`); name = `style "${spec}"`;
     if (!existsSync(file)) return [`${name} does not exist (${file}). Remove "style" from the storyboard or make one with npm run style -- from <reel>.`];
     style = JSON.parse(readFileSync(file, 'utf8'));
@@ -347,15 +347,24 @@ const printSections = (project, storyboard) => {
   for (const s of sections) console.log(`  ${secs(s.start).padStart(5)}s – ${secs(s.end).padStart(4)}s  ${s.id.padEnd(16)} ${s.job ? `[${s.job}] ` : ''}${s.title}`);
 };
 
+/** The voice index as it is, once every sound file it names is known to be in the project's voice/ folder. */
+export function checkVoiceFiles(index) {
+  const named = [index?.track?.file, ...Object.values(index?.shots ?? {}).map(s => s?.file), ...(Array.isArray(index?.takes) ? index.takes : []).flatMap(t => [t?.file, t?.name])];
+  const bad = named.find(file => file !== undefined && file !== null && !isProjectFile(file));
+  if (bad !== undefined) throw Error(`voice/voice.json names ${JSON.stringify(String(bad).slice(0, 80))}, which is not in the project's voice/ folder. Make the narration again: npm run voice <project>`);
+  return index;
+}
+
 /** Narration generated by `npm run voice`, or null if there is none yet. */
 export function readVoice(project) {
   const file = join(root, 'projects', project, 'voice', 'voice.json');
-  return existsSync(file) ? JSON.parse(readFileSync(file, 'utf8')) : null;
+  return existsSync(file) ? checkVoiceFiles(JSON.parse(readFileSync(file, 'utf8'))) : null;
 }
 
 if (process.argv[1] === fileURLToPath(import.meta.url)) {
   try {
     const storyboard = readStoryboard(process.argv[2]), problems = [...cutProblems(process.argv[2], storyboard), ...styleProblems(process.argv[2], storyboard), ...captionProblems(process.argv[2], storyboard), ...planProblems(process.argv[2], storyboard), ...shotVisualProblems(process.argv[2], storyboard), ...problemsOf(storyboard)];
+    if (!problems.length) problems.push(...ideaProblems(process.argv[2], storyboard));      // judged once the storyboard itself is sound
     if (problems.length) { console.error(`${problems.length} problem(s) in projects/${process.argv[2]}/storyboard.json:\n` + problems.map(p => '  - ' + p).join('\n')); process.exit(1); }
     if (storyboard.footage) {
       console.log(`"${storyboard.title}" · footage, ${storyboard.footage.duration}s · ${(storyboard.overlays ?? []).length} overlays · ${(storyboard.zooms ?? []).length} zooms · ${(storyboard.effects ?? []).length} effects · ${(storyboard.transitions ?? []).length} transitions${storyboard.layouts ? ` · ${storyboard.layouts.length} layout changes` : ''}${(() => { const c = soundCues(storyboard, storyboard.footage.duration), auto = c.filter(x => x.auto).length; return c.length ? ` · ${c.length} sounds${auto ? ` (${auto} automatic)` : ''}` : ''; })()}\n`);
