@@ -169,7 +169,8 @@ message that says what the limit is.
 - **Use the real thing one layer down.** API tests run the real migrations on an in-process Postgres
   (`@contentskills/db/testing`) and call the server over HTTP with the real typed client. MCP tests drive a real
   MCP client through the real API. Only the edges are stood in for: object storage, the queue, the pipeline process.
-- **Use the examples as fixtures** (`engine/test/fixtures`, copied from `examples/` by `npm run engine:sync`, not by hand).
+- **Use the two whole storyboards in `engine/test/fixtures` as fixtures.** Their words are this project's own: never put a
+  real person's script or transcript there.
 - **Every route that takes an owner has a test that a second user gets 404**, and every human-only route a test
   that an API key and an OAuth client get 403.
 - `npm test` needs no services. Run it, `npm run typecheck` and `npm run build` before calling work done.
