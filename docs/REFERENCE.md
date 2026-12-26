@@ -265,7 +265,7 @@ or `{"name": "color_grade", …, "props": {"grade": "warm"}}`; a footage `look` 
 effect's `seconds` and `fps` to them. Every option has a default.
 Effects change the footage only, so captions and graphics are never reframed or distorted; add `"layer": "all"` to an effect to make it hit the whole picture (a glitch that should tear the captions too). Times are seconds into the clip. An overlay with `"offset": 0.4` is already that many seconds into its animation when it appears (a first frame that is fully formed); one whose `end` is past the clip's end is simply still up on the last frame. An overlay is full-frame by default; `"region": {x, y, width, height}`
 floats a diagram in part of the frame, and `"cutaway": true` shows it full screen while the voice
-and captions carry on. Zooms push in toward the speaker's face, which `faces.json` tracks; they ease
+and captions carry on. Zooms push in toward the speaker's face, which `faces.json` tracks, and bring it to the middle of the width as far as the edges of the picture allow; they ease
 in and out over `ramp` seconds (0.22), or set `rampIn` / `rampOut` separately — `0` is a hard punch,
 for a zoom that starts or ends on a jump cut. Eased zooms and layout moves get motion blur by themselves (a 180° shutter);
 a hard punch stays sharp.

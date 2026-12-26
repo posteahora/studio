@@ -364,18 +364,33 @@ export function faceSeen(track, t, gap = .3) {
   const near = lo > 0 && Math.abs(track[lo - 1][0] - t) < Math.abs(track[lo][0] - t) ? track[lo - 1] : track[lo];
   return Math.abs(near[0] - t) <= gap && !(near[5] > .2);     // [5]: seconds since a real detection (a held box; QA only, so strict)
 }
-/** Punch-in at time t: {scale, cx, cy}. Zooms ease in and out and push toward the speaker's face. */
+/**
+ * The point the zoom at time t grows from, 0..1 of the footage. It brings the speaker's face to the middle of the width, as far
+ * as the edges of the footage allow, and keeps the eyes at their height. The camera aims once, at where the face is on average
+ * while the zoom lasts: following every sample of the track would make the picture tremble.
+ */
+function aimOf(storyboard, track, zoom) {
+  // Zooms that overlap are one camera move, so they share their aim and their closest point.
+  let from = zoom.start, to = zoom.end, peak = zoom.scale;
+  for (const z of [...storyboard.zooms].sort((a, b) => a.start - b.start)) if (z.start < to && z.end > from) { from = Math.min(from, z.start); to = Math.max(to, z.end); peak = Math.max(peak, z.scale); }
+  const during = (track ?? []).filter(s => s[0] >= from && s[0] <= to), seen = during.filter(s => !(s[5] > .2)), used = seen.length ? seen : during;
+  const held = faceAt(track, zoom.start), mean = middle => used.reduce((sum, s) => sum + middle(s), 0) / used.length;
+  const x = used.length ? mean(s => s[1] + s[3] / 2) : held.x + held.w / 2, y = used.length ? mean(s => s[2] + s[4] / 2) : held.y + held.h / 2;
+  return {cx: peak > 1 ? Math.max(0, Math.min(1, (peak * x - .5) / (peak - 1))) : x, cy: y};
+}
+/** Punch-in at time t: {scale, cx, cy}. Zooms ease in and out and push toward the speaker's face (aimOf). */
 export function zoomAt(storyboard, track, t) {
-  let scale = 1;
+  let scale = 1, closest = null;
   for (const zoom of storyboard.zooms ?? []) {
     // "ramp" eases both ends; "rampIn" / "rampOut" set one end, and 0 is a hard punch (for a zoom that starts or stops on a jump cut).
     const half = (zoom.end - zoom.start) / 2, into = Math.min(zoom.rampIn ?? zoom.ramp ?? .22, zoom.rampIn != null ? 2 * half : half), out = Math.min(zoom.rampOut ?? zoom.ramp ?? .22, zoom.rampOut != null ? 2 * half - (zoom.rampIn != null ? into : 0) : half);
     if (t < zoom.start - 1e-6 || t >= zoom.end - 1e-6) continue;
     const edge = (x, ramp) => ramp > 0 ? smoothstep(x / ramp) : 1;
-    scale = Math.max(scale, 1 + (zoom.scale - 1) * Math.min(edge(t - zoom.start, into), edge(zoom.end - t, out)));
+    const now = 1 + (zoom.scale - 1) * Math.min(edge(t - zoom.start, into), edge(zoom.end - t, out));
+    if (now > scale) { scale = now; closest = zoom; }
   }
   const face = faceAt(track, t);
-  return {scale, cx: face.x + face.w / 2, cy: face.y + face.h / 2};
+  return {scale, ...(closest ? aimOf(storyboard, track, closest) : {cx: face.x + face.w / 2, cy: face.y + face.h / 2})};
 }
 /** Where a point (0..1) of the footage lands once the zoom at time t is applied. */
 export const zoomed = (zoom, x, y) => ({x: (x - zoom.cx) * zoom.scale + zoom.cx, y: (y - zoom.cy) * zoom.scale + zoom.cy});
@@ -459,10 +474,12 @@ function layoutAt(storyboard, t) {
  * Shared by the draft player and the combiner so both place the picture identically.
  */
 export function panesAt(storyboard, track, t, format = DEFAULT_FORMAT) {
-  const state = layoutAt(storyboard, t), zoom = zoomAt(storyboard, track, t), W = format.width, H = format.height;
+  const state = layoutAt(storyboard, t), zoom = zoomAt(storyboard, track, t), face = faceAt(track, t), W = format.width, H = format.height;
+  // The face in the footage, and where the zoom alone puts it.
+  const at = {x: face.x + face.w / 2, y: face.y + face.h / 2}, shown = zoomed(zoom, at.x, at.y);
   const pane = (r, extra) => {
-    const s0 = Math.max(r.width / W, r.height / H), s = s0 * zoom.scale * state.zoom, fcx = zoom.cx * W, fcy = zoom.cy * H;
-    const nx = r.width / 2 + (fcx - W / 2) * s0, ny = r.height / 2 + (fcy - H / 2) * s0, px = nx + (state.fx * r.width - nx) * state.focus, py = ny + (state.fy * r.height - ny) * state.focus;
+    const s0 = Math.max(r.width / W, r.height / H), s = s0 * zoom.scale * state.zoom, fcx = at.x * W, fcy = at.y * H;
+    const nx = r.width / 2 + (shown.x - .5) * W * s0, ny = r.height / 2 + (shown.y - .5) * H * s0, px = nx + (state.fx * r.width - nx) * state.focus, py = ny + (state.fy * r.height - ny) * state.focus;
     const tx = Math.min(0, Math.max(r.width - W * s, px - fcx * s)), ty = Math.min(0, Math.max(r.height - H * s, py - fcy * s));
     const a = (r.rotate ?? 0) * Math.PI / 180, cos = Math.cos(a), sin = Math.sin(a), cx = r.x + r.width / 2, cy = r.y + r.height / 2, lx = tx - r.width / 2, ly = ty - r.height / 2;
     return {x: r.x, y: r.y, width: r.width, height: r.height, rotate: r.rotate ?? 0, s, tx, ty, m: [s * cos, s * sin, -s * sin, s * cos, cx + cos * lx - sin * ly, cy + sin * lx + cos * ly], ...extra};

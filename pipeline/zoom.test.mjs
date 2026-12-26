@@ -1,0 +1,41 @@
+// node --test pipeline/*.test.mjs
+import assert from 'node:assert/strict';
+import {test} from 'node:test';
+import {faceInFrame, panesAt, zoomAt} from './timeline.js';
+
+const W = 1080, H = 1920;
+/** A face 0.3 wide whose middle is at x, with the small shake a tracker leaves. */
+const track = x => Array.from({length: 60}, (_, i) => [i / 10, x - .15 + (i % 2 ? .004 : -.004), .3, .3, .2, 0]);
+const story = (...zooms) => ({footage: {duration: 6}, zooms});
+const middle = (sb, tr, t) => { const f = faceInFrame(sb, tr, t); return f.x + f.w / 2; };
+const covers = (sb, tr, t) => { const {tx, ty, s} = panesAt(sb, tr, t).panes[0]; return tx <= 1e-6 && ty <= 1e-6 && tx + W * s >= W - 1e-6 && ty + H * s >= H - 1e-6; };
+
+test('a push-in brings a face a little off the middle to the middle', () => {
+  const sb = story({start: 1, end: 5, scale: 1.15, ramp: .5});
+  assert.ok(Math.abs(middle(sb, track(.54), 3) - .5) < .01);
+  assert.ok(Math.abs(middle(sb, track(.46), 3) - .5) < .01);
+});
+
+test('a face far to the side goes as near the middle as the footage reaches, on every frame', () => {
+  const sb = story({start: 1, end: 5, scale: 1.15, ramp: .5}), tr = track(.7);
+  assert.ok(middle(sb, tr, 3) < .67);
+  for (let t = 0; t < 6; t += 1 / 30) assert.ok(covers(sb, tr, t), `an edge of the footage shows at ${t}`);
+});
+
+test('the camera glides there and then holds still', () => {
+  const sb = story({start: 1, end: 5, scale: 1.15, ramp: .5}), tr = track(.6);
+  const left = t => panesAt(sb, tr, t).panes[0].tx;
+  for (let t = 1; t < 1.5; t += 1 / 30) assert.ok(left(t + 1 / 30) <= left(t) + 1e-6);
+  assert.ok(Math.abs(left(2) - left(2.1)) < 1e-6);
+});
+
+test('two zooms that overlap hand over without a jump', () => {
+  const sb = story({start: 1, end: 3, scale: 1.12, ramp: .4}, {start: 2.5, end: 5, scale: 1.2, ramp: .4}), tr = track(.4).map(s => [s[0], s[1] + s[0] * .03, ...s.slice(2)]);
+  for (let t = 2.4; t < 3.2; t += 1 / 30) assert.ok(Math.abs(panesAt(sb, tr, t + 1 / 30).panes[0].tx - panesAt(sb, tr, t).panes[0].tx) < 40);
+});
+
+test('in a window that already keeps the face at a place of its own, a zoom does not pull it away', () => {
+  const layouts = [{at: 0, to: 'top', ramp: 0}], tr = track(.6), zoom = {start: 1, end: 5, scale: 1.4, ramp: 0};
+  assert.equal(zoomAt(story(), tr, 2).scale, 1);
+  assert.ok(Math.abs(middle({...story(zoom), layouts}, tr, 3) - .5) < .01);
+});
