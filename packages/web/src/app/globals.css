@@ -1395,6 +1395,7 @@ button.ui-Card-root:hover {
 }
 
 .cs-vid small time {
+  white-space: nowrap;
   margin-left: auto;
   font-variant-numeric: tabular-nums;
 }
@@ -2679,6 +2680,21 @@ button.cs-edits-shot {
 @media (max-width: 48em) {
   .cs-project-head {
     gap: 12px 8px;
+  }
+  /* The review's three buttons do not fit beside the title on a phone: they take a row of their own. */
+  .cs-project-head[data-slim] .cs-project-actions {
+    display: contents;
+  }
+  .cs-project-head[data-slim] #cs-project-actions {
+    grid-row: 3;
+    grid-column: 1 / -1;
+  }
+  .cs-project-head[data-slim] #cs-project-actions .ui-Group-root {
+    flex-wrap: wrap !important;
+  }
+  .cs-project-head[data-slim] #cs-project-actions .ui-Button-root {
+    flex: 1 0 auto;
+    padding-inline: 10px;
   }
 }
 
