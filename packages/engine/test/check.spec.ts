@@ -229,6 +229,34 @@ describe('what the checker catches', () => {
     expect(problems.some((problem) => problem.includes('explain with a picture'))).toBe(true);
   });
 
+  it('holds a talking head to few moves, each with a reason, and no quota of pictures', () => {
+    const story = (over: object = {}) =>
+      ({
+        title: 'x', theme: 'modern', captions: 'ink-tab', plan: 'plan.json', footage: { file: 'footage.mp4', duration: 10, uncut: true },
+        overlays: [], zooms: [{ start: 4, end: 6, scale: 1.1 }], ...over,
+      }) as unknown as Storyboard;
+    const talk = { at: 0, said: 'hello', kind: 'talk' };
+    const plan = { beats: [talk, { ...talk, at: 4 }, { ...talk, at: 8 }, { ...talk, at: 9 }] };
+    // One zoom in ten seconds of plain talking is a complete edit.
+    expect(check(story(), { plan }).problems).toEqual([]);
+
+    const chart = { at: 5, said: 'it grew', idea: 'growth', visual: 'a line', kind: 'chart', piece: 'd3/line-chart' };
+    const drawn = story({ overlays: [{ piece: 'd3/line-chart', start: 5, end: 8 }] });
+    const unexplained = check(drawn, { plan: { beats: [talk, chart] } }).problems;
+    expect(unexplained).toHaveLength(2);
+    expect(unexplained[0]).toContain('needs "why"');
+    expect(unexplained[1]).toContain('sample words and figures');
+    const real = story({ overlays: [{ piece: 'd3/line-chart', start: 5, end: 8, props: { title: 'Views', unit: '', items: [{ label: 'May', value: 1 }, { label: 'June', value: 3 }], points: [1, 3], note: '', label: '', value: 3 } }] });
+    expect(check(real, { plan: { beats: [talk, { ...chart, why: 'the size of the change' }] } }).problems).toEqual([]);
+
+    const busy = story({ zooms: [0.5, 2, 3.5, 5, 6.5, 8].map((start) => ({ start, end: start + 1, scale: 1.1 })) });
+    expect(check(busy, { plan }).problems[0]).toContain('6 moves in 10 s of talking head');
+    // Hard punches hide jump cuts: they are not moves. And a video that exists keeps the rules it was made under.
+    expect(check({ ...busy, zooms: [...busy.zooms.map((z: object) => ({ ...z, ramp: 0 })), { start: 5, end: 6, scale: 1.1 }] } as Storyboard, { plan }).problems).toEqual([]);
+    expect(check(busy, { plan, made: true }).problems).toEqual([]);
+    expect(check(story({ zooms: [] }), { plan }).problems[0]).toContain('Nothing changes for 10.0 s');
+  });
+
   it('reports malformed input as a problem instead of throwing', () => {
     expect(check([] as unknown as Storyboard).problems).toHaveLength(1);
     expect(check({ title: 'x', theme: 'minimal', shots: 'no' }).problems.length).toBeGreaterThan(0);
