@@ -1,0 +1,133 @@
+# Security
+
+How PosteAhora Studio keeps one user's work away from everyone else, and keeps the code users' agents
+write away from the machine that runs it. Read this before you touch sign-in, API keys, OAuth, stored
+user secrets, file uploads, database access, the MCP server, the preview, the render worker, or any code
+a user's agent can write (pieces, shaders, caption styles, Python effects, storyboards). It describes the
+model, not every line; the code is the source of truth, and `docs/DEPLOYING.md` covers the operator's part.
+
+This is a public repository. Keep it that way: never commit a user's footage, voice, face or notes, and
+never write the details of an unfixed weakness here. Report a weakness only with proof — file, line, how
+it is abused, what the attacker gets — and keep that report out of the repository.
+
+## What we protect
+
+- **One user's work from another.** Projects, uploads, themes, notes, styles, music, secrets and jobs
+  belong to one account. Nobody reaches another account's data or acts in their name.
+- **The person's sign-off.** The final video is made only from a storyboard the person approved in the
+  web app. No agent, API key or OAuth client can approve on their behalf.
+- **The machine that renders.** A piece, shader, caption style or Python effect a user's agent writes is
+  code. It must not read the render machine's secrets, reach its network or another project's files, or
+  escape onto the host.
+- **Stored secrets.** A user's own API key (their ElevenLabs key) is sealed at rest; the service and the
+  worker hold database and storage credentials that must never reach a user, a log or the browser.
+- **The one-computer install.** When the whole thing runs on a person's own computer there is no sign-in,
+  so nothing on the wider web may reach it through their browser or act as them.
+
+## Who could attack, and from where
+
+- **A signed-in user** of a hosted install, trying to read or change another user's data, make the service
+  act beyond their plan, or get their own code run where it can do harm.
+- **A user's own agent**, which follows instructions. Those instructions can come from content the agent
+  reads — a storyboard, a note, a transcript, a captured web page, an imported file — so the agent can be
+  steered by text its user did not write.
+- **A web page the person visits**, trying to reach a one-computer install that is listening on their own
+  machine, or to read a hosted user's session.
+- **A storyboard or piece** that names an address or a file, trying to make the renderer fetch a private
+  address (a cloud metadata service, an internal host) or read a file outside the project.
+
+## Protections, and where they live
+
+**Sign-in and identity.** `packages/shared/src/token-verifier.ts` checks every access token (issuer,
+audience, signature); anonymous tokens are refused. `packages/api/src/plugins/auth.ts` turns a token or an
+API key into a user and marks how they arrived (a person's session, an OAuth client, or an API key).
+`packages/api/src/lib/route.ts` applies each route's `auth` before its handler runs.
+
+**Actions only a person may take are `auth: 'session'`** — approving, finishing and reopening a project,
+and every API-key and stored-secret route. An API key or an OAuth client calling one gets 403. There is no
+approve tool on the MCP server, and there must never be one: approval is the human's, given in the web app.
+
+**Every query is scoped to the owner.** The database client connects as a privileged role and bypasses
+row-level security (`packages/db/src/client.ts`), so each service scopes every read and write by `owner_id`
+or `user_id` by hand. A route that takes an owner has a test that a second user gets 404
+(`packages/api/test`). New tables ship with RLS on and no policies, so nothing reaches them through
+Supabase's public API — only the API, preview and worker do, over their own connection.
+
+**API keys** are random, shown once, and stored only as a hash (`packages/api/src/services/api-key.service.ts`).
+The `authorization` header is redacted in every log.
+
+**Limits on everything a user can create or send** (`packages/api/src/services/*`, the schema patterns in
+`packages/api-schema/src/modules/*`): a cap on projects, files, notes, themes, theme files, styles, music
+and waiting jobs, a 2 MB body, and a request-per-minute limit.
+
+**Uploads** go only to a small set of path shapes and media content types, validated by schema pattern, and
+are served by short-lived signed links (`packages/api-schema/src/modules/files.ts`,
+`packages/api/src/services/file.service.ts`). A path a storyboard names is a plain name — no `..`, no
+leading `/` — and every id that becomes a file name or a path is matched against `^[a-z0-9-]+$`.
+
+**Code users' agents write is gated and contained.**
+- `ALLOW_CUSTOM_CODE` turns pieces and shaders on or off; `ALLOW_THEME_PYTHON` turns Python effects,
+  transitions and caption styles on or off. Both are checked before such a file is accepted
+  (`packages/api/src/services/theme-file.service.ts`) and again by the worker.
+- JavaScript pieces and GLSL shaders are drawn in a headless Chrome, not in a service that holds a session,
+  on an origin of their own (the preview, below).
+- The worker spawns each pipeline step with an argument list, never a shell string, and with only a
+  whitelist of environment variables — never the database or storage credentials
+  (`packages/worker-render/src/run-command.ts`). A stuck step is killed with its whole process group.
+
+**The render machine's network is filtered.** Chrome is pointed at a filtering proxy that resolves each
+host itself and connects only to public addresses on ports 80 and 443
+(`packages/worker-render/src/egress-proxy.ts`, `chrome-wrapper.sh`); the pipeline's own page guard does the
+same for pages it drives (`pipeline/net-guard.mjs`). A storyboard URL submitted to the API is checked
+against `isPublicUrl` / `isPrivateAddress` (`packages/shared/src/public-url.ts`) before a job runs. The
+operator must also deny the worker any route to private addresses, because a host name can resolve
+differently the second time it is asked, and not every pipeline subprocess goes through the proxy.
+
+**Stored secrets** are sealed with AES-256-GCM (`packages/shared/src/secret-box.ts`); the key is opened only
+to run the owner's own paid-voice job. Pino redaction and the worker's env whitelist keep keys out of logs
+and out of pipeline subprocesses.
+
+**The preview runs on its own origin** (`packages/preview/src/server.ts`). It serves a project's storyboard
+and media only to a browser holding a short-lived, per-project cookie set from a link the API signs. Its
+pages carry a strict content-security policy (scripts from its own origin and a page's own inline scripts by
+hash, nothing a storyboard or link adds), `frame-ancestors` limited to the web app, `nosniff` and
+`no-referrer`. It is a separate origin on purpose: it runs theme and piece code, which must never share an
+origin with anything holding a session. The token is kept out of its logs.
+
+**The one-computer install** listens on `127.0.0.1`, answers only requests that name this computer
+(`packages/shared/src/local-host.ts`, the `localOnly` host check on the API and preview), and the MCP server
+additionally checks the request's `Origin`. The web app refuses to serve its scripts to any host name but
+this computer's (`packages/web/next.config.ts`), so a page elsewhere that points a name at `127.0.0.1`
+cannot be served them. The local token file is written owner-only. "Fix with Claude Code"
+(`packages/local/src/agent-run.ts`) runs with the person's token, no shell or file tools, a strict MCP
+config and a tool allowlist, under a time cap.
+
+## Accepted risks and assumptions
+
+- **On a person's own computer, their agent can run code on their machine by design.** It can save a Python
+  effect to a theme and render a job, and a storyboard it reads can carry instructions. This is the same
+  trust a person already gives an agent they run locally. It is not available to the limited "Fix with
+  Claude Code" run.
+- **Running code users' agents wrote is only as safe as where it runs.** On a hosted service, pieces and
+  shaders need `ALLOW_CUSTOM_CODE`, and Python effects need `ALLOW_THEME_PYTHON` *and* a container per job
+  with no route to private addresses and no shared secrets a subprocess can read. Turn Python on only when
+  that holds.
+- **The filtering proxy covers the browser, not every subprocess.** The operator's network policy is the
+  real boundary for anything the pipeline fetches outside the browser; deny private egress.
+- **The preview shares one origin across projects.** Isolation between projects rests on the per-project
+  cookie and the policy above, not on a separate origin per project.
+- **A host name can resolve differently the second time it is asked.** The address checks are a first line;
+  the network policy is the second.
+
+## When you change code in these areas
+
+- New table: RLS on, no policies; scope every query by owner; add the second-user-gets-404 test.
+- New endpoint: check the owner on the server; a human-only action is `auth: 'session'` and gets a test
+  that an API key and an OAuth client get 403.
+- New place that fetches a URL a user supplied: check it against `isPublicUrl`, and remember the subprocess
+  may not go through the proxy.
+- Never print, log or commit a secret or user data. Never send a pipeline or database error straight to a
+  client.
+- For a change here, run a security review with a fresh agent that did not write the code (see the
+  `security-audit` skill). Say in the pull request only that the review was done and its findings fixed;
+  the details of anything still open go to the maintainer privately, never into the repository.
