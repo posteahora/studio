@@ -14,7 +14,8 @@ the line away. Its slot holds the entrance plus time to read it twice, about 1.2
 `{"slug": "<theme>", "category": "captions"}`, those marked `backed`). `"emphasis"` only on the words you marked in step 2. Hide or move
 the captions (`captionTrack`) while a graphic says the same words: never the same line twice on screen.
 
-**Camera.** A push in is `{"start", "end", "scale": 1.08 to 1.18, "rampIn": 0.4}`; it ends on a jump cut or eases out.
+**Camera.** A push in is `{"start", "end", "scale": 1.08 to 1.18, "ramp": 0.5}`: half a second in and half a second back out. When it ends on a jump cut, use
+`"rampIn": 0.5, "rampOut": 0`. With only `rampIn` set, the way back takes 0.22 s and looks like a lurch.
 On a jump cut with no other change, a hard punch (`"rampIn": 0`) makes the cut look meant. The pipeline adds motion
 blur to eased zooms and layout moves by itself; do not add a blur effect for it.
 

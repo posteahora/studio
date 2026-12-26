@@ -6,7 +6,7 @@
     "captions/ink-bar@cobalt": {"status": "draft", "bench": {"theme": "cobalt", "add": {"captions": "ink-bar"}}},
     "captions/box-big@editorial": {"status": "draft", "bench": {"theme": "editorial", "add": {"captions": "box-big"}}},
 
-    "camera/push-in": {"status": "draft", "bench": {"theme": "minimal", "add": {"zooms": [{"start": 1.3, "end": 4, "scale": 1.15, "rampIn": 0.4}]}}},
+    "camera/push-in": {"status": "draft", "bench": {"theme": "minimal", "add": {"zooms": [{"start": 1.3, "end": 4, "scale": 1.15, "ramp": 0.5}]}}},
     "camera/punch": {"status": "draft", "bench": {"theme": "minimal", "add": {"zooms": [{"start": 1.3, "end": 4, "scale": 1.15, "rampIn": 0}]}}},
 
     "layouts/card": {"status": "draft", "bench": {"theme": "minimal", "add": {"layouts": [{"at": 1.3, "to": "card", "backdrop": "#111111"}, {"at": 4, "to": "full"}]}}},
