@@ -404,6 +404,33 @@ The check on save validates and lists them. A storyboard without `"sections"` st
 (`sectionsOf()` in the pipeline's `sections.js`) — one per shot, or for footage from the cuts in the picture (transitions, layout
 changes, full-screen cutaways), with long stretches split where a graphic arrives or a sentence ends.
 
+**Ideas: ready choices for a section.** Someone who knows nothing about editing can point at a picture sooner than fill an
+empty note. A footage storyboard with named `"sections"` may offer other ways a section could look; the storyboard page
+shows them under the scene, each drawn on the user's own video, and the user taps one:
+
+```json
+"ideas": [
+  {"section": "reels", "id": "big-number", "title": "Big number", "why": "You say a number. When it is big, it is easy to remember.",
+   "suggested": true, "colors": [{"name": "White", "hex": "#ffffff"}, {"name": "Black", "hex": "#111111"}],
+   "change": {"overlays": [{"piece": "overlays/stat", "start": 18.5, "end": 20.2, "props": {"value": "4", "label": "", "note": ""}}], "zooms": []}}
+]
+```
+
+- `change` holds the section's new `overlays`, `zooms`, `effects`, `layouts` or `captionTrack`, in the same form as the
+  storyboard's. A list it names replaces the section's entries of that list (`[]` takes them away); lists it leaves out
+  stay. Every entry begins inside the section. A layout ends with the section by itself.
+- `title` (up to 40 characters) and `why` (one sentence, up to 140) are read by the user: plain words, in their language.
+- At most 3 ideas a section and 120 in all, at most one `suggested` a section. `colors` (2 to 5, optional): colours its words can take, the one it
+  is drawn in first.
+- The id `before` is the way back: what the section had before the user's last choice. It does not count towards the 3.
+- The check judges each idea as the storyboard would be with it in place, move limit included (`before` only has to be
+  drawable). The video itself ignores `ideas`: a make uses what the storyboard's own lists say.
+
+Job kind `frames` with `"mode": "ideas"` draws them into `out/review/ideas/`: a picture and a short silent loop each
+(`<section>.<id>.jpg` and `.mp4`) and `ideas.json`, the list of what was drawn. An idea that has not changed is not drawn
+again. The page starts this job itself for a new version of the storyboard. A choice arrives as a review note with `idea`,
+the id of the one picked (`contentskills_list_notes`).
+
 **A re-make only redoes what changed.** Drawing each frame's graphics in headless Chrome is the slow part, and the
 picture of a frame depends only on what is on screen at that moment. So `make` keeps its work in
 the project's `.cache/`, which the service holds between jobs (it is not among the project's files, and the service
@@ -647,7 +674,7 @@ There is no local server and no port. The user works in the web app; the agent s
 |---|---|---|
 | Library | `/library` | Every piece of a theme; themes, UI kits, captions, effects and transitions, and the user's own themes. |
 | My videos | `/` | The list of projects, each with a preview, and filters (All, In progress, Finished, Archived). |
-| A project: Storyboard | `/projects/<name>` | The storyboard playing live, nothing rendered. Shot videos: pick and mark candidates (draft / usable / rejected, **use this one**). Footage videos: the clip with its graphics and captions over it. Notes per scene, and **Approve and make the video**. |
+| A project: Storyboard | `/projects/<name>` | The storyboard playing live, nothing rendered. Shot videos: pick and mark candidates (draft / usable / rejected, **use this one**). Footage videos: the clip with its graphics and captions over it, and under each scene the ways it could look, to choose by tapping one (see **Ideas**). Notes per scene, and **Approve and make the video**. |
 | A project: Review the video | `/projects/<name>` | The finished `out/cut.mp4` (or an earlier version) with a timeline of sections and lanes; select a range and leave a mark (change / cut / keep / question). See **The review page** above. |
 | A project: Details | `/projects/<name>` | What was made, "Your files" (the user's own upload buttons: a recording of them talking, pictures or clips, a voiceover), all notes, earlier storyboards. The ⋯ menu of the page has Rename, Make a copy, Archive and Delete this video. |
 | Brand and posts page | `/studio` | The user's brand workspace: the week, carousel styles, video styles. "Add files" uploads reference screenshots or reels, raw clips and an avatar or logo. |

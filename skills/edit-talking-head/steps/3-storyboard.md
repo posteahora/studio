@@ -35,6 +35,17 @@ in the theme's colours, and it is a move like any other. Sounds are placed by th
 **Sections.** Name the parts (`"sections"`: `id`, `title`, `start`, `end`, `job`), covering the clip with no gaps, so
 the user can leave a note on one and only that one is made again.
 
+**Ideas.** The user may know nothing about editing: they choose by tapping a picture, not by describing a move. So give
+the sections that could go another way 1 to 3 `"ideas"` (fields in `reference`, "Ideas: ready choices for a section").
+- Each is a real alternative with its own reason in the words, not the same graphic in another place. "Closer on you",
+  "Big number" and "Just you" differ; three sizes of a word do not.
+- `title` and `why` are plain words in the language the user speaks: what they will see and what it does for the viewer.
+  No names of pieces, effects or layouts.
+- Mark at most one as `suggested`, only where you would truly pick it over what is there. A moment that is right as it
+  is needs no ideas, and the page says so.
+- The rules above hold for each: off the face, inside the safe zone, every word said by the speaker.
+- `colors` only when the piece can take them (its props say which), the one it is drawn in first.
+
 Save with `contentskills_save_storyboard` (with the `plan`) and fix every problem it returns. When it asks for fewer
 moves, cut the weakest; do not reword the reasons.
 
