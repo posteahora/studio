@@ -1,0 +1,633 @@
+{
+ "id": "captions",
+ "title": "Captions",
+ "summary": "The Studio's own caption styles, for every theme: calm ones for a quiet picture, business ones for serious topics, clear ones that suit almost any talking video, loud ones for hooks, and ones with a character of their own.",
+ "usage": "In a storyboard: {\"captions\": \"clean\"}. A stretch can wear another one: \"captionTrack\": [{\"start\": 0, \"end\": 2.5, \"style\": \"key-large\"}]. Choose by the picture, then by the topic. Calm picture behind the captions: a Calm style. Bright or busy (a patterned top, a crowd): a style with its own box or outline; a Calm one still works, on a soft dark shade the player adds by itself. \"topics\" lists what each style suits: serious topics (finance, law, health, news) take Calm or Business, a loud or character style suits humour, games and lifestyle. One style for the body of the video and at most one louder one for the hook. Mark the word that matters with \"emphasis\"; without it the longest word of the phrase is the accent. \"latinOnly\": the font has no Cyrillic letters, so for Russian or another Cyrillic language take a style without that mark.",
+ "groups": [
+  "Calm",
+  "Business",
+  "Clear",
+  "Loud",
+  "Character"
+ ],
+ "items": [
+  {
+   "id": "clean",
+   "name": "Clean",
+   "group": "Calm",
+   "piece": "captions/clean",
+   "description": "Plain sentence-case text; words brighten as they are said. The default on a calm picture.",
+   "topics": [
+    "any"
+   ],
+   "font": "DM Sans",
+   "backed": true,
+   "shade": true,
+   "latinOnly": true
+  },
+  {
+   "id": "fine-line",
+   "name": "Fine line",
+   "group": "Calm",
+   "piece": "captions/fine-line",
+   "description": "Light text on the left with a thin line that travels under the spoken word.",
+   "topics": [
+    "business",
+    "finance",
+    "education",
+    "lifestyle"
+   ],
+   "font": "Hanken Grotesk",
+   "backed": true,
+   "shade": true,
+   "latinOnly": true
+  },
+  {
+   "id": "serif-line",
+   "name": "Serif with a line",
+   "group": "Calm",
+   "piece": "captions/serif-line",
+   "description": "The key word large in an italic serif, written on with a line under it; the rest small.",
+   "topics": [
+    "beauty",
+    "lifestyle",
+    "story",
+    "travel"
+   ],
+   "font": "Instrument Serif Italic",
+   "backed": true,
+   "shade": true,
+   "latinOnly": true
+  },
+  {
+   "id": "big-quiet",
+   "name": "Big and quiet",
+   "group": "Calm",
+   "piece": "captions/big-quiet",
+   "description": "Very large tight letters that rise out of their own baseline, two or three words at a time.",
+   "topics": [
+    "any"
+   ],
+   "font": "Inter Tight",
+   "backed": true,
+   "shade": true
+  },
+  {
+   "id": "into-focus",
+   "name": "Into focus",
+   "group": "Calm",
+   "piece": "captions/into-focus",
+   "description": "Each word comes out of a soft blur.",
+   "topics": [
+    "story",
+    "beauty",
+    "wellbeing"
+   ],
+   "font": "Manrope",
+   "backed": true,
+   "shade": true
+  },
+  {
+   "id": "magazine",
+   "name": "Magazine",
+   "group": "Calm",
+   "piece": "captions/magazine",
+   "description": "Thin high-contrast capitals whose spacing closes up as they appear.",
+   "topics": [
+    "beauty",
+    "fashion",
+    "luxury"
+   ],
+   "font": "Bodoni Moda",
+   "backed": true,
+   "shade": true,
+   "latinOnly": true
+  },
+  {
+   "id": "gains-weight",
+   "name": "Gains weight",
+   "group": "Calm",
+   "piece": "captions/gains-weight",
+   "description": "The phrase waits in hairline letters; the spoken word turns bold and relaxes again.",
+   "topics": [
+    "technology",
+    "education",
+    "business"
+   ],
+   "font": "Inter Tight",
+   "backed": true,
+   "shade": true
+  },
+  {
+   "id": "from-the-line",
+   "name": "From the line",
+   "group": "Calm",
+   "piece": "captions/from-the-line",
+   "description": "Words slide out from behind a thin upright line on the left.",
+   "topics": [
+    "business",
+    "education",
+    "story"
+   ],
+   "font": "Hanken Grotesk",
+   "backed": true,
+   "shade": true,
+   "latinOnly": true
+  },
+  {
+   "id": "business-bar",
+   "name": "Business bar",
+   "group": "Business",
+   "piece": "captions/business-bar",
+   "description": "White on a navy plate with a gold edge; figures and key words in gold.",
+   "topics": [
+    "finance",
+    "business",
+    "law",
+    "property"
+   ],
+   "font": "Archivo",
+   "backed": true,
+   "latinOnly": true
+  },
+  {
+   "id": "newspaper",
+   "name": "Newspaper",
+   "group": "Business",
+   "piece": "captions/newspaper",
+   "description": "A strip of newsprint with a serif headline; the key word in red italics.",
+   "topics": [
+    "news",
+    "finance",
+    "history",
+    "story"
+   ],
+   "font": "Newsreader",
+   "backed": true,
+   "latinOnly": true
+  },
+  {
+   "id": "film",
+   "name": "Film",
+   "group": "Business",
+   "piece": "captions/film",
+   "description": "Quiet film subtitles, up to two lines, over a soft dark band.",
+   "topics": [
+    "story",
+    "education",
+    "travel",
+    "interview"
+   ],
+   "font": "DM Sans",
+   "backed": true,
+   "latinOnly": true
+  },
+  {
+   "id": "console",
+   "name": "Console",
+   "group": "Business",
+   "piece": "captions/console",
+   "description": "A dark console with a green prompt; letters are typed as they are said.",
+   "topics": [
+    "technology"
+   ],
+   "font": "JetBrains Mono",
+   "backed": true
+  },
+  {
+   "id": "news-title",
+   "name": "News title",
+   "group": "Business",
+   "piece": "captions/news-title",
+   "description": "One line of condensed capitals on white with a red edge; the strip slides open.",
+   "topics": [
+    "news",
+    "sport",
+    "business"
+   ],
+   "font": "Barlow Condensed",
+   "backed": true,
+   "latinOnly": true
+  },
+  {
+   "id": "cells",
+   "name": "Cells",
+   "group": "Business",
+   "piece": "captions/cells",
+   "description": "Every word in its own cell of a table; the spoken cell lights up.",
+   "topics": [
+    "technology",
+    "education",
+    "finance"
+   ],
+   "font": "Space Grotesk",
+   "backed": true,
+   "latinOnly": true
+  },
+  {
+   "id": "text-select",
+   "name": "Text select",
+   "group": "Business",
+   "piece": "captions/text-select",
+   "description": "A white card whose words are selected in blue by a moving text cursor.",
+   "topics": [
+    "technology",
+    "education",
+    "business"
+   ],
+   "font": "DM Sans",
+   "backed": true,
+   "latinOnly": true
+  },
+  {
+   "id": "speech-bar",
+   "name": "Speech bar",
+   "group": "Business",
+   "piece": "captions/speech-bar",
+   "description": "The whole phrase on a dark card with a yellow bar that fills as it is said.",
+   "topics": [
+    "education",
+    "interview",
+    "business"
+   ],
+   "font": "Archivo",
+   "backed": true,
+   "latinOnly": true
+  },
+  {
+   "id": "card-marker",
+   "name": "Card and marker",
+   "group": "Clear",
+   "piece": "captions/card-marker",
+   "description": "A white card with a red marker that jumps to the spoken word. The default on a bright or busy picture.",
+   "topics": [
+    "any"
+   ],
+   "font": "Montserrat",
+   "backed": true
+  },
+  {
+   "id": "fill-along",
+   "name": "Fill along",
+   "group": "Clear",
+   "piece": "captions/fill-along",
+   "description": "A dark pill; the letters fill with green in time with the voice.",
+   "topics": [
+    "any"
+   ],
+   "font": "Outfit",
+   "backed": true,
+   "latinOnly": true
+  },
+  {
+   "id": "two-ribbons",
+   "name": "Two ribbons",
+   "group": "Clear",
+   "piece": "captions/two-ribbons",
+   "description": "Two ribbons unroll with the words: the small one dark, the key word large on lime.",
+   "topics": [
+    "marketing",
+    "education",
+    "sport"
+   ],
+   "font": "Archivo Black",
+   "backed": true,
+   "latinOnly": true
+  },
+  {
+   "id": "bubble",
+   "name": "Bubble",
+   "group": "Clear",
+   "piece": "captions/bubble",
+   "description": "A blue message bubble that grows from its corner.",
+   "topics": [
+    "lifestyle",
+    "relationships",
+    "humour"
+   ],
+   "font": "Outfit",
+   "backed": true,
+   "latinOnly": true
+  },
+  {
+   "id": "text-marker",
+   "name": "Text marker",
+   "group": "Clear",
+   "piece": "captions/text-marker",
+   "description": "Dark words, each brushed over with a yellow text marker.",
+   "topics": [
+    "education",
+    "lifestyle",
+    "marketing"
+   ],
+   "font": "Space Grotesk",
+   "backed": true,
+   "latinOnly": true
+  },
+  {
+   "id": "capsules",
+   "name": "Capsules",
+   "group": "Clear",
+   "piece": "captions/capsules",
+   "description": "One row of dark capsules; the spoken one turns white.",
+   "topics": [
+    "lifestyle",
+    "technology",
+    "marketing"
+   ],
+   "font": "Outfit",
+   "backed": true,
+   "latinOnly": true
+  },
+  {
+   "id": "wave-under",
+   "name": "Wave under",
+   "group": "Clear",
+   "piece": "captions/wave-under",
+   "description": "Heavy outlined text with a hand-drawn wave under the key word.",
+   "topics": [
+    "lifestyle",
+    "education",
+    "humour"
+   ],
+   "font": "Montserrat",
+   "backed": true
+  },
+  {
+   "id": "circled",
+   "name": "Circled",
+   "group": "Clear",
+   "piece": "captions/circled",
+   "description": "Outlined text; a yellow pen loop is drawn round the key word.",
+   "topics": [
+    "education",
+    "marketing"
+   ],
+   "font": "DM Sans",
+   "backed": true,
+   "latinOnly": true
+  },
+  {
+   "id": "outline",
+   "name": "Outline",
+   "group": "Loud",
+   "piece": "captions/outline",
+   "description": "Heavy white capitals with a dark outline; the spoken word turns yellow.",
+   "topics": [
+    "any"
+   ],
+   "font": "Montserrat",
+   "backed": true
+  },
+  {
+   "id": "key-large",
+   "name": "Key word large",
+   "group": "Loud",
+   "piece": "captions/key-large",
+   "description": "The key word in tall yellow capitals on its own row, the rest small beside it.",
+   "topics": [
+    "any"
+   ],
+   "font": "Anton",
+   "backed": true,
+   "latinOnly": true
+  },
+  {
+   "id": "slab",
+   "name": "Slab",
+   "group": "Loud",
+   "piece": "captions/slab",
+   "description": "One word at a time in heavy letters on an indigo slab.",
+   "topics": [
+    "marketing",
+    "technology",
+    "sport"
+   ],
+   "font": "Archivo Black",
+   "backed": true,
+   "latinOnly": true
+  },
+  {
+   "id": "speed",
+   "name": "Speed",
+   "group": "Loud",
+   "piece": "captions/speed",
+   "description": "Slanted condensed capitals on black with a red edge; words shoot in from the side.",
+   "topics": [
+    "sport",
+    "cars",
+    "news"
+   ],
+   "font": "League Gothic",
+   "backed": true,
+   "latinOnly": true
+  },
+  {
+   "id": "block-letters",
+   "name": "Block letters",
+   "group": "Loud",
+   "piece": "captions/block-letters",
+   "description": "Round letters that rise on a thick coloured side, like toy blocks.",
+   "topics": [
+    "humour",
+    "children",
+    "games"
+   ],
+   "font": "Titan One",
+   "backed": true,
+   "latinOnly": true
+  },
+  {
+   "id": "burst",
+   "name": "Burst",
+   "group": "Loud",
+   "piece": "captions/burst",
+   "description": "One word on a red comic burst. For a hook or a punch line, not a whole video.",
+   "topics": [
+    "humour",
+    "games",
+    "marketing"
+   ],
+   "font": "Bangers",
+   "backed": true,
+   "latinOnly": true
+  },
+  {
+   "id": "split-cut",
+   "name": "Split cut",
+   "group": "Loud",
+   "piece": "captions/split-cut",
+   "description": "One word cut in two: the halves, white and red, slide together.",
+   "topics": [
+    "sport",
+    "news",
+    "marketing"
+   ],
+   "font": "Anton",
+   "backed": true,
+   "latinOnly": true
+  },
+  {
+   "id": "rubber-stamp",
+   "name": "Rubber stamp",
+   "group": "Loud",
+   "piece": "captions/rubber-stamp",
+   "description": "Red stencil letters stamped on paper at an angle.",
+   "topics": [
+    "business",
+    "news",
+    "history",
+    "humour"
+   ],
+   "font": "Stardos Stencil",
+   "backed": true,
+   "latinOnly": true
+  },
+  {
+   "id": "stickers",
+   "name": "Stickers",
+   "group": "Character",
+   "piece": "captions/stickers",
+   "description": "Up to three words on coloured stickers, always in one row.",
+   "topics": [
+    "humour",
+    "lifestyle",
+    "children"
+   ],
+   "font": "Lilita One",
+   "backed": true,
+   "latinOnly": true
+  },
+  {
+   "id": "marker-paper",
+   "name": "Marker on paper",
+   "group": "Character",
+   "piece": "captions/marker-paper",
+   "description": "Written with a marker on a torn piece of paper; the key word in red.",
+   "topics": [
+    "lifestyle",
+    "education",
+    "story"
+   ],
+   "font": "Permanent Marker",
+   "backed": true,
+   "latinOnly": true
+  },
+  {
+   "id": "neon",
+   "name": "Neon",
+   "group": "Character",
+   "piece": "captions/neon",
+   "description": "Neon tubes that flicker on word by word over a dark glow.",
+   "topics": [
+    "nightlife",
+    "music",
+    "games"
+   ],
+   "font": "Outfit",
+   "backed": true,
+   "latinOnly": true
+  },
+  {
+   "id": "cutouts",
+   "name": "Cut-outs",
+   "group": "Character",
+   "piece": "captions/cutouts",
+   "description": "Letters cut from magazines, each on its own scrap.",
+   "topics": [
+    "humour",
+    "story",
+    "mystery"
+   ],
+   "font": "Anton",
+   "backed": true,
+   "latinOnly": true
+  },
+  {
+   "id": "label-tape",
+   "name": "Label tape",
+   "group": "Character",
+   "piece": "captions/label-tape",
+   "description": "Embossed green label tape that feeds out as you speak.",
+   "topics": [
+    "lifestyle",
+    "diy",
+    "education"
+   ],
+   "font": "Share Tech Mono",
+   "backed": true,
+   "latinOnly": true
+  },
+  {
+   "id": "game-dialogue",
+   "name": "Game: dialogue",
+   "group": "Character",
+   "piece": "captions/game-dialogue",
+   "description": "The dialogue box of an old console game: stepped pixel frame, typed letters, a blinking arrow.",
+   "topics": [
+    "games",
+    "humour",
+    "story"
+   ],
+   "font": "Press Start 2P",
+   "backed": true
+  },
+  {
+   "id": "game-blocks",
+   "name": "Game: blocks",
+   "group": "Character",
+   "piece": "captions/game-blocks",
+   "description": "Every word is a block; it jumps when said and a coin flies out.",
+   "topics": [
+    "games",
+    "humour",
+    "marketing"
+   ],
+   "font": "Press Start 2P",
+   "backed": true
+  },
+  {
+   "id": "game-level",
+   "name": "Game: level",
+   "group": "Character",
+   "piece": "captions/game-level",
+   "description": "Pixel letters over a level bar that fills with the phrase.",
+   "topics": [
+    "games",
+    "sport",
+    "education"
+   ],
+   "font": "Press Start 2P",
+   "backed": true
+  },
+  {
+   "id": "blackboard",
+   "name": "Blackboard",
+   "group": "Character",
+   "piece": "captions/blackboard",
+   "description": "Chalk on a small framed blackboard; the key word in yellow chalk.",
+   "topics": [
+    "education",
+    "children",
+    "story"
+   ],
+   "font": "Cabin Sketch",
+   "backed": true,
+   "latinOnly": true
+  },
+  {
+   "id": "iridescent",
+   "name": "Iridescent",
+   "group": "Character",
+   "piece": "captions/iridescent",
+   "description": "Wide heavy letters filled with a colour gradient that keeps flowing.",
+   "topics": [
+    "music",
+    "beauty",
+    "games"
+   ],
+   "font": "Unbounded",
+   "backed": true
+  }
+ ]
+}

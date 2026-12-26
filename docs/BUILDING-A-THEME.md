@@ -104,7 +104,7 @@ ships, so that is what a custom theme starts with.
 | `transitions/` | the theme's own transitions plus a selection from the shared shader transitions that suits the theme | 8 | Add your own shader transitions (pixel GLSL) |
 | `transitions/theme_transitions.py` | `PALETTE` (the theme's backdrop, edge and glow colours for the shared transitions, plus its own colour names), and `PIXEL = {name: fragment GLSL}` / `VERTEX = {name: mesh spec}` for transitions only this theme has, written with the shared engine's helpers. Deterministic: hashes of cell ids and `seed` only | 6 own | Your shaders join `PIXEL`. `PALETTE` and `VERTEX` are the parent's |
 | `fonts/` | `files/*.ttf` with licence texts, `catalog.json`. Open licences only | 10 | Add your own font files |
-| `captions/` | caption styles | 5 | The parent's, until you save your own `captions/styles.js` (`contentskills_save_theme_kit`, kind `"captions"`) |
+| `captions/` | caption styles in the theme's own look | optional | The 42 shared styles work in every theme. Save your own `captions/styles.js` (`contentskills_save_theme_kit`, kind `"captions"`) to add styles that only fit this theme |
 | `d3/` | diagrams on 1000×1000 cards; support `clear: true` | 10 | Add your own pieces |
 | `three/` | 3D scenes | 6 | Add your own pieces |
 | `lottie/` | Lottie animations | 10 | Add your own (`contentskills_save_lottie`) |
@@ -245,8 +245,10 @@ JavaScript module, up to 300 KB. Saving again replaces it; until one is saved th
   (see the top of this file): safest on a theme whose pieces are mostly yours. It lands at `kit.js`,
   also on `futuristic`, whose own pieces draw with `hud.js`.
 - `kind: "captions"` is `captions/styles.js`. It must `export const styles = [{id, name, font,
-  description, css, …}]`. A storyboard picks a style by its id: `"captions": "<id>"`. It replaces the
-  parent's list as a whole, so keep the entries the user's storyboards name: `import {styles as parent}
+  description, css, …}]`. A storyboard picks a style by its id: `"captions": "<id>"`. It takes the place of
+  the parent's list, never of the shared set (`library/_shared/captions/`), which stays available beside it; a style of yours
+  with a shared id wins over the shared one. The styles
+  a parent once listed are kept for the storyboards that name them: `import {styles as parent}
   from "/library/themes/<parent>/captions/styles.js"` and `[...parent, {…}]` keeps them all. The ids are
   read from the text when the file is saved (it is not run for that), so write each as plain text: in
   the style, or as what a helper is called with (`boxed("my-box", …)`). What the text does not settle
@@ -260,7 +262,7 @@ JavaScript module, up to 300 KB. Saving again replaces it; until one is saved th
   "captions"}` lists them. Unlike the kit, this file is also read on the machine that makes the
   video (to learn which phrase is on screen), not only in the browser: it is taken when PosteAhora Studio
   runs on the user's own computer, and a shared service refuses it with the reason, as it does the
-  theme's Python. There, use one of the parent's caption styles.
+  theme's Python. There, use one of the shared caption styles.
 - Then draw a scene that uses it (`stills` or `frames`) and look.
 
 ### Lottie animations

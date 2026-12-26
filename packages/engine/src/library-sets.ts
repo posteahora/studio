@@ -25,6 +25,7 @@ export function librarySetsOf(theme: Collection, shared: Collection): LibrarySet
     if (category === 'effects' && !['Time', 'On footage'].includes(item.group ?? '')) sets.effects.add(item.id);
     if (category === 'transitions') sets.transitions.add(item.id);
   }
+  for (const id of ids(shared, 'captions')) sets.captions.add(id);
   for (const category of ['signature', 'overlay-fx', 'element-fx', 'edit-fx']) {
     for (const id of ids(shared, category)) sets.effects.add(id);
   }
@@ -69,13 +70,16 @@ export function samplePropsByPiece(theme: Collection, shared: Collection): Map<s
   return byPiece;
 }
 
-/** Caption styles of a theme, and whether each has its own box or outline. */
-export const captionStylesOf = (theme: Collection) =>
-  everyItem(theme, 'captions').map(({ item }) => ({ id: item.id, backed: item.extra?.backed === true || item.extra?.inkOnLight === true }));
+/** The caption styles a storyboard in this theme can name, its own before the shared ones, and whether each reads over a bright or busy picture. */
+export function captionStylesOf(theme: Collection, shared: Collection): { id: string; backed: boolean }[] {
+  const own = everyItem(theme, 'captions');
+  const rest = everyItem(shared, 'captions').filter(({ item }) => !own.some((mine) => mine.item.id === item.id));
+  return [...own, ...rest].map(({ item }) => ({ id: item.id, backed: item.extra?.backed === true || item.extra?.inkOnLight === true }));
+}
 
 /** Whether an entry of a storyboard's "overlays", "effects" or "captionTrack" names an item that is only among the retired ones: off the menu for a new choice. */
 export function isHidden(list: string, entry: { piece?: string; name?: string; style?: string }, theme: Collection, shared: Collection): boolean {
-  const shares: Record<string, string[]> = { overlays: ['overlays'], effects: ['signature', 'overlay-fx', 'element-fx', 'edit-fx'], captionTrack: [] };
+  const shares: Record<string, string[]> = { overlays: ['overlays'], effects: ['signature', 'overlay-fx', 'element-fx', 'edit-fx'], captionTrack: ['captions'] };
   const from = shares[list];
   const used = { overlays: entry.piece, effects: entry.name, captionTrack: entry.style }[list];
   if (!from || !used) return false;

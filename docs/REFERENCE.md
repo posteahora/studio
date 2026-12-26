@@ -24,7 +24,7 @@ Write more candidates than you need; the rough draft is where the usable ones ge
 ```json
 {
   "title": "Five ways creators earn",
-  "captions": "box-highlight",
+  "captions": "card-marker",
   "voice": {"provider": "kokoro", "voice": "af_maple", "speed": 1.0},
   "shots": [
     {"id": "hook", "title": "One way to get paid?", "narration": "Most creators only know one way to get paid.",
@@ -335,7 +335,13 @@ Each entry holds until the next one:
 `{"piece": "text/keyword-slam", "theme": "neon-coast", …}` — and is then checked against, and loaded from, that theme.
 Everything else stays in the storyboard's theme. Use it sparingly and on purpose (see the `video-rules` playbook).
 
-**Captions that change along the way.** `"captionTrack": [{"start": 7.8, "end": 11.6, "style": "kinetic-ink"}]` switches
+**Caption styles.** The same shared set works in every theme (`library/_shared/captions/`, 42 styles in five groups:
+Calm, Business, Clear, Loud, Character); how to choose is in the `video-rules` playbook, "Choosing captions". A custom theme
+may add its own, and its own style wins over a shared one with the same id. The Calm styles draw a soft dark shade behind
+themselves when the picture there is bright or busy. The styles that used to belong to each theme still work in the storyboards
+that name them, but they are no longer listed.
+
+**Captions that change along the way.** `"captionTrack": [{"start": 7.8, "end": 11.6, "style": "key-large"}]` switches
 the caption style for a while (dark captions while the backdrop is light, say); an entry may also carry `"theme"`,
 `"dy"` (move the captions by this many pixels, eased), `"tone"` (the words spoken in it take that tone, e.g. `"light"` for dark
 ink over a light backdrop; only styles that know tones act on it, today the minimal theme's) or `"hide": true`. `"emphasis": {"9": 2, "14": 1}` marks words by
@@ -735,23 +741,23 @@ names its theme (`"theme": "neon-coast"`).
 
 What each theme contains (overlays live in `panels/` in neon-coast, `scenes/` in minimal, `hud/` in futuristic, `overlays/` elsewhere; the Library page calls them all Overlays). The 11 Effects (set pieces) are shared by every theme and not counted here. `contentskills_list_themes` gives the live counts per category:
 
-| Theme | Overlays | Text animations | Filters | Transitions | Fonts | Captions | D3 | Three.js | Lottie | Total |
-| --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
-| `modern` | 15 | 19 | 24 | 11 | 12 | 6 | 10 | 6 | 12 | 115 |
-| `neon-coast` | 14 | 19 | 29 | 11 | 23 | 6 | 12 | 8 | 13 | 135 |
-| `minimal` | 18 | – | – | 4 | 4 | 1 | – | – | – | 27 |
-| `editorial` | 32 | 19 | 26 | 14 | 17 | 7 | 18 | 6 | 13 | 152 |
-| `glass` | 33 | 19 | 34 | 18 | 12 | 12 | 16 | 7 | 12 | 163 |
-| `fashion` | 33 | 19 | 34 | 18 | 12 | 11 | 16 | 7 | 12 | 162 |
-| `futuristic` | 23 | 19 | 34 | 20 | 40 | 4 | 28 | 22 | 35 | 225 |
-| `comic` | 16 | 19 | 26 | 15 | 13 | 6 | 12 | 8 | 13 | 128 |
-| `lifestyle` | 19 | 19 | 28 | 12 | 13 | 7 | 12 | 7 | 14 | 131 |
-| `historical` | 15 | 19 | 31 | 13 | 17 | 6 | 12 | 7 | 12 | 132 |
-| `grunge` | 14 | 19 | 30 | 14 | 16 | 6 | 12 | 7 | 16 | 134 |
-| `horror` | 16 | 19 | 27 | 15 | 16 | 7 | 12 | 7 | 15 | 134 |
-| `lines-of-light` | 14 | 19 | 27 | 12 | 15 | 6 | 12 | 7 | 12 | 124 |
-| `psychedelic` | 33 | 19 | 34 | 18 | 14 | 11 | 16 | 7 | 12 | 164 |
-| `chalkboard` | 35 | 19 | 37 | 20 | 11 | 5 | 16 | 7 | 12 | 162 |
+| Theme | Overlays | Text animations | Filters | Transitions | Fonts | D3 | Three.js | Lottie | Total |
+| --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| `modern` | 15 | 19 | 24 | 11 | 12 | 10 | 6 | 12 | 109 |
+| `neon-coast` | 14 | 19 | 29 | 11 | 23 | 12 | 8 | 13 | 129 |
+| `minimal` | 18 | – | – | 4 | 4 | – | – | – | 26 |
+| `editorial` | 32 | 19 | 26 | 14 | 17 | 18 | 6 | 13 | 145 |
+| `glass` | 33 | 19 | 34 | 18 | 12 | 16 | 7 | 12 | 151 |
+| `fashion` | 33 | 19 | 34 | 18 | 12 | 16 | 7 | 12 | 151 |
+| `futuristic` | 23 | 19 | 34 | 20 | 40 | 28 | 22 | 35 | 221 |
+| `comic` | 16 | 19 | 26 | 15 | 13 | 12 | 8 | 13 | 122 |
+| `lifestyle` | 19 | 19 | 28 | 12 | 13 | 12 | 7 | 14 | 124 |
+| `historical` | 15 | 19 | 31 | 13 | 17 | 12 | 7 | 12 | 126 |
+| `grunge` | 14 | 19 | 30 | 14 | 16 | 12 | 7 | 16 | 128 |
+| `horror` | 16 | 19 | 27 | 15 | 16 | 12 | 7 | 15 | 127 |
+| `lines-of-light` | 14 | 19 | 27 | 12 | 15 | 12 | 7 | 12 | 118 |
+| `psychedelic` | 33 | 19 | 34 | 18 | 14 | 16 | 7 | 12 | 153 |
+| `chalkboard` | 35 | 19 | 37 | 20 | 11 | 16 | 7 | 12 | 157 |
 
 - **Text animations** (category `text`) are the same 19 pieces in every theme that has them (11 full-frame title cards, 8
   footage overlays), drawn in that theme's style, so a storyboard can switch themes and keep its text.

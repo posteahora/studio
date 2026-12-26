@@ -148,7 +148,7 @@ Then make it its own. `docs/BUILDING-A-THEME.md` is the guide; the short version
 | `kit.js` | The colours, type and drawing helpers its pieces import; reads `theme.json` |
 | `RULES.md` | How to use the theme well: what an agent reads before writing a storyboard in it |
 | `<category>/pieces/<id>.js` + `catalog.json` | Its pieces (`overlays`, `text`, `d3`, `three`, `scenes` …), each listed in its category's catalog |
-| `captions/styles.js` | Its caption styles |
+| `captions/styles.js` | Caption styles only this theme has. Every theme also gets the shared set in `library/_shared/captions/`, so add one here only when it belongs to the theme's world |
 | `effects/theme_effects.py` + `catalog.json` | Effects only this theme has: `EFFECTS = {name: fn(img, progress, amount, frame, seed) -> img}` |
 | `transitions/theme_transitions.py` + `catalog.json` | `PALETTE` for the shared transitions, and its own `PIXEL` (GLSL) and `VERTEX` (mesh) transitions |
 | `fonts/`, `lottie/`, `art/` | Font files with their licences, animations, painted art |

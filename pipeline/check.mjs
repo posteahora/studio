@@ -18,7 +18,9 @@ import {checkIdeas, checkSections, editMoves, mostMoves, ROOM, sectionsOf, secs}
 
 export const root = fileURLToPath(new URL('..', import.meta.url));
 
-/** Every catalog a theme can use: its own folders, then the shared pieces every theme wears (library/_shared/common). */
+/** The caption styles every theme can use. */
+const SHARED_CAPTIONS = join(root, 'library/_shared/captions/catalog.json');
+/** Every catalog a theme can use: its own folders, then the shared pieces every theme wears (library/_shared/common) and the shared captions. */
 function catalogFiles(theme) {
   const out = [];
   for (const dir of [join(root, 'library', themePath(theme)), join(root, 'library', COMMON)]) {
@@ -27,6 +29,7 @@ function catalogFiles(theme) {
       if (existsSync(file)) out.push({category, file});
     }
   }
+  out.push({category: 'captions', file: SHARED_CAPTIONS});
   return out;
 }
 
@@ -253,12 +256,13 @@ function cutProblems(project, storyboard) {
 
 /** Captions that will not be readable: plain light letters over a bright picture (a white top, a pale wall) or a busy one (a patterned top). `npm run footage`
  * measures the picture where captions sit (faces.json `captionBand`, pipeline/caption-band.mjs: how much of the clip is too bright
- * for white letters, or too busy for plain ones); a style with its own box or outline (`"backed": true` in the theme's captions catalog) is always fine. Caught
+ * for white letters, or too busy for plain ones); a style with its own box or outline (`"backed": true` in the captions catalog) is always fine, and so is a shared style of plain letters, which gets a shade there. Caught
  * here so the storyboard the user approves is the video they get, instead of failing the quality check after the make. */
 function captionProblems(project, storyboard) {
   const band = storyboard.footage && readProjectJson(project, 'faces.json')?.captionBand;
   if (!needsBacking(band)) return [];
-  let styles = []; try { styles = JSON.parse(readFileSync(join(root, 'library', themePath(storyboard.theme ?? DEFAULT_THEME), 'captions/catalog.json'), 'utf8')).items; } catch { return []; }
+  const read = file => existsSync(file) ? JSON.parse(readFileSync(file, 'utf8')).items : [];
+  const own = read(join(root, 'library', themePath(storyboard.theme ?? DEFAULT_THEME), 'captions/catalog.json')), styles = [...own, ...read(SHARED_CAPTIONS).filter(s => !own.some(o => o.id === s.id))];
   const used = [storyboard.captions, ...objectsOf(storyboard.captionTrack).filter(c => !c.theme).map(c => c.style)].filter(Boolean);
   // inkOnLight: a style that draws dark ink over a bright picture by itself (it reads the picture's tone) is fine too.
   const ok = i => i.backed || i.inkOnLight;

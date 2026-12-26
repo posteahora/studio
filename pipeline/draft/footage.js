@@ -2,10 +2,10 @@
 // Preview plays the real video underneath; in render mode the video is left out and the page
 // is transparent, so the combiner can lay the graphics over the footage itself.
 import {loadPiece, loadTheme, loadThemeFonts} from '/library/_shared/loader.js';
-import {themePath} from '/library/_shared/themes.js';
-import {mountCaptions, back} from '/library/_shared/captions.js';
+import {mountCaptions, contentRect, back} from '/library/_shared/captions.js';
+import {findCaptionStyle, loadCaptionFonts} from '/library/_shared/captions/find.js';
 import {resolveStyle, captionStyle, loadStyleFonts} from '/library/_shared/style.js';
-import {faceKeep, readOccupancy, placeCaption, fitCaption, captionCost, overlap, area, safeZone} from '/library/_shared/placement.js';
+import {faceKeep, readOccupancy, placeCaption, fitCaption, captionCost, overlap, area, safeZone, needsBacking} from '/library/_shared/placement.js';
 import {measureCaption, measureTexts} from '/library/_shared/inspect.js';
 import {buildFootageTimeline, zoomAt, panesAt, faceInFrame, faceSeen, projectStats, DEFAULT_THEME, VISUAL_REGION} from '/pipeline/timeline.js';
 
@@ -131,9 +131,9 @@ export async function run({project, storyboard, renderMode, embed = false, capti
     const one = style?.captions && styleId !== storyboard.captions && /word/.test(styleId), mine = style?.captions && from === themeName && !plain;
     const tag = (one ? 'profile-word' : 'profile') + (size !== 1 || words ? `-${String(size).replace('.', '_')}-${words}` : '');
     const own = mine ? captionStyle({...style.captions, ...(one ? {words: 1} : {}), ...(words ? {words} : {}), ...(size !== 1 ? {size: (style.captions.size ?? 5.4) * size} : {})}, tag) : null;
-    const capStyle = own ?? (await import(`/library/${themePath(from)}/captions/styles.js`)).styles.find(s => s.id === styleId);
+    const capStyle = own ?? await findCaptionStyle(from, styleId);
     let set = {seek() {}, host: null};
-    if (capStyle) { await loadThemeFonts(from); await document.fonts.load(`20px "${capStyle.font}"`); const host = fill(el('div')); layer.append(host); set = {...mountCaptions(host, capStyle, timeline.words), host, key}; }
+    if (capStyle) { await loadThemeFonts(from); await loadCaptionFonts(capStyle); const host = fill(el('div')); layer.append(host); set = {...mountCaptions(host, capStyle, timeline.words, {busy: needsBacking(faces?.captionBand)}), host, key}; }
     captionSets.set(key, set); return set;
   };
   // captionsOff: the caller draws the captions itself (lean-make's subtitle burn-in), so the page
@@ -149,7 +149,7 @@ export async function run({project, storyboard, renderMode, embed = false, capti
   const cutawayOn = t => views.some(({overlay}) => overlay.cutaway && overlay.behind !== 'person' && t >= overlay.start && t < overlay.end);      // behind the person, the face is still in view
   const faceBox = t => track && !cutawayOn(t) ? faceKeep(locate(t), width, height) : null;
   const toFrame = b => { const f = frame.getBoundingClientRect(), k = width / f.width; return [(b.left - f.left) * k, (b.top - f.top) * k, (b.right - f.left) * k, (b.bottom - f.top) * k]; };
-  const textRect = node => { const r = document.createRange(); r.selectNodeContents(node); const b = r.getBoundingClientRect(); return b.width > 0 && b.height > 0 ? toFrame(b) : null; };
+  const textRect = node => { const b = contentRect(node); return b.width > 0 && b.height > 0 ? toFrame(b) : null; };
   // Stateless, so any frame drawn on its own (parallel browsers, the frame cache) matches: the phrase's spot is found by
   // replaying it frame by frame from its start — first spot, then a jump whenever that spot stops being clear.
   function spotAt(phrase, rect, t) {
@@ -170,13 +170,25 @@ export async function run({project, storyboard, renderMode, embed = false, capti
     }
     return spot ?? placeCaption(rect, ctxAt(t));
   }
+  // One spot that is clear from the first frame of the phrase to its last, so the caption stands still while the head moves;
+  // null when there is none (a graphic lands halfway through), and the caption then has to jump.
+  const still = new Map();
+  function wholePhraseAt(phrase, rect) {
+    if (!still.has(phrase)) {
+      const times = [], gap = Math.max(.1, (phrase.end - phrase.start) / 60); for (let u = phrase.start; u < phrase.end; u += gap) times.push(u); times.push(Math.max(phrase.start, phrase.end - step));
+      const faces = times.map(faceBox).filter(Boolean), face = faces.length ? [0, 1, 2, 3].map(i => Math[i < 2 ? 'min' : 'max'](...faces.map(f => f[i]))) : null;
+      const spot = placeCaption(rect, {face, W: width, H: height, zone, covered: r => Math.max(...times.map(u => occupancy.covered(u, r)))});
+      still.set(phrase, spot.cost <= .01 ? spot : null);
+    }
+    return still.get(phrase);
+  }
   // `shift`: how far a captionTrack "dy" moves the whole caption layer now. Then, and with "captionPlacement": "fixed", the
   // caption keeps its own spot, only fitted into the safe zone where it runs out of it.
   function placeCaptions(set, t, shift) {
     set.host.style.transform = '';
-    const phrase = set.phraseAt?.(t), rect = phrase ? textRect(set.box) : null;
+    const phrase = set.phraseAt?.(t), room = phrase ? set.room(width) : null, rect = room ? [room[0], room[1] + shift, room[2], room[3] + shift] : phrase ? textRect(set.box) : null;
     if (!rect) return;
-    const placed = autoPlace && Math.abs(shift) <= .5, spot = placed ? spotAt(phrase, rect, t) : fitCaption(rect, {W: width, H: height, zone});
+    const placed = autoPlace && Math.abs(shift) <= .5, spot = placed ? (room && wholePhraseAt(phrase, rect)) ?? spotAt(phrase, rect, t) : fitCaption(rect, {W: width, H: height, zone});
     const pop = spot.pop != null ? .6 + .4 * back((t - spot.pop) / .14) : 1;
     if (Math.abs(spot.dx) < .5 && Math.abs(spot.dy) < .5 && spot.scale === 1 && pop === 1) return;
     set.host.style.transformOrigin = `${(rect[0] + rect[2]) / 2}px ${(rect[1] + rect[3]) / 2 - shift}px`;      // the host's own coordinates: the layer above it is moved by `shift`

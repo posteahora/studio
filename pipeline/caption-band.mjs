@@ -20,6 +20,5 @@ export function captionBand(video) {
   const share = test => frames.length ? +(frames.filter(test).length / frames.length).toFixed(2) : 0;
   return {light: share(f => f.luminance > .3), busy: share(f => f.pattern > BUSY), samples: frames.length};
 }
-/** Plain letters will not do: the caption needs its own box or outline. */
-export const needsBacking = band => (band?.light ?? 0) > .15 || (band?.busy ?? 0) > .3;
+export {needsBacking} from '../library/_shared/placement.js';
 export const bandText = ({light = 0, busy = 0}) => [light > .15 && `bright for ${Math.round(light * 100)}% of the clip`, busy > .3 && `busy for ${Math.round(busy * 100)}% of ${light > .15 ? 'it' : 'the clip'}`].filter(Boolean).join(' and ');

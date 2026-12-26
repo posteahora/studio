@@ -338,7 +338,7 @@ function captionProblems(input: CheckInput, ctx: Context): string[] {
   const why = [light > 0.15 ? `bright for ${Math.round(light * 100)}% of the clip` : '', busy > 0.3 ? `busy for ${Math.round(busy * 100)}% of ${light > 0.15 ? 'it' : 'the clip'}` : ''].filter(Boolean).join(' and ');
   let styles: { id: string; backed: boolean }[];   // backed: own box or outline, or dark ink by itself on bright pictures (inkOnLight)
   try {
-    styles = captionStylesOf(ctx.theme());
+    styles = captionStylesOf(ctx.theme(), input.shared);
   } catch {
     return [];
   }

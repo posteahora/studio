@@ -73,7 +73,8 @@ before choosing a theme or writing a storyboard. Reading its script or notes is 
   the user the short version with the storyboard:
   - backgrounds and colours;
   - type (font, weight, case, size, placement);
-  - the caption style and how keywords are highlighted;
+  - the caption style and how keywords are highlighted (then take the closest of the Studio's own styles, see
+    "Choosing captions" in `video-rules`);
   - layouts (full frame, cards, split, takeovers);
   - each graphic and what it shows;
   - transitions and effects, and where they land;

@@ -114,3 +114,6 @@ export function placeCaption(rect, {face, covered, W = 1080, H = 1920, zone}) {
   }
   return best ?? {dx: 0, dy: 0, scale: 1, cost: captionCost(rect, {face, covered, W, H, zone})};
 }
+
+/** Plain letters will not do over this clip: the caption needs a box, an outline or a shade of its own. `band` is faces.json's "captionBand" (pipeline/caption-band.mjs). */
+export const needsBacking = band => (band?.light ?? 0) > .15 || (band?.busy ?? 0) > .3;

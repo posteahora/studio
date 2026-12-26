@@ -28,7 +28,8 @@ import {dirname, extname, join, relative, resolve, sep} from 'node:path';
 import {pathToFileURL} from 'node:url';
 import {DEFAULT_THEME, projectStats} from './timeline.js';
 import {phrases} from '../library/_shared/captions.js';
-import {safeZone} from '../library/_shared/placement.js';
+import {styles as sharedCaptions} from '../library/_shared/captions/styles.js';
+import {needsBacking, safeZone} from '../library/_shared/placement.js';
 import {root, themeFile, themeParent} from './tools.mjs';
 import {COMMON, themePath} from '../library/_shared/themes.js';
 import {STYLE_NAME, captionGroup, isStyleName} from '../library/_shared/style.js';
@@ -149,7 +150,7 @@ const styleSets = new Map();
 async function captionStyle(theme, id) {
   if (!hooked) { hooked = true; register('data:text/javascript,' + encodeURIComponent(`const base = ${JSON.stringify(pathToFileURL(root + sep).href)}; export function resolve(s, c, next) { return next(/^\\/(library|pipeline)\\//.test(s) ? new URL('.' + s, base).href : s, c); }`)); }
   const styles = await memo(styleSets, theme, async () => { try { return (await import(pathToFileURL(join(root, 'library', themePath(theme), 'captions/styles.js')).href)).styles ?? []; } catch { return null; } });
-  return styles === null ? {unreadable: true} : styles.find(s => s.id === id) ?? null;
+  return styles === null ? {unreadable: true} : styles.find(s => s.id === id) ?? sharedCaptions.find(s => s.id === id) ?? null;      // as findCaptionStyle in library/_shared/captions/find.js
 }
 
 /** The style a storyboard names ("style": "profile" | "<reference>" | {...}), read from disk; null without one. Mirrors resolveStyle in library/_shared/style.js. */
@@ -218,7 +219,9 @@ export async function footageFrameKeys(project, storyboard, timeline, {scale, fr
   const main = storyboard.captions ? await setFor(storyboard.captions, baseTheme) : null;
   const spanSets = []; for (const span of spans) spanSets.push(span.hide ? null : span.style ? await setFor(span.style, span.theme ?? baseTheme) : main);
   // Captions place themselves off the face and clear of graphics (library/_shared/placement.js): what decides where they go.
-  const placement = storyboard.captionPlacement === 'fixed' ? zoneStamp(storyboard) : sha([track, zoneStamp(storyboard), fileStamp(join(root, 'projects', project, 'out/occupancy.json'))]);
+  // A bright or busy picture behind them gives plain letters a shade (mountCaptions in library/_shared/captions.js).
+  let busy = false; try { busy = needsBacking(JSON.parse(readFileSync(join(root, 'projects', project, 'faces.json'), 'utf8')).captionBand); } catch { /* no faces.json: no shade */ }
+  const placement = storyboard.captionPlacement === 'fixed' ? sha([zoneStamp(storyboard), busy]) : sha([track, busy, zoneStamp(storyboard), fileStamp(join(root, 'projects', project, 'out/occupancy.json'))]);
   const ramp = (t, a, b, len = .16) => Math.max(0, Math.min(1, (t - a) / len, (b - t) / len));
   const keys = [], under = [], person = [];
   for (let frame = 0; frame < frames; frame++) {

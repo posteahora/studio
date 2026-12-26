@@ -20,6 +20,7 @@
 import { mountCaptions } from '/library/_shared/captions.js';
 import { loadThemeFonts } from '/library/_shared/loader.js';
 import { themePath } from '/library/_shared/themes.js';
+import { findCaptionStyle, loadCaptionFonts } from '/library/_shared/captions/find.js';
 
 const params = new URLSearchParams(location.search);
 const theme = params.get('theme') ?? '';
@@ -55,16 +56,17 @@ const measure = () => {
 };
 
 if (/^(ui\/)?[a-z0-9][a-z0-9-]{0,39}$/.test(theme)) {
-  const [{ styles, sampleTone }, sample] = await Promise.all([
+  const [{ sampleTone }, sample, style] = await Promise.all([
     import(`/library/${themePath(theme)}/captions/styles.js`),
     fetch('/library/_shared/sample/words.json').then((response) => response.json()),
+    findCaptionStyle(theme, id),
     loadThemeFonts(theme).catch(() => undefined),
   ]);
-  const style = styles.find((entry) => entry.id === id);
   if (style) {
+    await loadCaptionFonts(style);
     // A theme whose captions follow the picture's tone (ink on a light stage) names the sample footage's tone.
     const words = sampleTone ? sample.words.map((word) => ({ ...word, tone: word.tone ?? sampleTone })) : sample.words;
-    const captions = mountCaptions(document.getElementById('layer'), style, words);
+    const captions = mountCaptions(document.getElementById('layer'), style, words, { busy: true });
     video.src = '/library/_shared/sample/clip.mp4';
     video.play().catch(() => {});
     let frames = 0;

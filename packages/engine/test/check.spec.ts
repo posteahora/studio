@@ -367,8 +367,10 @@ describe('custom themes', () => {
     const themes = (slug: string) => (slug === 'my-brand' ? custom : catalog.get(slug));
     const faces = { captionBand: { light: 0.6 } };
     const over = (captions: string) => check({ ...talkingHead, theme: 'my-brand', captions }, { themes, faces }).problems.filter((problem) => problem.startsWith('captions "'));
-    expect(over('marker-slip')).toEqual([expect.stringMatching(/^captions "marker-slip": plain letters .* outline: marker-box\.$/)]);
+    expect(over('marker-slip')).toEqual([expect.stringMatching(/^captions "marker-slip": plain letters .* outline: marker-box, clean, /)]);
     expect(over('marker-box')).toEqual([]);
+    // One every theme can use: plain letters get a shade there.
+    expect(over('clean')).toEqual([]);
   });
 
   it('does the same over a busy picture, such as a patterned top', () => {

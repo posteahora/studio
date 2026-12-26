@@ -119,6 +119,18 @@ export function makeLibraryService(deps: {
     if (worn && !categories.some((category) => category.id === 'overlays')) {
       categories = [...categories, { ...worn, items: worn.items.map((item) => ({ ...item, extra: { ...item.extra, shared: true } })) }];
     }
+    const captions = sharedCategory('captions');
+    if (captions) {
+      const own = categories.find((category) => category.id === 'captions');
+      const extra = captions.items.filter((item) => !own?.items.some((mine) => mine.id === item.id)).map((item) => ({ ...item, extra: { ...item.extra, shared: true } }));
+      const all = {
+        ...captions,
+        usage: [own?.items.length ? own.usage : null, captions.usage].filter(Boolean).join('\n\n'),
+        groups: [...new Set([...(own?.items.length ? own.groups : []), ...captions.groups])],
+        items: [...(own?.items ?? []), ...extra],
+      };
+      categories = own ? categories.map((category) => (category === own ? all : category)) : [...categories, all];
+    }
     const moments = sharedCategory('signature');
     if (moments) {
       const at = categories.findIndex((category) => category.id === 'effects');

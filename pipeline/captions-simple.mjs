@@ -17,6 +17,7 @@
 import {existsSync, readFileSync} from 'node:fs';
 import {join} from 'node:path';
 import {phrases} from '../library/_shared/captions.js';
+import {styles as sharedStyles} from '../library/_shared/captions/styles.js';
 import {SAFE, safeZone} from '../library/_shared/placement.js';
 
 /** '#FFE600' (or an rgba() string) -> the .ass colour '&H0000E6FF'. Alpha 0 means solid. */
@@ -54,7 +55,8 @@ const cleanText = text => String(text).replace(/\\/g, '/').replace(/[{}]/g, c =>
  */
 export function readThemeStyle(root, theme, styleId) {
   const file = join(root, 'library', 'themes', theme, 'captions', 'styles.js');
-  if (!styleId || !existsSync(file)) return {};
+  if (!styleId) return {};
+  if (!existsSync(file)) return readSharedStyle(styleId);
   const source = readFileSync(file, 'utf8');
   // Values named at the top of the file: const WHITE = '#f5f5f2', lift = '0 .04em .3em rgba(0,0,0,.45)' —
   // the css templates refer to them as ${WHITE} and ${lift}, so they are resolved before parsing.
@@ -75,7 +77,7 @@ export function readThemeStyle(root, theme, styleId) {
   };
   // The style's own chunk of the file: from its id to the next style's id.
   const at = source.search(new RegExp(`id:\\s*['"]${styleId.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')}['"]`));
-  if (at < 0) return {};
+  if (at < 0) return readSharedStyle(styleId);
   const rest = source.slice(at), next = rest.slice(10).search(/\n\s*\{?\s*id:\s*['"]/);
   const chunk = next < 0 ? rest : rest.slice(0, next + 10);
   const out = {};
@@ -105,6 +107,25 @@ export function readThemeStyle(root, theme, styleId) {
   return out;
 }
 
+/** The same for a style every theme can use (library/_shared/captions/styles.js), read from the style itself. */
+function readSharedStyle(styleId) {
+  const style = sharedStyles.find(s => s.id === styleId);
+  if (!style) return {};
+  const rule = part => style.css.match(new RegExp(`\\.cap-${styleId}${part}\\{([^}]*)\\}`))?.[1] ?? '';
+  const main = rule(''), panel = rule(' p'), out = {font: style.font, group: style.group, sizeCqw: 7};
+  const shorthand = main.match(/font:(\d{3}) ([\d.]+)cqw/);
+  if (shorthand) { out.weight = Number(shorthand[1]); out.sizeCqw = Number(shorthand[2]); }
+  const hex = css => css.match(/(?:^|;)color:(#[0-9a-fA-F]+)/)?.[1], long = c => c?.length === 4 ? '#' + [...c.slice(1)].map(x => x + x).join('') : c;
+  const colour = long(hex(panel) ?? hex(main)), box = long(panel.match(/background:(#[0-9a-fA-F]+)/)?.[1]?.slice(0, 7));
+  if (colour) out.color = colour;
+  if (box) out.box = box;
+  // Dark letters stand on a light box, where the yellow of a spoken word would not be read.
+  if (colour && parseInt(colour.slice(1, 3), 16) < 90) out.highlight = false;
+  if (/text-transform:uppercase/.test(main + panel)) out.uppercase = true;
+  out.bottomPct = Number(main.match(/bottom:([\d.]+)%/)?.[1]);
+  return out;
+}
+
 /**
  * The look a render will use, in order: the defaults, then the theme style's own values,
  * then the storyboard's `simpleCaptions` knobs (the agent's choices for this one video win).
@@ -123,7 +144,7 @@ export function resolveLook({root, theme, storyboard, settingsBottom, width, hei
     sizeCqw,
     weight: fromStyle.weight ?? 700,
     color: knobs.color ?? fromStyle.color ?? '#FFFFFF',
-    highlight: knobs.highlight === undefined ? '#FFE600' : knobs.highlight,
+    highlight: knobs.highlight === undefined ? fromStyle.highlight ?? '#FFE600' : knobs.highlight,
     dim: knobs.dim ?? false,
     box: knobs.box === true ? (fromStyle.box ?? '#000000') : knobs.box ?? fromStyle.box ?? false,
     outline: knobs.outline ?? '#000000',

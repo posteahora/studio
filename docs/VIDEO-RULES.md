@@ -411,7 +411,7 @@ words are the source's own, never retyped), and show a short excerpt, not the wh
 
 Graphics must never sit on the speaker's face, and words must be readable on the picture behind them: light letters over a
 bright part of the picture (a white top, a pale wall) need their own card, tab or outline. The `footage` job measures the
-picture where captions sit and the check on save refuses a caption style with no box when it is too bright. `faces.json` (written by the `footage` job, using
+picture where captions sit and the check on save refuses a caption style with no box when it is too bright ("Choosing captions", below). `faces.json` (written by the `footage` job, using
 the YuNet face detector; `contentskills_list_files {name, prefix: "faces.json"}` gives the link) records where the face is at every moment; its
 `bounds` give the area to keep clear. Put panels and counters above or below that area, and use
 a face-following piece (`props.locate`) when a graphic should follow the face. Zooms push in toward the face automatically.
@@ -421,13 +421,37 @@ search field. This holds in every scene and every layout: a small clip window (a
 y 288 or lower, never at the top edge; in a full layout keep the face (forehead included) below y 288, lowering `face`
 (fy) or that moment's zoom if needed. The quality check fails it (`face-top-bar`).
 
+## Choosing captions
+
+Every theme can wear the shared caption styles (`contentskills_list_library_items {slug: "shared", category: "captions"}`).
+They come in five groups, and each item's `topics` says what it suits. Choose in this order:
+
+1. **The picture behind the words.** Calm and dark enough: plain text, a **Calm** style. Bright or busy (a patterned
+   top, a crowd, foliage): letters with an outline or a box of their own, from **Clear**, **Business** or **Loud**.
+   A Calm style over a busy picture gets a soft dark shade by itself; use that when the topic asks for quiet.
+2. **The topic, which also sets the font.** Money, law, health, news and B2B: a plain sans or a classic serif, in a Calm
+   or Business style. Teaching and how-to: Clear. Hooks, sport and hot takes: Loud, heavy or condensed capitals. Humour,
+   games, crafts and lifestyle: a **Character** style, when its idea fits the subject (`game-blocks` for games,
+   `blackboard` for a lesson). A character style on a serious topic makes the speaker look unserious.
+   Words in Cyrillic need a style without the `latinOnly` mark: the others have no such letters.
+3. **One style for the body.** At most one louder one, for the hook or for one line that turns the video
+   (`captionTrack`). Never two character styles in one video.
+
+Then, in every video:
+
+- **Never more than two rows** on screen; `stickers` and `game-blocks` always have one.
+- **The accent is the word that carries the meaning**, one in a phrase at most, marked with `"emphasis"`. In styles
+  that enlarge the key word (`big-quiet`, `key-large`, `two-ribbons`, `serif-line`) mark it in every phrase that has
+  one: without a mark the longest word is taken, and it is not always the right one.
+- **Captions are read, not watched.** Where a graphic or a big word is the event, use a quieter style or hide them.
+
 ## Layout, colour and variety (every video)
 
 These are the user's design rules. They hold in every video and every theme, and the storyboard frames are checked
 against them before the user sees anything.
 
 - **Centred means centred.** An element meant to sit in the middle sits on the frame's centre line, to the pixel. A
-  caption drawn as a fixed bar (the search bar, a title strip) stays where its style puts it and keeps its full width:
+  caption drawn as a fixed bar (a title strip) stays where its style puts it and keeps its full width:
   it never drifts, shrinks or slides to dodge a graphic. Make room for it instead (`"captionPlacement": "fixed"` when
   the video's caption style is such a bar, and keep graphics out of its band).
 - **Nothing touches the face.** No tile, chip, card, window or word sits on the face or touches it (forehead, cheeks,

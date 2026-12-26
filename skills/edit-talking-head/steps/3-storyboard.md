@@ -10,8 +10,11 @@ on real clips. The hue that marks an important word is the same all the way thro
 **Timing.** Take times from the words. A graphic lands on its word, not before it: a picture that arrives early gives
 the line away. Its slot holds the entrance plus time to read it twice, about 1.2 s at the least.
 
-**Captions.** On a patterned or bright top choose a style with its own box (`contentskills_list_library_items`
-`{"slug": "<theme>", "category": "captions"}`, those marked `backed`). `"emphasis"` only on the words you marked in step 2. Hide or move
+**Captions.** List them with `contentskills_list_library_items` `{"slug": "<theme>", "category": "captions"}` and choose by
+the picture first, then by the topic. Calm picture behind the words: the group Calm (`clean` is the safe one). A patterned
+or bright top: an outline or a box, such as `card-marker`, `outline` or, for a serious topic, `business-bar`. Money, law,
+health and news stay in Calm or Business; Loud is for the hook, Character only where its idea fits the subject. One style
+for the body, at most one louder one for the hook (`captionTrack`). `"emphasis"` only on the words you marked in step 2. Hide or move
 the captions (`captionTrack`) while a graphic says the same words: never the same line twice on screen.
 
 **Camera.** A push in is `{"start", "end", "scale": 1.08 to 1.18, "ramp": 0.5}`: half a second in and half a second back out. When it ends on a jump cut, use
