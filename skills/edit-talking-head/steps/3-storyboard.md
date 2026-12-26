@@ -20,7 +20,7 @@ On a jump cut with no other change, a hard punch (`"rampIn": 0`) makes the cut l
 blur to eased zooms and layout moves by itself; do not add a blur effect for it.
 
 **Layouts.** Move the clip to make room for something, and come back to full frame when it has been said. Keep the face
-below y 220 and whole in every window. A plain backdrop (`"#111111"`) reads better than a blurred copy of the face.
+below y 288 and whole in every window. A plain backdrop (`"#111111"`) reads better than a blurred copy of the face.
 
 **Graphics.**
 - Set every prop that holds words or figures. A piece left alone shows its sample text ("Weekly views", 12, 18) as if
@@ -28,7 +28,9 @@ below y 220 and whole in every window. A plain backdrop (`"#111111"`) reads bett
 - Off the face, the hair and the forehead: 56 px of clear space round the face box, with the zoom it plays under.
 - Behind the person (`"behind": "person"`) only when the word still reads with the head in front of it: a long word set
   above the head, or a shape. A five-letter word at head height becomes its first and last letters.
-- Inside the safe zone: y 220 to 1470, 35 px from the sides, 945 px on the right below y 1160.
+- Inside the safe zone: y 288 to 1470, x 120 to 850. That is clear on Instagram, TikTok and YouTube at once. If the user
+  says the video is for one of them, set `"platforms"` (for example `["tiktok"]`); `video-rules` has each app's numbers.
+  For an ad, set `"ads": true`: the app puts a button over the bottom, so stay above y 1248.
 - One thing at a time. If two graphics are up together, one of them is not needed.
 
 **Effects and transitions.** None by default. One is right when the words call for it (a flashback, a before and after),

@@ -17,6 +17,7 @@
 import {existsSync, readFileSync} from 'node:fs';
 import {join} from 'node:path';
 import {phrases} from '../library/_shared/captions.js';
+import {SAFE, safeZone} from '../library/_shared/placement.js';
 
 /** '#FFE600' (or an rgba() string) -> the .ass colour '&H0000E6FF'. Alpha 0 means solid. */
 export function assColour(value, alpha = 0) {
@@ -133,6 +134,7 @@ export function resolveLook({root, theme, storyboard, settingsBottom, width, hei
     position: knobs.position ?? 'bottom',
     bottomPct: fromStyle.bottomPct,
     bottomPx: settingsBottom ?? 1650,
+    zone: safeZone(storyboard),
     maxWords: knobNum(knobs.words, fromStyle.group?.maxWords ?? 4),
     maxChars: fromStyle.group?.maxChars ?? 24,
     width, height,
@@ -184,9 +186,10 @@ export function buildAss(words, look, {offset = 0, until = Infinity} = {}) {
   const alignment = look.position === 'top' ? 8 : look.position === 'middle' ? 5 : 2;
   // .ass margins measure from the alignment's edge to the text. Bottom: the caption line the user
   // picked (a y in frame pixels) becomes a distance up from the bottom edge. Top: clear the apps'
-  // top bar, which covers the first 220 px.
-  const marginV = look.position === 'top' ? 230 : look.position === 'middle' ? 0
-    : Math.max(0, Math.round(height - (look.bottomPct ? height - look.bottomPct * height / 100 + sizePx / 2 : look.bottomPx)));
+  // top bar. Either way the words stay inside the app safe zone of this video.
+  const zone = look.zone ?? SAFE, ky = height / 1920;
+  const marginV = look.position === 'top' ? Math.round((zone.top + 10) * ky) : look.position === 'middle' ? 0
+    : Math.max(Math.round((1920 - zone.captionBottom) * ky), Math.round(height - (look.bottomPct ? height - look.bottomPct * height / 100 + sizePx / 2 : look.bottomPx)));
   const boxed = Boolean(look.box);
   const styleLine = [
     'Cap', font, sizePx,

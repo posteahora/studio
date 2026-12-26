@@ -18,9 +18,12 @@ ROOT = str(Path(__file__).resolve().parents[1])
 WARN, FAIL = 'WARN', 'FAIL'
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from settings import settings, safe_zone
-# The app safe zone (library/_shared/safe-zone.json, the same numbers library/_shared/placement.js uses), 1080x1920.
-_Z = safe_zone()
-SAFE = dict(left=_Z['left'], top=_Z['top'], right=_Z['right'], right_low=_Z['rightLow'], split=_Z['split'], bottom=_Z['bottom'], caption_bottom=_Z['captionBottom'])
+def zone_of(storyboard=None):
+    """The app safe zone this video is held to (settings.safe_zone: the apps its storyboard is for), 1080x1920."""
+    z = safe_zone(storyboard)
+    return dict(left=z['left'], top=z['top'], right=z['right'], right_low=z['rightLow'], split=z['split'], bottom=z['bottom'], caption_bottom=z['captionBottom'])
+
+SAFE = zone_of()      # main() sets it for the video being checked
 VOICE_LUFS = float(settings().get('audio', {}).get('voiceLufs', -14))   # the house voice level (settings audio.voiceLufs)
 
 
@@ -157,13 +160,16 @@ def no_voice(folder):
     except (OSError, ValueError): return False
 
 
+def storyboard_of(folder):
+    try: return json.load(open(os.path.join(os.path.dirname(folder), 'storyboard.json')))
+    except (OSError, ValueError): return None
+
+
 def captions_on_graphics(folder):
     """True when the storyboard says its captions sit on a graphic on purpose ("captionsOnGraphics": true), as in the
     watchlist template, whose captions run inside the media window. captions-collide is then not checked; the other
     caption checks (face, safe zone, sync, size, contrast) still are."""
-    path = os.path.join(os.path.dirname(folder), 'storyboard.json')
-    try: return bool(json.load(open(path)).get('captionsOnGraphics'))
-    except (OSError, ValueError): return False
+    return bool((storyboard_of(folder) or {}).get('captionsOnGraphics'))
 
 
 def check_layout(layout, issues, info):
@@ -199,7 +205,7 @@ def check_layout(layout, issues, info):
     if clash: issues.append(dict(check='captions-collide', level=FAIL, msg='captions run into a graphic at ' + fmt(ranges(clash)), at=clash[0],
                                  fix='no clear spot for the caption: end the graphic sooner, start it after the phrase, give it a smaller "region", or hide captions for that span (captionTrack "hide")'))
     if high: issues.append(dict(check='face-top-bar', level=FAIL, msg='the face is under the app\'s top bar (above y ' + str(SAFE['top']) + ') at ' + fmt(ranges(high)), at=high[0],
-                                fix='the user never wants the face at the very top: start the clip\'s window lower (layout "y" so the face with forehead stays below y 220, e.g. y 300+ for a small window), lower "face" (fy) in a full layout, or lower that moment\'s zoom'))
+                                fix='the user never wants the face at the very top: start the clip\'s window lower (layout "y" so the face with forehead stays below that line), lower "face" (fy) in a full layout, or lower that moment\'s zoom'))
     # words drawn by graphics (cutaways too: the app's bars sit over everything) outside the app safe zone are hidden
     # under its search field, caption or buttons. Big words there fail; small print warns .
     big_out, small_out = {}, {}
@@ -210,8 +216,8 @@ def check_layout(layout, issues, info):
             right = z['right_low'] if r[3] > z['split'] else z['right']
             side = 'top bar and search field' if r[1] < z['top'] - tol else 'caption and buttons' if r[3] > z['bottom'] + tol else 'right-side buttons' if r[2] > right + tol and r[3] > z['split'] else 'edge' if r[0] < z['left'] - tol or r[2] > right + tol else None
             if not side: continue
-            # headline-size words under the top bar or the bottom caption fail; small print and words near a side edge warn
-            (big_out if h >= 60 * sy and side in ('top bar and search field', 'caption and buttons') else small_out).setdefault((label, text), []).append((fr['t'], side, r))
+            # headline-size words under the top bar, the bottom caption or the buttons fail; small print and words near a side edge warn
+            (big_out if h >= 60 * sy and side != 'edge' else small_out).setdefault((label, text), []).append((fr['t'], side, r))
     # big words seen there in two samples or more fail (one sample is usually a word sliding in); the rest warn
     fails = {k: v for k, v in big_out.items() if len(v) >= 2}
     warns = {**small_out, **{k: v for k, v in big_out.items() if len(v) < 2}}
@@ -460,6 +466,7 @@ def main():
     args = cli.parse_args()
     findings_exit = 3 if args.distinct_findings_exit else 1
     folder = os.path.join(ROOT, 'projects', args.target, 'out') if not args.target.endswith('.mp4') else os.path.dirname(os.path.abspath(args.target))
+    global SAFE; SAFE = zone_of(storyboard_of(folder))
     issues = []
     if args.preview:            # before the make: placement, captions against the words, text size, contrast where the caption has its own box or outline
         lp = os.path.join(folder, 'layout-preview.json')

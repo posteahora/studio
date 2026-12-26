@@ -4,6 +4,8 @@
     "captions/pill@minimal": {"status": "draft", "bench": {"theme": "minimal", "add": {"captions": "pill"}}},
     "captions/word-card@minimal": {"status": "draft", "bench": {"theme": "minimal", "add": {"captions": "word-card"}}},
     "captions/ink-bar@cobalt": {"status": "draft", "bench": {"theme": "cobalt", "add": {"captions": "ink-bar"}}},
+    "captions/search-bar@minimal": {"status": "hidden"},
+    "captions/search-bar@posteahora-launch": {"status": "hidden"},
     "captions/box-big@editorial": {"status": "draft", "bench": {"theme": "editorial", "add": {"captions": "box-big"}}},
 
     "camera/push-in": {"status": "draft", "bench": {"theme": "minimal", "add": {"zooms": [{"start": 1.3, "end": 4, "scale": 1.15, "ramp": 0.5}]}}},

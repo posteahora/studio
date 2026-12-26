@@ -28,6 +28,7 @@ import {dirname, extname, join, relative, resolve, sep} from 'node:path';
 import {pathToFileURL} from 'node:url';
 import {DEFAULT_THEME, projectStats} from './timeline.js';
 import {phrases} from '../library/_shared/captions.js';
+import {safeZone} from '../library/_shared/placement.js';
 import {root, themeFile, themeParent} from './tools.mjs';
 import {COMMON, themePath} from '../library/_shared/themes.js';
 import {STYLE_NAME, captionGroup, isStyleName} from '../library/_shared/style.js';
@@ -40,6 +41,8 @@ const memo = (store, key, make) => { if (!store.has(key)) store.set(key, make())
 // ---------- fingerprints of files ----------
 const stamps = new Map();
 /** One file: its content if it is code or data, its size and modified time if it is a font, picture or clip. */
+/** What keeps captions inside the app safe zone: the placement code and the zone this storyboard is held to. */
+const zoneStamp = storyboard => sha([fileStamp(join(root, 'library/_shared/placement.js')), safeZone(storyboard)]);
 export function fileStamp(file) {
   return memo(stamps, file, () => {
     let stat; try { stat = statSync(file); } catch { return 'missing'; }
@@ -215,7 +218,7 @@ export async function footageFrameKeys(project, storyboard, timeline, {scale, fr
   const main = storyboard.captions ? await setFor(storyboard.captions, baseTheme) : null;
   const spanSets = []; for (const span of spans) spanSets.push(span.hide ? null : span.style ? await setFor(span.style, span.theme ?? baseTheme) : main);
   // Captions place themselves off the face and clear of graphics (library/_shared/placement.js): what decides where they go.
-  const placement = storyboard.captionPlacement === 'fixed' ? 0 : sha([track, fileStamp(join(root, 'library/_shared/placement.js')), fileStamp(join(root, 'projects', project, 'out/occupancy.json'))]);
+  const placement = storyboard.captionPlacement === 'fixed' ? zoneStamp(storyboard) : sha([track, zoneStamp(storyboard), fileStamp(join(root, 'projects', project, 'out/occupancy.json'))]);
   const ramp = (t, a, b, len = .16) => Math.max(0, Math.min(1, (t - a) / len, (b - t) / len));
   const keys = [], under = [], person = [];
   for (let frame = 0; frame < frames; frame++) {
@@ -241,7 +244,7 @@ export async function shotFrameKeys(project, storyboard, timeline, {scale, frame
   const {width, height, fps} = timeline.format, theme = storyboard.theme ?? DEFAULT_THEME;
   const look = readStyle(storyboard), head = sha(['shots', baseStamp(browser), themeStamp(theme), width, height, scale, look, storyboard.room ?? null, storyboard.captionAt ?? null]);
   const found = look?.captions ? {group: captionGroup(look.captions)} : storyboard.captions ? await captionStyle(theme, storyboard.captions) : null;
-  const placement = storyboard.captionPlacement === 'fixed' ? 0 : fileStamp(join(root, 'library/_shared/placement.js'));      // captions kept inside the safe zone
+  const placement = zoneStamp(storyboard);      // captions kept inside the safe zone
   const captions = !found ? null : found.unreadable ? {stamp: sha([storyboard.captions, captionStamp(theme), timeline.words]), list: null} : {stamp: sha([storyboard.captions, captionStamp(theme)]), list: phrases(timeline.words, found.group)};
   // every graphic a shot draws is in its key: the background, the visual and each full-frame overlay (one or a list)
   const drawn = spec => spec?.piece ? [spec, pieceInfo(spec.theme ?? theme, spec.piece).stamp, filesIn(spec.props)] : null;

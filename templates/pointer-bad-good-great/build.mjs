@@ -4,12 +4,13 @@
 // The rules it follows are in README.md, "The rules".
 import {copyFileSync, existsSync, mkdirSync, readFileSync, writeFileSync} from 'node:fs';
 import {extname, join} from 'node:path';
+import {safeZone} from '../../library/_shared/placement.js';
 
 const KIT = 'ui/bad-good-great';
 const ROW = {y: 330, tile: 280, lift: 56, label: 62};                                  // library/ui/bad-good-great/ui.js
 const rowBottom = row => row.y + row.label * .62 + row.tile;
 const PILL = {size: 66, air: 56, rest: 130};                                  // the question's type size; the least clear space between the chin and the pill; and the space it gets when there is room (on the chest, not under the chin)
-const SAFE_TOP = 220, SAFE_BOTTOM = 1470;                                     // library/_shared/safe-zone.json: the app's top bar ends and its own caption starts here
+const {top: SAFE_TOP, bottom: SAFE_BOTTOM} = safeZone({footage: true});         // the app's top bar ends and its own caption starts here
 const LEAD = .07;                // a tile sharpens two frames before its name is spoken
 const bare = s => String(s ?? '').toLowerCase().replace(/[^a-z0-9]/g, '');
 const r3 = x => Math.round(x * 1000) / 1000;

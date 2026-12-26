@@ -15,6 +15,7 @@ import {effectsPython} from './tools.mjs';
 import {DEFAULT_THEME} from './timeline.js';
 import {transcribe} from './cut.mjs';
 import {checkMedia} from './inputs.mjs';
+import {captionBand, needsBacking} from './caption-band.mjs';
 
 try {
   const args = process.argv.slice(2), themeFlag = args.indexOf('--theme');
@@ -36,19 +37,18 @@ try {
   if (words) copyFileSync(resolve(words), join(dir, 'words.json'));
   else transcribe(join(dir, 'footage.mp4'), join(dir, 'words.json'));      // locally, with faster-whisper
   const faces = JSON.parse(readFileSync(join(dir, 'faces.json'), 'utf8')), file = join(dir, 'storyboard.json');
-  // How bright is the picture where the captions sit (a white top, a pale wall)? White letters with no box of their own
-  // need a contrast of 3:1, which fails once the background's relative luminance passes 0.3. Measured twice a second on
-  // the caption band, and kept in faces.json so `npm run check` can refuse an unreadable caption style before the make.
-  const band = spawnSync('ffmpeg', ['-v', 'error', '-i', join(dir, 'footage.mp4'), '-vf', 'fps=2,crop=880:230:100:1440,scale=1:1,format=gray', '-f', 'rawvideo', '-'], {maxBuffer: 1 << 24}).stdout ?? Buffer.alloc(0);
-  const luminance = [...band].map(g => { const v = g / 255; return v <= .04045 ? v / 12.92 : ((v + .055) / 1.055) ** 2.4; });
-  faces.captionBand = {light: luminance.length ? +(luminance.filter(l => l > .3).length / luminance.length).toFixed(2) : 0, samples: luminance.length};
+  // How bright is the picture where the captions sit, and how busy (a patterned top, a crowd)? White letters with no box of
+  // their own need a contrast of 3:1, which fails once the background's relative luminance passes 0.3, and thin plain
+  // letters get lost in a pattern however dark it is. Measured twice a second on the caption band, and kept in faces.json
+  // so `npm run check` can refuse an unreadable caption style before the make.
+  faces.captionBand = captionBand(join(dir, 'footage.mp4'));
   writeFileSync(join(dir, 'faces.json'), JSON.stringify(faces));
   if (!existsSync(file)) {
     // A neutral starting point that exists in every theme: its first caption style and two text effects.
     const themeDir = join(root, 'library', themePath(theme));
     if (!existsSync(themeDir)) throw Error(`No such theme "${theme}".`);
     const styles = JSON.parse(readFileSync(join(themeDir, 'captions/catalog.json'), 'utf8')).items;
-    const captions = (faces.captionBand.light > .15 && styles.find(i => i.backed) || styles[0]).id;      // bright behind the captions: start on a style with its own box
+    const captions = (needsBacking(faces.captionBand) && styles.find(i => i.backed) || styles[0]).id;      // bright or busy behind the captions: start on a style with its own box or outline
     const hasText = existsSync(join(themeDir, 'text/catalog.json'));
     writeFileSync(file, JSON.stringify({
       title: project, theme, captions, plan: 'plan.json',      // the visual plan comes first (AGENTS.md, "The visual plan"); check requires it

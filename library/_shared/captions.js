@@ -34,6 +34,29 @@ export const eachWord = (phrase, t, fn) => { const active = activeIndex(phrase, 
 const base = `.cap{position:absolute;left:6%;right:6%;text-align:center;pointer-events:none;transform:translateY(50%)}
 .cap-host{container-type:inline-size}`;
 
+/** How many rows of text `el` shows: words whose heights overlap by more than half share a row. */
+function rowsOf(el) {
+  const rows = [], walk = document.createTreeWalker(el, NodeFilter.SHOW_TEXT), range = document.createRange();
+  while (walk.nextNode()) {
+    if (!walk.currentNode.data.trim()) continue;
+    range.selectNodeContents(walk.currentNode);
+    for (const r of range.getClientRects()) {
+      if (!r.width || !r.height) continue;
+      const row = rows.find(q => Math.min(q.bottom, r.bottom) - Math.max(q.top, r.top) > .5 * Math.min(q.bottom - q.top, r.height));
+      if (!row) rows.push({top: r.top, bottom: r.bottom});
+    }
+  }
+  return rows.length;
+}
+const MAX_ROWS = 2;
+/** Cut a phrase in two at the word that leaves the halves closest in length. */
+function halves(phrase) {
+  const {words} = phrase, length = list => list.reduce((n, w) => n + w.text.length + 1, 0);
+  let at = 1, best = Infinity;
+  for (let i = 1; i < words.length; i++) { const gap = Math.abs(length(words.slice(0, i)) - length(words.slice(i))); if (gap < best) { best = gap; at = i; } }
+  return [{...phrase, end: words[at].start, words: words.slice(0, at)}, {...phrase, start: words[at].start, words: words.slice(at)}];
+}
+
 /** Mount a caption overlay in `el` (which should cover the video). `style` is one entry of a theme's styles. Returns {seek(t)}. */
 export function mountCaptions(el, style, words) {
   if (!style) throw Error('Unknown caption style');
@@ -41,7 +64,14 @@ export function mountCaptions(el, style, words) {
   ensure('cap-base', base); ensure('cap-css-' + style.id, style.css);
   el.classList.add('cap-host');
   const box = document.createElement('div'); box.className = `cap cap-${style.id}`; el.append(box);
-  const list = phrases(words, style.group);
+  // A caption never stands in three rows: a phrase that would, at the size this style draws it, is shown as two.
+  const inTwoRows = phrase => {
+    if (phrase.words.length < 2) return [phrase];
+    box.innerHTML = style.render(phrase, Math.max(phrase.words.at(-1).start, phrase.end - .001));
+    return rowsOf(box) > MAX_ROWS ? halves(phrase).flatMap(inTwoRows) : [phrase];
+  };
+  const list = phrases(words, style.group).flatMap(inTwoRows);
+  box.innerHTML = '';
   let shown = null;
   return {
     box,

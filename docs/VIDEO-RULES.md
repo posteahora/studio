@@ -62,8 +62,7 @@ profile themselves on "Connect and settings" (`/settings`) in the web app. Chang
 Make the tool theirs: if `me.name` and `me.handle` are empty, ask for their name, their social handle and (optionally)
 what they do, and save them. Never guess these.
 
-The app safe zone is not a preference: its numbers are fixed in the pipeline (top 220, bottom 450, sides 35, the button
-column right of x 945 below y 1160), the one source for the placement code, the check and the quality check.
+The app safe zone is not a preference: each app's numbers are fixed (`library/_shared/safe-zone.json`), the one source for the placement code, the check and the quality check.
 
 ## Changing a video that exists
 
@@ -350,9 +349,22 @@ A template is a reusable structure, a theme is a style. When a request matches a
 
 A storyboard is where the video is won or lost. Hold every one to this:
 
-- **Plan inside the app safe zone.** TikTok, Reels and Shorts draw their search bar over the top 220 px, and the
-  caption, name and buttons over the bottom 450 px (sides 35 px; the button column right of x 945 below y 1160; 1080x1920). Big text,
-  every graphic box and the face go inside it from the first storyboard; the user should never have to ask.
+- **Plan inside the app safe zone.** TikTok, Reels and Shorts draw their search bar over the top, and the caption, name
+  and buttons over the bottom and the right side. Captions, big text, every graphic box and the face go inside what is
+  left, from the first storyboard; the user should never have to ask. A clip of someone talking is held to the strictest
+  of the three apps, so one video is safe on all of them; `"platforms": ["tiktok"]` (or `"instagram"`, `"youtube"`, one
+  or more) holds it to those only, and `"ads": true` leaves room for an ad's button. On 1080x1920:
+
+  | | top | left | right | right, beside the buttons | bottom | bottom of an ad |
+  |---|---|---|---|---|---|---|
+  | all three (the default) | 288 | 120 | 192 | 227, below y 840 | 450 | 672 |
+  | `instagram` | 269 | 65 | 65 | 227, below y 1152 | 450 | 672 |
+  | `tiktok` | 240 | 120 | 120 | 180, below y 840 | 450 | 660 |
+  | `youtube` | 288 | 48 | 192 | 192 | 450 | 672 |
+
+  Ask which apps the video is for only if a graphic needs the room. A video drawn from scenes, without footage, is still
+  laid out to top 220, bottom 450, sides 35 and x 945 beside the buttons, with its captions between y 1470 and 1660,
+  unless it names its `platforms`.
   The check on save refuses overlay regions and layouts that put a box or the face there, the project page shades
   those edges, and the quality check fails headline words (`text-safe-zone`) or the face (`face-top-bar`) under them.
 - **Lots of visuals by default, when there is no footage.** Most beats show a picture that
@@ -404,9 +416,9 @@ the YuNet face detector; `contentskills_list_files {name, prefix: "faces.json"}`
 `bounds` give the area to keep clear. Put panels and counters above or below that area, and use
 a face-following piece (`props.locate`) when a graphic should follow the face. Zooms push in toward the face automatically.
 
-**The face never sits at the very top of the frame** (the user's rule): above y 220 it is under the app's top bar and
+**The face never sits at the very top of the frame** (the user's rule): above y 288 it is under an app's top bar and
 search field. This holds in every scene and every layout: a small clip window (a plate above a chart, a card) starts at
-y 220 or lower, never at the top edge; in a full layout keep the face (forehead included) below y 220, lowering `face`
+y 288 or lower, never at the top edge; in a full layout keep the face (forehead included) below y 288, lowering `face`
 (fy) or that moment's zoom if needed. The quality check fails it (`face-top-bar`).
 
 ## Layout, colour and variety (every video)
@@ -559,8 +571,9 @@ styles caption words and `"tone": "light"` darkens captions on light backgrounds
 
 ### Captions and the quality check
 
-The frame is 1080×1920; captions
-must stay inside x 35–1045 (945 on the right below y 1160) and y 220–1660 (captions may sit lower than graphics, whose bottom is 1470; the user's preferred caption line is `captions.bottom` in settings, about y 1650 by default, with captions on all the way through). Captions sync: the word being spoken must be
+The frame is 1080×1920; captions stay inside the app safe zone like everything else (the table under "Plan inside the
+app safe zone"), and are on all the way through. **Never three rows:** a caption is one or two rows of text. A phrase
+that would take three is shown as two captions by itself, so there is nothing to set. Captions sync: the word being spoken must be
 in the caption on screen, so a phrase must not span a shot cut, and the last word of a shot must end before the cut.
 
 ### Voice

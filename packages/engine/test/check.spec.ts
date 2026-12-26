@@ -370,4 +370,28 @@ describe('custom themes', () => {
     expect(over('marker-slip')).toEqual([expect.stringMatching(/^captions "marker-slip": plain letters .* outline: marker-box\.$/)]);
     expect(over('marker-box')).toEqual([]);
   });
+
+  it('does the same over a busy picture, such as a patterned top', () => {
+    const plain = (busy: number) =>
+      check({ ...talkingHead, theme: 'minimal', captions: 'top-line' }, { faces: { captionBand: { light: 0, busy } } }).problems.filter((problem) => problem.startsWith('captions "'));
+    expect(plain(0.8)).toEqual([expect.stringMatching(/busy for 80% of the clip/)]);
+    expect(plain(0.1)).toEqual([]);
+  });
+
+  it('holds a graphic to the safe zone of the apps the video is for', () => {
+    const at = (y: number, height: number, more: Storyboard = {}) =>
+      check({ ...talkingHead, ...more, overlays: [{ piece: 'text/lower-third', start: 1, end: 3, region: { x: 120, y, width: 700, height } }] }, { edl: { duration: { after: 36.167 } }, faces: { duration: 36.167 } })
+        .problems.filter((problem) => /under the app's|into the app's/.test(problem));
+    expect(at(240, 300)).toHaveLength(1); // clear on TikTok, under the top bar on the other two
+    expect(at(240, 300, { platforms: ['tiktok'] })).toEqual([]);
+    expect(at(1100, 360)).toEqual([]);
+    expect(at(1100, 360, { ads: true })).toHaveLength(1); // an ad has a button there
+  });
+
+  it('names the apps it knows when "platforms" holds something else', () => {
+    for (const platforms of [['vine'], [], 'tiktok', [{}]]) {
+      expect(check({ ...faceless, platforms }).problems).toEqual([expect.stringMatching(/"platforms" lists the apps.*"instagram", "tiktok", "youtube"/)]);
+    }
+    expect(check({ ...faceless, ads: 'yes' }).problems).toEqual([expect.stringMatching(/"ads" is true/)]);
+  });
 });

@@ -83,11 +83,15 @@ export interface Skill {
   files: { path: string; text: string }[];
 }
 
+/** The part of a 1080x1920 frame an app leaves clear of its own UI: beside the buttons (below `split`) the right edge is `rightLow`. */
+export type SafeZone = Record<'left' | 'top' | 'right' | 'rightLow' | 'split' | 'bottom', number>;
+
 export interface Catalog {
   source: { commit: string | null };
   skills: Skill[];
   templates: Template[];
-  safeZone: Record<string, number>;
+  /** library/_shared/safe-zone.json: the zone of a video drawn from scenes, and each app's own. */
+  safeZone: SafeZone & { platforms: Record<string, SafeZone & { adsBottom: number }> };
   collections: Collection[];
 }
 

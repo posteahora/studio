@@ -2,7 +2,7 @@
 the app safe zone and every graphic's box drawn on top.
   python pipeline/sketch.py <manifest.json>
 manifest: {"panels": [{"src": frame.jpg, "dst": sketch.jpg, "face": {x, y, w, h} | null,
-                       "boxes": [{x, y, w, h, n}], "safe": true}]}       (all positions 0..1 of the frame)
+                       "boxes": [{x, y, w, h, n}], "safe": [x0, y0, x1, y1]}]}       (all positions 0..1 of the frame)
 """
 import json, math, sys
 import cv2
@@ -10,8 +10,6 @@ import numpy as np
 
 PAPER = np.array([238, 244, 248], np.float32)          # BGR, warm off-white
 FACE = (60, 60, 214); BOX = (40, 140, 240); SAFE = (200, 160, 90)
-# Reels / TikTok / Shorts cover the top 220 px, bottom 450 px and 35 px each side of a 1080x1920 frame.
-SAFE_ZONE = (35 / 1080, 220 / 1920, 1 - 35 / 1080, 1 - 450 / 1920)
 
 
 def pencil(img):
@@ -51,8 +49,8 @@ def badge(img, x, y, n, color, r):
 
 def annotate(img, panel):
     h, w = img.shape[:2]; th = max(1, round(w / 260)); dash = max(6, w // 45)
-    if panel.get('safe', True):
-        x0, y0, x1, y1 = SAFE_ZONE
+    if panel.get('safe'):
+        x0, y0, x1, y1 = panel['safe']      # the app safe zone of this storyboard (safeZone in library/_shared/placement.js)
         dashed_rect(img, x0 * w, y0 * h, x1 * w, y1 * h, SAFE, th, dash)
     f = panel.get('face')
     if f:

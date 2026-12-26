@@ -7,7 +7,7 @@ round of notes.
    with the middle of each move's slot, up to 12 on one sheet. For a longer video take the strongest twelve.
 2. **Open the sheet** and go through it at phone size:
    - Can you read every word in one glance, captions included?
-   - Is the face clear, with its hair and forehead, and below y 220 in every window?
+   - Is the face clear, with its hair and forehead, and below y 288 in every window?
    - Does any word lose letters behind the head or past the edge?
    - Is every figure and label something the speaker said?
    - Has the graphic finished arriving at the middle of its slot?

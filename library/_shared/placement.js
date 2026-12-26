@@ -3,11 +3,24 @@
 // the numbers live in safe-zone.json, which pipeline/qa.py and library/_shared/signature.py read too.
 // Rectangles are [x0, y0, x1, y1] in frame pixels.
 
-/** Reels, TikTok and Shorts cover the top 220 px, the bottom 450 px, 35 px each side, and the button column (right edge x 945) below y 1160 (1080x1920). */
 import ZONE from './safe-zone.json' with {type: 'json'};
 // Graphics stay inside left..right, top..bottom (rightLow below y = split, the button column); captions may go down to captionBottom.
+/** The zone of a video drawn from scenes. */
 export const SAFE = {left: ZONE.left, top: ZONE.top, right: ZONE.right, rightLow: ZONE.rightLow, split: ZONE.split, bottom: ZONE.bottom, captionBottom: ZONE.captionBottom};
-const safeFor = (W, H) => { const sx = W / 1080, sy = H / 1920; return {left: SAFE.left * sx, top: SAFE.top * sy, right: SAFE.right * sx, rightLow: SAFE.rightLow * sx, split: SAFE.split * sy, captionBottom: SAFE.captionBottom * sy, bottom: SAFE.bottom * sy}; };
+/** The apps a storyboard's "platforms" may name. */
+export const PLATFORMS = Object.keys(ZONE.platforms);
+/**
+ * The safe zone a storyboard is held to. A clip of someone talking, or any storyboard that names its "platforms": the
+ * strictest of those apps (all of them when none is named), captions included; "ads": true leaves room for an ad's button.
+ */
+export function safeZone(storyboard) {
+  const named = Array.isArray(storyboard?.platforms) ? PLATFORMS.filter(p => storyboard.platforms.includes(p)) : [];
+  if (!storyboard?.footage && !named.length) return SAFE;
+  const zones = (named.length ? named : PLATFORMS).map(p => ZONE.platforms[p]), most = key => Math.max(...zones.map(z => z[key])), least = key => Math.min(...zones.map(z => z[key]));
+  const bottom = least(storyboard.ads === true ? 'adsBottom' : 'bottom');
+  return {left: most('left'), top: most('top'), right: least('right'), rightLow: least('rightLow'), split: least('split'), bottom, captionBottom: bottom};
+}
+const safeFor = (W, H, zone = SAFE) => { const sx = W / 1080, sy = H / 1920; return {left: zone.left * sx, top: zone.top * sy, right: zone.right * sx, rightLow: zone.rightLow * sx, split: zone.split * sy, captionBottom: zone.captionBottom * sy, bottom: zone.bottom * sy}; };
 
 /** The face box from the tracker (0..1 of the frame) as the area to keep clear: forehead and hair above the detector box, a little below the chin. */
 export function faceKeep(face, W, H, pad = 0) {
@@ -43,8 +56,8 @@ export function readOccupancy(json) {
 }
 
 /** How bad a caption at `rect` is: on the face counts most, then on other graphics, then outside the safe zone. */
-export function captionCost(rect, {face, covered, W = 1080, H = 1920}) {
-  const z = safeFor(W, H), a = Math.max(1, area(rect)), right = rect[3] > z.split ? z.rightLow : z.right;
+export function captionCost(rect, {face, covered, W = 1080, H = 1920, zone}) {
+  const z = safeFor(W, H, zone), a = Math.max(1, area(rect)), right = rect[3] > z.split ? z.rightLow : z.right;
   const inside = overlap(rect, [z.left, z.top, right, z.captionBottom]) / a;
   const onFace = face ? overlap(rect, face) / Math.max(1, area(face)) : 0;
   // Any real touch of the face costs more than leaving the safe zone: a caption under the app's own text beats one across the mouth.
@@ -63,13 +76,14 @@ const EDGE = 20;      // px (of 1080) a caption that had to be fitted keeps clea
 
 /**
  * A caption kept at its style's own spot ("captionPlacement": "fixed") but too wide for the app safe zone there, such
- * as a very long word: shrunk about its own centre to the lane's width (x 35-1045, or 35-945 beside the buttons
- * below y 1160) and moved sideways only as far as it needs, never up or down. Returns {dx, scale}; {0, 1} when it fits.
+ * as a very long word: shrunk about its own centre to the lane's width (narrower beside the buttons) and moved only as
+ * far as it needs to be inside, sideways or up and down. Returns {dx, dy, scale}; {0, 0, 1} when it fits.
  */
-export function fitCaption(rect, {W = 1080, H = 1920} = {}) {
-  const z = safeFor(W, H), m = EDGE * W / 1080, right = rect[3] > z.split ? z.rightLow : z.right, w = rect[2] - rect[0];
+export function fitCaption(rect, {W = 1080, H = 1920, zone} = {}) {
+  const z = safeFor(W, H, zone), m = EDGE * W / 1080, right = rect[3] > z.split ? z.rightLow : z.right, w = rect[2] - rect[0];
   const scale = laneScale(w, z.left, right, m);
-  return {dx: sideways((rect[0] + rect[2]) / 2, w * scale / 2, z.left, right, m), scale};
+  const cy = (rect[1] + rect[3]) / 2, hh = (rect[3] - rect[1]) * scale / 2, y = Math.max(z.top + hh, Math.min(cy, z.captionBottom - hh));
+  return {dx: sideways((rect[0] + rect[2]) / 2, w * scale / 2, z.left, right, m), dy: y - cy, scale};
 }
 
 /**
@@ -79,8 +93,8 @@ export function fitCaption(rect, {W = 1080, H = 1920} = {}) {
  * (a very long word) starts at the size that fits it, beside the buttons first (the usual low spot), then above them.
  * Returns {dx, dy, scale, cost}: move the caption by dx, dy pixels and scale it about its centre.
  */
-export function placeCaption(rect, {face, covered, W = 1080, H = 1920}) {
-  const z = safeFor(W, H), cx = (rect[0] + rect[2]) / 2, cy = (rect[1] + rect[3]) / 2, w = rect[2] - rect[0], h = rect[3] - rect[1], gap = 24 * H / 1920, m = EDGE * W / 1080;
+export function placeCaption(rect, {face, covered, W = 1080, H = 1920, zone}) {
+  const z = safeFor(W, H, zone), cx = (rect[0] + rect[2]) / 2, cy = (rect[1] + rect[3]) / 2, w = rect[2] - rect[0], h = rect[3] - rect[1], gap = 24 * H / 1920, m = EDGE * W / 1080;
   let best = null; const tried = new Set();
   for (const step of [1, .85, .72]) for (const right of [z.rightLow, z.right]) {
     const scale = step * laneScale(w, z.left, right, m), hw = w * scale / 2, hh = h * scale / 2, dx = sideways(cx, hw, z.left, right, m);
@@ -93,10 +107,10 @@ export function placeCaption(rect, {face, covered, W = 1080, H = 1920}) {
     for (let y = bottom - hh + 20 * H / 1920; y + hh <= .93 * H; y += 20 * H / 1920) ys.push(y);     // last resort: below the safe zone (qa fails it, but the face stays clear)
     for (const y of ys) {
       if (y - hh < z.top || y + hh > .93 * H) continue;
-      const cost = captionCost(at(y), {face, covered, W, H});
+      const cost = captionCost(at(y), {face, covered, W, H, zone});
       if (cost <= .01) return {dx, dy: y - cy, scale, cost};
       if (!best || cost < best.cost) best = {dx, dy: y - cy, scale, cost};
     }
   }
-  return best ?? {dx: 0, dy: 0, scale: 1, cost: captionCost(rect, {face, covered, W, H})};
+  return best ?? {dx: 0, dy: 0, scale: 1, cost: captionCost(rect, {face, covered, W, H, zone})};
 }

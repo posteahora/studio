@@ -54,7 +54,7 @@ export interface CheckInput {
   /** The collection every theme can use (shared overlays, sounds, effects). */
   shared: Collection;
   /** The safe zone of the vertical-video apps, in 1080x1920 frame pixels. */
-  safeZone: Record<string, number>;
+  safeZone: SafeZones;
 }
 
 export interface CheckResult {
@@ -330,11 +330,12 @@ function cutProblems(input: CheckInput): string[] {
   return problems;
 }
 
-/** Captions that will not be readable over a bright picture. Ported from `captionProblems`. */
+/** Captions that will not be readable over a bright or busy picture. Ported from `captionProblems`. */
 function captionProblems(input: CheckInput, ctx: Context): string[] {
   const { storyboard } = input;
-  const light = storyboard.footage && input.faces?.captionBand?.light;
-  if (!light || light <= 0.15) return [];
+  const { light = 0, busy = 0 } = (storyboard.footage && input.faces?.captionBand) || {};
+  if (light <= 0.15 && busy <= 0.3) return [];
+  const why = [light > 0.15 ? `bright for ${Math.round(light * 100)}% of the clip` : '', busy > 0.3 ? `busy for ${Math.round(busy * 100)}% of ${light > 0.15 ? 'it' : 'the clip'}` : ''].filter(Boolean).join(' and ');
   let styles: { id: string; backed: boolean }[];   // backed: own box or outline, or dark ink by itself on bright pictures (inkOnLight)
   try {
     styles = captionStylesOf(ctx.theme());
@@ -345,17 +346,41 @@ function captionProblems(input: CheckInput, ctx: Context): string[] {
   const backed = styles.filter((style) => style.backed).map((style) => style.id);
   const weak = [...new Set(used)].filter((id) => styles.some((style) => style.id === id && !style.backed));
   return weak.length && backed.length
-    ? [`captions "${weak.join('", "')}": plain letters with no box, and the picture behind the captions is bright for ${Math.round(light * 100)}% of the clip, so they would fail the contrast check after the make. Use a style with its own box or outline: ${backed.join(', ')}.`]
+    ? [`captions "${weak.join('", "')}": plain letters with no box, and the picture behind the captions is ${why}, so they would be hard to read. Use a style with its own box or outline: ${backed.join(', ')}.`]
     : [];
+}
+
+type Zone = Record<'left' | 'top' | 'right' | 'rightLow' | 'split' | 'bottom', number>;
+/** library/_shared/safe-zone.json: the zone of a video drawn from scenes, and each app's own. */
+export type SafeZones = Zone & { platforms: Record<string, Zone & { adsBottom: number }> };
+
+/** The part of the zone the check reads, for the apps a storyboard is for. Ported from `safeZone` in library/_shared/placement.js. */
+function safeZoneOf(storyboard: Storyboard, zones: SafeZones): { top: number; bottom: number } {
+  const all = Object.keys(zones.platforms);
+  const named = Array.isArray(storyboard.platforms) ? all.filter((id) => storyboard.platforms.includes(id)) : [];
+  if (!storyboard.footage && !named.length) return zones;
+  const list = Object.entries(zones.platforms).filter(([id]) => !named.length || named.includes(id)).map(([, zone]) => zone);
+  return {
+    top: Math.max(...list.map((zone) => zone.top)),
+    bottom: Math.min(...list.map((zone) => (storyboard.ads === true ? zone.adsBottom : zone.bottom))),
+  };
 }
 
 /** The app safe zone, decided in the storyboard. Ported from `safeZoneProblems`. */
 function safeZoneProblems(input: CheckInput): string[] {
-  const { storyboard, safeZone: SAFE } = input;
-  if (!storyboard.footage) return [];
-  const [top, bottom, left, right] = [SAFE.top ?? 220, SAFE.bottom ?? 1470, SAFE.left ?? 35, SAFE.right ?? 1045];
-  const tol = 10;
+  const { storyboard, safeZone } = input;
+  const { platforms, ads } = storyboard;
+  const known = Object.keys(safeZone.platforms);
   const out: string[] = [];
+  if (platforms !== undefined && !(Array.isArray(platforms) && platforms.length && platforms.every((id) => known.includes(id)))) {
+    out.push(`"platforms" lists the apps the video is for: any of ${known.map((id) => `"${id}"`).join(', ')}. Leave it out to keep it safe on all of them.`);
+  }
+  if (ads !== undefined && typeof ads !== 'boolean') out.push('"ads" is true (the video runs as an ad, so the app draws a button over more of the bottom) or false.');
+  if (!storyboard.footage) return out;
+  const { top, bottom } = safeZoneOf(storyboard, safeZone);
+  // A box may be wider than its words: the sides here are only the frame's margin, and the quality check measures the words.
+  const { left, right } = safeZone;
+  const tol = 10;
   const box = (r: any) => `y ${Math.round(r.y)} to ${Math.round(r.y + r.height)}`;
   // An entry that is not an object is checkFootageStoryboard's to name.
   for (const o of objectsOf(storyboard.overlays)) {
