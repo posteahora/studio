@@ -264,6 +264,8 @@ function eventSoundProblems(storyboard, sfx) {
   for (const [kind] of EVENT_LISTS) (Array.isArray(storyboard[kind]) ? storyboard[kind] : []).forEach((x, i) => {
     if (isObject(x) && x.sound && sfx && sfx.size && !sfx.has(x.sound)) problems.push(`${kind} ${i + 1}: "sound": "${x.sound}" is not in library/_shared/sfx. Options: ${[...sfx].join(', ')}, or null for none.`);
   });
+  const level = storyboard.voiceLufs;
+  if (level !== undefined && level !== null && !(typeof level === 'number' && level >= -30 && level <= -5)) problems.push(`"voiceLufs" is the voice's loudness, a number from -30 to -5 (leave it out for the user's own level), got ${JSON.stringify(level).slice(0, 60)}.`);
   return problems;
 }
 
@@ -534,10 +536,14 @@ export function projectStats(storyboard, edl = null) {
     edl: edl ? {before: edl.duration?.before, after: edl.duration?.after, cuts: (edl.cuts ?? []).length, segments: (edl.segments ?? []).map(s => ({in: s.in, out: s.out, at: s.at, length: s.length})), pauses: (edl.pauses ?? []).map(p => ({from: p.from, to: p.to}))} : null};
 }
 
+/** A file inside the project, as a storyboard or a data file names it: "footage.mp4", "edit/clean.mp4". Plain steps down from the project's folder, nothing else. */
+export const isProjectFile = path => typeof path === 'string' && path.length <= 300 && !/[\\\u0000-\u001f]/.test(path) && path.split('/').every(step => step && !/^[.-]/.test(step));
+
 /** `library` = the storyboard theme's {pieces, captions, effects, transitions}; `libraryOf(theme)` reads another theme's, for overlays, effects and transitions that name their own ("theme": "neon-coast"); `sfx` = Set of sound names. */
 export function checkFootageStoryboard(storyboard, library, libraryOf = () => library, sfx = null) {
   const problems = eventSoundProblems(storyboard, sfx), duration = storyboard.footage?.duration;
   if (!storyboard.footage?.file || !(duration > 0)) return ['"footage" needs "file" and "duration". Start footage projects with: npm run footage <project> <video>'];
+  if (!isProjectFile(storyboard.footage.file)) problems.push('"footage": "file" is a file in the project\'s own folder, e.g. "footage.mp4".');
   const lib = (item, label) => { if (!item.theme) return library; try { return libraryOf(item.theme); } catch (error) { problems.push(`${label}: ${error.message.split('\n')[0]}`); return null; } };
   if (storyboard.captions && !library.captions.has(storyboard.captions)) problems.push(`Unknown caption style "${storyboard.captions}". Options: ${[...library.captions].join(', ')}.`);
   // Each list: a list that is not a list, or an entry that is not an object, is one problem and the rest is still checked.

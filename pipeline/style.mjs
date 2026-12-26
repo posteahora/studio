@@ -18,6 +18,7 @@
 // are taken from a reference — colours, pace, type feel — never its layouts, graphics or assets.
 import {spawnSync} from 'node:child_process';
 import {settings} from './settings.mjs';
+import {checkMedia} from './inputs.mjs';
 import {existsSync, mkdirSync, readFileSync, readdirSync, writeFileSync} from 'node:fs';
 import {basename, join, resolve} from 'node:path';
 import {root, paths} from './tools.mjs';
@@ -68,6 +69,7 @@ function from(input, opts) {
     if (r.status !== 0 || !existsSync(video)) throw Error(`Could not download ${input}.${cookies ? '' : ' Instagram usually needs a login: ask the user, then add --cookies <their browser> (or set style.cookiesBrowser in settings/user.json).'} Or save the reel yourself and run: npm run style -- from <file> --name ${name}`);
   }
   if (!existsSync(video)) throw Error(`No such file: ${input}`);
+  checkMedia(video);
   const r = spawnSync(python, [join(root, 'pipeline/style.py'), video, dir], {encoding: 'utf8'});
   if (r.status !== 0) throw Error(r.stderr || 'style.py failed');
   const analysis = read(join(dir, 'analysis.json')), file = refFile(name);

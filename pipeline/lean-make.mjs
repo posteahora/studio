@@ -23,9 +23,10 @@
 import {spawn, spawnSync} from 'node:child_process';
 import {cpSync, existsSync, mkdirSync, mkdtempSync, realpathSync, renameSync, rmSync, writeFileSync} from 'node:fs';
 import {basename, dirname, join, resolve} from 'node:path';
-import {root, problemsOf, readProjectJson, readStoryboard, sfxDir} from './check.mjs';
+import {root, problemsOf, projectFile, readProjectJson, readStoryboard, sfxDir} from './check.mjs';
 import {buildFootageTimeline, DEFAULT_THEME} from './timeline.js';
 import {openDraft} from './browser.mjs';
+import {checkMedia} from './inputs.mjs';
 import {effectsPython} from './tools.mjs';
 import {houseLufs, settings} from './settings.mjs';
 import {buildAss, captionWindows, fontsDirFor, inWindows, mergeWindows, resolveLook} from './captions-simple.mjs';
@@ -46,6 +47,7 @@ try {
   if (capMode === 'ass' && !storyboard.captions) throw Error('--captions ass needs a caption style in the storyboard ("captions": "<style>"), so it knows what look to draw.');
   if (!storyboard.footage) throw Error('lean-make is for footage projects for now (shot storyboards are a later milestone).');
   const problems = problemsOf(storyboard); if (problems.length) throw Error('Fix the storyboard first:\n' + problems.map(p => '  - ' + p).join('\n'));
+  checkMedia(join(root, 'projects', project, storyboard.footage.file));
   const words = readProjectJson(project, 'words.json')?.words ?? [], faces = readProjectJson(project, 'faces.json');
   const timeline = buildFootageTimeline(storyboard, words, faces), {width, height, fps} = timeline.format;
   const total = Math.floor(timeline.duration * fps);
@@ -150,7 +152,7 @@ try {
       console.log(`Captions: subtitle burn-in of the "${storyboard.captions}" style (${look.font}, highlight ${look.highlight === false ? 'off' : look.highlight}, ${look.position})`);
     }
     const ffmpeg = spawn('ffmpeg', ['-v', 'error', '-y',
-      '-ss', (from / fps).toFixed(6), '-i', join(dir, storyboard.footage.file),
+      '-ss', (from / fps).toFixed(6), '-i', projectFile(project, storyboard.footage.file),
       '-f', 'image2pipe', '-c:v', 'png', '-framerate', String(fps), '-i', '-',
       // At another --scale the footage is sized to the graphics first: they are drawn at W x H, and laid over
       // full-size footage a half-size draft showed them at half size in the top left corner. (Even numbers:

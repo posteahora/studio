@@ -62,7 +62,7 @@ export interface JobInput {
   wait?: number;
   maxHeight?: number;
   file?: string;
-  mode?: 'scenes' | 'strip' | 'moments' | 'run';
+  mode?: 'scenes' | 'strip' | 'moments' | 'run' | 'ideas';
   seconds?: number[];
   section?: string;
   label?: string;
@@ -164,6 +164,7 @@ export function makeJobService(deps: {
         if (project.kind !== 'footage') return missing('Frames are for a talking-head video. For a video from a script, use "stills".');
         if ((input.mode ?? 'scenes') === 'moments' && !input.seconds?.length) return missing('Frames of chosen moments need "seconds": the times to look at.');
         if (input.mode === 'run' && !(input.from !== undefined && input.to !== undefined && input.to > input.from && input.to - input.from <= 20)) return missing('A run of frames needs "from" and "to" in seconds, at most 20 seconds apart.');
+        if (input.mode === 'ideas' && !(Array.isArray(project.storyboard.ideas) && project.storyboard.ideas.length > 0)) return missing('This storyboard has no "ideas" to draw. Add them to it first: other ways a section could look, for the user to choose from.');
         return valid();
       case 'make': {
         // The final video is only made from a storyboard the user approved.

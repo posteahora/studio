@@ -7,6 +7,7 @@ import { copyFile, cp, readdir, readFile, rename, rm, writeFile } from 'node:fs/
 import { join } from 'node:path';
 import { runCarouselJob } from './carousel';
 import { commandsFor, STYLE_REFERENCE } from './commands';
+import { NotMediaError } from './media';
 import type { RunCommand } from './run-command';
 import { badThemeName, changedStoryboard, collectOutputs, disposeWorkspace, prepareWorkspace, sweep, syncReview, type Workspace } from './workspace';
 
@@ -264,7 +265,7 @@ async function runClaimed(deps: JobDeps, job: Selectable<JobsTable>): Promise<vo
   } catch (error) {
     clearInterval(ticker);
     deps.log.error({ err: error, jobId }, 'job crashed');
-    await finish('failed', { error: 'The job could not be run. Try again; if it keeps failing, the service has a problem.', log: tidy(output, deps.pipelineDir, project.name).slice(-LOG_TAIL) });
+    await finish('failed', { error: error instanceof NotMediaError ? error.message : 'The job could not be run. Try again; if it keeps failing, the service has a problem.', log: tidy(output, deps.pipelineDir, project.name).slice(-LOG_TAIL) });
   } finally {
     clearInterval(ticker);
     if (workspace) await disposeWorkspace(deps, project.id, workspace).catch((error: unknown) => deps.log.error({ err: error, jobId }, 'could not clean up the workspace'));

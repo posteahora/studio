@@ -11,7 +11,7 @@
 //             every shot in exactly one section, in running order (times follow the narration)
 // A storyboard without "sections" still has them: they are derived (sectionsOf) — one per shot, or for
 // footage from the cuts in the picture (transitions, layout changes, full-screen cutaways).
-import {effectPlan, soundCues, transitionPlan} from './timeline.js';
+import {effectPlan, entriesOf, isObject, objectsOf, soundCues, transitionPlan} from './timeline.js';
 
 const ID = /^[a-z0-9-]+$/, EPS = 2e-3;
 const r3 = x => Math.round(x * 1000) / 1000;
@@ -177,3 +177,110 @@ export function lanesOf(storyboard, timeline) {
 
 /** What is on screen between two moments, lane by lane (items that overlap the range). */
 export const within = (lanes, start, end) => lanes.map(l => ({...l, items: l.items.filter(i => i.start < end - SLACK && i.end > start + SLACK)})).filter(l => l.items.length);
+
+// ---------- the moves of a talking-head edit ----------
+
+/** The moves of a talking-head edit, in order: graphics, layout changes, eased zooms and effects. Moves within 0.3 s of each
+ * other are one move (a card that lands with its layout). A hard punch-in hides a jump cut, an effect over the whole clip is
+ * a look, and going back to the full frame ends a move: none is counted. */
+export function editMoves(storyboard) {
+  const D = storyboard.footage.duration, times = [
+    ...objectsOf(storyboard.overlays).filter(o => o.end - o.start < D * .8).map(o => [o.start, o.piece]),
+    ...objectsOf(storyboard.layouts).filter(l => l.at > .05 && l.to !== 'full').map(l => [l.at, `layout ${l.to ?? 'change'}`]),
+    ...objectsOf(storyboard.zooms).filter(z => (z.rampIn ?? z.ramp ?? .22) > 0).map(z => [z.start, 'zoom']),
+    ...objectsOf(storyboard.effects).filter(e => (e.seconds ?? .3) < D * .8).map(e => [e.at, e.name]),
+  ].filter(([t]) => typeof t === 'number').sort((a, b) => a[0] - b[0]);
+  return times.reduce((out, [at, name]) => { const last = out.at(-1); if (last && at - last.at <= .3) last.names.push(name); else out.push({at, names: [name]}); return out; }, []);
+}
+/** The seconds of talking head one move needs, on average. */
+export const ROOM = 2;
+/** The most moves a talking-head edit of this length has room for. */
+export const mostMoves = storyboard => Math.max(2, Math.floor(storyboard.footage.duration / ROOM));
+
+// ---------- ideas: ready choices for a section ----------
+//
+// Someone who knows nothing about editing cannot fill an empty note field, but can point at a picture. So a talking-head
+// storyboard may carry "ideas": other ways one section could look, each a complete change the pipeline can draw.
+//   "ideas": [{"section": "hook", "id": "big-number", "title": "Big number", "why": "You say a number. …", "suggested": true,
+//              "colors": [{"name": "White", "hex": "#ffffff"}, …], "change": {"overlays": [ … ], "zooms": []}}]
+// "change" replaces, inside the section, every list it names (an empty list takes those away); lists it leaves out stay.
+// Ideas are never part of the video: the make ignores them until one is written into the storyboard itself.
+
+/** The lists an idea may change, and the field that says when an entry of each begins. */
+const IDEA_LISTS = {overlays: 'start', zooms: 'start', effects: 'at', layouts: 'at', captionTrack: 'start'};
+export const IDEAS_PER_SECTION = 3;
+/** The most ideas a storyboard may hold: each is checked and drawn. */
+const MOST_IDEAS = 120;
+/** The idea that takes a section back to how it was before the user's last choice; it is kept beside the others. */
+export const BEFORE = 'before';
+const IDEA = ['an idea', 'ideas', 'An idea is an object with "section", "id", "title", "why" and "change".'];
+
+/** The storyboard as it would be with one idea in place, without the list of ideas itself. */
+export function withIdea(storyboard, section, idea) {
+  const {ideas, ...out} = storyboard, inside = t => t >= section.start - EPS && t < section.end - EPS;
+  for (const [list, at] of Object.entries(IDEA_LISTS)) {
+    if (!Array.isArray(idea.change?.[list])) continue;
+    const now = objectsOf(storyboard[list]);
+    out[list] = [...now.filter(e => !inside(e[at])), ...objectsOf(idea.change[list])].sort((a, b) => a[at] - b[at]);
+    // A layout holds until the next one: what follows the section keeps the arrangement it had.
+    if (list === 'layouts' && section.end < storyboard.footage.duration - EPS && !now.some(l => Math.abs(l.at - section.end) <= EPS)) {
+      const upTo = keys => keys.filter(l => l.at < section.end - EPS).sort((a, b) => a.at - b.at).at(-1) ?? {to: 'full'}, was = upTo(now), is = upTo(out.layouts);
+      const shape = ({at: _at, ramp: _ramp, ease: _ease, ...rest}) => JSON.stringify(rest);
+      if (shape(was) !== shape(is)) out.layouts = [...out.layouts, {...was, at: section.end}].sort((a, b) => a.at - b.at);
+    }
+  }
+  return out;
+}
+
+/** The ideas of a storyboard that can be drawn, each with its section: [{section, idea}]. */
+export function ideasOf(storyboard) {
+  const sections = new Map(sectionsOf(storyboard).map(s => [s.id, s]));
+  return objectsOf(storyboard.ideas).filter(idea => sections.has(idea.section) && isObject(idea.change)).map(idea => ({section: sections.get(idea.section), idea}));
+}
+
+/** The moves there would be with several ideas in place, one a section, and how many there is room for. */
+export function movesWith(storyboard, chosen) {
+  const all = chosen.reduce((sb, {section, idea}) => withIdea(sb, section, idea), storyboard);
+  return {moves: editMoves(all).length, most: mostMoves(storyboard)};
+}
+
+/**
+ * Problems with a storyboard's "ideas". Each must be complete, belong to a named section and pass, on its own, everything the
+ * storyboard has to pass: an idea on the page is one the user can have.
+ * @param judge  (storyboard, full) -> its problems (the caller's own checks, run on the storyboard with the idea in place; not
+ *   `full`: only whether it can be drawn, not how a talking head should move)
+ */
+export function checkIdeas(storyboard, judge) {
+  if (storyboard.ideas == null) return [];
+  if (!storyboard.footage) return ['"ideas" are for a talking-head storyboard. In a video from a script, give the shot more "candidates" instead.'];
+  if (!Array.isArray(storyboard.sections) || !storyboard.sections.length) return ['"ideas" belong to sections: name the parts of the video in "sections" first.'];
+  if (Array.isArray(storyboard.ideas) && storyboard.ideas.length > MOST_IDEAS) return [`${storyboard.ideas.length} ideas: a storyboard holds at most ${MOST_IDEAS}. Keep the ideas for the moments that matter most.`];
+  const problems = [], sections = new Map(sectionsOf(storyboard).map(s => [s.id, s])), seen = new Set(), count = new Map(), suggested = new Set();
+  const names = [...sections.keys()].slice(0, 40).join(', ').slice(0, 600);
+  const already = new Set(judge(storyboard, true));       // what the storyboard says of itself is not an idea's fault
+  const text = (value, most) => typeof value === 'string' && value.trim().length > 0 && value.length <= most;
+  for (const [idea, i] of entriesOf(storyboard.ideas, problems, '"ideas"', n => `Idea ${n + 1}`, IDEA)) {
+    const name = `Idea ${i + 1}${typeof idea.id === 'string' ? ` "${idea.id}"` : ''}`, section = sections.get(idea.section), mine = [];
+    if (!section) mine.push(`${name}: "section" is one of ${names}.`);
+    if (typeof idea.id !== 'string' || !ID.test(idea.id) || idea.id.length > 40) mine.push(`${name}: needs an "id" made of lowercase letters, digits and dashes, up to 40.`);
+    else if (seen.has(`${idea.section}/${idea.id}`)) mine.push(`${name}: section "${idea.section}" has two ideas with this id.`);
+    seen.add(`${idea.section}/${idea.id}`);
+    if (!text(idea.title, 40)) mine.push(`${name}: needs a "title" of a few plain words (up to 40 characters), such as "Big number".`);
+    if (!text(idea.why, 140)) mine.push(`${name}: needs a "why": one plain sentence (up to 140 characters) on what it does for the viewer here.`);
+    if (idea.suggested === true) { if (suggested.has(idea.section)) mine.push(`${name}: section "${idea.section}" already has a suggested idea. Suggest one at most.`); suggested.add(idea.section); }
+    if (idea.id !== BEFORE) { const n = (count.get(idea.section) ?? 0) + 1; count.set(idea.section, n); if (n === IDEAS_PER_SECTION + 1) mine.push(`Section "${idea.section}" has more than ${IDEAS_PER_SECTION} ideas. Keep the ${IDEAS_PER_SECTION} that differ most.`); }
+    if (idea.colors != null && !(Array.isArray(idea.colors) && idea.colors.length >= 2 && idea.colors.length <= 5 && idea.colors.every(c => isObject(c) && text(c.name, 20) && /^#[0-9a-fA-F]{6}$/.test(c.hex)))) mine.push(`${name}: "colors" is a list of 2 to 5 colours its words can take, each {"name", "hex": "#rrggbb"}, the one it is drawn in first. Leave it out when there is no choice.`);
+    const change = isObject(idea.change) ? idea.change : {}, lists = Object.keys(change), unknown = lists.filter(k => !(k in IDEA_LISTS));
+    if (!lists.length || unknown.length) mine.push(`${name}: "change" holds the section's new ${Object.keys(IDEA_LISTS).map(k => `"${k}"`).join(', ')}, any of them${unknown.length ? `, not ${unknown.map(k => `"${k}"`).join(', ')}` : ''}.`);
+    else if (section) for (const list of lists) {
+      for (const [e] of entriesOf(change[list], mine, `${name}: "${list}"`, n => `${name}: "${list}" ${n + 1}`, ['an entry', 'entries', 'It takes the same entries as the storyboard.'])) {
+        const t = e[IDEA_LISTS[list]];
+        if (!(t >= section.start - EPS && t < section.end - EPS)) mine.push(`${name}: an entry of "${list}" begins at ${t}s, outside section "${section.id}" (${r3(section.start)}–${r3(section.end)}s).`);
+      }
+    }
+    // Going back is not counted against the moves there is room for: it was in the storyboard once. It must still be drawable.
+    if (!mine.length) mine.push(...judge(withIdea(storyboard, section, idea), idea.id !== BEFORE).filter(p => !already.has(p)).map(p => `${name}, once chosen: ${p}`));
+    problems.push(...mine);
+  }
+  return problems;
+}

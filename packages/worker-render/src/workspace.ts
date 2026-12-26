@@ -3,8 +3,9 @@ import { storageKey, type ObjectStorage } from '@contentskills/storage';
 import { createHash } from 'node:crypto';
 import { cp, mkdir, readdir, readFile, rename, rm, stat, writeFile } from 'node:fs/promises';
 import { existsSync } from 'node:fs';
-import { dirname, extname, join } from 'node:path';
+import { basename, dirname, extname, join } from 'node:path';
 import { SPEC_FILE, TRIAL_SCRIPT } from './commands';
+import { assertMedia } from './media';
 import { IN_PROCESS_THEME_KINDS, layOverCatalog, THEME_FILE_LIMITS, themeFileEntries, themeFilePath } from '@contentskills/shared';
 
 /**
@@ -213,6 +214,7 @@ export async function writeThemeFolder(
       const target = join(dir, themeFilePath(file, SHADER_DIR));
       await mkdir(dirname(target), { recursive: true });
       await deps.storage.downloadTo(file.storage_key, target);
+      await assertMedia(target, `The theme file "${basename(target)}"`);
       // A kit and art are files only; the rest are listed in their category's catalog, so the pipeline's checker knows them.
       if (themeFileEntries(file).length === 0) continue;
       const catalogFile = join(categoryDir, 'catalog.json');
@@ -245,11 +247,17 @@ async function prepare(
   const files = await deps.db.selectFrom('files').select(['path', 'storage_key']).where('project_id', '=', project.id).where('status', '=', 'ready').execute();
   // A few at a time: enough to be quick, not so many that a big project floods the network.
   const queue = files.filter((file) => !AUTHORED.has(file.path) && !skip(file.path));
-  await Promise.all(
+  // Every download ends before a failure is reported, so that none lands in a folder that was already cleaned up.
+  const downloads = await Promise.allSettled(
     Array.from({ length: 6 }, async () => {
-      for (let file = queue.pop(); file; file = queue.pop()) await deps.storage.downloadTo(file.storage_key, join(dir, file.path));
+      for (let file = queue.pop(); file; file = queue.pop()) {
+        await deps.storage.downloadTo(file.storage_key, join(dir, file.path));
+        await assertMedia(join(dir, file.path), file.path);
+      }
     }),
   );
+  const failed = downloads.find((download) => download.status === 'rejected');
+  if (failed) throw failed.reason;
 
   // A project with no storyboard yet gets no file, so that preparing footage
   // writes its starter storyboard, as it does for a new local project.
@@ -327,8 +335,9 @@ async function prepare(
         // The mixer opens `<name>.mp3` whatever the track is; ffmpeg reads it by its content, so a wav or m4a is fine there.
         const fileName = `${bed.slug}.mp3`;
         const file = join(musicDir, fileName);
-        await deps.storage.downloadTo(bed.storage_key, file);
         partial.extraFiles.push(file);
+        await deps.storage.downloadTo(bed.storage_key, file);
+        await assertMedia(file, `The music track "${bed.slug}"`);
         partial.restore.push({ file: catalogFile, text: original });
         catalog.items = [...(catalog.items ?? []), { id: bed.slug, file: fileName, ...(bed.seconds ? { seconds: bed.seconds } : {}), ...(bed.beat_at !== null ? { beatAt: bed.beat_at } : {}), ...(bed.mood ? { mood: bed.mood } : {}) }];
         await writeFile(catalogFile, `${JSON.stringify(catalog, null, 1)}\n`);
