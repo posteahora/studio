@@ -81,8 +81,8 @@ export function commandsFor(kind: JobKind, context: { project: string; input: Re
       const { mode = 'scenes', seconds = [] } = context.input as { mode?: string; seconds?: number[] };
       const extra = [...(context.input.scale === 0.5 ? ['--scale', '0.5'] : []), ...(context.input.noCheck === true ? ['--no-check'] : [])];
       const args =
-        mode === 'strip' ? ['--strip'] : mode === 'moments' ? [...seconds.map(String), '--sheet', ...extra] : mode === 'run' ? [...flag('--from', context.input.from), ...flag('--to', context.input.to), ...flag('--fps', context.input.fps ?? 6), ...extra] : ['--scenes'];
-      return [{ label: mode === 'strip' ? 'Drawing the whole video at a glance' : 'Drawing the scenes', script: 'frames.mjs', args: [project, ...args] }];
+        mode === 'strip' ? ['--strip'] : mode === 'moments' ? [...seconds.map(String), '--sheet', ...extra] : mode === 'run' ? [...flag('--from', context.input.from), ...flag('--to', context.input.to), ...flag('--fps', context.input.fps ?? 6), ...extra] : mode === 'ideas' ? ['--ideas'] : ['--scenes'];
+      return [{ label: mode === 'strip' ? 'Drawing the whole video at a glance' : mode === 'ideas' ? 'Drawing the ideas' : 'Drawing the scenes', script: 'frames.mjs', args: [project, ...args] }];
     }
     case 'footage':
       // A clip that is already edited (or too short to cut) goes in as it is; the open-source command records that in the storyboard.

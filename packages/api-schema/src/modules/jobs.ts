@@ -27,7 +27,7 @@ const Nullable = <T extends Parameters<typeof Type.Union>[0][number]>(schema: T)
  * `example`: fills a new, empty project with one of the open-source repo's worked examples (`example`: its storyboard,
  * pictures, voice and footage), to open, change and make.
  * `pace`: measure a video's pacing in numbers (words per second, how often the picture changes).
- * `frames`: review stills of a talking-head project: one per section, a strip of the whole video, or chosen moments.
+ * `frames`: review stills of a talking-head project: one per section, a strip of the whole video, chosen moments, or the storyboard's `ideas`.
  */
 export const JobKind = Type.Union([
   Type.Literal('stills'),
@@ -155,7 +155,7 @@ export const jobs = {
         /** For `cut`: stretches of the recording with no word of their own to remove (a cough, a breath), in seconds: `12.3-12.9,40.1-40.6`. */
         sounds: Type.Optional(Type.String({ pattern: '^[0-9]{1,5}(\\.[0-9]{1,3})?-[0-9]{1,5}(\\.[0-9]{1,3})?(,[0-9]{1,5}(\\.[0-9]{1,3})?-[0-9]{1,5}(\\.[0-9]{1,3})?){0,99}$' })),
         /** For `frames`: `scenes` (one per section), `strip` (the whole video at a glance) or `moments` (with `seconds`). */
-        mode: Type.Optional(Type.Union([Type.Literal('scenes'), Type.Literal('strip'), Type.Literal('moments'), Type.Literal('run')])),
+        mode: Type.Optional(Type.Union([Type.Literal('scenes'), Type.Literal('strip'), Type.Literal('moments'), Type.Literal('run'), Type.Literal('ideas')])),
         seconds: Type.Optional(Type.Array(Type.Number({ minimum: 0, maximum: 36000 }), { minItems: 1, maxItems: 12 })),
         /** For `patch` and `preview`: a section id, or a range in seconds such as `18.2-20.4`. */
         section: Type.Optional(Type.String({ pattern: '^([a-z0-9][a-z0-9-]{0,59}|[0-9]{1,5}(\\.[0-9]{1,3})?-[0-9]{1,5}(\\.[0-9]{1,3})?)$' })),
