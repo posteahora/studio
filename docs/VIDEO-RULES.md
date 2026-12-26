@@ -131,7 +131,7 @@ The user approves every storyboard before the final video is made. Work on your 
 change in seconds. At the storyboard stage do not render the video. That means:
 - no section previews (job kind `preview`);
 - no full-clip preview quality check (job kind `qa` with `"preview": true`);
-- no frame sheets for every beat.
+- no frame sheets for every beat (a talking head has few moves: one sheet of those, `edit-talking-head`, step 4).
 
 What you do run is the storyboard's own frames: `contentskills_start_job {name, kind: "frames", mode: "scenes"}` draws
 one frame per scene with its graphics in place (no quality check; seconds, not minutes), and the project page shows them
@@ -216,35 +216,16 @@ Also stop for things that cost money or publish something (paid voices, posting)
 
 **From footage (a talking head)**
 
-Given a reference video or image, analyze it visually first (a video frame by frame) and match its look; see
-"When the user gives a reference" in `make-video`.
-
-1. **Cut the raw take first — always.** Upload it to `raw/<file>` (`contentskills_create_upload_url`, then
-   `contentskills_complete_upload`). `contentskills_start_job {name, kind: "cut", raw: "raw/<file>", list: true}` prints
-   the numbered transcript and
-   what the cut would remove (dead air, long pauses, fillers, stutters, repeated takes) in the job's `log`. Read it yourself and look for
-   false starts and restarted sentences the detector missed; add them with `"drop": "<word numbers>"` (and `"keep"` to
-   save anything it drops wrongly). Then run it for real: the same job without `"list"`. It writes
-   `edit/clean.mp4` (normalised to the house voice level, `audio.voiceLufs` in settings), `edit/words.json` and `edit/edl.json`. Tell the user in one line how long the
-   take was before and after and what was removed.
-2. `contentskills_start_job {name, kind: "footage"}` — prepares the clip, finds
-   the face, writes a starter storyboard. It refuses a raw take, and the check and `make` fail a footage project
-   without `edit/edl.json`, so this order cannot be skipped by accident. Only a clip that is already edited or a few
-   seconds long may skip the cut, with `"uncut": true` and `"video": "raw/<file>"` (recorded as `"footage": {"uncut": true}`); say so when you do.
-3. **Write the visual plan** (next section) from the words (`contentskills_get_words {name}`), then the storyboard from
-   the plan: each beat's piece at its moment, plus zooms on turns in the argument and layouts. Captions run throughout
-   and carry the words, so the plan mixes big text, plain talking
-   and visuals that explain.
-4. Job kind `sketch`, and look at `out/sketch/storyboard.jpg` yourself: graphics and captions must stay off the red
-   face oval and inside the blue safe zone. Fix the storyboard and sketch again. Then send the user the project page
-   (`reviewUrl`) and **wait for the user's approval** (above).
-5. After they approve on the project page: `contentskills_start_job {name, kind: "make"}` — it ends with the quality check (job kind `qa` on its own). Captions place themselves off
-   the face and clear of graphics; the check fails captions on the face, outside the safe zone or on a graphic.
-   Follow the playbook `quality-check`: apply each fix to the storyboard and make again until it passes,
-   and look at `out/qa.png`. Never weaken a check to let a video through (`"qaWarn": true` only when the user accepts
-   the findings).
+Follow the playbook `edit-talking-head` (`contentskills_get_skill {id: "edit-talking-head"}`), one step at a time: cut the
+raw take, decide the moves, write the storyboard, look at it, ask for approval, check the video, apply the notes. The cut
+always comes first: a footage job, the check and `make` refuse a take that was not cut (only an already edited or
+few-second clip skips it, with `"uncut": true`). Never weaken a check to let a video through (`"qaWarn": true` only when
+the user accepts the findings).
 
 ## The visual plan (before any storyboard)
+
+This section is for videos without footage. A talking head has a plan too, judged the other way round: few moves, each
+with a `"why"`, and no quota of pictures or kinds (`edit-talking-head`, step 2).
 
 The plan is built for videos that teach something. It exists to keep the video varied and engaging: big text behind the speaker, then just the speaker
 talking, then a visual that explains the idea, then text again. Not every idea needs a picture, but the key ones get one
@@ -300,7 +281,7 @@ into the user's own theme built on it ("Themes", below). Every visual in the vid
 A beat is a phrase; one visual may span several beats (same `piece`, counted once for variety). `moments` are optional
 extra hits inside a beat (`at` + `what`). The `footage` job puts `"plan":
 "plan.json"` in the storyboard, and from then on the check on every save (and `make`) fails when the plan is missing or
-incomplete, when one kind runs three beats in a row, when it uses fewer than three kinds (six beats or more), when
+incomplete, and, in a video without footage, when one kind runs three beats in a row, when it uses fewer than three kinds (six beats or more), when
 fewer than a third of the beats explain with a picture (unless the user asked for `"visuals": "minimal"`), when a picture beat uses a words-only piece, when a piece
 does not exist yet, when the storyboard does not show a beat's piece at its moment, when a planned sound cue is
 not in the storyboard around its beat, when nothing new lands for more than 3 s (outside a
@@ -374,8 +355,8 @@ A storyboard is where the video is won or lost. Hold every one to this:
   every graphic box and the face go inside it from the first storyboard; the user should never have to ask.
   The check on save refuses overlay regions and layouts that put a box or the face there, the project page shades
   those edges, and the quality check fails headline words (`text-safe-zone`) or the face (`face-top-bar`) under them.
-- **Lots of visuals by default.** Whenever the user asks to make or edit a video, most beats show a picture that
-  explains the line, not the line set in type. Only when the user's own request asks for a minimal or text-led video,
+- **Lots of visuals by default, when there is no footage.** Most beats show a picture that
+  explains the line, not the line set in type. (On a talking head the person is the picture: `edit-talking-head`.) Only when the user's own request asks for a minimal or text-led video,
   set `"visuals": "minimal"` in the storyboard.
 - **Start from the library.** The themes already hold hundreds of visuals. For each beat, shortlist
   the existing pieces that could show it (`contentskills_list_library_items` says what each does) before thinking about
@@ -389,7 +370,7 @@ A storyboard is where the video is won or lost. Hold every one to this:
   data: numbers from the script, or facts about the project itself. Never invented figures.
 - **Contrast between neighbours.** Consecutive beats should differ in layout, scale, colour or
   direction of motion, and the strongest visuals belong on the strongest lines.
-- **Pace for short video.** Something changes roughly every half second to a second, landing on
+- **Pace for a video without footage.** Something changes roughly every half second to a second, landing on
   stressed words; nothing holds still for more than about a second without motion inside it.
 
 ## Showing a source (an article, a post, a page)
@@ -443,9 +424,8 @@ against them before the user sees anything.
   `feedback-ribbon` fades front cards before they reach it); a piece that does not follow the face is placed by hand
   against the face track, with the zoom it plays under. Passing behind the head (`behind: "person"`) is fine.
 - **No rhythm of techniques.** A talking-head video never settles into "talking head, scene, talking head, scene".
-  Mix the techniques: an overlay on the speaker, an effect on the footage (`anamorphic_streak`, `rolling_jello`,
-  `bokeh_drift`…), a full-screen scene, a layout change (`pip`, `card`, `split`, `bottom`), a transition, in an order that
-  never repeats. Two full-screen cutaways never come one after the other with only a talking head between them.
+  Where a moment earns a move, choose the one that fits its words: an overlay on the speaker, an effect on the footage (`anamorphic_streak`, `rolling_jello`,
+  `bokeh_drift`…), a full-screen scene, a layout change (`pip`, `card`, `split`, `bottom`), a transition. Plain talking between them is not a gap. Two full-screen cutaways never come one after the other with only a talking head between them.
 - **One caption style for the whole video.** Pick it once (`captions`); change it only for a reason the viewer sees
   (a full-screen scene that has its own text gets `hide`). On bright footage (a white top) use a style with its own box or outline, or one that turns its letters to ink there by itself (`"inkOnLight": true`, e.g. Blue chip).
 - **Elements never touch.** Two elements either overlap on purpose, clearly (a card laid over a card, a phone over a
@@ -464,10 +444,10 @@ against them before the user sees anything.
 - **Messages look like messages.** Comments, replies and DMs are drawn as a real thread: avatar, name and text, the
   reply indented under the comment it answers, a DM as chat bubbles in a conversation. No app icons stuck inside the
   cards: the thread itself says where it happens.
-- **Vary the format.** Never one move on repeat (talking head, then the head shrinks into a card, then a graphic, then
+- **Vary the moves you do make.** Never one move on repeat (talking head, then the head shrinks into a card, then a graphic, then
   the head again). Mix full frame with graphics beside or behind the head, graphics behind the person, half-frame
   layouts, full-screen scenes, a zoom punch on jump cuts, transitions where a full-screen scene starts or ends, and
-  plain talking head as a breather. Each stretch of the video should feel different from the one before it.
+  plain talking head. Variety is never by itself a reason for a move.
 - **What works** (the user liked it): brand and app icons popping out and floating round the head, real app screens
   shown as overlays.
 

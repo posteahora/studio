@@ -1,0 +1,41 @@
+# Step 3: write the storyboard
+
+Read the project again first (`contentskills_get_project`) and pass its `revision` as `expectedRevision` when you save.
+The fields are in `reference`, section "Footage projects": fetch that section once, now.
+
+**One theme, one caption style.** Choose the theme that fits the speaker (`contentskills_list_themes`), and find pieces
+with `contentskills_list_library_items`. The hue that marks an important word is the same all the way through.
+
+**Timing.** Take times from the words. A graphic lands on its word, not before it: a picture that arrives early gives
+the line away. Its slot holds the entrance plus time to read it twice, about 1.2 s at the least.
+
+**Captions.** On a patterned or bright top choose a style with its own box (`contentskills_list_library_items`
+`{"slug": "<theme>", "category": "captions"}`, those marked `backed`). `"emphasis"` only on the words you marked in step 2. Hide or move
+the captions (`captionTrack`) while a graphic says the same words: never the same line twice on screen.
+
+**Camera.** A push in is `{"start", "end", "scale": 1.08 to 1.18, "rampIn": 0.4}`; it ends on a jump cut or eases out.
+On a jump cut with no other change, a hard punch (`"rampIn": 0`) makes the cut look meant. The pipeline adds motion
+blur to eased zooms and layout moves by itself; do not add a blur effect for it.
+
+**Layouts.** Move the clip to make room for something, and come back to full frame when it has been said. Keep the face
+below y 220 and whole in every window. A plain backdrop (`"#111111"`) reads better than a blurred copy of the face.
+
+**Graphics.**
+- Set every prop that holds words or figures. A piece left alone shows its sample text ("Weekly views", 12, 18) as if
+  the speaker had said it, and the check refuses it. `""` leaves a label out.
+- Off the face, the hair and the forehead: 56 px of clear space round the face box, with the zoom it plays under.
+- Behind the person (`"behind": "person"`) only when the word still reads with the head in front of it: a long word set
+  above the head, or a shape. A five-letter word at head height becomes its first and last letters.
+- Inside the safe zone: y 220 to 1470, 35 px from the sides, 945 px on the right below y 1160.
+- One thing at a time. If two graphics are up together, one of them is not needed.
+
+**Effects and transitions.** None by default. One is right when the words call for it (a flashback, a before and after),
+in the theme's colours, and it is a move like any other. Sounds are placed by themselves.
+
+**Sections.** Name the parts (`"sections"`: `id`, `title`, `start`, `end`, `job`), covering the clip with no gaps, so
+the user can leave a note on one and only that one is made again.
+
+Save with `contentskills_save_storyboard` (with the `plan`) and fix every problem it returns. When it asks for fewer
+moves, cut the weakest; do not reword the reasons.
+
+Next: `steps/4-look.md`.

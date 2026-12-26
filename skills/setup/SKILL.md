@@ -48,7 +48,9 @@ acts as the user, except that it cannot approve storyboards or make more keys. N
 never write a key into a file, a storyboard or a note.
 
 Read first, before the first video in a conversation:
-- `contentskills_get_skill` `{"id": "make-video"}`: the working playbook.
+- For a recorded clip of someone talking: `contentskills_get_skill` `{"id": "edit-talking-head"}`, one step at a time,
+  and neither of the next two.
+- For a topic or a script: `contentskills_get_skill` `{"id": "make-video"}`, the working playbook.
 - `contentskills_get_skill` `{"id": "video-rules"}`: the standing rules (the visual plan, pacing, the safe zone, the
   user's approval). `{"id": "reference"}` is every storyboard key, for when you need one.
 - `contentskills_get_settings`: the user's name, handle and usual voice. Ask for the name and handle if they are
