@@ -8,8 +8,10 @@ import { useEffect, useMemo, useRef, useState } from 'react';
 import { Icon, V2Icon } from '@/components/icons';
 import { api, unwrap } from '@/lib/api';
 import { handToAgent, ideasRequest, storyboardNotesRequest } from './agent-request';
+import { noteWords, SENT_CHOICE } from './note-words';
 import { marksQuery } from './notes';
 import type { useJobs } from './use-jobs';
+import { useT, type TextKey } from '@/lib/i18n';
 
 /** The tile that changes nothing. */
 const NOW = 'now';
@@ -42,21 +44,22 @@ interface Drawn {
 const refOf = (idea: string) => `idea:${idea}`;
 /** What a sent choice says beside the idea itself: the colour, and the user's own words (see `send`). */
 const sentParts = (note: string) => {
-  const [, colour, words = ''] = /^(?:Use the idea “.*?”\.|Put it back as it was before\.)(?: Colour of the words: .*? \((#[0-9a-fA-F]{6})\)\.)? ?([\s\S]*)$/.exec(note) ?? [];
-  return { hex: colour, words };
+  const [, , , hex, words = ''] = SENT_CHOICE.exec(note) ?? [];
+  return { hex, words };
 };
 const byScene = <T extends { section: { id: string }; idea: Idea }>(list: T[]) => {
   const map = new Map<string, Idea[]>();
   for (const { section, idea } of list) map.set(section.id, [...(map.get(section.id) ?? []), idea]);
   return map;
 };
-const NUMBERS = ['No', 'One', 'Two', 'Three', 'Four', 'Five', 'Six', 'Seven', 'Eight', 'Nine', 'Ten'];
+const NUMBERS: TextKey[] = ['No', 'One', 'Two', 'Three', 'Four', 'Five', 'Six', 'Seven', 'Eight', 'Nine', 'Ten'];
 
 /**
  * The ready choices of a talking-head storyboard: the ideas Claude wrote for each scene, the pictures of them drawn on
  * the user's own video, and what the user has picked. The picks are sent as one note a scene, all at once.
  */
 export function useChoices(project: Project, scenes: ChoiceScene[], jobs: ReturnType<typeof useJobs>, enabled: boolean, scenesDrawn: boolean) {
+  const t = useT();
   const queryClient = useQueryClient();
   const marks = useQuery(marksQuery(project.name));
   const [drafts, setDrafts] = useLocalStorage<Drafts>({ key: `sb:${project.name}:choices`, defaultValue: NO_DRAFTS });
@@ -79,9 +82,9 @@ export function useChoices(project: Project, scenes: ChoiceScene[], jobs: Return
       const { files } = await unwrap(api.files.list({ params: { name: project.name }, query: { prefix: 'out/review/ideas/' } }));
       const url = (name: string) => files.find((file) => file.path === `out/review/ideas/${name}`)?.url ?? null;
       const index = url('ideas.json');
-      if (!index) throw new Error('The list of ideas is missing.');
+      if (!index) throw new Error(t('The list of ideas is missing.'));
       const answer = await fetch(index);
-      if (!answer.ok) throw new Error('The list of ideas could not be read.');
+      if (!answer.ok) throw new Error(t('The list of ideas could not be read.'));
       const list = (await answer.json()) as { ideas?: { section: string; id: string; picture: string; loop?: string }[] };
       const drawn: Record<string, Drawn> = {};
       for (const entry of list.ideas ?? []) {
@@ -170,7 +173,7 @@ export function useChoices(project: Project, scenes: ChoiceScene[], jobs: Return
         forget(scene.id);
       }
     },
-    onSuccess: () => handToAgent(storyboardNotesRequest(project.name), 'Redraw with my choices', undefined, project.name),
+    onSuccess: () => handToAgent(storyboardNotesRequest(project.name), t('Redraw with my choices'), undefined, project.name),
     onSettled: refreshNotes,
     onError: showError,
   });
@@ -213,6 +216,7 @@ const still = () => typeof window !== 'undefined' && window.matchMedia('(prefers
 
 /** One picture to choose: it plays in place while it is pointed at (or held down on a phone) and says why it fits. */
 function Tile({ name, why, picture, loop, chosen, suggested, onChoose }: { name: string; why: string; picture: string | null; loop: string | null; chosen: boolean; suggested?: boolean; onChoose: () => void }) {
+  const t = useT();
   const [playing, setPlaying] = useState(false);
   const held = useRef<ReturnType<typeof setTimeout> | null>(null);
   const wasHeld = useRef(false);
@@ -252,7 +256,7 @@ function Tile({ name, why, picture, loop, chosen, suggested, onChoose }: { name:
           {playing && (
             <em aria-hidden>
               <Icon.Play size={13} />
-              Playing
+              {t('Playing')}
             </em>
           )}
           {chosen && (
@@ -264,7 +268,7 @@ function Tile({ name, why, picture, loop, chosen, suggested, onChoose }: { name:
         <b>{name}</b>
         {suggested && (
           <span className="cs-pill" data-tone="run">
-            Suggested
+            {t('Suggested')}
           </span>
         )}
       </button>
@@ -290,8 +294,13 @@ export function SceneChoices({
   stillOf: (sceneId: string) => string | null;
   clipOf: (sceneId: string) => string | null;
 }) {
+  const t = useT();
   const cards = useRef(new Map<string, HTMLDivElement>());
   const { crowded } = choices;
+  const countWord = (count: number) => {
+    const word = NUMBERS[count];
+    return word ? t(word) : count;
+  };
   const currentId = scenes[current]?.id;
   // The hint sits on the scene being chosen for, where the user is looking.
   const crowdedAt = crowded && (currentId && choices.chosenOf(currentId) ? currentId : crowded.last);
@@ -305,13 +314,13 @@ export function SceneChoices({
         <Card>
           <Group justify="space-between" wrap="wrap" gap="sm">
             <div style={{ flex: '1 1 260px' }}>
-              <Text fw={700}>No ideas yet</Text>
+              <Text fw={700}>{t('No ideas yet')}</Text>
               <Text size="sm" c="dimmed" className="cs-pretty">
-                Claude can show a few ways each moment could look, drawn on your own video. You choose by tapping a picture.
+                {t('Claude can show a few ways each moment could look, drawn on your own video. You choose by tapping a picture.')}
               </Text>
             </div>
-            <Button variant="default" leftSection={<Icon.Sparkles size={16} />} onClick={() => void handToAgent(ideasRequest(project.name), 'Get ideas', undefined, project.name)}>
-              Get ideas
+            <Button variant="default" leftSection={<Icon.Sparkles size={16} />} onClick={() => void handToAgent(ideasRequest(project.name), t('Get ideas'), undefined, project.name)}>
+              {t('Get ideas')}
             </Button>
           </Group>
         </Card>
@@ -323,27 +332,27 @@ export function SceneChoices({
           className="cs-choose"
           data-current={index === current || undefined}
         >
-          <button type="button" className="cs-choose-head" title="Click to see this frame" onClick={() => onCurrent(index)}>
+          <button type="button" className="cs-choose-head" title={t('Click to see this frame')} onClick={() => onCurrent(index)}>
             <b>{index + 1}</b>
             <span>
               {scene.title && <small>{scene.title}</small>}
-              <strong>{scene.line ? `“${scene.line}”` : 'No words in this scene'}</strong>
+              <strong>{scene.line ? `“${scene.line}”` : t('No words in this scene')}</strong>
             </span>
           </button>
           <Choose project={project} scene={scene} choices={choices} still={stillOf(scene.id)} clip={clipOf(scene.id)} onTouch={() => onCurrent(index)} />
           {crowded && crowdedAt === scene.id && (
             <div className="cs-hint" role="status">
               <Text fw={700} size="sm" c="inherit" className="cs-pretty">
-                {NUMBERS[crowded.moves] ?? crowded.moves} effects in {Math.round(project.duration ?? 0)} seconds may feel busy. Leave the one that matters most?
+                {t('{count} effects in {seconds} seconds may feel busy. Leave the one that matters most?', { count: countWord(crowded.moves), seconds: Math.round(project.duration ?? 0) })}
               </Text>
               <Group gap="xs">
                 {crowded.suggested && (
                   <Button size="compact-sm" variant="default" onClick={() => show(crowded.suggested!)}>
-                    Show me which
+                    {t('Show me which')}
                   </Button>
                 )}
                 <Button size="compact-sm" variant="default" onClick={choices.keepAll}>
-                  Keep all
+                  {t('Keep all')}
                 </Button>
               </Group>
             </div>
@@ -355,6 +364,7 @@ export function SceneChoices({
 }
 
 function Choose({ project, scene, choices, still: now, clip, onTouch }: { project: Project; scene: ChoiceScene; choices: Choices; still: string | null; clip: string | null; onTouch: () => void }) {
+  const t = useT();
   const [confirming, setConfirming] = useState<string | null>(null);
   const queryClient = useQueryClient();
   const remove = useMutation({
@@ -415,15 +425,15 @@ function Choose({ project, scene, choices, still: now, clip, onTouch }: { projec
 
   return (
     <div className="cs-choose-in" data-few={alone || redrawn || choices.failed || undefined}>
-      <div className="cs-choices" role="group" aria-label="How this moment could look">
+      <div className="cs-choices" role="group" aria-label={t('How this moment could look')}>
         {redrawn && before ? (
           <>
-            {tile(before, 'Before')}
-            {nowTile('New', 'How this moment looks after your change.')}
+            {tile(before, t('Before'))}
+            {nowTile(t('New'), t('How this moment looks after your change.'))}
           </>
         ) : (
           <>
-            {nowTile('As it is now', 'This moment stays exactly as it is.')}
+            {nowTile(t('As it is now'), t('This moment stays exactly as it is.'))}
             {!choices.failed && ideas.map((idea) => tile(idea))}
           </>
         )}
@@ -433,12 +443,12 @@ function Choose({ project, scene, choices, still: now, clip, onTouch }: { projec
           <Group gap="xs">
             <span className="cs-pill" data-tone="ok">
               <Icon.Tick size={14} />
-              Updated
+              {t('Updated')}
             </span>
             {chosen?.id !== BEFORE && (
               <>
                 <Button size="compact-sm" variant="default" loading={choices.keep.isPending && choices.keep.variables?.id === scene.id} onClick={() => choices.keep.mutate(scene)}>
-                  Keep the new one
+                  {t('Keep the new one')}
                 </Button>
                 <Button
                   size="compact-sm"
@@ -449,41 +459,41 @@ function Choose({ project, scene, choices, still: now, clip, onTouch }: { projec
                     onTouch();
                   }}
                 >
-                  Put it back
+                  {t('Put it back')}
                 </Button>
               </>
             )}
           </Group>
         ) : (
           <div>
-            <Text fw={700}>{chosen ? chosen.title : alone && !choices.none ? 'This moment works as it is' : 'As it is now'}</Text>
+            <Text fw={700}>{chosen ? chosen.title : alone && !choices.none ? t('This moment works as it is') : t('As it is now')}</Text>
             <Text size="sm" c="dimmed" className="cs-pretty">
-              {chosen ? chosen.why : alone && !choices.none ? 'Nothing needs to be added here. Leaving it alone is a good choice too.' : 'This moment stays exactly as it is.'}
+              {chosen ? chosen.why : alone && !choices.none ? t('Nothing needs to be added here. Leaving it alone is a good choice too.') : t('This moment stays exactly as it is.')}
             </Text>
           </div>
         )}
         {choices.failed && ideas.length > 0 ? (
           <div className="cs-hint" data-tone="fail" role="alert">
             <Text fw={700} size="sm" c="inherit">
-              The ideas for this frame could not be loaded.
+              {t('The ideas for this frame could not be loaded.')}
             </Text>
             <Button size="compact-sm" variant="default" leftSection={<V2Icon.Refresh size={14} />} onClick={choices.retry}>
-              Try again
+              {t('Try again')}
             </Button>
           </div>
         ) : (
           drawing && (
             <Text size="sm" c="dimmed" className="cs-pretty">
-              Drawing ideas on your own video. It takes about a minute.
+              {t('Drawing ideas on your own video. It takes about a minute.')}
             </Text>
           )
         )}
         {colours.length > 0 && (
           <Group gap={10}>
             <Text size="sm" c="dimmed">
-              Colour of the words
+              {t('Colour of the words')}
             </Text>
-            <Group gap={10} role="group" aria-label="Colour of the words">
+            <Group gap={10} role="group" aria-label={t('Colour of the words')}>
               {colours.map((entry) => (
                 <Tooltip key={entry.hex} label={entry.name}>
                   <button
@@ -503,33 +513,33 @@ function Choose({ project, scene, choices, still: now, clip, onTouch }: { projec
           <div key={mark.id} className="cs-reply">
             <Group gap={6} wrap="nowrap" align="flex-start">
               <Text size="sm" style={{ overflowWrap: 'anywhere', flex: 1 }} td={mark.status === 'done' ? 'line-through' : undefined} c={mark.status === 'done' ? 'dimmed' : undefined}>
-                {mark.note}
+                {noteWords(mark.note, t)}
               </Text>
               {confirming === mark.id ? (
                 <Group gap={4} wrap="nowrap">
                   <Button size="compact-xs" color="red" data-danger loading={remove.isPending && remove.variables === mark.id} onClick={() => remove.mutate(mark.id)}>
-                    Remove
+                    {t('Remove')}
                   </Button>
                   <Button size="compact-xs" variant="default" onClick={() => setConfirming(null)}>
-                    Keep
+                    {t('Keep')}
                   </Button>
                 </Group>
               ) : (
-                <ActionIcon size="sm" variant="subtle" color="gray" aria-label="Remove this note" onClick={() => setConfirming(mark.id)}>
+                <ActionIcon size="sm" variant="subtle" color="gray" aria-label={t('Remove this note')} onClick={() => setConfirming(mark.id)}>
                   <V2Icon.Close size={14} />
                 </ActionIcon>
               )}
             </Group>
             {(mark.reply || mark.status === 'done') && (
               <Text size="sm" c="dimmed" style={{ overflowWrap: 'anywhere' }}>
-                {mark.reply || 'Done'}
+                {mark.reply || t('Done')}
               </Text>
             )}
           </div>
         ))}
         <TextInput
-          aria-label={`Your own words about frame “${scene.title ?? scene.id}”`}
-          placeholder={choices.failed && ideas.length > 0 ? 'Or say it in your own words' : chosen ? 'For example: smaller letters' : 'Something else? Say it here'}
+          aria-label={t('Your own words about frame “{title}”', { title: scene.title ?? scene.id })}
+          placeholder={choices.failed && ideas.length > 0 ? t('Or say it in your own words') : chosen ? t('For example: smaller letters') : t('Something else? Say it here')}
           maxLength={1500}
           value={draft.comment ?? ''}
           onChange={(event) => choices.edit(scene.id, { comment: event.currentTarget.value })}
@@ -541,9 +551,9 @@ function Choose({ project, scene, choices, still: now, clip, onTouch }: { projec
             color="gray"
             leftSection={<Icon.Grid size={16} />}
             style={{ alignSelf: 'flex-start', marginLeft: -10 }}
-            onClick={() => void handToAgent(ideasRequest(project.name, scene.id), 'More ideas', undefined, project.name)}
+            onClick={() => void handToAgent(ideasRequest(project.name, scene.id), t('More ideas'), undefined, project.name)}
           >
-            More ideas
+            {t('More ideas')}
           </Button>
         )}
       </Stack>

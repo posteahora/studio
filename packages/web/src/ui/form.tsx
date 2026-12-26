@@ -19,6 +19,7 @@ import {
 } from 'react';
 import { ScrollArea } from './misc';
 import { cx, splitStyle, type StyleProps } from './style';
+import { useT } from '@/lib/i18n';
 
 /* ---------------------------------------------------------------- the frame every field shares */
 
@@ -149,6 +150,7 @@ export interface NumberInputProps extends Frame {
 }
 
 export function NumberInput(props: NumberInputProps) {
+  const t = useT();
   const id = useId();
   const { frame: f, input } = frame(props);
   const { value, onChange, min, max, step = 1, decimalScale, placeholder, disabled, hideControls, ...aria } = input as NumberInputProps;
@@ -169,10 +171,10 @@ export function NumberInput(props: NumberInputProps) {
           <NumberField.Input className="ui-Input-input" placeholder={placeholder} aria-label={aria['aria-label']} />
           {!hideControls && (
             <span className="ui-NumberInput-controls">
-              <NumberField.Increment className="ui-NumberInput-control" aria-label="More">
+              <NumberField.Increment className="ui-NumberInput-control" aria-label={t('More')}>
                 <svg width="10" height="10" viewBox="0 0 10 10" aria-hidden="true"><path d="M2 6.5 5 3.5l3 3" fill="none" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" /></svg>
               </NumberField.Increment>
-              <NumberField.Decrement className="ui-NumberInput-control" aria-label="Less">
+              <NumberField.Decrement className="ui-NumberInput-control" aria-label={t('Less')}>
                 <svg width="10" height="10" viewBox="0 0 10 10" aria-hidden="true"><path d="M2 3.5 5 6.5l3-3" fill="none" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" /></svg>
               </NumberField.Decrement>
             </span>
@@ -391,13 +393,14 @@ export function FileButton<M extends boolean = false>({
 export function FileInput({
   label,
   description,
-  placeholder = 'Choose a file',
+  placeholder,
   accept,
   value,
   onChange,
   clearable,
   ...props
 }: Frame & { placeholder?: string; accept?: string; value: File | null; onChange: (file: File | null) => void; clearable?: boolean }) {
+  const t = useT();
   const id = useId();
   const [css, rest] = splitStyle(props);
   return (
@@ -406,12 +409,12 @@ export function FileInput({
         <FileButton accept={accept} onChange={(file: File | null) => onChange(file)}>
           {({ onClick }) => (
             <button id={id} type="button" className="ui-Input-input ui-FileInput-input" data-placeholder={value ? undefined : ''} onClick={onClick}>
-              {value ? value.name : placeholder}
+              {value ? value.name : (placeholder ?? t('Choose a file'))}
             </button>
           )}
         </FileButton>
         {clearable && value && (
-          <button type="button" className="ui-Input-section ui-Input-clear" data-position="right" aria-label="Remove the file" onClick={() => onChange(null)}>
+          <button type="button" className="ui-Input-section ui-Input-clear" data-position="right" aria-label={t('Remove the file')} onClick={() => onChange(null)}>
             ×
           </button>
         )}
@@ -426,6 +429,7 @@ export function ColorSwatch({ color: value, size = 20, style, className }: { col
 
 /** A colour as a hex code, with the system's colour picker behind the swatch. */
 export function ColorInput({ label, description, value, onChange, ...props }: Frame & { value: string; onChange: (value: string) => void; format?: string }) {
+  const t = useT();
   const id = useId();
   const [css, rest] = splitStyle(props);
   const hex = /^#[0-9a-f]{6}$/i.test(value) ? value : '#000000';
@@ -433,7 +437,7 @@ export function ColorInput({ label, description, value, onChange, ...props }: Fr
     <Wrapper label={label} description={description} style={css} className={(rest as { className?: string }).className} id={id}>
       <div className="ui-Input-wrapper" data-left="">
         <label className="ui-Input-section ui-ColorInput-swatch" data-position="left" style={{ background: value }}>
-          <input type="color" value={hex} onChange={(event) => onChange(event.target.value)} aria-label="Pick a colour" />
+          <input type="color" value={hex} onChange={(event) => onChange(event.target.value)} aria-label={t('Pick a colour')} />
         </label>
         <input id={id} className="ui-Input-input" value={value} onChange={(event) => onChange(event.target.value)} spellCheck={false} />
       </div>

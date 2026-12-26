@@ -8,12 +8,13 @@ import { useRouter } from 'next/navigation';
 import { useEffect, useState, type FormEvent } from 'react';
 import { api, unwrap } from '@/lib/api';
 import { libraryKeys, themeHref, themeQuery } from '@/lib/queries/library';
+import { useT, type TextKey } from '@/lib/i18n';
 
 const LOOK_COLORS = ['accent', 'accent2', 'surface', 'ink', 'dim', 'line'];
 const LOOK_FONTS = ['head', 'body', 'mono'];
 /** The settings' names in plain words; one this does not know keeps its own name. */
-const COLOR_LABEL: Record<string, string> = { accent: 'Accent colour', accent2: 'Second accent', ink: 'Text colour', dim: 'Dimmed text', line: 'Lines', surface: 'Background' };
-const FONT_LABEL: Record<string, string> = { head: 'Heading font', body: 'Body font', mono: 'Number font' };
+const COLOR_LABEL: Record<string, TextKey> = { accent: 'Accent colour', accent2: 'Second accent', ink: 'Text colour', dim: 'Dimmed text', line: 'Lines', surface: 'Background' };
+const FONT_LABEL: Record<string, TextKey> = { head: 'Heading font', body: 'Body font', mono: 'Number font' };
 
 const slugify = (text: string) =>
   text
@@ -43,6 +44,8 @@ interface Props {
 }
 
 export function ThemeFormModal({ opened, onClose, bases = [], editing }: Props) {
+  const t = useT();
+  const nameOf = (known: TextKey | undefined, own: string) => (known ? t(known) : own);
   const router = useRouter();
   const queryClient = useQueryClient();
   const [title, setTitle] = useState('');
@@ -86,7 +89,7 @@ export function ThemeFormModal({ opened, onClose, bases = [], editing }: Props) 
     },
     onSuccess: async (theme) => {
       await queryClient.invalidateQueries({ queryKey: libraryKeys.all });
-      notifications.show({ message: editing ? 'Theme saved.' : 'Theme created.' });
+      notifications.show({ message: editing ? t('Theme saved.') : t('Theme created.') });
       onClose();
       if (!editing) router.push(themeHref(theme.slug));
     },
@@ -103,12 +106,12 @@ export function ThemeFormModal({ opened, onClose, bases = [], editing }: Props) 
   const lookFonts = LOOK_FONTS.filter((key) => typeof parentLook[key] === 'string');
 
   return (
-    <Modal opened={opened} onClose={onClose} title={editing ? 'Edit theme' : 'New theme'} size="lg">
+    <Modal opened={opened} onClose={onClose} title={editing ? t('Edit theme') : t('New theme')} size="lg">
       <form onSubmit={submit}>
         <Stack>
-          {save.isError && <Alert color="red">{save.error.message}</Alert>}
+          {save.isError && <Alert color="red">{t.server(save.error.message)}</Alert>}
           <TextInput
-            label="Name"
+            label={t('Name')}
             required
             maxLength={80}
             value={title}
@@ -121,11 +124,11 @@ export function ThemeFormModal({ opened, onClose, bases = [], editing }: Props) 
           {!editing && (
             <>
               <TextInput
-                label="Short name (for Claude)"
-                description="What a storyboard writes as its theme. It cannot be changed later."
+                label={t('Short name (for Claude)')}
+                description={t('What a storyboard writes as its theme. It cannot be changed later.')}
                 required
                 pattern="[a-z0-9][a-z0-9\-]{1,39}"
-                title="2 to 40 lowercase letters, digits and hyphens"
+                title={t('2 to 40 lowercase letters, digits and hyphens')}
                 value={slug}
                 onChange={(event) => {
                   setSlug(event.currentTarget.value);
@@ -133,8 +136,8 @@ export function ThemeFormModal({ opened, onClose, bases = [], editing }: Props) 
                 }}
               />
               <Select
-                label="Start from"
-                description="Choose “From scratch” for a look that is all your own, or a theme to build on: your theme then keeps that theme's pieces, effects and transitions. Themes marked “takes your colours” repaint their own pieces; the others change shared pieces, fonts and the frame only."
+                label={t('Start from')}
+                description={t("Choose “From scratch” for a look that is all your own, or a theme to build on: your theme then keeps that theme's pieces, effects and transitions. Themes marked “takes your colours” repaint their own pieces; the others change shared pieces, fonts and the frame only.")}
                 required
                 searchable
                 data={[...bases]
@@ -142,7 +145,7 @@ export function ThemeFormModal({ opened, onClose, bases = [], editing }: Props) 
                   .sort((a, b) => Number(b.slug === 'blank') - Number(a.slug === 'blank') || Number(b.recolorable) - Number(a.recolorable))
                   .map((theme) => ({
                     value: theme.slug,
-                    label: theme.slug === 'blank' ? 'From scratch (an empty theme: Claude builds everything)' : theme.recolorable ? `${theme.title} · takes your colours` : theme.title,
+                    label: theme.slug === 'blank' ? t('From scratch (an empty theme: Claude builds everything)') : theme.recolorable ? t('{title} · takes your colours', { title: theme.title }) : theme.title,
                   }))}
                 value={base}
                 onChange={(value) => {
@@ -153,33 +156,33 @@ export function ThemeFormModal({ opened, onClose, bases = [], editing }: Props) 
               />
             </>
           )}
-          <Textarea label="Description" autosize minRows={2} maxLength={600} value={summary} onChange={(event) => setSummary(event.currentTarget.value)} />
+          <Textarea label={t('Description')} autosize minRows={2} maxLength={600} value={summary} onChange={(event) => setSummary(event.currentTarget.value)} />
 
           {parentSlug && parent.isPending && (
             <Group gap="xs">
               <Loader size="xs" />
               <Text size="sm" c="dimmed">
-                Loading the theme's settings…
+                {t("Loading the theme's settings…")}
               </Text>
             </Group>
           )}
-          {parent.isError && <Alert color="red">Could not load the settings of {parentSlug}. {parent.error.message}</Alert>}
+          {parent.isError && <Alert color="red">{t('Could not load the settings of {parentSlug}. {message}', { parentSlug, message: parent.error.message })}</Alert>}
 
           {parent.data && (
             <>
               {lookColors.length > 0 && (
                 <div>
                   <Text fw={600} size="sm">
-                    Main colours and fonts
+                    {t('Main colours and fonts')}
                   </Text>
                   <Text size="xs" c="dimmed" mb={6}>
-                    What most of the video is drawn in: backgrounds, text, captions and highlights.
+                    {t('What most of the video is drawn in: backgrounds, text, captions and highlights.')}
                   </Text>
                   <SimpleGrid cols={{ base: 1, xs: 2, sm: 3 }}>
                     {lookColors.map((key) => (
                       <ColorInput
                         key={key}
-                        label={COLOR_LABEL[key] ?? key}
+                        label={nameOf(COLOR_LABEL[key], key)}
                         format="hex"
                         value={look[key] ?? String(parentLook[key])}
                         onChange={(value) => setLook((current) => ({ ...current, [key]: value }))}
@@ -188,7 +191,7 @@ export function ThemeFormModal({ opened, onClose, bases = [], editing }: Props) 
                     {lookFonts.map((key) => (
                       <TextInput
                         key={key}
-                        label={FONT_LABEL[key] ?? `${key} font`}
+                        label={nameOf(FONT_LABEL[key], t('{key} font', { key }))}
                         maxLength={60}
                         value={look[key] ?? String(parentLook[key])}
                         onChange={(event) => {
@@ -203,16 +206,16 @@ export function ThemeFormModal({ opened, onClose, bases = [], editing }: Props) 
               {Object.keys(parentColors).length > 0 && (
                 <div>
                   <Text fw={600} size="sm">
-                    Every colour in the theme
+                    {t('Every colour in the theme')}
                   </Text>
                   <Text size="xs" c="dimmed" mb={6}>
-                    The full set its pieces pick from. Change these only to recolour a specific shade.
+                    {t('The full set its pieces pick from. Change these only to recolour a specific shade.')}
                   </Text>
                   <SimpleGrid cols={{ base: 1, xs: 2, sm: 3 }}>
                     {Object.entries(parentColors).map(([key, original]) => (
                       <ColorInput
                         key={key}
-                        label={COLOR_LABEL[key] ?? key}
+                        label={nameOf(COLOR_LABEL[key], key)}
                         format="hex"
                         value={colors[key] ?? original}
                         onChange={(value) => setColors((current) => ({ ...current, [key]: value }))}
@@ -227,14 +230,14 @@ export function ThemeFormModal({ opened, onClose, bases = [], editing }: Props) 
           <Group justify="flex-end">
             {save.isError && (
               <Text size="sm" c="red" role="alert" style={{ flex: 1, minWidth: 0, overflowWrap: 'anywhere' }}>
-                {save.error.message}
+                {t.server(save.error.message)}
               </Text>
             )}
             <Button variant="default" onClick={onClose}>
-              Cancel
+              {t('Cancel')}
             </Button>
             <Button type="submit" loading={save.isPending} disabled={Boolean(parentSlug) && !parent.data}>
-              {editing ? 'Save' : 'Create theme'}
+              {editing ? t('Save') : t('Create theme')}
             </Button>
           </Group>
         </Stack>

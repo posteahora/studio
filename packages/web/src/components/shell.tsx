@@ -16,24 +16,27 @@ import { HandDialog } from './hand-dialog';
 import { Icon, V2Icon } from './icons';
 import { PosteAhoraBanner } from './posteahora-banner';
 import { NewVideoDialog } from './new-video';
+import { LanguageButton } from './language-button';
+import { useT } from '@/lib/i18n';
 
 const MAKE = [
-  { href: '/', label: 'My videos', icon: Icon.Videos },
-  { href: '/library', label: 'Styles', icon: Icon.Library },
-  { href: '/studio', label: 'Brand and posts', icon: Icon.Brand },
+  { href: '/', label: 'My videos' as const, icon: Icon.Videos },
+  { href: '/library', label: 'Styles' as const, icon: Icon.Library },
+  { href: '/studio', label: 'Brand and posts' as const, icon: Icon.Brand },
 ];
 const SETUP = [
-  { href: '/connections', label: 'Connections', icon: V2Icon.Accounts },
-  { href: '/settings', label: 'Settings', icon: V2Icon.Settings },
+  { href: '/connections', label: 'Connections' as const, icon: V2Icon.Accounts },
+  { href: '/settings', label: 'Settings' as const, icon: V2Icon.Settings },
 ];
 const WIDTH = 260;
 
 /** Light or dark, as one small button: the studio follows the computer until it is pressed. */
 function ThemeButton() {
+  const t = useT();
   const { setColorScheme, computedColorScheme: scheme } = useColorScheme();
   const mounted = useMounted();
   const dark = mounted && scheme === 'dark';
-  const label = dark ? 'Light theme' : 'Dark theme';
+  const label = dark ? t('Light theme') : t('Dark theme');
   return (
     <Tooltip label={label}>
       <ActionIcon variant="subtle" color="gray" size="md" aria-label={label} onClick={() => setColorScheme(dark ? 'light' : 'dark')}>
@@ -45,6 +48,7 @@ function ThemeButton() {
 
 /** PosteAhora's app layout: the menu, the latest videos under it, and setup at the foot. */
 export function Shell({ children }: { children: ReactNode }) {
+  const t = useT();
   const [opened, { toggle, close }] = useDisclosure();
   const [creating, create] = useDisclosure(false);
   // On a wide screen the sidebar can be put away, and stays away until it is brought back.
@@ -74,7 +78,7 @@ export function Shell({ children }: { children: ReactNode }) {
       {links.map((link) => (
         <Link key={link.href} href={link.href} data-active={active(link.href) || undefined} aria-current={active(link.href) ? 'page' : undefined} onClick={close}>
           <link.icon size={20} />
-          {link.label}
+          {t(link.label)}
         </Link>
       ))}
     </nav>
@@ -87,10 +91,10 @@ export function Shell({ children }: { children: ReactNode }) {
             <BrandLogo />
           </Link>
           <Group gap={6} wrap="nowrap">
-            <button type="button" className="cs-new" aria-label="New video" onClick={create.open}>
+            <button type="button" className="cs-new" aria-label={t('New video')} onClick={create.open}>
               <Icon.Plus size={18} />
             </button>
-            <button type="button" className="ui-burger" data-opened={opened || undefined} aria-label="Menu" aria-expanded={opened} onClick={toggle}>
+            <button type="button" className="ui-burger" data-opened={opened || undefined} aria-label={t('Menu')} aria-expanded={opened} onClick={toggle}>
               <span />
             </button>
           </Group>
@@ -103,30 +107,30 @@ export function Shell({ children }: { children: ReactNode }) {
             <Link href="/" onClick={close} style={{ textDecoration: 'none' }}>
               <BrandLogo />
             </Link>
-            <Tooltip label="New video">
-              <button type="button" className="cs-new" aria-label="New video" onClick={create.open}>
+            <Tooltip label={t('New video')}>
+              <button type="button" className="cs-new" aria-label={t('New video')} onClick={create.open}>
                 <Icon.Plus size={18} />
               </button>
             </Tooltip>
           </Group>
 
-          {menu(MAKE, 'Main')}
+          {menu(MAKE, t('Main'))}
 
           {/* The pages stay put; only the list of videos under them scrolls. */}
           <div style={{ flex: 1, minHeight: 0, display: 'flex', flexDirection: 'column' }}>
-            {(mine.length > 0 || projects.isError) && <h2 className="cs-side-h">Latest videos</h2>}
+            {(mine.length > 0 || projects.isError) && <h2 className="cs-side-h">{t('Latest videos')}</h2>}
             <ScrollArea scrollbars="y" style={{ flex: 1 }}>
               {projects.isError ? (
                 <Text size="sm" c="dimmed" px={12}>
-                  Your videos could not be loaded.{' '}
+                  {t('Your videos could not be loaded.')}{' '}
                   <Anchor component="button" type="button" size="sm" onClick={() => void projects.refetch()}>
-                    Try again
+                    {t('Try again')}
                   </Anchor>
                 </Text>
               ) : (
                 <Stack gap={2}>
                   {mine.map((project) => {
-                    const { state, label } = videoState(project);
+                    const { state, label } = videoState(project, t);
                     return (
                       <Link key={project.name} href={`/projects/${project.name}`} className="cs-vid" data-state={state} data-active={pathname === `/projects/${project.name}` || undefined} title={`${project.title ?? project.name} (${project.name})`} onClick={close}>
                         <span aria-hidden>
@@ -142,7 +146,7 @@ export function Shell({ children }: { children: ReactNode }) {
                           <small>
                             <i />
                             <span>{label}</span>
-                            <time dateTime={project.updatedAt}>{ago(project.updatedAt)}</time>
+                            <time dateTime={project.updatedAt}>{ago(project.updatedAt, t)}</time>
                           </small>
                         </div>
                       </Link>
@@ -155,13 +159,14 @@ export function Shell({ children }: { children: ReactNode }) {
 
           <PosteAhoraBanner />
 
-          {menu(SETUP, 'Setup')}
+          {menu(SETUP, t('Setup'))}
 
-          <Group justify="space-between" wrap="nowrap" pl={12} pr={4}>
+          {/* A long name takes a row of its own, with the two buttons under it. */}
+          <Group justify="space-between" gap={6} pl={12} pr={4} wrap={env.localToken ? 'nowrap' : 'wrap'}>
             {env.localToken ? (
               // Running on the user's own computer: no account, so nothing to sign out of.
               <Text size="xs" c="dimmed">
-                Runs on this computer
+                {t('On this computer')}
               </Text>
             ) : (
               <Group gap="xs" wrap="nowrap" style={{ minWidth: 0 }}>
@@ -169,17 +174,20 @@ export function Shell({ children }: { children: ReactNode }) {
                   {me.data?.displayName ?? me.data?.email ?? ''}
                 </Text>
                 <Button variant="default" size="compact-xs" onClick={signOut}>
-                  Sign out
+                  {t('Sign out')}
                 </Button>
               </Group>
             )}
-            <ThemeButton />
+            <Group gap={2} wrap="nowrap" ml="auto" style={{ flex: 'none' }}>
+              <LanguageButton />
+              <ThemeButton />
+            </Group>
           </Group>
         </div>
       </aside>
       <main className="ui-shell-main">
-        <Tooltip label={hidden ? 'Show the menu' : 'Hide the menu'} position="right">
-          <button type="button" className="cs-collapse" aria-label={hidden ? 'Show the menu' : 'Hide the menu'} aria-expanded={!hidden} style={{ left: hidden ? 14 : WIDTH }} onClick={() => setHidden(!hidden)}>
+        <Tooltip label={hidden ? t('Show the menu') : t('Hide the menu')} position="right">
+          <button type="button" className="cs-collapse" aria-label={hidden ? t('Show the menu') : t('Hide the menu')} aria-expanded={!hidden} style={{ left: hidden ? 14 : WIDTH }} onClick={() => setHidden(!hidden)}>
             {hidden ? <V2Icon.ChevronRight size={14} /> : <V2Icon.ChevronLeft size={14} />}
           </button>
         </Tooltip>

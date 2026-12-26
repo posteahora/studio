@@ -3,9 +3,10 @@
 import { QueryClient, QueryClientProvider } from '@tanstack/react-query';
 import { useState, type ReactNode } from 'react';
 import { ApiError } from '@/lib/api';
+import { LanguageProvider, type Locale } from '@/lib/i18n';
 import { Notifications } from '@/ui';
 
-export function Providers({ children }: { children: ReactNode }) {
+export function Providers({ locale, children }: { locale: Locale; children: ReactNode }) {
   const [queryClient] = useState(
     () =>
       new QueryClient({
@@ -20,8 +21,10 @@ export function Providers({ children }: { children: ReactNode }) {
       }),
   );
   return (
-    <QueryClientProvider client={queryClient}>
-      <Notifications>{children}</Notifications>
-    </QueryClientProvider>
+    <LanguageProvider locale={locale}>
+      <QueryClientProvider client={queryClient}>
+        <Notifications>{children}</Notifications>
+      </QueryClientProvider>
+    </LanguageProvider>
   );
 }

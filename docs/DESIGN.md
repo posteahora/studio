@@ -19,6 +19,7 @@ The values live in the code. When this file and the code disagree on a value, th
   has a loading state, an error state with a retry, and an empty state that says what to do next.
 - **The user is not a developer.** Labels say what a thing does for them ("Make the video"), not what it is called
   in the code ("Start make job").
+- **Every text goes through `t`**, see "Texts and languages" below.
 - Keep a component beside the route that uses it; move it to `src/components/` when a second route needs it.
 
 ## A new screen or a visible redesign: design first
@@ -32,6 +33,24 @@ spacing) goes straight to code.
 3. Show desktop and mobile, light and dark, and the hover, loading, empty and error states that apply.
 4. Wait for the owner to pick one. No code for the screen before that.
 5. After coding, compare the result with the chosen design side by side, and fix the differences.
+
+## Texts and languages
+
+The app is in English, Spanish and Brazilian Portuguese. The code is in `packages/web/src/lib/i18n/`.
+
+- The language is the browser's until the user picks one with `LanguageButton`, which keeps it in the `cs-locale` cookie.
+- Write the text in English where it is used: `const t = useT()`, then `t('Make the video')`. The English is the key. Add the
+  same line to `es.ts` and `pt.ts`: a text that is missing there is a type error. Give `aria-label`, `title` and
+  `placeholder` the same treatment.
+- A value goes in braces: `t('Version {revision}', { revision })`. A number form is "one | many", chosen by `n`:
+  `t('{n} note | {n} notes', { n })`. A link or a button inside a sentence uses `Rich`, never two halves of a sentence.
+- Two texts that are the same in English and not in Spanish get a mark after `#`, which is never shown: `t('All#videos')`.
+- A sentence that the server or the pipeline wrote goes through `t.server(text)`. Its translation goes in `esServer` and
+  `ptServer`; one that is not known there is shown as it came.
+- What is stored or sent to an agent stays in English. Only what is shown is translated.
+- Spanish says "tú" and Portuguese "você", in the plain words of someone who films videos. Use the word the dictionaries
+  already have for a thing: a storyboard is "guion visual" and "roteiro visual".
+- Texts are about a quarter longer than in English. Look at a new screen in all three, on a phone too.
 
 ## Components: in this order
 

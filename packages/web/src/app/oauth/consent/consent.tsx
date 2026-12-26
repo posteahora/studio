@@ -4,6 +4,7 @@ import { Alert, Button, Center, Code, Group, Loader, Paper, Stack, Text, Title }
 import { useSearchParams } from 'next/navigation';
 import { useEffect, useState } from 'react';
 import { authClient } from '@/lib/supabase/browser';
+import { Rich, useT } from '@/lib/i18n';
 
 interface Request {
   clientName: string;
@@ -28,17 +29,18 @@ function detailsOf(authorizationId: string): Details {
  * Approving hands the client a token for this account; the page says so plainly.
  */
 export function Consent() {
+  const t = useT();
   const authorizationId = useSearchParams().get('authorization_id');
   const [request, setRequest] = useState<Request | null>(null);
   const [error, setError] = useState<string | null>(null);
   const [deciding, setDeciding] = useState<'approve' | 'deny' | null>(null);
 
   useEffect(() => {
-    if (!authorizationId) return setError('This link is missing its authorization request. Start again from your app.');
+    if (!authorizationId) return setError(t('This link is missing its authorization request. Start again from your app.'));
     let current = true;
     void detailsOf(authorizationId).then(({ data, error: failure }) => {
       if (!current) return;
-      if (failure || !data) return setError(failure?.message ?? 'This request has expired. Start again from your app.');
+      if (failure || !data) return setError(failure?.message ?? t('This request has expired. Start again from your app.'));
       // Already granted earlier: go straight back to the app.
       if (!('authorization_id' in data)) return window.location.assign(data.redirect_url);
       setRequest({ clientName: data.client.name, redirectUri: data.redirect_uri, email: data.user.email });
@@ -55,7 +57,7 @@ export function Consent() {
     const { data, error: failure } = await (choice === 'approve' ? oauth.approveAuthorization(authorizationId) : oauth.denyAuthorization(authorizationId));
     if (failure || !data) {
       setDeciding(null);
-      return setError(failure?.message ?? 'That did not work. Start again from your app.');
+      return setError(failure?.message ?? t('That did not work. Start again from your app.'));
     }
     window.location.assign(data.redirect_url);
   }
@@ -64,7 +66,7 @@ export function Consent() {
     <Center mih="100dvh" p="md">
       <Paper p="xl" w="100%" maw={460}>
         {error ? (
-          <Alert color="red" title="Could not connect the app">
+          <Alert color="red" title={t('Could not connect the app')}>
             {error}
           </Alert>
         ) : !request ? (
@@ -75,24 +77,24 @@ export function Consent() {
           <Stack>
             <div>
               <Title order={2} style={{ overflowWrap: 'anywhere' }}>
-                Connect {request.clientName}?
+                {t('Connect {clientName}?', { clientName: request.clientName })}
               </Title>
               <Text c="dimmed" size="sm">
-                Signed in as {request.email}
+                {t('Signed in as {email}', { email: request.email })}
               </Text>
             </div>
             <Text size="sm">
-              It will be able to read and change your videos, storyboards and themes. It cannot approve a storyboard for you or create API keys.
+              {t('It will be able to read and change your videos, storyboards and themes. It cannot approve a storyboard for you or create API keys.')}
             </Text>
             <Text size="sm" c="dimmed">
-              You will be sent back to <Code style={{ overflowWrap: 'anywhere' }}>{request.redirectUri}</Code>
+              <Rich text="You will be sent back to {address}" address={<Code style={{ overflowWrap: 'anywhere' }}>{request.redirectUri}</Code>} />
             </Text>
             <Group justify="flex-end">
               <Button variant="default" loading={deciding === 'deny'} disabled={deciding === 'approve'} onClick={() => decide('deny')}>
-                Cancel
+                {t('Cancel')}
               </Button>
               <Button loading={deciding === 'approve'} disabled={deciding === 'deny'} onClick={() => decide('approve')}>
-                Connect
+                {t('Connect')}
               </Button>
             </Group>
           </Stack>
