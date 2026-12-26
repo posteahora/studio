@@ -761,7 +761,7 @@ export const pt: Record<keyof typeof es, string> = {
   // video-state
   'Being changed…': 'Sendo alterado…',
   'Being made…': 'Sendo feito…',
-  'A change failed': 'Uma alteração falhou',
+  'A change failed': 'Algo falhou',
   'The video was not made': 'O vídeo não foi feito',
   Approved: 'Aprovado',
   'Changed: needs your approval': 'Mudou: para aprovar',
