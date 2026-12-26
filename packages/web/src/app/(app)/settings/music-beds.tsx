@@ -6,6 +6,7 @@ import { notifications } from '@/ui';
 import { queryOptions, useMutation, useQuery, useQueryClient } from '@tanstack/react-query';
 import { useState } from 'react';
 import { api, unwrap } from '@/lib/api';
+import { useT } from '@/lib/i18n';
 
 const bedsQuery = queryOptions({ queryKey: ['music'], queryFn: async () => (await unwrap(api.music.list())).beds });
 
@@ -33,6 +34,7 @@ const lengthOf = (file: File) =>
 
 /** The user's own music beds. None ship with the library: the open-source repo asks you to add your own, and so does this. */
 export function MusicBeds() {
+  const t = useT();
   const queryClient = useQueryClient();
   const beds = useQuery(bedsQuery);
   const [file, setFile] = useState<File | null>(null);
@@ -43,10 +45,10 @@ export function MusicBeds() {
 
   const add = useMutation({
     mutationFn: async () => {
-      if (!file) throw new Error('Choose a file first.');
+      if (!file) throw new Error(t('Choose a file first.'));
       const extension = (file.name.split('.').pop() ?? '').toLowerCase();
-      if (!['mp3', 'wav', 'm4a'].includes(extension)) throw new Error('A music bed is an .mp3, .wav or .m4a file.');
-      if (file.size > 40 * 1024 * 1024) throw new Error('That file is too large: a music bed can be up to 40 MB.');
+      if (!['mp3', 'wav', 'm4a'].includes(extension)) throw new Error(t('A music bed is an .mp3, .wav or .m4a file.'));
+      if (file.size > 40 * 1024 * 1024) throw new Error(t('That file is too large: a music bed can be up to 40 MB.'));
       const slug = slugOf(file.name);
       const seconds = await lengthOf(file);
       const { bed, upload } = await unwrap(
@@ -55,12 +57,12 @@ export function MusicBeds() {
       const sent = await fetch(upload.url, { method: upload.method, headers: upload.headers, body: file });
       if (!sent.ok) {
         await api.music.remove({ params: { id: bed.id } });
-        throw new Error('The file could not be uploaded. Try again.');
+        throw new Error(t('The file could not be uploaded. Try again.'));
       }
       return unwrap(api.music.complete({ params: { id: bed.id } }));
     },
     onSuccess: (bed) => {
-      notifications.show({ message: `Added. Claude can now use "${bed.slug}".` });
+      notifications.show({ message: t('Added. Claude can now use "{slug}".', { slug: bed.slug }) });
       setFile(null);
       setName('');
       setBeatAt('');
@@ -81,25 +83,25 @@ export function MusicBeds() {
     <Card>
       <Stack gap="sm">
         <div>
-          <Text fw={700}>Music</Text>
+          <Text fw={700}>{t('Music')}</Text>
           <Text size="sm" c="dimmed">
-            Background music for your videos. None is included: add tracks you have the right to use, and ask Claude to put one under the voice.
+            {t('Background music for your videos. None is included: add tracks you have the right to use, and ask Claude to put one under the voice.')}
           </Text>
         </div>
         {beds.isPending && <Skeleton h={48} />}
         {beds.isError && (
           <Group gap="sm">
             <Text size="sm" c="red">
-              Your music could not be loaded.
+              {t('Your music could not be loaded.')}
             </Text>
             <Button size="compact-sm" variant="default" onClick={() => void beds.refetch()}>
-              Try again
+              {t('Try again')}
             </Button>
           </Group>
         )}
         {beds.data?.length === 0 && (
           <Text size="sm" c="dimmed">
-            No music yet. Choose a file below to add your first track.
+            {t('No music yet. Choose a file below to add your first track.')}
           </Text>
         )}
         {beds.data?.map((bed) => (
@@ -112,27 +114,27 @@ export function MusicBeds() {
                 <Code>{bed.slug}</Code>
                 {bed.status === 'pending' && (
                   <span className="cs-pill" data-tone="wait">
-                    Not uploaded
+                    {t('Not uploaded')}
                   </span>
                 )}
               </Group>
               <Text size="xs" c="dimmed">
-                {[bed.seconds && `${Math.floor(bed.seconds / 60)}:${String(Math.floor(bed.seconds % 60)).padStart(2, '0')}`, bed.beatAt !== null && `beat at ${bed.beatAt}s`, bed.mood].filter(Boolean).join(' · ')}
+                {[bed.seconds && `${Math.floor(bed.seconds / 60)}:${String(Math.floor(bed.seconds % 60)).padStart(2, '0')}`, bed.beatAt !== null && t('beat at {seconds} s', { seconds: bed.beatAt }), bed.mood].filter(Boolean).join(' · ')}
               </Text>
               {bed.url && <audio src={bed.url} controls preload="none" aria-label={`${bed.name}`} style={{ width: '100%', marginTop: 6, height: 36 }} />}
             </div>
             {asking === bed.id ? (
               <Group gap={4} wrap="nowrap">
                 <Button size="compact-sm" color="red" data-danger loading={remove.isPending} onClick={() => remove.mutate(bed)}>
-                  Remove it
+                  {t('Remove it')}
                 </Button>
                 <Button size="compact-sm" variant="default" onClick={() => setAsking(null)}>
-                  Keep
+                  {t('Keep')}
                 </Button>
               </Group>
             ) : (
               <Button size="compact-sm" variant="default" onClick={() => setAsking(bed.id)}>
-                Remove
+                {t('Remove')}
               </Button>
             )}
           </Group>
@@ -141,16 +143,16 @@ export function MusicBeds() {
           <FileButton onChange={setFile} accept="audio/mpeg,audio/wav,audio/mp4,.mp3,.wav,.m4a">
             {(props) => (
               <Button variant="default" {...props}>
-                {file ? file.name : 'Choose a track'}
+                {file ? file.name : t('Choose a track')}
               </Button>
             )}
           </FileButton>
           {file && (
             <>
-              <TextInput label="Name" placeholder={file.name.replace(/\.[^.]+$/, '')} maxLength={80} value={name} onChange={(event) => setName(event.currentTarget.value)} />
-              <NumberInput label="Main beat at (seconds)" description="Optional: where the track kicks in" min={0} max={3600} w={210} value={beatAt} onChange={setBeatAt} />
+              <TextInput label={t('Name')} placeholder={file.name.replace(/\.[^.]+$/, '')} maxLength={80} value={name} onChange={(event) => setName(event.currentTarget.value)} />
+              <NumberInput label={t('Main beat at (seconds)')} description={t('Optional: where the track kicks in')} min={0} max={3600} w={210} value={beatAt} onChange={setBeatAt} />
               <Button variant="default" loading={add.isPending} onClick={() => add.mutate()}>
-                Add music
+                {t('Add music')}
               </Button>
             </>
           )}

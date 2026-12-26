@@ -1,13 +1,17 @@
-import type { Metadata } from 'next';
 import { Suspense } from 'react';
 import { Consent } from './consent';
+import { LanguageCorner } from '@/components/language-button';
+import { pageTitle } from '@/lib/i18n/server';
 
-export const metadata: Metadata = { title: 'Connect an app' };
+export const generateMetadata = () => pageTitle('Connect an app');
 
 export default function ConsentPage() {
   return (
-    <Suspense>
-      <Consent />
-    </Suspense>
+    <>
+      <Suspense>
+        <Consent />
+      </Suspense>
+      <LanguageCorner />
+    </>
   );
 }

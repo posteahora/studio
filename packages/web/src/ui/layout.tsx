@@ -3,6 +3,7 @@
 import { forwardRef, type ComponentPropsWithoutRef, type CSSProperties, type ElementType, type ReactNode } from 'react';
 import { ScrollArea } from './misc';
 import { color, cx, fontSize, radius, space, splitStyle, type Size, type Space, type StyleProps } from './style';
+import { useT } from '@/lib/i18n';
 
 /** Lets a part render as another element or component (a Link, a button), keeping its look. */
 type Poly = { component?: ElementType; href?: string; target?: string; rel?: string; download?: string | boolean; type?: string };
@@ -181,13 +182,15 @@ Skeleton.displayName = 'Skeleton';
 
 const LOADER = { xs: 18, sm: 22, md: 36, lg: 44, xl: 58 } as const;
 export const Loader = ({ size = 'md', color: tone, className, style }: { size?: Size | number; color?: string; className?: string; style?: CSSProperties }) => {
+  const t = useT();
   const px = typeof size === 'number' ? size : LOADER[size];
-  return <span role="status" aria-label="Loading" className={cx('ui-Loader-root', className)} style={{ width: px, height: px, color: color(tone), ...style }} />;
+  return <span role="status" aria-label={t('Loading')} className={cx('ui-Loader-root', className)} style={{ width: px, height: px, color: color(tone), ...style }} />;
 };
 
 /** A quiet panel with a message: grey, or red / yellow / blue / green when it says something went wrong or right. */
 export const Alert = forwardRef<HTMLDivElement, Div & { color?: string; title?: ReactNode; icon?: ReactNode; withCloseButton?: boolean; onClose?: () => void; variant?: string; radius?: Space }>(
   ({ color: tone = 'gray', title, icon, withCloseButton, onClose, variant, radius: _r, ...props }, ref) => {
+  const t = useT();
     const [css, rest] = splitStyle(props);
     const { className, children, component, ...other } = rest as Div;
     return (
@@ -198,7 +201,7 @@ export const Alert = forwardRef<HTMLDivElement, Div & { color?: string; title?: 
           {children !== undefined && children !== null && <div className="ui-Alert-message">{children}</div>}
         </div>
         {withCloseButton && (
-          <button type="button" className="ui-Alert-close" aria-label="Close" onClick={onClose}>
+          <button type="button" className="ui-Alert-close" aria-label={t('Close')} onClick={onClose}>
             ×
           </button>
         )}

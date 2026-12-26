@@ -5,6 +5,7 @@ import type { AuthError } from '@supabase/supabase-js';
 import { useState, type FormEvent } from 'react';
 import { env } from '@/lib/env';
 import { authClient } from '@/lib/supabase/browser';
+import { useT, type Translate } from '@/lib/i18n';
 
 /** What the login project answers when asked for a code for an email it has no account for. */
 const NO_ACCOUNT = new Set(['otp_disabled', 'signup_disabled', 'user_not_found']);
@@ -13,19 +14,19 @@ const unreachable = (failure: AuthError) => failure.name === 'AuthRetryableFetch
 
 type Problem = { text: string; noAccount?: boolean };
 
-function sendProblem(failure: AuthError): Problem {
-  if (NO_ACCOUNT.has(failure.code ?? '') || /signups? not allowed/i.test(failure.message)) return { text: 'No account with that email.', noAccount: true };
-  if (TOO_MANY.has(failure.code ?? '') || failure.status === 429) return { text: 'Too many codes were asked for in a short time. Wait a minute, then try again.' };
-  if (failure.code === 'email_address_invalid' || failure.code === 'validation_failed') return { text: 'That does not look like an email address. Check it and try again.' };
-  if (unreachable(failure)) return { text: 'The sign-in service could not be reached. Check your connection and try again.' };
-  return { text: `The code could not be sent (${failure.message}). Try again in a moment.` };
+function sendProblem(failure: AuthError, t: Translate): Problem {
+  if (NO_ACCOUNT.has(failure.code ?? '') || /signups? not allowed/i.test(failure.message)) return { text: t('No account with that email.'), noAccount: true };
+  if (TOO_MANY.has(failure.code ?? '') || failure.status === 429) return { text: t('Too many codes were asked for in a short time. Wait a minute, then try again.') };
+  if (failure.code === 'email_address_invalid' || failure.code === 'validation_failed') return { text: t('That does not look like an email address. Check it and try again.') };
+  if (unreachable(failure)) return { text: t('The sign-in service could not be reached. Check your connection and try again.') };
+  return { text: t('The code could not be sent ({reason}). Try again in a moment.', { reason: failure.message }) };
 }
 
-function verifyProblem(failure: AuthError): Problem {
-  if (failure.code === 'otp_expired' || failure.status === 403) return { text: 'That code is wrong or has expired. Check the digits, or send a new code.' };
-  if (TOO_MANY.has(failure.code ?? '') || failure.status === 429) return { text: 'Too many tries in a short time. Wait a minute, then try again.' };
-  if (unreachable(failure)) return { text: 'The sign-in service could not be reached. Check your connection and try again.' };
-  return { text: `That did not sign you in (${failure.message}). Try again, or send a new code.` };
+function verifyProblem(failure: AuthError, t: Translate): Problem {
+  if (failure.code === 'otp_expired' || failure.status === 403) return { text: t('That code is wrong or has expired. Check the digits, or send a new code.') };
+  if (TOO_MANY.has(failure.code ?? '') || failure.status === 429) return { text: t('Too many tries in a short time. Wait a minute, then try again.') };
+  if (unreachable(failure)) return { text: t('The sign-in service could not be reached. Check your connection and try again.') };
+  return { text: t('That did not sign you in ({reason}). Try again, or send a new code.', { reason: failure.message }) };
 }
 
 /**
@@ -33,6 +34,7 @@ function verifyProblem(failure: AuthError): Problem {
  * (NEXT_PUBLIC_SIGN_IN_METHOD=code). It never creates an account: an email nobody signed up with is told so.
  */
 export function CodeSignIn({ next }: { next: string }) {
+  const t = useT();
   const [step, setStep] = useState<'email' | 'code'>('email');
   const [email, setEmail] = useState('');
   const [code, setCode] = useState('');
@@ -48,10 +50,10 @@ export function CodeSignIn({ next }: { next: string }) {
     // shouldCreateUser: false is what keeps this page from ever making an account.
     const { error: failure } = await authClient().auth.signInWithOtp({ email, options: { shouldCreateUser: false } });
     setBusy(false);
-    if (failure) return setProblem(sendProblem(failure));
+    if (failure) return setProblem(sendProblem(failure, t));
     setCode('');
     setStep('code');
-    if (again) setNotice('A new code is on its way. Only the newest one works.');
+    if (again) setNotice(t('A new code is on its way. Only the newest one works.'));
   }
 
   async function verify(event: FormEvent) {
@@ -62,7 +64,7 @@ export function CodeSignIn({ next }: { next: string }) {
     const { data, error: failure } = await authClient().auth.verifyOtp({ email, token: code, type: 'email' });
     if (failure || !data.session) {
       setBusy(false);
-      return setProblem(failure ? verifyProblem(failure) : { text: 'That did not sign you in. Send a new code and try again.' });
+      return setProblem(failure ? verifyProblem(failure, t) : { text: t('That did not sign you in. Send a new code and try again.') });
     }
     // A full navigation, so the next page is served with the new session cookie.
     window.location.assign(next);
@@ -70,7 +72,7 @@ export function CodeSignIn({ next }: { next: string }) {
 
   const heading = (
     <div>
-      <Title order={2}>Sign in</Title>
+      <Title order={2}>{t('Sign in')}</Title>
       <Text c="dimmed" size="sm">
         PosteAhora Studio
       </Text>
@@ -85,7 +87,7 @@ export function CodeSignIn({ next }: { next: string }) {
             <>
               {' '}
               <Anchor href={env.signUpUrl} inherit>
-                Create an account
+                {t('Create an account')}
               </Anchor>
             </>
           )}
@@ -109,8 +111,8 @@ export function CodeSignIn({ next }: { next: string }) {
               {heading}
               {alerts}
               <TextInput
-                label="Email"
-                description="We will email you a 6-digit code to sign in with."
+                label={t('Email')}
+                description={t('We will email you a 6-digit code to sign in with.')}
                 type="email"
                 autoComplete="email"
                 required
@@ -118,11 +120,11 @@ export function CodeSignIn({ next }: { next: string }) {
                 onChange={(event) => setEmail(event.currentTarget.value)}
               />
               <Button type="submit" loading={busy} fullWidth>
-                Send me a code
+                {t('Send me a code')}
               </Button>
               {env.signUpUrl && (
                 <Text size="sm" ta="center">
-                  New here? <Anchor href={env.signUpUrl}>Create an account</Anchor>
+                  {t('New here?')} <Anchor href={env.signUpUrl}>{t('Create an account')}</Anchor>
                 </Text>
               )}
             </Stack>
@@ -133,8 +135,8 @@ export function CodeSignIn({ next }: { next: string }) {
               {heading}
               {alerts}
               <TextInput
-                label="Code"
-                description={`The 6-digit code we emailed to ${email}. It can take a minute to arrive.`}
+                label={t('Code')}
+                description={t('The 6-digit code we emailed to {email}. It can take a minute to arrive.', { email })}
                 inputMode="numeric"
                 autoComplete="one-time-code"
                 pattern="[0-9]{6}"
@@ -145,7 +147,7 @@ export function CodeSignIn({ next }: { next: string }) {
                 onChange={(event) => setCode(event.currentTarget.value.replace(/\D/g, '').slice(0, 6))}
               />
               <Button type="submit" loading={busy} disabled={code.length !== 6} fullWidth>
-                Sign in
+                {t('Sign in')}
               </Button>
               <Group justify="space-between">
                 <Anchor
@@ -160,10 +162,10 @@ export function CodeSignIn({ next }: { next: string }) {
                     setNotice(null);
                   }}
                 >
-                  Use a different email
+                  {t('Use a different email')}
                 </Anchor>
                 <Anchor component="button" type="button" size="sm" disabled={busy} onClick={() => void send(true)}>
-                  Send a new code
+                  {t('Send a new code')}
                 </Anchor>
               </Group>
             </Stack>

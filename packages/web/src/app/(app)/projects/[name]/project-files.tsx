@@ -8,9 +8,10 @@ import { useState } from 'react';
 import { safeName, UploadButton } from '@/components/upload-button';
 import { Icon, V2Icon } from '@/components/icons';
 import { api, unwrap } from '@/lib/api';
+import { useT, type TextKey } from '@/lib/i18n';
 
 const megabytes = (bytes: number | null) => (bytes === null ? '' : bytes < 1024 * 1024 ? `${Math.max(1, Math.round(bytes / 1024))} KB` : `${(bytes / 1024 / 1024).toFixed(1)} MB`);
-const FOLDERS: { folder: 'raw' | 'assets' | 'voice'; group: string; label: string; hint: string; accept: string; max: number }[] = [
+const FOLDERS: { folder: 'raw' | 'assets' | 'voice'; group: TextKey; label: TextKey; hint: TextKey; accept: string; max: number }[] = [
   { folder: 'raw', group: 'Recordings', label: 'Add a recording of you talking', hint: 'A raw take for a talking-head video', accept: 'video/*', max: 1500 },
   { folder: 'assets', group: 'Pictures and clips', label: 'Add pictures or clips', hint: 'Photos, screenshots, logos, b-roll, a reference reel', accept: 'image/*,video/*', max: 500 },
   { folder: 'voice', group: 'Voiceover', label: 'Add a voiceover', hint: 'Your own narration, for a video made from a script', accept: 'audio/*,video/*', max: 500 },
@@ -21,6 +22,7 @@ const FOLDERS: { folder: 'raw' | 'assets' | 'voice'; group: string; label: strin
  * into the project's folder; here they are uploaded, by the user on this page or by their agent.
  */
 export function ProjectFiles({ project }: { project: Project }) {
+  const t = useT();
   const queryClient = useQueryClient();
   const key = ['projects', 'one', project.name, 'uploads'];
   const files = useQuery({
@@ -38,7 +40,7 @@ export function ProjectFiles({ project }: { project: Project }) {
   return (
     <Stack gap="md">
       <Text size="sm" c="dimmed" maw={640}>
-        Recordings, pictures and clips for this video. Add them here, then tell Claude what they are (“the take is uploaded, cut it and make the video”).
+        {t('Recordings, pictures and clips for this video. Add them here, then tell Claude what they are (“the take is uploaded, cut it and make the video”).')}
       </Text>
       <Group gap="sm" align="flex-start">
         {FOLDERS.map(({ folder, label, hint, accept, max }) => (
@@ -53,10 +55,10 @@ export function ProjectFiles({ project }: { project: Project }) {
               confirm={(id) => unwrap(api.files.completeUpload({ params: { name: project.name, id } }))}
               onDone={() => void refresh()}
             >
-              {label}
+              {t(label)}
             </UploadButton>
             <Text size="xs" c="dimmed">
-              {hint}
+              {t(hint)}
             </Text>
           </Stack>
         ))}
@@ -65,14 +67,14 @@ export function ProjectFiles({ project }: { project: Project }) {
         <Skeleton h={80} />
       ) : files.isError ? (
         <Text size="sm" c="red">
-          The files could not be loaded.{' '}
+          {t('The files could not be loaded.')}{' '}
           <Anchor component="button" type="button" size="sm" onClick={() => void files.refetch()}>
-            Try again
+            {t('Try again')}
           </Anchor>
         </Text>
       ) : files.data.length === 0 ? (
         <Text size="sm" c="dimmed">
-          Nothing uploaded yet.
+          {t('Nothing uploaded yet.')}
         </Text>
       ) : (
         // Grouped as they were added: recordings, pictures and clips, voiceover. A long group scrolls inside its card.
@@ -83,7 +85,7 @@ export function ProjectFiles({ project }: { project: Project }) {
             return (
               <div key={folder}>
                 <div className="cs-kicker">
-                  {group} · {inFolder.length}
+                  {t(group)} · {inFolder.length}
                 </div>
                 <Card p={0} mt={6}>
                   <ScrollArea.Autosize mah={360}>
@@ -102,7 +104,7 @@ export function ProjectFiles({ project }: { project: Project }) {
                       )}
                       <div style={{ minWidth: 0 }}>
                         {file.url ? (
-                          <Anchor href={file.url} target="_blank" rel="noreferrer" size="sm" c="var(--cs-ink)" underline="hover" style={{ overflowWrap: 'anywhere' }} title={`Open ${file.path}`}>
+                          <Anchor href={file.url} target="_blank" rel="noreferrer" size="sm" c="var(--cs-ink)" underline="hover" style={{ overflowWrap: 'anywhere' }} title={t('Open {path}', { path: file.path })}>
                             {file.path.slice(file.path.indexOf('/') + 1)}
                           </Anchor>
                         ) : (
@@ -111,7 +113,7 @@ export function ProjectFiles({ project }: { project: Project }) {
                           </Text>
                         )}
                         <Text size="xs" c="dimmed">
-                          {file.status === 'ready' ? megabytes(file.bytes) : 'Not finished uploading'}
+                          {file.status === 'ready' ? megabytes(file.bytes) : t('Not finished uploading')}
                         </Text>
                       </div>
                     </Group>
@@ -119,14 +121,14 @@ export function ProjectFiles({ project }: { project: Project }) {
                     {asking === file.id ? (
                       <Group gap={4} wrap="nowrap">
                         <Button size="compact-xs" color="red" data-danger loading={remove.isPending} onClick={() => remove.mutate(file.id)}>
-                          Remove
+                          {t('Remove')}
                         </Button>
                         <Button size="compact-xs" variant="default" onClick={() => setAsking(null)}>
-                          Keep
+                          {t('Keep')}
                         </Button>
                       </Group>
                     ) : (
-                      <ActionIcon variant="subtle" color="gray" aria-label={`Remove ${file.path}`} onClick={() => setAsking(file.id)}>
+                      <ActionIcon variant="subtle" color="gray" aria-label={t('Remove {path}', { path: file.path })} onClick={() => setAsking(file.id)}>
                         <V2Icon.Close size={14} />
                       </ActionIcon>
                     )}

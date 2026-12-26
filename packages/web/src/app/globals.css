@@ -1395,6 +1395,7 @@ button.ui-Card-root:hover {
 }
 
 .cs-vid small time {
+  white-space: nowrap;
   margin-left: auto;
   font-variant-numeric: tabular-nums;
 }
@@ -2680,6 +2681,21 @@ button.cs-edits-shot {
   .cs-project-head {
     gap: 12px 8px;
   }
+  /* The review's three buttons do not fit beside the title on a phone: they take a row of their own. */
+  .cs-project-head[data-slim] .cs-project-actions {
+    display: contents;
+  }
+  .cs-project-head[data-slim] #cs-project-actions {
+    grid-row: 3;
+    grid-column: 1 / -1;
+  }
+  .cs-project-head[data-slim] #cs-project-actions .ui-Group-root {
+    flex-wrap: wrap !important;
+  }
+  .cs-project-head[data-slim] #cs-project-actions .ui-Button-root {
+    flex: 1 0 auto;
+    padding-inline: 10px;
+  }
 }
 
 .ui-Badge-root {
@@ -3459,4 +3475,35 @@ button.cs-item-card:focus-visible {
 .cs-agent-run-reply {
   white-space: pre-wrap;
   color: var(--cs-ink);
+}
+
+/* The current one of a menu's choices. */
+.ui-Menu-item[data-checked] {
+  color: var(--cs-ink);
+  font-weight: 800;
+}
+.ui-Menu-item[data-checked] .ui-Menu-itemSection {
+  color: var(--cs-accent-text);
+}
+
+/* The language button: its code beside a globe, as quiet as the theme button next to it. */
+.cs-lang.ui-Button-root {
+  --button-padding-x: 11px;
+  --button-fz: 13px;
+}
+.cs-lang.ui-Button-root .ui-Button-section {
+  margin-inline-end: 6px;
+}
+.cs-lang.ui-Button-root[data-popup-open] {
+  background: var(--cs-hover);
+}
+.cs-lang-corner {
+  position: absolute;
+  top: 20px;
+  right: 20px;
+}
+@media (max-width: 48em) {
+  .cs-lang.ui-Button-root {
+    --button-height: 44px;
+  }
 }

@@ -1,5 +1,6 @@
 import { notifications } from '@/ui';
 import { env } from './env';
+import type { Locale } from './i18n';
 
 export interface Handover {
   /** The words the agent is sent. */
@@ -10,6 +11,15 @@ export interface Handover {
   /** The video the request works on. On the user's own computer it can then be run by their Claude Code from the page. */
   project?: string;
 }
+
+/** The requests are written in English, which the playbooks are too; what Claude writes back is for the user, so it is told their language. */
+const WRITE_TO_ME: Record<Locale, string> = {
+  en: '',
+  es: 'Write to me in Spanish: your messages, your replies to my notes, and the names and reasons of ideas.\n\n',
+  pt: 'Write to me in Brazilian Portuguese: your messages, your replies to my notes, and the names and reasons of ideas.\n\n',
+};
+/** The request, saying first which language to answer in. First, because some requests end where the user goes on writing. */
+export const inLanguage = (request: string, locale: Locale) => WRITE_TO_ME[locale] + request;
 
 let show: ((handover: Handover) => void) | null = null;
 /** The dialog that offers the request to Claude (components/hand-dialog.tsx) registers itself here. */
