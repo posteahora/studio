@@ -30,7 +30,7 @@ import {DEFAULT_THEME, projectStats} from './timeline.js';
 import {phrases} from '../library/_shared/captions.js';
 import {root, themeFile, themeParent} from './tools.mjs';
 import {COMMON, themePath} from '../library/_shared/themes.js';
-import {captionGroup} from '../library/_shared/style.js';
+import {STYLE_NAME, captionGroup, isStyleName} from '../library/_shared/style.js';
 
 const VERSION = 1;                                   // bump to throw every cached frame away
 const TEXT = new Set(['.js', '.mjs', '.json', '.css', '.html', '.svg', '.txt', '.py', '.glsl']);
@@ -152,6 +152,7 @@ async function captionStyle(theme, id) {
 /** The style a storyboard names ("style": "profile" | "<reference>" | {...}), read from disk; null without one. Mirrors resolveStyle in library/_shared/style.js. */
 export function readStyle(storyboard) {
   const spec = storyboard.style; if (!spec) return null; if (typeof spec === 'object') return spec;
+  if (!isStyleName(spec)) throw Error(STYLE_NAME);
   const file = join(root, spec === 'profile' ? 'style/profile.json' : `style/references/${spec}/style.json`);
   if (!existsSync(file)) throw Error(`No such style: "${spec}" (looked for ${relative(root, file)}). Make one with npm run style -- from <reel>`);
   return JSON.parse(readFileSync(file, 'utf8'));
