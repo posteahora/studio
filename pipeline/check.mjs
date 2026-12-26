@@ -5,12 +5,13 @@ import {readFileSync, readdirSync, existsSync} from 'node:fs';
 import {fileURLToPath} from 'node:url';
 import {join} from 'node:path';
 import {themePath, COMMON} from '../library/_shared/themes.js';
+import {STYLE_NAME, isStyleName} from '../library/_shared/style.js';
+import {isProjectFile} from './timeline.js';
 import {SAFE} from '../library/_shared/placement.js';
 import {houseLufs} from './settings.mjs';
 import {sampleKeys} from './sample-keys.mjs';
 import {themeFile} from './tools.mjs';
-import {STYLE_NAME, isStyleName} from '../library/_shared/style.js';
-import {describe, buildTimeline, buildFootageTimeline, checkStoryboard, checkFootageStoryboard, entriesOf, isObject, isProjectFile, objectsOf, pickOf, soundCues, DEFAULT_THEME, LAYOUT_PRESETS} from './timeline.js';
+import {describe, buildTimeline, buildFootageTimeline, checkStoryboard, checkFootageStoryboard, entriesOf, isObject, objectsOf, pickOf, soundCues, DEFAULT_THEME, LAYOUT_PRESETS} from './timeline.js';
 import {checkSections, sectionsOf, secs} from './sections.js';
 
 export const root = fileURLToPath(new URL('..', import.meta.url));
