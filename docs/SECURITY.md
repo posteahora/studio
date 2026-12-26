@@ -62,8 +62,12 @@ and waiting jobs, a 2 MB body, and a request-per-minute limit.
 
 **Uploads** go only to a small set of path shapes and media content types, validated by schema pattern, and
 are served by short-lived signed links (`packages/api-schema/src/modules/files.ts`,
-`packages/api/src/services/file.service.ts`). A path a storyboard names is a plain name — no `..`, no
-leading `/` — and every id that becomes a file name or a path is matched against `^[a-z0-9-]+$`.
+`packages/api/src/services/file.service.ts`). An id a storyboard carries that becomes a file name — a shot,
+theme, project, sound, style or music name — is matched against a strict pattern (`^[a-z0-9-]+$` or close to
+it), and arguments reach pipeline scripts as a validated argument list, never a shell string. A storyboard
+is authored JSON, typed loosely in the contract and judged by the checker rather than the schema
+(`packages/engine/src/check.ts`, `pipeline/timeline.js`), so a path or value it carries is only as safe as
+the checker and the loader that reads it make it — treat each new field a storyboard can carry as untrusted.
 
 **Code users' agents write is gated and contained.**
 - `ALLOW_CUSTOM_CODE` turns pieces and shaders on or off; `ALLOW_THEME_PYTHON` turns Python effects,
