@@ -44,7 +44,7 @@ export function inksOf({main, dark: D, light: W, second, ground = 'own'}) {
 }
 
 // ---------------------------------------------------------------- tools
-function tools(C, fonts) {
+export function tools(C, fonts) {
   const {V, L, D, W, WH, V2, shadow} = C; let ids = 0, seed = 7; const own = `pa${++mounts}-`;
   const rnd = () => (seed = seed * 16807 % 2147483647) / 2147483647, f1 = n => +n.toFixed(2);
   const g = (transform, s, opacity) => `<g transform="${transform}"${opacity ? ` opacity="${opacity}"` : ''}>${s}</g>`, rot = (r, x, y, s) => g(`rotate(${r} ${x} ${y})`, s);
@@ -105,14 +105,14 @@ function tools(C, fonts) {
     return G(pt, shadow, 'opacity=".22" transform="translate(4 7)"') + (rim ? G(pt, WH, `stroke="${WH}" stroke-width="7" stroke-linejoin="round"`) : '') + G(pt, seen(fill));
   };
   const tape = (x, y, r) => R(x - 34, y - 11, 68, 22, 0, L, `opacity=".88" transform="rotate(${r} ${x} ${y})"`), sheet = (x, y, w, h, s) => R(x + 5, y + 8, w, h, 2, shadow, 'opacity=".2"') + R(x, y, w, h, 2, WH) + s;
-  return {...C, V2, g, rot, P, G, R, O, T, M, points, ground, pen, clip, photo, man, guy, paperMan, tile, bolt, logo, check, send, play, cursor, caret, dots, net, shard, edge, bub, within, face, select, solid, phone, input, torn, tape, sheet};
+  return {...C, V2, seen, bubblePath, sow: n => { seed = n; }, g, rot, P, G, R, O, T, M, points, ground, pen, clip, photo, man, guy, paperMan, tile, bolt, logo, check, send, play, cursor, caret, dots, net, shard, edge, bub, within, face, select, solid, phone, input, torn, tape, sheet};
 }
 let mounts = 0;
 
 // ---------------------------------------------------------------- motion
+export const NS = 'http://www.w3.org/2000/svg';
 const part = (t, at, len) => clamp((t - at) / len), soft = x => 1 - (1 - x) ** 3, glide = x => x < .5 ? 4 * x ** 3 : 1 - (-2 * x + 2) ** 3 / 2, land = x => 1 + 2.1 * (x - 1) ** 3 + 1.1 * (x - 1) ** 2, mix = (a, b, q) => a + (b - a) * q;
-export {part, glide, mix};
-const NS = 'http://www.w3.org/2000/svg';
+export {part, soft, glide, land, mix};
 const kids = e => e.__kids ??= [...e.children].filter(x => x.tagName !== 'clipPath');
 /** Moves a part away from where it was drawn. */
 export const shift = (e, x, y) => { e.dataset.home ??= e.getAttribute('transform') ?? ''; e.setAttribute('transform', `translate(${x} ${y}) ${e.dataset.home}`); };
@@ -197,7 +197,7 @@ function paint(canvas, now) {
 
 // ---------------------------------------------------------------- the screen
 /** Words of a storyboard for the drawings: every string plain and short, every list as long as the piece's own. */
-function wordsOf(defaults, props) {
+export function wordsOf(defaults, props) {
   const out = {};
   for (const [key, sample] of Object.entries(defaults)) {
     const given = props?.[key];

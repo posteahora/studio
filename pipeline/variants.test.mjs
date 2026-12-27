@@ -39,7 +39,9 @@ test('a colour set may put every screen on one ground', () => {
 });
 
 test('every scene of the theme has its file, and is drawn in every look', () => {
-  const ids = JSON.parse(readFileSync(join(dir, 'moments/catalog.json'), 'utf8')).items.map(item => item.id).sort();
-  assert.deepEqual(readdirSync(join(dir, 'moments/pieces')).map(file => file.replace('.js', '')).sort(), ids);
-  for (const id of ids) for (const variant of theme.variants) assert.match(readFileSync(join(dir, `moments/pieces/${id}.js`), 'utf8'), new RegExp(`^  ${variant.id}: \\{`, 'm'), `${id}: ${variant.id}`);
+  for (const category of ['moments', 'text']) {
+    const ids = JSON.parse(readFileSync(join(dir, category, 'catalog.json'), 'utf8')).items.map(item => item.id).sort();
+    assert.deepEqual(readdirSync(join(dir, category, 'pieces')).map(file => file.replace('.js', '')).sort(), ids);
+    for (const id of ids) for (const variant of theme.variants) assert.match(readFileSync(join(dir, category, `pieces/${id}.js`), 'utf8'), new RegExp(`^  ${variant.id}: \\{`, 'm'), `${id}: ${variant.id}`);
+  }
 });
