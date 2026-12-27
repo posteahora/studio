@@ -431,10 +431,10 @@ export function screen(el, props = {}, {ground = 'dark'} = {}) {
 }
 /** The largest setting of some words in a box: up to `lines` lines, capitals up to `cap` px high. An array is kept line by line. */
 export function setIn(str, width, height, {lines: most = 4, cap = 330, font = F.head, weight = 900, lead = 1.42} = {}) {
-  const o = {font, weight, track: 0}, ratio = capH(100, o) / 100, given = Array.isArray(str) ? str.map(String).filter(Boolean) : null, text = given ? '' : String(str ?? '').trim();
+  const o = {font, weight, track: 0}, ratio = capH(100, o) / 100, given = Array.isArray(str) ? str.slice(0, 12).map(l => String(l).slice(0, 120)).filter(Boolean) : null, text = given ? '' : String(str ?? '').trim().slice(0, 400), tries = Math.min(12, most);      // a screen holds no more than this
   const at = lines => { const size = Math.min(cap / ratio, fit(lines, width, 4000, o), height / (ratio * (1 + (lines.length - 1) * lead))); return {lines, size}; };
-  let best = given ? at(given) : null;
-  if (!given) for (let n = 1; n <= most; n++) {
+  let best = given ? at(given.length ? given : ['']) : null;
+  if (!given) for (let n = 1; n <= tries; n++) {
     // the narrowest measure that still gives n lines: the most even lines
     let lo = 0, hi = measure(text, 100, o); for (let i = 0; i < 14; i++) { const mid = (lo + hi) / 2; if (wrap(text, 100, mid, o).length <= n) hi = mid; else lo = mid; }
     const s = at(wrap(text, 100, hi + .5, o)); if (!best || s.size > best.size * 1.04) best = s;

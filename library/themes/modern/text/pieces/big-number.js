@@ -7,7 +7,7 @@ export const meta = {duration: 4.5, live: true, opens: true};
 export const defaults = {value: '30', label: 'clients', note: 'in one month', kicker: ''};
 
 export function mount(el, props = defaults) {
-  const page = screen(el, props), {root, st} = page, v = String(props.value ?? defaults.value), o = {weight: 900, track: 0}, ratio = capH(100, o) / 100;
+  const page = screen(el, props), {root, st} = page, v = String(props.value ?? defaults.value).slice(0, 12), o = {weight: 900, track: 0}, ratio = capH(100, o) / 100;
   const field = slab(root, C.signal, 1110, 860, 'bottom'), size = fit(v, 768, 520 / ratio, o), cap = size * ratio, base = Math.max(850, 340 + cap);
   const cell = cap * 1.24, digits = []; let x = 120;
   for (const [i, ch] of [...v].entries()) {

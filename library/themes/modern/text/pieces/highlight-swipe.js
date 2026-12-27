@@ -8,7 +8,7 @@ export const meta = {duration: 4, live: true};
 export const defaults = {text: 'Never send the price alone', mark: 'the price alone', y: 1300, width: 733, maxSize: 100, shade: true, step: .16};
 
 export function mount(el, props = defaults) {
-  const st = stage(el, {mode: 'overlay'}), text = up(props.text ?? defaults.text), mark = up(props.mark ?? '').trim(), i = mark ? text.indexOf(mark) : -1, o = {weight: 900, track: 0}, width = props.width ?? 733;
+  const st = stage(el, {mode: 'overlay'}), text = up(props.text ?? defaults.text).slice(0, 240), mark = up(props.mark ?? '').trim(), i = mark ? text.indexOf(mark) : -1, o = {weight: 900, track: 0}, width = Math.max(200, Number(props.width) || 733);
   // the marked words keep together on a line of their own; what comes before and after wraps around them
   const parts = i < 0 ? [{s: text}] : [{s: text.slice(0, i).trim()}, {s: mark, hit: true}, {s: text.slice(i + mark.length).trim()}].filter(p => p.s && /[\p{L}\p{N}]/u.test(p.s)), cap = Math.min(props.maxSize ?? 100, 130);
   const lines = parts.flatMap(p => p.hit ? [p] : setIn(p.s, width, 400, {cap, lines: Math.max(1, Math.ceil(measure(p.s, cap / .7, o) / width))}).lines.map(s => ({s})));

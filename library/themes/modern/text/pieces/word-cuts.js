@@ -7,7 +7,7 @@ export const meta = {duration: 4.2, live: true, opens: true};
 export const defaults = {words: ['RAISE', 'YOUR', 'PRICES', 'KEEP', 'YOUR', 'CLIENTS'], step: .55};
 
 export function mount(el, props = defaults) {
-  const page = screen(el, props, {ground: null}), {root, st} = page, given = props.words ?? defaults.words, words = (Array.isArray(given) ? given : String(given).split(/\s+/)).map(up).filter(Boolean).slice(0, 12);
+  const page = screen(el, props, {ground: null}), {root, st} = page, given = props.words ?? defaults.words, words = (Array.isArray(given) ? given : String(given).split(/\s+/)).map(w => up(w).slice(0, 40)).filter(Boolean).slice(0, 12);
   const at = cues(props, words.length, 0, .55);
   const cards = words.map((w, i) => {
     const [bg, fg] = i % 2 ? [C.coal, i === words.length - 1 ? C.mark : C.white] : i % 4 ? [C.white, C.coal] : [C.signal, C.onSignal];
