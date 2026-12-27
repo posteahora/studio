@@ -20,7 +20,7 @@ export function mount(el, props = defaults) {
   const nb = props.bNote ? label(st.root, W / 2, hh + gap + hh * .45 + cap / 2 + 60 * (.6 + .4 * k), up(props.bNote), {size: 20 + 4 * k, anchor: 'middle', track: .3, lift: st}) : null;
   const tab = st.root.append('rect').attr('fill', st.field.bg), tw = 150 * (.7 + .3 * k), th = 70 * (.7 + .3 * k);
   tab.attr('x', (W - tw) / 2).attr('y', hh + gap / 2 - th / 2).attr('width', tw).attr('height', th);
-  const vs = mono(st.root, W / 2, hh + gap / 2 + 11 * (.7 + .3 * k), up(props.mark), {size: 32 * (.7 + .3 * k), anchor: 'middle', color: C.signal});
+  const vs = mono(st.root, W / 2, hh + gap / 2 + 11 * (.7 + .3 * k), up(props.mark), {size: 32 * (.7 + .3 * k), anchor: 'middle', color: C.mark});
   const cl = corners(st, st.root, props.labels), out = meta.duration - .7;
   return {seek(t) {
     st.tick(t);

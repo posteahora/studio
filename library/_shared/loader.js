@@ -10,6 +10,7 @@
 import {themePath, COMMON} from '/library/_shared/themes.js';
 import {dressKit, loadStyleFonts} from '/library/_shared/style.js';
 import {fillMe} from '/library/_shared/settings.js';
+import {shadesOf, wornPalette} from '/library/_shared/palette.js';
 const vendor = {d3: 'd3-7.9.2.min.js', hud: 'd3-7.9.2.min.js', panels: 'd3-7.9.2.min.js', text: 'd3-7.9.2.min.js', overlays: 'd3-7.9.2.min.js', three: 'three-0.160.1.min.js', lottie: 'lottie-5.12.2.min.js'};
 const global = {d3: 'd3', hud: 'd3', panels: 'd3', text: 'd3', overlays: 'd3', three: 'THREE', lottie: 'lottie'};
 const scripts = {};
@@ -41,11 +42,13 @@ export function parsePieceId(id) {
 }
 
 /** A theme's kit (kit.js, or hud.js for futuristic), dressed in `style` before any piece mounts (library/_shared/style.js). */
-const kits = {};
-async function styleKit(theme, style) {
-  if (!style) return;
+const kits = {}, plain = new WeakMap();
+async function styleKit(theme, style, palette) {
+  if (!style && !palette) return;
   const kit = await (kits[theme] ??= (async () => { for (const file of ['kit.js', 'hud.js']) { try { return await import(`/library/${themePath(theme)}/${file}`); } catch {} } return null; })());
-  if (kit) dressKit(kit, style);
+  // A kit with colour sets puts one on as a whole (its wear()); what is left of the style for it is the fonts.
+  if (palette && kit?.wear) { kit.wear(palette); if (style) { if (!plain.has(style)) plain.set(style, {...style, colors: undefined}); dressKit(kit, plain.get(style)); } }
+  else if (kit && style) dressKit(kit, style);
   await loadStyleFonts(style);
 }
 
@@ -59,10 +62,11 @@ async function importPiece(theme, category, name) {
 }
 
 /** What a shared piece draws with: the theme's `look` (theme.json), with a style's accents and fonts swapped in. */
-async function lookOf(theme, style) {
+async function lookOf(theme, style, palette) {
   const look = {...LOOK, ...((await loadTheme(theme)).look ?? {})};
-  if (style?.colors?.accent) look.accent = style.colors.accent;
-  if (style?.colors?.accent2) look.accent2 = style.colors.accent2;
+  if (palette) { const s = shadesOf(palette); Object.assign(look, {surface: s.graphite, ink: s.light, dim: s.dim, line: s.mute, accent: s.mark, accent2: s.second}); }
+  if (!palette && style?.colors?.accent) look.accent = style.colors.accent;
+  if (!palette && style?.colors?.accent2) look.accent2 = style.colors.accent2;
   if (style?.fonts?.display) look.head = style.fonts.display;
   if (style?.fonts?.text) look.body = style.fonts.text;
   return look;
@@ -70,12 +74,22 @@ async function lookOf(theme, style) {
 const LOOK = {surface: '#2b2b2e', ink: '#f5f5f2', dim: '#9a9a9f', line: '#5d5d62', accent: '#ff5a1f', accent2: '#e8e5de',
   head: 'Montserrat', headWeight: 800, body: 'Inter Tight', mono: 'Space Mono', card: 'flat', radius: 28};
 
-/** Mount a piece. `style` (optional) is a resolved style (library/_shared/style.js): the theme's colours and fonts swapped for it. */
-export async function loadPiece(el, id, props, theme = 'editorial', style = null) {
+/** The theme's frame (its ground and heading colours) in the video's colours. `spec` is the storyboard's "palette". */
+export async function frameOf(theme, spec = null, style = null) {
+  const {frame, palettes} = await loadTheme(theme), palette = wornPalette(spec, palettes, style);
+  return palette ? {...frame, background: palette.dark, headingColor: palette.light} : frame;
+}
+
+/**
+ * Mount a piece. `style` (optional) is a resolved style (library/_shared/style.js): the theme's colours and fonts swapped for it.
+ * `spec` (optional) is the storyboard's "palette": which of the theme's colour sets to draw in, or the user's own colours.
+ */
+export async function loadPiece(el, id, props, theme = 'editorial', style = null, spec = null) {
   const {category, name} = parsePieceId(id);
   if (vendor[category] && !window[global[category]]) await script('/library/_shared/vendor/' + vendor[category]);
   await loadThemeFonts(theme);
-  await styleKit(theme, style);
+  const palette = wornPalette(spec, (await loadTheme(theme)).palettes, style);
+  await styleKit(theme, style, palette);
   if (category === 'lottie') {
     const response = await fetch(`/library/${themePath(theme)}/lottie/animations/${name}.json`);
     if (!response.ok) throw Error(`No such piece: ${id}`);
@@ -85,7 +99,7 @@ export async function loadPiece(el, id, props, theme = 'editorial', style = null
   }
   const module = await importPiece(theme, category, name);
   const defaults = fillMe(module.defaults);   // `{me.handle}` placeholders from the user's settings
-  const handle = await module.mount(el, props ? {...defaults, ...props} : defaults, {look: await lookOf(theme, style), theme});
+  const handle = await module.mount(el, props ? {...defaults, ...props} : defaults, {look: await lookOf(theme, style, palette), theme});
   return {duration: module.meta.duration, loops: Boolean(module.meta.loop), meta: module.meta, seek: handle.seek, dispose: () => el.__dispose?.()};
 }
 

@@ -12,6 +12,14 @@
  ],
  "items": [
   {
+   "id": "title",
+   "name": "Title plates",
+   "group": "Word",
+   "piece": "overlays/title",
+   "description": "The title of the video on two or three stacked leaning plates, main colour first, then dark, wiping open on the beat. For the hook, over the lower part of the picture. Props: lines, x, y (the foot of the stack), size.",
+   "over": true
+  },
+  {
    "id": "big-word",
    "name": "Big word",
    "group": "Word",
@@ -48,7 +56,7 @@
    "name": "Stat",
    "group": "Data",
    "piece": "overlays/stat",
-   "description": "A statistic in huge heavy type counting up to its value, a tracked label building under it and a small white tab note above (default note says ILLUSTRATIVE). Props: value, label, note, y, size.",
+   "description": "A figure on a field of the main colour that meets the picture along a diagonal: it counts up, then is cut through and its lower half shifts; a leaning plate under it says what it counts. Props: value, label, note, y (centre; above 960 the field hangs from the top, below it stands on the bottom), size.",
    "over": true
   },
   {
@@ -56,7 +64,7 @@
    "name": "List",
    "group": "Data",
    "piece": "overlays/list",
-   "description": "A list in heavy capitals, one item per beat: mono number, letter-by-letter build, hairline. Props: items, x, y, step, size, numbered.",
+   "description": "A list on a dark field cut diagonally across the lower part of the frame: one leaning plate per item, landing one per beat, one of them in the main colour. Props: items, x, y, step, size, numbered, field (false: plates alone), highlight.",
    "over": true
   },
   {

@@ -5,6 +5,7 @@ import {readFileSync, readdirSync, existsSync} from 'node:fs';
 import {fileURLToPath} from 'node:url';
 import {join} from 'node:path';
 import {themePath, COMMON} from '../library/_shared/themes.js';
+import {paletteProblem} from '../library/_shared/palette.js';
 import {STYLE_NAME, isStyleName} from '../library/_shared/style.js';
 import {isProjectFile} from './timeline.js';
 import {bandText, needsBacking} from './caption-band.mjs';
@@ -302,6 +303,8 @@ export function problemsOf(storyboard) {
     if (!beds.includes(storyboard.music.name)) problems.push(`music "${storyboard.music.name}" is not in library/_shared/music/catalog.json (${beds.length ? 'beds: ' + beds.join(', ') : 'no music beds are installed'}). Remove "music", or add your own mp3 and a catalog entry.`);
   }
   problems.push(...safeZoneProblems(storyboard));
+  const palettes = JSON.parse(readFileSync(join(root, 'library', themePath(storyboard.theme ?? DEFAULT_THEME), 'theme.json'), 'utf8')).palettes, colours = paletteProblem(storyboard.palette, palettes, storyboard.theme ?? DEFAULT_THEME);
+  if (colours) problems.push(colours);
   return problems.length ? problems : checkSections(storyboard);      // sections are judged once the rest is sound (they need a duration, or the shots)
 }
 

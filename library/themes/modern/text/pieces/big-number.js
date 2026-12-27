@@ -1,4 +1,4 @@
-import {C, STEP, stage, g, punchCard, veil, word, label, corners, fit, capH, count, up, span, snap} from '../../kit.js';
+import {C, F, STEP, stage, g, punchCard, veil, word, label, corners, fit, capH, count, up, span, snap} from '../../kit.js';
 
 // A number in huge heavy type over a picture card that punches up from the middle to full frame on the beat.
 // The figure counts up while the card grows, its digits settling solid one by one; kicker above, label and
@@ -14,8 +14,8 @@ export function mount(el, props = defaults) {
   const pics = g(st), card = punchCard(st, pics, {tone: props.tone, image: props.image, from: .56}), vl = veil(st, pics, .3);
   const size = fit(value, W * .86, 420 * (.6 + .4 * k), {track: 0, weight: 900}), cap = capH(size, {weight: 900});
   const cy = H * .5, base = cy + cap / 2;
-  const num = st.root.append('text').attr('x', W / 2).attr('y', base).attr('text-anchor', 'middle').attr('fill', C.signal).attr('filter', st.url('lift')).style('font', `900 ${size}px Pliant`).style('letter-spacing', '-0.02em');
-  const kick = props.kicker ? word(st.root, up(props.kicker), W / 2, cy - cap / 2 - 50 * (.6 + .4 * k), 34 * (.7 + .3 * k), {font: '"Valley Sans"', weight: 800, track: .3, seed: 2}) : null;
+  const num = st.root.append('text').attr('x', W / 2).attr('y', base).attr('text-anchor', 'middle').attr('fill', C.mark).attr('filter', st.url('lift')).style('font', `900 ${size}px ${F.head}`).style('letter-spacing', '-0.02em');
+  const kick = props.kicker ? word(st.root, up(props.kicker), W / 2, cy - cap / 2 - 50 * (.6 + .4 * k), 34 * (.7 + .3 * k), {font: F.sans, weight: 800, track: .3, seed: 2}) : null;
   const lab = props.label ? word(st.root, up(props.label), W / 2, base + 90 * (.6 + .4 * k), 52 * (.7 + .3 * k), {seed: 5, lift: st}) : null;
   const note = props.note ? label(st.root, W / 2, base + 150 * (.6 + .4 * k), up(props.note), {size: 20 + 4 * k, anchor: 'middle', track: .3, opacity: .85}) : null;
   const cl = corners(st, st.root, props.labels), out = meta.duration - .7;

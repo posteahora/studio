@@ -6,7 +6,7 @@
 //   /pipeline/draft/?project=<name>&render=1   bare frame for the combiner (window.draft.seek)
 //   ...&render=1&embed=1                       bare frame that still shows the footage, for pages that embed the picture (the storyboard page)
 import {resolveStyle, captionStyle as styleCaptions, loadStyleFonts} from '/library/_shared/style.js';
-import {loadPiece, loadTheme, loadThemeFonts} from '/library/_shared/loader.js';
+import {frameOf, loadPiece, loadThemeFonts} from '/library/_shared/loader.js';
 import {mountCaptions, contentRect} from '/library/_shared/captions.js';
 import {findCaptionStyle, isShared, loadCaptionFonts} from '/library/_shared/captions/find.js';
 import {measureCaption, measureTexts} from '/library/_shared/inspect.js';
@@ -37,12 +37,13 @@ if (!project) {
   const mounted = new Map();          // "shot:candidate" -> mounted view, reused between rebuilds
   let timeline, shotViews = [], tracks = [], captions, time = 0, playing = false;
 
-  const themeName = storyboard.theme ?? DEFAULT_THEME, theme = await loadTheme(themeName);
+  const themeName = storyboard.theme ?? DEFAULT_THEME;
   await loadThemeFonts(themeName);
-  frame.style.background = theme.frame.background;
-  frame.style.setProperty('--heading-font', theme.frame.headingFont); frame.style.setProperty('--heading-color', theme.frame.headingColor);
   const style = await resolveStyle(storyboard.style, async path => { const r = await fetch('/' + path, {cache: 'no-store'}); return r.ok ? r.json() : null; });      // the user's look over the theme
   await loadStyleFonts(style);
+  const ground = await frameOf(themeName, storyboard.palette, style);       // "palette": the video's colours
+  frame.style.background = ground.background;
+  frame.style.setProperty('--heading-font', ground.headingFont); frame.style.setProperty('--heading-color', ground.headingColor);
   const captionStyle = style?.captions ? styleCaptions(style.captions) : storyboard.captions ? await findCaptionStyle(themeName, storyboard.captions) : null;
   if (captionStyle) await loadCaptionFonts(captionStyle);
   const layer = el('div', {id: 'captions'});
@@ -58,7 +59,7 @@ if (!project) {
       if (!spec?.piece) return () => {};
       const host = el('div', {className}); root.append(host);
       // a piece may borrow from a second theme ("theme" on the slot): it keeps that theme's own look, not the user's style
-      const from = spec.theme ?? themeName, piece = await loadPiece(host, spec.piece, spec.props, from, from === themeName ? style : null); pieces.push(piece);
+      const from = spec.theme ?? themeName, piece = await loadPiece(host, spec.piece, spec.props, from, ...(from === themeName ? [style, storyboard.palette] : [])); pieces.push(piece);
       // with a presenter at the bottom, the graphics are scaled up into the space above it; the slot itself (the theme's
       // field colour) still fills the frame, and captions are not touched
       // storyboard.room = {scale, origin} does the same to keep the graphics clear of a caption band (no presenter needed)

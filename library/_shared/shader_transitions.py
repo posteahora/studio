@@ -652,26 +652,30 @@ PARAMS = {'warp_wipe': {'direction': (-1., 1.)}, 'shatter': {'cols': 7}, 'tile_f
 #     VERTEX   = {'name': dict(glsl='void displace(inout V v) { ... }', cols=..., rows=..., sub=(..), layers=[..], cull=..)}
 #                  mesh transitions; `frag` may replace the mesh fragment shader (the text after the common header)
 #     PARAMS   = {'name': {'direction': (-1., 1.)}}                           extra params a transition accepts
+#     PALETTE_ROLES = {'ACCENT': 'main', ...}   which of them follow the video's colour set, for a theme that has sets
 #     BACKDROP = 'vec3 transition(vec2 uv) { ... }'                           what lies behind the meshes
 # The pipeline and each theme's make_previews.py call load_theme() with the theme folder before rendering.
 # A theme's own name wins over a shared one. Shared transitions keep their names in every theme.
 _themes, _active = {}, None
 
-def load_theme(theme_dir):
+def load_theme(theme_dir, palette=None):
     """Makes this theme's transitions and colours the ones render() uses; None (or a theme without
     transitions/theme_transitions.py) goes back to the shared set in its default colours.
-    Returns the names of the theme's own transitions."""
+    `palette` is the video's colour set ({main, dark, light, ...} as #rrggbb): a theme that names its colours by role
+    (PALETTE_ROLES = {'ACCENT': 'main', ...}) draws in it. Returns the names of the theme's own transitions."""
     global _active
     import importlib.util
     from pathlib import Path
     file = Path(theme_dir).resolve() / 'transitions' / 'theme_transitions.py' if theme_dir else None
     if not file or not file.exists(): _active = None; return ()
-    key = str(file)
+    key = str(file) + (repr(sorted(palette.items())) if palette else '')
     if key not in _themes:
         spec = importlib.util.spec_from_file_location('theme_transitions_' + file.parents[1].name.replace('-', '_'), file)
         module = importlib.util.module_from_spec(spec); spec.loader.exec_module(module)
         theme = {'id': key, 'palette': dict(getattr(module, 'PALETTE', {})), 'pixel': dict(getattr(module, 'PIXEL', {})), 'vertex': dict(getattr(module, 'VERTEX', {})),
                 'params': dict(getattr(module, 'PARAMS', {})), 'backdrop': getattr(module, 'BACKDROP', None)}
+        for name, role in getattr(module, 'PALETTE_ROLES', {}).items():
+            if palette and role in palette: theme['palette'][name] = palette[role]
         both = set(theme['pixel']) & set(theme['vertex'])
         if both: raise ValueError(f'{file}: {", ".join(sorted(both))} defined as both a pixel and a vertex transition')
         _colors(theme['palette'], True)                                    # fails now if a colour is malformed

@@ -1,9 +1,9 @@
-// Copies the pure storyboard code of this repository's pipeline/ into vendor/, unchanged,
+// Copies the pure storyboard code of this repository's pipeline/ and library/_shared/ into vendor/, unchanged,
 // so the hosted app times and checks a storyboard exactly as the local pipeline does.
 //
 //   npm run engine:sync            (reads this repository's pipeline/, settings/ and examples/)
 import { copyFileSync, existsSync, mkdirSync, readFileSync, writeFileSync } from 'node:fs';
-import { join, resolve } from 'node:path';
+import { basename, join, resolve } from 'node:path';
 
 const here = import.meta.dirname;
 const sourceDir = resolve(process.env.CONTENTSKILLS_DIR ?? join(here, '../../..'));
@@ -13,11 +13,11 @@ if (!existsSync(join(sourceDir, 'pipeline/timeline.js'))) {
 }
 
 // These files import nothing outside this list and touch neither files nor the DOM.
-const MODULES = ['timeline.js', 'sections.js'];
-for (const name of MODULES) {
-  const source = readFileSync(join(sourceDir, 'pipeline', name), 'utf8');
-  const header = `// COPIED from pipeline/${name} in this repository.\n// Do not edit here. Change pipeline/${name}, then run: npm run engine:sync\n`;
-  writeFileSync(join(here, '../vendor', name), header + source);
+const MODULES = ['pipeline/timeline.js', 'pipeline/sections.js', 'library/_shared/palette.js'];
+for (const path of MODULES) {
+  const source = readFileSync(join(sourceDir, path), 'utf8');
+  const header = `// COPIED from ${path} in this repository.\n// Do not edit here. Change ${path}, then run: npm run engine:sync\n`;
+  writeFileSync(join(here, '../vendor', basename(path)), header + source);
 }
 
 // The defaults every user's settings are laid over.
@@ -33,4 +33,4 @@ for (const example of ['faceless-ai-voice', 'talking-head']) {
 // The worked examples are not part of PosteAhora Studio: the fixture vendored from them stays as it is.
 if (existsSync(join(sourceDir, 'examples/talking-head/words.json'))) copyFileSync(join(sourceDir, 'examples/talking-head/words.json'), join(fixtures, 'talking-head.words.json'));
 
-console.log(`Vendored ${MODULES.join(', ')} and 2 example storyboards from pipeline/ and examples/`);
+console.log(`Vendored ${MODULES.join(', ')} and 2 example storyboards`);

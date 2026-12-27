@@ -14,7 +14,7 @@ export function mount(el, props = defaults) {
   const pics = g(st), sp = strips(st, pics, {n: 3, tones: props.tones, images: props.images ?? []});
   veil(st, pics, .32);
   const type = g(st), size = fit(lines, W * .84, 230 * (.75 + .25 * k)), block = words(type, lines, W / 2, H * .5, size, {lift: st});
-  const kick = props.kicker ? label(type, W / 2, block.top - 48 * (.7 + .3 * k), up(props.kicker), {size: 24 + 6 * k, anchor: 'middle', track: .32, color: C.signal}) : null;
+  const kick = props.kicker ? label(type, W / 2, block.top - 48 * (.7 + .3 * k), up(props.kicker), {size: 24 + 6 * k, anchor: 'middle', track: .32, color: C.mark}) : null;
   const note = props.note ? label(type, W / 2, block.bottom + 70 * (.7 + .3 * k), up(props.note), {size: 20 + 4 * k, anchor: 'middle', track: .3, opacity: .85}) : null;
   const cl = corners(st, st.root, props.labels), tag = props.foot ? frameTag(st.root, st, {text: props.foot}) : null;
   const out = meta.duration - .9;

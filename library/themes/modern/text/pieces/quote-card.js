@@ -1,4 +1,4 @@
-import {C, STEP, stage, g, slot, veil, word, label, rule, corners, wrap, capH, measure, up, span, snap} from '../../kit.js';
+import {C, F, STEP, stage, g, slot, veil, word, label, rule, corners, wrap, capH, measure, up, span, snap} from '../../kit.js';
 
 // A quote. A narrow picture slot opens at the top and widens; a huge ghosted quote mark sits on it; the quote
 // arrives below one word per beat in heavy sentence case; a rule draws and the attribution types on.
@@ -9,9 +9,9 @@ export const defaults = {
 };
 
 export function mount(el, props = defaults) {
-  const st = stage(el, {mode: 'tall', field: props.field}), {W, H, k} = st, m = 84, o = {track: -.01, font: '"Valley Sans"', weight: 800};
+  const st = stage(el, {mode: 'tall', field: props.field}), {W, H, k} = st, m = 84, o = {track: -.01, font: F.sans, weight: 800};
   const sh = H * (st.sq ? .3 : .34), pics = g(st), sl = slot(st, pics, {tone: props.tone, image: props.image, y: H * .08, h: sh, w0: 60, w1: W - m * 2});
-  const mark = st.root.append('text').attr('x', m + 30).attr('y', H * .08 + sh - 24 * (.6 + .4 * k)).attr('fill', C.white).style('font', `900 ${300 * (.6 + .4 * k)}px Pliant`).text('“');
+  const mark = st.root.append('text').attr('x', m + 30).attr('y', H * .08 + sh - 24 * (.6 + .4 * k)).attr('fill', C.white).style('font', `900 ${300 * (.6 + .4 * k)}px ${F.head}`).text('“');
   const text = String(props.quote ?? '');
   let size = 96 * (.6 + .4 * k), lines;
   const room = H - (H * .08 + sh) - 260 * (.6 + .4 * k);

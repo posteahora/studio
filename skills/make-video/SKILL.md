@@ -94,6 +94,8 @@ before choosing a theme or writing a storyboard. Reading its script or notes is 
 
 ## 2. Themes
 
+- **Colours are the user's choice** where the theme has colour sets (`modern`): they pick them in the web app, under the video's title. Leave
+  `palette` out of a storyboard you write (the ones they chose are kept), and set it only when they ask for a colour.
 - One **base theme** per video (`"theme": "neon-coast"`); every graphic, caption, effect and transition comes from it. The
   table of looks is in the skill `reference`; `contentskills_list_themes` lists every theme with a summary of its look,
   `contentskills_get_theme` `{"slug"}` gives its palette, rules and categories, and `contentskills_list_library_items`

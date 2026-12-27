@@ -1,4 +1,4 @@
-import {C, STEP, stage, label, mono, rule, up, pad, span, snap} from '../../kit.js';
+import {C, F, STEP, stage, label, mono, rule, up, pad, span, snap} from '../../kit.js';
 
 // A picture-in-picture frame: a slot opens horizontally from a thin line to the box (fill: 0 = see-through
 // hairline frame, 1 = charcoal card), corner ticks lock on, a tab label sits on its top edge and a caption with
@@ -13,7 +13,7 @@ export function mount(el, props = defaults) {
   [[x, y, 1, 1], [x + w, y, -1, 1], [x, y + h, 1, -1], [x + w, y + h, -1, -1]].forEach(([px, py, sx, sy]) => ticks.append('path').attr('d', `M${px + sx * L} ${py}H${px}V${py + sy * L}`));
   const tabW = Math.min(w * .8, String(props.label ?? '').length * 15 + 44);
   const tab = st.root.append('rect').attr('x', x).attr('y', y - 40).attr('width', tabW).attr('height', 40).attr('fill', C.white);
-  const tl = st.root.append('text').attr('x', x + 16).attr('y', y - 13).attr('fill', C.ink).style('font', '800 20px "Valley Sans"').style('letter-spacing', '.26em').text(up(props.label));
+  const tl = st.root.append('text').attr('x', x + 16).attr('y', y - 13).attr('fill', C.ink).style('font', `800 20px ${F.sans}`).style('letter-spacing', '.26em').text(up(props.label));
   const cap = props.caption ? label(st.root, x, y + h + 42, up(props.caption), {size: 20, track: .3, lift: st}) : null;
   const fr = mono(st.root, x + w, y + h + 42, '', {size: 20, anchor: 'end', lift: st});
   const life = props.life ?? meta.duration, out = Math.max(.9, life - .4);

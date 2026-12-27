@@ -144,7 +144,7 @@ The full guide, with more prompts, is [docs/GUIDE.md](docs/GUIDE.md). The storyb
 
 | Preview | Theme | Look |
 | --- | --- | --- |
-| <img src="docs/readme/themes/modern.jpg" width="110" alt="modern"> | `modern` | Fast editorial opener: charcoal canvas, full-bleed vertical pictures, bold type, colour from the footage. |
+| <img src="docs/readme/themes/modern.jpg" width="110" alt="modern"> | `modern` | Leaning plates and a slanted cut across the picture, one very bold condensed face. 12 colour sets, or your own colours. |
 | <img src="docs/readme/themes/tech.jpg" width="110" alt="tech"> | `tech` | Rounded, glowing editorial style: frosted dark glass cards with large radii, a soft accent glow that fades in, big tabular numerals with a small dim unit, tracked mono labels, and springy eased motion that settles. Colours and fonts live in this file. |
 | <img src="docs/readme/themes/collage.jpg" width="110" alt="collage"> | `collage` | Hand-made magazine collage: ransom-note letters on torn paper tiles, tape, hand-drawn arrows and circles, cream, kraft and ink with tomato, sun, sky and pink. Snappy overshoot on a stepped 12 fps clock. 44 text pieces, 20 overlays, 12 charts, 4 paper 3D scenes, 12 lottie marks, 10 transitions and 15 picture effects (incl. text behind the head). |
 | <img src="docs/readme/themes/newsprint.jpg" width="110" alt="newsprint"> | `newsprint` | Paper look, faceless or on footage: warm paper with grain, one signal red, a mono header strip and a grotesk headline with a red italic-serif key word, springy white cards (phones, receipts, calendars, polls), rubber stamps and red marker circles. 19 text pieces, 34 overlays, 14 transitions and 26 picture effects. |

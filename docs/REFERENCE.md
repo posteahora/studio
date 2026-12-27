@@ -259,6 +259,14 @@ giving `cut` a `words.json` of your own; it always transcribes the take. Correct
 }
 ```
 
+**Colours (`"palette"`).** A theme that lists colour sets (`palettes` in its `theme.json`; today `modern`) is drawn in the one
+the storyboard names: `"palette": "blue-lemon"`, or four colours of the user's own, each as `#RRGGBB`:
+`"palette": {"name": "My brand", "main": "#824CFF", "dark": "#110D1C", "light": "#F6F2FF", "second": "#F6F2FF"}`. `main` is for titles
+and big blocks, `dark` and `light` for backgrounds and the text on each other, `second` for names and small details. Left out, the
+theme's first set is worn (`modern`: black and white). The pieces, the live preview, the stills and the theme's transitions all follow it;
+the shared caption styles keep their own colours. The user picks these on the video's own screen ("Colours of this video"), so
+do not change `palette` unless they ask: a storyboard saved without it keeps the colours they chose. On any other theme `palette` is a problem the check names.
+
 An effect entry may carry `"props": {…}`, options for effects that take them (the Signature effects; others ignore it),
 e.g. `{"name": "neon_poster", "at": 1.2, "seconds": 3, "where": "all", "amount": 1, "props": {"text": "FIVE WAYS|TO GET PAID"}}`
 or `{"name": "color_grade", …, "props": {"grade": "warm"}}`; a footage `look` may carry `props` too. The pipeline adds the
@@ -723,7 +731,7 @@ names its theme (`"theme": "neon-coast"`).
 
 | Theme | Look |
 | --- | --- |
-| `modern` | Fast editorial opener: near-black charcoal canvas around full-bleed vertical pictures, colour only from the footage; staggered strips, mosaics, slot reveals. The default. |
+| `modern` | Cutline: leaning plates and a slanted cut across the picture, one very bold condensed face. Black and white, or any of 12 colour sets, or the user's own colours (`palette`). The default. |
 | `neon-coast` | Neon coast at dusk: tilted panels with cut corners on a black page, layered lettering with a dark extruded edge and a sunset fill, violet-to-orange skies, palms and neon script. |
 | `minimal` | Quiet product-launch explainer: one hero object on near-black (or warm light grey), the caption is one line at the top revealed word by word (bold, italic-serif or blue-highlight emphasis), Apple-like cards, chips, gauges and ticking numbers. Full-frame `scenes/` timed to the voice. |
 | `editorial` | Magazine page: colours measured on the footage (daylight paper, aubergine ink, wine, blush), a condensed high-contrast serif with an italic accent word, Didone numerals, small tracked labels, hairline rules and folios; text rises behind a rule, cards glide, soft focus pulls and glides between pictures. Nothing bounces or flashes. |
@@ -743,7 +751,7 @@ What each theme contains (overlays live in `panels/` in neon-coast, `scenes/` in
 
 | Theme | Overlays | Text animations | Filters | Transitions | Fonts | D3 | Three.js | Lottie | Total |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
-| `modern` | 15 | 19 | 24 | 11 | 12 | 10 | 6 | 12 | 109 |
+| `modern` | 18 | 19 | 24 | 11 | 12 | 10 | 6 | 12 | 112 |
 | `neon-coast` | 14 | 19 | 29 | 11 | 23 | 12 | 8 | 13 | 129 |
 | `minimal` | 18 | – | – | 4 | 4 | – | – | – | 26 |
 | `editorial` | 32 | 19 | 26 | 14 | 17 | 18 | 6 | 13 | 145 |

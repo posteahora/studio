@@ -1,7 +1,7 @@
 {
  "id": "modern",
  "title": "Cutline",
- "summary": "Fast opener cuts: a black frame around full-bleed vertical pictures, colour only from the footage and one signal yellow on the beat. The frame splits into 2-3 staggered vertical strips, a 2x2 mosaic, a slot that widens or a centred card that punches up to full frame. One big off-white word in Pliant Black builds and drops out letter by letter through a clean outlined ghost. Small tracked Valley Sans labels, Lilex numbers. Flat colour only, no gradients. Hard cuts, expo-out arrivals, a 0.2 s beat grid.",
+ "summary": "Everything is cut on a slant: titles on leaning plates, a field of colour that meets the picture along a diagonal, big figures and closing words sliced through with the halves shifted. Sofia Sans Extra Condensed Black, Sofia Sans for small words, Lilex for numbers. Flat colour from the video's own colour set (black and white unless another is chosen). Hard cuts, expo-out arrivals, a 0.2 s beat grid.",
  "categories": [
   "overlays",
   "text",
@@ -15,41 +15,245 @@
   "lottie"
  ],
  "pieceFonts": [
-  "900 20px Pliant",
-  "800 20px Pliant",
-  "600 20px \"Valley Sans\"",
-  "800 20px \"Valley Sans\"",
+  "900 20px \"Sofia Sans Extra Condensed\"",
+  "800 20px \"Sofia Sans Extra Condensed\"",
+  "600 20px \"Sofia Sans\"",
+  "700 20px \"Sofia Sans\"",
+  "800 20px \"Sofia Sans\"",
   "600 20px Lilex",
   "400 20px \"Archivo Black\"",
   "400 20px Anton"
  ],
  "look": {
-  "surface": "#2b2a27",
-  "ink": "#f4f2ed",
-  "dim": "#9a978f",
-  "line": "#5e5b55",
-  "accent": "#ffd23f",
-  "accent2": "#d9d5cb",
-  "head": "Pliant",
+  "surface": "#2A2A2A",
+  "ink": "#FFFFFF",
+  "dim": "#A5A5A5",
+  "line": "#6B6B6B",
+  "accent": "#FFFFFF",
+  "accent2": "#C9CCD1",
+  "head": "Sofia Sans Extra Condensed",
   "headWeight": 900,
-  "body": "Valley Sans",
+  "body": "Sofia Sans",
   "mono": "Lilex",
   "card": "flat",
   "radius": 28
  },
  "colors": {
-  "bg": "#111111",
-  "ink": "#0a0a0a",
-  "graphite": "#2b2a27",
-  "white": "#f4f2ed",
-  "bone": "#d9d5cb",
-  "dim": "#9a978f",
-  "mute": "#5e5b55",
-  "signal": "#ffd23f"
+  "main": "#FFFFFF",
+  "dark": "#111111",
+  "light": "#FFFFFF",
+  "second": "#C9CCD1"
  },
  "frame": {
   "background": "#111111",
-  "headingFont": "Pliant",
-  "headingColor": "#f4f2ed"
- }
+  "headingFont": "Sofia Sans Extra Condensed",
+  "headingColor": "#FFFFFF"
+ },
+ "palettes": [
+  {
+   "id": "black-white",
+   "title": "Black and white",
+   "main": "#FFFFFF",
+   "dark": "#111111",
+   "light": "#FFFFFF",
+   "second": "#C9CCD1"
+  },
+  {
+   "id": "orange",
+   "title": "Orange",
+   "main": "#FF8A1F",
+   "dark": "#15161A",
+   "light": "#FAF8F4",
+   "second": "#FAF8F4"
+  },
+  {
+   "id": "lemon",
+   "title": "Lemon",
+   "main": "#FFE100",
+   "dark": "#14140F",
+   "light": "#FFFFFF",
+   "second": "#FFFFFF"
+  },
+  {
+   "id": "lime-coal",
+   "title": "Lime and coal",
+   "main": "#C6F432",
+   "dark": "#16190F",
+   "light": "#F6F8EE",
+   "second": "#F6F8EE"
+  },
+  {
+   "id": "blue-lemon",
+   "title": "Blue and lemon",
+   "main": "#2A3BFF",
+   "dark": "#0C0F2E",
+   "light": "#FFFFFF",
+   "second": "#FFE54A"
+  },
+  {
+   "id": "mint-navy",
+   "title": "Mint and navy",
+   "main": "#3FE0B0",
+   "dark": "#0E1B2C",
+   "light": "#F3FAF8",
+   "second": "#F3FAF8"
+  },
+  {
+   "id": "pink-wine",
+   "title": "Pink and wine",
+   "main": "#FF7FB8",
+   "dark": "#3A0A24",
+   "light": "#FFF3F8",
+   "second": "#FFF3F8"
+  },
+  {
+   "id": "sky-mango",
+   "title": "Sky and mango",
+   "main": "#6CC8FF",
+   "dark": "#10243A",
+   "light": "#FFFFFF",
+   "second": "#FFB52E"
+  },
+  {
+   "id": "lilac-lime",
+   "title": "Lilac and lime",
+   "main": "#B79CFF",
+   "dark": "#1C1436",
+   "light": "#F8F5FF",
+   "second": "#D4F53C"
+  },
+  {
+   "id": "forest-butter",
+   "title": "Forest and butter",
+   "main": "#0F5C43",
+   "dark": "#0A241B",
+   "light": "#FFF6D6",
+   "second": "#FFD75E"
+  },
+  {
+   "id": "coral-night",
+   "title": "Coral and night",
+   "main": "#FF8D7A",
+   "dark": "#1B1836",
+   "light": "#FFF5F1",
+   "second": "#FFF5F1"
+  },
+  {
+   "id": "sand-cobalt",
+   "title": "Sand and cobalt",
+   "main": "#E6D3AE",
+   "dark": "#14235C",
+   "light": "#FBF6EA",
+   "second": "#FBF6EA"
+  }
+ ],
+ "palettePreview": [
+  {
+   "piece": "overlays/title",
+   "at": 2,
+   "props": {
+    "lines": [
+     "ONE VIDEO,",
+     "FOUR NETWORKS"
+    ]
+   },
+   "say": {
+    "es": {
+     "lines": [
+      "UN VIDEO,",
+      "CUATRO REDES"
+     ]
+    },
+    "pt": {
+     "lines": [
+      "UM VÍDEO,",
+      "QUATRO REDES"
+     ]
+    }
+   }
+  },
+  {
+   "piece": "overlays/stat",
+   "at": 2,
+   "lift": 0.28,
+   "props": {
+    "value": "4×",
+    "label": "uploads by hand"
+   },
+   "say": {
+    "es": {
+     "label": "subidas a mano"
+    },
+    "pt": {
+     "label": "envios à mão"
+    }
+   }
+  },
+  {
+   "piece": "overlays/list",
+   "at": 2.4,
+   "lift": -0.175,
+   "props": {
+    "items": [
+     "RECORD",
+     "PICK NETWORKS",
+     "PUBLISH"
+    ]
+   },
+   "say": {
+    "es": {
+     "items": [
+      "GRABA",
+      "ELIGE REDES",
+      "PUBLICA"
+     ]
+    },
+    "pt": {
+     "items": [
+      "GRAVE",
+      "ESCOLHA AS REDES",
+      "PUBLIQUE"
+     ]
+    }
+   }
+  },
+  {
+   "piece": "text/lower-third",
+   "at": 2,
+   "props": {
+    "name": "ANA LÓPEZ",
+    "role": "marketing"
+   }
+  },
+  {
+   "piece": "text/end-card",
+   "at": 4,
+   "props": {
+    "lines": [
+     "RECORD",
+     "ONCE."
+    ],
+    "action": "Publish everywhere.",
+    "handle": "Save this video"
+   },
+   "say": {
+    "es": {
+     "lines": [
+      "GRABA",
+      "UNO."
+     ],
+     "action": "Publica en todas.",
+     "handle": "Guarda este video"
+    },
+    "pt": {
+     "lines": [
+      "GRAVE",
+      "UM SÓ."
+     ],
+     "action": "Publique em todas.",
+     "handle": "Salve este vídeo"
+    }
+   }
+  }
+ ]
 }

@@ -32,6 +32,7 @@ import {styles as sharedCaptions} from '../library/_shared/captions/styles.js';
 import {needsBacking, safeZone} from '../library/_shared/placement.js';
 import {root, themeFile, themeParent} from './tools.mjs';
 import {COMMON, themePath} from '../library/_shared/themes.js';
+import {wornPalette} from '../library/_shared/palette.js';
 import {STYLE_NAME, captionGroup, isStyleName} from '../library/_shared/style.js';
 
 const VERSION = 1;                                   // bump to throw every cached frame away
@@ -162,6 +163,12 @@ export function readStyle(storyboard) {
   return JSON.parse(readFileSync(file, 'utf8'));
 }
 
+/** The colours the video is drawn in ("palette" in the storyboard, over the theme's own sets), or null for a theme without them. Mirrors loadPiece in library/_shared/loader.js. */
+export function readPalette(storyboard) {
+  const file = join(root, 'library', themePath(storyboard.theme ?? DEFAULT_THEME), 'theme.json');
+  return existsSync(file) ? wornPalette(storyboard.palette, JSON.parse(readFileSync(file, 'utf8')).palettes, readStyle(storyboard)) : null;
+}
+
 // ---------- the store ----------
 /** Where a project's cache lives. */
 export const cacheDir = project => join(root, 'projects', project, '.cache');
@@ -198,7 +205,7 @@ export function prune(project, keep = new Set(), maxBytes = (Number(process.env.
  */
 export async function footageFrameKeys(project, storyboard, timeline, {scale, frames, words, edl, browser = null}) {
   const {width, height, fps} = timeline.format, baseTheme = storyboard.theme ?? DEFAULT_THEME, duration = timeline.duration;
-  const look = readStyle(storyboard), head = sha(['footage', baseStamp(browser), width, height, scale, look]);
+  const look = readStyle(storyboard), head = sha(['footage', baseStamp(browser), width, height, scale, look, readPalette(storyboard)]);
   const stats = sha(projectStats(storyboard, edl)), track = sha([storyboard.zooms ?? [], storyboard.layouts ?? [], timeline.track, timeline.format]);
   const overlays = timeline.overlays.map(o => {
     const theme = o.theme ?? baseTheme, info = pieceInfo(theme, o.piece), {index, life, end, ...spec} = o;
@@ -245,7 +252,7 @@ export async function footageFrameKeys(project, storyboard, timeline, {scale, fr
  */
 export async function shotFrameKeys(project, storyboard, timeline, {scale, frames, browser = null}) {
   const {width, height, fps} = timeline.format, theme = storyboard.theme ?? DEFAULT_THEME;
-  const look = readStyle(storyboard), head = sha(['shots', baseStamp(browser), themeStamp(theme), width, height, scale, look, storyboard.room ?? null, storyboard.captionAt ?? null]);
+  const look = readStyle(storyboard), head = sha(['shots', baseStamp(browser), themeStamp(theme), width, height, scale, look, readPalette(storyboard), storyboard.room ?? null, storyboard.captionAt ?? null]);
   const found = look?.captions ? {group: captionGroup(look.captions)} : storyboard.captions ? await captionStyle(theme, storyboard.captions) : null;
   const placement = zoneStamp(storyboard);      // captions kept inside the safe zone
   const captions = !found ? null : found.unreadable ? {stamp: sha([storyboard.captions, captionStamp(theme), timeline.words]), list: null} : {stamp: sha([storyboard.captions, captionStamp(theme)]), list: phrases(timeline.words, found.group)};

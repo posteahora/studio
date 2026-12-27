@@ -21,7 +21,7 @@ export function mount(el, props = defaults) {
     line.split(' ').forEach(wd => {
       const w = measure(wd, size, o), isE = emph.has(wd.replace(/[^\w']/g, ''));
       const p = isE ? panel(st, blocks, {x: x - size * .12, y: y - cap - size * .14, w: w + size * .24, h: cap + size * .28, tone: props.tone}) : null;
-      items.push({w: word(type, wd, x, y, size, {anchor: 'start', seed: n + 2, track: o.track, order: 'left', color: isE && !props.image ? C.ink : st.fg}), p, at: .5 + n * STEP * 1.1, box: p ? {...p.box} : null});
+      items.push({w: word(type, wd, x, y, size, {anchor: 'start', seed: n + 2, track: o.track, order: 'left', color: isE && !props.image ? C.onSignal : st.fg}), p, at: .5 + n * STEP * 1.1, box: p ? {...p.box} : null});
       x += w + measure(' ', size, o) + size * .06; n++;
     });
   });

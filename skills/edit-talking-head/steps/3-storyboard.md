@@ -10,6 +10,9 @@ on real clips. The hue that marks an important word is the same all the way thro
 **Timing.** Take times from the words. A graphic lands on its word, not before it: a picture that arrives early gives
 the line away. Its slot holds the entrance plus time to read it twice, about 1.2 s at the least.
 
+**Colours.** Where the theme has colour sets (`modern`), the user picks them in the web app, under the video's title. Leave
+`palette` out: the ones they chose are kept. Set it only when they ask you for a colour.
+
 **Captions.** List them with `contentskills_list_library_items` `{"slug": "<theme>", "category": "captions"}` and choose by
 the picture first, then by the topic. Calm picture behind the words: the group Calm (`clean` is the safe one). A patterned
 or bright top: an outline or a box, such as `card-marker`, `outline` or, for a serious topic, `business-bar`. Money, law,

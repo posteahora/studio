@@ -218,7 +218,7 @@ describe('library through MCP', () => {
 
   it('lets an agent pick a theme, read it and find a piece to use', async () => {
     const themes = (await call('contentskills_list_themes')).json() as { slug: string; categories: Record<string, number> }[];
-    expect(themes.find((theme) => theme.slug === 'modern')?.categories.overlays).toBe(17);
+    expect(themes.find((theme) => theme.slug === 'modern')?.categories.overlays).toBe(18);
 
     const theme = (await call('contentskills_get_theme', { slug: 'modern' })).json();
     expect(theme.categories.find((category: { id: string }) => category.id === 'overlays').usage).toContain('"piece": "overlays/big-word"');

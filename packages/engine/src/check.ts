@@ -1,4 +1,5 @@
 import type { Collection } from '@contentskills/library';
+import { paletteProblem } from '../vendor/palette.js';
 import { checkIdeas, checkSections, editMoves, mostMoves, ROOM, sectionsOf, secs } from '../vendor/sections.js';
 import {
   buildTimeline,
@@ -330,6 +331,12 @@ function cutProblems(input: CheckInput): string[] {
   return problems;
 }
 
+/** "palette": one of the theme's colour sets, or the user's own four colours. */
+function paletteProblems(input: CheckInput, ctx: Context): string[] {
+  const problem = paletteProblem(input.storyboard.palette, ctx.theme().manifest.palettes, ctx.base);
+  return problem ? [problem] : [];
+}
+
 /** Captions that will not be readable over a bright or busy picture. Ported from `captionProblems`. */
 function captionProblems(input: CheckInput, ctx: Context): string[] {
   const { storyboard } = input;
@@ -498,6 +505,7 @@ export function checkProject(input: CheckInput): CheckResult {
     const problems = [
       ...cutProblems(input),
       ...styleProblems(input),
+      ...paletteProblems(input, ctx),
       ...captionProblems(input, ctx),
       ...planProblems(input, ctx),
       ...shotVisualProblems(input, ctx),

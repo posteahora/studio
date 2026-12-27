@@ -11,10 +11,13 @@ and progress; the only randomness is hash() of strip / cell ids and seed.
 """
 # Colours for the shared transitions (first two rows) and this theme's own names (theme.json / kit.js).
 PALETTE = {
-    'BG': '#111111', 'EDGE': '#111111', 'ACCENT': '#ffd23f', 'HEAT': '#ffd23f', 'HOT': '#f4f2ed',
-    'BACK': '#2b2a27', 'GRID': '#000000', 'EDGE_MIX': 1., 'VIGNETTE': .35,      # mesh tiles: charcoal gutters, no glow
-    'CHAR': '#111111', 'INK': '#0a0a0a', 'GRAPHITE': '#2b2a27', 'BONE': '#d9d5cb', 'SIGNAL': '#ffd23f',
+    'BG': '#111111', 'EDGE': '#111111', 'ACCENT': '#ffffff', 'HEAT': '#ffffff', 'HOT': '#ffffff',
+    'BACK': '#303030', 'GRID': '#000000', 'EDGE_MIX': 1., 'VIGNETTE': .35,      # mesh tiles: charcoal gutters, no glow
+    'CHAR': '#111111', 'INK': '#111111', 'GRAPHITE': '#303030', 'BONE': '#e3e3e3', 'SIGNAL': '#ffffff',
 }
+# The same names in the video's own colour set (theme.json "palettes"); the values above are the default one's.
+PALETTE_ROLES = {'BG': 'dark', 'EDGE': 'dark', 'ACCENT': 'main', 'HEAT': 'main', 'HOT': 'light', 'BACK': 'graphite',
+                 'CHAR': 'dark', 'INK': 'dark', 'GRAPHITE': 'graphite', 'BONE': 'bone', 'SIGNAL': 'main'}
 
 HELPERS = '''
 // The theme's arrival (expo-out, exactly 1 at 1), its departure (cubic in), and the zoom punch (back-out).

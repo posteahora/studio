@@ -1,3 +1,4 @@
+import {F} from '../../kit.js';
 import {card, heavy, C, STEP, panel, label, rule, up, span, snap, wrap, fit, SERIES} from './_card.js';
 
 // A timeline as a contact sheet: a white rule snaps across, then a square marker jumps from event to
@@ -17,7 +18,7 @@ export function mount(el, props = defaults) {
     const p = panel(st, root, {x: cx - tw / 2, y: y - 90 - th, w: tw, h: th, tone: d.tone ?? tones[i % tones.length], image: d.image ?? null});
     const tick = rule(root, cx, y - 14, cx, y + 14, {width: 3});
     const yr = heavy(root, cx, y - 30, up(d.label), ys, {anchor: 'middle'});
-    const lines = wrap(up(d.text ?? ''), 17, slot * .86, {font: '"Valley Sans"', weight: 600, track: .22}).slice(0, 3);
+    const lines = wrap(up(d.text ?? ''), 17, slot * .86, {font: F.sans, weight: 600, track: .22}).slice(0, 3);
     const cap = label(root, cx, y + 58, lines.join('\n'), {size: 17, anchor: 'middle', track: .22, color: C.dim});
     return {cx, p, tick, yr, cap, at: T + .45 + i * STEP * 2.5};
   });

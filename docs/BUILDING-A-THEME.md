@@ -176,6 +176,19 @@ Only these keys; anything left out is inherited. Any other key is refused (`"two
   mounts. This list replaces the parent's as a whole, so repeat the parent's entries your theme still
   draws with and add one for each weight of your own fonts that a piece measures.
 
+### Colour sets (base themes)
+
+A base theme can let the user choose its colours. `library/themes/modern` is the example.
+
+- `palettes` in `theme.json`: `[{"id", "title", "main", "dark", "light", "second"}]`, colours as `#RRGGBB`; the first is the default.
+- `kit.js` exports `wear(palette)`. The loader calls it before a piece is mounted; it fills the kit's colours in place, from
+  `shadesOf(palette)` in `library/_shared/palette.js` (what is written on each colour, the greys between). A piece takes every
+  colour from the kit when it mounts, never a hex of its own and never a colour read when the module loads.
+- `PALETTE_ROLES` in `transitions/theme_transitions.py` says which of those shades each colour of the transitions takes.
+- `palettePreview`: the blocks the web app shows the colours on, `[{"piece", "at", "props", "say": {"es": {…}, "pt": {…}}, "lift"}]`:
+  the second to show, sample words and their translations, and how far the picture under it moves down (a share of the height).
+- The titles are translated in `packages/web/src/lib/i18n/` (`esServer`, `ptServer`).
+
 ### Fonts
 
 `contentskills_add_theme_file {slug, kind: "font", itemId, name, fileName, weights?}`, where `name` is

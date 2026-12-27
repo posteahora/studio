@@ -17,6 +17,7 @@ import {spawn, spawnSync} from 'node:child_process';
 import {copyFileSync, existsSync, mkdirSync, readFileSync, renameSync, rmSync, statSync, writeFileSync} from 'node:fs';
 import {join} from 'node:path';
 import {themePath} from '../library/_shared/themes.js';
+import {shadesOf} from '../library/_shared/palette.js';
 import {cpus} from 'node:os';
 import {fileURLToPath} from 'node:url';
 import {DEFAULT_THEME, buildTimeline, effectPlan, transitionPlan, pickOf, buildFootageTimeline, zoomAt, windowsAt, shutterStates, voiceRuns} from './timeline.js';
@@ -25,7 +26,7 @@ import {root, problemsOf, projectFile, readStoryboard, readVoice, readProjectJso
 import {effectsPython, browserBinary} from './tools.mjs';
 import {openDraft} from './browser.mjs';
 import {checkMedia} from './inputs.mjs';
-import {cacheDir, effectStamps, fileStamp, fingerprint, footageFrameKeys, frameStore, passStamp, prune, readStyle, sha, shotFrameKeys} from './cache.mjs';
+import {cacheDir, effectStamps, fileStamp, fingerprint, footageFrameKeys, frameStore, passStamp, prune, readPalette, readStyle, sha, shotFrameKeys} from './cache.mjs';
 import {requireApproval} from './approve.mjs';
 import {lockProject} from './lock.mjs';
 import {clocked, clockedSync} from './timing.mjs';
@@ -36,6 +37,8 @@ const since = t0 => `${((performance.now() - t0) / 1000).toFixed(1)} s`;
 const timed = (label, work) => { const t = performance.now(), result = work(); console.log(`${label[0].toUpperCase() + label.slice(1)}: ${since(t)}`); return result; };
 const DEFAULT_JOBS = Math.max(1, Math.min(8, Number(process.env.CONTENTSKILLS_JOBS) || 4));
 const COMPOSITORS = Math.max(1, Math.min(8, Number(process.env.CONTENTSKILLS_COMPOSITORS) || Math.max(2, cpus().length - 4)));      // compositing processes at once (each is one core of numpy plus an encoder)
+/** The video's colours, for the transitions of a theme that has colour sets (pipeline/transitions.py). */
+const paletteOf = storyboard => { const palette = readPalette(storyboard); return palette ? {palette: shadesOf(palette)} : {}; };
 const PAD = .5;      // a section preview starts this long before the section and runs this long after it, so the transitions at its edges are whole
 /** Shader transitions: a pass over the finished picture (GPU, pipeline/transitions.py). Audio in `from` is carried over. */
 function applyTransitions(plan, from, to, planFile) {
@@ -176,7 +179,7 @@ export async function combineFootage(project, storyboard, scale, {only = null, s
   // A section preview is made of whole chunks: the section with PAD either side, widened to the chunks it touches.
   const mine = range ? chunks.filter(c => c.end > (range.start - PAD) * fps + 1e-6 && c.first < (range.end + PAD) * fps - 1e-6) : chunks, from = mine[0].first, to = mine.at(-1).end, count = to - from;
   const passes = join(cacheDir(project), 'passes', `${W}x${H}`), stampOf = name => { try { return JSON.parse(readFileSync(join(passes, name + '.json'), 'utf8')); } catch { return {}; } };
-  const cuts = {fps, cuts: timeline.cuts.map(c => c.theme ? {...c, themeDir: themeDir(c.theme)} : c), themeDir: themeDir()}, cutThemes = [themeDir(), ...new Set(timeline.cuts.map(c => c.theme).filter(Boolean).map(themeDir))];
+  const cuts = {fps, cuts: timeline.cuts.map(c => c.theme ? {...c, themeDir: themeDir(c.theme)} : c), themeDir: themeDir(), ...paletteOf(storyboard)}, cutThemes = [themeDir(), ...new Set(timeline.cuts.map(c => c.theme).filter(Boolean).map(themeDir))];
   const joinedStamp = sha([chunks.map(c => c.key), fileStamp(footage)]);
   const transitionStamp = sha([joinedStamp, cuts, passStamp(['pipeline/transitions.py', 'library/_shared/shader_transitions.py'], cutThemes)]);
   const voiceLufs = timeline.voiceLufs ?? houseLufs();   // house mix: the voice at the user's level (settings audio.voiceLufs), always the loudest thing (pipeline/sounds.py)
@@ -368,7 +371,7 @@ export async function combine(project, {all = false, partial = false, scale = .5
     }
 
     // Transitions: a third pass, across the cuts, over the whole frame.
-    const cuts = transitionPlan(timeline), inside = cuts.cuts.map(c => ({...c, frame: c.frame - from, ...(c.theme ? {themeDir: join(root, 'library', themePath(c.theme))} : {})})).filter(c => c.frame > 0 && c.frame < frames);   // a borrowed transition draws in its own theme's colours
+    const cuts = {...transitionPlan(timeline), ...paletteOf(storyboard)}, inside = cuts.cuts.map(c => ({...c, frame: c.frame - from, ...(c.theme ? {themeDir: join(root, 'library', themePath(c.theme))} : {})})).filter(c => c.frame > 0 && c.frame < frames);   // a borrowed transition draws in its own theme's colours
     if (inside.length) {
       const blended = join(outDir, `.blended-${tag}.mp4`); scratch.push(blended);
       applyTransitions({...cuts, cuts: inside, themeDir: join(root, 'library', themePath(storyboard.theme ?? DEFAULT_THEME))}, picture, blended, join(outDir, `.transitions-${tag}.json`));

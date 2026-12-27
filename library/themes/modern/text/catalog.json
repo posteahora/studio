@@ -93,7 +93,7 @@
    "name": "End card",
    "group": "Title cards",
    "piece": "text/end-card",
-   "description": "A 2x2 picture mosaic wipes in cell by cell; the closing lines build over it; action, handle and a strip of small type.",
+   "description": "A full field of the main colour: one or two very large closing words that are cut through, what to do next under them, and a keyword or handle on a leaning plate. Props: lines, action, handle, strip.",
    "tall": true
   },
   {
@@ -117,7 +117,7 @@
    "name": "Lower third",
    "group": "Overlays",
    "piece": "text/lower-third",
-   "description": "A charcoal strap slides in from the left; the name builds in heavy capitals, a hairline draws, the role types on.",
+   "description": "A name strap of two leaning plates: the name on the second colour, the role on the dark one fitted into its end. Props: name, role, x, y, size.",
    "over": true
   },
   {

@@ -9,12 +9,12 @@ export function mount(el, props = defaults) {
   const st = stage(el, {mode: 'tall', field: props.field}), {W, H, k} = st, title = up(props.title), num = String(props.number ?? '');
   const nsize = fit(num, W * .7, H * .3, {weight: 900, track: -.02}), ncap = capH(nsize, {weight: 900});
   const sh = H * (st.sq ? .36 : .3), gapN = 90 * (.5 + .5 * k), y0 = Math.max(H * .08, (H - (ncap + gapN + sh + 120 * k)) / 2);
-  const big = word(st.root, num, W / 2, y0 + ncap, nsize, {weight: 900, track: -.02, ghost: .12, color: C.signal, seed: 1});
+  const big = word(st.root, num, W / 2, y0 + ncap, nsize, {weight: 900, track: -.02, ghost: .12, color: C.mark, seed: 1});
   const sy = y0 + ncap + gapN, pics = g(st), sl = slot(st, pics, {tone: props.tone, image: props.image, y: sy, h: sh, w0: 50, w1: W});
   const vl = veil(st, pics, .25).attr('y', sy).attr('height', sh);
   const size = fit(title, W * .84, 190 * (.6 + .4 * k)), cap = capH(size), wy = sy + sh / 2 + cap / 2;
   const tw = word(st.root, title, W / 2, wy, size, {seed: 6, lift: st});
-  const kick = label(st.root, W / 2, sy - 30 * (.6 + .4 * k), up(props.kicker) + (num ? ' ' + num : ''), {size: 22 + 4 * k, anchor: 'middle', track: .4, color: C.signal});
+  const kick = label(st.root, W / 2, sy - 30 * (.6 + .4 * k), up(props.kicker) + (num ? ' ' + num : ''), {size: 22 + 4 * k, anchor: 'middle', track: .4, color: C.mark});
   const note = props.note ? label(st.root, W / 2, sy + sh + 70 * (.6 + .4 * k), up(props.note), {size: 22 + 4 * k, anchor: 'middle', track: .3, color: st.fg, opacity: .85}) : null;
   const cl = corners(st, st.root, [null, null, props.labels?.[0], props.labels?.[1]]), out = meta.duration - .7;
   return {seek(t) {

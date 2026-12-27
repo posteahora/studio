@@ -1,7 +1,7 @@
 // Rough draft for a footage project: one recorded clip with theme graphics superimposed.
 // Preview plays the real video underneath; in render mode the video is left out and the page
 // is transparent, so the combiner can lay the graphics over the footage itself.
-import {loadPiece, loadTheme, loadThemeFonts} from '/library/_shared/loader.js';
+import {frameOf, loadPiece, loadTheme, loadThemeFonts} from '/library/_shared/loader.js';
 import {mountCaptions, contentRect, back} from '/library/_shared/captions.js';
 import {findCaptionStyle, loadCaptionFonts} from '/library/_shared/captions/find.js';
 import {resolveStyle, captionStyle, loadStyleFonts} from '/library/_shared/style.js';
@@ -21,7 +21,7 @@ export async function run({project, storyboard, renderMode, embed = false, capti
   // Where graphics are drawn, a few times a second (written by the combiner's first pass); captions keep clear of them.
   const occupancy = readOccupancy(await get('out/occupancy.json'));
   const timeline = buildFootageTimeline(storyboard, words, faces), {width, height} = timeline.format, track = timeline.track;
-  const themeName = storyboard.theme ?? DEFAULT_THEME, theme = await loadTheme(themeName), layouts = timeline.layouts;
+  const themeName = storyboard.theme ?? DEFAULT_THEME, layouts = timeline.layouts;
   // Numbers a piece may show about this very edit (props.project): counts from the storyboard and, if the clip was cleaned with `npm run cut`, its edit decision list.
   const stats = projectStats(storyboard, storyboard.overlays?.some(o => o.props?.use === 'project') ? await get('edit/edl.json') : null);
   await loadThemeFonts(themeName);
@@ -54,7 +54,7 @@ export async function run({project, storyboard, renderMode, embed = false, capti
   const mount = async (overlay, parent) => {
     const host = el('div'), outer = overlay.cutaway ? el('div') : host, from = overlay.theme ?? themeName;      // an overlay may name its own theme: a second style as an accent
     if (overlay.cutaway) {          // full screen: covers the footage with the theme background
-      const bg = (await loadTheme(from)).frame.background;
+      const bg = (await frameOf(from, ...(from === themeName ? [storyboard.palette, style] : []))).background;
       if (overlay.cell && overlay.region) {     // one cell of a grid of cutaways: only its own box gets the theme background
         box(outer, overlay.region); Object.assign(outer.style, {background: bg, overflow: 'hidden', borderRadius: (overlay.radius ?? 14) + 'px'});
         Object.assign(host.style, {position: 'absolute', inset: '0'}); outer.append(host);
@@ -68,7 +68,7 @@ export async function run({project, storyboard, renderMode, embed = false, capti
     // piece's own (a delay before it animates), never the overlay's start.
     const props = {...overlay.props, life: overlay.life + (overlay.offset ?? 0), origin: overlay.start - (overlay.offset ?? 0), locate, project: stats};
     if (overlay.region && !overlay.cutaway) props.clear ??= true;      // a card floating over footage is see-through
-    const piece = await loadPiece(host, overlay.piece, props, from, from === themeName ? style : null);      // an accent theme keeps its own look
+    const piece = await loadPiece(host, overlay.piece, props, from, ...(from === themeName ? [style, storyboard.palette] : []));      // an accent theme keeps its own look
     for (const child of host.children) Object.assign(child.style, {display: 'block', width: '100%', height: '100%'});
     return {outer, piece};
   };
@@ -276,7 +276,7 @@ export async function run({project, storyboard, renderMode, embed = false, capti
   const fit = () => { const area = $('viewer').getBoundingClientRect(); frame.style.transform = `scale(${Math.min((area.width - 40) / width, (area.height - 40) / height)})`; };
   fit(); addEventListener('resize', fit);
   $('title').textContent = storyboard.title; $('cuts').hidden = true;
-  $('note').textContent = `Footage with ${timeline.overlays.length} graphics from the ${theme.title} theme. The color grade, effects, transitions and sound effects are added when the video is made, not in this preview.`;
+  $('note').textContent = `Footage with ${timeline.overlays.length} graphics from the ${(await loadTheme(themeName)).title} theme. The color grade, effects, transitions and sound effects are added when the video is made, not in this preview.`;
   $('next').textContent = `Make the video:  npm run make ${project}`;
   $('scrub').max = String(timeline.duration);
   $('shots').replaceChildren(...[...timeline.overlays].sort((a, b) => a.start - b.start).map(o => {
