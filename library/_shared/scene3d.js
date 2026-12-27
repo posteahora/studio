@@ -88,8 +88,8 @@ function door(c, wide, lean, q, o) {
   c.beginPath(); c.moveTo(left(0), 0); c.lineTo(right(0), 0); c.lineTo(right(1920), 1920); c.lineTo(left(1920), 1920); c.closePath(); c.clip(); return true;
 }
 
-/** Solid things the scenes are built from. Added to what makeSolid gives. */
-function solids(k) {
+/** Solid things the scenes are built from. Added to what makeSolid gives. (posteahora-launch builds its own scenes with them: solid.js there.) */
+export function solids(k) {
   const {C} = k, T = window.THREE; let s;
   const self = {
     attach(solid) { s = solid; },

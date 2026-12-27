@@ -643,6 +643,7 @@ export const OWN_FIGURES = {
   'd3/rise': {talk: ['names', 'values'], any: ['labels', 'values']}, 'd3/versus': ['values', 'amounts', 'labels'], 'd3/shares': ['labels', 'values'],
   'd3/funnel': {cutout: ['values', 'share'], any: ['values', 'labels']}, 'd3/best-time': {cutout: ['best', 'from', 'to'], any: ['days', 'hours', 'grid', 'best']},
   'overlays/growth': {talk: ['to'], bolt: ['to'], any: ['gain']}, 'overlays/time-saved': ['before', 'after'], 'overlays/price': ['before', 'after'],
+  'three/many-reels': {talk: ['asks'], ui: [], any: ['title']}, 'three/every-network': {ui: ['nets'], cutout: ['days', 'week'], any: ['nets', 'title']}, 'three/round-speaker': {bolt: ['title'], cutout: ['title'], any: []},
 };
 function figureProblems(o, name, variant) {
   const all = Object.hasOwn(OWN_FIGURES, o.piece) ? OWN_FIGURES[o.piece] : [], wanted = Array.isArray(all) ? all : (Object.hasOwn(all, variant) ? all[variant] : all.any), props = isObject(o.props) ? o.props : {};
@@ -651,13 +652,14 @@ function figureProblems(o, name, variant) {
 }
 
 /**
- * What each 3D scene of `modern` shows of the user's: a prop with a picture ("image"), the "src" of every entry of "items", or, with a
+ * What each 3D scene (of `modern`, and the last four of `posteahora-launch`) shows of the user's: a prop with a picture ("image"), the "src" of every entry of "items", or, with a
  * list, any one of its props. The library shows these scenes with drawn samples, which must never end up in somebody's video.
  */
 export const OWN_THINGS = {
   ...Object.fromEntries(['reel-ring', 'case-deck', 'photo-slats', 'gallery-walk', 'video-wall', 'three-reels', 'podium', 'steps-cube', 'screen-behind', 'windows-around', 'photos-around', 'clients-globe'].map(id => [`three/${id}`, ['items']])),
   ...Object.fromEntries(['phone', 'laptop', 'app-layers', 'shopfront', 'neighbourhood', 'billboard'].map(id => [`three/${id}`, ['image']])),
   'three/product-box': ['image', 'front'], 'three/book': ['image', 'cover'], 'three/floor-plan': ['walls'],
+  ...Object.fromEntries(['many-reels', 'from-chat', 'every-network', 'round-speaker'].map(id => [`three/${id}`, ['items']])),
 };
 function sampleProblems(o, name) {
   const wanted = Object.hasOwn(OWN_THINGS, o.piece) ? OWN_THINGS[o.piece] : null, props = isObject(o.props) ? o.props : {}, own = src => typeof src === 'string' && src !== '' && !src.startsWith('/library/_shared/sample/');
@@ -686,7 +688,7 @@ export function checkFootageStoryboard(storyboard, library, libraryOf = () => li
     if (o.start >= duration) problems.push(`${name}: starts after the footage ends (${duration}s).`);
     if (isMoment(o) && o.end > o.start) problems.push(...momentProblems(o, name, storyboard));
     if ((o.theme ?? storyboard.theme) === 'modern') problems.push(...sampleProblems(o, name));
-    if ((o.theme ?? storyboard.theme) === 'posteahora-launch') problems.push(...pictureProblems(o, name), ...figureProblems(o, name, storyboard.variant ?? 'talk'));
+    if ((o.theme ?? storyboard.theme) === 'posteahora-launch') problems.push(...sampleProblems(o, name), ...pictureProblems(o, name), ...figureProblems(o, name, storyboard.variant ?? 'talk'));
     // "behind": true = under the clip's windows (layouts); "person" = over the clip but behind the person (cut out per frame when the video is made)
     // "around" = the far half behind the person, the near half in front (pieces that wrap round the speaker)
     if (o.behind !== undefined && ![true, false, 'person', 'around'].includes(o.behind)) problems.push(`${name}: "behind" is true (under the clip's windows), "person" (behind the person) or "around" (round the person: the far half behind, the near half in front), got ${JSON.stringify(o.behind)}.`);

@@ -62,12 +62,19 @@ test('a diagram is refused while it would show the library\'s sample figures', (
   assert.doesNotMatch(said({names: ['May', 'June'], values: ['4', '9']}), /sample figures/);
 });
 
+test('a 3D scene is refused with the library\'s pictures or sample words, and says what the look needs', () => {
+  const items = [{src: '/projects/v/1.jpg'}], said = (piece, props, variant) => problemsOf(video({variant, overlays: [{piece: `three/${piece}`, start: 2, end: 5.5, cutaway: true, props}]})).join();
+  assert.match(said('many-reels', {title: 'A month'}, 'bolt'), /it has no "items"/);
+  assert.match(said('many-reels', {items}, 'bolt'), /write "title" in its props/); assert.match(said('many-reels', {items}, 'talk'), /write "asks" in its props/);
+  assert.doesNotMatch(said('many-reels', {items}, 'ui'), /sample/); assert.match(said('every-network', {items, title: 'Everywhere'}, 'cutout'), /write "days", "week"/);
+});
+
 test('a colour set may put every screen on one ground', () => {
   assert.equal(paletteOf('night', theme.palettes).ground, 'dark'); assert.equal('ground' in paletteOf('brand', theme.palettes), false);
 });
 
 test('every scene of the theme has its file, and is drawn in every look', () => {
-  for (const category of ['moments', 'text', 'overlays', 'd3']) {
+  for (const category of ['moments', 'text', 'overlays', 'd3', 'three']) {
     const ids = JSON.parse(readFileSync(join(dir, category, 'catalog.json'), 'utf8')).items.map(item => item.id).sort();
     assert.deepEqual(readdirSync(join(dir, category, 'pieces')).map(file => file.replace('.js', '')).sort(), ids);
     // without "opens" a full-screen diagram would stand in the square the shot videos keep for charts

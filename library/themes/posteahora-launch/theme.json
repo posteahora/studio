@@ -7,6 +7,7 @@
   "text",
   "overlays",
   "d3",
+  "three",
   "scenes",
   "transitions",
   "effects",

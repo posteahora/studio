@@ -21,7 +21,7 @@ import {blend, contrast} from '/library/_shared/palette.js';
 import {clamp, headOf, plain, sampleShot} from '/library/_shared/common/moments/pieces/_kit.js';
 
 const BOLT = 'M360.335 519.477L568.407 295.728L510.926 450.119H633.964L426.842 673.868L483.373 519.477H360.335Z', BUBBLE = 'M602.611 211.169C704.933 211.169 787.881 294.117 787.881 396.439V561.757C787.881 664.079 704.933 747.027 602.611 747.027H442.725C438.669 747.027 434.687 748.109 431.188 750.16L330.739 809.078C311.103 820.415 286.559 806.245 286.559 783.571V720.848C286.559 713.71 283.157 707.051 277.74 702.402C238.15 668.424 213.069 618.02 213.069 561.757V396.439C213.069 294.117 296.017 211.169 398.339 211.169H602.611Z';
-export {BOLT};
+export {BOLT, BUBBLE};
 export const LOOKS = ['talk', 'bolt', 'ui', 'cutout'];
 /** The seconds a screen takes to build; it stands still after them. */
 export const BUILT = 3.2;

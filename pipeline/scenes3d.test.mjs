@@ -35,7 +35,8 @@ test('a piece named like a built-in property gets the ordinary message', () => {
 
 test('every scene the check knows is in the catalog with its file, and every file is in the catalog', () => {
   const dir = join(root, 'library/themes/modern/three'), ids = JSON.parse(readFileSync(join(dir, 'catalog.json'), 'utf8')).items.map(i => i.piece);
-  for (const piece of Object.keys(OWN_THINGS)) assert.ok(ids.includes(piece), piece);
+  const posteahora = JSON.parse(readFileSync(join(root, 'library/themes/posteahora-launch/three/catalog.json'), 'utf8')).items.map(i => i.piece);
+  for (const piece of Object.keys(OWN_THINGS)) assert.ok(ids.includes(piece) || posteahora.includes(piece), piece); for (const piece of posteahora) assert.ok(Object.hasOwn(OWN_THINGS, piece), piece);
   for (const piece of ids) assert.ok(existsSync(join(dir, 'pieces', `${piece.slice(6)}.js`)), piece);
   assert.equal(readdirSync(join(dir, 'pieces')).filter(f => !f.startsWith('_')).length, ids.length);
 });
