@@ -270,7 +270,7 @@ or `{"name": "color_grade", …, "props": {"grade": "warm"}}`; a footage `look` 
 effect's `seconds` and `fps` to them. Every option has a default.
 Effects change the footage only, so captions and graphics are never reframed or distorted; add `"layer": "all"` to an effect to make it hit the whole picture (a glitch that should tear the captions too). Times are seconds into the clip. An overlay with `"offset": 0.4` is already that many seconds into its animation when it appears (a first frame that is fully formed); one whose `end` is past the clip's end is simply still up on the last frame. An overlay is full-frame by default; `"region": {x, y, width, height}`
 floats a diagram in part of the frame, and `"cutaway": true` shows it full screen while the voice
-and captions carry on. Zooms push in toward the speaker's face, which `faces.json` tracks, and bring it to the middle of the width as far as the edges of the picture allow; they ease
+and captions carry on (a piece that opens on its own, such as the screens of `modern`, opens over the picture). Zooms push in toward the speaker's face, which `faces.json` tracks, and bring it to the middle of the width as far as the edges of the picture allow; they ease
 in and out over `ramp` seconds (0.22), or set `rampIn` / `rampOut` separately — `0` is a hard punch,
 for a zoom that starts or ends on a jump cut. Eased zooms and layout moves get motion blur by themselves (a 180° shutter);
 a hard punch stays sharp.
@@ -296,12 +296,14 @@ Each entry holds until the next one:
 ]
 ```
 
-- `to` is a preset: `full`, `card`, `top`, `bottom` (half the frame, graphics in the other half), `pip`, `split`
+- `to` is a preset: `full`, `card`, `window` (upright, its sides leaning, with room for points under it), `top`, `bottom` (half the frame, graphics in the other half), `pip`, `split`
   (two windows; the second shows the clip without the look or effects, for a before/after). Any of `x`, `y`, `width`,
-  `height` (frame pixels, 1080×1920), `rotate` (degrees, for a tilted card), `radius`, `shadow` (0–1), `border` (px, a white
+  `height` (frame pixels, 1080×1920), `rotate` (degrees, for a tilted card), `slant` (px the top edge leans to the right, for a leaning window), `radius`, `shadow` (0–1), `border` (px, a white
   hairline frame), `zoom` and `second: {x, y, width, height, raw}` override the preset, or describe a window without one.
 - The clip always fills its window (cropped, never stretched). `face: [u, v]` says where in the window the speaker's face
   sits (default a little above the middle), so the face track still steers the crop; zooms push in inside the window.
+- **A window never cuts off the head.** The clip is placed so that the hair and the chin stay inside with the shoulders under them, and
+  a zoom goes no further than that. A window too low or too wide to hold a head fails the quality check (`head-cut`): make it upright.
 - `ramp` is the move's length in seconds (0.3; `0` is a hard switch for a jump cut) and `ease` its feel: `glide` (fast arrival,
   long settle — the default), `smooth`, `linear` or `back` (a small overshoot).
 - `backdrop` is what shows around the window: `"blur"` (a blurred, enlarged, dimmed copy of the clip — the default) or a
@@ -749,7 +751,7 @@ What each theme contains (overlays live in `panels/` in neon-coast, `scenes/` in
 
 | Theme | Overlays | Text animations | Filters | Transitions | Fonts | D3 | Three.js | Lottie | Total |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
-| `modern` | 18 | 19 | 24 | 11 | 12 | 10 | 6 | 12 | 112 |
+| `modern` | 18 | 28 | 24 | 11 | 12 | 10 | 6 | 12 | 121 |
 | `neon-coast` | 14 | 19 | 29 | 11 | 23 | 12 | 8 | 13 | 129 |
 | `minimal` | 18 | – | – | 4 | 4 | – | – | – | 26 |
 | `editorial` | 32 | 19 | 26 | 14 | 17 | 18 | 6 | 13 | 145 |

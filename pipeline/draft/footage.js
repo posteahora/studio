@@ -7,7 +7,7 @@ import {findCaptionStyle, loadCaptionFonts} from '/library/_shared/captions/find
 import {resolveStyle, captionStyle, loadStyleFonts} from '/library/_shared/style.js';
 import {faceKeep, readOccupancy, placeCaption, fitCaption, captionCost, overlap, area, safeZone, needsBacking} from '/library/_shared/placement.js';
 import {measureCaption, measureTexts} from '/library/_shared/inspect.js';
-import {buildFootageTimeline, zoomAt, panesAt, faceInFrame, faceSeen, projectStats, DEFAULT_THEME, VISUAL_REGION} from '/pipeline/timeline.js';
+import {buildFootageTimeline, zoomAt, panesAt, headCut, faceInFrame, faceSeen, projectStats, DEFAULT_THEME, VISUAL_REGION} from '/pipeline/timeline.js';
 
 const $ = id => document.getElementById(id);
 const el = (tag, attrs = {}, ...children) => { const node = Object.assign(document.createElement(tag), attrs); node.append(...children); return node; };
@@ -70,6 +70,7 @@ export async function run({project, storyboard, renderMode, embed = false, capti
     if (overlay.region && !overlay.cutaway) props.clear ??= true;      // a card floating over footage is see-through
     const piece = await loadPiece(host, overlay.piece, props, from, ...(from === themeName ? [style, storyboard.palette] : []));      // an accent theme keeps its own look
     for (const child of host.children) Object.assign(child.style, {display: 'block', width: '100%', height: '100%'});
+    if (overlay.cutaway && !overlay.cell && piece.meta?.opens) outer.style.background = 'transparent';      // it opens over the clip itself, and covers it once open
     return {outer, piece};
   };
   for (const overlay of timeline.overlays) {
@@ -232,7 +233,7 @@ export async function run({project, storyboard, renderMode, embed = false, capti
     backdrop.style.background = back === 'blur' ? '#000' : back; blurred.style.visibility = back === 'blur' && !full ? 'visible' : 'hidden';
     windows.forEach(({w, v}, i) => {
       const p = panes[i]; w.style.visibility = p ? 'visible' : 'hidden'; if (!p) return;
-      Object.assign(w.style, {left: p.x + 'px', top: p.y + 'px', width: p.width + 'px', height: p.height + 'px', transform: `rotate(${p.rotate}deg)`, borderRadius: p.radius + 'px', opacity: p.k, boxShadow: p.shadow > .01 ? `0 ${24 * p.shadow}px ${80 * p.shadow}px rgba(0,0,0,${.45 * p.shadow})` : 'none', outline: p.border > .1 ? `${p.border}px solid #fff` : 'none'});
+      Object.assign(w.style, {left: p.x + 'px', top: p.y + 'px', width: p.width + 'px', height: p.height + 'px', transform: `rotate(${p.rotate}deg)`, clipPath: p.slant > .5 ? `polygon(${p.slant}px 0, 100% 0, calc(100% - ${p.slant}px) 100%, 0 100%)` : 'none', borderRadius: p.radius + 'px', opacity: p.k, boxShadow: p.shadow > .01 ? `0 ${24 * p.shadow}px ${80 * p.shadow}px rgba(0,0,0,${.45 * p.shadow})` : 'none', outline: p.border > .1 ? `${p.border}px solid #fff` : 'none'});
       v.style.transform = `translate(${p.tx}px, ${p.ty}px) scale(${p.s})`;
     });
   }
@@ -264,7 +265,7 @@ export async function run({project, storyboard, renderMode, embed = false, capti
       const span = spans.find(s => time >= s.start && time < s.end), cap = [...captionSets.values()].find(s => s.host && s.host.style.visibility !== 'hidden' && s.phraseAt?.(time));
       const f = track && !cutawayOn(time) && faceSeen(track, time) ? locate(time) : null;      // no face where the tracker saw none (black under an app screen)
       return {t: time, face: f ? [f.x * width, f.y * height, (f.x + f.w) * width, (f.y + f.h) * height].map(v => Math.round(v)) : null,
-        caption: cap ? measureCaption(cap.box, frame, width) : null, cutaway: cutawayOn(time), ...(track && !f && !cutawayOn(time) ? {noFace: true} : {}), hidden: !storyboard.captions || Boolean(span?.hide),
+        caption: cap ? measureCaption(cap.box, frame, width) : null, cutaway: cutawayOn(time), ...(track && !f && !cutawayOn(time) ? {noFace: true} : {}), ...(f && layouts && headCut(storyboard, track, time, timeline.format) > .02 ? {headCut: Math.round(headCut(storyboard, track, time, timeline.format) * 100) / 100} : {}), hidden: !storyboard.captions || Boolean(span?.hide),
         ...(texts ? {texts: measureTexts(views.filter(v => v.outer.style.visibility !== 'hidden').map(v => [v.overlay.piece, v.outer]), frame, width)} : {})};
     },
     /** The words the captions are built from (words.json), for the caption sync check. */

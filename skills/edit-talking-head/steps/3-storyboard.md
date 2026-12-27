@@ -27,7 +27,12 @@ On a jump cut with no other change, a hard punch (`"rampIn": 0`) makes the cut l
 blur to eased zooms and layout moves by itself; do not add a blur effect for it.
 
 **Layouts.** Move the clip to make room for something, and come back to full frame when it has been said. Keep the face
-below y 288 and whole in every window. A plain backdrop (`"#111111"`) reads better than a blurred copy of the face.
+below y 288, and the whole head with the shoulders in every window: never crop a head, use an upright window (`"to": "window"`). A plain backdrop (`"#111111"`) reads better than a blurred copy of the face.
+
+**Full screens.** One covers the speaker only where the viewer must remember a word, a number or an order, or see the thing
+itself; the face comes back after it. About three or four in 30 seconds, with two or three overlays. Choose by job: open,
+explain, prove or sell (`video-rules`, "A full screen earns its place"). Set `times` from the transcript so each word or item
+lands as it is said, and hide the captions for those seconds. Prices, results and client's words only as the user gave them.
 
 **Graphics.**
 - Set every prop that holds words or figures. A piece left alone shows its sample text ("Weekly views", 12, 18) as if

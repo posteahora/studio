@@ -135,7 +135,9 @@ def window_mask(pane, grow=0.0):
         pts = []
         for cx, cy, a0 in ((x + pw - r, y + r, -90), (x + pw - r, y + ph - r, 0), (x + r, y + ph - r, 90), (x + r, y + r, 180)):
             pts += [(cx + r * math.cos(math.radians(a0 + i * 10)), cy + r * math.sin(math.radians(a0 + i * 10))) for i in range(10)]
-    else: pts = [(x, y), (x + pw, y), (x + pw, y + ph), (x, y + ph)]
+    else:
+        lean = pane.get('slant', 0) * unit      # the top edge leans to the right
+        pts = [(x + lean, y), (x + pw, y), (x + pw - lean, y + ph), (x, y + ph)]
     a = math.radians(pane['rotate']); cx, cy = x + pw / 2, y + ph / 2
     pts = np.array([[cx + (px - cx) * math.cos(a) - (py - cy) * math.sin(a), cy + (px - cx) * math.sin(a) + (py - cy) * math.cos(a)] for px, py in pts])
     mask = np.zeros((h, w), np.uint8); cv2.fillPoly(mask, [np.round(pts * 16).astype(np.int32)], 255, lineType=cv2.LINE_AA, shift=4)

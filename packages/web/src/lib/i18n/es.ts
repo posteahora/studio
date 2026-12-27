@@ -1104,6 +1104,7 @@ export const esServer = {
   Lighting: 'Iluminación',
   Look: 'Aspecto',
   'Title cards': 'Títulos',
+  Screens: 'Pantallas',
   Titles: 'Títulos',
   Marks: 'Marcas',
   Data: 'Datos',

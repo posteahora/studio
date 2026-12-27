@@ -422,17 +422,18 @@ export function buildFootageTimeline(storyboard, words = [], faces = null) {
 // All numbers are frame pixels (1080x1920). A layout is where the clip's window sits; the clip always fills
 // its window (cropped, never stretched), and "face": [u, v] says where in the window the speaker's face should sit.
 
-/** The named layouts. Any field can be overridden on a keyframe: x, y, width, height, rotate (degrees), radius, shadow (0..1), border (px), face, zoom, second. */
+/** The named layouts. Any field can be overridden on a keyframe: x, y, width, height, rotate (degrees), slant (px the top edge leans to the right), radius, shadow (0..1), border (px), face, zoom, second. */
 export const LAYOUT_PRESETS = {
-  full: {x: 0, y: 0, width: 1080, height: 1920, rotate: 0, radius: 0, shadow: 0, border: 0, focus: 0, face: [.5, .45], zoom: 1},
+  full: {x: 0, y: 0, width: 1080, height: 1920, rotate: 0, slant: 0, radius: 0, shadow: 0, border: 0, focus: 0, face: [.5, .45], zoom: 1},
   card: {x: 120, y: 190, width: 840, height: 1200, shadow: 1, focus: 1, face: [.5, .46]},
   top: {x: 0, y: 0, width: 1080, height: 960, focus: 1, face: [.5, .52]},
   bottom: {x: 0, y: 960, width: 1080, height: 960, focus: 1, face: [.5, .5]},
   pip: {x: 680, y: 1150, width: 330, height: 440, shadow: 1, focus: 1, face: [.5, .48]},
+  window: {x: 200, y: 262, width: 680, height: 850, slant: 118, focus: 1, face: [.5, .46]},
   split: {x: 48, y: 480, width: 480, height: 800, shadow: 1, focus: 1, face: [.5, .46], second: {x: 552, y: 480, width: 480, height: 800, raw: true}},
 };
 const EASES = {glide: x => 1 - Math.pow(1 - x, 4), smooth: smoothstep, linear: x => x, back: x => { const c = 1.70158; return 1 + (c + 1) * Math.pow(x - 1, 3) + c * Math.pow(x - 1, 2); }};
-const NUMS = ['x', 'y', 'width', 'height', 'rotate', 'radius', 'shadow', 'border', 'focus', 'fx', 'fy', 'zoom'];
+const NUMS = ['x', 'y', 'width', 'height', 'rotate', 'slant', 'radius', 'shadow', 'border', 'focus', 'fx', 'fy', 'zoom'];
 /** A keyframe as a full state: preset, then its own overrides. */
 function layoutTarget(key) {
   const preset = LAYOUT_PRESETS[key.to ?? 'full'] ?? LAYOUT_PRESETS.full, m = {...LAYOUT_PRESETS.full, ...preset, ...key}, face = key.face ?? preset.face ?? LAYOUT_PRESETS.full.face;
@@ -477,14 +478,18 @@ export function panesAt(storyboard, track, t, format = DEFAULT_FORMAT) {
   const state = layoutAt(storyboard, t), zoom = zoomAt(storyboard, track, t), face = faceAt(track, t), W = format.width, H = format.height;
   // The face in the footage, and where the zoom alone puts it.
   const at = {x: face.x + face.w / 2, y: face.y + face.h / 2}, shown = zoomed(zoom, at.x, at.y);
+  const windowed = r => r.width < W - 1 || r.height < H - 1, head = headOf(face);
   const pane = (r, extra) => {
-    const s0 = Math.max(r.width / W, r.height / H), s = s0 * zoom.scale * state.zoom, fcx = at.x * W, fcy = at.y * H;
+    const s0 = Math.max(r.width / W, r.height / H), wanted = s0 * zoom.scale * state.zoom;
+    // In a window the head always stands whole, with the shoulders where they fit: a zoom goes no further than that.
+    const s = windowed(r) ? Math.max(s0, Math.min(wanted, r.height * .94 / ((head.shoulders - head.top) * H))) : wanted, fcx = at.x * W, fcy = at.y * H;
     const nx = r.width / 2 + (shown.x - .5) * W * s0, ny = r.height / 2 + (shown.y - .5) * H * s0, px = nx + (state.fx * r.width - nx) * state.focus, py = ny + (state.fy * r.height - ny) * state.focus;
-    const tx = Math.min(0, Math.max(r.width - W * s, px - fcx * s)), ty = Math.min(0, Math.max(r.height - H * s, py - fcy * s));
+    const tx = Math.min(0, Math.max(r.width - W * s, px - fcx * s)), room = windowed(r) ? Math.max(0, Math.min(r.height * .06, (r.height - (head.bottom - head.top) * H * s) / 2)) - head.top * H * s : -Infinity;
+    const lift = windowed(r) ? Math.min(Math.max(py - fcy * s, room), Math.max(room, r.height - head.shoulders * H * s)) : py - fcy * s, ty = Math.min(0, Math.max(r.height - H * s, lift));
     const a = (r.rotate ?? 0) * Math.PI / 180, cos = Math.cos(a), sin = Math.sin(a), cx = r.x + r.width / 2, cy = r.y + r.height / 2, lx = tx - r.width / 2, ly = ty - r.height / 2;
     return {x: r.x, y: r.y, width: r.width, height: r.height, rotate: r.rotate ?? 0, s, tx, ty, m: [s * cos, s * sin, -s * sin, s * cos, cx + cos * lx - sin * ly, cy + sin * lx + cos * ly], ...extra};
   };
-  const panes = [pane(state, {radius: state.radius, shadow: state.shadow, border: state.border, k: 1, raw: false})];
+  const panes = [pane(state, {slant: state.slant, radius: state.radius, shadow: state.shadow, border: state.border, k: 1, raw: false})];
   if (state.second) panes.push(pane(state.second, {radius: state.radius, shadow: state.shadow, border: state.border, k: state.second.k, raw: state.second.raw}));
   return {panes, backdrop: state.backdrop ?? 'blur', full: state.full, zoom};
 }
@@ -496,7 +501,7 @@ export function panesAt(storyboard, track, t, format = DEFAULT_FORMAT) {
 export function windowsAt(storyboard, track, t, format = DEFAULT_FORMAT) {
   const {panes, backdrop, full} = panesAt(storyboard, track, t, format), round = n => Math.round(n * 1000) / 1000;
   if (full && panes[0].s <= 1.001) return null;
-  return {backdrop, full, panes: panes.map(p => ({x: round(p.x), y: round(p.y), width: round(p.width), height: round(p.height), rotate: round(p.rotate), radius: round(p.radius),
+  return {backdrop, full, panes: panes.map(p => ({x: round(p.x), y: round(p.y), width: round(p.width), height: round(p.height), rotate: round(p.rotate), ...(p.slant ? {slant: round(p.slant)} : {}), radius: round(p.radius),
     shadow: round(p.shadow), border: round(p.border), k: round(p.k), raw: p.raw, m: p.m.map(v => Math.round(v * 1e5) / 1e5)}))};
 }
 /**
@@ -518,6 +523,13 @@ export function shutterStates(storyboard, track, t, format = DEFAULT_FORMAT, at 
   const n = Math.max(3, Math.min(12, Math.ceil(far / 5)));
   return Array.from({length: n}, (_, i) => (at ?? (time => zoomAt(storyboard, track, time)))(from + open * i / (n - 1)));
 }
+/** The whole head and the shoulders, from the tracked face box (which runs from the forehead to the chin): 0..1 of the footage's height. */
+export const headOf = face => ({top: Math.max(0, face.y - face.h * .32), bottom: Math.min(1, face.y + face.h * 1.03), shoulders: Math.min(1, face.y + face.h * 1.6)});
+/** How much of the head the clip's window cuts off at time t, 0..1 of the head's height (0 where the clip fills the frame). */
+export function headCut(storyboard, track, t, format = DEFAULT_FORMAT) {
+  const head = headOf(faceAt(track, t)), {panes, full} = panesAt(storyboard, track, t, format), p = panes[0], H = format.height; if (full) return 0;
+  const top = head.top * H * p.s + p.ty, bottom = head.bottom * H * p.s + p.ty; return (Math.max(0, -top) + Math.max(0, bottom - p.height)) / Math.max(1, bottom - top);
+}
 /** Where the face is in the finished frame at time t (0..1 of the frame), after zooms and layouts. */
 export function faceInFrame(storyboard, track, t, format = DEFAULT_FORMAT) {
   const face = faceAt(track, t), {panes} = panesAt(storyboard, track, t, format), [a, b, c, d, e, f] = panes[0].m, W = format.width, H = format.height;
@@ -537,7 +549,7 @@ export function authoredEvents(storyboard, edl = null, merge = .15) {
     if (/scrim/.test(o.piece)) continue;
     ts.push(o.start); const p = o.props ?? {};
     const list = v => Array.isArray(v) ? v : [];      // a prop of the same name can be a number in another piece (hud/data-stream rows: 11)
-    const cues = [...list(p.times), ...list(p.lines).map(l => l?.at), ...list(p.items).map(i => i?.at), ...list(p.rows).map(i => i?.at), p.typeAt, p.sendAt, p.postAt, p.pressAt, p.cutAt, p.sortAt, p.bAt, p.swapAt, p.note?.at];
+    const cues = [...list(p.times), ...list(p.lines).map(l => l?.at), ...list(p.items).map(i => i?.at), ...list(p.rows).map(i => i?.at), p.typeAt, p.sendAt, p.postAt, p.pressAt, p.cutAt, p.sortAt, p.bAt, p.swapAt, p.answerAt, p.winAt, p.wasAt, p.nowAt, p.tapAt, p.note?.at];
     for (const c of cues) if (typeof c === 'number') ts.push(o.start + c - (o.offset ?? 0));
   }
   const all = ts.filter(t => t >= 0 && t < D).sort((a, b) => a - b), out = [];

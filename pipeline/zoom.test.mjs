@@ -1,7 +1,7 @@
 // node --test pipeline/*.test.mjs
 import assert from 'node:assert/strict';
 import {test} from 'node:test';
-import {faceInFrame, panesAt, zoomAt} from './timeline.js';
+import {faceInFrame, headCut, headOf, LAYOUT_PRESETS, panesAt, zoomAt} from './timeline.js';
 
 const W = 1080, H = 1920;
 /** A face 0.3 wide whose middle is at x, with the small shake a tracker leaves. */
@@ -38,4 +38,20 @@ test('in a window that already keeps the face at a place of its own, a zoom does
   const layouts = [{at: 0, to: 'top', ramp: 0}], tr = track(.6), zoom = {start: 1, end: 5, scale: 1.4, ramp: 0};
   assert.equal(zoomAt(story(), tr, 2).scale, 1);
   assert.ok(Math.abs(middle({...story(zoom), layouts}, tr, 3) - .5) < .01);
+});
+
+test('every window shows the whole head, however far the zoom goes', () => {
+  // a close-up as phones take it: the face box is a third of the frame's height
+  const tr = Array.from({length: 60}, (_, i) => [i / 10, .32, .3, .39, .32, 0]);
+  for (const to of Object.keys(LAYOUT_PRESETS)) for (const scale of [1.01, 1.2, 1.6]) {
+    const sb = {...story({start: 0, end: 6, scale, ramp: 0}), layouts: [{at: 0, to, ramp: 0}]};
+    assert.equal(headCut(sb, tr, 3), 0, `${to} at zoom ${scale} cuts the head`);
+  }
+});
+
+test('the leaning window shows the shoulders too, and a window too low for a head is found', () => {
+  const tr = Array.from({length: 60}, (_, i) => [i / 10, .32, .3, .39, .32, 0]), at = over => ({...story({start: 0, end: 6, scale: 1.6, ramp: 0}), layouts: [{at: 0, ramp: 0, ...over}]});
+  const p = panesAt(at({to: 'window'}), tr, 3).panes[0], shoulders = headOf({y: .3, h: .32}).shoulders * H * p.s + p.ty;
+  assert.ok(p.slant > 0 && shoulders <= p.height + 1);
+  assert.ok(headCut(at({x: 0, y: 300, width: 1080, height: 420}), tr, 3) > .2);
 });

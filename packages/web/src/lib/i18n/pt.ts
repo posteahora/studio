@@ -1106,6 +1106,7 @@ export const ptServer: Record<keyof typeof esServer, string> = {
   Lighting: 'Iluminação',
   Look: 'Visual',
   'Title cards': 'Títulos',
+  Screens: 'Telas',
   Titles: 'Títulos',
   Marks: 'Marcas',
   Data: 'Dados',

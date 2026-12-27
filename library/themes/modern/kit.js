@@ -65,6 +65,15 @@
 //   plate(parent, st, str, {x, y, h, cap, max, width, fill, color, font, left, right})   words on a plate with leaning ends: seek(q, out).
 //   field(parent, st, {yLeft, yRight, from, fill})   a field of colour that meets the picture along a diagonal: seek(q).
 //   sliced(parent, st, str, x, y, size, {color, shift, at})   capitals cut through, the lower half shifted: seek(on, cut).
+//   screen(el, props, {ground})   a full screen of information that opens over the picture on a slant and leaves the same way: {st, root, end, seek(t)}.
+//   blade(parent, st)      a group shown through a slanted opening the size of the frame: seek(q, out).
+//   slab(parent, fill, yLeft, yRight, from)   half the frame up to a diagonal, wider than the frame: a <g> to move.
+//   setIn(str, width, height, {lines, cap, font})   the largest setting of some words in a box: {lines, size, cap, pitch, h}.
+//   rows(parent, st, set, x, y, {color, gap, words})   those lines rising from under their own line: seek(t, at, out).
+//   rise(parent, st, str, x, y, size, {color})   one line (or word) rising into place, baseline y: seek(q, out).
+//   type(parent, str, x, y, size, {color, font, weight, anchor})   plain text in the theme's face.
+//   pop()                  the colour that stands out on the light ground, and the text colour on it: {fill, on}.
+//   cues(props, n, first, step)   when each of n things lands: props.times (seconds), else one every `step`.
 //   typed(str, q), count(value, q, decimals)         first q of a string / a number counting up to value.
 //   presence(t, life, fade)  overlay opacity: in over `fade`, out before `life` ends (props.life).
 //   leave(t, life, len)      0 while up, rising to 1 over the last `len` s of `life`.
@@ -380,6 +389,73 @@ export function sliced(parent, st, str, x, y, size, {color = C.onSignal, shift =
     b.g.attr('transform', `translate(${(shift * cut).toFixed(1)} 0)`); root.attr('opacity', on ? 1 : 0); return self;
   }};
   return self.seek(false);
+}
+
+// ---------------------------------------------------------------- full screens of information
+/** Plain text in the theme's face (baseline y). */
+export function type(parent, str, x, y, size, {color = C.white, font = F.head, weight = 900, anchor = 'start'} = {}) {
+  return (parent.root ?? parent).append('text').attr('x', x).attr('y', y).attr('fill', color).attr('text-anchor', anchor).style('font', fontCss(size, {font, weight})).style('word-spacing', `${airOf(font)}em`).text(str);
+}
+/** The main colour, or the dark one in a set whose main colour is as light as the light ground (black and white). */
+export const pop = () => near(C.signal, C.white) ? {fill: C.coal, on: C.white} : {fill: C.signal, on: C.onSignal};
+const rgb = c => [1, 3, 5].map(i => parseInt(c.slice(i, i + 2), 16)), near = (a, b) => { const p = rgb(a), q = rgb(b); return Math.hypot(...p.map((v, i) => v - q[i])) < 90; };
+/** When each of n things lands: props.times (seconds into the piece, so they meet the spoken words), else one every `step`. */
+export const cues = (props, n, first = .5, step = .6) => Array.from({length: n}, (_, i) => props.times?.[i] ?? first + i * (props.step ?? step));
+/** A group seen through a slanted opening the size of the frame, wiped open from the left (q) and shut the same way (out). */
+export function blade(parent, st, lean = 390) {
+  const cid = st.uid('blade'), clip = st.defs.append('clipPath').attr('id', cid).append('polygon'), root = (parent.root ?? parent).append('g').attr('clip-path', `url(#${cid})`);
+  const A = -1200, B = 2280, T = -1000, Z = 2920, far = 1080 + lean;             // drawn past the frame, so nothing shows at its edges
+  const self = {root, seek(q, out = 0) {
+    q = clamp(q); out = clamp(out);
+    const edge = (v, end, y) => v <= 0 ? A : v >= 1 ? end : v * far - lean * y / 1920, l = [edge(out, B, T), edge(out, B, Z)], r = [q >= 1 ? B : edge(q, B, T), q >= 1 ? B : edge(q, B, Z)];
+    clip.attr('points', q <= 0 || out >= 1 ? '' : `${l[0]},${T} ${r[0]},${T} ${r[1]},${Z} ${l[1]},${Z}`); return self;
+  }};
+  return self.seek(0);
+}
+/** One half of the frame up to a diagonal (from 'top' or 'bottom'), wider than the frame so it can slide along it. */
+export function slab(parent, fill, yLeft, yRight, from = 'top') {
+  const gg = (parent.root ?? parent).append('g'), d = (yRight - yLeft) / 1080, a = -1300, b = 2380, end = from === 'top' ? -2400 : 4400;
+  gg.append('polygon').attr('fill', fill).attr('points', `${a},${yLeft + d * a} ${b},${yLeft + d * b} ${b},${end} ${a},${end}`); return gg;
+}
+/**
+ * A full screen: it opens over whatever is under it on a slant and, given props.life, leaves the same way in the last
+ * 0.45 s. Everything is drawn on `root` in 1080x1920 pixels (made smaller, centred, in a squarer box). ground: dark,
+ * main, light, grey or null. A piece says so with meta.opens: a "cutaway" of it then opens over the picture.
+ */
+export function screen(el, props = {}, {ground = 'dark'} = {}) {
+  const st = stage(el, {mode: 'tall', clear: true}), door = blade(st.root, st), k = st.k, fill = {dark: C.coal, main: C.signal, light: C.white, grey: C.graphite}[ground];
+  const root = door.root.append('g').attr('transform', k < 1 ? `translate(${(st.W * (1 - k) / 2).toFixed(1)} 0) scale(${k.toFixed(4)})` : null);
+  if (fill) root.append('rect').attr('x', -1200).attr('y', -1000).attr('width', 3480).attr('height', 4000).attr('fill', fill);
+  const end = props.life ? Math.max(.8, props.life - .45) : null;
+  return {st, root, end, seek: t => door.seek(io(span(t, 0, .42)), end == null ? 0 : io(span(t, end, .42)))};
+}
+/** The largest setting of some words in a box: up to `lines` lines, capitals up to `cap` px high. An array is kept line by line. */
+export function setIn(str, width, height, {lines: most = 4, cap = 330, font = F.head, weight = 900, lead = 1.42} = {}) {
+  const o = {font, weight, track: 0}, ratio = capH(100, o) / 100, given = Array.isArray(str) ? str.map(String).filter(Boolean) : null, text = given ? '' : String(str ?? '').trim();
+  const at = lines => { const size = Math.min(cap / ratio, fit(lines, width, 4000, o), height / (ratio * (1 + (lines.length - 1) * lead))); return {lines, size}; };
+  let best = given ? at(given) : null;
+  if (!given) for (let n = 1; n <= most; n++) {
+    // the narrowest measure that still gives n lines: the most even lines
+    let lo = 0, hi = measure(text, 100, o); for (let i = 0; i < 14; i++) { const mid = (lo + hi) / 2; if (wrap(text, 100, mid, o).length <= n) hi = mid; else lo = mid; }
+    const s = at(wrap(text, 100, hi + .5, o)); if (!best || s.size > best.size * 1.04) best = s;
+  }
+  const c = best.size * ratio, pitch = c * lead; return {...best, cap: c, pitch, h: c + (best.lines.length - 1) * pitch, font, weight};
+}
+/** One line rising into place from under its own baseline, and leaving upwards. */
+export function rise(parent, st, str, x, y, size, {color = C.white, font = F.head, weight = 900} = {}) {
+  const o = {font, weight, track: 0}, cap = capH(size, o), w = measure(str, size, o), cid = st.uid('rise');
+  st.defs.append('clipPath').attr('id', cid).append('rect').attr('x', x - cap * .1).attr('y', y - cap * 1.36).attr('width', w + cap * .5).attr('height', cap * 1.66);
+  const root = (parent.root ?? parent).append('g').attr('clip-path', `url(#${cid})`), node = type(root, str, x, y, size, {color, font, weight});
+  const self = {root, node, w, cap, seek(q, out = 0) {
+    const a = 1 - clamp(q), b = clamp(out), dy = (a - b) * cap * 1.75, lean = -(a + b) * 9;
+    node.attr('opacity', q > 0 && b < 1 ? 1 : 0).attr('transform', a || b ? `translate(${x} ${(y + dy).toFixed(1)}) skewX(${lean.toFixed(2)}) translate(${-x} ${-y})` : null); return self;
+  }};
+  return self.seek(0);
+}
+/** The lines of a setIn(), first baseline cap-high under y: each rises `gap` s after the one before. */
+export function rows(parent, st, set, x, y, {color = C.white, gap = .12} = {}) {
+  const list = set.lines.map((line, i) => rise(parent, st, line, x, y + set.cap + i * set.pitch, set.size, {color, font: set.font, weight: set.weight}));
+  return {list, bottom: y + set.h, seek(t, at = 0, out = null) { list.forEach((r, i) => r.seek(snap(span(t, at + i * gap, .55)), out == null ? 0 : easeIn(span(t, out + i * .04, .25)))); }};
 }
 
 // ---------------------------------------------------------------- footage helpers

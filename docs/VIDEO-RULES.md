@@ -462,9 +462,19 @@ against them before the user sees anything.
   `props.locate` reports. Face-following pieces enforce it themselves (`logo-pop` pushes items out of the face box,
   `feedback-ribbon` fades front cards before they reach it); a piece that does not follow the face is placed by hand
   against the face track, with the zoom it plays under. Passing behind the head (`behind: "person"`) is fine.
+- **A head is never cropped.** When the speaker, or anyone in a picture, stands in a frame smaller than the screen (a card,
+  a window, half the frame), the whole head is in it, hair included, with the shoulders. Make the person smaller, never the
+  crop tighter. The pipeline places the clip that way in every layout and the quality check fails a window that cannot
+  hold the head (`head-cut`); for a still, choose an upright one with room above the hair.
+- **A full screen earns its place.** Cover the speaker only where the viewer has to remember a word, a number or an order,
+  or has to see the thing itself, and let the face come back after it: about three or four screens and two or three
+  overlays in 30 seconds. Match the screen to its job: open (the subject or the viewer's problem in two to five words),
+  explain (a list, steps, a term, a common belief and the truth), prove (a result, a comparison, before and after, a
+  client's real words), sell (the app in action, a price, the word to comment). Times on the screen follow the voice, and
+  the captions are hidden while the screen says the same words.
 - **No rhythm of techniques.** A talking-head video never settles into "talking head, scene, talking head, scene".
   Where a moment earns a move, choose the one that fits its words: an overlay on the speaker, an effect on the footage (`anamorphic_streak`, `rolling_jello`,
-  `bokeh_drift`…), a full-screen scene, a layout change (`pip`, `card`, `split`, `bottom`), a transition. Plain talking between them is not a gap. Two full-screen cutaways never come one after the other with only a talking head between them.
+  `bokeh_drift`…), a full-screen scene, a layout change (`pip`, `card`, `window`, `split`, `bottom`), a transition. Plain talking between them is not a gap. Two full-screen cutaways never come one after the other with only a talking head between them.
 - **One caption style for the whole video.** Pick it once (`captions`); change it only for a reason the viewer sees
   (a full-screen scene that has its own text gets `hide`). On bright footage (a white top) use a style with its own box or outline, or one that turns its letters to ink there by itself (`"inkOnLight": true`, e.g. Blue chip).
 - **Elements never touch.** Two elements either overlap on purpose, clearly (a card laid over a card, a phone over a

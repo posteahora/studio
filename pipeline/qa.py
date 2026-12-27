@@ -175,7 +175,7 @@ def captions_on_graphics(folder):
 def check_layout(layout, issues, info):
     W, H = layout['W'], layout['H']; sx, sy = W / 1080, H / 1920; occ = Occupancy(layout['occupancy']) if layout.get('occupancy') else None
     z = {k: v * (sx if k in ('left', 'right', 'right_low') else sy) for k, v in SAFE.items()}; tol = 6 * sx
-    on_face, off_safe, clash, cover, lost, worst, high, on_text = [], [], [], [], 0, (0, None), [], []
+    on_face, off_safe, clash, cover, lost, worst, high, on_text, beheaded = [], [], [], [], 0, (0, None), [], [], []
     frames = layout['frames']
     for fr in frames:
         t, cap, face = fr['t'], (fr.get('caption') or {}).get('rect'), fr.get('face')
@@ -184,6 +184,7 @@ def check_layout(layout, issues, info):
         fb = face_box(face) if face else None
         if fb and occ and occ.covered(t, fb) > .25: cover.append(t)
         if fb and fb[1] < z['top'] - tol: high.append(t)
+        if fr.get('headCut'): beheaded.append(t)            # the clip's window cuts off part of the head
         # a headline-size word drawn by a graphic across the face (user: big words never on the face)
         if fb and any(len(x) > 3 and x[3] and x[2] >= 60 * sy and overlap(x[3], fb) > .2 * max(1, area(x[3])) for x in fr.get('texts', [])): on_text.append(t)        # the face (with forehead) under the app's top bar / search field
         if not cap: continue
@@ -206,6 +207,8 @@ def check_layout(layout, issues, info):
                                  fix='no clear spot for the caption: end the graphic sooner, start it after the phrase, give it a smaller "region", or hide captions for that span (captionTrack "hide")'))
     if high: issues.append(dict(check='face-top-bar', level=FAIL, msg='the face is under the app\'s top bar (above y ' + str(SAFE['top']) + ') at ' + fmt(ranges(high)), at=high[0],
                                 fix='the user never wants the face at the very top: start the clip\'s window lower (layout "y" so the face with forehead stays below that line), lower "face" (fy) in a full layout, or lower that moment\'s zoom'))
+    if beheaded: issues.append(dict(check='head-cut', level=FAIL, msg='the clip\'s window cuts off part of the head at ' + fmt(ranges(beheaded)), at=beheaded[0],
+                                    fix='a head is never cropped: the window has to hold the whole head with the shoulders. Use the layout "window", or make the window taller or narrower (the clip gets smaller in it), and lower the zooms inside it'))
     # words drawn by graphics (cutaways too: the app's bars sit over everything) outside the app safe zone are hidden
     # under its search field, caption or buttons. Big words there fail; small print warns .
     big_out, small_out = {}, {}
