@@ -15,7 +15,7 @@ import { buildServer } from '@contentskills/api/server';
 import { agentRunRoutes, claudeStatus } from './agent-run';
 import { openLocalDatabase } from '@contentskills/db/local';
 import { buildMcpHttpServer } from '@contentskills/mcp-server/server';
-import { tools } from '@contentskills/mcp-server/tools';
+import { localTools, tools } from '@contentskills/mcp-server/tools';
 import { buildPreviewServer } from '@contentskills/preview/server';
 import { createLocalLanes, RENDER_QUEUE } from '@contentskills/queue';
 import type { TokenVerifier } from '@contentskills/shared';
@@ -253,16 +253,21 @@ await api.register(async (files) => {
 });
 
 // --- The preview service and the agent server
+// An agent whose shell may not reach these addresses (Codex keeps its commands off the network, this computer included)
+// works through the disk: it names the file to add, and opens what a job made where it is stored.
+const linksStart = `${url('api')}/local-storage/`;
+const storedFileOf = (link: string) => (link.startsWith(linksStart) ? storage.fileOf(decodeURIComponent(new URL(link).pathname.slice('/local-storage/'.length))) : null);
 const preview = buildPreviewServer({ db, storage, pipelineDir, secret: identity.previewSecret, webOrigins: [url('web')], localFile: (key) => storage.fileOf(key), localOnly: true, logLevel: log.level, isDev: true });
 const mcp = buildMcpHttpServer({
   verifier,
-  tools,
+  tools: [...tools, ...localTools],
   apiUrl: url('api'),
   publicUrl: url('mcp'),
   webUrl: url('web'),
   authorizationServer: url('api'),
   // An agent on this computer needs no key: it is this install's agent.
   localToken: identity.agentToken,
+  thisComputer: { fileOf: storedFileOf },
   logLevel: log.level,
   isDev: true,
 });

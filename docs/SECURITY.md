@@ -106,7 +106,12 @@ origin with anything holding a session. The token is kept out of its logs.
 (`packages/shared/src/local-host.ts`, the `localOnly` host check on the API and preview), and the MCP server
 additionally checks the request's `Origin`. The web app refuses to serve its scripts to any host name but
 this computer's (`packages/web/next.config.ts`), so a page elsewhere that points a name at `127.0.0.1`
-cannot be served them. The local token file is written owner-only. "Fix with Claude Code"
+cannot be served them. The local token file is written owner-only. An agent
+whose shell is kept off the network (Codex) is not given a way onto it, because any address of this computer would let
+it act as the person. It names a file to `contentskills_add_file` instead, together with the SHA-256 of its contents: the
+studio may read more of the disk than the agent's sandbox, so it takes only a file the agent shows it can read itself
+(`packages/mcp-server/src/tools/local.tools.ts`; a hosted service never lists the tool).
+"Fix with Claude Code"
 (`packages/local/src/agent-run.ts`) runs with the person's token, no shell or file tools, a strict MCP
 config and a tool allowlist, under a time cap.
 

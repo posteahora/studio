@@ -7,13 +7,13 @@ import { defineTool, ToolError, unwrap, type ToolContext } from './tool';
 const MAX_BYTES = 512 * 1024 * 1024;
 const MAX_REDIRECTS = 5;
 
-const TYPES: Record<string, string> = {
+export const TYPES: Record<string, string> = {
   mp4: 'video/mp4', mov: 'video/quicktime', webm: 'video/webm',
   jpg: 'image/jpeg', jpeg: 'image/jpeg', png: 'image/png', webp: 'image/webp',
   mp3: 'audio/mpeg', wav: 'audio/wav', m4a: 'audio/mp4',
 };
 
-const extensionOf = (path: string) => /\.([a-z0-9]+)$/i.exec(path)?.[1]?.toLowerCase() ?? '';
+export const extensionOf = (path: string) => /\.([a-z0-9]+)$/i.exec(path)?.[1]?.toLowerCase() ?? '';
 
 /** Where PosteAhora takes a file: its own API, or its storage for a very large one. Nothing is ever sent anywhere else. */
 export function isPosteAhoraUpload(raw: string): boolean {

@@ -88,6 +88,9 @@ you leave notes in the studio and press **Fix with Claude Code**. The studio run
 computer, on your own Claude plan, and shows each step on the video's page while it works. No key or token is kept in
 the studio. That run gets the studio's tools only: no shell and no files. It cannot approve, delete or post anything.
 
+**From Codex:** start the studio, then open a new Codex chat in this folder and mark the folder as trusted when it asks:
+only then does Codex read the connection that comes with it (`.codex/config.toml`).
+
 For ChatGPT, Codex or another agent, the same dialog has **Copy for another agent**: paste the request into its chat.
 
 ## How to use it

@@ -9,6 +9,12 @@ const name = Type.String({ description: 'Project name.' });
 /** One of a few words, as a JSON Schema "enum": a third of the size of a union of literals. */
 const oneOf = <const T extends string>(values: readonly T[], description?: string) => Type.Unsafe<T>({ type: 'string', enum: values, ...(description ? { description } : {}) });
 
+/** On the user's own computer, where the file itself is: an agent that may not open the link can still open the file. */
+const onDisk = (url: string | null | undefined, { thisComputer }: ToolContext) => {
+  const file = url ? thisComputer?.fileOf(url) : null;
+  return file ? { file } : {};
+};
+
 function jobReport(job: Job, context: ToolContext) {
   const running = job.status === 'queued' || job.status === 'running';
   let next: string;
@@ -26,7 +32,7 @@ function jobReport(job: Job, context: ToolContext) {
     step: job.step,
     error: job.error,
     // Links expire after an hour; fetch the job again for fresh ones.
-    outputs: job.outputs.map((file) => ({ path: file.path, url: file.url, contentType: file.contentType, bytes: file.bytes })),
+    outputs: job.outputs.map((file) => ({ path: file.path, url: file.url, ...onDisk(file.url, context), contentType: file.contentType, bytes: file.bytes })),
     // The log is the answer for a failed job, and for a cut that only lists what it would remove.
     ...(job.status === 'failed' || job.kind === 'cut' || job.kind === 'pace' || job.kind === 'qa' || job.kind === 'transcribe' || job.kind === 'voice' ? { log: job.log?.slice(-6000) ?? null } : {}),
     next,
@@ -49,8 +55,12 @@ const createUploadUrl = defineTool({
     { additionalProperties: false },
   ),
   readOnly: false,
-  run: async ({ name: project, ...body }, { api }) => {
+  run: async ({ name: project, ...body }, { api, thisComputer }) => {
     const { file, upload } = unwrap(await api.files.createUpload({ params: { name: project }, body }));
+    if (thisComputer) {
+      const next = 'If your shell may not reach this address without asking the user, do not ask: call contentskills_add_file with the file’s address on the disk. Otherwise PUT the file to upload.url with upload.headers, then call contentskills_complete_upload with this fileId.';
+      return { fileId: file.id, path: file.path, upload, next };
+    }
     return { fileId: file.id, path: file.path, upload, next: 'PUT the file to upload.url with upload.headers, then call contentskills_complete_upload with this fileId.' };
   },
 });
@@ -73,13 +83,14 @@ const listFiles = defineTool({
   description: 'Lists the files in a project: what was uploaded and what jobs have made (stills in out/review/, the video at out/cut.mp4, the quality sheet at out/qa.png), each with a link to read it.',
   input: Type.Object({ name, prefix: Type.Optional(Type.String({ description: 'Only paths starting with this, for example "out/review/".' })) }, { additionalProperties: false }),
   readOnly: true,
-  run: async (input, { api }) =>
-    unwrap(await api.files.list({ params: { name: input.name }, query: input.prefix ? { prefix: input.prefix } : {} })).files.map((file) => ({
+  run: async (input, context) =>
+    unwrap(await context.api.files.list({ params: { name: input.name }, query: input.prefix ? { prefix: input.prefix } : {} })).files.map((file) => ({
       path: file.path,
       role: file.role,
       status: file.status,
       bytes: file.bytes,
       url: file.url,
+      ...onDisk(file.url, context),
     })),
 });
 

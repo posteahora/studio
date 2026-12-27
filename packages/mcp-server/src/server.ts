@@ -3,7 +3,7 @@ import { bearerToken, isLocalHost, isLocalOrigin, type TokenVerifier } from '@co
 import { StreamableHTTPServerTransport } from '@modelcontextprotocol/sdk/server/streamableHttp.js';
 import Fastify, { type FastifyInstance } from 'fastify';
 import { createMcpServer } from './mcp';
-import type { Tool } from './tools/tool';
+import type { ThisComputer, Tool } from './tools/tool';
 
 export interface McpHttpOptions {
   verifier: TokenVerifier;
@@ -15,6 +15,8 @@ export interface McpHttpOptions {
   webUrl: string;
   /** Local mode only: the token used for a request that brings none. Never set on a hosted service. */
   localToken?: string;
+  /** Local mode only: the disk the agent and the studio share. Never set on a hosted service. */
+  thisComputer?: ThisComputer;
   /** The OAuth authorization server clients are sent to: the Supabase auth project. */
   authorizationServer: string;
   fetch?: typeof fetch;
@@ -101,7 +103,7 @@ export function buildMcpHttpServer(options: McpHttpOptions): FastifyInstance {
     }
 
     const log = request.log.child({ userId });
-    const server = createMcpServer(options.tools, { api, webUrl: options.webUrl.replace(/\/+$/, ''), fetch: options.fetch ?? fetch }, (error, tool) =>
+    const server = createMcpServer(options.tools, { api, webUrl: options.webUrl.replace(/\/+$/, ''), fetch: options.fetch ?? fetch, thisComputer: options.thisComputer }, (error, tool) =>
       log.error({ err: error, tool }, 'tool failed'),
     );
     const transport = new StreamableHTTPServerTransport({
