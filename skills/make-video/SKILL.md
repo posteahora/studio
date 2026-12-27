@@ -103,7 +103,8 @@ before choosing a theme or writing a storyboard. Reading its script or notes is 
   the Library page of the web app (`/library`) shows the themes and their pieces.
 - A **second theme only as an accent**, only when the user asks, on a handful of beats: an overlay, effect, transition
   or caption-track entry carries `"theme": "neon-coast"`. Two styles must never compete in one frame.
-- Build a new piece only when nothing in the library fits. It draws with the theme's kit and follows the piece contract
+- Take the library's piece that shows the thing being said; change its props, or a copy of it, when only the details are wrong; and
+  when nothing fits, build a new piece without waiting to be asked, and tell the user in one line. It draws with the theme's kit and follows the piece contract
   (`seek(t)` depends only on `t`). Not available in the hosted service: adding a piece to a built-in theme or writing
   its `catalog.json` entry. Make the user's own theme on top of the built-in one (`contentskills_create_theme`
   `{"slug", "extends", "title"}`), write the piece into it with `contentskills_save_piece` `{"slug", "category",

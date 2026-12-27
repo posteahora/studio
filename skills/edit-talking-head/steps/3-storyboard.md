@@ -34,6 +34,19 @@ itself; the face comes back after it. About three or four in 30 seconds, with tw
 explain, prove or sell (`video-rules`, "A full screen earns its place"). Set `times` from the transcript so each word or item
 lands as it is said, and hide the captions for those seconds. Prices, results and client's words only as the user gave them.
 
+**Overlays: take, change or make.** An overlay shows a thing or an action (a price tag, a contract, a map); words alone are
+a text effect. For every moment that needs one, in this order, without asking the user:
+1. **Take** the piece whose thing is the one being said (`contentskills_list_library_items` with a `search` for it, then for its
+   everyday synonyms). Not one that merely looks good, and not one of the last three videos' if another fits as well.
+2. **Change** it when the thing is right and the details are not: its props first (words, figures, colours, the user's own photo or
+   logo); then a copy of its code with the one part redrawn.
+3. **Make** it when nothing shows that thing. Read `building-a-theme`; create the user's own theme on top of this one once
+   (`contentskills_create_theme`), write the piece with `contentskills_save_piece` using the theme's kit, colours and motion, and
+   set the storyboard's `theme` to it. Give it props for every word and figure and a description that names the thing, so the
+   next video finds it. Draw stills at its start, middle and end before it goes to the user.
+Tell the user in one line what you drew and why. If the service answers that it does not take your own pieces, use the nearest
+library piece with changed props, or plain talking, and say what is missing. Never put a loosely related picture there instead.
+
 **Graphics.**
 - Set every prop that holds words or figures. A piece left alone shows its sample text ("Weekly views", 12, 18) as if
   the speaker had said it, and the check refuses it. `""` leaves a label out.
@@ -45,7 +58,9 @@ lands as it is said, and hide the captions for those seconds. Prices, results an
   For an ad, set `"ads": true`: the app puts a button over the bottom, so stay above y 1248.
 - One thing at a time. If two graphics are up together, one of them is not needed.
 
-**Effects and transitions.** None by default. One is right when the words call for it (a flashback, a before and after),
+**Grade.** If the theme has grades for a whole video (`modern`: `grade_clean`, `grade_warm`, `grade_deep`), set one: `"footage": {"look": {"name": "grade_clean", "amount": 1}}`. It puts the light and the camera's colour right.
+
+**Effects and transitions.** None by default. Choose a transition by the two pictures it joins (the groups in the theme's catalog), and hide the captions from its first frame. One is right when the words call for it (a flashback, a before and after),
 in the theme's colours, and it is a move like any other. Sounds are placed by themselves.
 
 **Sections.** Name the parts (`"sections"`: `id`, `title`, `start`, `end`, `job`), covering the clip with no gaps, so

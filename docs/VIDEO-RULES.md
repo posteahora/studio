@@ -475,6 +475,15 @@ against them before the user sees anything.
 - **No rhythm of techniques.** A talking-head video never settles into "talking head, scene, talking head, scene".
   Where a moment earns a move, choose the one that fits its words: an overlay on the speaker, an effect on the footage (`anamorphic_streak`, `rolling_jello`,
   `bokeh_drift`…), a full-screen scene, a layout change (`pip`, `card`, `window`, `split`, `bottom`), a transition. Plain talking between them is not a gap. Two full-screen cutaways never come one after the other with only a talking head between them.
+- **An overlay is a thing, chosen by meaning.** It shows the object or the action the words name. Words alone are a text effect.
+  At most two or three in 30 seconds, and not the ones of the last videos when another fits. If the library has no
+  overlay for that thing, the agent changes the nearest one or draws a new one in the theme's look by itself; a loosely related
+  picture is worse than none.
+- **A transition belongs to a pair of pictures.** The plain cut is the default. A transition stands where the thought changes and is
+  chosen by what is on each side of the cut (speaker to screen, screen to screen, screen back to the speaker), never by how it
+  looks alone. Never between two pictures that are nearly the same, and never one that slices the face and stops there.
+- **One grade, few treatments.** The clip's light and colour are put right once, for the whole video. A treatment for a moment
+  (black and white, two colours, the room gone dark) has a word it starts on and a word it ends on: one or two in a video.
 - **One caption style for the whole video.** Pick it once (`captions`); change it only for a reason the viewer sees
   (a full-screen scene that has its own text gets `hide`). On bright footage (a white top) use a style with its own box or outline, or one that turns its letters to ink there by itself (`"inkOnLight": true`, e.g. Blue chip).
 - **Elements never touch.** Two elements either overlap on purpose, clearly (a card laid over a card, a phone over a
