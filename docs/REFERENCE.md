@@ -256,18 +256,18 @@ giving `cut` a `words.json` of your own; it always transcribes the take. Correct
 }
 ```
 
-**Colours (`"palette"`).** A theme that lists colour sets (`palettes` in its `theme.json`; today `modern` and `posteahora-launch`) is drawn in the one
+**Colours (`"palette"`).** A theme that lists colour sets (`palettes` in its `theme.json`; today `modern`, `nordic` and `posteahora-launch`) is drawn in the one
 the storyboard names: `"palette": "blue-lemon"`, or four colours of the user's own, each as `#RRGGBB`:
 `"palette": {"name": "My brand", "main": "#824CFF", "dark": "#110D1C", "light": "#F6F2FF", "second": "#F6F2FF"}`. `main` is for titles
 and big blocks, `dark` and `light` for backgrounds and the text on each other, `second` for names and small details. Left out, the
-theme's first set is worn (`modern`: black and white; `posteahora-launch`: violet and lime). The pieces, the live preview, the stills and the theme's transitions all follow it;
+theme's first set is worn (`modern`: black and white; `nordic`: snow and graphite; `posteahora-launch`: violet and lime). The pieces, the live preview, the stills and the theme's transitions all follow it;
 so do the theme's own caption styles, while the shared ones keep their own colours. The user picks these on the video's own screen ("Colours of this video"), so
 do not change `palette` unless they ask: a storyboard saved without it keeps the colours they chose. On any other theme `palette` is a problem the check names.
 
 **The look inside a theme (`"variant"`).** A theme may draw every block in more than one way (`variants` in its `theme.json`, each
-with what it is for; today `posteahora-launch`: `talk`, `bolt`, `ui`, `cutout`). `"variant": "bolt"` in the storyboard puts the
-whole video in that look; left out, the first one is worn. A piece needs nothing else: the same id and props are drawn in the look of
-the video. Caption styles made for one look carry its id in the catalog (`variant`), and the check refuses those of another. One look
+with what it is for; today `posteahora-launch`: `talk`, `bolt`, `ui`, `cutout`; `nordic`: `line`, `window`). `"variant": "bolt"` in the storyboard puts the
+whole video in that look; left out, the first one is worn. A piece of `posteahora-launch` needs nothing else: the same id and props are drawn in the look of
+the video. In `nordic` a piece belongs to one look (`variant` in its catalog entry; without one it goes with both), and the check refuses the others. Caption styles made for one look carry its id in the catalog (`variant`), and the check refuses those of another. One look
 for a whole video, chosen by its topic and tone; do not change it after the user approved the storyboard unless they ask.
 
 An effect entry may carry `"props": {…}`, options for effects that take them (others ignore it),
@@ -552,6 +552,8 @@ the speaker (`slant_window`), speaker to speaker (`plate_sweep`, `slant_flash`).
 `plate_open` the marked plate; put `plate_open` only where the plate has already landed.
 In `posteahora-launch` there is one for each pair in each of its looks: `talk` has `bubble_open`, `next_reply`, `bubble_fold` and
 `bubble_breath`, and so on. One made for another look than the video's `variant` is refused, with the one to use instead.
+In `nordic` twelve belong to the look `line` (a hairline opens, wipes or parts the pictures, below the chin) and twelve to `window` (the
+picture becomes a window, moves on or turns); each is for two different pictures. `open_on_line` finds the chin itself.
 
 They are GLSL shaders run on the GPU by the pipeline's shader engine (moderngl, offscreen):
 pixel transitions are one fragment shader; 3D mesh transitions cut the frame into tiles that a vertex
@@ -795,7 +797,12 @@ What each theme contains (overlays live in `panels/` in neon-coast, `scenes/` in
   `mono_cut`, `two_inks`, `back_plate`, `soft_room`: `"where": "all"`, `"amount": 1`), in the colours of the video.
 - **Filters of `posteahora-launch`**: three grades (`grade_clean`, `grade_warm`, `grade_evening`), `old_days` for "how it was before", and one
   moment for each look (`variant`): `inside_bubble` (talk), `bolt_storm` (bolt), `room_off` (ui), `magazine_cut` (cutout). Same way to use them. What the
-  two themes share is in `library/_shared/grading.py`.
+  themes share is in `library/_shared/grading.py`.
+- **Filters of `nordic`**: four for a whole video (`grade_clean`, `quiet_room`, `linen`, `north_morning`; the face keeps its natural light in each), two for
+  one phrase (`black_white`, `bright_room`), two moments for each look, and eight of frosted glass (`glass_all`, `glass_right`, `glass_left`, `glass_down`, `glass_above`, `glass_below`,
+  `glass_behind`, `ribbed_below`): they make room and add nothing themselves. Put an overlay on the glass, or use a `moments/glass-…` scene, which has both.
+- **What a piece of `nordic` needs**: `images` in its catalog entry is the least number of the user's own pictures it shows (props `images`, by their
+  address, `/projects/<name>/img/…`); with fewer, the check refuses it instead of showing samples.
 - **Lighting** (group "Lighting" in most themes' filters): 9 relighting setups for footage of a person,
   spotlight, flashlight, silhouette, projector, neon, golden_hour, under_light, low_key and rim (`light_<name>`). Each frame finds the face (YuNet) and
   cuts out the person (PP-HumanSeg), so the light lands on them. Use like any effect:

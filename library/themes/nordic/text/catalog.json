@@ -1,0 +1,247 @@
+{
+  "id": "text",
+  "title": "Text scenes",
+  "summary": "Twenty-one scenes made of thin words and one hairline, or of words and a window; three more, with the video itself as the window, are among the scenes with your video.",
+  "usage": "Over the speaker: {\"piece\": \"text/headline\", \"start\": 0, \"end\": 3.4, \"props\": {\"lines\": [\"Menos cosas,\", \"más espacio\"], \"times\": [0.5, 1.2]}}. Filling the frame: {\"piece\": \"text/number\", \"start\": 6, \"end\": 9.6, \"cutaway\": true, \"props\": {...}}. Give a piece 3 to 4.5 seconds, and hide the captions for those seconds when it brings words of its own (captionTrack \"hide\"). times: when each thing is said, in seconds into the piece. Write every prop, in the language of the video: the words in the defaults are samples. \"variant\" says which look of the theme a piece is drawn for; no mark means both. images: the user's own pictures, and the check says how many. When none fits, take the nearest and change it, or draw one with library/themes/nordic/draw.js.",
+  "groups": [
+    "Over the speaker",
+    "Full screens"
+  ],
+  "items": [
+    {
+      "id": "headline",
+      "name": "The opening line",
+      "group": "Over the speaker",
+      "piece": "text/headline",
+      "variant": "line",
+      "description": "The opening line: words rise from the two sides of a hairline, one by one, and leave the same way. Props: lines (two, one to three words each). times: when each line is said.",
+      "seconds": 3.6,
+      "tall": true
+    },
+    {
+      "id": "number",
+      "name": "A giant figure",
+      "group": "Full screens",
+      "piece": "text/number",
+      "variant": "line",
+      "description": "One giant figure hangs from the line and counts up; a tick for each of them runs under it (up to twenty). Props: value (a whole number of one to three digits), say (what it is, three to six words). times: when the number is said.",
+      "seconds": 3.6,
+      "tall": true,
+      "cutaway": true
+    },
+    {
+      "id": "question",
+      "name": "Question and answer",
+      "group": "Over the speaker",
+      "piece": "text/question",
+      "variant": "line",
+      "description": "A question and its answer. The line is a slot: the question comes down to it and falls through, the answer comes out underneath. Props: ask, answer (two to four short words each). times: when each is said.",
+      "seconds": 3.6,
+      "tall": true
+    },
+    {
+      "id": "list",
+      "name": "Three things",
+      "group": "Full screens",
+      "piece": "text/list",
+      "variant": "line",
+      "description": "Three short things, one under another between two lines: the lower line gives way to each, and what has been said goes quiet. Props: title, items (two or three, one or two words). times: when each is said.",
+      "seconds": 3.6,
+      "tall": true,
+      "cutaway": true
+    },
+    {
+      "id": "steps",
+      "name": "Three steps",
+      "group": "Full screens",
+      "piece": "text/steps",
+      "variant": "line",
+      "description": "Three steps on one line, which travels on from each to the next. Props: steps (two or three, one word each), notes (a few words for each). times: when each step is said.",
+      "seconds": 3.6,
+      "tall": true,
+      "cutaway": true
+    },
+    {
+      "id": "quote",
+      "name": "A client's words",
+      "group": "Full screens",
+      "piece": "text/quote",
+      "variant": "line",
+      "description": "A client's words, row by row, beside an upright line that grows as they are read. Props: rows (two to four, up to 18 letters each), by (who said it). times: when each row is said.",
+      "seconds": 3.6,
+      "tall": true,
+      "cutaway": true
+    },
+    {
+      "id": "myth",
+      "name": "Myth and truth",
+      "group": "Full screens",
+      "piece": "text/myth",
+      "variant": "line",
+      "description": "The line strikes an old thought out, goes down and carries the new one. For a myth and the truth, a mistake and what to do instead. Props: wrong, right (two or three words each). times: when each is said.",
+      "seconds": 3.6,
+      "tall": true,
+      "cutaway": true
+    },
+    {
+      "id": "make-room",
+      "name": "A word makes room",
+      "group": "Over the speaker",
+      "piece": "text/make-room",
+      "variant": "line",
+      "description": "One word makes room for itself: its letters move apart until it is as wide as the line under it. For space, calm, time, slowly. Props: say (one or two small words), word (one, 4 to 9 letters). times: when the word is said.",
+      "seconds": 3.6,
+      "tall": true
+    },
+    {
+      "id": "price-roll",
+      "name": "The price rolls in",
+      "group": "Over the speaker",
+      "piece": "text/price-roll",
+      "variant": "line",
+      "description": "A price whose digits roll into place on the line. Props: say (what costs that), value (up to four digits), unit (€, $, \"/month\"). times: when the price is said.",
+      "seconds": 3.6,
+      "tall": true
+    },
+    {
+      "id": "swap-word",
+      "name": "Three endings",
+      "group": "Over the speaker",
+      "piece": "text/swap-word",
+      "variant": "line",
+      "description": "One phrase, three endings: the small words stand on the line, the large ones under it take each other's place. For \"you can start with a wall, a lamp, a colour\". Props: say, words (two or three, short). times: when each word is said.",
+      "seconds": 3.6,
+      "tall": true
+    },
+    {
+      "id": "comment",
+      "name": "The ask: comment a word",
+      "group": "Over the speaker",
+      "piece": "text/comment",
+      "variant": "line",
+      "description": "The ask: comment one word. It is typed under the line, with a caret that goes on blinking. Props: say, word (one), get (what they receive, two to four words). times: when the word is said, when what they get is said.",
+      "seconds": 3.6,
+      "tall": true
+    },
+    {
+      "id": "before-after",
+      "name": "Before and after, one frame",
+      "group": "Full screens",
+      "piece": "text/before-after",
+      "variant": "line",
+      "images": 2,
+      "description": "Before and after in one frame: the line goes up the picture and what comes under it is the same place now. Props: images (two of the user's own: before, after, taken from the same spot), before, after (a word each). times: when \"after\" is said.",
+      "seconds": 3.6,
+      "tall": true,
+      "cutaway": true
+    },
+    {
+      "id": "date",
+      "name": "The date",
+      "group": "Full screens",
+      "piece": "text/date",
+      "variant": "window",
+      "images": 1,
+      "description": "A date: the days turn over like the leaves of a calendar and stop on the edge of a window. Props: day (1 to 31), month, note (the hour, the place), images (one of the user's own). times: when the day is said, when the month is said.",
+      "seconds": 3.6,
+      "tall": true,
+      "cutaway": true
+    },
+    {
+      "id": "number-window",
+      "name": "Through the number",
+      "group": "Full screens",
+      "piece": "text/number-window",
+      "variant": "window",
+      "images": 1,
+      "description": "A number turns from thin to heavy, a picture shows through its digits, and the frame goes in through it. It ends on the picture. Props: value (one or two digits), say (what it is), big and note (the words on the picture), images (one of the user's own). times: when the number is said, when `big` is said.",
+      "seconds": 3.6,
+      "tall": true,
+      "cutaway": true
+    },
+    {
+      "id": "photo-steps",
+      "name": "Three steps, pictures",
+      "group": "Full screens",
+      "piece": "text/photo-steps",
+      "variant": "window",
+      "images": 3,
+      "description": "Three steps in one window: pictures, numbers and names turn over together. Props: steps (two or three, one word), notes (a few words for each), images (one of the user's own for each step). times: when each step is said.",
+      "seconds": 3.6,
+      "tall": true,
+      "cutaway": true
+    },
+    {
+      "id": "picture-word",
+      "name": "A picture for a word",
+      "group": "Full screens",
+      "piece": "text/picture-word",
+      "variant": "window",
+      "images": 1,
+      "description": "A picture stands in the phrase like a word, then opens to the whole frame. It ends on the picture. Props: first (one short word), next (one), last (one to three words), images (one of the user's own). times: when each is said.",
+      "seconds": 3.6,
+      "tall": true,
+      "cutaway": true
+    },
+    {
+      "id": "running-word",
+      "name": "The running word",
+      "group": "Full screens",
+      "piece": "text/running-word",
+      "variant": "window",
+      "images": 1,
+      "description": "One word larger than the frame runs through it and turns white in the window it crosses. For a mood, a name, a chapter. Props: word (one, 5 to 12 letters), images (one of the user's own). times: when the word is said.",
+      "seconds": 3.6,
+      "tall": true,
+      "cutaway": true
+    },
+    {
+      "id": "spoken-quote",
+      "name": "Said aloud",
+      "group": "Full screens",
+      "piece": "text/spoken-quote",
+      "variant": "window",
+      "images": 1,
+      "description": "A client's words fill with ink as they are said, their picture beside their name. Props: rows (two to four, up to 14 letters each), name, who, images (their photo). times: when the first word is said.",
+      "seconds": 3.6,
+      "tall": true,
+      "cutaway": true
+    },
+    {
+      "id": "two-photos",
+      "name": "Before and after, two pictures",
+      "group": "Full screens",
+      "piece": "text/two-photos",
+      "variant": "window",
+      "images": 2,
+      "description": "Before and after as two pictures: the first gives way, small and in its corner, and the second opens large beside it. Props: images (two of the user's own: before, after), before, after (a word each). times: when \"after\" is said.",
+      "seconds": 3.6,
+      "tall": true,
+      "cutaway": true
+    },
+    {
+      "id": "window-list",
+      "name": "Down the list",
+      "group": "Full screens",
+      "piece": "text/window-list",
+      "variant": "window",
+      "images": 1,
+      "description": "Three things in a column; a window with a picture goes down it and turns the one that is being said white. Props: title, items (two or three, one or two words), images (one of the user's own). times: when each is said.",
+      "seconds": 3.6,
+      "tall": true,
+      "cutaway": true
+    },
+    {
+      "id": "window-word",
+      "name": "What it really is",
+      "group": "Full screens",
+      "piece": "text/window-word",
+      "variant": "window",
+      "images": 1,
+      "description": "The same beginning, another end: a window slides over the phrase and in it the phrase says what is meant. For \"you don't sell X, you sell Y\". Props: first (one or two words), was, now (one or two words each), images (one). times: when `was` and `now` are said.",
+      "seconds": 3.6,
+      "tall": true,
+      "cutaway": true
+    }
+  ]
+}

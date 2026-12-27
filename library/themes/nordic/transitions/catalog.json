@@ -1,0 +1,258 @@
+{
+  "id": "transitions",
+  "title": "Transitions",
+  "summary": "Twenty-four transitions of the theme's own: in twelve a hairline does it, in twelve a window. Each is made for one pair of pictures (the speaker, a screen of words or figures, a picture).",
+  "usage": "A plain cut is the default; a transition stands where the thought changes, two or three in 30 seconds. Choose by what is on each side of the cut (the groups) and by the look the video wears (\"variant\"): one made for the other look is refused. In a footage storyboard, at the cut where a full-screen cutaway starts or ends, or at a jump cut: \"transitions\": [{\"name\": \"open_on_line\", \"at\": 7.8, \"seconds\": 0.85}]. On a shot (the transition INTO it from the shot before): {\"transition\": {\"name\": \"rail\", \"seconds\": 0.8}}. Keep each at the length it names: they are calm, and shorter ones jerk. Shaders: transitions/theme_transitions.py.",
+  "groups": [
+    "Speaker to picture",
+    "Speaker to screen",
+    "Screen to screen",
+    "Screen to picture",
+    "Screen to speaker",
+    "Picture to screen",
+    "Picture to picture",
+    "Picture to speaker"
+  ],
+  "items": [
+    {
+      "id": "open_on_line",
+      "name": "Open on the line",
+      "group": "Speaker to picture",
+      "variant": "line",
+      "src": "clips/open_on_line.mp4",
+      "portrait": true,
+      "seconds": 0.85,
+      "description": "A line is drawn under the chin and the picture opens along it, the head leaving whole, upwards. It finds the chin by itself; \"params\": {\"cut\": 0.69} sets it by hand (0 top, 1 bottom). For \"come in\", \"let me show you\"."
+    },
+    {
+      "id": "rail",
+      "name": "Rail",
+      "group": "Screen to screen",
+      "variant": "line",
+      "src": "clips/rail.mp4",
+      "portrait": true,
+      "seconds": 0.8,
+      "description": "What is above the line runs left, what is below runs right, and the next screen comes in the other way round. Between two points of one thought."
+    },
+    {
+      "id": "clock_hand",
+      "name": "Clock hand",
+      "group": "Picture to picture",
+      "variant": "line",
+      "src": "clips/clock_hand.mp4",
+      "portrait": true,
+      "seconds": 0.9,
+      "description": "A line turns half a circle like a hand and leaves the next picture behind it. For time that passed, before and after."
+    },
+    {
+      "id": "blinds",
+      "name": "Blinds",
+      "group": "Picture to screen",
+      "variant": "line",
+      "src": "clips/blinds.mp4",
+      "portrait": true,
+      "seconds": 0.85,
+      "description": "Eight lines, and the next screen rises over each. For a calm change of subject."
+    },
+    {
+      "id": "shared_line",
+      "name": "Shared line",
+      "group": "Speaker to screen",
+      "variant": "line",
+      "src": "clips/shared_line.mp4",
+      "portrait": true,
+      "seconds": 0.95,
+      "description": "The line under the words stays while the shot turns into a sheet round it, and is the first line of the next screen. The quietest way from talking to a full screen."
+    },
+    {
+      "id": "line_to_frame",
+      "name": "A line becomes a frame",
+      "group": "Picture to speaker",
+      "variant": "line",
+      "src": "clips/line_to_frame.mp4",
+      "portrait": true,
+      "seconds": 0.9,
+      "description": "A line opens into a frame, the speaker is in it, and the frame goes out to the edges. Back to the person."
+    },
+    {
+      "id": "next_floor",
+      "name": "Next floor",
+      "group": "Speaker to picture",
+      "variant": "line",
+      "src": "clips/next_floor.mp4",
+      "portrait": true,
+      "seconds": 0.8,
+      "description": "The next picture comes up from below with a line between them, both moving. For \"next\", \"and another one\"."
+    },
+    {
+      "id": "flip_sheet",
+      "name": "Leaf of a calendar",
+      "group": "Picture to picture",
+      "variant": "line",
+      "src": "clips/flip_sheet.mp4",
+      "portrait": true,
+      "seconds": 0.85,
+      "description": "The upper half turns over the line in the middle. For days, versions, one after another."
+    },
+    {
+      "id": "slant",
+      "name": "Slanting line",
+      "group": "Picture to speaker",
+      "variant": "line",
+      "src": "clips/slant.mp4",
+      "portrait": true,
+      "seconds": 0.85,
+      "description": "A slanting line crosses the frame. A livelier way back to the person."
+    },
+    {
+      "id": "underline_open",
+      "name": "Underlined and opened",
+      "group": "Screen to picture",
+      "variant": "line",
+      "src": "clips/underline_open.mp4",
+      "portrait": true,
+      "seconds": 0.95,
+      "description": "The last words are underlined and the line opens into the picture they speak of. \"params\": {\"line_at\": 0.8} is the height of those words (0 top, 1 bottom)."
+    },
+    {
+      "id": "cross",
+      "name": "Cross",
+      "group": "Picture to screen",
+      "variant": "line",
+      "src": "clips/cross.mp4",
+      "portrait": true,
+      "seconds": 0.9,
+      "description": "Two lines cross and the picture parts into its quarters. For a choice, a plan, \"let us sort it out\". Not with a face before it."
+    },
+    {
+      "id": "pull",
+      "name": "Pulled into threads",
+      "group": "Picture to picture",
+      "variant": "line",
+      "src": "clips/pull.mp4",
+      "portrait": true,
+      "seconds": 0.9,
+      "description": "A line goes up and pulls the picture into threads, the next one comes after it. For materials, light, a change of place."
+    },
+    {
+      "id": "next_window",
+      "name": "The window beside it",
+      "group": "Speaker to picture",
+      "variant": "window",
+      "src": "clips/next_window.mp4",
+      "portrait": true,
+      "seconds": 1.0,
+      "description": "The shot steps back to a window, the one beside it slides in and comes up to us. For \"and here it is\", work beside its author."
+    },
+    {
+      "id": "window_grows",
+      "name": "The window grows",
+      "group": "Picture to speaker",
+      "variant": "window",
+      "src": "clips/window_grows.mp4",
+      "portrait": true,
+      "seconds": 0.8,
+      "description": "A window opens in the lower right and grows over the frame, the speaker in it."
+    },
+    {
+      "id": "white_margin",
+      "name": "White margin",
+      "group": "Picture to picture",
+      "variant": "window",
+      "src": "clips/white_margin.mp4",
+      "portrait": true,
+      "seconds": 0.8,
+      "description": "Two pictures pass with a white margin between them, as in a book. The everyday one between pictures."
+    },
+    {
+      "id": "unfold",
+      "name": "Unfold",
+      "group": "Screen to speaker",
+      "variant": "window",
+      "src": "clips/unfold.mp4",
+      "portrait": true,
+      "seconds": 0.85,
+      "description": "The page's own window opens and unfolds to the whole frame. From a screen on paper back to the person."
+    },
+    {
+      "id": "shutters",
+      "name": "Shutters",
+      "group": "Picture to picture",
+      "variant": "window",
+      "src": "clips/shutters.mp4",
+      "portrait": true,
+      "seconds": 0.9,
+      "description": "Four shutters of different widths close from above and from below by turns. For interiors, a before and an after."
+    },
+    {
+      "id": "leaf_in_window",
+      "name": "A leaf in the window",
+      "group": "Picture to picture",
+      "variant": "window",
+      "src": "clips/leaf_in_window.mp4",
+      "portrait": true,
+      "seconds": 1.05,
+      "description": "The picture steps back into a window, a leaf is turned in it, the next one comes up. For a collection, a portfolio."
+    },
+    {
+      "id": "window_wall",
+      "name": "Wall of windows",
+      "group": "Picture to picture",
+      "variant": "window",
+      "src": "clips/window_wall.mp4",
+      "portrait": true,
+      "seconds": 1.15,
+      "description": "We step back, see a whole wall of windows, and go along it to another. For \"among everything we did\". Once in a video."
+    },
+    {
+      "id": "fly_in",
+      "name": "Into the window",
+      "group": "Picture to speaker",
+      "variant": "window",
+      "src": "clips/fly_in.mp4",
+      "portrait": true,
+      "seconds": 0.95,
+      "description": "A window opens in the middle and we fly into it."
+    },
+    {
+      "id": "through_letter",
+      "name": "Through a letter",
+      "group": "Screen to picture",
+      "variant": "window",
+      "src": "clips/through_letter.mp4",
+      "portrait": true,
+      "seconds": 1.05,
+      "description": "We go through the round of an \"o\" or a \"0\" of the screen into the picture. \"params\": {\"eye\": [0.62, 0.6]} is where that round is, shares of the frame from the top left: set it on a letter that is there."
+    },
+    {
+      "id": "lift_sheet",
+      "name": "Lifted off",
+      "group": "Speaker to picture",
+      "variant": "window",
+      "src": "clips/lift_sheet.mp4",
+      "portrait": true,
+      "seconds": 0.95,
+      "description": "The shot turns out to be a sheet lying on the next picture and is lifted off. For a reveal."
+    },
+    {
+      "id": "by_halves",
+      "name": "By halves",
+      "group": "Picture to screen",
+      "variant": "window",
+      "src": "clips/by_halves.mp4",
+      "portrait": true,
+      "seconds": 1.1,
+      "description": "The next screen takes the lower half first, waits a moment, then the rest. For a pause before the point."
+    },
+    {
+      "id": "nested_windows",
+      "name": "Window in a window",
+      "group": "Picture to picture",
+      "variant": "window",
+      "src": "clips/nested_windows.mp4",
+      "portrait": true,
+      "seconds": 0.95,
+      "description": "Four windows open one inside another, each a little nearer. For going into detail."
+    }
+  ]
+}

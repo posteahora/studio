@@ -1,0 +1,162 @@
+{
+  "id": "effects",
+  "title": "Filters",
+  "summary": "Eighteen filters: four grades for a whole video, two treatments for one phrase, a moment for each look, and eight kinds of frosted glass. The face keeps its live, natural light in all of the grades. A filter adds no things of its own.",
+  "usage": "Every video takes one grade as its look: \"footage\": {\"look\": {\"name\": \"grade_clean\", \"amount\": 1}}. A moment has a reason in the words, one or two in a video, never two at once: {\"name\": \"glass_right\", \"at\": 2.4, \"seconds\": 3, \"where\": \"all\", \"amount\": 1}. They come, hold and go within their seconds: give them 2 to 4. Things on the glass are overlays laid over the same seconds, or take a scene that brings glass and things together (moments/glass-offer and the like). Those marked with a look (\"variant\") go only with it.",
+  "groups": [
+    "Whole video",
+    "One phrase",
+    "A moment",
+    "Frosted glass"
+  ],
+  "items": [
+    {
+      "id": "grade_clean",
+      "name": "Daylight",
+      "group": "Whole video",
+      "src": "clips/grade_clean.mp4",
+      "portrait": true,
+      "description": "The one to start with, for any video: brings the face up to a good level and takes out the camera's cast, leaves skin alone."
+    },
+    {
+      "id": "quiet_room",
+      "name": "Quiet room",
+      "group": "Whole video",
+      "src": "clips/quiet_room.mp4",
+      "portrait": true,
+      "description": "The room steps back almost to grey, the clothes a little; the face keeps its light and colour. For a busy or colourful background."
+    },
+    {
+      "id": "linen",
+      "name": "Warm linen",
+      "group": "Whole video",
+      "src": "clips/linen.mp4",
+      "portrait": true,
+      "description": "Warm cloth and low sun in the room, only a breath of it on the person: home, food, stories."
+    },
+    {
+      "id": "north_morning",
+      "name": "Northern morning",
+      "group": "Whole video",
+      "src": "clips/north_morning.mp4",
+      "portrait": true,
+      "description": "Cool morning light in the room, warm skin: care, design, technology."
+    },
+    {
+      "id": "black_white",
+      "name": "Black and white",
+      "group": "One phrase",
+      "src": "clips/black_white.mp4",
+      "portrait": true,
+      "description": "The whole picture goes to a soft black and white and comes back. For a memory, a quote, a pause."
+    },
+    {
+      "id": "bright_room",
+      "name": "Bright room",
+      "group": "One phrase",
+      "src": "clips/bright_room.mp4",
+      "portrait": true,
+      "description": "The room fills with light until it is almost a white wall. For the main thought, a clean start."
+    },
+    {
+      "id": "colour_after_line",
+      "name": "Colour after the line",
+      "group": "A moment",
+      "variant": "line",
+      "src": "clips/colour_after_line.mp4",
+      "portrait": true,
+      "description": "A hairline crosses a black and white picture and the colour comes after it. For \"and then\", before and after. Starts in black and white: put it at a cut."
+    },
+    {
+      "id": "dusk_below_line",
+      "name": "Dusk under the line",
+      "group": "A moment",
+      "variant": "line",
+      "src": "clips/dusk_below_line.mp4",
+      "portrait": true,
+      "description": "Under a line below the chin it is dusk, a quiet place for words on the chest. It finds the chin by itself."
+    },
+    {
+      "id": "colour_in_window",
+      "name": "Colour in the window",
+      "group": "A moment",
+      "variant": "window",
+      "src": "clips/colour_in_window.mp4",
+      "portrait": true,
+      "description": "Colour stays only in a window round the speaker, the rest is a pale print. For \"look at this\", \"only here\"."
+    },
+    {
+      "id": "frosted_round",
+      "name": "Frosted round a window",
+      "group": "A moment",
+      "variant": "window",
+      "src": "clips/frosted_round.mp4",
+      "portrait": true,
+      "description": "Frosted glass round a clear window with the speaker in it. For an aside, a name, a confidence."
+    },
+    {
+      "id": "glass_all",
+      "name": "Glass over everything",
+      "group": "Frosted glass",
+      "src": "clips/glass_all.mp4",
+      "portrait": true,
+      "description": "The whole frame goes behind frosted glass and comes back. For large words or one thing in front of it."
+    },
+    {
+      "id": "glass_down",
+      "name": "Glass comes down",
+      "group": "Frosted glass",
+      "src": "clips/glass_down.mp4",
+      "portrait": true,
+      "description": "The glass comes down over the whole frame."
+    },
+    {
+      "id": "glass_right",
+      "name": "Glass on the right",
+      "group": "Frosted glass",
+      "src": "clips/glass_right.mp4",
+      "portrait": true,
+      "description": "The glass slides in to the middle and the person makes room, head and all. For a list, a picture, a price beside them."
+    },
+    {
+      "id": "glass_left",
+      "name": "Glass on the left",
+      "group": "Frosted glass",
+      "src": "clips/glass_left.mp4",
+      "portrait": true,
+      "description": "The same from the left."
+    },
+    {
+      "id": "glass_below",
+      "name": "Glass below",
+      "group": "Frosted glass",
+      "src": "clips/glass_below.mp4",
+      "portrait": true,
+      "description": "The glass rises to the chest, the head stays clear. For an offer, a caption, a row of pictures."
+    },
+    {
+      "id": "glass_above",
+      "name": "Glass above",
+      "group": "Frosted glass",
+      "src": "clips/glass_above.mp4",
+      "portrait": true,
+      "description": "The glass covers the upper part and the person goes down under it. For a large figure or a title above the head."
+    },
+    {
+      "id": "glass_behind",
+      "name": "Glass behind the person",
+      "group": "Frosted glass",
+      "src": "clips/glass_behind.mp4",
+      "portrait": true,
+      "description": "Everything behind the person goes behind the glass, the person stands clear in front."
+    },
+    {
+      "id": "ribbed_below",
+      "name": "Ribbed glass below",
+      "group": "Frosted glass",
+      "src": "clips/ribbed_below.mp4",
+      "portrait": true,
+      "description": "A ribbed pane rises to the chest: a bathroom door, an old office. A rarer kind of glass below."
+    }
+  ]
+}

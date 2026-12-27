@@ -1,0 +1,139 @@
+{
+  "id": "captions",
+  "title": "Captions",
+  "summary": "Twelve caption styles in thin letters, six for each of the theme's looks: words led by one hairline, and words on paper, frosted glass or solid ink. Two rows at most, set close together.",
+  "usage": "In a storyboard: {\"variant\": \"line\", \"captions\": \"line-grows\"}. A style belongs to one look (\"variant\"): keep to those of the look the video wears. One style for the body of the video and at most one other for a single strong line, on the \"captionTrack\". The styles marked \"shade\" are white letters straight on the picture: on a bright or very busy one take a style with paper, glass or ink of its own (\"backed\"). \"emphasis\" marks the main word of above-below. Styles: library/themes/nordic/captions/styles.js.",
+  "groups": [
+    "Line",
+    "Window"
+  ],
+  "items": [
+    {
+      "id": "line-grows",
+      "name": "The line grows",
+      "group": "Line",
+      "piece": "captions/line-grows",
+      "font": "Albert Sans",
+      "description": "A hairline stands close under the row and grows with the voice; with the second row it sinks under it.",
+      "shade": true,
+      "backed": true,
+      "variant": "line"
+    },
+    {
+      "id": "above-below",
+      "name": "Above and below",
+      "group": "Line",
+      "piece": "captions/above-below",
+      "font": "Albert Sans",
+      "description": "The phrase stands small on the line and its main word comes out from under it, large. For the one word that matters.",
+      "shade": true,
+      "backed": true,
+      "variant": "line"
+    },
+    {
+      "id": "ahead",
+      "name": "Ahead of the voice",
+      "group": "Line",
+      "piece": "captions/ahead",
+      "font": "Albert Sans",
+      "description": "The whole phrase is there at once, quiet; each word lights up as it is said. Easy to read ahead: for lists and explanations.",
+      "shade": true,
+      "backed": true,
+      "variant": "line"
+    },
+    {
+      "id": "side-rule",
+      "name": "Rule on the left",
+      "group": "Line",
+      "piece": "captions/side-rule",
+      "font": "Albert Sans",
+      "description": "An upright hairline exactly as high as the rows beside it: first one, then two. For a quote or a calm statement.",
+      "shade": true,
+      "backed": true,
+      "variant": "line"
+    },
+    {
+      "id": "weight",
+      "name": "Weight",
+      "group": "Line",
+      "piece": "captions/weight",
+      "font": "Albert Sans",
+      "description": "The word being said grows heavier and lets go again; nothing else moves. For a warm, close voice.",
+      "shade": true,
+      "backed": true,
+      "variant": "line"
+    },
+    {
+      "id": "one-step",
+      "name": "Two rows, one step",
+      "group": "Line",
+      "piece": "captions/one-step",
+      "font": "Albert Sans",
+      "description": "The second row is set over to the right, and every word rises into its place.",
+      "shade": true,
+      "backed": true,
+      "variant": "line"
+    },
+    {
+      "id": "paper-strip",
+      "name": "Paper strip",
+      "group": "Window",
+      "piece": "captions/paper-strip",
+      "font": "Albert Sans",
+      "description": "A strip of paper comes from the left edge of the frame and grows under each word. The look's everyday captions: any picture.",
+      "backed": true,
+      "variant": "window"
+    },
+    {
+      "id": "over-edge",
+      "name": "Over the edge",
+      "group": "Window",
+      "piece": "captions/over-edge",
+      "font": "Albert Sans",
+      "description": "The edge of a sheet travels with the voice: words are dark on the sheet and white on the picture still ahead of it.",
+      "shade": true,
+      "backed": true,
+      "variant": "window"
+    },
+    {
+      "id": "labels",
+      "name": "Labels",
+      "group": "Window",
+      "piece": "captions/labels",
+      "font": "Albert Sans",
+      "description": "Two paper labels edge to edge, the second one set over to the right. For names, places, short facts.",
+      "backed": true,
+      "variant": "window"
+    },
+    {
+      "id": "frosted",
+      "name": "Frosted window",
+      "group": "Window",
+      "piece": "captions/frosted",
+      "font": "Albert Sans",
+      "description": "The picture is frosted behind the words, in a pane exactly their size that grows with the second row.",
+      "backed": true,
+      "variant": "window"
+    },
+    {
+      "id": "dark-sheet",
+      "name": "Dark sheet",
+      "group": "Window",
+      "piece": "captions/dark-sheet",
+      "font": "Albert Sans",
+      "description": "One row on solid ink; the next one leafs over it upwards and the sheet takes its width. Reads on anything.",
+      "backed": true,
+      "variant": "window"
+    },
+    {
+      "id": "under-window",
+      "name": "Under the window",
+      "group": "Window",
+      "piece": "captions/under-window",
+      "font": "Albert Sans",
+      "description": "Dark words straight on the sheet, for the moments when the video lies on it as a window (\"layouts\"): they stand below the picture and cover nothing of it.",
+      "backed": true,
+      "variant": "window"
+    }
+  ]
+}
