@@ -142,7 +142,7 @@ describe('writing skills through MCP', () => {
 
     // A talking head is read one page at a time, and a long playbook one section at a time.
     const edit = (await call('contentskills_get_skill', { id: 'edit-talking-head' })).json();
-    expect(edit.files).toHaveLength(7);
+    expect(edit.files).toHaveLength(8);
     for (const page of edit.files) {
       expect(edit.playbook).toContain(page);
       const { text } = (await call('contentskills_get_skill_file', { id: 'edit-talking-head', path: page })).json();
@@ -218,13 +218,13 @@ describe('library through MCP', () => {
 
   it('lets an agent pick a theme, read it and find a piece to use', async () => {
     const themes = (await call('contentskills_list_themes')).json() as { slug: string; categories: Record<string, number> }[];
-    expect(themes.find((theme) => theme.slug === 'modern')?.categories.overlays).toBe(18);
+    expect(themes.find((theme) => theme.slug === 'modern')?.categories.overlays).toBe(50);
 
     const theme = (await call('contentskills_get_theme', { slug: 'modern' })).json();
-    expect(theme.categories.find((category: { id: string }) => category.id === 'overlays').usage).toContain('"piece": "overlays/big-word"');
+    expect(theme.categories.find((category: { id: string }) => category.id === 'overlays').usage).toContain('"piece": "overlays/price-tag"');
 
-    const found = (await call('contentskills_list_library_items', { slug: 'modern', category: 'overlays', search: 'big word' })).json();
-    expect(found.items[0]).toMatchObject({ use: 'overlays/big-word', name: 'Big word' });
+    const found = (await call('contentskills_list_library_items', { slug: 'modern', category: 'overlays', search: 'new price' })).json();
+    expect(found.items[0]).toMatchObject({ use: 'overlays/price-tag', name: 'The new price' });
 
     const sounds = (await call('contentskills_list_library_items', { slug: 'shared', category: 'sfx', search: 'thump' })).json();
     expect(sounds.items[0].use).toBe('thump');

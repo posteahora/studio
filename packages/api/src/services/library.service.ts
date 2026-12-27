@@ -109,7 +109,10 @@ export function makeLibraryService(deps: {
   const sharedCategory = (id: string) => shared?.categories.find((category) => category.id === id);
   const asShown = (collection: Collection): Collection => {
     if (collection.kind !== 'theme' || !shared) return collection;
-    const worn = sharedCategory('overlays');
+    // A theme whose overlays are a whole set in one look ("standsAlone" in its theme.json) is not offered the shared ones beside
+    // them, and neither is a theme built on it. A storyboard that already names one still plays.
+    const alone = [collection, ...(collection.extends ? [catalog.get(collection.extends)] : [])].some((theme) => Array.isArray(theme?.manifest.standsAlone) && theme.manifest.standsAlone.includes('overlays'));
+    const worn = alone ? undefined : sharedCategory('overlays');
     let categories = collection.categories.map((category) => {
       if (category.id !== 'overlays' || !worn) return category;
       const have = new Set(category.items.map((item) => item.ref));

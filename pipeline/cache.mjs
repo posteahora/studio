@@ -206,7 +206,7 @@ export function prune(project, keep = new Set(), maxBytes = (Number(process.env.
 export async function footageFrameKeys(project, storyboard, timeline, {scale, frames, words, edl, browser = null}) {
   const {width, height, fps} = timeline.format, baseTheme = storyboard.theme ?? DEFAULT_THEME, duration = timeline.duration;
   const look = readStyle(storyboard), head = sha(['footage', baseStamp(browser), width, height, scale, look, readPalette(storyboard)]);
-  const stats = sha(projectStats(storyboard, edl)), track = sha([storyboard.zooms ?? [], storyboard.layouts ?? [], timeline.track, timeline.format]);
+  const stats = sha(projectStats(storyboard, edl)), track = sha([storyboard.zooms ?? [], storyboard.layouts ?? [], (storyboard.overlays ?? []).filter(o => o.raise).map(o => [o.start, o.end]), timeline.track, timeline.format]);
   const overlays = timeline.overlays.map(o => {
     const theme = o.theme ?? baseTheme, info = pieceInfo(theme, o.piece), {index, life, end, ...spec} = o;
     return {start: o.start, end, offset: o.offset ?? 0, behind: o.behind === true, person: o.behind === 'person',

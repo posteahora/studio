@@ -379,7 +379,9 @@ A storyboard is where the video is won or lost. Hold every one to this:
 - **Every beat has a job**: hook, proof, demonstration, payoff, call to action. The visual must make
   the spoken point land faster than the words alone. Cut anything that is only decoration.
 - **Charts wherever a quantity or comparison is spoken or true.** Use the `d3/` pieces with real
-  data: numbers from the script, or facts about the project itself. Never invented figures.
+  data: numbers from the script, or facts about the project itself. Never invented figures. Choose by the thought: change
+  over time, a comparison, a share of a whole, or the steps to a result. One chart, one thought, one figure in the main colour;
+  a single figure said in passing goes beside the speaker, not over them.
 - **Contrast between neighbours.** Consecutive beats should differ in layout, scale, colour or
   direction of motion, and the strongest visuals belong on the strongest lines.
 - **Pace for a video without footage.** Something changes roughly every half second to a second, landing on

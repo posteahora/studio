@@ -14,6 +14,9 @@
   "three",
   "lottie"
  ],
+ "standsAlone": [
+  "overlays"
+ ],
  "pieceFonts": [
   "900 20px \"Sofia Sans Extra Condensed\"",
   "800 20px \"Sofia Sans Extra Condensed\"",

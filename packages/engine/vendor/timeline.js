@@ -433,7 +433,7 @@ export function buildFootageTimeline(storyboard, words = [], faces = null) {
   const labels = (storyboard.captionTrack ?? []).filter(c => typeof c.label === 'string' && c.label.trim()), labelAt = t => labels.find(c => t >= c.start && t < c.end)?.label.trim();
   const marked = Object.keys(levels).length || breaks.size || tones.length || labels.length ? words.map((w, i) => ({...w, ...(levels[i] ? {emph: levels[i], solo: levels[i] >= 2} : {}), ...(breaks.has(i) || (i && (toneAt(w.start) !== toneAt(words[i - 1].start) || labelAt(w.start) !== labelAt(words[i - 1].start))) ? {breakBefore: true} : {}), ...(toneAt(w.start) ? {tone: toneAt(w.start)} : {}), ...(labelAt(w.start) ? {label: labelAt(w.start)} : {})})) : words;   // a phrase never mixes tones: it would carry dark ink onto the dark backdrop
   const sounds = soundCues(storyboard, duration);
-  return {footage: true, duration, format, words: marked.filter(w => w.start < duration - .02), overlays, events, cuts, sounds, music: storyboard.music ?? null, voiceLufs: storyboard.voiceLufs, voiceEq: storyboard.voiceEq ?? null, voiceGains: storyboard.voiceGains ?? [], layouts: Boolean(storyboard.layouts), track: faces?.track ?? null, estimated: 0};
+  return {footage: true, duration, format, words: marked.filter(w => w.start < duration - .02), overlays, events, cuts, sounds, music: storyboard.music ?? null, voiceLufs: storyboard.voiceLufs, voiceEq: storyboard.voiceEq ?? null, voiceGains: storyboard.voiceGains ?? [], layouts: Boolean(storyboard.layouts) || raisedOverlays(storyboard).length > 0, track: faces?.track ?? null, estimated: 0};
 }
 
 // ---------- footage layouts: the clip as a card, in half the frame, picture-in-picture, or side by side ----------
@@ -488,12 +488,40 @@ function layoutAt(storyboard, t) {
   state.full = !state.second && Math.abs(state.x) < .01 && Math.abs(state.y) < .01 && Math.abs(state.width - 1080) < .01 && Math.abs(state.height - 1920) < .01 && Math.abs(state.rotate) < .001;
   return state;
 }
+// "raise": true on an overlay that stands on a field of colour under the face (the modern theme's objects): the picture
+// moves up as the field arrives and back down as it leaves, so the chin stays clear of the field. The top of the head
+// never leaves the frame. The field's edge and its timing are the ones library/themes/modern/objects.js draws with.
+export const FIELD = {left: 1172, right: 1032, arrive: .5, leave: .36, tail: .42};
+const raisedOverlays = storyboard => (Array.isArray(storyboard.overlays) ? storyboard.overlays : []).filter(o => o?.raise === true && o.end > o.start);
+const raises = new WeakMap();
+/** How many pixels an overlay lifts the picture: one height for its whole time, from where the head stands meanwhile. */
+function raiseOf(storyboard, overlay, track, format) {
+  let known = raises.get(overlay); if (known && known.track === track && known.storyboard === storyboard) return known.px;
+  const W = format.width, H = format.height, ks = H / 1920; let chin = 0, top = Infinity;
+  for (let i = 0; i <= 8; i++) {
+    const t = overlay.start + (overlay.end - overlay.start) * i / 8; if (track?.length && !faceSeen(track, t)) continue;
+    const head = headOf(faceAt(track, t)), face = faceAt(track, t), {panes: [p], full} = panesAt(storyboard, track, t, format, false); if (!full) continue;
+    const x = ((face.x + face.w / 2) * W * p.s + p.tx) / W, edge = (FIELD.left + (FIELD.right - FIELD.left) * x) * ks;
+    chin = Math.max(chin, head.bottom * H * p.s + p.ty - (edge - 46 * ks)); top = Math.min(top, head.top * H * p.s + p.ty);
+  }
+  const px = Math.max(0, Math.min(chin, top - 24 * ks)); known = {track, storyboard, px: Number.isFinite(px) ? px : 0}; raises.set(overlay, known); return known.px;
+}
+/** How far the picture stands raised at time t, in frame pixels. */
+export function raiseAt(storyboard, track, t, format = DEFAULT_FORMAT) {
+  let px = 0;
+  for (const o of raisedOverlays(storyboard)) {
+    if (t < o.start || t >= o.end) continue;
+    const a = Math.min(1, (t - o.start) / FIELD.arrive), b = Math.max(0, Math.min(1, (t - (o.end - FIELD.tail)) / FIELD.leave));
+    px = Math.max(px, raiseOf(storyboard, o, track, format) * (a >= 1 ? 1 : 1 - 2 ** (-10 * a)) * (1 - b ** 3));
+  }
+  return px;
+}
 /**
  * The clip's windows ("panes") at time t, with the zoom folded in. Each: {x, y, width, height, rotate, radius, shadow, border, k, raw,
  * s, tx, ty (the clip inside its window: scale and offset, window pixels), m: [a, b, c, d, e, f] (clip pixel -> frame pixel, CSS matrix order)}.
  * Shared by the draft player and the combiner so both place the picture identically.
  */
-export function panesAt(storyboard, track, t, format = DEFAULT_FORMAT) {
+export function panesAt(storyboard, track, t, format = DEFAULT_FORMAT, raised = true) {
   const state = layoutAt(storyboard, t), zoom = zoomAt(storyboard, track, t), face = faceAt(track, t), W = format.width, H = format.height;
   // The face in the footage, and where the zoom alone puts it.
   const at = {x: face.x + face.w / 2, y: face.y + face.h / 2}, shown = zoomed(zoom, at.x, at.y);
@@ -510,6 +538,8 @@ export function panesAt(storyboard, track, t, format = DEFAULT_FORMAT) {
   };
   const panes = [pane(state, {slant: state.slant, radius: state.radius, shadow: state.shadow, border: state.border, k: 1, raw: false})];
   if (state.second) panes.push(pane(state.second, {radius: state.radius, shadow: state.shadow, border: state.border, k: state.second.k, raw: state.second.raw}));
+  const up = raised && state.full ? raiseAt(storyboard, track, t, format) : 0;
+  if (up) { panes[0].ty -= up; panes[0].m[5] -= up; }
   return {panes, backdrop: state.backdrop ?? 'blur', full: state.full, zoom};
 }
 /**
@@ -519,7 +549,7 @@ export function panesAt(storyboard, track, t, format = DEFAULT_FORMAT) {
  */
 export function windowsAt(storyboard, track, t, format = DEFAULT_FORMAT) {
   const {panes, backdrop, full} = panesAt(storyboard, track, t, format), round = n => Math.round(n * 1000) / 1000;
-  if (full && panes[0].s <= 1.001) return null;
+  if (full && panes[0].s <= 1.001 && panes[0].ty > -2) return null;
   return {backdrop, full, panes: panes.map(p => ({x: round(p.x), y: round(p.y), width: round(p.width), height: round(p.height), rotate: round(p.rotate), ...(p.slant ? {slant: round(p.slant)} : {}), radius: round(p.radius),
     shadow: round(p.shadow), border: round(p.border), k: round(p.k), raw: p.raw, m: p.m.map(v => Math.round(v * 1e5) / 1e5)}))};
 }
@@ -604,6 +634,8 @@ export function checkFootageStoryboard(storyboard, library, libraryOf = () => li
     // "behind": true = under the clip's windows (layouts); "person" = over the clip but behind the person (cut out per frame when the video is made)
     // "around" = the far half behind the person, the near half in front (pieces that wrap round the speaker)
     if (o.behind !== undefined && ![true, false, 'person', 'around'].includes(o.behind)) problems.push(`${name}: "behind" is true (under the clip's windows), "person" (behind the person) or "around" (round the person: the far half behind, the near half in front), got ${JSON.stringify(o.behind)}.`);
+    // "raise": true = the picture moves up while the overlay stands, so a field of colour under the face stays off the chin
+    if (o.raise !== undefined && typeof o.raise !== 'boolean') problems.push(`${name}: "raise" is true (the picture moves up so the chin clears the overlay's field of colour) or false, got ${JSON.stringify(o.raise)}.`);
     // "exit": "slice" or {"type": "slice", "at": seconds into the overlay, "angle": degrees, "y": 0..1 down the overlay's box}
     if (o.exit !== undefined) {
       const x = o.exit === 'slice' ? {type: 'slice'} : o.exit;

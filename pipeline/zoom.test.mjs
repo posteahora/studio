@@ -55,3 +55,13 @@ test('the leaning window shows the shoulders too, and a window too low for a hea
   assert.ok(p.slant > 0 && shoulders <= p.height + 1);
   assert.ok(headCut(at({x: 0, y: 300, width: 1080, height: 420}), tr, 3) > .2);
 });
+
+test('"raise" lifts the picture until the chin clears the field, puts it back, and never lifts the head out of the frame', () => {
+  const still = (y, h) => Array.from({length: 91}, (_, i) => [i / 10, .3, y, .4, h]), low = still(.3, .33), sb = {footage: {duration: 9}, overlays: [{piece: 'overlays/price-tag', start: 1, end: 4, raise: true}]};
+  const chin = t => { const p = panesAt(sb, low, t).panes[0]; return headOf({y: .3, h: .33}).bottom * H * p.s + p.ty; };
+  assert.equal(panesAt(sb, low, .9).panes[0].ty, 0);
+  assert.ok(chin(2.5) <= 1172 - 140 * .5 - 40, `the chin is at ${chin(2.5)}`);
+  assert.ok(Math.abs(panesAt(sb, low, 3.97).panes[0].ty) < 1 && panesAt(sb, low, 4).panes[0].ty === 0);
+  const high = still(.05, .6);
+  assert.equal(panesAt(sb, high, 2.5).panes[0].ty, 0);       // the hair is at the top already
+});

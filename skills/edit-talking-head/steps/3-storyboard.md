@@ -29,34 +29,7 @@ blur to eased zooms and layout moves by itself; do not add a blur effect for it.
 **Layouts.** Move the clip to make room for something, and come back to full frame when it has been said. Keep the face
 below y 288, and the whole head with the shoulders in every window: never crop a head, use an upright window (`"to": "window"`). A plain backdrop (`"#111111"`) reads better than a blurred copy of the face.
 
-**Full screens.** One covers the speaker only where the viewer must remember a word, a number or an order, or see the thing
-itself; the face comes back after it. About three or four in 30 seconds, with two or three overlays. Choose by job: open,
-explain, prove or sell (`video-rules`, "A full screen earns its place"). Set `times` from the transcript so each word or item
-lands as it is said, and hide the captions for those seconds. Prices, results and client's words only as the user gave them.
-
-**Overlays: take, change or make.** An overlay shows a thing or an action (a price tag, a contract, a map); words alone are
-a text effect. For every moment that needs one, in this order, without asking the user:
-1. **Take** the piece whose thing is the one being said (`contentskills_list_library_items` with a `search` for it, then for its
-   everyday synonyms). Not one that merely looks good, and not one of the last three videos' if another fits as well.
-2. **Change** it when the thing is right and the details are not: its props first (words, figures, colours, the user's own photo or
-   logo); then a copy of its code with the one part redrawn.
-3. **Make** it when nothing shows that thing. Read `building-a-theme`; create the user's own theme on top of this one once
-   (`contentskills_create_theme`), write the piece with `contentskills_save_piece` using the theme's kit, colours and motion, and
-   set the storyboard's `theme` to it. Give it props for every word and figure and a description that names the thing, so the
-   next video finds it. Draw stills at its start, middle and end before it goes to the user.
-Tell the user in one line what you drew and why. If the service answers that it does not take your own pieces, use the nearest
-library piece with changed props, or plain talking, and say what is missing. Never put a loosely related picture there instead.
-
-**Graphics.**
-- Set every prop that holds words or figures. A piece left alone shows its sample text ("Weekly views", 12, 18) as if
-  the speaker had said it, and the check refuses it. `""` leaves a label out.
-- Off the face, the hair and the forehead: 56 px of clear space round the face box, with the zoom it plays under.
-- Behind the person (`"behind": "person"`) only when the word still reads with the head in front of it: a long word set
-  above the head, or a shape. A five-letter word at head height becomes its first and last letters.
-- Inside the safe zone: y 288 to 1470, x 120 to 850. That is clear on Instagram, TikTok and YouTube at once. If the user
-  says the video is for one of them, set `"platforms"` (for example `["tiktok"]`); `video-rules` has each app's numbers.
-  For an ad, set `"ads": true`: the app puts a button over the bottom, so stay above y 1248.
-- One thing at a time. If two graphics are up together, one of them is not needed.
+**Screens, overlays and other graphics.** Read `steps/3b-graphics.md` before you add any.
 
 **Grade.** If the theme has grades for a whole video (`modern`: `grade_clean`, `grade_warm`, `grade_deep`), set one: `"footage": {"look": {"name": "grade_clean", "amount": 1}}`. It puts the light and the camera's colour right.
 

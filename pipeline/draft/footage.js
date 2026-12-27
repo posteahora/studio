@@ -70,6 +70,8 @@ export async function run({project, storyboard, renderMode, embed = false, capti
     if (overlay.region && !overlay.cutaway) props.clear ??= true;      // a card floating over footage is see-through
     const piece = await loadPiece(host, overlay.piece, props, from, ...(from === themeName ? [style, storyboard.palette] : []));      // an accent theme keeps its own look
     for (const child of host.children) Object.assign(child.style, {display: 'block', width: '100%', height: '100%'});
+    // a piece that opens by itself is a screen of its own, whatever folder it is in: it takes the whole frame
+    if (overlay.cutaway && !overlay.region && piece.meta?.opens) box(host, {x: 0, y: 0, width, height});
     if (overlay.cutaway && !overlay.cell && piece.meta?.opens) outer.style.background = 'transparent';      // it opens over the clip itself, and covers it once open
     return {outer, piece};
   };

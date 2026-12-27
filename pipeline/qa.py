@@ -236,7 +236,7 @@ def check_layout(layout, issues, info):
                                    fix='the user never wants big words on the face: move the word above the head or below the chin (its "y"), inside the safe zone'))
     rs = [r for r in ranges(cover) if r[1] - r[0] >= 0.5]
     if rs: issues.append(dict(check='overlay-on-face', level=WARN, msg='a graphic covers the face at ' + fmt(rs), at=rs[0][0],
-                              fix='move it above or below the face, use "behind": true, or make it a full-screen "cutaway" if covering is intended'))
+                              fix='move it above or below the face, give an object on a dark field "raise": true, use "behind": true, or make it a full-screen "cutaway" if covering is intended'))
     seen = [f for f in frames if not f.get('cutaway')]
     if layout.get('kind') == 'footage' and seen and lost > 0.3 * len(seen):
         issues.append(dict(check='face-tracking', level=WARN, msg=f'no face track for {lost / len(seen):.0%} of the frames', fix='run npm run footage again so faces.json exists; captions could not avoid the face'))

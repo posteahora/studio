@@ -66,7 +66,7 @@ try {
 
   if (!framesDir) {      // the ffmpeg composite is a plain overlay: refuse what it cannot reproduce faithfully
     const blockers = [];
-    if ((storyboard.layouts ?? []).length) blockers.push('layouts (clip windows)');
+    if (timeline.layouts) blockers.push('layouts (clip windows)');
     if ((storyboard.zooms ?? []).length) blockers.push('zooms');
     if (timeline.events.length) blockers.push('storyboard effects');
     if (timeline.cuts.length) blockers.push('shader transitions');

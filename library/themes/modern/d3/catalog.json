@@ -1,15 +1,211 @@
 {
  "id": "d3",
  "title": "Diagrams",
- "summary": "Editorial charts on 1000x1000 cards: charcoal ground, the title as the theme's big word (heavy Pliant capitals building letter by letter through a ghost), a hairline rule, tiny tracked labels, Lilex figures, and fills made of studio-light picture tones (strips, panels, mosaics). Everything lands on the 0.2 s beat with expo-out snaps. Pass \"clear\": true to float a card over footage. Sample data is illustrative.",
- "usage": "{\"piece\": \"d3/bar-chart\", \"props\": {\"title\": \"...\", \"unit\": \"...\", \"items\": [{\"label\": \"...\", \"value\": 1}]}}. Optional: tones (kit tone names per series), note (footer, false to hide), index (top-right number). Files: library/themes/modern/d3/pieces/.",
+ "summary": "Charts cut on a slant in the video's colours: one thought each, the figure that matters in the main colour, everything else quiet. Eighteen fill the frame, six stand beside, under or behind the speaker. Lengths and shares follow the figures, from zero.",
+ "usage": "{\"piece\": \"d3/growth\", \"start\": 6, \"end\": 10.5, \"cutaway\": true, \"props\": {\"title\": \"Clients a month\", \"items\": [{\"label\": \"JAN\", \"value\": 12}, {\"label\": \"FEB\", \"value\": 118}], \"note\": \"×9.8\", \"times\": [0.6, 1.8, 2.6]}}. Only figures the speaker says or the user gives. Write a number as {\"value\": 1200} with \"prefix\", \"suffix\" and \"thousands\" (\".\" for Spanish and Portuguese), or word for word with \"show\": \"1,2 mil\". times: when each thing is said, in seconds into the piece. A full one needs four to five seconds, covers the speaker and leaves by itself; hide the captions while it is up. Short titles and labels, one to three words. The ones beside the speaker take no \"cutaway\"; those on the dark field take \"raise\": true. Drawing kit: library/themes/modern/charts.js.",
  "groups": [
-  "Charts",
+  "Over time",
+  "Compared",
   "Shares",
+  "Steps",
+  "Beside the speaker",
+  "Charts",
   "Readouts",
   "Sequences"
  ],
  "items": [
+  {
+   "id": "growth",
+   "name": "It grew",
+   "group": "Over time",
+   "piece": "d3/growth",
+   "description": "Columns rise one by one; on the last one the others step back and it goes past them in the main colour. For sales, clients or followers over time. Props: title, items (two to six {label, value, show}), note (the result on a plate), prefix, suffix, thousands. times: when each column rises, then the note.",
+   "tall": true
+  },
+  {
+   "id": "turning-point",
+   "name": "The day it changed",
+   "group": "Over time",
+   "piece": "d3/turning-point",
+   "description": "A line goes along level until the day something changed; a post marks that day and the line climbs in the main colour. For \"we changed the offer and…\". Props: title, before and after (two to eight figures each), mark (what changed), note (the result). times: the first line, the change, the result.",
+   "tall": true
+  },
+  {
+   "id": "before-after",
+   "name": "Before and now",
+   "group": "Compared",
+   "piece": "d3/before-after",
+   "description": "Two columns as wide as half the frame: how it was, and how it is, each as tall as its figure. For income, time, a price. Props: title, before and after ({label, value, show}), note (how many times), prefix, suffix, thousands. times: before, after, note.",
+   "tall": true
+  },
+  {
+   "id": "out-of-ten",
+   "name": "Seven out of ten",
+   "group": "Shares",
+   "piece": "d3/out-of-ten",
+   "description": "Ten people, and as many of them as the storyboard says turn dark one after another while the figure counts. For \"seven out of ten\". Props: count, of (5 or 10), label (beside the figure), note (what they do). times: the count starts, the note.",
+   "tall": true
+  },
+  {
+   "id": "shares",
+   "name": "Parts of a whole",
+   "group": "Shares",
+   "piece": "d3/shares",
+   "description": "A ring opens into the parts of a whole; the first part stays in the main colour with its share in the middle, the others move apart. For where clients come from, where the money goes. Props: title, items (two to five {label, value}; put the one you speak about first). The shares are worked out from the values. times: when the first part stands out.",
+   "tall": true
+  },
+  {
+   "id": "race",
+   "name": "The race",
+   "group": "Compared",
+   "piece": "d3/race",
+   "description": "Bars race, and the one that wins comes up past the others in the main colour. For formats, products, channels compared over time. Props: title, items (two to six {label, from, to}: where each starts and ends), prefix, suffix, thousands. times: when the race starts.",
+   "tall": true
+  },
+  {
+   "id": "price-layers",
+   "name": "What the price is made of",
+   "group": "Shares",
+   "piece": "d3/price-layers",
+   "description": "Slabs fall one on another, each for a part of the price, and the total lands on top. For what a job, a product or a service is made of. Props: title, items (two to five {label, value, show}, from the bottom; the last one in the main colour), total, prefix, suffix, thousands. Without prefix or suffix the parts are shown as shares. times: each slab, then the total.",
+   "tall": true
+  },
+  {
+   "id": "what-remains",
+   "name": "What remains",
+   "group": "Shares",
+   "piece": "d3/what-remains",
+   "description": "A tall column, and each cost bites its part off it until only what is left stands, in the main colour. For taxes, fees, where the money of a business goes. Props: title, start ({label, value}), items (one to four {label, value} taken off), left (the name of what remains; the figure is worked out), prefix, suffix, thousands. times: start, each cost, what is left.",
+   "tall": true
+  },
+  {
+   "id": "funnel-bars",
+   "name": "Down to the sale",
+   "group": "Steps",
+   "piece": "d3/funnel-bars",
+   "description": "Bars get shorter from step to step, down to the few who bought. For a funnel, a launch, a shop. The bars stand for the order of the steps, not for the figures. Props: title, items (three to five {label, value, show}), note (the share that got there), prefix, suffix, thousands. times: each step, then the note.",
+   "tall": true
+  },
+  {
+   "id": "dial",
+   "name": "Low or high",
+   "group": "Compared",
+   "piece": "d3/dial",
+   "description": "The hand of a dial swings to one of four zones and the word for it comes up. For risk, load, readiness. Props: title, level (0 to 1), word (what the hand says). times: the hand moves, the word.",
+   "tall": true
+  },
+  {
+   "id": "price-range",
+   "name": "From and to",
+   "group": "Compared",
+   "piece": "d3/price-range",
+   "description": "A band from the lowest price to the highest, the usual part of it in the main colour, and a marker that slides to the price in question. For clinics, repairs, services. Props: title, low, high, usual (from, to), usualLabel, price, prefix, suffix, thousands. times: the usual part, the marker.",
+   "tall": true
+  },
+  {
+   "id": "journey",
+   "name": "Year by year",
+   "group": "Over time",
+   "piece": "d3/journey",
+   "description": "The picture travels along a slanted line from year to year, one stop at a time, the last one in the main colour. For the history of a company, a career, a change. Props: title, items (two to five {when, what}). times: when each stop is reached.",
+   "tall": true
+  },
+  {
+   "id": "two-paths",
+   "name": "Two paths",
+   "group": "Over time",
+   "piece": "d3/two-paths",
+   "description": "Two lines leave the same point: one goes up evenly, the other bends away, and the gap between them fills. For investing, habits, learning. The ends follow the figures; the bend is only drawn. Props: title, a and b ({label, value, show}), prefix, suffix, thousands. times: the lines, the first figure, the second.",
+   "tall": true
+  },
+  {
+   "id": "side-by-side",
+   "name": "Us and the others",
+   "group": "Compared",
+   "piece": "d3/side-by-side",
+   "description": "Two offers point by point: a cross on one side, a tick on the other. For selling a service. Props: title, a and b (the names, b on the main colour), items (two to five points: a text, or {text, a, b} where a and b say who has it). times: when each point is said.",
+   "tall": true
+  },
+  {
+   "id": "fill-level",
+   "name": "The frame fills up",
+   "group": "Shares",
+   "piece": "d3/fill-level",
+   "description": "The whole frame fills up to the share of a goal, and the figure changes colour where the level covers it. For a goal, a collection, seats sold. Props: share (0 to 1), note (under the figure), goal (at the top line). times: when it fills.",
+   "tall": true
+  },
+  {
+   "id": "day-grid",
+   "name": "Day after day",
+   "group": "Over time",
+   "piece": "d3/day-grid",
+   "description": "A month of plates; day after day they turn to the main colour. For habits, content, training. Props: days (up to 31), done (how many of them), word (before the day's number), note. times: the count starts, the note.",
+   "tall": true
+  },
+  {
+   "id": "cycle",
+   "name": "A circle",
+   "group": "Steps",
+   "piece": "d3/cycle",
+   "description": "Arrows close into a ring, each step starting the next; the one being said is in the main colour with its number inside. For a process that feeds itself. Props: title, steps (three or four short words). times: when each step is said.",
+   "tall": true
+  },
+  {
+   "id": "matrix",
+   "name": "Four fields",
+   "group": "Compared",
+   "piece": "d3/matrix",
+   "description": "Things fall into four fields by two questions, and the field to start with fills with the main colour. For priorities, choices, advice. Props: title, left and right (the bottom scale), top and bottom (the side scale), word (in the field at the top right), items (up to twelve {x, y}, 0 to 1 from the bottom left). times: the things fall, the field fills.",
+   "tall": true
+  },
+  {
+   "id": "mini-bars",
+   "name": "Small columns",
+   "group": "Beside the speaker",
+   "piece": "d3/mini-bars",
+   "description": "Small columns on the dark field under the face, the last one far above the others, with the result beside them. For one figure while the face matters more. Props: values (two to six), note (the result), small (a few words under it). times: the columns rise, the last one, the result. On the dark field: give the entry \"raise\": true.",
+   "over": true
+  },
+  {
+   "id": "mini-line",
+   "name": "Small line",
+   "group": "Beside the speaker",
+   "piece": "d3/mini-line",
+   "description": "A line climbs along the dark field under the face while the amount counts with it. For income, savings, traffic. Props: points (three to twelve figures), value (the amount as it is written). times: when the line starts. On the dark field: give the entry \"raise\": true.",
+   "over": true
+  },
+  {
+   "id": "mini-ring",
+   "name": "Small ring",
+   "group": "Beside the speaker",
+   "piece": "d3/mini-ring",
+   "description": "A ring closes to its share on the dark field under the face, with two short lines about it. Props: share (0 to 1), top and bottom (the lines beside it). times: the ring, the words. On the dark field: give the entry \"raise\": true.",
+   "over": true
+  },
+  {
+   "id": "was-now",
+   "name": "Was and now",
+   "group": "Beside the speaker",
+   "piece": "d3/was-now",
+   "description": "Two plates on the chest: the old figure is struck out and the new one, larger, slides over it. For time, a price, a weight. Props: was and now ({label, value, show}), prefix, suffix, thousands. times: the strike, the new figure.",
+   "over": true
+  },
+  {
+   "id": "seats-left",
+   "name": "Places left",
+   "group": "Beside the speaker",
+   "piece": "d3/seats-left",
+   "description": "A bar on the chest fills as places go, and the count comes down to what is left. Only with real figures. Props: label, from (all places), left (what remains), unit. times: when the count starts.",
+   "over": true
+  },
+  {
+   "id": "columns-behind",
+   "name": "Columns behind you",
+   "group": "Beside the speaker",
+   "piece": "d3/columns-behind",
+   "description": "Three columns grow behind the speaker, the tallest rises above the head with the record on it. Once in a video. The entry takes \"behind\": \"person\"; the head has to leave room above it (the hair below y 420). Props: items (three {value, show}, the record last), prefix, suffix, thousands. times: each column.",
+   "over": true
+  },
   {
    "id": "bar-chart",
    "name": "Bar chart",

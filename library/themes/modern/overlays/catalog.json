@@ -1,9 +1,18 @@
 {
  "id": "overlays",
  "title": "Overlays",
- "summary": "See-through graphics for footage in the modern editorial look: one huge white word that builds and drops out letter by letter, words in charcoal strips, slots and tabs, minimal tracked credits and captions on thin rules, huge stats, heavy lists, frame numbers, letterbox bars and strip guides. White and charcoal only; colour comes from the footage. Defaults keep the middle of the frame (the face) clear.",
- "usage": "In a footage storyboard: {\"piece\": \"overlays/big-word\", \"start\": 1.2, \"end\": 3.4, \"props\": {\"word\": \"STYLE\", \"y\": 1520}}. Positions are 1080x1920 frame pixels; each piece leaves before its end when the player passes `life`. frame-counter, letterbox and guides can run a whole clip. White type carries a faint shadow; on a very bright background use color: ink (big-word, keyword-slam) or a charcoal piece (slot-word, strip-word). Kit: library/themes/modern/kit.js.",
+ "summary": "Things and actions that stand for what is said: a contract being signed, a price tag that turns over, a scale that tips, cards that walk round the speaker. Drawn flat in the video's colours, with one slanted cut of shade. Most stand on a dark field that rises under the face; some lie on the chest, some go round the person.",
+ "usage": "{\"piece\": \"overlays/price-tag\", \"start\": 8.2, \"end\": 11.2, \"raise\": true, \"props\": {\"from\": \"$99\", \"to\": \"$49\", \"times\": [0.9, 1.6]}}. Choose by the meaning of the sentence, not by the look: at most two or three in 30 seconds, none that the last three videos had, words from the speech and short. times: when each thing in it happens, in seconds into the piece, so it lands on the voice; the object waits for them. A piece on the dark field takes \"raise\": true: the picture moves up so the chin stays clear and the head whole. A piece round the speaker takes the \"behind\" its description names. Three seconds is a good length. Hide the captions while one is up (captionTrack \"hide\") when it says the same words. When none fits the meaning, draw one the same way: library/themes/modern/objects.js.",
  "groups": [
+  "Money",
+  "Time",
+  "Proof",
+  "Explaining",
+  "Asking",
+  "Around the speaker",
+  "Property",
+  "Health",
+  "Selling",
   "Word",
   "Data",
   "Labels",
@@ -11,6 +20,390 @@
   "Accents"
  ],
  "items": [
+  {
+   "id": "banknote",
+   "name": "Money leaves",
+   "group": "Money",
+   "piece": "overlays/banknote",
+   "description": "A banknote loses strip after strip: \"you lose money\", an overpayment, a fee. Props: text (the figure in the corners), sign (in the middle). times[0]: the first strip goes. On the dark field: give the entry \"raise\": true.",
+   "over": true
+  },
+  {
+   "id": "coins",
+   "name": "Money grows",
+   "group": "Money",
+   "piece": "overlays/coins",
+   "description": "Three stacks of coins, each filling up in turn: income that grows, savings. Props: counts (coins in each stack, up to 8). times: when each stack starts. On the dark field: give the entry \"raise\": true.",
+   "over": true
+  },
+  {
+   "id": "calendar",
+   "name": "The deadline",
+   "group": "Time",
+   "piece": "overlays/calendar",
+   "description": "Calendar leaves are cut off one after another: \"until Friday\", \"three days left\". Props: days (one to three, the last stays), month (small, optional). times: when each leaf goes. On the dark field: give the entry \"raise\": true.",
+   "over": true
+  },
+  {
+   "id": "stopwatch",
+   "name": "Time it takes",
+   "group": "Time",
+   "piece": "overlays/stopwatch",
+   "description": "A stopwatch counts off its share of the dial: \"in five minutes\", \"an hour a day\". Props: share (0 to 1, how much of the dial). times[0]: the hand starts. On the dark field: give the entry \"raise\": true.",
+   "over": true
+  },
+  {
+   "id": "contract",
+   "name": "Signed",
+   "group": "Proof",
+   "piece": "overlays/contract",
+   "description": "A contract is signed and then stamped: a deal, \"put it in writing\". Props: title, stamp. times: the signature, the stamp. On the dark field: give the entry \"raise\": true.",
+   "over": true
+  },
+  {
+   "id": "fine-print",
+   "name": "Fine print",
+   "group": "Proof",
+   "piece": "overlays/fine-print",
+   "description": "A magnifier finds the line that matters in a page: hidden fees, \"read the terms\". Props: text (the line, short). times[0]: the glass moves. On the dark field: give the entry \"raise\": true.",
+   "over": true
+  },
+  {
+   "id": "scales",
+   "name": "Which weighs more",
+   "group": "Explaining",
+   "piece": "overlays/scales",
+   "description": "A weight lands on each pan and the scale tips to the right one: price against value, two choices. Props: left, right (one word each). times: when each weight lands. On the dark field: give the entry \"raise\": true.",
+   "over": true
+  },
+  {
+   "id": "funnel",
+   "name": "Many in, few out",
+   "group": "Explaining",
+   "piece": "overlays/funnel",
+   "description": "Requests fall into a funnel and three come out: conversion, choosing. Props: from, to (figures from the speech). times[0]: they start to fall. On the dark field: give the entry \"raise\": true.",
+   "over": true
+  },
+  {
+   "id": "dominoes",
+   "name": "One thing sets off the rest",
+   "group": "Explaining",
+   "piece": "overlays/dominoes",
+   "description": "A row of dominoes falls, the last one in the main colour: a mistake with consequences, a first step that starts everything. times[0]: the first one tips. On the dark field: give the entry \"raise\": true.",
+   "over": true
+  },
+  {
+   "id": "iceberg",
+   "name": "What nobody sees",
+   "group": "Explaining",
+   "piece": "overlays/iceberg",
+   "description": "The tip stands over the edge, then the big part below opens: \"you only see the result\". Props: lines (two, on the big part). times[0]: the big part opens. On the dark field: give the entry \"raise\": true.",
+   "over": true
+  },
+  {
+   "id": "lock",
+   "name": "Unlocked",
+   "group": "Proof",
+   "piece": "overlays/lock",
+   "description": "A key goes in, turns, and the padlock springs open: a secret, access, \"the key to\". times[0]: the key moves. On the dark field: give the entry \"raise\": true.",
+   "over": true
+  },
+  {
+   "id": "objection",
+   "name": "Objection and answer",
+   "group": "Asking",
+   "piece": "overlays/objection",
+   "description": "The client's words on a dark plate, then yours on one in the main colour. Props: question, answer. times: when each is said. On the chest.",
+   "over": true
+  },
+  {
+   "id": "payments",
+   "name": "Payments come in",
+   "group": "Money",
+   "piece": "overlays/payments",
+   "description": "Payment notices arrive one over another: sales start, a launch, a shop. Props: items (up to three {title, amount, time}, in the order they arrive). times: when each arrives. On the chest.",
+   "over": true
+  },
+  {
+   "id": "rating",
+   "name": "A happy client",
+   "group": "Proof",
+   "piece": "overlays/rating",
+   "description": "Stars land one by one and the client's words open under them. Only a real review. Props: stars (1 to 5), text. times: the first star, the words. On the chest.",
+   "over": true
+  },
+  {
+   "id": "article",
+   "name": "There is a source",
+   "group": "Proof",
+   "piece": "overlays/article",
+   "description": "A cutting with its headline marked line by line: \"according to\", a law, a figure. Only what the source really says. Props: source, lines (two). times: when each line is marked. On the chest.",
+   "over": true
+  },
+  {
+   "id": "point-down",
+   "name": "Look here",
+   "group": "Asking",
+   "piece": "overlays/point-down",
+   "description": "An arrow lands and keeps nudging down, with where to go beside it: the link in the profile, the button below. Props: text. times[0]: the words open. On the chest.",
+   "over": true
+  },
+  {
+   "id": "photo",
+   "name": "Show the thing",
+   "group": "Proof",
+   "piece": "overlays/photo",
+   "description": "Your photo in a leaning frame, with a label: the object, the product, the result. Props: images (one), label. times[0]: the label opens. On the chest.",
+   "over": true
+  },
+  {
+   "id": "follow",
+   "name": "Follow",
+   "group": "Asking",
+   "piece": "overlays/follow",
+   "description": "A cursor presses the button and it changes: the end of the video. Props: text, done. times[0]: the cursor sets off. On the chest.",
+   "over": true
+  },
+  {
+   "id": "card-ring",
+   "name": "Everything you do",
+   "group": "Around the speaker",
+   "piece": "overlays/card-ring",
+   "description": "Cards with a mark and a word walk round the speaker and pass behind the head: services, products, topics of a course. Props: items (3 to 8 {text, icon}; icon is play, bars, chat, camera, mail, heart, check or person), or images. Give the entry \"behind\": \"around\".",
+   "over": true
+  },
+  {
+   "id": "icon-orbit",
+   "name": "Works with everything",
+   "group": "Around the speaker",
+   "piece": "overlays/icon-orbit",
+   "description": "App tiles circle the speaker: \"it connects to everything\", \"we run all your channels\". Props: items (3 to 8 marks: play, bars, chat, camera, mail, heart, check or person), or images (square app icons). Give the entry \"behind\": \"around\".",
+   "over": true
+  },
+  {
+   "id": "card-fan",
+   "name": "A fan of options",
+   "group": "Around the speaker",
+   "piece": "overlays/card-fan",
+   "description": "Five cards fan out from behind the shoulders: five ways, three plans. Props: items (three to five, a figure or a short word). Give the entry \"behind\": \"person\".",
+   "over": true
+  },
+  {
+   "id": "photo-ribbon",
+   "name": "A lot of work",
+   "group": "Around the speaker",
+   "piece": "overlays/photo-ribbon",
+   "description": "A slanted ribbon of your photos runs behind the back: a portfolio, properties, products. Props: images (three to nine). Give the entry \"behind\": \"person\".",
+   "over": true
+  },
+  {
+   "id": "questions",
+   "name": "They ask you",
+   "group": "Around the speaker",
+   "piece": "overlays/questions",
+   "description": "Comments pop out from behind the head on both sides: \"people keep asking me\", \"write in the comments\". Props: items (up to six, very short). Give the entry \"behind\": \"person\".",
+   "over": true
+  },
+  {
+   "id": "community",
+   "name": "How many you are",
+   "group": "Around the speaker",
+   "piece": "overlays/community",
+   "description": "People gather round the head and the count runs up: students, clients. Props: value (a figure from the speech), label. times[0]: the count starts. Give the entry \"behind\": \"around\".",
+   "over": true
+  },
+  {
+   "id": "deck",
+   "name": "Point by point",
+   "group": "Explaining",
+   "piece": "overlays/deck",
+   "description": "A numbered card for each point; it flies off when the next one is named. Props: items (up to three words), kicker (small, over each). times: when the second and the third are named. On the chest.",
+   "over": true
+  },
+  {
+   "id": "guide",
+   "name": "Something to take away",
+   "group": "Asking",
+   "piece": "overlays/guide",
+   "description": "A guide opens its pages like a fan and gets its label: a free download, a checklist, a book. Props: title, subtitle, tag. times: it opens, the label lands. On the dark field: give the entry \"raise\": true.",
+   "over": true
+  },
+  {
+   "id": "stairs",
+   "name": "Step by step",
+   "group": "Explaining",
+   "piece": "overlays/stairs",
+   "description": "A marker climbs the steps to a flag: levels, a path to a goal, growth. times[0]: it starts to climb. On the dark field: give the entry \"raise\": true.",
+   "over": true
+  },
+  {
+   "id": "target",
+   "name": "On target",
+   "group": "Explaining",
+   "piece": "overlays/target",
+   "description": "An arrow hits the middle of a target: your audience, one goal, advertising. times[0]: the arrow flies. On the dark field: give the entry \"raise\": true.",
+   "over": true
+  },
+  {
+   "id": "puzzle",
+   "name": "The missing piece",
+   "group": "Explaining",
+   "piece": "overlays/puzzle",
+   "description": "The last piece drops into place: \"this is what was missing\", \"and it all fits\". times[0]: the piece moves in. On the dark field: give the entry \"raise\": true.",
+   "over": true
+  },
+  {
+   "id": "switch",
+   "name": "Switched on",
+   "group": "Explaining",
+   "piece": "overlays/switch",
+   "description": "A switch flips: \"turn this setting on\", \"automatically\". Props: off, on. times[0]: it flips. On the dark field: give the entry \"raise\": true.",
+   "over": true
+  },
+  {
+   "id": "ticket",
+   "name": "Come to the class",
+   "group": "Asking",
+   "piece": "overlays/ticket",
+   "description": "A ticket loses its stub: a webinar, a meeting, a launch. Props: lines (what it is, when, a note). times[0]: the stub tears off. On the dark field: give the entry \"raise\": true.",
+   "over": true
+  },
+  {
+   "id": "receipt",
+   "name": "What the price is made of",
+   "group": "Money",
+   "piece": "overlays/receipt",
+   "description": "A receipt prints its lines and marks the total: a quote, monthly costs. Props: title, items (up to three [name, amount]), total ([name, amount]). times: it prints, the total is marked. On the dark field: give the entry \"raise\": true.",
+   "over": true
+  },
+  {
+   "id": "slice",
+   "name": "How much they take",
+   "group": "Money",
+   "piece": "overlays/slice",
+   "description": "A share is cut out of a coin and named: taxes, a fee, a percentage. Props: total, taken, share (0.1 to 0.45, the size of the slice), label. times: the slice moves out, the label opens. On the dark field: give the entry \"raise\": true.",
+   "over": true
+  },
+  {
+   "id": "shield",
+   "name": "Protected",
+   "group": "Proof",
+   "piece": "overlays/shield",
+   "description": "Arrows bounce off a shield and a tick is drawn on it: a guarantee, insurance, a contract. times: each of the three hits. On the dark field: give the entry \"raise\": true.",
+   "over": true
+  },
+  {
+   "id": "house",
+   "name": "Built and sold",
+   "group": "Property",
+   "piece": "overlays/house",
+   "description": "A house is put together from its parts and its windows light up: property, repairs, a mortgage. times[0]: the windows light up. On the dark field: give the entry \"raise\": true.",
+   "over": true
+  },
+  {
+   "id": "map-pin",
+   "name": "Where it is",
+   "group": "Property",
+   "piece": "overlays/map-pin",
+   "description": "A route is drawn on a map and a pin drops: an address, an area, delivery. times: the route, the pin. On the dark field: give the entry \"raise\": true.",
+   "over": true
+  },
+  {
+   "id": "then-now",
+   "name": "Then and now",
+   "group": "Property",
+   "piece": "overlays/then-now",
+   "description": "A slanted edge crosses from the old picture to the new one: repairs, care, design. Props: images (two, before and after), before, after (the labels). times[0]: the edge sets off. On the chest.",
+   "over": true
+  },
+  {
+   "id": "floor-plan",
+   "name": "The layout",
+   "group": "Property",
+   "piece": "overlays/floor-plan",
+   "description": "A floor plan is drawn and its area runs up in one room: a flat, an office, a new layout. Props: area (\"48 m²\", from the speech), rooms (two). times: the walls, the area. On the dark field: give the entry \"raise\": true.",
+   "over": true
+  },
+  {
+   "id": "tape-measure",
+   "name": "The exact size",
+   "group": "Property",
+   "piece": "overlays/tape-measure",
+   "description": "A tape measure pulls out while the figure runs with it: furniture, building, delivery. Props: value (\"2.40 m\"). times[0]: it pulls out. On the dark field: give the entry \"raise\": true.",
+   "over": true
+  },
+  {
+   "id": "booking",
+   "name": "A free time",
+   "group": "Health",
+   "piece": "overlays/booking",
+   "description": "A time is picked and the booking is confirmed: clinics, salons, consultations. Props: day, month, slots (three), pick (0 to 2), prompt, done. times[0]: the cursor sets off. On the chest.",
+   "over": true
+  },
+  {
+   "id": "heartbeat",
+   "name": "Health",
+   "group": "Health",
+   "piece": "overlays/heartbeat",
+   "description": "A heartbeat runs across the field and ends in a heart: doctors, sport, \"look after yourself\". times[0]: the line starts. On the dark field: give the entry \"raise\": true.",
+   "over": true
+  },
+  {
+   "id": "battery",
+   "name": "Strength is back",
+   "group": "Health",
+   "piece": "overlays/battery",
+   "description": "An almost empty battery fills up: tiredness, sleep, burnout, vitamins. times[0]: it starts to fill. On the dark field: give the entry \"raise\": true.",
+   "over": true
+  },
+  {
+   "id": "price-tag",
+   "name": "The new price",
+   "group": "Selling",
+   "piece": "overlays/price-tag",
+   "description": "The old price is crossed out and the tag turns over to the new one. Props: from, to (as they are said). times: the line, the turn. On the dark field: give the entry \"raise\": true.",
+   "over": true
+  },
+  {
+   "id": "open-box",
+   "name": "What is inside",
+   "group": "Selling",
+   "piece": "overlays/open-box",
+   "description": "A box opens and the product rises out of it: unpacking, delivery, a set. Props: label (on the product), images (one, a photo of it, instead). times[0]: the box opens. On the dark field: give the entry \"raise\": true.",
+   "over": true
+  },
+  {
+   "id": "cart",
+   "name": "They buy",
+   "group": "Selling",
+   "piece": "overlays/cart",
+   "description": "Products drop into a cart, the counter follows, and it drives off: a shop, \"add to cart\". times: when each of the three drops in. On the dark field: give the entry \"raise\": true.",
+   "over": true
+  },
+  {
+   "id": "card-payment",
+   "name": "Paid by card",
+   "group": "Selling",
+   "piece": "overlays/card-payment",
+   "description": "A card comes to the terminal and the payment goes through: online payment, instalments. Props: amount, digits (last four, made up). times[0]: the card comes. On the dark field: give the entry \"raise\": true.",
+   "over": true
+  },
+  {
+   "id": "app-alerts",
+   "name": "Your app at work",
+   "group": "Selling",
+   "piece": "overlays/app-alerts",
+   "description": "A phone with the app and two notices that arrive on it: services and apps. Props: title (on the app), items (two {title, text}). times: when each notice arrives. On the dark field: give the entry \"raise\": true.",
+   "over": true
+  },
+  {
+   "id": "magnet",
+   "name": "Clients come by themselves",
+   "group": "Selling",
+   "piece": "overlays/magnet",
+   "description": "A magnet draws people in, and they take the main colour: advertising, content, requests. times[0]: it starts to pull. On the dark field: give the entry \"raise\": true.",
+   "over": true
+  },
   {
    "id": "title",
    "name": "Title plates",

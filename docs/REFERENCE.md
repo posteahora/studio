@@ -325,6 +325,9 @@ Each entry holds until the next one:
   far half (`props.part: "back"`) behind the person and its near half (`"front"`) over them, so the back cards pass behind
   the head and hair. The library card shows it over `_shared/sample/person.webm`, the sample clip's person cut out
   (`_shared/sample/make_person.py`; run it again whenever `sample/clip.mp4` changes).
+- `"raise": true` moves the picture up while the overlay stands, for a piece on a field of colour under the face (the modern
+  theme's objects, `library/themes/modern/objects.js`). How far is worked out from the face track, once for the whole overlay: enough
+  for the chin to clear the field, never so much that the top of the head leaves the frame. The field covers what opens below.
 - `"behind": "person"` draws the overlay over the clip but behind the speaker: when the video is made, the person is cut out
   of each frame (`person_mask`, the same segmenter the lighting effects use) and stays in front.
   A tall title card fills the frame, so it becomes a coloured card behind the person. (`"behind": true` is unchanged: under
