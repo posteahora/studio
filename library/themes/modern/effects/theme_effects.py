@@ -242,60 +242,9 @@ def slow_push(img, p, a, frame, seed, props=None):
 # called by the pipeline, which passes the answer as props["clip"]), so nothing pumps from frame to frame. Skin is
 # weighted out of every colour change. Colours come from the video's own set (props["palette"]).
 LEAN = .42                                                  # how far the theme's cuts lean, in frame widths top to bottom
-WORK = 540                                                  # width at which soft things (masks, blurs) are worked out
 
 
-def _ss(x): t = np.clip(x, 0, 1); return t * t * (3 - 2 * t)
-def _io(x): x = _c(x); return 4 * x ** 3 if x < .5 else 1 - (-2 * x + 2) ** 3 / 2
-def _lum(f): return cv2.transform(f, np.array([[.114, .587, .299]], np.float32))[..., None]
-def _up(m, img): h, w = img.shape[:2]; m = cv2.resize(m, (w, h), interpolation=cv2.INTER_LINEAR); return m if m.ndim == 3 else m[..., None]
-def _small(img): h, w = img.shape[:2]; k = min(1., WORK / w); return cv2.resize(img, (max(2, round(w * k)), max(2, round(h * k))), interpolation=cv2.INTER_AREA)
-def _colour(props, role, default): v = str((_p(props, 'palette', {}) or {}).get(role, default)).lstrip('#'); return np.array([int(v[k:k + 2], 16) for k in (4, 2, 0)], np.float32) / 255
-
-
-@lru_cache(maxsize=16)
-def _curve_table(contrast, pivot):
-    x = np.linspace(0, 1, 1024, dtype=np.float32)           # filmic contrast round a pivot, both ends pinned
-    return np.where(x < pivot, pivot * (x / pivot) ** contrast, 1 - (1 - pivot) * ((1 - x) / (1 - pivot)) ** contrast).astype(np.float32)
-def _curve(f, contrast, pivot=.45): return _curve_table(contrast, pivot)[(np.clip(f, 0, 1) * 1023 + .5).astype(np.int32)]
-
-
-def _skin(small):
-    """0..1: how much a pixel looks like skin, softened, at working size."""
-    hsv = cv2.cvtColor(_f(small), cv2.COLOR_BGR2HSV); d = np.minimum(np.abs(hsv[..., 0] - 18), 360 - np.abs(hsv[..., 0] - 18))
-    m = _ss(1 - (d - 14) / 20) * _ss((hsv[..., 1] - .08) / .14) * _ss((.85 - hsv[..., 1]) / .2)
-    return cv2.GaussianBlur(m.astype(np.float32), (0, 0), 1.6)
-
-
-def measure(frames):
-    """The clip's cast and the brightness of its face, from a few frames spread over it: {"wb": [b, g, r], "gain": n}."""
-    casts, gains = [], []
-    for i, image in enumerate(frames):
-        person = cv2.resize(lighting.person_mask(image, -1 - i), (216, 384)); f = _f(cv2.resize(image, (216, 384), interpolation=cv2.INTER_AREA)); l = _lum(f)[..., 0]
-        wall = f[(person < .2) & (f.max(-1) - f.min(-1) < .14) & (l > .25) & (l < .95)]
-        if len(wall) > 300: mean = wall.mean(0); casts.append(np.clip(mean.mean() / mean, .88, 1.12))
-        x, y, fw, fh = lighting._face(image, -1 - i); face = l[int(max(0, y - fh * .3) * 384):int((y + fh * .3) * 384), int(max(0, x - fw * .3) * 216):int((x + fw * .3) * 216)]
-        if face.size: gains.append(np.clip(.70 / max(.1, float(np.median(face))), 1., 2.2))
-    return {'wb': [round(float(v), 4) for v in np.median(casts, axis=0)] if casts else [1., 1., 1.], 'gain': round(float(np.median(gains)), 4) if gains else 1.}
-
-
-def _corrected(img, props, lift):
-    """The clip put right: most of its cast taken out, the face brought up without burning the whites, a little depth."""
-    clip = _p(props, 'clip', {}) or {}; wb = 1 + (np.array(clip.get('wb', [1, 1, 1]), np.float32) - 1) * .6 + np.array([-.012, 0, .012], np.float32)
-    gain = float(clip.get('gain', 1.)) * lift; x = np.arange(256, dtype=np.float32)[:, None] / 255 * wb
-    table = (1 - (1 - np.clip(x, 0, 1)) ** gain if gain > 1 else np.clip(x * gain, 0, 1)).astype(np.float32)
-    f = cv2.merge([table[:, c][img[..., c]] for c in range(3)])
-    small = _small(img); skin = _up(_skin(small), img); l = _lum(f)
-    low = _up(cv2.GaussianBlur(cv2.resize(l, small.shape[1::-1], interpolation=cv2.INTER_AREA), (0, 0), small.shape[1] * .045), img)
-    return np.clip(f + (l - low) * .14 * (1 - skin), 0, 1), skin
-
-
-def _saturate(f, k, skin, keep): l = _lum(f); s = skin * keep; return l + (f - l) * (k * (1 - s) + s)
-def _blend(img, f, a): return _u8(f if a >= 1 else _f(img) * (1 - a) + f * a)
-
-
-def grade_clean(img, p, a, frame, seed, props=None):
-    f, skin = _corrected(img, props, 1.10); return _blend(img, _saturate(_curve(f, 1.16), 1.07, skin, .8), a)
+from grading import ss as _ss, io as _io, lum as _lum, colour as _colour, curve as _curve, corrected as _corrected, saturate as _saturate, blend as _blend, mono as _mono, measure, grade_clean      # shared with the other themes
 
 
 def grade_warm(img, p, a, frame, seed, props=None):
@@ -329,9 +278,6 @@ def _slanted(img, treated, p, a, props, line):
     for edge in (first, last):
         if -.02 < edge < 1.02: q = (np.clip(w * .0065 - np.abs(c - edge) * k * 1.4 + .5, 0, 1) * a)[..., None]; out = out * (1 - q) + line * q
     return _u8(out)
-
-
-def _mono(f): return _curve(cv2.transform(f, np.array([[.06, .50, .44]], np.float32)), 1.32, .5)[..., None]
 
 
 def mono_cut(img, p, a, frame, seed, props=None):

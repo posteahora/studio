@@ -144,7 +144,7 @@ export async function combineFootage(project, storyboard, scale, {only = null, s
   // so editing one effect re-makes only the chunks that effect is on. Without the per-effect fingerprints: the whole files.
   const fx = effectStamps(project, [themeDir(), ...accents], effectsPython()), fxStamp = name => fx ? fx.effects[name] ?? fx.builtin : null;
   const engine = fx ? sha([W, H, fps, width, footage, fileStamp(footage), plan.look, plan.palette ?? null, plan.look && fxStamp(plan.look.name), fx.base, accents])
-    : sha([W, H, fps, width, footage, fileStamp(footage), plan.look, plan.palette ?? null, passStamp(['pipeline/composite.py', 'library/_shared/effects_engine.py', 'library/_shared/lighting.py', 'library/_shared/signature.py', 'library/_shared/signature_kit.py'], [themeDir(), ...accents]), accents]);
+    : sha([W, H, fps, width, footage, fileStamp(footage), plan.look, plan.palette ?? null, passStamp(['pipeline/composite.py', 'library/_shared/effects_engine.py', 'library/_shared/lighting.py', 'library/_shared/grading.py', 'library/_shared/signature.py', 'library/_shared/signature_kit.py'], [themeDir(), ...accents]), accents]);
   const range = section ? resolveRange(sectionsOf(storyboard, {words}), section, timeline.duration) : null;
   const planFile = extra => { const file = join(outDir, `.composite-${process.pid}-${extra.n ?? 0}.json`); writeFileSync(file, JSON.stringify({...plan, ...extra})); return file; };
   // Moments show the shot itself: the frames under them are made first, as pictures the page can draw (pipeline/shots.mjs).

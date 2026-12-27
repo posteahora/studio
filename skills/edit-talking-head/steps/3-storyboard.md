@@ -31,7 +31,7 @@ below y 288, and the whole head with the shoulders in every window: never crop a
 
 **Screens, overlays and other graphics.** Read `steps/3b-graphics.md` before you add any.
 
-**Grade.** If the theme has grades for a whole video (`modern`: `grade_clean`, `grade_warm`, `grade_deep`), set one: `"footage": {"look": {"name": "grade_clean", "amount": 1}}`. It puts the light and the camera's colour right.
+**Grade.** If the theme has grades for a whole video (`modern`: `grade_clean`, `grade_warm`, `grade_deep`; `posteahora-launch`: `grade_clean`, `grade_warm`, `grade_evening`), set one: `"footage": {"look": {"name": "grade_clean", "amount": 1}}`. It puts the light and the camera's colour right.
 
 **Effects and transitions.** None by default. Choose a transition by the two pictures it joins (the groups in the theme's catalog), and hide the captions from its first frame. One is right when the words call for it (a flashback, a before and after),
 in the theme's colours, and it is a move like any other. Sounds are placed by themselves.

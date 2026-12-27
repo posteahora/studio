@@ -793,6 +793,9 @@ What each theme contains (overlays live in `panels/` in neon-coast, `scenes/` in
 - **Filters of `modern`**: three grades for a whole video (`grade_clean`, `grade_warm`, `grade_deep`; every video takes one as `footage.look`,
   `amount` 1), which measure the clip once and put its light and cast right first, and five treatments for a moment (`person_colour`,
   `mono_cut`, `two_inks`, `back_plate`, `soft_room`: `"where": "all"`, `"amount": 1`), in the colours of the video.
+- **Filters of `posteahora-launch`**: three grades (`grade_clean`, `grade_warm`, `grade_evening`), `old_days` for "how it was before", and one
+  moment for each look (`variant`): `inside_bubble` (talk), `bolt_storm` (bolt), `room_off` (ui), `magazine_cut` (cutout). Same way to use them. What the
+  two themes share is in `library/_shared/grading.py`.
 - **Lighting** (group "Lighting" in most themes' filters): 9 relighting setups for footage of a person,
   spotlight, flashlight, silhouette, projector, neon, golden_hour, under_light, low_key and rim (`light_<name>`). Each frame finds the face (YuNet) and
   cuts out the person (PP-HumanSeg), so the light lands on them. Use like any effect:
