@@ -424,7 +424,7 @@ export function buildFootageTimeline(storyboard, words = [], faces = null) {
   // A picture that parts along a line parts under the chin, where the face stands just before the cut.
   const underChin = at => { const f = faces?.track?.length ? faceInFrame(storyboard, faces.track, Math.max(0, at - 1 / format.fps), format) : null; return f ? {cut: Math.round(Math.min(.8, Math.max(.4, f.y + f.h + .035)) * 1000) / 1000} : {}; };
   // Shader transitions sit on a cut in the picture, e.g. where a full-screen cutaway starts or ends.
-  const cuts = (storyboard.transitions ?? []).map(t => ({name: t.name, frame: Math.round(t.at * format.fps), frames: Math.max(2, Math.round((t.seconds ?? .4) * format.fps)), params: t.name === 'frame_cut' && t.params?.cut == null ? {...t.params, ...underChin(t.at)} : t.params, ...(t.theme ? {theme: t.theme} : {})}));
+  const cuts = (storyboard.transitions ?? []).map(t => ({name: t.name, frame: Math.round(t.at * format.fps), frames: Math.max(2, Math.round((t.seconds ?? .4) * format.fps)), params: ['frame_cut', 'bolt_crack'].includes(t.name) && t.params?.cut == null ? {...t.params, ...underChin(t.at)} : t.params, ...(t.theme ? {theme: t.theme} : {})}));
   // Caption words may be marked from the storyboard: "emphasis" (word numbers, or {number: level}; level 2 stands alone) and "captionBreaks" (a new phrase starts at these words).
   const levels = Array.isArray(storyboard.emphasis) ? Object.fromEntries(storyboard.emphasis.map(i => [i, 1])) : storyboard.emphasis ?? {}, breaks = new Set(storyboard.captionBreaks ?? []);
   // A caption-track entry with "tone" (e.g. "light" or "claude" while the backdrop is light) gives that tone to the words spoken in it; styles that know tones draw them in dark ink.

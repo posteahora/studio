@@ -1,6 +1,6 @@
 import type { Collection } from '@contentskills/library';
 import { paletteProblem } from '../vendor/palette.js';
-import { captionVariantProblems, variantProblem } from '../vendor/variant.js';
+import { captionVariantProblems, namedVariantProblems, variantProblem } from '../vendor/variant.js';
 import { checkIdeas, checkSections, editMoves, mostMoves, ROOM, sectionsOf, secs } from '../vendor/sections.js';
 import {
   buildTimeline,
@@ -19,6 +19,7 @@ import {
 } from '../vendor/timeline.js';
 import {
   captionStylesOf,
+  namedItemsOf,
   isHidden,
   librarySetsOf,
   musicOf,
@@ -338,11 +339,13 @@ function paletteProblems(input: CheckInput, ctx: Context): string[] {
   return problem ? [problem] : [];
 }
 
-/** "variant": one of the looks of the theme, and captions that go with it. */
+/** "variant": one of the looks of the theme, and captions, transitions and effects that go with it. */
 function variantProblems(input: CheckInput, ctx: Context): string[] {
   const { variants } = ctx.theme().manifest;
   const problem = variantProblem(input.storyboard.variant, variants, ctx.base);
-  return problem ? [problem] : captionVariantProblems(input.storyboard, captionStylesOf(ctx.theme(), input.shared), variants, ctx.base);
+  if (problem) return [problem];
+  const named = (['transitions', 'effects'] as const).flatMap((list) => namedVariantProblems(input.storyboard, list, namedItemsOf(ctx.theme(), list), variants, ctx.base));
+  return [...captionVariantProblems(input.storyboard, captionStylesOf(ctx.theme(), input.shared), variants, ctx.base), ...named];
 }
 
 /** Captions that will not be readable over a bright or busy picture. Ported from `captionProblems`. */

@@ -80,6 +80,11 @@ export function captionStylesOf(theme: Collection, shared: Collection): { id: st
   return [...own, ...rest].map(({ item }) => ({ id: item.id, backed: item.extra?.backed === true || item.extra?.inkOnLight === true, variant: item.extra?.variant }));
 }
 
+/** The theme's own transitions or effects, each with the look it was made for. */
+export function namedItemsOf(theme: Collection, list: 'transitions' | 'effects'): { id: string; group?: string; variant?: unknown }[] {
+  return everyItem(theme, list).map(({ item }) => ({ id: item.id, group: item.group ?? undefined, variant: item.extra?.variant }));
+}
+
 /** Whether an entry of a storyboard's "overlays", "effects", "transitions" or "captionTrack" names an item that is only among the retired ones: off the menu for a new choice. */
 export function isHidden(list: string, entry: { piece?: string; name?: string; style?: string }, theme: Collection, shared: Collection): boolean {
   const shares: Record<string, string[]> = { overlays: ['overlays', 'moments'], effects: ['signature', 'overlay-fx', 'element-fx', 'edit-fx'], transitions: ['transitions'], captionTrack: ['captions'] };

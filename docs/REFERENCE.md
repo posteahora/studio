@@ -550,6 +550,8 @@ In `modern` each transition is made for one pair of pictures and the catalog's g
 (`slant_wipe`, `frame_cut`), speaker to what is shown (`slant_card`), screen to screen (`slant_push`, `plate_open`), screen back to
 the speaker (`slant_window`), speaker to speaker (`plate_sweep`, `slant_flash`). `frame_cut` finds the line under the chin and
 `plate_open` the marked plate; put `plate_open` only where the plate has already landed.
+In `posteahora-launch` there is one for each pair in each of its looks: `talk` has `bubble_open`, `next_reply`, `bubble_fold` and
+`bubble_breath`, and so on. One made for another look than the video's `variant` is refused, with the one to use instead.
 
 They are GLSL shaders run on the GPU by the pipeline's shader engine (moderngl, offscreen):
 pixel transitions are one fragment shader; 3D mesh transitions cut the frame into tiles that a vertex

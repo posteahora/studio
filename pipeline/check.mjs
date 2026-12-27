@@ -6,7 +6,7 @@ import {fileURLToPath} from 'node:url';
 import {join} from 'node:path';
 import {themePath, COMMON} from '../library/_shared/themes.js';
 import {paletteProblem} from '../library/_shared/palette.js';
-import {captionVariantProblems, variantProblem} from '../library/_shared/variant.js';
+import {captionVariantProblems, namedVariantProblems, variantProblem} from '../library/_shared/variant.js';
 import {STYLE_NAME, isStyleName} from '../library/_shared/style.js';
 import {isProjectFile} from './timeline.js';
 import {bandText, needsBacking} from './caption-band.mjs';
@@ -304,10 +304,10 @@ export function problemsOf(storyboard) {
     if (!beds.includes(storyboard.music.name)) problems.push(`music "${storyboard.music.name}" is not in library/_shared/music/catalog.json (${beds.length ? 'beds: ' + beds.join(', ') : 'no music beds are installed'}). Remove "music", or add your own mp3 and a catalog entry.`);
   }
   problems.push(...safeZoneProblems(storyboard));
-  const theme = storyboard.theme ?? DEFAULT_THEME, dir = join(root, 'library', themePath(theme)), {palettes, variants} = JSON.parse(readFileSync(join(dir, 'theme.json'), 'utf8')), ownCaptions = join(dir, 'captions/catalog.json');
+  const theme = storyboard.theme ?? DEFAULT_THEME, dir = join(root, 'library', themePath(theme)), {palettes, variants} = JSON.parse(readFileSync(join(dir, 'theme.json'), 'utf8')), itemsOf = category => { const file = join(dir, category, 'catalog.json'); return existsSync(file) ? JSON.parse(readFileSync(file, 'utf8')).items : []; };
   const colours = paletteProblem(storyboard.palette, palettes, theme), look = variantProblem(storyboard.variant, variants, theme);
   if (colours) problems.push(colours);
-  if (look) problems.push(look); else if (existsSync(ownCaptions)) problems.push(...captionVariantProblems(storyboard, JSON.parse(readFileSync(ownCaptions, 'utf8')).items, variants, theme));
+  if (look) problems.push(look); else if (variants) problems.push(...captionVariantProblems(storyboard, itemsOf('captions'), variants, theme), ...['transitions', 'effects'].flatMap(list => namedVariantProblems(storyboard, list, itemsOf(list), variants, theme)));
   return problems.length ? problems : checkSections(storyboard);      // sections are judged once the rest is sound (they need a duration, or the shots)
 }
 

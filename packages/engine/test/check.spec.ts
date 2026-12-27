@@ -54,7 +54,7 @@ describe('what the checker catches', () => {
     expect(check({ ...faceless, theme: 'nope' }).problems).toEqual(['No such theme "nope". List the themes to see which exist.']);
   });
 
-  it('names a look the theme does not have, and captions made for another look', () => {
+  it('names a look the theme does not have, and captions or transitions made for another look', () => {
     const video = (more: object) => ({ ...copy(talkingHead), theme: 'posteahora-launch', captions: 'replies', ...more }) as unknown as Storyboard;
     const about = (more: object) => check(video(more)).problems.filter((problem) => /\blook\b/.test(problem)).join('\n');
     expect(about({})).toBe('');
@@ -62,6 +62,9 @@ describe('what the checker catches', () => {
     expect(about({ variant: 'neon' })).toContain('"neon" does not exist in posteahora-launch. Write "variant" as one of: talk, bolt, ui, cutout');
     expect(about({ variant: { toString: null } })).toContain('"variant" is the id of a look');
     expect(about({ variant: 'bolt' })).toContain('captions "replies" belong to the look "talk" of posteahora-launch, and this video wears "bolt"');
+    const opened = [{ name: 'bubble_open', at: 7.8, seconds: 0.6 }];
+    expect(about({ transitions: opened })).toBe('');
+    expect(about({ variant: 'bolt', captions: 'joint', transitions: opened })).toContain('"bubble_open" belongs to the look "talk" of posteahora-launch, and this video wears "bolt". Use "bolt_crack" instead');
     expect(about({ theme: 'modern', variant: 'bolt' })).toContain('Remove "variant"');
   });
 

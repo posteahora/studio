@@ -1,6 +1,6 @@
 // The looks of a theme ("variant" in the storyboard, library/_shared/variant.js): what the check asks, and that a picture drawn in one look is never taken for another.
 import assert from 'node:assert/strict';
-import {readdirSync, readFileSync} from 'node:fs';
+import {existsSync, readdirSync, readFileSync} from 'node:fs';
 import {join} from 'node:path';
 import test from 'node:test';
 import {paletteOf} from '../library/_shared/palette.js';
@@ -26,6 +26,20 @@ test('captions of another look are refused, with the ones that fit', () => {
   assert.equal(said({captions: 'replies'}), ''); assert.equal(said({variant: 'bolt', captions: 'joint'}), '');
   assert.match(said({captions: 'joint'}), /belong to the look "bolt".*wears "talk".*replies/);
   assert.match(said({captions: 'replies', captionTrack: [{start: 2, end: 5, hide: true}, {start: 6, end: 8, style: 'pen'}]}), /"pen" belong to the look "cutout"/);
+});
+
+test('a transition made for another look is refused, with the one for the same pair of pictures', () => {
+  const said = more => problemsOf(video({transitions: [{name: 'bubble_open', at: 2, seconds: .6}], ...more})).filter(p => /\blook\b/.test(p)).join();
+  assert.equal(said({}), '');
+  assert.match(said({variant: 'ui'}), /transitions: "bubble_open" belongs to the look "talk".*wears "ui"\. Use "layer_drag" instead/);
+  assert.equal(said({variant: 'ui', transitions: [{name: 'soft_zoom', at: 2}]}), '');      // the soft cuts go with every look
+});
+
+test('every transition of a look has its shader, its preview, and its three counterparts', () => {
+  const {items} = JSON.parse(readFileSync(join(dir, 'transitions/catalog.json'), 'utf8')), code = readFileSync(join(dir, 'transitions/theme_transitions.py'), 'utf8');
+  const own = items.filter(item => item.variant);
+  for (const {id, src} of own) { assert.ok(code.includes(`PIXEL['${id}']`), id); assert.ok(existsSync(join(dir, 'transitions', src)), src); }
+  for (const group of new Set(own.map(item => item.group))) assert.deepEqual(own.filter(item => item.group === group).map(item => item.variant), theme.variants.map(v => v.id), group);
 });
 
 test('a frame drawn in one look is not used for another', async () => {

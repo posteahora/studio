@@ -30,6 +30,7 @@ test('the picture parts under the chin, wherever the face is, unless the storybo
   assert.ok(cut(.4) > cut(.25));
   assert.equal(cut(.25, {cut: .7}), .7);
   assert.equal(buildFootageTimeline(story([{name: 'frame_cut', at: 1}])).cuts[0].params?.cut, undefined);      // no face: the theme's own line
+  assert.ok(buildFootageTimeline(story([{name: 'bolt_crack', at: 1}]), [], face(.3)).cuts[0].params.cut >= .4);      // PosteAhora's crack finds the chin the same way
 });
 
 test('an option of the wrong kind is named before the render', () => {
