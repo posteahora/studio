@@ -41,14 +41,23 @@ test('an overlay that shows the user\'s pictures is refused without them', () =>
   assert.doesNotMatch(said({images: ['/projects/v/old.jpg', '/projects/v/new.jpg']}), /pictures of the user's own/);
 });
 
+test('a diagram is refused while it would show the library\'s sample figures', () => {
+  const said = (props, variant) => problemsOf(video({...(variant ? {variant} : {}), overlays: [{piece: 'd3/rise', start: 2, end: 5, cutaway: true, props}]})).join();
+  assert.match(said({title: ['Orders', '']}), /write "names", "values" in its props/);
+  assert.match(said({names: ['May', 'June'], values: ['4', '9']}, 'bolt'), /write "labels" in its props/);
+  assert.doesNotMatch(said({names: ['May', 'June'], values: ['4', '9']}), /sample figures/);
+});
+
 test('a colour set may put every screen on one ground', () => {
   assert.equal(paletteOf('night', theme.palettes).ground, 'dark'); assert.equal('ground' in paletteOf('brand', theme.palettes), false);
 });
 
 test('every scene of the theme has its file, and is drawn in every look', () => {
-  for (const category of ['moments', 'text', 'overlays']) {
+  for (const category of ['moments', 'text', 'overlays', 'd3']) {
     const ids = JSON.parse(readFileSync(join(dir, category, 'catalog.json'), 'utf8')).items.map(item => item.id).sort();
     assert.deepEqual(readdirSync(join(dir, category, 'pieces')).map(file => file.replace('.js', '')).sort(), ids);
+    // without "opens" a full-screen diagram would stand in the square the shot videos keep for charts
+    if (category === 'd3') for (const id of ids) assert.match(readFileSync(join(dir, category, `pieces/${id}.js`), 'utf8'), /^export const meta = \{.*opens: true/m, id);
     for (const id of ids) for (const variant of theme.variants) assert.match(readFileSync(join(dir, category, `pieces/${id}.js`), 'utf8'), new RegExp(`^  ${variant.id}: \\{`, 'm'), `${id}: ${variant.id}`);
   }
 });

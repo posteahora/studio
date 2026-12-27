@@ -1,0 +1,66 @@
+{
+ "id": "d3",
+ "title": "Diagrams",
+ "summary": "Six diagrams, each with one thought, drawn four times: once for each look of the theme (\"variant\"). Lengths, areas and counts are true to the figures, counted from zero.",
+ "usage": "{\"piece\": \"d3/rise\", \"start\": 6, \"end\": 9.8, \"cutaway\": true, \"props\": {\"title\": [\"Views per month\", \"\"], \"labels\": [\"J\", \"F\", \"M\"], \"names\": [\"January\", \"February\", \"March\"], \"values\": [\"12\", \"26\", \"94\"], \"unit\": \"k\", \"note\": \"in thousands\", \"times\": [0.3, 1.6]}}. Only figures the speaker says or the user gives: the ones in the defaults are samples, so write every prop. A diagram fills the frame and covers the speaker for 3.5 to 4.5 seconds: hide the captions meanwhile (captionTrack \"hide\"). One in 30 seconds is enough, two at most. times: when each thing is said, in seconds into the piece. A title has one or two short lines (the second may be \"\"), a label one to three words, all in the language of the video. When none fits the thought, take the nearest and change it, or draw one with library/themes/posteahora-launch/film.js and charts.js.",
+ "groups": [
+  "Figures",
+  "Steps"
+ ],
+ "items": [
+  {
+   "id": "rise",
+   "name": "It grew",
+   "group": "Figures",
+   "piece": "d3/rise",
+   "description": "Three to six values over time: bubbles that swell, a filled line, a chart read by the cursor, paper columns with the last one circled. For views, orders or clients by week or month. Props: title, labels (short: \"J\"), names (the labels in full, look talk), values (plain numbers), unit (\"k\"), note (\"in thousands\", looks talk and cutout). times: when the growth starts, when the last value is said.",
+   "seconds": 3.8,
+   "tall": true
+  },
+  {
+   "id": "versus",
+   "name": "This against that",
+   "group": "Figures",
+   "piece": "d3/versus",
+   "description": "Two amounts of the same thing, true to size: three hours by hand, ten minutes with the studio. For time, price or effort. Props: title, values (two, as they are said: \"3 h\", \"10 min\"), amounts (the same two in one unit, the greater one first: \"180\", \"10\"), labels (what each is). times: when each is said.",
+   "seconds": 3.6,
+   "tall": true
+  },
+  {
+   "id": "shares",
+   "name": "What it is made of",
+   "group": "Figures",
+   "piece": "d3/shares",
+   "description": "Two to four parts of a whole: where the views come from, where the money goes. Props: title, labels, values (the greatest first, together 100), unit (\"%\"). A label with Instagram, TikTok, YouTube or Facebook in it gets that network's plain sign. times: when each part is said.",
+   "seconds": 3.8,
+   "tall": true
+  },
+  {
+   "id": "funnel",
+   "name": "Of a hundred, how many",
+   "group": "Figures",
+   "piece": "d3/funnel",
+   "description": "How many see, how many come in, how many buy. Props: title, values (three, falling), labels (what each group does), share (look cutout, two short lines that say what the last value is of the one before: \"1 in 4\", \"of them buys\"). times: when each value is said (look cutout: the people, the pause, the ones who buy).",
+   "seconds": 4,
+   "tall": true
+  },
+  {
+   "id": "best-time",
+   "name": "When to post",
+   "group": "Figures",
+   "piece": "d3/best-time",
+   "description": "The days and hours the viewers are there, from the user's own statistics only. Props: title, days (seven letters, Monday first), hours (four), grid (four lines of seven numbers, one line an hour), best (the answer: \"Friday, 19:00\"), from and to (look cutout: the hours on the clock). times: when the days are said, when the best time is.",
+   "seconds": 3.8,
+   "tall": true
+  },
+  {
+   "id": "how-it-works",
+   "name": "How it works",
+   "group": "Steps",
+   "piece": "d3/how-it-works",
+   "description": "Four steps from the start to the result: a chat, a zigzag, windows joined by lines, pinned notes. Props: title, steps (four, one to three words), chat (look talk: four short lines said in turn, the first by the client), again (look talk: one line under them, may be \"\"), images (look ui: a frame that goes in and one that comes out). times: when each step is said.",
+   "seconds": 4,
+   "tall": true
+  }
+ ]
+}

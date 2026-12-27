@@ -6,6 +6,7 @@
   "moments",
   "text",
   "overlays",
+  "d3",
   "scenes",
   "transitions",
   "fonts",

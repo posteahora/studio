@@ -638,6 +638,21 @@ function pictureProblems(o, name) {
 }
 
 /**
+ * The figures each piece of `posteahora-launch` shows, by prop: one list for every look, or a list per look with the rest under `any`.
+ * The library shows these pieces with sample figures, which must never be told to somebody's viewers as true.
+ */
+export const OWN_FIGURES = {
+  'd3/rise': {talk: ['names', 'values'], any: ['labels', 'values']}, 'd3/versus': ['values', 'amounts', 'labels'], 'd3/shares': ['labels', 'values'],
+  'd3/funnel': {cutout: ['values', 'share'], any: ['values', 'labels']}, 'd3/best-time': {cutout: ['best', 'from', 'to'], any: ['days', 'hours', 'grid', 'best']},
+  'overlays/growth': {talk: ['to'], bolt: ['to'], any: ['gain']}, 'overlays/time-saved': ['before', 'after'], 'overlays/price': ['before', 'after'],
+};
+function figureProblems(o, name, variant) {
+  const all = Object.hasOwn(OWN_FIGURES, o.piece) ? OWN_FIGURES[o.piece] : [], wanted = Array.isArray(all) ? all : (Object.hasOwn(all, variant) ? all[variant] : all.any), props = isObject(o.props) ? o.props : {};
+  const missing = wanted.filter(prop => props[prop] === undefined || props[prop] === '' || (Array.isArray(props[prop]) && !props[prop].some(v => v !== '')));
+  return missing.length ? [`${name}: write ${missing.map(prop => `"${prop}"`).join(', ')} in its props, as the person says it; without that the library's sample figures would show as if they were true.`] : [];
+}
+
+/**
  * What each 3D scene of `modern` shows of the user's: a prop with a picture ("image"), the "src" of every entry of "items", or, with a
  * list, any one of its props. The library shows these scenes with drawn samples, which must never end up in somebody's video.
  */
@@ -673,7 +688,7 @@ export function checkFootageStoryboard(storyboard, library, libraryOf = () => li
     if (o.start >= duration) problems.push(`${name}: starts after the footage ends (${duration}s).`);
     if (isMoment(o) && o.end > o.start) problems.push(...momentProblems(o, name, storyboard));
     if ((o.theme ?? storyboard.theme) === 'modern') problems.push(...sampleProblems(o, name));
-    if ((o.theme ?? storyboard.theme) === 'posteahora-launch') problems.push(...pictureProblems(o, name));
+    if ((o.theme ?? storyboard.theme) === 'posteahora-launch') problems.push(...pictureProblems(o, name), ...figureProblems(o, name, storyboard.variant ?? 'talk'));
     // "behind": true = under the clip's windows (layouts); "person" = over the clip but behind the person (cut out per frame when the video is made)
     // "around" = the far half behind the person, the near half in front (pieces that wrap round the speaker)
     if (o.behind !== undefined && ![true, false, 'person', 'around'].includes(o.behind)) problems.push(`${name}: "behind" is true (under the clip's windows), "person" (behind the person) or "around" (round the person: the far half behind, the near half in front), got ${JSON.stringify(o.behind)}.`);
