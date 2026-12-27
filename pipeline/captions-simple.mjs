@@ -90,13 +90,13 @@ export function readThemeStyle(root, theme, styleId, spec = null) {
   const rawCss = chunk.match(/css:\s*`([\s\S]*?)`/)?.[1];
   // Resolve ${...} references first: a `}` inside one would otherwise look like the end of a css rule.
   const css = rawCss?.replace(/\$\{([^}]*)\}/g, (_, expr) => named[expr.trim().split('.').at(-1)] ?? '')
-    .replace(/var\(--c-([A-Za-z]+)\)/g, (all, name) => shades?.[name] ?? all);
+    .replace(/var\(--c-([A-Za-z]+)\)/g, (all, name) => shades && Object.hasOwn(shades, name) ? shades[name] : all);
   if (css) {
     const main = css.match(new RegExp(`\\.cap-${styleId}\\s*\\{([^}]*)\\}`))?.[1] ?? '';
     const shorthand = main.match(/font:\s*(\d{3,4})\s+([\d.]+)cqw\/[\d.]+\s+([^;]+);/);
     if (shorthand) { out.weight = Number(shorthand[1]); out.sizeCqw = Number(shorthand[2]); out.font ??= shorthand[3].replace(/["']/g, '').trim(); }
     const sizeOnly = main.match(/font-size:\s*([\d.]+)cqw/); if (sizeOnly && !out.sizeCqw) out.sizeCqw = Number(sizeOnly[1]);
-    const textColour = colour(main.match(/color:\s*([^;]+?)\s*(?:;|$)/)?.[1]); if (textColour) out.color = textColour;
+    const textColour = colour(main.match(/color:([^;]+)/)?.[1].trim()); if (textColour) out.color = textColour;
     const bottom = main.match(/bottom:\s*([\d.]+)%/); if (bottom) out.bottomPct = Number(bottom[1]);
     if (/text-transform:\s*uppercase/.test(main)) out.uppercase = true;
     const spacing = main.match(/letter-spacing:\s*([\d.]+)em/); if (spacing) out.spacingEm = Number(spacing[1]);
