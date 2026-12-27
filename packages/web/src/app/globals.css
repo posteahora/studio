@@ -3483,8 +3483,35 @@ button.cs-item-card:focus-visible {
   color: var(--cs-ink);
   font-weight: 800;
 }
-.ui-Menu-item[data-checked] .ui-Menu-itemSection {
+.ui-Menu-item[data-checked] .ui-Menu-itemSection[data-position='right'] {
   color: var(--cs-accent-text);
+}
+
+/* A button and the arrow beside it that changes what the button does. */
+.cs-split {
+  display: flex;
+  gap: 2px;
+}
+.cs-split-do.ui-Button-root:not(:only-child) {
+  border-start-end-radius: 6px;
+  border-end-end-radius: 6px;
+}
+.cs-split-more.ui-Button-root {
+  --button-padding-x: 11px;
+  border-start-start-radius: 6px;
+  border-end-start-radius: 6px;
+}
+@media (max-width: 48em) {
+  .cs-hand-actions {
+    width: 100%;
+  }
+  .cs-hand-actions .ui-Button-root {
+    --button-height: 44px;
+  }
+  .cs-hand-actions .cs-split,
+  .cs-hand-actions .cs-split-do {
+    flex: 1;
+  }
 }
 
 /* The language button: its code beside a globe, as quiet as the theme button next to it. */

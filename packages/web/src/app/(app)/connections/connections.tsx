@@ -178,7 +178,7 @@ function ConnectDialog({ service, onClose }: { service: Service | null; onClose:
                 variant={shown.directory ? 'default' : 'filled'}
                 onClick={() => {
                   onClose();
-                  void handToAgent(shown.example, t('Check {name}', { name: shown.name }), t('Send this to Claude. If it answers with your data, the connection works.'));
+                  void handToAgent(shown.example, t('Check {name}', { name: shown.name }), t('Send this to Claude. If it answers with your data, the connection works.'), undefined, true);
                 }}
               >
                 {t('Check that it works')}
@@ -234,7 +234,7 @@ export function Connections({ mcpUrl, mcpProblem }: { mcpUrl: string | null; mcp
               <Button variant="default" onClick={hand.open}>
                 {t('Another agent')}
               </Button>
-              <Button rightSection={<Icon.Out size={16} />} onClick={() => void handToAgent('Check that you can reach PosteAhora Studio: list my videos.', t('Open the studio in Claude'), t('Claude opens in the studio’s folder. If it offers the server “posteahora-studio”, approve it.'))}>
+              <Button rightSection={<Icon.Out size={16} />} onClick={() => void handToAgent('Check that you can reach PosteAhora Studio: list my videos.', t('Open the studio in Claude'), t('Claude opens in the studio’s folder. If it offers the server “posteahora-studio”, approve it.'), undefined, true)}>
                 {t('Open in Claude')}
               </Button>
             </Group>

@@ -4,7 +4,7 @@
 import {
   Add01Icon, AiImageIcon, AiVoiceIcon, Archive02Icon, ArrowTurnBackwardIcon, ArrowUpRight01Icon, ColorsIcon, Copy01Icon, Delete02Icon, Download01Icon, Edit02Icon,
   Film01Icon, ClapperboardIcon, FolderLibraryIcon, MagicWand01Icon, MusicNote01Icon, PaintBoardIcon, PauseIcon, PlayIcon, PlugSocketIcon, SentIcon, SidebarLeft01Icon, SlidersHorizontalIcon, SparklesIcon,
-  TextFontIcon, ThumbsUpIcon, Video01Icon, VolumeHighIcon, VolumeMute01Icon, Comment01Icon, Moon02Icon, Sun03Icon, Tick02Icon, UserIcon, MaximizeScreenIcon, RepeatIcon, ScissorIcon, GridViewIcon, Globe02Icon, LeftToRightListBulletIcon, KeyboardIcon,
+  TextFontIcon, ThumbsUpIcon, Video01Icon, VolumeHighIcon, VolumeMute01Icon, Comment01Icon, Moon02Icon, Sun03Icon, Tick02Icon, UserIcon, MaximizeScreenIcon, RepeatIcon, ScissorIcon, GridViewIcon, Globe02Icon, LeftToRightListBulletIcon, KeyboardIcon, ComputerTerminal01Icon,
 } from '@hugeicons/core-free-icons';
 import { HugeiconsIcon, type IconSvgElement } from '@hugeicons/react';
 import type { JSX, SVGProps } from 'react';
@@ -123,4 +123,5 @@ export const Icon = {
   Grid: hi(GridViewIcon),
   List: hi(LeftToRightListBulletIcon),
   Keyboard: hi(KeyboardIcon),
+  Terminal: hi(ComputerTerminal01Icon),
 };

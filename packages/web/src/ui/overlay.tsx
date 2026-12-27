@@ -163,7 +163,7 @@ interface MenuChoicesProps<Value extends string> {
   value: Value;
   onChange: (value: Value) => void;
   /** `lang` when a choice is written in a language of its own, so a screen reader says it right. */
-  choices: { value: Value; label: string; lang?: string }[];
+  choices: { value: Value; label: string; lang?: string; icon?: ReactNode }[];
 }
 
 /** One of a few, with a tick on the current one. */
@@ -172,6 +172,7 @@ function MenuChoices<Value extends string>({ label, value, onChange, choices }: 
     <BaseMenu.RadioGroup aria-label={label} value={value} onValueChange={(next: Value) => onChange(next)}>
       {choices.map((choice) => (
         <BaseMenu.RadioItem key={choice.value} value={choice.value} className="ui-Menu-item" closeOnClick>
+          {choice.icon && <span className="ui-Menu-itemSection">{choice.icon}</span>}
           <span className="ui-Menu-itemLabel" lang={choice.lang}>
             {choice.label}
           </span>

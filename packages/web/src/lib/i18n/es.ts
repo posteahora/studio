@@ -718,11 +718,15 @@ export const es = {
   Draft: 'Borrador',
   // hand-dialog
   'Claude Code on this computer does it now, with the studio’s tools only. You see each step on this page.': 'Claude Code, en esta computadora, lo hace ahora, solo con las herramientas del estudio. Ves cada paso en esta página.',
-  'Claude does this part. It opens with the request typed in: press Enter there to start.': 'Esta parte la hace Claude. Se abre con la petición ya escrita: pulsa Enter allí para empezar.',
+  '{app} does this part. It opens with the request typed in: press Enter there to start.': 'Esta parte la hace {app}. Se abre con la petición ya escrita: pulsa Enter allí para empezar.',
+  'Open in {app}': 'Abrir en {app}',
+  'Claude Code in a terminal': 'Claude Code en una terminal',
+  'Open in another app': 'Abrir en otra aplicación',
+  'Opening {app}': 'Abriendo {app}',
+  'Did {app} not open?': '¿No se abrió {app}?',
+  'Install {app}, or copy the request into its chat.': 'Instala {app} o copia la petición en su chat.',
   'The request': 'La petición',
   'Claude Code is signed out on this computer. In a terminal, run {command}, then press the button.': 'Claude Code no tiene la sesión iniciada en esta computadora. En una terminal, ejecuta {command} y luego pulsa el botón.',
-  'Open in a terminal': 'Abrir en una terminal',
-  'Copy for another agent': 'Copiar para otro agente',
   'Fix with Claude Code': 'Corregir con Claude Code',
   // new-video
   'Claude writes the storyboard. It shows up in My videos as soon as it starts.': 'Claude escribe el guion visual. Aparece en Mis videos en cuanto empieza.',

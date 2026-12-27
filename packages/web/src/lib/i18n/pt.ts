@@ -720,11 +720,15 @@ export const pt: Record<keyof typeof es, string> = {
   Draft: 'Rascunho',
   // hand-dialog
   'Claude Code on this computer does it now, with the studio’s tools only. You see each step on this page.': 'O Claude Code faz isso agora neste computador, só com as ferramentas do estúdio. Você vê cada etapa nesta página.',
-  'Claude does this part. It opens with the request typed in: press Enter there to start.': 'Esta parte é com o Claude. Ele abre com o pedido já escrito: pressione Enter lá para começar.',
+  '{app} does this part. It opens with the request typed in: press Enter there to start.': 'Esta parte é com o {app}. Ele abre com o pedido já escrito: pressione Enter lá para começar.',
+  'Open in {app}': 'Abrir no {app}',
+  'Claude Code in a terminal': 'Claude Code em um terminal',
+  'Open in another app': 'Abrir em outro aplicativo',
+  'Opening {app}': 'Abrindo o {app}',
+  'Did {app} not open?': 'O {app} não abriu?',
+  'Install {app}, or copy the request into its chat.': 'Instale o {app} ou copie o pedido para o chat dele.',
   'The request': 'O pedido',
   'Claude Code is signed out on this computer. In a terminal, run {command}, then press the button.': 'O Claude Code não está conectado à sua conta neste computador. Em um terminal, execute {command} e depois toque no botão.',
-  'Open in a terminal': 'Abrir em um terminal',
-  'Copy for another agent': 'Copiar para outro agente',
   'Fix with Claude Code': 'Corrigir com o Claude Code',
   // new-video
   'Claude writes the storyboard. It shows up in My videos as soon as it starts.': 'O Claude escreve o roteiro visual. Ele aparece em Meus vídeos assim que começa.',
