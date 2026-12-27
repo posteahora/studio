@@ -17,7 +17,9 @@ export const READABLE = 4.5;
 const isObject = value => Boolean(value) && typeof value === 'object' && !Array.isArray(value);
 /** A theme's colour sets that can be drawn with: a private theme is its owner's file, so each colour is checked here too. */
 export const setsOf = palettes => (Array.isArray(palettes) ? palettes : []).filter(set => isObject(set) && typeof set.id === 'string' && ROLES.every(role => typeof set[role] === 'string' && HEX.test(set[role])));
-const rolesOf = from => Object.fromEntries(ROLES.map(role => [role, String(from[role]).toUpperCase()]));
+/** The one ground a colour set may put every screen on ("ground" in theme.json): dark, main or light. Left out, each screen has its own. */
+const GROUNDS = ['dark', 'main', 'light'];
+const rolesOf = from => ({...Object.fromEntries(ROLES.map(role => [role, String(from[role]).toUpperCase()])), ...(GROUNDS.includes(from.ground) ? {ground: from.ground} : {})});
 
 /** What is wrong with a storyboard's "palette", as a sentence, or null. `palettes` are the theme's own (theme.json). */
 export function paletteProblem(spec, palettes, theme = 'this theme') {
@@ -87,10 +89,11 @@ export const isReadable = palette => contrast(palette.dark, palette.light) >= RE
 export function shadesOf(palette) {
   const {main, dark, light, second} = palette, on = bg => (contrast(bg, dark) >= contrast(bg, light) ? dark : light);
   const mark = contrast(main, dark) >= 3 ? main : contrast(second, dark) >= 3 ? second : light;
+  const spark = contrast(second, dark) >= 3 ? second : mark;                         // the word that stands out on a dark plate where the main colour is a plate itself
   const item = main === light ? second : main;                                      // the one row of a list that stands out from the light ones
   const button = contrast(main, dark) > 3 ? dark : second;                          // a plate laid on the main colour
   const tag = contrast(main, light) >= 1.25 ? main : dark;                          // a label laid on the light colour
-  return {main, dark, light, second, onMain: on(main), onSecond: on(second), mark, onMark: on(mark), tag, onTag: on(tag), item, onItem: on(item), button, onButton: on(button),
+  return {main, dark, light, second, onMain: on(main), onSecond: on(second), mark, onMark: on(mark), spark, tag, onTag: on(tag), item, onItem: on(item), button, onButton: on(button),
     deep: blend(dark, '#000000', .35), graphite: blend(dark, light, .13), line: blend(dark, light, .2), mute: blend(dark, light, .38), dim: blend(dark, light, .62), bone: blend(light, dark, .12)};
 }
 // ---------------------------------------------------------------- colours out of a picture

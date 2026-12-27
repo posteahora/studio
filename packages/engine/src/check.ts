@@ -1,5 +1,6 @@
 import type { Collection } from '@contentskills/library';
 import { paletteProblem } from '../vendor/palette.js';
+import { captionVariantProblems, variantProblem } from '../vendor/variant.js';
 import { checkIdeas, checkSections, editMoves, mostMoves, ROOM, sectionsOf, secs } from '../vendor/sections.js';
 import {
   buildTimeline,
@@ -337,6 +338,13 @@ function paletteProblems(input: CheckInput, ctx: Context): string[] {
   return problem ? [problem] : [];
 }
 
+/** "variant": one of the looks of the theme, and captions that go with it. */
+function variantProblems(input: CheckInput, ctx: Context): string[] {
+  const { variants } = ctx.theme().manifest;
+  const problem = variantProblem(input.storyboard.variant, variants, ctx.base);
+  return problem ? [problem] : captionVariantProblems(input.storyboard, captionStylesOf(ctx.theme(), input.shared), variants, ctx.base);
+}
+
 /** Captions that will not be readable over a bright or busy picture. Ported from `captionProblems`. */
 function captionProblems(input: CheckInput, ctx: Context): string[] {
   const { storyboard } = input;
@@ -506,6 +514,7 @@ export function checkProject(input: CheckInput): CheckResult {
       ...cutProblems(input),
       ...styleProblems(input),
       ...paletteProblems(input, ctx),
+      ...variantProblems(input, ctx),
       ...captionProblems(input, ctx),
       ...planProblems(input, ctx),
       ...shotVisualProblems(input, ctx),

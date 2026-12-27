@@ -60,7 +60,7 @@ if (!project) {
       if (!spec?.piece) return () => {};
       const host = el('div', {className}); root.append(host);
       // a piece may borrow from a second theme ("theme" on the slot): it keeps that theme's own look, not the user's style
-      const from = spec.theme ?? themeName, piece = await loadPiece(host, spec.piece, spec.props, from, ...(from === themeName ? [style, storyboard.palette] : [])); pieces.push(piece);
+      const from = spec.theme ?? themeName, piece = await loadPiece(host, spec.piece, spec.props, from, ...(from === themeName ? [style, storyboard.palette, storyboard.variant] : [])); pieces.push(piece);
       // with a presenter at the bottom, the graphics are scaled up into the space above it; the slot itself (the theme's
       // field colour) still fills the frame, and captions are not touched
       // storyboard.room = {scale, origin} does the same to keep the graphics clear of a caption band (no presenter needed)

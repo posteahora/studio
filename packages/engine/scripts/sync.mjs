@@ -13,7 +13,7 @@ if (!existsSync(join(sourceDir, 'pipeline/timeline.js'))) {
 }
 
 // These files import nothing outside this list and touch neither files nor the DOM.
-const MODULES = ['pipeline/timeline.js', 'pipeline/sections.js', 'library/_shared/palette.js'];
+const MODULES = ['pipeline/timeline.js', 'pipeline/sections.js', 'library/_shared/palette.js', 'library/_shared/variant.js'];
 for (const path of MODULES) {
   const source = readFileSync(join(sourceDir, path), 'utf8');
   const header = `// COPIED from ${path} in this repository.\n// Do not edit here. Change ${path}, then run: npm run engine:sync\n`;

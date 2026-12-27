@@ -76,6 +76,15 @@ describe('library: built-in', () => {
     expect(overlays.ok && overlays.data.items[0]?.extra?.shared).toBeUndefined();
     const moments = await api.library.listItems({ params: { slug: 'modern', category: 'moments' }, query: { search: 'swiped away' } });
     expect(moments.ok && moments.data.items.map((item) => item.ref)).toEqual(['moments/feed']);
+    // A theme with such scenes of its own lists them first, in one category, and shows none that is empty.
+    const own = await api.library.getTheme({ params: { slug: 'posteahora-launch' } });
+    const names = own.ok ? own.data.categories.map((category) => category.id) : [];
+    expect(names.filter((id) => id === 'moments')).toHaveLength(1);
+    expect(names).not.toContain('scenes');
+    const scenes = await api.library.listItems({ params: { slug: 'posteahora-launch', category: 'moments' }, query: {} });
+    const refs = scenes.ok ? scenes.data.items.map((item) => item.ref) : [];
+    expect(refs[0]).toBe('moments/chat-phone');
+    expect(refs).toContain('moments/feed');
     // The older scripted effects of the same idea are off the menu.
     const old = await api.library.listItems({ params: { slug: 'shared', category: 'signature' }, query: {} });
     expect(old.ok && old.data.items).toEqual([]);

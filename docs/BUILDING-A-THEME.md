@@ -188,6 +188,17 @@ A base theme can let the user choose its colours. `library/themes/modern` is the
 - `palettePreview`: the blocks the web app shows the colours on, `[{"piece", "at", "props", "say": {"es": {…}, "pt": {…}}, "lift"}]`:
   the second to show, sample words and their translations, and how far the picture under it moves down (a share of the height).
 - The titles are translated in `packages/web/src/lib/i18n/` (`esServer`, `ptServer`).
+- `ground` in a set (`dark`, `main` or `light`) puts every screen on that one ground, for pieces that read it from the `palette` they mount with.
+- `"ground": "light"` in the theme's `frame` makes the light colour the ground behind its pieces; without it, the dark one is.
+
+### Looks (base themes)
+
+A base theme can draw all of its blocks in more than one way, and a video wears one. `library/themes/posteahora-launch` is the example.
+
+- `variants` in `theme.json`: `[{"id", "title", "description"}]`; the first is the default. The storyboard names one in `"variant"`.
+- A piece gets the id as `variant` in the third argument of `mount`, beside `look`, `theme` and `palette`. One piece draws every look
+  with the same props, so a video can change its look without changing its storyboard.
+- A caption style made for one look has `"variant"` in `captions/catalog.json`; the check keeps a video to the styles of its own look.
 
 ### Fonts
 

@@ -1,8 +1,9 @@
 {
  "id": "posteahora-launch",
- "title": "PosteAhora Launch",
- "summary": "PosteAhora's own launch look: Launch Day in the brand colours. A cool light-grey stage, white cards edged by a hairline, near-black ink (#14161C) and one violet accent (#824CFF), with lime (#E6F75A) as a field for a beat that needs to jump. Product UI as the hero: app cards, chips, a pointer that clicks, big numbers ticking up. Akt for everything. No shadows, no glows, no gradients. Brand rules: the logo is always the violet tile with the white mark, on brand black, never recoloured; lime is an accent, never a background. Shared effects whose colours are not violet, black, white or lime (layers_3d and other warm-toned edit effects) are not used with this theme.",
+ "title": "PosteAhora",
+ "summary": "PosteAhora's own look, in four versions: \"variant\" in the storyboard picks one for the whole video. talk (the default): everything is said in speech bubbles, the shape of the brand's sign. bolt: fields and plates cut by the bolt of the sign. ui: a cursor, selection frames, tracks and buttons as large as the frame. cutout: people and words cut out of paper, with tape and a marker. Outfit for titles, Manrope for small words. Eleven colour sets, violet with lime first. Its scenes show how a video is made from a chat with an AI app: the request, the steps, a note, the finished clip. For promoting PosteAhora and this Studio, apps, online services and creators' tools.",
  "categories": [
+  "moments",
   "scenes",
   "transitions",
   "fonts",
@@ -10,6 +11,14 @@
   "voiceover"
  ],
  "pieceFonts": [
+  "600 20px Outfit",
+  "700 20px Outfit",
+  "800 20px Outfit",
+  "900 20px Outfit",
+  "500 20px Outfit",
+  "600 20px Manrope",
+  "700 20px Manrope",
+  "800 20px Manrope",
   "400 20px Akt",
   "500 20px Akt",
   "700 20px Akt",
@@ -26,18 +35,18 @@
   "500 20px \"SUSE Mono\""
  ],
  "look": {
-  "surface": "#f6f7f9",
-  "ink": "#14161c",
-  "dim": "#66666c",
-  "line": "#e6e8ee",
-  "accent": "#824cff",
-  "accent2": "#14161c",
-  "head": "Akt",
-  "headWeight": 700,
-  "body": "Akt",
+  "surface": "#14161C",
+  "ink": "#F6F7F9",
+  "dim": "#9EA0A6",
+  "line": "#3A3D47",
+  "accent": "#824CFF",
+  "accent2": "#E6F75A",
+  "head": "Outfit",
+  "headWeight": 800,
+  "body": "Manrope",
   "mono": "Intel One Mono",
   "card": "flat",
-  "radius": 24
+  "radius": 28
  },
  "colors": {
   "paper": "#f6f7f9",
@@ -48,8 +57,256 @@
   "blue": "#824cff"
  },
  "frame": {
-  "background": "#f6f7f9",
-  "headingFont": "Akt",
-  "headingColor": "#14161c"
- }
+  "background": "#F6F7F9",
+  "headingFont": "Outfit",
+  "headingColor": "#14161C",
+  "ground": "light"
+ },
+ "variants": [
+  {
+   "id": "talk",
+   "title": "Conversation",
+   "description": "Speech bubbles: the words, the person and the steps are said to each other. Friendly; for stories, tips and everyday videos."
+  },
+  {
+   "id": "bolt",
+   "title": "Bolt",
+   "description": "Fields and plates cut by the bolt, large words, quick arrivals. For launches, offers and strong statements."
+  },
+  {
+   "id": "ui",
+   "title": "Large interface",
+   "description": "A cursor, selection frames, tracks and buttons as large as the frame. For showing how an app works, step by step."
+  },
+  {
+   "id": "cutout",
+   "title": "Cut out",
+   "description": "Paper, tape, a marker and people cut out with a white edge. For lively, funny and handmade videos."
+  }
+ ],
+ "palettes": [
+  {
+   "id": "brand",
+   "title": "Violet and lime",
+   "main": "#824CFF",
+   "dark": "#14161C",
+   "light": "#F6F7F9",
+   "second": "#E6F75A"
+  },
+  {
+   "id": "night",
+   "title": "Night",
+   "main": "#824CFF",
+   "dark": "#14161C",
+   "light": "#F6F7F9",
+   "second": "#E6F75A",
+   "ground": "dark"
+  },
+  {
+   "id": "lime",
+   "title": "Lime leads",
+   "main": "#E6F75A",
+   "dark": "#14161C",
+   "light": "#F6F7F9",
+   "second": "#824CFF",
+   "ground": "dark"
+  },
+  {
+   "id": "violet",
+   "title": "All violet",
+   "main": "#824CFF",
+   "dark": "#14161C",
+   "light": "#F6F7F9",
+   "second": "#E6F75A",
+   "ground": "main"
+  },
+  {
+   "id": "quiet",
+   "title": "Quiet ink",
+   "main": "#14161C",
+   "dark": "#14161C",
+   "light": "#F6F7F9",
+   "second": "#824CFF",
+   "ground": "light"
+  },
+  {
+   "id": "deep-violet",
+   "title": "Deep violet",
+   "main": "#7638F0",
+   "dark": "#1C0D47",
+   "light": "#F5F1FF",
+   "second": "#E6F75A"
+  },
+  {
+   "id": "lilac-paper",
+   "title": "Lilac paper",
+   "main": "#6A35E8",
+   "dark": "#24123F",
+   "light": "#E9DFFF",
+   "second": "#FFFFFF",
+   "ground": "light"
+  },
+  {
+   "id": "green-mint",
+   "title": "Green and mint",
+   "main": "#0B5F4C",
+   "dark": "#0A1F1A",
+   "light": "#F1FBF7",
+   "second": "#5FF0BE"
+  },
+  {
+   "id": "cobalt-sky",
+   "title": "Cobalt and sky",
+   "main": "#1748D1",
+   "dark": "#0C1A3A",
+   "light": "#F1F7FF",
+   "second": "#8AD0FF"
+  },
+  {
+   "id": "chocolate-pink",
+   "title": "Chocolate and pink",
+   "main": "#5B2A22",
+   "dark": "#2A1411",
+   "light": "#FFF4F8",
+   "second": "#FFA3D7"
+  },
+  {
+   "id": "petrol-orange",
+   "title": "Petrol and orange",
+   "main": "#0B5563",
+   "dark": "#0A2129",
+   "light": "#FFF7EF",
+   "second": "#FFB057"
+  }
+ ],
+ "palettePreview": [
+  {
+   "piece": "moments/chat-phone",
+   "at": 2.6,
+   "props": {
+    "chat": "Claude Code",
+    "ask": [
+     "Edit my clip",
+     "for Reels"
+    ],
+    "reply": "Sure, on it",
+    "hint": "Type here"
+   },
+   "say": {
+    "es": {
+     "ask": [
+      "Edita mi clip",
+      "para Reels"
+     ],
+     "reply": "Claro, va",
+     "hint": "Escribe aquí"
+    },
+    "pt": {
+     "ask": [
+      "Edite meu clipe",
+      "para Reels"
+     ],
+     "reply": "Claro, já vai",
+     "hint": "Escreva aqui"
+    }
+   }
+  },
+  {
+   "piece": "moments/chat-work",
+   "at": 2.6,
+   "props": {
+    "chat": "Codex",
+    "ask": "Edit my clip",
+    "steps": [
+     "Read the clip",
+     "Write the plan",
+     "Cut the pauses",
+     "Add captions"
+    ],
+    "done": "Done!"
+   },
+   "say": {
+    "es": {
+     "ask": "Edita mi clip",
+     "steps": [
+      "Lee el clip",
+      "Escribe el plan",
+      "Corta las pausas",
+      "Pone subtítulos"
+     ],
+     "done": "¡Listo!"
+    },
+    "pt": {
+     "ask": "Edite meu clipe",
+     "steps": [
+      "Lê o clipe",
+      "Escreve o plano",
+      "Corta as pausas",
+      "Põe legendas"
+     ],
+     "done": "Pronto!"
+    }
+   }
+  },
+  {
+   "piece": "moments/chat-either",
+   "at": 2.6,
+   "props": {
+    "ask": [
+     "Edit my clip",
+     "for Reels"
+    ],
+    "foot": "the very same request"
+   },
+   "say": {
+    "es": {
+     "ask": [
+      "Edita mi clip",
+      "para Reels"
+     ],
+     "foot": "el mismo pedido"
+    },
+    "pt": {
+     "ask": [
+      "Edite meu clipe",
+      "para Reels"
+     ],
+     "foot": "o mesmo pedido"
+    }
+   }
+  },
+  {
+   "piece": "moments/whole-path",
+   "at": 2.8,
+   "props": {
+    "said": [
+     "My clip",
+     "Here is the plan",
+     "Yes, go",
+     "Your video!",
+     "Published"
+    ]
+   },
+   "say": {
+    "es": {
+     "said": [
+      "Mi clip",
+      "Este es el plan",
+      "Sí, dale",
+      "¡Tu video!",
+      "Publicado"
+     ]
+    },
+    "pt": {
+     "said": [
+      "Meu clipe",
+      "Este é o plano",
+      "Sim, pode",
+      "Seu vídeo!",
+      "Publicado"
+     ]
+    }
+   }
+  }
+ ]
 }

@@ -256,13 +256,19 @@ giving `cut` a `words.json` of your own; it always transcribes the take. Correct
 }
 ```
 
-**Colours (`"palette"`).** A theme that lists colour sets (`palettes` in its `theme.json`; today `modern`) is drawn in the one
+**Colours (`"palette"`).** A theme that lists colour sets (`palettes` in its `theme.json`; today `modern` and `posteahora-launch`) is drawn in the one
 the storyboard names: `"palette": "blue-lemon"`, or four colours of the user's own, each as `#RRGGBB`:
 `"palette": {"name": "My brand", "main": "#824CFF", "dark": "#110D1C", "light": "#F6F2FF", "second": "#F6F2FF"}`. `main` is for titles
 and big blocks, `dark` and `light` for backgrounds and the text on each other, `second` for names and small details. Left out, the
-theme's first set is worn (`modern`: black and white). The pieces, the live preview, the stills and the theme's transitions all follow it;
+theme's first set is worn (`modern`: black and white; `posteahora-launch`: violet and lime). The pieces, the live preview, the stills and the theme's transitions all follow it;
 so do the theme's own caption styles, while the shared ones keep their own colours. The user picks these on the video's own screen ("Colours of this video"), so
 do not change `palette` unless they ask: a storyboard saved without it keeps the colours they chose. On any other theme `palette` is a problem the check names.
+
+**The look inside a theme (`"variant"`).** A theme may draw every block in more than one way (`variants` in its `theme.json`, each
+with what it is for; today `posteahora-launch`: `talk`, `bolt`, `ui`, `cutout`). `"variant": "bolt"` in the storyboard puts the
+whole video in that look; left out, the first one is worn. A piece needs nothing else: the same id and props are drawn in the look of
+the video. Caption styles made for one look carry its id in the catalog (`variant`), and the check refuses those of another. One look
+for a whole video, chosen by its topic and tone; do not change it after the user approved the storyboard unless they ask.
 
 An effect entry may carry `"props": {…}`, options for effects that take them (others ignore it),
 e.g. `{"name": "color_grade", …, "props": {"grade": "warm"}}`; a footage `look` may carry `props` too. The pipeline adds the

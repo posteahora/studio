@@ -1,0 +1,45 @@
+// The looks of a theme ("variant" in the storyboard, library/_shared/variant.js): what the check asks, and that a picture drawn in one look is never taken for another.
+import assert from 'node:assert/strict';
+import {readdirSync, readFileSync} from 'node:fs';
+import {join} from 'node:path';
+import test from 'node:test';
+import {paletteOf} from '../library/_shared/palette.js';
+import {variantOf} from '../library/_shared/variant.js';
+import {footageFrameKeys} from './cache.mjs';
+import {problemsOf, root} from './check.mjs';
+import {buildFootageTimeline} from './timeline.js';
+
+const dir = join(root, 'library/themes/posteahora-launch'), theme = JSON.parse(readFileSync(join(dir, 'theme.json'), 'utf8'));
+const scene = {piece: 'moments/chat-result', start: 2, end: 5, cutaway: true, props: {chat: 'Codex', ask: 'Edita mi clip', title: 'Listo', label: 'tu video'}};
+const video = more => ({theme: 'posteahora-launch', footage: {file: 'footage.mp4', duration: 20}, overlays: [scene], captionTrack: [{start: 2, end: 5, hide: true}], ...more});
+
+test('a video may name a look of its theme, and wears the first one without', () => {
+  assert.deepEqual(problemsOf(video()), []);
+  for (const {id} of theme.variants) assert.deepEqual(problemsOf(video({variant: id})), [], id);
+  assert.match(problemsOf(video({variant: 'neon'})).join(), /"neon" does not exist in posteahora-launch.*talk, bolt, ui, cutout/);
+  assert.match(problemsOf(video({theme: 'modern', variant: 'talk'})).join(), /one look.*Remove "variant"/);
+  assert.equal(variantOf(undefined, theme.variants), 'talk'); assert.equal(variantOf('ui', theme.variants), 'ui'); assert.equal(variantOf('ui', undefined), null);
+});
+
+test('captions of another look are refused, with the ones that fit', () => {
+  const said = more => problemsOf(video(more)).join();
+  assert.equal(said({captions: 'replies'}), ''); assert.equal(said({variant: 'bolt', captions: 'joint'}), '');
+  assert.match(said({captions: 'joint'}), /belong to the look "bolt".*wears "talk".*replies/);
+  assert.match(said({captions: 'replies', captionTrack: [{start: 2, end: 5, hide: true}, {start: 6, end: 8, style: 'pen'}]}), /"pen" belong to the look "cutout"/);
+});
+
+test('a frame drawn in one look is not used for another', async () => {
+  const keys = async variant => { const storyboard = video({variant}); return (await footageFrameKeys('none', storyboard, buildFootageTimeline(storyboard, []), {scale: 1, frames: 100, words: []})).keys[90]; };
+  assert.notEqual(await keys('talk'), await keys('ui'));
+  assert.equal(await keys('ui'), await keys('ui'));
+});
+
+test('a colour set may put every screen on one ground', () => {
+  assert.equal(paletteOf('night', theme.palettes).ground, 'dark'); assert.equal('ground' in paletteOf('brand', theme.palettes), false);
+});
+
+test('every scene of the theme has its file, and is drawn in every look', () => {
+  const ids = JSON.parse(readFileSync(join(dir, 'moments/catalog.json'), 'utf8')).items.map(item => item.id).sort();
+  assert.deepEqual(readdirSync(join(dir, 'moments/pieces')).map(file => file.replace('.js', '')).sort(), ids);
+  for (const id of ids) for (const variant of theme.variants) assert.match(readFileSync(join(dir, `moments/pieces/${id}.js`), 'utf8'), new RegExp(`^  ${variant.id}: \\{`, 'm'), `${id}: ${variant.id}`);
+});

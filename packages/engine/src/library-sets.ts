@@ -74,10 +74,10 @@ export function samplePropsByPiece(theme: Collection, shared: Collection): Map<s
 }
 
 /** The caption styles a storyboard in this theme can name, its own before the shared ones, and whether each reads over a bright or busy picture. */
-export function captionStylesOf(theme: Collection, shared: Collection): { id: string; backed: boolean }[] {
+export function captionStylesOf(theme: Collection, shared: Collection): { id: string; backed: boolean; variant?: unknown }[] {
   const own = everyItem(theme, 'captions');
   const rest = everyItem(shared, 'captions').filter(({ item }) => !own.some((mine) => mine.item.id === item.id));
-  return [...own, ...rest].map(({ item }) => ({ id: item.id, backed: item.extra?.backed === true || item.extra?.inkOnLight === true }));
+  return [...own, ...rest].map(({ item }) => ({ id: item.id, backed: item.extra?.backed === true || item.extra?.inkOnLight === true, variant: item.extra?.variant }));
 }
 
 /** Whether an entry of a storyboard's "overlays", "effects", "transitions" or "captionTrack" names an item that is only among the retired ones: off the menu for a new choice. */

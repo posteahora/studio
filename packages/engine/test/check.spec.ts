@@ -54,6 +54,17 @@ describe('what the checker catches', () => {
     expect(check({ ...faceless, theme: 'nope' }).problems).toEqual(['No such theme "nope". List the themes to see which exist.']);
   });
 
+  it('names a look the theme does not have, and captions made for another look', () => {
+    const video = (more: object) => ({ ...copy(talkingHead), theme: 'posteahora-launch', captions: 'replies', ...more }) as unknown as Storyboard;
+    const about = (more: object) => check(video(more)).problems.filter((problem) => /\blook\b/.test(problem)).join('\n');
+    expect(about({})).toBe('');
+    expect(about({ variant: 'bolt', captions: 'joint' })).toBe('');
+    expect(about({ variant: 'neon' })).toContain('"neon" does not exist in posteahora-launch. Write "variant" as one of: talk, bolt, ui, cutout');
+    expect(about({ variant: { toString: null } })).toContain('"variant" is the id of a look');
+    expect(about({ variant: 'bolt' })).toContain('captions "replies" belong to the look "talk" of posteahora-launch, and this video wears "bolt"');
+    expect(about({ theme: 'modern', variant: 'bolt' })).toContain('Remove "variant"');
+  });
+
   it('names a candidate field it does not know instead of dropping it', () => {
     const broken = copy(faceless) as Storyboard;
     broken.shots[0].candidates[0].overlays = [{ piece: 'scenes/backdrop' }];

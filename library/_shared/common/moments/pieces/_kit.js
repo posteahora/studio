@@ -85,7 +85,7 @@ export async function media(src, exact) {
 const sizeOf = i => [i.videoWidth || i.naturalWidth || i.width, i.videoHeight || i.naturalHeight || i.height];
 
 /** The sample shot of the library's pages, where there is no video of the user's: a clip, and its person cut out. */
-async function sampleShot() {
+export async function sampleShot() {
   const load = async name => { const video = Object.assign(document.createElement('video'), {muted: true, playsInline: true, loop: true, preload: 'auto', src: `/library/_shared/sample/${name}`}); await heard(video, 'loadeddata'); video.play().catch(() => {}); return video; };
   const [live, cut] = await Promise.all([load('clip.mp4'), load('person.webm')]);
   return {frame: () => ({live, cut}), close() { live.pause(); cut.pause(); }};

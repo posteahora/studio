@@ -205,7 +205,7 @@ export function prune(project, keep = new Set(), maxBytes = (Number(process.env.
  */
 export async function footageFrameKeys(project, storyboard, timeline, {scale, frames, words, edl, browser = null}) {
   const {width, height, fps} = timeline.format, baseTheme = storyboard.theme ?? DEFAULT_THEME, duration = timeline.duration;
-  const look = readStyle(storyboard), head = sha(['footage', baseStamp(browser), width, height, scale, look, readPalette(storyboard)]);
+  const look = readStyle(storyboard), head = sha(['footage', baseStamp(browser), width, height, scale, look, readPalette(storyboard), storyboard.variant ?? null]);
   const stats = sha(projectStats(storyboard, edl)), track = sha([storyboard.zooms ?? [], storyboard.layouts ?? [], (storyboard.overlays ?? []).filter(o => o.raise).map(o => [o.start, o.end]), timeline.track, timeline.format]);
   const overlays = timeline.overlays.map(o => {
     const theme = o.theme ?? baseTheme, info = pieceInfo(theme, o.piece), {index, life, end, ...spec} = o;
@@ -252,7 +252,7 @@ export async function footageFrameKeys(project, storyboard, timeline, {scale, fr
  */
 export async function shotFrameKeys(project, storyboard, timeline, {scale, frames, browser = null}) {
   const {width, height, fps} = timeline.format, theme = storyboard.theme ?? DEFAULT_THEME;
-  const look = readStyle(storyboard), head = sha(['shots', baseStamp(browser), themeStamp(theme), width, height, scale, look, readPalette(storyboard), storyboard.room ?? null, storyboard.captionAt ?? null]);
+  const look = readStyle(storyboard), head = sha(['shots', baseStamp(browser), themeStamp(theme), width, height, scale, look, readPalette(storyboard), storyboard.variant ?? null, storyboard.room ?? null, storyboard.captionAt ?? null]);
   const found = look?.captions ? {group: captionGroup(look.captions)} : storyboard.captions ? await captionStyle(theme, storyboard.captions) : null;
   const placement = zoneStamp(storyboard);      // captions kept inside the safe zone
   const captions = !found ? null : found.unreadable ? {stamp: sha([storyboard.captions, captionStamp(theme), timeline.words]), list: null} : {stamp: sha([storyboard.captions, captionStamp(theme)]), list: phrases(timeline.words, found.group)};
