@@ -810,6 +810,8 @@ What each theme contains (overlays live in `panels/` in neon-coast, `scenes/` in
   (`OWN_THINGS` in `pipeline/timeline.js`). A `src` may be a photo, a screenshot or a video. The kit is `library/_shared/scene3d.js`.
 - **3D of `posteahora-launch`** (category `three`): `many-reels`, `from-chat`, `every-network`, and `round-speaker` with `"behind": "around"`, each drawn
   in the four looks. `items` are the user's own reels ({src, name, text}). The kit is `solid.js` in the theme's folder.
+- **The shot edited in front of the viewer** (`posteahora-launch`, category `moments`): `one-ask`, `three-asks`, `look-pick` and `plan-yes`, each in the
+  four looks. They need the face in the shot, last 4 to 5 seconds and end on the edited shot. `title` and `lines` are the video's own words. Kit: `stage.js`.
 - **Scenes with your video** (category `moments`, the same 18 in every theme; `contentskills_list_library_items {slug: "shared", category: "moments"}`):
   for 2.4 to 8 seconds the person's own shot becomes part of a drawn scene and goes on playing inside it: `feed`, `reel-cascade`,
   `edit-timeline`, `raw-to-edit`, `ask`, `script-boards`, `timeline-flight`, `reel-results`, `comment-word`, `three-formats`, `many-from-one` for

@@ -636,19 +636,22 @@ function pictureProblems(o, name) {
 }
 
 /**
- * The figures each piece of `posteahora-launch` shows, by prop: one list for every look, or a list per look with the rest under `any`.
- * The library shows these pieces with sample figures, which must never be told to somebody's viewers as true.
+ * The figures and the words of the video itself that each piece of `posteahora-launch` shows, by prop: one list for every look, or a list per look with the rest under `any`.
+ * The library shows these pieces with samples, which must never be told to somebody's viewers as true.
  */
 export const OWN_FIGURES = {
   'd3/rise': {talk: ['names', 'values'], any: ['labels', 'values']}, 'd3/versus': ['values', 'amounts', 'labels'], 'd3/shares': ['labels', 'values'],
   'd3/funnel': {cutout: ['values', 'share'], any: ['values', 'labels']}, 'd3/best-time': {cutout: ['best', 'from', 'to'], any: ['days', 'hours', 'grid', 'best']},
   'overlays/growth': {talk: ['to'], bolt: ['to'], any: ['gain']}, 'overlays/time-saved': ['before', 'after'], 'overlays/price': ['before', 'after'],
   'three/many-reels': {talk: ['asks'], ui: [], any: ['title']}, 'three/every-network': {ui: ['nets'], cutout: ['days', 'week'], any: ['nets', 'title']}, 'three/round-speaker': {bolt: ['title'], cutout: ['title'], any: []},
+  'moments/one-ask': ['ask', 'title', 'lines'], 'moments/three-asks': ['asks', 'title', 'lines'],
+  'moments/look-pick': {talk: ['names', 'say', 'lines'], ui: ['names', 'button', 'lines'], cutout: ['names', 'note', 'lines'], any: ['names', 'lines']},
+  'moments/plan-yes': {talk: ['parts', 'at', 'titles', 'plan', 'yes', 'title', 'lines'], any: ['parts', 'at', 'titles', 'ask', 'approved', 'title', 'lines']},
 };
 function figureProblems(o, name, variant) {
   const all = Object.hasOwn(OWN_FIGURES, o.piece) ? OWN_FIGURES[o.piece] : [], wanted = Array.isArray(all) ? all : (Object.hasOwn(all, variant) ? all[variant] : all.any), props = isObject(o.props) ? o.props : {};
   const missing = wanted.filter(prop => props[prop] === undefined || props[prop] === '' || (Array.isArray(props[prop]) && !props[prop].some(v => v !== '')));
-  return missing.length ? [`${name}: write ${missing.map(prop => `"${prop}"`).join(', ')} in its props, as the person says it; without that the library's sample figures would show as if they were true.`] : [];
+  return missing.length ? [`${name}: write ${missing.map(prop => `"${prop}"`).join(', ')} in its props, as the person says it; without that the library's samples would show as if they were true.`] : [];
 }
 
 /**

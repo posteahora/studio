@@ -69,6 +69,12 @@ test('a 3D scene is refused with the library\'s pictures or sample words, and sa
   assert.doesNotMatch(said('many-reels', {items}, 'ui'), /sample/); assert.match(said('every-network', {items, title: 'Everywhere'}, 'cutout'), /write "days", "week"/);
 });
 
+test('a scene that edits the shot needs the words of the video, those of its look', () => {
+  const said = (piece, props, variant) => problemsOf(video({variant, overlays: [{piece: `moments/${piece}`, start: 2, end: 6, cutaway: true, props}]})).join(), lines = ['uno', 'dos', 'tres'];
+  assert.match(said('one-ask', {ask: 'Edita mi clip'}, 'bolt'), /write "title", "lines"/); assert.deepEqual(said('one-ask', {ask: 'Edita mi clip', title: 'Tres errores', lines}, 'bolt'), '');
+  assert.match(said('look-pick', {names: ['Rayo'], lines}, 'ui'), /write "button"/); assert.equal(said('look-pick', {names: ['Rayo'], lines}, 'bolt'), '');
+});
+
 test('a colour set may put every screen on one ground', () => {
   assert.equal(paletteOf('night', theme.palettes).ground, 'dark'); assert.equal('ground' in paletteOf('brand', theme.palettes), false);
 });

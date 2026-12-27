@@ -173,7 +173,7 @@ function choreograph(svg, moves) {
 
 // ---------------------------------------------------------------- the person's video
 /** Where the top of the head is in the drawings, as a share of the frame. */
-const HEAD_AT = .2135, FACE = {x: .32, y: .27, w: .36, h: .26};
+export const HEAD_AT = .2135, FACE = {x: .32, y: .27, w: .36, h: .26};
 const sizeOf = i => [i.videoWidth || i.naturalWidth || i.width, i.videoHeight || i.naturalHeight || i.height];
 const flat = {};
 function paint(canvas, now) {
