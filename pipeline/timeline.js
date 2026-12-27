@@ -255,12 +255,13 @@ function checkTransition(transition, label, library) {
   problems.push(...optionProblems(transition?.params, label, 'params'));
   return problems;
 }
-const OPTION_NUMBERS = ['cut', 'top', 'bottom', 'line_at'], finite = v => typeof v === 'number' && Number.isFinite(v);
+const OPTION_NUMBERS = ['cut', 'top', 'bottom', 'line_at'], finite = v => typeof v === 'number' && Number.isFinite(v), share = v => finite(v) && v >= 0 && v <= 1;
 /** Problems with the options of a transition ("params") or an effect ("props"): an object, with numbers where a place in the frame is named. */
 function optionProblems(options, label, field) {
   if (options == null) return [];
   if (typeof options !== 'object' || Array.isArray(options)) return [`${label}: "${field}" must be an object, e.g. {"amount": 0.5}.`];
-  const problems = OPTION_NUMBERS.filter(k => options[k] != null && !finite(options[k])).map(k => `${label}: "${field}.${k}" must be a number from 0 to 1 (a height in the frame).`);
+  const problems = OPTION_NUMBERS.filter(k => options[k] != null && !(k === 'line_at' ? share : finite)(options[k])).map(k => `${label}: "${field}.${k}" must be a number from 0 to 1 (a height in the frame).`);
+  if (options.eye != null && !(Array.isArray(options.eye) && options.eye.length === 2 && options.eye.every(share))) problems.push(`${label}: "${field}.eye" must be two numbers from 0 to 1, [x, y]: where the round of the letter is in the frame.`);
   if (options.box != null && !(Array.isArray(options.box) && options.box.length === 4 && options.box.every(finite))) problems.push(`${label}: "${field}.box" must be four numbers, [x, y, width, height].`);
   return problems;
 }
@@ -683,7 +684,7 @@ function sampleProblems(o, name) {
 function needProblems(piece, props, name, library, variant) {
   const {variant: look, images = 0} = library?.needs?.get(piece) ?? {}, out = [], looks = library?.looks ?? [], worn = looks.includes(variant) ? variant : looks[0];
   if (look && worn && look !== worn && variant !== null) out.push(`${name}: it is drawn for the look "${look}" and this video wears "${worn}". Choose a piece marked "${worn}" (or with no mark, which goes with every look), or give the whole video "variant": "${look}".`);
-  const given = isObject(props) && Array.isArray(props.images) ? props.images : [], own = given.filter(src => typeof src === 'string' && /^\/projects\/|^https:\/\//.test(src)).length;
+  const given = isObject(props) && Array.isArray(props.images) ? props.images : [], own = given.filter(src => typeof src === 'string' && src.startsWith('/projects/')).length;
   if (own < images) out.push(`${name}: give it "images", ${images === 1 ? 'a picture' : `${images} pictures`} of the user's own (${own} given), each by its address from the root ("/projects/<name>/img/before.jpg"); without that the library's samples would show. No such pictures? Ask the user for them, or choose another piece.`);
   return out;
 }
@@ -705,7 +706,7 @@ export function checkFootageStoryboard(storyboard, library, libraryOf = () => li
     if (isMoment(o) && o.end > o.start) problems.push(...momentProblems(o, name, storyboard));
     if ((o.theme ?? storyboard.theme) === 'modern') problems.push(...sampleProblems(o, name));
     if ((o.theme ?? storyboard.theme) === 'posteahora-launch') problems.push(...sampleProblems(o, name), ...pictureProblems(o, name), ...figureProblems(o, name, typeof storyboard.variant === 'string' ? storyboard.variant : 'talk'));
-    problems.push(...needProblems(o.piece, o.props, name, from, o.theme && o.theme !== storyboard.theme ? null : storyboard.variant));
+    problems.push(...needProblems(o.piece, o.props, name, from, o.theme && o.theme !== storyboard.theme ? null : storyboard.variant ?? undefined));
     // "behind": true = under the clip's windows (layouts); "person" = over the clip but behind the person (cut out per frame when the video is made)
     // "around" = the far half behind the person, the near half in front (pieces that wrap round the speaker)
     if (o.behind !== undefined && ![true, false, 'person', 'around'].includes(o.behind)) problems.push(`${name}: "behind" is true (under the clip's windows), "person" (behind the person) or "around" (round the person: the far half behind, the near half in front), got ${JSON.stringify(o.behind)}.`);

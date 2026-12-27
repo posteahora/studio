@@ -31,6 +31,7 @@ test('a piece of the other look is refused, one for both looks is not', () => {
   const tag = {piece: 'overlays/price-tag', props: {before: '9 €', after: '5 €', note: 'hoy'}};
   assert.equal(problems(tag), '');
   assert.equal(problems(tag, 'line'), '');
+  assert.match(problems({piece: 'overlays/new-price'}, null), /drawn for the look "window" and this video wears "line"/);
   assert.match(problems(tag, 'window'), /drawn for the look "line" and this video wears "window"/);
   assert.equal(problems({piece: 'moments/glass-offer', cutaway: true, props: {images: ['/projects/a/img/1.jpg']}}, 'window'), '');
 });
@@ -39,5 +40,14 @@ test('a piece that shows pictures asks for as many as it needs, and for the user
   const pair = images => problems({piece: 'overlays/then-now', props: {images}}, 'window');
   assert.match(pair(['/projects/a/img/1.jpg']), /2 pictures of the user's own \(1 given\)/);
   assert.match(pair(['/projects/a/img/1.jpg', '/library/_shared/sample/places/cafe.svg']), /1 given/);
+  assert.match(pair(['/projects/a/img/1.jpg', 'https://example.com/2.jpg']), /1 given/);       // the 3D scenes draw only what is in the project
   assert.equal(pair(['/projects/a/img/1.jpg', '/projects/a/img/2.jpg']), '');
+});
+
+test('a transition is told where in the frame its line or letter is, in shares of the frame', () => {
+  const cut = (name, params) => checkFootageStoryboard({theme: 'nordic', footage: {file: 'footage.mp4', duration: 20}, captionTrack: [{start: 0, end: 20, hide: true}], transitions: [{name, at: 5, params}]}, readLibrary('nordic')).join('\n');
+  assert.equal(cut('through_letter', {eye: [.5, .43]}), '');
+  for (const eye of ['x', 5, [1, 2, 3], [.5, 4]]) assert.match(cut('through_letter', {eye}), /"params.eye" must be two numbers from 0 to 1/);
+  assert.equal(cut('underline_open', {line_at: .6}), '');
+  assert.match(cut('underline_open', {line_at: 1e300}), /"params.line_at" must be a number from 0 to 1/);
 });
