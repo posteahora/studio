@@ -89,6 +89,7 @@ const updateSettings = defineTool({
   description:
     'Replaces the user’s own settings; anything left out falls back to the defaults, so send every value they should keep (read them first). ' +
     'Shape: {"me": {"name", "handle", "role", "brand", "keyword", "avatar"}, "audio": {"voiceLufs", "truePeak", "music": {"gain", "max", "duck"}, "effects": {"gain", "offset", "max", "duck"}}, "captions": {"bottom"}, "voice": {"provider": kokoro|elevenlabs|recorded}}. ' +
+    'The user’s own colour sets ("palettes") and the colours their next videos start with ("palette") stay as they are when left out. ' +
     'The style profile is not a setting: save it with contentskills_save_style. Change settings only when the user asks.',
   input: Type.Object({ own: Type.Record(Type.String(), Type.Unknown(), { description: 'The user’s own settings, whole.' }) }, { additionalProperties: false }),
   readOnly: false,

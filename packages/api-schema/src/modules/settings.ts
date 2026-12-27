@@ -26,7 +26,7 @@ export const settings = {
     method: 'PUT',
     path: '/v1/settings',
     auth: 'user',
-    summary: 'Replace your own settings. Keys you leave out fall back to the defaults.',
+    summary: 'Replace your own settings. Keys you leave out fall back to the defaults, except your colour sets (palettes, palette): those stay until you send null.',
     tags: ['settings'],
     body: Type.Object({ own: Loose }, { additionalProperties: false }),
     response: Settings,
