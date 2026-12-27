@@ -127,8 +127,7 @@ pencil line art, with the speaker's face (red, keep clear), the app safe zone (b
 side (rejected ones faded, the pick starred); footage storyboards get a panel each time a graphic appears or the
 layout changes, with the words being said. It takes about 20 seconds. Change the storyboard, sketch again, then send it for approval.
 
-The two walkthroughs below describe worked examples of the original open-source project (they are not shipped here). Read
-them for the method; each step says how it is done here.
+The two walkthroughs below show the method on two imagined videos, step by step.
 
 ### Walkthrough: a faceless video with an AI voice
 
@@ -139,20 +138,19 @@ small mushroom presenter talking along at the bottom.
 2. **Look.** A dark Claude-app field, an ivory middle
    stretch, one line of caption at the top with the key word highlighted. That is the `minimal` theme (`charcoal` and
    `claude` modes) plus the Claude app kit (theme `ui/claude`) for the terminal, the prompt and the work log.
-3. **Voice.** One take of the whole script from a paid ElevenLabs voice at 1.1x. In the example a local script
-   (`split-voice.py`) transcribed it, lined the script up with it and cut one clip per shot in the middle of each pause
-   (`"voice": {"provider": "recorded"}`). Here that is job kind `voice` with `"recording"`: upload the take to
-   `voice/` and the job cuts it to the script. The free route is job kind `voice` with no recording: it narrates every shot with Kokoro
+3. **Voice.** One take of the whole script from a paid ElevenLabs voice at 1.1x. Job kind `voice` with `"recording"`: upload the take to
+   `voice/` and the job cuts it to the script, one clip per shot, in the middle of each pause
+   (`"voice": {"provider": "recorded"}`). The free route is job kind `voice` with no recording: it narrates every shot with Kokoro
    and gives real word timings too.
-4. **Storyboard from a script.** In the example `build-storyboard.mjs` writes the storyboard. Not available in the
-   hosted service: build scripts; write the storyboard JSON yourself and save it with `contentskills_save_storyboard`.
+4. **Storyboard from a script.** Write the storyboard JSON yourself and save it with `contentskills_save_storyboard`
+   (build scripts are not available in the hosted service).
    Each shot has its narration, the piece
    that draws it, and beats timed to the word that triggers them (look the word's start up in
    `voice/voice.json`, which the voice job writes; `contentskills_list_files {name, prefix: "voice/"}` links it): a stamp, a tile, a tick. `"lead": 0` makes each cut land on the first word; `"emphasis"` marks
    the caption words; `"camera"` adds a slow push and a kick on stressed words; `"sounds"` puts an effect on each beat.
 5. **Extras.** A music bed goes under the voice with `"music": {"name": "<id>"}` once the user has added one of their own (none ship): `contentskills_add_music`, or "Connect and settings" in the web app. `"presenter": {"name": "mushroom", …}` is the
    character: its mouth follows the narration, and `room` scales the graphics so they sit above it. The hook's wall of
-   clips is made from the user's own videos (in the example by a local `make-clips.sh`; here, upload the clips to `assets/`).
+   clips is made from the user's own videos: upload the clips to `assets/`.
 6. **Audition and check.** Save the storyboard (the check runs), then job kind `stills`: one image per shot, candidates side by side.
 7. **Project page, approval, make.** The user watches the storyboard on `/projects/<name>`, leaves a note
    on any scene, then presses "Approve and make the video". The `make` job narrates, draws, mixes and runs the quality check.
@@ -164,7 +162,7 @@ This walkthrough shows what the format can do, not how much to use: most talking
 
 One raw take of someone talking to their phone, 80 seconds long, edited down to 36 seconds in the Neon Coast theme. The idea
 of the edit: the speaker keeps stepping into a neon coast world (cel-shaded, sunset grade, a 3D scene behind them that shows
-what they are saying) and back out to the real kitchen, where the real tools are the proof. It has 18 graphics, 16
+what they are saying) and back out to the real room, where the real tools are the proof. It has 18 graphics, 16
 effects and 16 layout changes.
 
 1. **Cut.** Upload the raw take to `raw/` (`contentskills_create_upload_url`, then `contentskills_complete_upload`).
@@ -174,9 +172,8 @@ effects and 16 layout changes.
 2. **Prepare.** Job kind `footage` takes `edit/clean.mp4` and `edit/words.json`,
    finds the face at every moment (`faces.json`) and writes a starter storyboard in the theme the project's
    storyboard names in `"theme"` (`neon-coast` here). The job takes no theme input of its own.
-3. **Storyboard from the words.** In the example `build-storyboard.py` writes the storyboard with every time taken from
-   `words.json`; here, read the words with `contentskills_get_words {name}` and write the storyboard yourself.
-   It has 14 sections, each with a job: hook, demo, proof, contrast, turn, payoff, ask.
+3. **Storyboard from the words.** Read the words with `contentskills_get_words {name}` and write the storyboard yourself, with
+   every time taken from them. It has 14 sections, each with a job: hook, demo, proof, contrast, turn, payoff, ask.
 4. **In and out, on the words.**
    - **In:** three effects start together on a word, `cel_shade`, `sunset_grade` and `pop_flash`, and a `three/` scene
      plays behind the speaker: billboards showing their own reels (`three/reel-billboards`), a chase under police
@@ -192,10 +189,10 @@ effects and 16 layout changes.
 5. **Check and approve.** Save (the check runs), job kind `sketch`, then the project page for the user's approval.
 6. **Make, then review.** Job kind `make` writes `out/cut.mp4` and runs the quality check (nothing on the face, captions
    in the safe zone, loudness). Under "Review the video" the user marks what to change; each note re-makes only its own
-   section (job kind `patch` with `"section"`, and `"label"` and `"marks": ["m3"]` for what changed and the notes it answers). This video took 19 notes and 6 kept versions (`out/cut-v1.mp4` to `cut-v6.mp4`).
+   section (job kind `patch` with `"section"`, and `"label"` and `"marks": ["m3"]` for what changed and the notes it answers). Each re-make keeps the version before it (`out/cut-v1.mp4`, `cut-v2.mp4`, …).
    `contentskills_get_history {name}` lists the section changes and the kept versions; job kind `undo` (`"change"`: an id, or `"last"`) takes one back.
-7. **Trims.** Four stretches of dead air found on the review page were cut from the finished video without a re-make
-   (`edit/trims.json`; job kind `trim` with `"cuts": [{"start", "end"}]`, seconds on the current video); every graphic stayed on its word.
+7. **Trims.** Dead air found on the review page is cut from the finished video without a re-make
+   (`edit/trims.json`; job kind `trim` with `"cuts": [{"start", "end"}]`, seconds on the current video); every graphic stays on its word.
 8. **Finish.** "Finish video" on the project page copies the approved version to `out/final.mp4`. Only the user can
    finish or reopen a video; there is no tool for it.
 
