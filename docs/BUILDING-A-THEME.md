@@ -202,6 +202,9 @@ A base theme can draw all of its blocks in more than one way, and a video wears 
   (every frame drawn anew from its second, for letters that are typed, counters and lines that grow); it also loads the user's
   pictures, and with `around: true` a drawing has a part behind the person and a part in front).
 - A caption style made for one look has `"variant"` in `captions/catalog.json`; the check keeps a video to the styles of its own look.
+- Pieces can be made for one look each instead: the same `"variant"` in the piece's catalog entry (`library/themes/nordic`). `"images": 2` there says
+  how many pictures of the user's own it needs, and `says: true` in the piece's `meta` says that all its props are the video's own words and
+  figures. The check asks for what is missing, so that no sample ends up in somebody's video.
 
 ### Fonts
 

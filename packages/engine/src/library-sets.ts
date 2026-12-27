@@ -1,5 +1,6 @@
 import type { Collection, LibraryItem } from '@contentskills/library';
 import type { LibrarySets } from '../vendor/timeline.js';
+import { variantsOf } from '../vendor/variant.js';
 
 /** Finds a theme or UI kit by the name a storyboard uses; built-in or the user's own. */
 export type ThemeLookup = (slug: string) => Collection | undefined;
@@ -21,8 +22,13 @@ const ids = (shared: Collection, categoryId: string) => everyItem(shared, catego
  */
 export function librarySetsOf(theme: Collection, shared: Collection): LibrarySets {
   const sets: LibrarySets = { pieces: new Set(), captions: new Set(), effects: new Set(), transitions: new Set() };
+  const needs: NonNullable<LibrarySets['needs']> = new Map();
   for (const { category, item } of [...everyItem(theme), ...worn(shared)]) {
     if (item.ref) sets.pieces.add(item.ref);
+    const { variant, images } = item.extra ?? {};
+    if (item.ref && category !== 'captions' && (variant || images) && !needs.has(item.ref)) {
+      needs.set(item.ref, { ...(typeof variant === 'string' ? { variant } : {}), ...(typeof images === 'number' ? { images } : {}) });
+    }
     if (category === 'captions') sets.captions.add(item.id);
     // Effects that change one frame at a time; the time-bending ones and the footage demos are not wired in.
     if (category === 'effects' && !['Time', 'On footage'].includes(item.group ?? '')) sets.effects.add(item.id);
@@ -32,7 +38,7 @@ export function librarySetsOf(theme: Collection, shared: Collection): LibrarySet
   for (const category of ['signature', 'overlay-fx', 'element-fx', 'edit-fx']) {
     for (const id of ids(shared, category)) sets.effects.add(id);
   }
-  return sets;
+  return { ...sets, needs, looks: variantsOf(theme.manifest.variants).map((look) => look.id) };
 }
 
 export const soundsOf = (shared: Collection) => new Set(ids(shared, 'sfx'));

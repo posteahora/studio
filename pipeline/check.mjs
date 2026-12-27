@@ -6,7 +6,7 @@ import {fileURLToPath} from 'node:url';
 import {join} from 'node:path';
 import {themePath, COMMON} from '../library/_shared/themes.js';
 import {paletteProblem} from '../library/_shared/palette.js';
-import {captionVariantProblems, namedVariantProblems, variantProblem} from '../library/_shared/variant.js';
+import {captionVariantProblems, namedVariantProblems, variantOf, variantProblem, variantsOf} from '../library/_shared/variant.js';
 import {STYLE_NAME, isStyleName} from '../library/_shared/style.js';
 import {isProjectFile} from './timeline.js';
 import {bandText, needsBacking} from './caption-band.mjs';
@@ -37,12 +37,13 @@ function catalogFiles(theme) {
 
 /** Everything a storyboard may reference, read from the library catalogs. */
 export function readLibrary(theme = DEFAULT_THEME) {
-  const pieces = new Set(), captions = new Set(), effects = new Set(), transitions = new Set(), dir = join(root, 'library', themePath(theme));
+  const pieces = new Set(), captions = new Set(), effects = new Set(), transitions = new Set(), needs = new Map(), dir = join(root, 'library', themePath(theme));
   if (!existsSync(dir)) throw Error(`No such theme "${theme}". Themes: ${readdirSync(join(root, 'library', 'themes')).filter(n => !n.includes('.')).join(', ')}`);
   for (const {category, file} of catalogFiles(theme)) {
     const data = JSON.parse(readFileSync(file, 'utf8'));
     for (const item of [...(data.items ?? []), ...(data.retired ?? [])]) {      // no items: a theme's art/catalog.json lists images, not pieces. retired: off the menu for new storyboards, still valid in old ones
       if (item.piece) pieces.add(item.piece);
+      if (item.piece && category !== 'captions' && (item.variant || item.images) && !needs.has(item.piece)) needs.set(item.piece, {variant: item.variant, images: item.images});
       if (category === 'captions') captions.add(item.id);
       // Effects that change one frame at a time; the time-bending ones and the footage demos are not wired in.
       if (category === 'effects' && !['Time', 'On footage'].includes(item.group)) effects.add(item.id);
@@ -58,7 +59,8 @@ export function readLibrary(theme = DEFAULT_THEME) {
   if (existsSync(elementFx)) for (const item of JSON.parse(readFileSync(elementFx, 'utf8')).items) effects.add(item.id);
   const editFx = join(root, 'library', '_shared', 'edit-fx', 'catalog.json');               // edit effects (layers_3d, giant_city, …), shared by every theme
   if (existsSync(editFx)) for (const item of JSON.parse(readFileSync(editFx, 'utf8')).items) effects.add(item.id);
-  return {pieces, captions, effects, transitions};
+  const looks = variantsOf(JSON.parse(readFileSync(join(dir, 'theme.json'), 'utf8')).variants).map(v => v.id);
+  return {pieces, captions, effects, transitions, needs, looks};
 }
 
 const libraries = {};
@@ -267,8 +269,9 @@ function captionProblems(project, storyboard) {
   const own = read(join(root, 'library', themePath(storyboard.theme ?? DEFAULT_THEME), 'captions/catalog.json')), styles = [...own, ...read(SHARED_CAPTIONS).filter(s => !own.some(o => o.id === s.id))];
   const used = [storyboard.captions, ...objectsOf(storyboard.captionTrack).filter(c => !c.theme).map(c => c.style)].filter(Boolean);
   // inkOnLight: a style that draws dark ink over a bright picture by itself (it reads the picture's tone) is fine too.
-  const ok = i => i.backed || i.inkOnLight;
-  const quality = readQuality(join(root, 'library')), backed = styles.filter(i => ok(i) && statusOf(quality, qualityName('captions', i), storyboard.theme ?? DEFAULT_THEME) !== 'hidden').map(i => i.id);
+  const ok = i => i.backed || i.inkOnLight, theme = themePath(storyboard.theme ?? DEFAULT_THEME);
+  const worn = variantOf(storyboard.variant, JSON.parse(readFileSync(join(root, 'library', theme, 'theme.json'), 'utf8')).variants), mine = i => !i.variant || i.variant === worn;
+  const quality = readQuality(join(root, 'library')), backed = styles.filter(i => ok(i) && mine(i) && statusOf(quality, qualityName('captions', i), storyboard.theme ?? DEFAULT_THEME) !== 'hidden').map(i => i.id);
   const weak = [...new Set(used)].filter(id => styles.some(i => i.id === id && !ok(i)));
   return weak.length && backed.length ? [`captions "${weak.join('", "')}": plain letters with no box, and the picture behind the captions is ${bandText(band)}, so they would be hard to read. Use a style with its own box or outline: ${backed.join(', ')}.`] : [];
 }

@@ -68,6 +68,14 @@ describe('what the checker catches', () => {
     expect(about({ theme: 'modern', variant: 'bolt' })).toContain('Remove "variant"');
   });
 
+  it('keeps a video to the pieces of its look, with its own pictures', () => {
+    const video = (overlays: object[], more: object = {}) => ({ ...copy(talkingHead), theme: 'nordic', captions: 'line-grows', overlays, ...more }) as unknown as Storyboard;
+    const about = (piece: string, props: object, more?: object) => check(video([{ piece, start: 0, end: 3, props }], more)).problems.filter((problem) => problem.includes(piece)).join('\n');
+    expect(about('overlays/new-price', {}, { variant: 'line' })).toContain('it is drawn for the look "window" and this video wears "line"');
+    expect(about('overlays/new-price', {}, { variant: 'window', captions: 'labels' })).not.toContain('look "window"');
+    expect(about('overlays/product', {}, { variant: 'window', captions: 'labels' })).toContain('picture');
+  });
+
   it('names a candidate field it does not know instead of dropping it', () => {
     const broken = copy(faceless) as Storyboard;
     broken.shots[0].candidates[0].overlays = [{ piece: 'scenes/backdrop' }];

@@ -4,12 +4,15 @@
 
 /** The props that carry words or figures. Style props (tones, colours, sizes, positions) keep their defaults silently. */
 const CONTENT = new Set(['title', 'unit', 'label', 'labels', 'items', 'value', 'values', 'total', 'points', 'series', 'rows', 'nodes', 'days', 'data', 'note', 'kicker', 'sub', 'caption', 'a', 'b']);
+/** Props that are style in a piece whose meta has "says: true": all of its other props are words and figures of the video itself. */
+const STYLE = new Set(['ground', 'way']);
 
 /** The content props a piece's defaults fill with sample words or figures. Empty ones ('' or []) show nothing and are left out. */
 export function sampleKeys(source) {
   const start = /export\s+const\s+defaults\s*=\s*\{/.exec(source); if (!start) return [];
+  const all = /export\s+const\s+meta\s*=\s*\{[^}]*\bsays:\s*true\b/.test(source), counts = name => (all ? !STYLE.has(name) : CONTENT.has(name));
   const found = []; let depth = 1, quote = null, key = '', value = null;
-  const close = () => { if (value !== null && CONTENT.has(key.trim().replace(/^['"]|['"]$/g, ''))) { const v = value.trim(); if (v && !/^(''|""|``|\[\s*\]|null|undefined|false|'\{me\..*)$/.test(v)) found.push(key.trim().replace(/^['"]|['"]$/g, '')); } key = ''; value = null; };
+  const close = () => { if (value !== null && counts(key.trim().replace(/^['"]|['"]$/g, ''))) { const v = value.trim(); if (v && !/^(''|""|``|\[\s*\]|null|undefined|false|'\{me\..*)$/.test(v)) found.push(key.trim().replace(/^['"]|['"]$/g, '')); } key = ''; value = null; };
   for (let i = start.index + start[0].length; i < source.length && depth > 0; i++) {
     const c = source[i];
     if (quote) { if (c === '\\') { value += c + source[++i]; continue; } if (c === quote) quote = null; }

@@ -257,7 +257,7 @@ function checkTransition(transition, label, library) {
   problems.push(...optionProblems(transition?.params, label, 'params'));
   return problems;
 }
-const OPTION_NUMBERS = ['cut', 'top', 'bottom'], finite = v => typeof v === 'number' && Number.isFinite(v);
+const OPTION_NUMBERS = ['cut', 'top', 'bottom', 'line_at'], finite = v => typeof v === 'number' && Number.isFinite(v);
 /** Problems with the options of a transition ("params") or an effect ("props"): an object, with numbers where a place in the frame is named. */
 function optionProblems(options, label, field) {
   if (options == null) return [];
@@ -424,7 +424,7 @@ export function buildFootageTimeline(storyboard, words = [], faces = null) {
   // A picture that parts along a line parts under the chin, where the face stands just before the cut.
   const underChin = at => { const f = faces?.track?.length ? faceInFrame(storyboard, faces.track, Math.max(0, at - 1 / format.fps), format) : null; return f ? {cut: Math.round(Math.min(.8, Math.max(.4, f.y + f.h + .035)) * 1000) / 1000} : {}; };
   // Shader transitions sit on a cut in the picture, e.g. where a full-screen cutaway starts or ends.
-  const cuts = (storyboard.transitions ?? []).map(t => ({name: t.name, frame: Math.round(t.at * format.fps), frames: Math.max(2, Math.round((t.seconds ?? .4) * format.fps)), params: ['frame_cut', 'bolt_crack'].includes(t.name) && t.params?.cut == null ? {...t.params, ...underChin(t.at)} : t.params, ...(t.theme ? {theme: t.theme} : {})}));
+  const cuts = (storyboard.transitions ?? []).map(t => ({name: t.name, frame: Math.round(t.at * format.fps), frames: Math.max(2, Math.round((t.seconds ?? .4) * format.fps)), params: ['frame_cut', 'bolt_crack', 'open_on_line'].includes(t.name) && t.params?.cut == null ? {...t.params, ...underChin(t.at)} : t.params, ...(t.theme ? {theme: t.theme} : {})}));
   // Caption words may be marked from the storyboard: "emphasis" (word numbers, or {number: level}; level 2 stands alone) and "captionBreaks" (a new phrase starts at these words).
   const levels = Array.isArray(storyboard.emphasis) ? Object.fromEntries(storyboard.emphasis.map(i => [i, 1])) : storyboard.emphasis ?? {}, breaks = new Set(storyboard.captionBreaks ?? []);
   // A caption-track entry with "tone" (e.g. "light" or "claude" while the backdrop is light) gives that tone to the words spoken in it; styles that know tones draw them in dark ink.
@@ -677,6 +677,19 @@ function sampleProblems(o, name) {
   return wanted.some(key => own(props[key])) ? [] : [`${name}: give it the user's own picture in ${wanted.map(key => `"${key}"`).join(' or ')}; without one the library's sample would show. No such picture? Ask the user for it, or choose another piece.`];
 }
 
+/**
+ * What a piece's catalog entry asks for: `variant`, the look of the theme it is drawn for, and `images`, the least number of the user's own
+ * pictures it shows. Without them the library's samples would stand in somebody's video. `needs` of a library: piece → {variant, images}.
+ * A `variant` of null: the piece is borrowed from another theme, whose looks this video does not wear.
+ */
+function needProblems(piece, props, name, library, variant) {
+  const {variant: look, images = 0} = library?.needs?.get(piece) ?? {}, out = [], looks = library?.looks ?? [], worn = looks.includes(variant) ? variant : looks[0];
+  if (look && worn && look !== worn && variant !== null) out.push(`${name}: it is drawn for the look "${look}" and this video wears "${worn}". Choose a piece marked "${worn}" (or with no mark, which goes with every look), or give the whole video "variant": "${look}".`);
+  const given = isObject(props) && Array.isArray(props.images) ? props.images : [], own = given.filter(src => typeof src === 'string' && /^\/projects\/|^https:\/\//.test(src)).length;
+  if (own < images) out.push(`${name}: give it "images", ${images === 1 ? 'a picture' : `${images} pictures`} of the user's own (${own} given), each by its address from the root ("/projects/<name>/img/before.jpg"); without that the library's samples would show. No such pictures? Ask the user for them, or choose another piece.`);
+  return out;
+}
+
 /** `library` = the storyboard theme's {pieces, captions, effects, transitions}; `libraryOf(theme)` reads another theme's, for overlays, effects and transitions that name their own ("theme": "neon-coast"); `sfx` = Set of sound names. */
 export function checkFootageStoryboard(storyboard, library, libraryOf = () => library, sfx = null) {
   const problems = eventSoundProblems(storyboard, sfx), duration = storyboard.footage?.duration;
@@ -694,6 +707,7 @@ export function checkFootageStoryboard(storyboard, library, libraryOf = () => li
     if (isMoment(o) && o.end > o.start) problems.push(...momentProblems(o, name, storyboard));
     if ((o.theme ?? storyboard.theme) === 'modern') problems.push(...sampleProblems(o, name));
     if ((o.theme ?? storyboard.theme) === 'posteahora-launch') problems.push(...sampleProblems(o, name), ...pictureProblems(o, name), ...figureProblems(o, name, typeof storyboard.variant === 'string' ? storyboard.variant : 'talk'));
+    problems.push(...needProblems(o.piece, o.props, name, from, o.theme && o.theme !== storyboard.theme ? null : storyboard.variant));
     // "behind": true = under the clip's windows (layouts); "person" = over the clip but behind the person (cut out per frame when the video is made)
     // "around" = the far half behind the person, the near half in front (pieces that wrap round the speaker)
     if (o.behind !== undefined && ![true, false, 'person', 'around'].includes(o.behind)) problems.push(`${name}: "behind" is true (under the clip's windows), "person" (behind the person) or "around" (round the person: the far half behind, the near half in front), got ${JSON.stringify(o.behind)}.`);

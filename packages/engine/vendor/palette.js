@@ -95,7 +95,8 @@ export function shadesOf(palette) {
   const item = main === light ? second : main;                                      // the one row of a list that stands out from the light ones
   const button = contrast(main, dark) > 3 ? dark : second;                          // a plate laid on the main colour
   const tag = contrast(main, light) >= 1.25 ? main : dark;                          // a label laid on the light colour
-  return {main, dark, light, second, onMain: on(main), onSecond: on(second), mark, onMark: on(mark), spark, tag, onTag: on(tag), item, onItem: on(item), button, onButton: on(button),
+  const paper = GROUNDS.includes(palette.ground) ? palette[palette.ground] : light;  // what the screens of the set are laid on, and what is written on it
+  return {paper, ink: on(paper), main, dark, light, second, onMain: on(main), onSecond: on(second), mark, onMark: on(mark), spark, tag, onTag: on(tag), item, onItem: on(item), button, onButton: on(button),
     deep: blend(dark, '#000000', .35), graphite: blend(dark, light, .13), line: blend(dark, light, .2), mute: blend(dark, light, .38), dim: blend(dark, light, .62), bone: blend(light, dark, .12)};
 }
 // ---------------------------------------------------------------- colours out of a picture

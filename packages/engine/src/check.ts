@@ -1,6 +1,6 @@
 import type { Collection } from '@contentskills/library';
 import { paletteProblem } from '../vendor/palette.js';
-import { captionVariantProblems, namedVariantProblems, variantProblem } from '../vendor/variant.js';
+import { captionVariantProblems, namedVariantProblems, variantOf, variantProblem } from '../vendor/variant.js';
 import { checkIdeas, checkSections, editMoves, mostMoves, ROOM, sectionsOf, secs } from '../vendor/sections.js';
 import {
   buildTimeline,
@@ -354,14 +354,15 @@ function captionProblems(input: CheckInput, ctx: Context): string[] {
   const { light = 0, busy = 0 } = (storyboard.footage && input.faces?.captionBand) || {};
   if (light <= 0.15 && busy <= 0.3) return [];
   const why = [light > 0.15 ? `bright for ${Math.round(light * 100)}% of the clip` : '', busy > 0.3 ? `busy for ${Math.round(busy * 100)}% of ${light > 0.15 ? 'it' : 'the clip'}` : ''].filter(Boolean).join(' and ');
-  let styles: { id: string; backed: boolean }[];   // backed: own box or outline, or dark ink by itself on bright pictures (inkOnLight)
+  let styles: ReturnType<typeof captionStylesOf>;   // backed: own box or outline, or dark ink by itself on bright pictures (inkOnLight)
   try {
     styles = captionStylesOf(ctx.theme(), input.shared);
   } catch {
     return [];
   }
   const used: string[] = [storyboard.captions, ...objectsOf(storyboard.captionTrack).filter((c) => !c.theme).map((c) => c.style)].filter(Boolean);
-  const backed = styles.filter((style) => style.backed && !isHidden('captionTrack', { style: style.id }, ctx.theme(), input.shared)).map((style) => style.id);
+  const worn = variantOf(storyboard.variant, ctx.theme().manifest.variants);
+  const backed = styles.filter((style) => style.backed && (!style.variant || style.variant === worn) && !isHidden('captionTrack', { style: style.id }, ctx.theme(), input.shared)).map((style) => style.id);
   const weak = [...new Set(used)].filter((id) => styles.some((style) => style.id === id && !style.backed));
   return weak.length && backed.length
     ? [`captions "${weak.join('", "')}": plain letters with no box, and the picture behind the captions is ${why}, so they would be hard to read. Use a style with its own box or outline: ${backed.join(', ')}.`]
