@@ -12,8 +12,12 @@ feed, a clip in an editor, one of sixteen videos, a magazine cover, two people a
 are about that. The entry takes `"cutaway": true`, 3 to 5 seconds, and a `captionTrack` entry with `"hide": true` for the same
 seconds; no transition on its edges.
 
+**3D** (category `three`, where the theme has scenes with the user's things): their reels on a ring, their app on a phone, their
+product on its box. One in 30 seconds, for the thing the video is about, and only with the user's own photos, screenshots or
+clips; ask for them when you plan. No picture, no scene: the check refuses the library's samples.
+
 **Neighbours.** Before you save, list the moments in order with the kind of each: face, window, field under the face, round the
-head, chest, type screen, diagram, scene with the video. No two in a row alike, no piece twice, at least five kinds in 30 seconds.
+head, chest, type screen, diagram, 3D, scene with the video. No two in a row alike, no piece twice, at least five kinds in 30 seconds.
 
 **Overlays: take, change or make.** An overlay shows a thing or an action (a price tag, a contract, a map); words alone are
 a text effect. For every moment that needs one, in this order, without asking the user:

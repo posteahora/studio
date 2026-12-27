@@ -214,7 +214,7 @@ agent ("make me a theme from minimal with my colours and the Sora font").
 | **Light and filters** | cop_lights, cel_shade, color_grade, light_neon, light_golden_hour, halation |
 | **Captions** | slam-word, panel-pop, heavy, one-word, letter-stagger, top-line |
 | **Text** | headline-slam, marquee-wall, quote-card, countdown, end-card |
-| **3D** | coin-spin, cash-rain, palm-horizon, sunset-drive, frame-corridor, panel-ring |
+| **3D** | coin-spin, cash-rain, palm-horizon, sunset-drive, phone, clients-globe |
 | **Charts** | bar-chart, donut, big-number, ranking, funnel, line-chart |
 | **Transitions** | page_turn, ink_swipe, zoom_through, swing_doors, tile_flip |
 | **Sounds** | 29 sound effects, all synthesized |

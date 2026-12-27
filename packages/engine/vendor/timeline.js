@@ -630,6 +630,26 @@ function momentProblems(o, name, storyboard) {
   return out;
 }
 
+/**
+ * What each 3D scene of `modern` shows of the user's: a prop with a picture ("image"), the "src" of every entry of "items", or, with a
+ * list, any one of its props. The library shows these scenes with drawn samples, which must never end up in somebody's video.
+ */
+export const OWN_THINGS = {
+  ...Object.fromEntries(['reel-ring', 'case-deck', 'photo-slats', 'gallery-walk', 'video-wall', 'three-reels', 'podium', 'steps-cube', 'screen-behind', 'windows-around', 'photos-around', 'clients-globe'].map(id => [`three/${id}`, ['items']])),
+  ...Object.fromEntries(['phone', 'laptop', 'app-layers', 'shopfront', 'neighbourhood', 'billboard'].map(id => [`three/${id}`, ['image']])),
+  'three/product-box': ['image', 'front'], 'three/book': ['image', 'cover'], 'three/floor-plan': ['walls'],
+};
+function sampleProblems(o, name) {
+  const wanted = Object.hasOwn(OWN_THINGS, o.piece) ? OWN_THINGS[o.piece] : null, props = isObject(o.props) ? o.props : {}, own = src => typeof src === 'string' && src !== '' && !src.startsWith('/library/_shared/sample/');
+  if (!wanted) return [];
+  if (wanted[0] === 'walls') return Array.isArray(props.walls) && props.walls.length ? [] : [`${name}: without "walls" it draws a made-up flat. Give the walls of the user's own plan as [x1, y1, x2, y2] in metres, or show a photo of the place instead.`];
+  if (wanted[0] === 'items') {
+    const items = Array.isArray(props.items) ? props.items : [], bare = items.findIndex(item => !own(item?.src));
+    return items.length && bare < 0 ? [] : [`${name}: ${items.length ? `entry ${bare + 1} of "items" has no picture` : 'it has no "items"'}. Give every entry a "src": a photo, a screenshot or a clip of the user's own. Too few of them? Choose another piece.`];
+  }
+  return wanted.some(key => own(props[key])) ? [] : [`${name}: give it the user's own picture in ${wanted.map(key => `"${key}"`).join(' or ')}; without one the library's sample would show. No such picture? Ask the user for it, or choose another piece.`];
+}
+
 /** `library` = the storyboard theme's {pieces, captions, effects, transitions}; `libraryOf(theme)` reads another theme's, for overlays, effects and transitions that name their own ("theme": "neon-coast"); `sfx` = Set of sound names. */
 export function checkFootageStoryboard(storyboard, library, libraryOf = () => library, sfx = null) {
   const problems = eventSoundProblems(storyboard, sfx), duration = storyboard.footage?.duration;
@@ -645,6 +665,7 @@ export function checkFootageStoryboard(storyboard, library, libraryOf = () => li
     if (!(o.start >= 0 && o.end > o.start)) problems.push(`${name}: needs "start" and a later "end", in seconds.`);
     if (o.start >= duration) problems.push(`${name}: starts after the footage ends (${duration}s).`);
     if (isMoment(o) && o.end > o.start) problems.push(...momentProblems(o, name, storyboard));
+    if ((o.theme ?? storyboard.theme) === 'modern') problems.push(...sampleProblems(o, name));
     // "behind": true = under the clip's windows (layouts); "person" = over the clip but behind the person (cut out per frame when the video is made)
     // "around" = the far half behind the person, the near half in front (pieces that wrap round the speaker)
     if (o.behind !== undefined && ![true, false, 'person', 'around'].includes(o.behind)) problems.push(`${name}: "behind" is true (under the clip's windows), "person" (behind the person) or "around" (round the person: the far half behind, the near half in front), got ${JSON.stringify(o.behind)}.`);

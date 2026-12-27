@@ -27,7 +27,11 @@ export const range = n => Array.from({length: n}, (_, i) => i);
 export const FULL = [0, 0, 1080, 1920];
 
 /** Text from a storyboard: any value as a short plain string. */
-export const plain = (value, most = 60) => (typeof value === 'string' || typeof value === 'number' ? String(value) : '').replace(/\s+/g, ' ').trim().slice(0, most);
+export const plain = (value, most = 60) => {
+  const text = (typeof value === 'string' || typeof value === 'number' ? String(value).slice(0, 400) : '').replace(/\s+/g, ' ').trim(); if (text.length <= most) return text;
+  // too long: cut between words, and never inside a figure
+  const space = text.lastIndexOf(' ', most), first = text.split(' ', 1)[0]; return space > 0 ? text.slice(0, space) : /\d/.test(first) ? first.slice(0, 24) : text.slice(0, most);
+};
 /** A list from a storyboard, at most `most` long, never empty when there is a sample. */
 export const list = (value, most, sample = []) => { const from = Array.isArray(value) && value.length ? value : sample; return from.slice(0, most); };
 export const object = value => value && typeof value === 'object' && !Array.isArray(value) ? value : {};
@@ -63,7 +67,7 @@ export function clock({beats = [], leave = 4, flow = false}, life, times) {
 const VIDEO = /\.(mp4|webm|mov|m4v)$/i;
 const heard = (node, name) => new Promise((ok, bad) => { const late = setTimeout(() => bad(Error('A clip did not answer in 15 s.')), 15000); node.addEventListener(name, () => { clearTimeout(late); ok(); }, {once: true}); node.addEventListener('error', () => { clearTimeout(late); bad(Error('A clip cannot be played. Save it as H.264 .mp4.')); }, {once: true}); });
 /** A picture or a clip of the project ("/projects/<project>/assets/<file>") or a sample reel. `ready(t)` puts a clip on that moment. */
-async function media(src, exact) {
+export async function media(src, exact) {
   if (typeof src !== 'string' || !/^\/(projects|library)\//.test(src)) throw Error(`"${plain(src)}" is not a picture or clip of this project. Write it as "/projects/<project>/assets/<file>".`);
   if (!VIDEO.test(src.split('?')[0])) { const picture = new Image(); picture.src = src; try { await picture.decode(); } catch { throw Error(`The picture could not be read: ${src}`); } return {picture, ready() {}, close() {}}; }
   const answer = await fetch(src); if (!answer.ok) throw Error(`The clip could not be read: ${src}`);
@@ -90,7 +94,7 @@ async function sampleShot() {
 // ---------- style ----------
 /** How wide 'Hamburg 2048 vistas' is at 100 px in the face the scenes were drawn with (Sofia Sans Extra Condensed, 900). */
 const MODEL = 906;
-function styleOf(look, palette) {
+export function styleOf(look, palette) {
   const s = palette ? shadesOf(palette) : null, [dark, light] = s ? [s.dark, s.light] : contrast(look.surface, '#FFFFFF') > contrast(look.ink, '#FFFFFF') ? [look.surface, look.ink] : [look.ink, look.surface];
   const main = s ? s.mark : [look.accent, look.accent2, light].find(c => contrast(c, dark) >= 3) ?? light;
   const on = back => contrast(back, dark) >= contrast(back, light) ? dark : light;
@@ -104,7 +108,7 @@ function styleOf(look, palette) {
 }
 
 /** The drawing tools of one piece, all in the theme's style. */
-function tools(style) {
+export function tools(style) {
   const {C, lean, round, font} = style, sizeFor = z => z * style.fit;
   const poly = (c, points, fill) => { c.fillStyle = fill; c.beginPath(); points.forEach((p, i) => i ? c.lineTo(...p) : c.moveTo(...p)); c.closePath(); c.fill(); };
   const box = (c, x, y, w, h, fill, r = 0) => { c.fillStyle = fill; c.beginPath(); r ? c.roundRect(x, y, w, h, r) : c.rect(x, y, w, h); c.fill(); };

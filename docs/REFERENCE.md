@@ -761,7 +761,7 @@ What each theme contains (overlays live in `panels/` in neon-coast, `scenes/` in
 
 | Theme | Overlays | Text animations | Filters | Transitions | Fonts | D3 | Three.js | Lottie | Total |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
-| `modern` | 18 | 28 | 8 | 8 | 12 | 10 | 6 | 12 | 102 |
+| `modern` | 18 | 28 | 8 | 8 | 12 | 10 | 24 | 12 | 120 |
 | `neon-coast` | 14 | 19 | 29 | 11 | 23 | 12 | 8 | 13 | 129 |
 | `minimal` | 18 | – | – | 4 | 4 | – | – | – | 26 |
 | `editorial` | 32 | 19 | 26 | 14 | 17 | 18 | 6 | 13 | 145 |
@@ -790,6 +790,13 @@ What each theme contains (overlays live in `panels/` in neon-coast, `scenes/` in
   cuts out the person (PP-HumanSeg), so the light lands on them. Use like any effect:
   `{"footage": {"look": {"name": "light_rembrandt", "amount": 0.8}}}` or a timed effect per section.
   Previews: the Library page, or `contentskills_list_library_items {slug, category: "effects", search: "light"}`.
+- **3D of `modern`** (category `three`): 24 scenes built from the user's own things, in the colours of the video. Their work (`reel-ring`,
+  `case-deck`, `photo-slats`, `gallery-walk`, `video-wall`, `three-reels`, `podium`), an app or a site (`phone`, `laptop`, `app-layers`), a shop
+  or a place (`product-box`, `shopfront`, `floor-plan`, `neighbourhood`, `billboard`, `plans`), an explanation (`steps-cube`, `book`,
+  `solid-word`, `clients-globe`) and four that stand round the speaker (`screen-behind`, `windows-around` and `photos-around` with
+  `"behind": "around"`; `message-blocks` and `three-reels` as plain overlays on the chest). The others are the whole picture:
+  `"cutaway": true`, about 4 seconds. A scene shows a real picture or it is not used: the check names the ones left with a sample
+  (`OWN_THINGS` in `pipeline/timeline.js`). A `src` may be a photo, a screenshot or a video. The kit is `library/_shared/scene3d.js`.
 - **Scenes with your video** (category `moments`, the same 18 in every theme; `contentskills_list_library_items {slug: "shared", category: "moments"}`):
   for 2.4 to 8 seconds the person's own shot becomes part of a drawn scene and goes on playing inside it: `feed`, `reel-cascade`,
   `edit-timeline`, `raw-to-edit`, `ask`, `script-boards`, `timeline-flight`, `reel-results`, `comment-word`, `three-formats`, `many-from-one` for
