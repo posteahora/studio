@@ -517,7 +517,7 @@ export function checkProject(input: CheckInput): CheckResult {
         ...checkIdeas(storyboard, (tried, full) => {
           const next = { ...input, storyboard: tried };
           return [...captionProblems(next, ctx), ...storyboardProblems(next, ctx), ...(!full || input.made ? [] : talkingHeadProblems(next, ctx, []))];
-        }, (list, entry) => ['overlays', 'effects', 'captionTrack'].includes(list) && isHidden(list, entry, ctx.theme(entry.theme || undefined), input.shared)),
+        }, (list, entry) => ['overlays', 'effects', 'transitions', 'captionTrack'].includes(list) && isHidden(list, entry, ctx.theme(entry.theme || undefined), input.shared)),
       );
     }
     if (problems.length) return { problems, summary: null };

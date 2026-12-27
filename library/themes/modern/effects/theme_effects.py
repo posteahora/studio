@@ -2,9 +2,9 @@
 
     EFFECTS = {name: fn(img, progress, amount, frame, seed, props=None) -> img}     BGR uint8 in and out
 
-The style: a near-black charcoal canvas (#111111) round full-bleed vertical pictures; the frame splits into
-staggered vertical strips, a 2x2 mosaic, a slot that widens or a card that punches up to full frame, on a
-fast beat (0.2 s grid) with expo-out arrivals and hard cuts. Colour comes from the footage only.
+The theme's filters now are the eight at the end: three grades for a whole video and five treatments for a moment,
+which enter and leave behind the theme's slanted edge or fade with the room. The strips, mosaics, strobes and punches
+before them are off the menu (library/quality.json) and kept for old videos.
 
 Every effect is stateless and deterministic (it sees one frame at a time; randomness only from seed and frame),
 never modifies its input, and fades to the untouched picture as amount goes to 0. Each takes options through
@@ -18,6 +18,7 @@ import math
 from functools import lru_cache
 import cv2
 import numpy as np
+import lighting
 
 CHAR = np.array([17, 17, 17], np.float32) / 255           # #111111 as BGR
 STEP = .2                                                   # the beat grid (s)
@@ -236,7 +237,153 @@ def slow_push(img, p, a, frame, seed, props=None):
     return _crop(img, z, fu, fv, W, H) if z > 1.0005 else img.copy()
 
 
+# ---------------------------------------------------------------- the eight
+# Grades correct the clip first: its cast and how bright the face is are measured once for the whole clip (`measure`,
+# called by the pipeline, which passes the answer as props["clip"]), so nothing pumps from frame to frame. Skin is
+# weighted out of every colour change. Colours come from the video's own set (props["palette"]).
+LEAN = .42                                                  # how far the theme's cuts lean, in frame widths top to bottom
+WORK = 540                                                  # width at which soft things (masks, blurs) are worked out
+
+
+def _ss(x): t = np.clip(x, 0, 1); return t * t * (3 - 2 * t)
+def _io(x): x = _c(x); return 4 * x ** 3 if x < .5 else 1 - (-2 * x + 2) ** 3 / 2
+def _lum(f): return cv2.transform(f, np.array([[.114, .587, .299]], np.float32))[..., None]
+def _up(m, img): h, w = img.shape[:2]; m = cv2.resize(m, (w, h), interpolation=cv2.INTER_LINEAR); return m if m.ndim == 3 else m[..., None]
+def _small(img): h, w = img.shape[:2]; k = min(1., WORK / w); return cv2.resize(img, (max(2, round(w * k)), max(2, round(h * k))), interpolation=cv2.INTER_AREA)
+def _colour(props, role, default): v = str((_p(props, 'palette', {}) or {}).get(role, default)).lstrip('#'); return np.array([int(v[k:k + 2], 16) for k in (4, 2, 0)], np.float32) / 255
+
+
+@lru_cache(maxsize=16)
+def _curve_table(contrast, pivot):
+    x = np.linspace(0, 1, 1024, dtype=np.float32)           # filmic contrast round a pivot, both ends pinned
+    return np.where(x < pivot, pivot * (x / pivot) ** contrast, 1 - (1 - pivot) * ((1 - x) / (1 - pivot)) ** contrast).astype(np.float32)
+def _curve(f, contrast, pivot=.45): return _curve_table(contrast, pivot)[(np.clip(f, 0, 1) * 1023 + .5).astype(np.int32)]
+
+
+def _skin(small):
+    """0..1: how much a pixel looks like skin, softened, at working size."""
+    hsv = cv2.cvtColor(_f(small), cv2.COLOR_BGR2HSV); d = np.minimum(np.abs(hsv[..., 0] - 18), 360 - np.abs(hsv[..., 0] - 18))
+    m = _ss(1 - (d - 14) / 20) * _ss((hsv[..., 1] - .08) / .14) * _ss((.85 - hsv[..., 1]) / .2)
+    return cv2.GaussianBlur(m.astype(np.float32), (0, 0), 1.6)
+
+
+def measure(frames):
+    """The clip's cast and the brightness of its face, from a few frames spread over it: {"wb": [b, g, r], "gain": n}."""
+    casts, gains = [], []
+    for i, image in enumerate(frames):
+        person = cv2.resize(lighting.person_mask(image, -1 - i), (216, 384)); f = _f(cv2.resize(image, (216, 384), interpolation=cv2.INTER_AREA)); l = _lum(f)[..., 0]
+        wall = f[(person < .2) & (f.max(-1) - f.min(-1) < .14) & (l > .25) & (l < .95)]
+        if len(wall) > 300: mean = wall.mean(0); casts.append(np.clip(mean.mean() / mean, .88, 1.12))
+        x, y, fw, fh = lighting._face(image, -1 - i); face = l[int(max(0, y - fh * .3) * 384):int((y + fh * .3) * 384), int(max(0, x - fw * .3) * 216):int((x + fw * .3) * 216)]
+        if face.size: gains.append(np.clip(.70 / max(.1, float(np.median(face))), 1., 2.2))
+    return {'wb': [round(float(v), 4) for v in np.median(casts, axis=0)] if casts else [1., 1., 1.], 'gain': round(float(np.median(gains)), 4) if gains else 1.}
+
+
+def _corrected(img, props, lift):
+    """The clip put right: most of its cast taken out, the face brought up without burning the whites, a little depth."""
+    clip = _p(props, 'clip', {}) or {}; wb = 1 + (np.array(clip.get('wb', [1, 1, 1]), np.float32) - 1) * .6 + np.array([-.012, 0, .012], np.float32)
+    gain = float(clip.get('gain', 1.)) * lift; x = np.arange(256, dtype=np.float32)[:, None] / 255 * wb
+    table = (1 - (1 - np.clip(x, 0, 1)) ** gain if gain > 1 else np.clip(x * gain, 0, 1)).astype(np.float32)
+    f = cv2.merge([table[:, c][img[..., c]] for c in range(3)])
+    small = _small(img); skin = _up(_skin(small), img); l = _lum(f)
+    low = _up(cv2.GaussianBlur(cv2.resize(l, small.shape[1::-1], interpolation=cv2.INTER_AREA), (0, 0), small.shape[1] * .045), img)
+    return np.clip(f + (l - low) * .14 * (1 - skin), 0, 1), skin
+
+
+def _saturate(f, k, skin, keep): l = _lum(f); s = skin * keep; return l + (f - l) * (k * (1 - s) + s)
+def _blend(img, f, a): return _u8(f if a >= 1 else _f(img) * (1 - a) + f * a)
+
+
+def grade_clean(img, p, a, frame, seed, props=None):
+    f, skin = _corrected(img, props, 1.10); return _blend(img, _saturate(_curve(f, 1.16), 1.07, skin, .8), a)
+
+
+def grade_warm(img, p, a, frame, seed, props=None):
+    f, skin = _corrected(img, props, 1.10); f = _curve(f, 1.10); s = _ss(_lum(f) * 1.2)
+    f = f * ((1 - s) * np.array([.93, .985, 1.06], np.float32) + s * np.array([.88, .985, 1.045], np.float32))
+    return _blend(img, _saturate(.028 + f * .965, 1.02, skin, .6), a)
+
+
+@lru_cache(maxsize=2)
+def _edges(h, w):
+    y, x = np.mgrid[0:h, 0:w].astype(np.float32); return (1 - .26 * _ss((np.hypot((x / w - .5) * 1.15, (y / h - .42) * .9) - .32) / .5))[..., None].astype(np.float32)
+
+
+def grade_deep(img, p, a, frame, seed, props=None):
+    f, skin = _corrected(img, props, .96); f = _curve(f, 1.36, .5); shade = 1 - _ss(_lum(f) * 2.1)
+    f = _saturate(f, .90, skin, .75) + shade * np.array([.030, .012, -.012], np.float32)
+    return _blend(img, f * _edges(*img.shape[:2]), a)
+
+
+@lru_cache(maxsize=2)
+def _along(h, w):
+    y, x = np.mgrid[0:h, 0:w].astype(np.float32); return ((x + .5) / w + LEAN * ((y + .5) / h - .5) + LEAN * .5) / (1 + LEAN)
+
+
+def _slanted(img, treated, p, a, props, line):
+    """`treated` behind the theme's leaning edge, which crosses the frame in half a second at the start and again at the end."""
+    h, w = img.shape[:2]; c, d, k = _along(h, w), _secs(props), w * .72; t, turn = p * d, min(.5, d * .4)
+    first, last = (_io(t / turn) * 1.06 - .03, _io((t - d + turn) / turn) * 1.06 - .03)
+    m = (np.clip((first - c) * k + .5, 0, 1) * np.clip((c - last) * k + .5, 0, 1))[..., None] * a
+    out = _f(img) * (1 - m) + treated * m
+    for edge in (first, last):
+        if -.02 < edge < 1.02: q = (np.clip(w * .0065 - np.abs(c - edge) * k * 1.4 + .5, 0, 1) * a)[..., None]; out = out * (1 - q) + line * q
+    return _u8(out)
+
+
+def _mono(f): return _curve(cv2.transform(f, np.array([[.06, .50, .44]], np.float32)), 1.32, .5)[..., None]
+
+
+def mono_cut(img, p, a, frame, seed, props=None):
+    return _slanted(img, .02 + np.repeat(_mono(_f(img)), 3, 2) * .97, p, a, props, _colour(props, 'main', '#ffffff'))
+
+
+def two_inks(img, p, a, frame, seed, props=None):
+    l = _mono(_f(img)); k = .56; low, high = _ss(l / k), _ss((l - k) / (1 - k)); dark, main, light = _colour(props, 'dark', '#111111'), _colour(props, 'main', '#ffffff'), _colour(props, 'light', '#ffffff')
+    if main.min() > .85: main = dark * .45 + light * .55     # black and white: the middle ink is their grey
+    return _slanted(img, (dark + (main - dark) * low) * (1 - high) + (main * .35 + light * .65) * high, p, a, props, _colour(props, 'main', '#ffffff'))
+
+
+def _held(p, props, ramp): d = _secs(props); t = p * d; ramp = min(ramp, d * .4); return min(_io(t / ramp), _io((d - t) / ramp))
+
+
+def person_colour(img, p, a, frame, seed, props=None):
+    f = _f(img); m = cv2.GaussianBlur(lighting.person_mask(img, frame), (0, 0), img.shape[1] * .006)[..., None]
+    k = _held(p, props, .45) * a * (1 - m); return _u8(f * (1 - k) + (_mono(f) * .50 + .012) * np.array([1.05, 1., .97], np.float32) * k)
+
+
+def soft_room(img, p, a, frame, seed, props=None):
+    m = lighting.person_mask(img, frame); h, w = img.shape[:2]; s = (max(2, w // 3), max(2, h // 3)); f = _f(img)
+    room = cv2.resize(1 - cv2.dilate(m, np.ones((max(3, w // 45) | 1,) * 2, np.uint8)), s, interpolation=cv2.INTER_AREA)[..., None]
+    light = cv2.resize(f, s, interpolation=cv2.INTER_AREA) ** 2.2 * room            # blurred as light is, and never with the person's own colours
+    near, far = (lambda x: cv2.GaussianBlur(x, (0, 0), s[0] * .036)), (lambda x: cv2.GaussianBlur(x, (0, 0), s[0] * .16))
+    b = (near(light) + far(light) * .02) / (near(room) + far(room) * .02 + 1e-4)[..., None]
+    b = np.clip(cv2.resize(b, (w, h), interpolation=cv2.INTER_CUBIC), 0, 1) ** (1 / 2.2)
+    k = _held(p, props, .6) * a * (1 - cv2.GaussianBlur(m, (0, 0), w * .003)[..., None]); return _u8(f * (1 - k) + b * .94 * k)
+
+
+def back_plate(img, p, a, frame, seed, props=None):
+    f = _f(img); h, w = img.shape[:2]; y, x = np.mgrid[0:h, 0:w].astype(np.float32); y, x = (y + .5) / h, (x + .5) / w
+    d = _secs(props); t = p * d; come, go = _io(t / min(.6, d * .4)), _io((t - d + min(.5, d * .4)) / min(.5, d * .4))
+    c, e = y + .13 * (x - .5), x + LEAN * (y - .5) * .6; top, bottom = float(_p(props, 'top', .10)), float(_p(props, 'bottom', .62))
+    band = np.clip((c - top) * h * .7 + .5, 0, 1) * np.clip((bottom - c) * h * .7 + .5, 0, 1)
+    wipe = np.clip((come * 1.5 - .25 - e) * w * .8 + .5, 0, 1) * np.clip((e - (go * 1.5 - .25)) * w * .8 + .5, 0, 1)
+    k = (band * wipe * (1 - cv2.GaussianBlur(lighting.person_mask(img, frame), (0, 0), w * .0025)))[..., None] * a
+    return _u8(f * (1 - k) + _colour(props, 'main', '#ffffff') * np.clip(.22 + _lum(f) * 1.22, 0, 1.06) * k)
+
+
+for _fn in (grade_clean, grade_warm, grade_deep): _fn.measure = measure
+
+
 EFFECTS = {
+    'grade_clean': grade_clean,
+    'grade_warm': grade_warm,
+    'grade_deep': grade_deep,
+    'person_colour': person_colour,
+    'mono_cut': mono_cut,
+    'two_inks': two_inks,
+    'back_plate': back_plate,
+    'soft_room': soft_room,
     'slow_push': slow_push,
     'exposure': exposure,
     'editorial_grade': editorial_grade,

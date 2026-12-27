@@ -535,6 +535,14 @@ On a shot, `transition` is the one INTO that shot from the shot before. In a foo
 A transition is centred on its cut and covers the whole frame: up to the cut the outgoing picture keeps
 moving while the incoming one is held on its first frame, after it the reverse. Length and audio never change.
 
+A full-screen piece that opens by itself (the screens of `modern`) stands open from its first frame when a transition is on the
+cut where it starts, and to its last one when a transition is on the cut where it ends: the transition does the opening. Hide the captions
+(`captionTrack`) from the first frame of the transition, `at` minus half its `seconds`, or they are cut with the picture.
+In `modern` each transition is made for one pair of pictures and the catalog's groups say which: speaker to screen
+(`slant_wipe`, `frame_cut`), speaker to what is shown (`slant_card`), screen to screen (`slant_push`, `plate_open`), screen back to
+the speaker (`slant_window`), speaker to speaker (`plate_sweep`, `slant_flash`). `frame_cut` finds the line under the chin and
+`plate_open` the marked plate; put `plate_open` only where the plate has already landed.
+
 They are GLSL shaders run on the GPU by the pipeline's shader engine (moderngl, offscreen):
 pixel transitions are one fragment shader; 3D mesh transitions cut the frame into tiles that a vertex
 shader moves in space. All are pure functions of the two frames and the progress. To add one, write a pixel
@@ -751,7 +759,7 @@ What each theme contains (overlays live in `panels/` in neon-coast, `scenes/` in
 
 | Theme | Overlays | Text animations | Filters | Transitions | Fonts | D3 | Three.js | Lottie | Total |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
-| `modern` | 18 | 28 | 24 | 11 | 12 | 10 | 6 | 12 | 121 |
+| `modern` | 18 | 28 | 8 | 8 | 12 | 10 | 6 | 12 | 102 |
 | `neon-coast` | 14 | 19 | 29 | 11 | 23 | 12 | 8 | 13 | 129 |
 | `minimal` | 18 | – | – | 4 | 4 | – | – | – | 26 |
 | `editorial` | 32 | 19 | 26 | 14 | 17 | 18 | 6 | 13 | 145 |
@@ -772,7 +780,10 @@ What each theme contains (overlays live in `panels/` in neon-coast, `scenes/` in
 - **Filters** (category `effects`) and **transitions** can be theme-specific: a built-in theme's `effects/theme_effects.py` and
   `transitions/theme_transitions.py` add to the shared engines without editing them. Not available in the hosted
   service: Python filters or effects in a custom theme; a custom theme uses its parent's.
-- **Lighting** (group "Lighting" in every theme's filters): 9 relighting setups for footage of a person,
+- **Filters of `modern`**: three grades for a whole video (`grade_clean`, `grade_warm`, `grade_deep`; every video takes one as `footage.look`,
+  `amount` 1), which measure the clip once and put its light and cast right first, and five treatments for a moment (`person_colour`,
+  `mono_cut`, `two_inks`, `back_plate`, `soft_room`: `"where": "all"`, `"amount": 1`), in the colours of the video.
+- **Lighting** (group "Lighting" in most themes' filters): 9 relighting setups for footage of a person,
   spotlight, flashlight, silhouette, projector, neon, golden_hour, under_light, low_key and rim (`light_<name>`). Each frame finds the face (YuNet) and
   cuts out the person (PP-HumanSeg), so the light lands on them. Use like any effect:
   `{"footage": {"look": {"name": "light_rembrandt", "amount": 0.8}}}` or a timed effect per section.

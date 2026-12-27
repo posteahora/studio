@@ -211,7 +211,7 @@ export async function footageFrameKeys(project, storyboard, timeline, {scale, fr
     const theme = o.theme ?? baseTheme, info = pieceInfo(theme, o.piece), {index, life, end, ...spec} = o;
     return {start: o.start, end, offset: o.offset ?? 0, behind: o.behind === true, person: o.behind === 'person',
       // an "exit" slice behind the person aims its cut line just above the head, so it depends on the face track too
-      fixed: sha([storyboard.overlays[index], life, theme, info.stamp, themeStamp(theme), filesIn(o.props), info.project ? stats : 0, info.locate ? track : 0, o.cutaway ? 1 : 0, ...(o.exit ? [track] : [])])};
+      fixed: sha([storyboard.overlays[index], o.props?.opened ? 1 : 0, o.props?.stays ? 1 : 0, life, theme, info.stamp, themeStamp(theme), filesIn(o.props), info.project ? stats : 0, info.locate ? track : 0, o.cutaway ? 1 : 0, ...(o.exit ? [track] : [])])};
   });
   const spans = storyboard.captionTrack ?? [], sets = new Map();
   const setFor = async (style, theme) => {

@@ -1,36 +1,177 @@
 {
   "id": "transitions",
   "title": "Transitions",
-  "summary": "Hard, on-beat transitions in the editorial opener style, shown going from the sample clip (under the editorial grade) to a title card: seven of its own, where the frame itself rearranges on the charcoal canvas (strips that slide in or fall away, a 2x2 mosaic whose cells change one by one, a card that punches up, a slot that widens, letterbox bars that close on the beat, a white flash cut), and four from the shared set drawn with charcoal gutters instead of glowing rims.",
-  "usage": "On a shot (the transition INTO it from the shot before): {\"transition\": {\"name\": \"strip_wipe\", \"seconds\": 0.6}}. In a footage storyboard, at a cut such as the start of a full-screen cutaway: \"transitions\": [{\"name\": \"card_punch\", \"at\": 7.8, \"seconds\": 0.6}]. Keep them short (0.4-0.8 s) and on the beat. Engine: library/_shared/shader_transitions.py (moderngl); this theme's own shaders and its colours for the shared ones are in transitions/theme_transitions.py.",
+  "summary": "Slanted cuts, each made for one pair of pictures: the speaker to a full screen, one screen to the next, a screen back to the speaker, one shot of the speaker to another. They run along the diagonals the theme's screens are built on and take the video's colours.",
+  "usage": "A plain cut is the default; a transition stands where the thought changes. Choose it by what is on each side of the cut (the groups). In a footage storyboard, at the cut where a full-screen cutaway starts or ends, or at a jump cut: \"transitions\": [{\"name\": \"slant_wipe\", \"at\": 7.8, \"seconds\": 0.64}]. The screen beside it then stands open from its first frame instead of opening by itself. On a shot (the transition INTO it from the shot before): {\"transition\": {\"name\": \"slant_push\", \"seconds\": 0.6}}. Keep them short, at the length each one names. The theme's own live in library/themes/modern/transitions/theme_transitions.py.",
   "groups": [
+    "Speaker to screen",
+    "Speaker to what is shown",
+    "Screen to screen",
+    "Screen to speaker",
+    "Speaker to speaker",
     "Strips",
     "Frame",
     "Cut",
     "Moves"
   ],
   "items": [
-    {"id": "strip_wipe", "name": "strip wipe", "group": "Strips", "src": "clips/strip_wipe.mp4", "portrait": true,
-     "description": "The next shot arrives in three vertical strips sliding in from alternate ends in a scattered order, landing hard, with charcoal gutters until the last lands. The theme default."},
-    {"id": "strip_drop", "name": "strip drop", "group": "Strips", "src": "clips/strip_drop.mp4", "portrait": true,
-     "description": "The shot falls away in three vertical strips to alternate ends, accelerating; the next shot comes up from the charcoal underneath."},
-    {"id": "mosaic_flip", "name": "mosaic flip", "group": "Strips", "src": "clips/mosaic_flip.mp4", "portrait": true,
-     "description": "The frame opens into a 2x2 mosaic with charcoal gutters; the cells change to the next shot one at a time, each pushed in from the side, and the gutters close."},
-    {"id": "card_punch", "name": "card punch", "group": "Frame", "src": "clips/card_punch.mp4", "portrait": true,
-     "description": "The shot steps back into a centred card on charcoal, cuts to the next shot on the beat, and the card punches up to full frame with a small overshoot."},
-    {"id": "slot_open", "name": "slot open", "group": "Frame", "src": "clips/slot_open.mp4", "portrait": true,
-     "description": "Charcoal closes in from the sides to a narrow slot, the slot cuts to the next shot and widens back to full frame."},
-    {"id": "letterbox_snap", "name": "letterbox snap", "group": "Frame", "src": "clips/letterbox_snap.mp4", "portrait": true,
-     "description": "Letterbox bars close from top and bottom in three beats to a thin band with hairline rules, cut, and open again in three beats on the next shot."},
-    {"id": "flash_cut", "name": "flash cut", "group": "Cut", "src": "clips/flash_cut.mp4", "portrait": true,
-     "description": "The shot pushes in and blows out to white; the next hits slightly zoomed in black and white and settles to itself and its colour."},
-    {"id": "tile_flip", "name": "tile flip", "group": "Moves", "src": "clips/tile_flip.mp4", "portrait": true, "params": {"cols": 2},
-     "description": "Shared: a grid of cards turns over in a diagonal wave with the next shot on their backs, here two across with charcoal gutters."},
-    {"id": "accordion_fold", "name": "accordion fold", "group": "Moves", "src": "clips/accordion_fold.mp4", "portrait": true, "params": {"cols": 3},
-     "description": "Shared: the shot folds up like a concertina of three vertical panels toward the left edge, uncovering the next."},
-    {"id": "swing_doors", "name": "swing doors", "group": "Moves", "src": "clips/swing_doors.mp4", "portrait": true,
-     "description": "Shared: the shot splits down the middle into two doors that swing open away from the camera onto the next."},
-    {"id": "zoom_through", "name": "zoom through", "group": "Cut", "src": "clips/zoom_through.mp4", "portrait": true,
-     "description": "Shared: the camera flies through the shot into the next with a radial streak."}
+    {
+      "id": "slant_wipe",
+      "name": "Slanted wipe",
+      "group": "Speaker to screen",
+      "src": "clips/slant_wipe.mp4",
+      "portrait": true,
+      "description": "The everyday way onto a full screen: a leaning edge crosses and the screen is already there behind it. The calmest one. About 0.64 s."
+    },
+    {
+      "id": "frame_cut",
+      "name": "Cut in two",
+      "group": "Speaker to screen",
+      "src": "clips/frame_cut.mp4",
+      "portrait": true,
+      "description": "For arguing with a belief or naming a mistake: a line is drawn under the chin, then the picture parts along it, the head leaving whole, upwards. The line finds the chin by itself; \"params\": {\"cut\": 0.62} sets it by hand (0 top, 1 bottom). About 0.76 s."
+    },
+    {
+      "id": "slant_card",
+      "name": "Step back",
+      "group": "Speaker to what is shown",
+      "src": "clips/slant_card.mp4",
+      "portrait": true,
+      "description": "For showing the thing itself, an app, a site, a product: the speaker steps back into a leaning card, it changes to the next picture and grows back to the frame. About 0.96 s."
+    },
+    {
+      "id": "slant_push",
+      "name": "Push",
+      "group": "Screen to screen",
+      "src": "clips/slant_push.mp4",
+      "portrait": true,
+      "description": "The next thought in the same chain, a figure and then its comparison: the screen is pushed out along a leaning seam and pulls the next one in. About 0.6 s."
+    },
+    {
+      "id": "plate_open",
+      "name": "Plate opens",
+      "group": "Screen to screen",
+      "src": "clips/plate_open.mp4",
+      "portrait": true,
+      "description": "A conclusion that leads to a call: the marked plate of the first screen grows until it is the ground of the next, so the next one needs the main colour as its ground (text/comment-cta, text/end-card). The plate is found by itself; \"params\": {\"box\": [x, y, w, h]} names it by hand, its middle and size in shares of the frame. About 0.8 s."
+    },
+    {
+      "id": "slant_window",
+      "name": "Window to the face",
+      "group": "Screen to speaker",
+      "src": "clips/slant_window.mp4",
+      "portrait": true,
+      "description": "The way back to the speaker: they come in whole, head and shoulders, in a leaning window that grows to the frame. About 0.8 s."
+    },
+    {
+      "id": "plate_sweep",
+      "name": "Two plates",
+      "group": "Speaker to speaker",
+      "src": "clips/plate_sweep.mp4",
+      "portrait": true,
+      "description": "A new subject, another place or take: two leaning plates, the main colour and the dark, sweep across. Once or twice in a video. About 0.8 s."
+    },
+    {
+      "id": "slant_flash",
+      "name": "Colour hit",
+      "group": "Speaker to speaker",
+      "src": "clips/slant_flash.mp4",
+      "portrait": true,
+      "description": "A stress on one word inside the same thought, from close to wide or back: a narrow plate of the main colour flies across a cut. About 0.52 s."
+    },
+    {
+      "id": "strip_wipe",
+      "name": "strip wipe",
+      "group": "Strips",
+      "src": "clips/strip_wipe.mp4",
+      "portrait": true,
+      "description": "The next shot arrives in three vertical strips sliding in from alternate ends in a scattered order, landing hard, with charcoal gutters until the last lands. The theme default."
+    },
+    {
+      "id": "strip_drop",
+      "name": "strip drop",
+      "group": "Strips",
+      "src": "clips/strip_drop.mp4",
+      "portrait": true,
+      "description": "The shot falls away in three vertical strips to alternate ends, accelerating; the next shot comes up from the charcoal underneath."
+    },
+    {
+      "id": "mosaic_flip",
+      "name": "mosaic flip",
+      "group": "Strips",
+      "src": "clips/mosaic_flip.mp4",
+      "portrait": true,
+      "description": "The frame opens into a 2x2 mosaic with charcoal gutters; the cells change to the next shot one at a time, each pushed in from the side, and the gutters close."
+    },
+    {
+      "id": "card_punch",
+      "name": "card punch",
+      "group": "Frame",
+      "src": "clips/card_punch.mp4",
+      "portrait": true,
+      "description": "The shot steps back into a centred card on charcoal, cuts to the next shot on the beat, and the card punches up to full frame with a small overshoot."
+    },
+    {
+      "id": "slot_open",
+      "name": "slot open",
+      "group": "Frame",
+      "src": "clips/slot_open.mp4",
+      "portrait": true,
+      "description": "Charcoal closes in from the sides to a narrow slot, the slot cuts to the next shot and widens back to full frame."
+    },
+    {
+      "id": "letterbox_snap",
+      "name": "letterbox snap",
+      "group": "Frame",
+      "src": "clips/letterbox_snap.mp4",
+      "portrait": true,
+      "description": "Letterbox bars close from top and bottom in three beats to a thin band with hairline rules, cut, and open again in three beats on the next shot."
+    },
+    {
+      "id": "flash_cut",
+      "name": "flash cut",
+      "group": "Cut",
+      "src": "clips/flash_cut.mp4",
+      "portrait": true,
+      "description": "The shot pushes in and blows out to white; the next hits slightly zoomed in black and white and settles to itself and its colour."
+    },
+    {
+      "id": "tile_flip",
+      "name": "tile flip",
+      "group": "Moves",
+      "src": "clips/tile_flip.mp4",
+      "portrait": true,
+      "params": {
+        "cols": 2
+      },
+      "description": "Shared: a grid of cards turns over in a diagonal wave with the next shot on their backs, here two across with charcoal gutters."
+    },
+    {
+      "id": "accordion_fold",
+      "name": "accordion fold",
+      "group": "Moves",
+      "src": "clips/accordion_fold.mp4",
+      "portrait": true,
+      "params": {
+        "cols": 3
+      },
+      "description": "Shared: the shot folds up like a concertina of three vertical panels toward the left edge, uncovering the next."
+    },
+    {
+      "id": "swing_doors",
+      "name": "swing doors",
+      "group": "Moves",
+      "src": "clips/swing_doors.mp4",
+      "portrait": true,
+      "description": "Shared: the shot splits down the middle into two doors that swing open away from the camera onto the next."
+    },
+    {
+      "id": "zoom_through",
+      "name": "zoom through",
+      "group": "Cut",
+      "src": "clips/zoom_through.mp4",
+      "portrait": true,
+      "description": "Shared: the camera flies through the shot into the next with a radial streak."
+    }
   ]
 }

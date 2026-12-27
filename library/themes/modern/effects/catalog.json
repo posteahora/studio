@@ -1,9 +1,11 @@
 {
   "id": "effects",
   "title": "Filters",
-  "summary": "The editorial opener look on footage, shown on the sample clip under the theme grade: the clean contrasty editorial grade, the frame splitting into staggered strips or a 2x2 mosaic of crops, a card punching up from charcoal, an image in a slot that widens, and beat hits (strobe cuts, step zooms, a black-and-white flash), plus a few quiet shared treatments.",
-  "usage": "In a footage storyboard: {\"footage\": {\"look\": {\"name\": \"editorial_grade\", \"amount\": 0.8}}} and {\"name\": \"strip_split\", \"at\": 2.4, \"seconds\": 1.6, \"where\": \"all\", \"amount\": 1, \"props\": {\"n\": 3}}. On a shot candidate: {\"effect\": {\"name\": \"strobe_cut\", \"amount\": 0.9, \"where\": \"in\", \"seconds\": 0.4}}. Layout effects time themselves over their seconds. Own effects: library/themes/modern/effects/theme_effects.py; zoom_blur, grain, vignette and halation come from library/_shared/effects_engine.py.",
+  "summary": "Eight filters: three grades for a whole video, which put the light and the camera's colour right first, and five treatments for a moment, which come in behind the theme's leaning edge or with the room, in the video's own colours. None of them covers or cuts the face.",
+  "usage": "Every video takes one grade as its look: \"footage\": {\"look\": {\"name\": \"grade_clean\", \"amount\": 1}}. A moment has a reason in the words, one or two in a video, never two at once: {\"name\": \"mono_cut\", \"at\": 2.4, \"seconds\": 1.8, \"where\": \"all\", \"amount\": 1}. They time themselves over their seconds. The theme's own live in library/themes/modern/effects/theme_effects.py.",
   "groups": [
+    "Whole video",
+    "A moment",
     "Look",
     "Layout",
     "Beat",
@@ -11,6 +13,70 @@
     "Lighting"
   ],
   "items": [
+    {
+      "id": "grade_clean",
+      "name": "Clean",
+      "group": "Whole video",
+      "src": "clips/grade_clean.mp4",
+      "portrait": true,
+      "description": "The one to start with, for any video: brings the face up to a good level and takes out the camera's cast, leaves skin alone. \"footage\": {\"look\": {\"name\": \"grade_clean\", \"amount\": 1}}."
+    },
+    {
+      "id": "grade_warm",
+      "name": "Warm",
+      "group": "Whole video",
+      "src": "clips/grade_warm.mp4",
+      "portrait": true,
+      "description": "Softer and cosier, warm light on walls and skin: coaches, clinics, homes, services, any talk of care and trust. A look for the whole video."
+    },
+    {
+      "id": "grade_deep",
+      "name": "Deep",
+      "group": "Whole video",
+      "src": "clips/grade_deep.mp4",
+      "portrait": true,
+      "description": "Deeper shadows, quieter colours round the person, calmer edges: finance, law, business. A look for the whole video."
+    },
+    {
+      "id": "person_colour",
+      "name": "Person in colour",
+      "group": "A moment",
+      "src": "clips/person_colour.mp4",
+      "portrait": true,
+      "description": "The room goes dark and loses its colour, the person stays: for the one sentence the video is about, and for type that needs a dark ground. \"where\": \"all\", \"amount\": 1, 1.5 to 3 s."
+    },
+    {
+      "id": "mono_cut",
+      "name": "Black-and-white cut",
+      "group": "A moment",
+      "src": "clips/mono_cut.mp4",
+      "portrait": true,
+      "description": "A leaning line takes the colour out and later brings it back: for \"before\", a myth, a mistake. Starts on \"before\", ends on \"now\". \"where\": \"all\", \"amount\": 1."
+    },
+    {
+      "id": "two_inks",
+      "name": "Two inks",
+      "group": "A moment",
+      "src": "clips/two_inks.mp4",
+      "portrait": true,
+      "description": "The picture as a poster in the video's own dark and main colours: the first second or one strong word. Once in a video. \"where\": \"all\", \"amount\": 1."
+    },
+    {
+      "id": "back_plate",
+      "name": "Plate behind",
+      "group": "A moment",
+      "src": "clips/back_plate.mp4",
+      "portrait": true,
+      "description": "A leaning field of the main colour is laid on the wall behind the person: a name, a price, the start of a subject. Needs a person on screen. Options: top (.10), bottom (.62), shares of the height. \"where\": \"all\", \"amount\": 1."
+    },
+    {
+      "id": "soft_room",
+      "name": "Soft room",
+      "group": "A moment",
+      "src": "clips/soft_room.mp4",
+      "portrait": true,
+      "description": "The room behind goes out of focus as in a portrait: for clutter or a loud background. Can hold for a whole video. \"where\": \"all\", \"amount\": 1."
+    },
     {
       "id": "editorial_grade",
       "name": "editorial grade",

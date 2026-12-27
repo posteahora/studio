@@ -652,6 +652,7 @@ PARAMS = {'warp_wipe': {'direction': (-1., 1.)}, 'shatter': {'cols': 7}, 'tile_f
 #     VERTEX   = {'name': dict(glsl='void displace(inout V v) { ... }', cols=..., rows=..., sub=(..), layers=[..], cull=..)}
 #                  mesh transitions; `frag` may replace the mesh fragment shader (the text after the common header)
 #     PARAMS   = {'name': {'direction': (-1., 1.)}}                           extra params a transition accepts
+#     AIM      = {'name': fn(frame_a, palette) -> params}                     finds in the first picture what the params did not say
 #     PALETTE_ROLES = {'ACCENT': 'main', ...}   which of them follow the video's colour set, for a theme that has sets
 #     BACKDROP = 'vec3 transition(vec2 uv) { ... }'                           what lies behind the meshes
 # The pipeline and each theme's make_previews.py call load_theme() with the theme folder before rendering.
@@ -673,7 +674,7 @@ def load_theme(theme_dir, palette=None):
         spec = importlib.util.spec_from_file_location('theme_transitions_' + file.parents[1].name.replace('-', '_'), file)
         module = importlib.util.module_from_spec(spec); spec.loader.exec_module(module)
         theme = {'id': key, 'palette': dict(getattr(module, 'PALETTE', {})), 'pixel': dict(getattr(module, 'PIXEL', {})), 'vertex': dict(getattr(module, 'VERTEX', {})),
-                'params': dict(getattr(module, 'PARAMS', {})), 'backdrop': getattr(module, 'BACKDROP', None)}
+                'params': dict(getattr(module, 'PARAMS', {})), 'aim': dict(getattr(module, 'AIM', {})), 'backdrop': getattr(module, 'BACKDROP', None)}
         for name, role in getattr(module, 'PALETTE_ROLES', {}).items():
             if palette and role in palette: theme['palette'][name] = palette[role]
         both = set(theme['pixel']) & set(theme['vertex'])
@@ -801,6 +802,7 @@ def render(name, frame_a, frame_b, progress, params=None, exact=True):
     progress = min(1.0, max(0.0, float(progress)))
     if exact and progress == 0: return frame_a.copy()
     if exact and progress == 1: return frame_b.copy()
+    if _active and name in _themes[_active]['aim']: params = {**_themes[_active]['aim'][name](frame_a, _themes[_active]['palette']), **params}
     if _engine is None: _engine = _Engine()
     return _engine.render(name, frame_a, frame_b, progress, params)
 

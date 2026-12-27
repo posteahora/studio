@@ -19,7 +19,7 @@ from pathlib import Path
 import cv2
 import numpy as np
 sys.path.insert(0, str(Path(__file__).resolve().parent.parent / 'library' / '_shared'))
-from effects_engine import effect, smooth, load_theme
+from effects_engine import effect, measured, smooth, load_theme
 from lighting import person_mask
 
 plan, output = json.loads(Path(sys.argv[1]).read_text()), sys.argv[2] if len(sys.argv) > 2 else None
@@ -48,12 +48,25 @@ def final_frame():
         ok, picture = again.read()
         if not ok: return kept
         kept = picture
+def sampled():
+    """Nine frames spread over the whole clip, small: always the same ones, whichever stretch this process makes."""
+    clip, frames = cv2.VideoCapture(plan['footage']), []
+    count = int(clip.get(cv2.CAP_PROP_FRAME_COUNT))
+    for i in range(9):
+        clip.set(cv2.CAP_PROP_POS_FRAMES, int(count * (i + .5) / 9)); ok, picture = clip.read()
+        if ok: frames.append(cv2.resize(picture, (360, round(360 * h / w)), interpolation=cv2.INTER_AREA))
+    return frames
+clip_facts = {}
+def options(name, given):
+    """An effect's options, with the video's colour set and what the effect measured on the whole clip (once)."""
+    if name not in clip_facts: clip_facts[name] = measured(name, sampled)
+    return {**(given or {}), **({'palette': plan['palette']} if plan.get('palette') else {}), **({'clip': clip_facts[name]} if clip_facts[name] else {})}
 def timed_effects(image, index, layer):
     """Apply the storyboard effects active on this frame that belong to `layer` ('footage' or 'all')."""
     for event in plan['events']:
         if event.get('layer', 'footage') != layer or not event['start'] <= index < event['end']: continue
         progress = (index - event['start']) / max(1, event['end'] - event['start'] - 1)
-        props = {**event.get('props', {}), 'seconds': (event['end'] - event['start']) / fps, 'fps': fps}      # options, for effects that take them
+        props = {**options(event['effect'], event.get('props')), 'seconds': (event['end'] - event['start']) / fps, 'fps': fps}      # options, for effects that take them
         image = effect(event['effect'], image, progress, max(0.0, min(1.0, event['amount'] * strength[event['where']](progress))), index, 1, props=props)
     return image
 
@@ -201,12 +214,12 @@ for index in range(max(needed) + 1 if needed else 0):
     if layout is None:
         states = (shutter[index] if index < len(shutter) else None) or [plan['zoom'][index]]
         image = averaged(zoomed_in(image, z) for z in states) if len(states) > 1 else zoomed_in(image, states[0])
-        if plan.get('look'): image = effect(plan['look']['name'], image, 0, plan['look'].get('amount', .6), index, 1, props=plan['look'].get('props'))
+        if plan.get('look'): image = effect(plan['look']['name'], image, 0, plan['look'].get('amount', .6), index, 1, props=options(plan['look']['name'], plan['look'].get('props')))
         image = timed_effects(image, index, 'footage')     # before the graphics, so captions are never reframed or distorted
     elif top.shape[2] == 3: pass                     # a full-screen cutaway covers everything: nothing underneath to draw
     else:
         raw = image
-        if plan.get('look'): image = effect(plan['look']['name'], image, 0, plan['look'].get('amount', .6), index, 1, props=plan['look'].get('props'))
+        if plan.get('look'): image = effect(plan['look']['name'], image, 0, plan['look'].get('amount', .6), index, 1, props=options(plan['look']['name'], plan['look'].get('props')))
         graded = timed_effects(image, index, 'footage')
         below = unders[index] if index < len(unders) else None
         below = cv2.imread(below, cv2.IMREAD_UNCHANGED) if below else None

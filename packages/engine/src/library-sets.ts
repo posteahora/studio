@@ -77,13 +77,13 @@ export function captionStylesOf(theme: Collection, shared: Collection): { id: st
   return [...own, ...rest].map(({ item }) => ({ id: item.id, backed: item.extra?.backed === true || item.extra?.inkOnLight === true }));
 }
 
-/** Whether an entry of a storyboard's "overlays", "effects" or "captionTrack" names an item that is only among the retired ones: off the menu for a new choice. */
+/** Whether an entry of a storyboard's "overlays", "effects", "transitions" or "captionTrack" names an item that is only among the retired ones: off the menu for a new choice. */
 export function isHidden(list: string, entry: { piece?: string; name?: string; style?: string }, theme: Collection, shared: Collection): boolean {
-  const shares: Record<string, string[]> = { overlays: ['overlays'], effects: ['signature', 'overlay-fx', 'element-fx', 'edit-fx'], captionTrack: ['captions'] };
+  const shares: Record<string, string[]> = { overlays: ['overlays'], effects: ['signature', 'overlay-fx', 'element-fx', 'edit-fx'], transitions: ['transitions'], captionTrack: ['captions'] };
   const from = shares[list];
-  const used = { overlays: entry.piece, effects: entry.name, captionTrack: entry.style }[list];
+  const used = { overlays: entry.piece, effects: entry.name, transitions: entry.name, captionTrack: entry.style }[list];
   if (!from || !used) return false;
-  const own = list === 'overlays' ? theme.categories : theme.categories.filter((category) => category.id === (list === 'effects' ? 'effects' : 'captions'));
+  const own = list === 'overlays' ? theme.categories : theme.categories.filter((category) => category.id === (list === 'captionTrack' ? 'captions' : list));
   const categories = [...own, ...shared.categories.filter((category) => from.includes(category.id))];
   const has = (key: 'items' | 'retired') => categories.some((category) => category[key].some((item) => (list === 'overlays' ? item.ref : item.id) === used));
   return has('retired') && !has('items');

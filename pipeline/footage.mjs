@@ -51,10 +51,11 @@ try {
     const cyrillic = /[\u0400-\u04ff]/.test(readFileSync(join(dir, 'words.json'), 'utf8'));
     const captions = needsBacking(faces.captionBand) ? 'card-marker' : cyrillic ? 'into-focus' : 'clean';
     const hasText = existsSync(join(themeDir, 'text/catalog.json'));
+    const effects = join(themeDir, 'effects/catalog.json'), hasGrade = existsSync(effects) && JSON.parse(readFileSync(effects, 'utf8')).items.some(i => i.id === 'grade_clean');
     writeFileSync(file, JSON.stringify({
       title: project, theme, captions, plan: 'plan.json',      // the visual plan comes first (AGENTS.md, "The visual plan"); check requires it
       ...(styleFlag ? {style: styleFlag} : {}),      // their own look, only when asked for: a style with colours belongs to one theme
-      footage: {file: 'footage.mp4', duration: faces.duration},
+      footage: {file: 'footage.mp4', duration: faces.duration, ...(hasGrade ? {look: {name: 'grade_clean', amount: 1}} : {})},
       zooms: [], effects: [], transitions: [],
       overlays: hasText ? [{piece: 'text/corner-labels', start: 0, end: faces.duration}, {piece: 'text/keyword-slam', start: .3, end: Math.min(faces.duration, 2.3)}] : [],
     }, null, 2) + '\n');

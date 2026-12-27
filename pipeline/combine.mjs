@@ -138,7 +138,7 @@ export async function combineFootage(project, storyboard, scale, {only = null, s
   const accents = [...new Set(timeline.events.map(e => e.theme).filter(Boolean))].map(themeDir), footage = projectFile(project, storyboard.footage.file);
   const plan = {themeDir: themeDir(), accentThemeDirs: accents, fps, frames, width: W, height: H, formatWidth: width, footage,
     // a style's grade ("style" in the storyboard, library/_shared/style.js) takes the place of the theme's look
-    look: readStyle(storyboard)?.grade ? {name: 'style_grade', amount: 1, props: readStyle(storyboard).grade} : storyboard.footage.look ?? null, events: timeline.events, layout, shutter, zoom: Array.from({length: frames}, (_, i) => { const z = zoomAt(storyboard, timeline.track, i / fps); return [z.scale, z.cx, z.cy]; })};
+    look: readStyle(storyboard)?.grade ? {name: 'style_grade', amount: 1, props: readStyle(storyboard).grade} : storyboard.footage.look ?? null, events: timeline.events, ...paletteOf(storyboard), layout, shutter, zoom: Array.from({length: frames}, (_, i) => { const z = zoomAt(storyboard, timeline.track, i / fps); return [z.scale, z.cx, z.cy]; })};
   const draw = (wanted, total = wanted.length) => drawFrames({wanted, keys, store, noCache, jobs, quiet: Boolean(only), total, layers: frame => ['', ...(under[frame] ? ['.u'] : []), ...(person[frame] ? ['.p'] : [])], open: () => openDraft(project, {width, height, scale, transparent: true}),
     shoot: async (draft, frame) => {
       await draft.evaluate(`window.draft.seek(${frame / fps})`);
@@ -167,8 +167,8 @@ export async function combineFootage(project, storyboard, scale, {only = null, s
   // Each chunk is keyed on the code of the effects actually on it (pipeline/effect_stamps.py), not the whole effects files,
   // so editing one effect re-makes only the chunks that effect is on. Without the per-effect fingerprints: the whole files.
   const fx = effectStamps(project, [themeDir(), ...accents], effectsPython()), fxStamp = name => fx ? fx.effects[name] ?? fx.builtin : null;
-  const engine = fx ? sha([W, H, fps, width, footage, fileStamp(footage), plan.look, plan.look && fxStamp(plan.look.name), fx.base, accents])
-    : sha([W, H, fps, width, footage, fileStamp(footage), plan.look, passStamp(['pipeline/composite.py', 'library/_shared/effects_engine.py', 'library/_shared/lighting.py', 'library/_shared/signature.py', 'library/_shared/signature_kit.py'], [themeDir(), ...accents]), accents]);
+  const engine = fx ? sha([W, H, fps, width, footage, fileStamp(footage), plan.look, plan.palette ?? null, plan.look && fxStamp(plan.look.name), fx.base, accents])
+    : sha([W, H, fps, width, footage, fileStamp(footage), plan.look, plan.palette ?? null, passStamp(['pipeline/composite.py', 'library/_shared/effects_engine.py', 'library/_shared/lighting.py', 'library/_shared/signature.py', 'library/_shared/signature_kit.py'], [themeDir(), ...accents]), accents]);
   const chunks = Array.from({length: Math.ceil(frames / SIZE)}, (_, n) => {
     const first = n * SIZE, end = Math.min(frames, first + SIZE), made = [];
     for (let i = first; i < end; i++) made.push([i, keys[i], under[i], layout ? layout[i] : plan.zoom[i], shutter[i], timeline.events.filter(e => e.start <= i && i < e.end).map(e => [e, fxStamp(e.effect)])]);
@@ -365,7 +365,7 @@ export async function combine(project, {all = false, partial = false, scale = .5
     const plan = effectPlan(timeline, scale), events = plan.events.filter(e => e.end > from && e.start < to);
     if (events.length) {
       const planFile = join(outDir, `.effects-${tag}.json`), treated = join(outDir, `.treated-${tag}.mp4`); scratch.push(planFile, treated);
-      writeFileSync(planFile, JSON.stringify({...plan, events, first: from, themeDir: join(root, 'library', themePath(storyboard.theme ?? DEFAULT_THEME))}));
+      writeFileSync(planFile, JSON.stringify({...plan, events, first: from, ...paletteOf(storyboard), themeDir: join(root, 'library', themePath(storyboard.theme ?? DEFAULT_THEME))}));
       run(effectsPython(), [join(root, 'pipeline/effects.py'), picture, treated, planFile], 'The effects pass');
       picture = treated;
     }

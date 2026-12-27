@@ -426,8 +426,8 @@ export function screen(el, props = {}, {ground = 'dark'} = {}) {
   const st = stage(el, {mode: 'tall', clear: true}), door = blade(st.root, st), k = st.k, fill = {dark: C.coal, main: C.signal, light: C.white, grey: C.graphite}[ground];
   const root = door.root.append('g').attr('transform', k < 1 ? `translate(${(st.W * (1 - k) / 2).toFixed(1)} 0) scale(${k.toFixed(4)})` : null);
   if (fill) root.append('rect').attr('x', -1200).attr('y', -1000).attr('width', 3480).attr('height', 4000).attr('fill', fill);
-  const end = props.life ? Math.max(.8, props.life - .45) : null;
-  return {st, root, end, seek: t => door.seek(io(span(t, 0, .42)), end == null ? 0 : io(span(t, end, .42)))};
+  const end = props.life && !props.stays ? Math.max(.8, props.life - .45) : null, opened = Boolean(props.opened);      // beside a transition it stands open
+  return {st, root, end, opened, seek: t => door.seek(opened ? 1 : io(span(t, 0, .42)), end == null ? 0 : io(span(t, end, .42)))};
 }
 /** The largest setting of some words in a box: up to `lines` lines, capitals up to `cap` px high. An array is kept line by line. */
 export function setIn(str, width, height, {lines: most = 4, cap = 330, font = F.head, weight = 900, lead = 1.42} = {}) {

@@ -189,9 +189,9 @@ function talkingHeadProblems(storyboard, read) {
 }
 /** Problems with the storyboard's "ideas" (pipeline/sections.js), each judged as the storyboard would be with it in place. */
 export const ideaProblems = (project, storyboard) => checkIdeas(storyboard, (tried, full) => [...captionProblems(project, tried), ...problemsOf(tried), ...(!full || made(project) ? [] : talkingHeadProblems(tried, []))], (list, entry) => isHidden(list, entry, entry.theme || storyboard.theme || DEFAULT_THEME));
-/** Whether an entry of a storyboard's "overlays", "effects" or "captionTrack" names an item that is off the menu: hidden in library/quality.json, or retired in its catalog. */
+/** Whether an entry of a storyboard's "overlays", "effects", "transitions" or "captionTrack" names an item that is off the menu: hidden in library/quality.json, or retired in its catalog. */
 function isHidden(list, entry, theme) {
-  const name = {overlays: entry.piece, effects: entry.name && `effects/${entry.name}`, captionTrack: entry.style && `captions/${entry.style}`}[list];
+  const name = {overlays: entry.piece, effects: entry.name && `effects/${entry.name}`, transitions: entry.name && `transitions/${entry.name}`, captionTrack: entry.style && `captions/${entry.style}`}[list];
   if (!name) return false;
   if (statusOf(readQuality(join(root, 'library')), name, theme) === 'hidden') return true;
   const all = catalogFiles(theme).map(({category, file}) => ({category, ...JSON.parse(readFileSync(file, 'utf8'))})), has = key => all.some(c => (c[key] ?? []).some(item => qualityName(c.category, item) === name));

@@ -203,7 +203,9 @@ export function buildTimeline(storyboard, cut = 'all', voice = null, viewing = {
       if (level) word.emph = level;
       if (shot.tone) word.tone = shot.tone;
     }
-    const placed = {...shot, visual: candidate.visual, overlay: candidate.overlay, background: candidate.background, effect: candidate.effect, status: candidate.status ?? 'draft',
+    // With a transition into it, a full screen stands open from its first frame instead of opening by itself.
+    const visual = shot.transition && candidate.visual?.piece ? {...candidate.visual, props: {...candidate.visual.props, opened: true}} : candidate.visual;
+    const placed = {...shot, visual, overlay: candidate.overlay, background: candidate.background, effect: candidate.effect, status: candidate.status ?? 'draft',
       candidateIndex: index, picked: index === pick, start: cursor, end: cursor + duration, words, audio, narrated};
     cursor += duration;
     return placed;
@@ -252,6 +254,16 @@ function checkTransition(transition, label, library) {
   const problems = [], names = [...(library.transitions ?? [])];
   if (!names.includes(transition?.name)) problems.push(`${label}: transition "${transition?.name}" is not in the theme. ${names.length ? 'Options: ' + names.join(', ') + '.' : 'This theme has no transitions.'}`);
   if (transition?.seconds != null && !(transition.seconds >= .1 && transition.seconds <= 3)) problems.push(`${label}: transition "seconds" must be between 0.1 and 3.`);
+  problems.push(...optionProblems(transition?.params, label, 'params'));
+  return problems;
+}
+const OPTION_NUMBERS = ['cut', 'top', 'bottom'], finite = v => typeof v === 'number' && Number.isFinite(v);
+/** Problems with the options of a transition ("params") or an effect ("props"): an object, with numbers where a place in the frame is named. */
+function optionProblems(options, label, field) {
+  if (options == null) return [];
+  if (typeof options !== 'object' || Array.isArray(options)) return [`${label}: "${field}" must be an object, e.g. {"amount": 0.5}.`];
+  const problems = OPTION_NUMBERS.filter(k => options[k] != null && !finite(options[k])).map(k => `${label}: "${field}.${k}" must be a number from 0 to 1 (a height in the frame).`);
+  if (options.box != null && !(Array.isArray(options.box) && options.box.length === 4 && options.box.every(finite))) problems.push(`${label}: "${field}.box" must be four numbers, [x, y, width, height].`);
   return problems;
 }
 
@@ -400,14 +412,19 @@ export function buildFootageTimeline(storyboard, words = [], faces = null) {
   // An overlay that ends after the clip does is simply still up on the last frame (it does not play its exit).
   // "behind": "around" (pieces that wrap round the speaker, e.g. a ring of cards) plays as two overlays: the far half of
   // the piece behind the person and the near half in front of them (the piece draws one half for props.part).
+  // A transition on the cut where a full screen starts or ends does the opening or the closing: the piece stands open there.
+  const cutTimes = Float64Array.from(storyboard.transitions ?? [], t => Number(t.at)).sort();
+  const cutAt = at => { let lo = 0, hi = cutTimes.length; while (lo < hi) { const mid = (lo + hi) >> 1; if (cutTimes[mid] <= at - .1) lo = mid + 1; else hi = mid; } return lo < cutTimes.length && cutTimes[lo] < at + .1; };
   const overlays = (storyboard.overlays ?? []).flatMap((o, i) => {
-    const one = {...o, index: i, life: o.end - o.start, end: Math.min(o.end, duration)};
+    const one = {...o, index: i, life: o.end - o.start, end: Math.min(o.end, duration), ...(o.cutaway && !o.cell && (cutAt(o.start) || cutAt(o.end)) ? {props: {...o.props, ...(cutAt(o.start) ? {opened: true} : {}), ...(cutAt(o.end) ? {stays: true} : {})}} : {})};
     return o.behind !== 'around' ? [one] : [{...one, behind: 'person', props: {...o.props, part: 'back'}}, {...one, behind: false, props: {...o.props, part: 'front'}}];
   });
   // Effects change the footage only, so captions and graphics stay sharp and in place. "layer": "all" opts an effect into hitting everything.
   const events = (storyboard.effects ?? []).map(e => ({effect: e.name, amount: e.amount ?? .6, where: e.where ?? 'pulse', layer: e.layer === 'all' ? 'all' : 'footage', start: Math.round(e.at * format.fps), end: Math.round((e.at + (e.seconds ?? .3)) * format.fps), ...(e.theme ? {theme: e.theme} : {}), ...(e.props ? {props: e.props} : {})}));
+  // A picture that parts along a line parts under the chin, where the face stands just before the cut.
+  const underChin = at => { const f = faces?.track?.length ? faceInFrame(storyboard, faces.track, Math.max(0, at - 1 / format.fps), format) : null; return f ? {cut: Math.round(Math.min(.8, Math.max(.4, f.y + f.h + .035)) * 1000) / 1000} : {}; };
   // Shader transitions sit on a cut in the picture, e.g. where a full-screen cutaway starts or ends.
-  const cuts = (storyboard.transitions ?? []).map(t => ({name: t.name, frame: Math.round(t.at * format.fps), frames: Math.max(2, Math.round((t.seconds ?? .4) * format.fps)), params: t.params, ...(t.theme ? {theme: t.theme} : {})}));
+  const cuts = (storyboard.transitions ?? []).map(t => ({name: t.name, frame: Math.round(t.at * format.fps), frames: Math.max(2, Math.round((t.seconds ?? .4) * format.fps)), params: t.name === 'frame_cut' && t.params?.cut == null ? {...t.params, ...underChin(t.at)} : t.params, ...(t.theme ? {theme: t.theme} : {})}));
   // Caption words may be marked from the storyboard: "emphasis" (word numbers, or {number: level}; level 2 stands alone) and "captionBreaks" (a new phrase starts at these words).
   const levels = Array.isArray(storyboard.emphasis) ? Object.fromEntries(storyboard.emphasis.map(i => [i, 1])) : storyboard.emphasis ?? {}, breaks = new Set(storyboard.captionBreaks ?? []);
   // A caption-track entry with "tone" (e.g. "light" or "claude" while the backdrop is light) gives that tone to the words spoken in it; styles that know tones draw them in dark ink.
@@ -600,7 +617,7 @@ export function checkFootageStoryboard(storyboard, library, libraryOf = () => li
       }
     }
   });
-  for (const e of [...entries('effects', 'Effect', ENTRY.effect).map(([e]) => e), ...(storyboard.footage.look ? [storyboard.footage.look] : [])]) { const from = lib(e, `Effect "${e.name}"`); if (from && !from.effects.has(e.name)) problems.push(`Effect "${e.name}" is not in the ${e.theme ?? 'storyboard'} theme. Options: ${[...from.effects].join(', ')}.`); if (e.where !== undefined && !EFFECT_PLACES.includes(e.where)) problems.push(`Effect "${e.name}" at ${e.at}s: "where" must be one of ${EFFECT_PLACES.join(', ')} (got "${e.where}").`); }
+  for (const e of [...entries('effects', 'Effect', ENTRY.effect).map(([e]) => e), ...(storyboard.footage.look ? [storyboard.footage.look] : [])]) { problems.push(...optionProblems(e.props, `Effect "${e.name}"`, 'props')); const from = lib(e, `Effect "${e.name}"`); if (from && !from.effects.has(e.name)) problems.push(`Effect "${e.name}" is not in the ${e.theme ?? 'storyboard'} theme. Options: ${[...from.effects].join(', ')}.`); if (e.where !== undefined && !EFFECT_PLACES.includes(e.where)) problems.push(`Effect "${e.name}" at ${e.at}s: "where" must be one of ${EFFECT_PLACES.join(', ')} (got "${e.where}").`); }
   entries('transitions', 'Transition', ENTRY.transition).forEach(([t, i]) => {
     const from = lib(t, `Transition ${i + 1}`); if (from) problems.push(...checkTransition(t, `Transition ${i + 1}`, from));
     if (!(t.at > 0 && t.at < duration)) problems.push(`Transition ${i + 1}: needs "at", the cut it sits on, in seconds inside the footage (${duration}s).`);

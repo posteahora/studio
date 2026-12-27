@@ -85,7 +85,7 @@ describe('library: built-in', () => {
     const effects = await api.library.listItems({ params: { slug: 'modern', category: 'effects' }, query: {} });
     if (!effects.ok) throw new Error(effects.error.message);
     expect(effects.data.items).toHaveLength(effects.data.category.count);
-    expect(effects.data.items[0]?.previewUrl).toBe('https://assets.test/library/themes/modern/effects/clips/editorial_grade.mp4');
+    expect(effects.data.items[0]?.previewUrl).toBe('https://assets.test/library/themes/modern/effects/clips/grade_clean.mp4');
 
     const sounds = await api.library.listItems({ params: { slug: 'shared', category: 'sfx' }, query: { search: 'whoosh' } });
     if (!sounds.ok) throw new Error(sounds.error.message);

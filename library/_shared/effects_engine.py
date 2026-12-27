@@ -389,6 +389,10 @@ SPATIAL = SPATIAL + tuple(_SIGNATURE)
 CATALOG = SPATIAL + TEMPORAL
 _theme_effects.update(_SIGNATURE)
 _before_props = effect
+def measured(name, frames):
+    """What the effect wants to know about the whole clip (a function with `measure`), from a few of its frames; None if nothing."""
+    measure = getattr(_theme_effects.get(name), 'measure', None)
+    return measure(frames()) if measure else None
 def effect(name, img, progress, amount=1, frame=0, seed=1, props=None):
     fn = _theme_effects.get(name)
     if not getattr(fn, 'takes_props', False): return _before_props(name, img, progress, amount, frame, seed)

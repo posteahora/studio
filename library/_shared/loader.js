@@ -103,6 +103,9 @@ export async function loadPiece(el, id, props, theme = 'editorial', style = null
   const module = await importPiece(theme, category, name);
   const defaults = fillMe(module.defaults);   // `{me.handle}` placeholders from the user's settings
   const handle = await module.mount(el, props ? {...defaults, ...props} : defaults, {look: await lookOf(theme, style, palette), theme});
-  return {duration: module.meta.duration, loops: Boolean(module.meta.loop), meta: module.meta, seek: handle.seek, dispose: () => el.__dispose?.()};
+  // A piece that opens by itself (meta.opens) but stands open beside a transition skips its opening, and is back on its own
+  // clock, which the words were timed on, before its second second.
+  const seek = module.meta.opens && props?.opened ? t => handle.seek(t < 1.4 ? .42 + t * .7 : t) : handle.seek;
+  return {duration: module.meta.duration, loops: Boolean(module.meta.loop), meta: module.meta, seek, dispose: () => el.__dispose?.()};
 }
 

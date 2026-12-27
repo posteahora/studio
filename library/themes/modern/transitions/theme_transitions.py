@@ -2,22 +2,25 @@
 Read by load_theme() in library/_shared/shader_transitions.py; that file explains the two shader families
 and the helpers used here (ease, bell, luma, hash, hash2, getA, getB, inside ...).
 
-All original, in the genre of fast editorial "dynamic opener" edits. The look: a near-black charcoal canvas
-around full-bleed vertical pictures; colour only from the pictures. Cuts are the frame itself rearranging:
-vertical strips with staggered edges, a 2x2 mosaic with charcoal gutters, a narrow slot that widens, a centred
-card that punches up to full frame, letterbox bars that close on the beat. Arrivals are expo-out and land hard;
-departures accelerate away; no glows, no soft cross-fades. Every transition is a pure function of the two frames
-and progress; the only randomness is hash() of strip / cell ids and seed.
+All original. The look: the cut itself, on the diagonals the theme's screens are built on; fields and plates in the
+video's main and dark colours; arrivals are expo-out and land hard, departures accelerate away; no glows, no soft
+cross-fades. A person is never cut at the head for longer than an edge takes to pass. Every transition is a pure
+function of the two frames and progress; the only randomness is hash() of a cell or pixel and seed.
 """
+import cv2
+import numpy as np
+
 # Colours for the shared transitions (first two rows) and this theme's own names (theme.json / kit.js).
 PALETTE = {
     'BG': '#111111', 'EDGE': '#111111', 'ACCENT': '#ffffff', 'HEAT': '#ffffff', 'HOT': '#ffffff',
     'BACK': '#303030', 'GRID': '#000000', 'EDGE_MIX': 1., 'VIGNETTE': .35,      # mesh tiles: charcoal gutters, no glow
     'CHAR': '#111111', 'INK': '#111111', 'GRAPHITE': '#303030', 'BONE': '#e3e3e3', 'SIGNAL': '#ffffff',
+    'MAIN': '#ffffff', 'DARK': '#111111',
 }
 # The same names in the video's own colour set (theme.json "palettes"); the values above are the default one's.
 PALETTE_ROLES = {'BG': 'dark', 'EDGE': 'dark', 'ACCENT': 'main', 'HEAT': 'main', 'HOT': 'light', 'BACK': 'graphite',
-                 'CHAR': 'dark', 'INK': 'dark', 'GRAPHITE': 'graphite', 'BONE': 'bone', 'SIGNAL': 'main'}
+                 'CHAR': 'dark', 'INK': 'dark', 'GRAPHITE': 'graphite', 'BONE': 'bone', 'SIGNAL': 'main',
+                 'MAIN': 'main', 'DARK': 'dark'}
 
 HELPERS = '''
 // The theme's arrival (expo-out, exactly 1 at 1), its departure (cubic in), and the zoom punch (back-out).
@@ -140,3 +143,141 @@ vec3 transition(vec2 uv) {
   return mix(b, HOT, k * k * k);
 }
 '''
+
+# ---------------------------------------------------------------- the slanted cuts
+# The theme's transitions now: each made for one pair of pictures (speaker to screen, screen to screen, screen back to
+# the speaker, speaker to speaker), along the diagonals the screens are cut on. The ones above are kept for old videos.
+SLANT = '''
+const float LEAN = .42;                       // how far a cut leans, in frame widths from bottom to top
+// Where a pixel is along the cut's way across the frame: 0 at the first cut that touches the frame, 1 at the last.
+float along(vec2 uv) { return (uv.x + LEAN * (uv.y - .5) + LEAN * .5) / (1. + LEAN); }
+float land(float x) { x = clamp(x, 0., 1.); return x >= 1. ? 1. : 1. - pow(2., -10. * x); }      // arrives fast, lands soft
+float leave(float x) { x = clamp(x, 0., 1.); return x * x * x; }
+float glide(float x) { x = clamp(x, 0., 1.); return x < .5 ? 8. * x * x * x * x : 1. - pow(-2. * x + 2., 4.) / 2.; }
+// A picture that moves shows its own mirror past its edge, never a smear.
+vec2 mir(vec2 q) { return 1. - abs(1. - abs(q)); }
+float px(float n) { return n / 1080.; }       // n pixels of the 1080-wide frame, in uv.x
+// The direction of the cut line itself, bottom to top, in uv.
+vec2 cutDir() { return vec2(LEAN, -1.); }
+vec3 zoomA(vec2 uv, float z) { return getA((uv - .5) / z + .5); }
+vec3 zoomB(vec2 uv, float z) { return getB((uv - .5) / z + .5); }
+'''
+
+# A slanted line is drawn under the chin, then the shot parts along it: the head leaves whole, upwards.
+PIXEL['frame_cut'] = SLANT + '''
+uniform float cut;
+vec3 transition(vec2 uv) {
+  const float RISE = .13;
+  float p = progress, side = uv.y + RISE * (uv.x - .5) - cut, draw = land(p / .32), s = leave((p - .26) / .74);
+  float k = side < 0. ? -1. : 1.;
+  vec2 q = uv - k * vec2(.10, k < 0. ? cut + .1 : 1.1 - cut) * s;
+  float qs = q.y + RISE * (q.x - .5) - cut;
+  bool on = qs * k > 0. && q.y >= 0. && q.y <= 1.;
+  vec3 col = on ? getA(mir(q)) : zoomB(uv, 1. + .08 * (1. - land((p - .26) / .74)));
+  float w = px(9.) * ratio * (1. - leave((p - .26) / .4));
+  if (on && abs(qs) < w && q.x < draw * 1.02) col = MAIN;
+  return col;
+}
+'''
+
+# One leaning edge crosses the frame; the next shot is already there behind it and settles.
+PIXEL['slant_wipe'] = SLANT + '''
+vec3 transition(vec2 uv) {
+  float e = glide(progress) * 1.12 - .06, c = along(uv);
+  if (c < e) return getB(mir(uv - vec2(.10 * (1. - glide(progress)), 0.)));
+  return getA(mir(uv + vec2(.10 * glide(progress), 0.)));
+}
+'''
+
+# The shot steps back into a leaning card on the dark ground, changes there, and grows back to the whole frame.
+PIXEL['slant_card'] = SLANT + '''
+vec3 transition(vec2 uv) {
+  float p = progress; bool b = p >= .46;
+  float k = b ? 1. - glide((p - .46) / .54) : land(p / .42), s = mix(1., .62, k), lean = .34 * k;
+  vec2 q = (uv - .5) / s; q.x += lean * q.y;
+  if (abs(q.x) <= .5 && abs(q.y) <= .5) { vec2 v = q + .5; v.x -= lean * q.y * .55; return b ? getB(mir(v)) : getA(mir(v)); }
+  vec2 r = (uv - .5 - vec2(px(34.), px(34.) * ratio) * k) / s; r.x += lean * r.y;
+  return abs(r.x) <= .5 && abs(r.y) <= .5 ? MAIN : DARK;
+}
+'''
+
+# The shot is pushed out along a leaning seam and pulls the next one in behind it; both stretch a little at full speed.
+PIXEL['slant_push'] = SLANT + '''
+vec3 transition(vec2 uv) {
+  float s = glide(progress), v = bell(progress) * .16, x = uv.x + LEAN * (uv.y - .5), edge = mix(1. + LEAN * .5, -LEAN * .5, s);
+  vec3 col = vec3(0.);
+  for (int k = 0; k < 32; k++) {                                    // motion blur along the push
+    float o = ((float(k) + hash(uv * resolution)) / 32. - .5) * v;
+    col += x + o < edge ? getA(mir(vec2(uv.x + o + s * .55, uv.y))) : getB(mir(vec2(uv.x + o - (1. - s) * .55, uv.y)));
+  }
+  return col / 32.;
+}
+'''
+
+# The marked plate of a screen grows along its own lean until it is the ground of the next one.
+PIXEL['plate_open'] = SLANT + '''
+uniform vec4 box;
+vec3 transition(vec2 uv) {
+  float p = progress, k = glide((p - .06) / .66), over = clamp((p - .52) / .2, 0., 1.);
+  vec2 mid = mix(box.xy, vec2(.5), k), size = mix(box.zw, vec2(2.1, 1.1), k);
+  float lean = LEAN * .55, y = (uv.y - mid.y) / size.y, x = (uv.x - mid.x + lean * (uv.y - mid.y)) / size.x;
+  vec3 a = getA(uv);
+  if (p <= 0.) return a;
+  if (abs(x) > .5 || abs(y) > .5) return a;
+  return mix(mix(a, MAIN, clamp(p / .1, 0., 1.)), getB(uv), over);
+}
+'''
+
+# The next shot comes in whole, in a leaning window, and the window grows to the frame: made for a face coming back.
+PIXEL['slant_window'] = SLANT + '''
+vec3 transition(vec2 uv) {
+  float p = progress, in_ = land(p / .46), g = glide((p - .34) / .66), s = mix(.56, 1., g), lean = .30 * (1. - g);
+  vec2 off = vec2(LEAN * 1.1, 1.1) * vec2(-1., 1.) * (1. - in_) * .95, q = (uv - .5 - off) / s; q.x += lean * q.y;
+  if (abs(q.x) <= .5 && abs(q.y) <= .5) { vec2 v = q + .5; v.x -= lean * q.y * .55; return getB(mir(v)); }
+  vec2 r = (uv - .5 - off - vec2(px(34.), px(34.) * ratio) * (1. - g)) / s; r.x += lean * r.y;
+  if (abs(r.x) <= .5 && abs(r.y) <= .5 && p > 0.) return MAIN;
+  return zoomA(uv, 1. + .05 * p);
+}
+'''
+
+# Two leaning plates, the video's colour and its dark, sweep across; the next shot comes out from behind the second.
+PIXEL['plate_sweep'] = SLANT + '''
+vec3 transition(vec2 uv) {
+  float c = along(uv), p = progress;
+  float a = glide(p / .72) * 1.1 - .05, b = glide((p - .12) / .74) * 1.1 - .05, d = glide((p - .26) / .74) * 1.1 - .05;
+  if (c < d) return getB(mir(uv - vec2(.12 * (1. - land((p - .26) / .74)), 0.)));
+  if (c < b) return DARK;
+  if (c < a) return MAIN;
+  return getA(mir(uv + vec2(.12 * leave(p / .72), 0.)));
+}
+'''
+
+# A cut on a beat: a narrow leaning plate of the video's colour flies across, and the next shot lands from slightly closer.
+PIXEL['slant_flash'] = SLANT + '''
+vec3 transition(vec2 uv) {
+  float p = progress, c = along(uv), a = glide(p / .5) * 1.1 - .05, b = glide((p - .13) / .5) * 1.1 - .05;
+  if (c < b) return zoomB(uv, 1. + .12 * (1. - land((p - .3) / .7)));
+  return c < a ? MAIN : zoomA(uv, 1. + .06 * leave(p / .5));
+}
+'''
+
+# Where the line runs, 0 at the top and 1 at the bottom (the pipeline puts it under the chin), and the plate that grows:
+# its middle, width and height, shares of the frame (found in the picture when not given).
+PARAMS = {'frame_cut': {'cut': .62}, 'plate_open': {'box': (.5, .5, .6, .08)}}
+
+def plate_in(frame, palette):
+    """The largest solid plate in the main colour: a block whose top and bottom edges are unbroken, unlike a line of type."""
+    small = cv2.resize(frame, (270, round(270 * frame.shape[0] / frame.shape[1])), interpolation=cv2.INTER_AREA); h, w = small.shape[:2]
+    main = [int(palette['MAIN'][i:i + 2], 16) for i in (5, 3, 1)]
+    mask = (np.abs(small.astype(np.int16) - np.int16(main)).max(axis=2) < 26).astype(np.uint8)
+    _, _, blocks, _ = cv2.connectedComponentsWithStats(mask, connectivity=4)
+    best = None
+    for x, y, bw, bh, _ in blocks[1:]:
+        if not (.15 * w < bw < .97 * w and .025 * h < bh < .4 * h): continue
+        rows = [np.flatnonzero(mask[y + int((bh - 1) * k), x:x + bw]) for k in (.06, .94)]
+        if any(len(r) < .55 * bw or len(r) < .95 * (r[-1] - r[0] + 1) for r in rows): continue
+        if best is None or bw * bh > best[2] * best[3]: best = (x, y, bw, bh)
+    if best is None: return {}
+    x, y, bw, bh = best
+    return {'box': ((x + bw / 2) / w, (y + bh / 2) / h, bw / w - .23 * bh / h, bh / h)}
+AIM = {'plate_open': plate_in}
