@@ -1679,11 +1679,11 @@ button.cs-choice:hover .cs-choice-pic {
   text-wrap: pretty;
 }
 /* On the phone beside the scenes: the moment being chosen, over the live video until it is played. */
-.cs-cover {
+.cs-live-cover {
   position: absolute;
   inset: 0;
 }
-.cs-cover .ui-Button-root {
+.cs-live-cover .ui-Button-root {
   position: absolute;
   left: 12px;
   right: 12px;

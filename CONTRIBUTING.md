@@ -126,7 +126,7 @@ the tracked files. `npm start` and `npm run dev` bring the copy up to date; by h
 ```sh
 npm run pipeline:sync       # this repository → .pipeline/ (only changed files)
 npm run library:build       # regenerate the catalog the app and the agents read, from library/
-npm run engine:sync         # copy pipeline/timeline.js, sections.js and the examples into packages/engine
+npm run engine:sync         # copy pipeline/timeline.js, sections.js and the default settings into packages/engine
 ```
 
 ## Adding a base theme

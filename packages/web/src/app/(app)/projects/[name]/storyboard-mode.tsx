@@ -269,7 +269,7 @@ export function StoryboardMode({ project }: { project: Project }) {
   };
   const cover =
     footage && covered && shown ? (
-      <div className="cs-cover">
+      <div className="cs-live-cover">
         {/* eslint-disable-next-line @next/next/no-img-element */}
         <img src={shown} alt={`${t('Frame {index}', { index: current + 1 })}${idea ? `: ${idea.title}` : ''}`} />
         {watching && drawnIdea?.loop ? (
