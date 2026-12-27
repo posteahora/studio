@@ -28,7 +28,7 @@ import { builtinThemesOf, writeThemeFolder } from '@contentskills/worker-render/
 import { spawn } from 'node:child_process';
 import { randomBytes, randomUUID } from 'node:crypto';
 import { createReadStream, createWriteStream, existsSync, lstatSync, mkdirSync, readdirSync, readFileSync, statSync, symlinkSync, writeFileSync } from 'node:fs';
-import { mkdir, rename } from 'node:fs/promises';
+import { mkdir, rename, rm } from 'node:fs/promises';
 import { dirname, extname, join, resolve } from 'node:path';
 import { pipeline } from 'node:stream/promises';
 import { pathToFileURL } from 'node:url';
@@ -212,9 +212,14 @@ await api.register(async (files) => {
     const file = storage.fileOf(key);
     await mkdir(dirname(file), { recursive: true });
     // Written beside itself first, so a broken upload never looks like a finished file.
-    const partial = `${file}.uploading`;
-    await pipeline(request.body as NodeJS.ReadableStream, createWriteStream(partial));
-    await rename(partial, file);
+    const partial = `${file}.${randomUUID()}.uploading`;
+    try {
+      await pipeline(request.body as NodeJS.ReadableStream, createWriteStream(partial, { flags: 'wx' }));
+      await rename(partial, file);
+    } catch (error) {
+      await rm(partial, { force: true });
+      throw error;
+    }
     return reply.status(200).send({ stored: true });
   });
 
@@ -256,7 +261,15 @@ await api.register(async (files) => {
 // An agent whose shell may not reach these addresses (Codex keeps its commands off the network, this computer included)
 // works through the disk: it names the file to add, and opens what a job made where it is stored.
 const linksStart = `${url('api')}/local-storage/`;
-const storedFileOf = (link: string) => (link.startsWith(linksStart) ? storage.fileOf(decodeURIComponent(new URL(link).pathname.slice('/local-storage/'.length))) : null);
+const storedFileOf = (link: string) => {
+  if (!link.startsWith(linksStart)) return null;
+  try {
+    return storage.fileOf(decodeURIComponent(new URL(link).pathname.slice('/local-storage/'.length)));
+  } catch {
+    // Not a file of this storage: the rest of the list is still worth having.
+    return null;
+  }
+};
 const preview = buildPreviewServer({ db, storage, pipelineDir, secret: identity.previewSecret, webOrigins: [url('web')], localFile: (key) => storage.fileOf(key), localOnly: true, logLevel: log.level, isDev: true });
 const mcp = buildMcpHttpServer({
   verifier,

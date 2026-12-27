@@ -31,8 +31,7 @@ function studio(answers: Record<string, () => Response> = {}) {
 describe('sending a file to PosteAhora', () => {
   it('only accepts PosteAhora’s own upload addresses', () => {
     expect(isPosteAhoraUpload('https://api.posteahora.com/v1/uploads/abc')).toBe(true);
-    expect(isPosteAhoraUpload('https://account.r2.cloudflarestorage.com/key?X-Amz-Signature=1')).toBe(true);
-    for (const other of ['http://api.posteahora.com/x', 'https://api.posteahora.com.evil.test/x', 'https://evil.test/api.posteahora.com', 'https://api.posteahora.com@evil.test/x', 'https://r2.cloudflarestorage.com.evil.test/x', 'not a link']) {
+    for (const other of ['https://account.r2.cloudflarestorage.com/key?X-Amz-Signature=1', 'http://api.posteahora.com/x', 'https://api.posteahora.com.evil.test/x', 'https://evil.test/api.posteahora.com', 'https://api.posteahora.com@evil.test/x', 'https://r2.cloudflarestorage.com.evil.test/x', 'not a link']) {
       expect(isPosteAhoraUpload(other), other).toBe(false);
     }
   });
@@ -42,6 +41,13 @@ describe('sending a file to PosteAhora', () => {
     const result = await send.run({ uploadUrl: 'https://api.posteahora.com/up', path: 'out/cut.mp4', project: 'demo' }, context);
     expect(result).toMatchObject({ uploaded: true, bytes: 5 });
     expect(puts).toEqual([{ url: 'https://api.posteahora.com/up', type: 'video/mp4', text: 'video' }]);
+  });
+
+  it('refuses a file PosteAhora’s own address does not take, without reading it', async () => {
+    const { context, seen } = studio();
+    context.api.files.list = (async () => ({ ok: true, data: { files: [{ path: 'out/cut.mp4', url: 'http://localhost:3301/cut', bytes: 513 * 1024 * 1024 }] } })) as never;
+    await expect(send.run({ uploadUrl: 'https://api.posteahora.com/up', path: 'out/cut.mp4', project: 'demo' }, context)).rejects.toThrow('larger than 512 MB');
+    expect(seen).toEqual([]);
   });
 
   it('sends nothing to another address, and says what PosteAhora answered', async () => {

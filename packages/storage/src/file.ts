@@ -1,10 +1,11 @@
-import { createHmac, timingSafeEqual } from 'node:crypto';
-import { copyFile, mkdir, readFile, rm, stat, writeFile } from 'node:fs/promises';
+import { createHmac, randomUUID, timingSafeEqual } from 'node:crypto';
+import { lstatSync } from 'node:fs';
+import { copyFile, mkdir, readFile, rename, rm, stat, writeFile } from 'node:fs/promises';
 import { dirname, join, normalize, sep } from 'node:path';
 import type { ObjectStorage } from './types';
 
 export interface FileStorage extends ObjectStorage {
-  /** The file an object is kept in. Throws for a key that would leave the folder. */
+  /** The file an object is kept in. Throws for a key that would leave the folder, by its name or through a link in it. */
   fileOf(key: string): string;
   /** Whether a link this storage handed out is genuine and still good. */
   allows(method: 'GET' | 'PUT', key: string, expires: string | undefined, signature: string | undefined): boolean;
@@ -18,9 +19,20 @@ export interface FileStorage extends ObjectStorage {
 export function createFileStorage(options: { dir: string; baseUrl: string; secret: string; now?: () => number }): FileStorage {
   const root = normalize(options.dir);
   const now = options.now ?? Date.now;
-  const fileOf = (key: string) => {
+  /** The storage never makes a link itself, so one in it was put there to read or write a file somewhere else. */
+  const linkIn = (path: string) => {
+    for (let at = path; at.startsWith(root + sep); at = dirname(at)) if (lstatSync(at, { throwIfNoEntry: false })?.isSymbolicLink()) return at;
+    return null;
+  };
+  const inside = (key: string) => {
     const file = normalize(join(root, key));
     if (!file.startsWith(root + sep) || key.includes('\0')) throw new Error('That is not a file of this storage.');
+    return file;
+  };
+  const fileOf = (key: string) => {
+    const file = inside(key);
+    const link = linkIn(file);
+    if (link) throw new Error(`"${link}" is a link to another place, not a file of the studio. Remove the link and try again.`);
     return file;
   };
   const sign = (method: string, key: string, expires: number) => createHmac('sha256', options.secret).update(`${method}\n${key}\n${expires}`).digest('base64url');
@@ -28,10 +40,18 @@ export function createFileStorage(options: { dir: string; baseUrl: string; secre
     const expires = Math.floor(now() / 1000) + seconds;
     return `${options.baseUrl.replace(/\/+$/, '')}/${key.split('/').map(encodeURIComponent).join('/')}?expires=${expires}&signature=${sign(method, key, expires)}`;
   };
-  const put = async (key: string, bytes: Buffer | string) => {
+  /** Written beside the old file and put in its place: what else shares the old one's contents (a hard link) keeps them. */
+  const replace = async (key: string, write: (file: string) => Promise<unknown>) => {
     const file = fileOf(key);
     await mkdir(dirname(file), { recursive: true });
-    await writeFile(file, bytes);
+    const fresh = `${file}.${randomUUID()}.new`;
+    try {
+      await write(fresh);
+      await rename(fresh, file);
+    } catch (error) {
+      await rm(fresh, { force: true });
+      throw error;
+    }
   };
 
   return {
@@ -67,17 +87,22 @@ export function createFileStorage(options: { dir: string; baseUrl: string; secre
       await mkdir(dirname(file), { recursive: true });
       await copyFile(fileOf(key), file);
     },
-    putText: (key, text) => put(key, text),
+    putText: (key, text) => replace(key, (fresh) => writeFile(fresh, text)),
     async uploadFrom(key, file) {
-      await mkdir(dirname(fileOf(key)), { recursive: true });
-      await copyFile(file, fileOf(key));
+      await replace(key, (fresh) => copyFile(file, fresh));
     },
     async copy(from, to) {
-      await mkdir(dirname(fileOf(to)), { recursive: true });
-      await copyFile(fileOf(from), fileOf(to));
+      const source = fileOf(from);
+      await replace(to, (fresh) => copyFile(source, fresh));
     },
     async remove(keys) {
-      await Promise.all(keys.map((key) => rm(fileOf(key), { force: true })));
+      // A link itself may be removed: that never touches what it points to. Behind a linked folder nothing is ours to remove.
+      await Promise.all(
+        keys.map((key) => {
+          const file = inside(key);
+          return linkIn(dirname(file)) ? undefined : rm(file, { force: true });
+        }),
+      );
     },
   };
 }

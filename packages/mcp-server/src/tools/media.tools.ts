@@ -15,7 +15,7 @@ export const TYPES: Record<string, string> = {
 
 export const extensionOf = (path: string) => /\.([a-z0-9]+)$/i.exec(path)?.[1]?.toLowerCase() ?? '';
 
-/** Where PosteAhora takes a file: its own API, or its storage for a very large one. Nothing is ever sent anywhere else. */
+/** Where PosteAhora takes a file: its own API. Nothing is ever sent anywhere else, not even to a storage provider it uses: others rent space there too. */
 export function isPosteAhoraUpload(raw: string): boolean {
   let url: URL;
   try {
@@ -24,7 +24,7 @@ export function isPosteAhoraUpload(raw: string): boolean {
     return false;
   }
   if (url.protocol !== 'https:' || url.username || url.password || url.port) return false;
-  return url.hostname === 'api.posteahora.com' || url.hostname.endsWith('.r2.cloudflarestorage.com');
+  return url.hostname === 'api.posteahora.com';
 }
 
 /** Opens a public address, checking every step of the way: a public link must not lead to a private one. */
@@ -100,7 +100,7 @@ export const sendToPosteAhora = defineTool({
     'It only uploads: nothing is posted. The publicUrl from create_upload_url goes into mediaUrls afterwards. Use it only after the user has said yes to the post.',
   input: Type.Object(
     {
-      uploadUrl: Type.String({ description: 'uploadUrl from PosteAhora’s create_upload_url (directUploadUrl for a file over 512 MB).' }),
+      uploadUrl: Type.String({ description: 'uploadUrl from PosteAhora’s create_upload_url, on api.posteahora.com (not directUploadUrl).' }),
       path: Type.String({ description: 'The file: "out/cut.mp4" of a project, or a brand workspace path such as "weeks/2026-11-30/01-mon-ig-carousel/slide-01.png".' }),
       project: Type.Optional(Type.String({ description: 'The project the file belongs to. Leave out for a file of the brand workspace.' })),
     },
@@ -115,6 +115,8 @@ export const sendToPosteAhora = defineTool({
     const file = files.find((entry) => entry.path === path);
     if (!file) throw new ToolError(`There is no "${path}" ${project ? `in the project "${project}"` : 'in the brand workspace'}.`);
     if (!file.url) throw new ToolError(`"${path}" has not finished arriving yet. Try again in a moment.`);
+
+    if ((file.bytes ?? 0) > MAX_BYTES) throw new ToolError(`"${path}" is larger than 512 MB, the most that can be sent from here. The user can download it in the studio and upload it in PosteAhora.`);
 
     const read = await fetch(file.url);
     if (!read.ok) throw new ToolError(`"${path}" could not be read (${read.status}).`);
