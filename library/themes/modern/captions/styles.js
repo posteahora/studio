@@ -148,12 +148,12 @@ export const styles = [
     ...CUT, id: 'label', name: 'Label', font: 'Sofia Sans', backed: true, sampleLabel: 'Paso 1',
     description: 'A light plate with a slanted end and a small label over it that stays while the text changes: "label" on the caption-track entry ("Step 1"). Steps, lists, question and answer. Without a label, the plate alone.',
     group: {maxWords: 6, maxChars: 30},
-    css: `.cap-label{${LEFT};font:800 6.9cqw/1.14 "Sofia Sans";${RU};letter-spacing:-.01em;color:var(--c-dark)}
-          .cap-label s{display:block;width:max-content;text-decoration:none;font-size:4.2cqw;line-height:1;letter-spacing:0;padding:.53em 1.33em .53em .93em;background:var(--c-tag);color:var(--c-onTag);clip-path:polygon(0 0,100% 0,calc(100% - .6em) 100%,0 100%)}
-          .cap-label p{display:block;width:max-content;margin:0;padding:.44em 1.12em .48em .56em;background:var(--c-light)}`,
+    css: `.cap-label{${LEFT};font:800 6cqw/1.1 "Sofia Sans";${RU};letter-spacing:-.01em;color:var(--c-dark)}
+          .cap-label s{display:block;width:max-content;text-decoration:none;font-size:3.9cqw;line-height:1;letter-spacing:0;padding:.38em 1.33em .38em .85em;background:var(--c-tag);color:var(--c-onTag);clip-path:polygon(0 0,100% 0,calc(100% - .6em) 100%,0 100%)}
+          .cap-label p{display:block;width:max-content;margin:0;padding:.26em 1.12em .32em .56em;background:var(--c-light)}`,
     render: (p, t) => {
       const list = rows(p, 14), open = ease((t - p.start) / .3 + .35), {label} = p.words[0], w = `calc(.64em + ${n3(open)}*(100% - .64em))`;
-      return `${label ? `<s data-label>${esc(label)}</s>` : ''}<p style="font-size:${fit(list, 6.9, 1.7, .55)}cqw;clip-path:polygon(0 0,${w} 0,calc(${w} - .64em) 100%,0 100%)">${list.map(row => row.map(w => `<span style="opacity:${n3(.4 + .6 * run(w.start, t, .18))}">${tx(w)}</span>`).join(' ')).join('<br>')}</p>`;
+      return `${label ? `<s data-label>${esc(label)}</s>` : ''}<p style="font-size:${fit(list, 6, 1.7, .55)}cqw;clip-path:polygon(0 0,${w} 0,calc(${w} - .64em) 100%,0 100%)">${list.map(row => row.map(w => `<span style="opacity:${n3(.4 + .6 * run(w.start, t, .18))}">${tx(w)}</span>`).join(' ')).join('<br>')}</p>`;
     },
   },
   {
