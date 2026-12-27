@@ -25,7 +25,13 @@ interface Service {
   site: string;
   /** What to ask for once it is connected. */
   example: string;
+  /** Its page in Claude's own directory, where one press connects it. Without one it is added by its address. */
+  directory?: string;
 }
+
+/** Opens Cursor (now called Grok Build) with the service filled in; the person only confirms. Its config is base64 JSON. */
+const cursorInstall = ({ name, url }: Service) =>
+  `https://cursor.com/en/install-mcp?name=${encodeURIComponent(name)}&config=${encodeURIComponent(btoa(JSON.stringify({ url })))}`;
 
 const picture = (src: string) => (
   // eslint-disable-next-line @next/next/no-img-element
@@ -33,7 +39,7 @@ const picture = (src: string) => (
 );
 const initials = (letters: string) => <span className="cs-service-initials">{letters}</span>;
 
-/** Every service is added to Claude once, as a connector: the studio holds no keys and no tokens of theirs. */
+/** Every service is added to the agent once, as a connector: the studio holds no keys and no tokens of theirs. */
 const SERVICES: Service[] = [
   {
     id: 'posteahora',
@@ -49,6 +55,7 @@ const SERVICES: Service[] = [
     cost: 'Uses your PosteAhora plan.',
     site: 'https://posteahora.com/mcp',
     example: 'Show me my PosteAhora accounts.',
+    directory: 'https://claude.ai/directory/connectors/posteahora',
   },
   {
     id: 'higgsfield',
@@ -85,7 +92,7 @@ const SERVICES: Service[] = [
   },
 ];
 
-/** The steps for one service: the same four everywhere, since all of them are Claude connectors. */
+/** The steps for one service: from its page in Claude's directory when it has one, otherwise by its name and address. */
 function ConnectDialog({ service, onClose }: { service: Service | null; onClose: () => void }) {
   const t = useT();
   const [last, setLast] = useState<Service | null>(service);
@@ -111,24 +118,42 @@ function ConnectDialog({ service, onClose }: { service: Service | null; onClose:
             {t('Add it to Claude once. Every video after that can use it.')}
           </Text>
           <ol className="cs-howto">
-            <li>
-              <Rich
-                text="Open {link} and press “+”, then “Add custom connector”."
-                link={
-                  <Anchor href="https://claude.ai/customize/connectors" target="_blank" rel="noreferrer" fw={700} fz={13.5}>
-                    {t('your connectors in Claude')}
-                  </Anchor>
-                }
-              />
-            </li>
-            <li>
-              {t('Give it this name and address.')}
-              <CopyValue value={shown.name} />
-              <CopyValue value={shown.url} />
-            </li>
+            {shown.directory ? (
+              <li>{t('Press “Open in Claude”. The {name} page in Claude’s own directory opens.', { name: shown.name })}</li>
+            ) : (
+              <>
+                <li>
+                  <Rich
+                    text="Open {link} and press “+”, then “Add custom connector”."
+                    link={
+                      <Anchor href="https://claude.ai/customize/connectors" target="_blank" rel="noreferrer" fw={700} fz={13.5}>
+                        {t('your connectors in Claude')}
+                      </Anchor>
+                    }
+                  />
+                </li>
+                <li>
+                  {t('Give it this name and address.')}
+                  <CopyValue value={shown.name} />
+                  <CopyValue value={shown.url} />
+                </li>
+              </>
+            )}
             <li>{t('Press Connect and sign in to {name}.', { name: shown.name })}</li>
             <li>{t('In the Claude app, switch it on for your chat: “+” under the message box, then Connectors.')}</li>
           </ol>
+          {shown.directory && (
+            <Text size="sm" c="dimmed">
+              <Rich
+                text="Using Cursor (now Grok Build)? {link}, confirm there and sign in."
+                link={
+                  <Anchor href={cursorInstall(shown)} target="_blank" rel="noreferrer" fw={700} fz={13.5}>
+                    {t('Add {name} to Cursor', { name: shown.name })}
+                  </Anchor>
+                }
+              />
+            </Text>
+          )}
           <Stack gap={6} pt="md" style={{ borderTop: '1px solid var(--cs-line)' }}>
             <Group gap={8} wrap="nowrap" align="flex-start" c="dimmed">
               <V2Icon.Shield size={16} />
@@ -143,14 +168,22 @@ function ConnectDialog({ service, onClose }: { service: Service | null; onClose:
             <Anchor href={shown.site} target="_blank" rel="noreferrer" size="sm" c="dimmed">
               {t('{name} website', { name: shown.name })}
             </Anchor>
-            <Button
-              onClick={() => {
-                onClose();
-                void handToAgent(shown.example, t('Check {name}', { name: shown.name }), t('Send this to Claude. If it answers with your data, the connection works.'));
-              }}
-            >
-              {t('Check that it works')}
-            </Button>
+            <Group gap="xs">
+              {shown.directory && (
+                <Button component="a" href={shown.directory} target="_blank" rel="noreferrer" rightSection={<Icon.Out size={16} />}>
+                  {t('Open in Claude')}
+                </Button>
+              )}
+              <Button
+                variant={shown.directory ? 'default' : 'filled'}
+                onClick={() => {
+                  onClose();
+                  void handToAgent(shown.example, t('Check {name}', { name: shown.name }), t('Send this to Claude. If it answers with your data, the connection works.'));
+                }}
+              >
+                {t('Check that it works')}
+              </Button>
+            </Group>
           </Group>
         </Stack>
       )}

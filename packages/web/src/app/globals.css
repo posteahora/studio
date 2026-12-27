@@ -1013,6 +1013,7 @@ button.ui-Card-root:hover {
   color: var(--cs-muted);
   font-size: 13.5px;
   line-height: 1.45;
+  text-wrap: balance;
 }
 .cs-howto > li::before {
   content: counter(howto);

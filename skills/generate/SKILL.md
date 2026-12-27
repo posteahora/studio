@@ -147,7 +147,7 @@ After the mp4 is saved, write a publish sidecar next to it on the user's machine
 
 Then hand off to publishing:
 - If the PosteAhora tools are available in this agent, offer to publish or schedule through PosteAhora with the `post-scheduler` playbook (`contentskills_get_skill {id: "post-scheduler"}`). PosteAhora only publishes, it does not generate.
-- If PosteAhora is not connected, tell me the publish-ready file path and the sidecar so I can upload it, and that I can connect PosteAhora once (`https://mcp.posteahora.com/mcp`; the post-scheduler playbook has the steps).
+- If PosteAhora is not connected, tell me the publish-ready file path and the sidecar so I can upload it, and that I can connect PosteAhora once (the post-scheduler playbook has the link for my app).
 
 ## Rules
 
