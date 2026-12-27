@@ -23,7 +23,10 @@ MAIN, DARK, LIGHT, SECOND = '#824CFF', '#14161C', '#F6F7F9', '#E6F75A'
 
 # ---------------------------------------------------------------- shared
 def _inks(props): return [colour(props, role, fallback) for role, fallback in (('main', MAIN), ('dark', DARK), ('light', LIGHT), ('second', SECOND))]
-def _seconds(props): return float(given(props, 'seconds', 2.))
+def _seconds(props):
+    try: seconds = float(given(props, 'seconds', 2.))
+    except (TypeError, ValueError): return 2.
+    return min(max(seconds, .1), 600.) if math.isfinite(seconds) else 2.
 def _between(t, start, length): return io((t - start) / length)
 def _out(x): return 1 - (1 - min(max(x, 0.), 1.)) ** 3
 def _spring(x): x = min(max(x, 0.), 1.); return 1 + 2.2 * (x - 1) ** 3 + 1.2 * (x - 1) ** 2                    # arrives with a small overshoot

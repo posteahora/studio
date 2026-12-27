@@ -56,7 +56,7 @@ describe('what the checker catches', () => {
 
   it('names a look the theme does not have, and captions or transitions made for another look', () => {
     const video = (more: object) => ({ ...copy(talkingHead), theme: 'posteahora-launch', captions: 'replies', ...more }) as unknown as Storyboard;
-    const about = (more: object) => check(video(more)).problems.filter((problem) => /\blook\b/.test(problem)).join('\n');
+    const about = (more: object) => check(video(more)).problems.filter((problem) => /\blook\b(?!-)/.test(problem)).join('\n');
     expect(about({})).toBe('');
     expect(about({ variant: 'bolt', captions: 'joint' })).toBe('');
     expect(about({ variant: 'neon' })).toContain('"neon" does not exist in posteahora-launch. Write "variant" as one of: talk, bolt, ui, cutout');

@@ -90,7 +90,7 @@ export function halves(s) {
 let made = 0;
 /** The user's pictures, loaded and put into the drawing's defs, so that no frame is drawn before they are there. */
 const load = (images, defs, most) => Promise.all((Array.isArray(images) ? images : []).slice(0, most).map(async src => {
-  if (typeof src !== 'string' || !src) return null;
+  if (typeof src !== 'string' || !/^(\/(projects|library)\/|https:\/\/)/.test(src)) return null;
   const image = new Image(); image.src = src; try { await image.decode(); } catch { return null; }
   const own = {id: `film-${++made}`, w: image.naturalWidth, h: image.naturalHeight}, node = document.createElementNS(NS, 'image');
   for (const [key, value] of Object.entries({id: own.id, href: src, width: own.w, height: own.h})) node.setAttribute(key, value);

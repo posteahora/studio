@@ -7,12 +7,14 @@ import {film} from '../../film.js';
 export const meta = {duration: 3.6, opens: true};
 export const defaults = {title: ['Views per month', ''], labels: ['J', 'F', 'M', 'A', 'M', 'J'], names: ['January', 'February', 'March', 'April', 'May', 'June'], values: ['12', '18', '26', '41', '63', '94'], unit: 'k', note: 'in thousands'};
 
-const read = p => { const rows = rowsOf(p.labels, p.values); return {rows, most: mostOf(rows), end: rows.length - 1, top: p.title[1] ? 46 : 0}; };
+/** The rows, at least two: a line needs somewhere to start. */
+const risen = (labels, values) => { const rows = rowsOf(labels, values), blank = {label: '', shown: '', v: 0}; return rows.length > 1 ? rows : [blank, rows[0] ?? blank]; };
+const read = p => { const rows = risen(p.labels, p.values); return {rows, most: mostOf(rows), end: rows.length - 1, top: p.title[1] ? 46 : 0}; };
 
 export const mount = film(defaults, {
   talk: {
     draw: (k, p, t) => {
-      const {ground, field: F, pop, bub, come, T, M, on, D, WH} = k, rows = rowsOf(p.names, p.values), most = mostOf(rows), end = rows.length - 1, from = p.title[1] ? 168 : 124;
+      const {ground, field: F, pop, bub, come, T, M, on, D, WH} = k, rows = risen(p.names, p.values), most = mostOf(rows), end = rows.length - 1, from = p.title[1] ? 168 : 124;
       const wide = rows.map(row => Math.sqrt(row.v / most) * 122), z = Math.min(1, (556 - from) / wide.reduce((sum, w) => sum + w * .86 + 5, 0)); let y = from;
       return ground(F.g) + heading(k, t, p.title, F.i) + rows.map((row, i) => {
         const w = Math.max(6, wide[i] * z), h = w * .86, me = i % 2, x = me ? 332 - w : 28, top = y, last = i === end, back = last ? F.a : me ? WH : D, at = .2 + i / end; y += h + 5;

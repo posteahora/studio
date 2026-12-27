@@ -202,7 +202,7 @@ export function wordsOf(defaults, props) {
   for (const [key, sample] of Object.entries(defaults)) {
     const given = props?.[key];
     if (Array.isArray(sample)) out[key] = Array.isArray(given) && given.length ? sample.map((_, i) => plain(given[i], 40)) : sample;
-    else if (typeof sample === 'number') out[key] = Number.isFinite(Number(given)) && given !== null && given !== '' ? Number(given) : sample;
+    else if (typeof sample === 'number') out[key] = (typeof given === 'number' || typeof given === 'string') && given !== '' && Number.isFinite(Number(given)) ? Number(given) : sample;
     else out[key] = given === undefined || given === null ? sample : plain(given, 60);
   }
   return out;
