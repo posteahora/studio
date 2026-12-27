@@ -46,6 +46,13 @@ test('a scene that stops the picture also needs the frame it stops on, all the w
   assert.deepEqual(at({title: 'ANA', sub: 'coach', times: [1]}), [100, 90]);
 });
 
+test('a scene can hold several frames: some on their words, some always the same', () => {
+  const at = (piece, props) => { const s = {...video([scene(piece, 2, 6, {props})]), theme: 'nordic'}; return shotPlan(buildFootageTimeline(s), s).needs(100).map(n => n.frame); };
+  assert.deepEqual(at('snapshots', {}), [100, 78, 105, 132]);
+  assert.deepEqual(at('snapshots', {times: [1, 1.5]}), [100, 90, 105, 132]);
+  assert.deepEqual(at('self-talk', {times: [0.5, 2]}), [100, 75, 120, 63]);
+});
+
 test('every scene in the catalog has its file, and every file is in the catalog', () => {
   const dir = join(root, 'library/_shared/common/moments'), ids = JSON.parse(readFileSync(join(dir, 'catalog.json'), 'utf8')).items.map(i => i.id).sort();
   assert.deepEqual(readdirSync(join(dir, 'pieces')).filter(f => !f.startsWith('_')).map(f => f.replace('.js', '')).sort(), ids);

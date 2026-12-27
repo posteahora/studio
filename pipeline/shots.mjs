@@ -9,11 +9,16 @@ import {root} from './check.mjs';
 import {themeFile} from './tools.mjs';
 import {DEFAULT_THEME, isMoment} from './timeline.js';
 
-/** What a moment's file says of itself: does it need the person cut out, and at which of its own seconds (of 4) the picture stops. */
+/**
+ * What a moment's file says of itself: does it need the person cut out, and at which of its own seconds the picture stops.
+ * `freeze: 1.2` is one stop, in seconds of a piece 4 long; `freeze: [0.6, 1.5]` are several, in plain seconds, each on its word of
+ * props.times; `stills: [0, 0.4]` are more frames it shows, which follow no word.
+ */
 function needsOf(theme, piece) {
   const at = folder => join(root, 'library', folder, `${piece.replace('/', '/pieces/')}.js`), own = themeFile(at(themePath(theme))), source = readFileSync(existsSync(own) ? own : at(COMMON), 'utf8');
   const meta = /export\s+const\s+meta\s*=\s*\{([^}]*)\}/.exec(source)?.[1] ?? '';
-  return {person: /\bperson:\s*true\b/.test(meta), freeze: Number(/\bfreeze:\s*([\d.]+)/.exec(meta)?.[1]) || null};
+  const seconds = name => new RegExp(`\\b${name}:\\s*\\[([\\d.,\\s]*)\\]`).exec(meta)?.[1].split(',').map(v => v.trim()).filter(Boolean).map(Number).filter(Number.isFinite) ?? null;
+  return {person: /\bperson:\s*true\b/.test(meta), freeze: seconds('freeze') ?? (Number(/\bfreeze:\s*([\d.]+)/.exec(meta)?.[1]) || null), stills: seconds('stills') ?? []};
 }
 
 /**
@@ -23,14 +28,14 @@ function needsOf(theme, piece) {
 export function shotPlan(timeline, storyboard) {
   const {fps} = timeline.format, last = Math.floor(timeline.duration * fps) - 1;
   const moments = timeline.overlays.filter(isMoment).map(o => {
-    const {person, freeze} = needsOf(o.theme ?? storyboard.theme ?? DEFAULT_THEME, o.piece), said = Array.isArray(o.props?.times) ? o.props.times[0] : undefined;
-    // the second of the frame that is held, worked out as in library/_shared/common/moments/pieces/_kit.js
-    const held = freeze === null ? null : (Number.isFinite(said) ? said : freeze * Math.min(1, o.life / 4));
-    return {start: o.start, end: o.end, person, held: held === null ? null : Math.max(0, Math.min(last, Math.round((o.start + held) * fps)))};
+    const {person, freeze, stills} = needsOf(o.theme ?? storyboard.theme ?? DEFAULT_THEME, o.piece), times = Array.isArray(o.props?.times) ? o.props.times : [];
+    // the seconds of the frames that are held, worked out as in library/_shared/common/moments/pieces/_kit.js and library/themes/nordic/draw.js
+    const stops = Array.isArray(freeze) ? freeze : freeze === null ? [] : [freeze * Math.min(1, o.life / 4)], seconds = [...stops.map((s, i) => Number.isFinite(times[i]) ? times[i] : s), ...stills];
+    return {start: o.start, end: o.end, person, held: [...new Set(seconds.map(s => Math.max(0, Math.min(last, Math.round((o.start + s) * fps)))))]};
   });
   if (!moments.length) return null;
   return {needs(frame) {
     const m = moments.find(o => frame / fps >= o.start && frame / fps < o.end);
-    return m ? [frame, ...(m.held !== null && m.held !== frame ? [m.held] : [])].map(f => ({frame: f, person: m.person})) : [];
+    return m ? [frame, ...m.held.filter(f => f !== frame)].map(f => ({frame: f, person: m.person})) : [];
   }};
 }

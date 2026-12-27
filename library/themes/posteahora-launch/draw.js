@@ -18,7 +18,9 @@
 // ground), i (words on it), a (the words that stand out) and o (a block on it). Objects are V main, L second, D dark,
 // W light, WH a white card; on(c) is the text colour on any of them and hi(c) the one that stands out there.
 import {blend, contrast} from '/library/_shared/palette.js';
-import {clamp, headOf, plain, sampleShot} from '/library/_shared/common/moments/pieces/_kit.js';
+import {clamp, headOf, sampleShot} from '/library/_shared/common/moments/pieces/_kit.js';
+import {waited, wordsOf} from '/library/_shared/timed.js';
+export {waited, wordsOf};
 
 const BOLT = 'M360.335 519.477L568.407 295.728L510.926 450.119H633.964L426.842 673.868L483.373 519.477H360.335Z', BUBBLE = 'M602.611 211.169C704.933 211.169 787.881 294.117 787.881 396.439V561.757C787.881 664.079 704.933 747.027 602.611 747.027H442.725C438.669 747.027 434.687 748.109 431.188 750.16L330.739 809.078C311.103 820.415 286.559 806.245 286.559 783.571V720.848C286.559 713.71 283.157 707.051 277.74 702.402C238.15 668.424 213.069 618.02 213.069 561.757V396.439C213.069 294.117 296.017 211.169 398.339 211.169H602.611Z';
 export {BOLT, BUBBLE};
@@ -196,18 +198,6 @@ function paint(canvas, now) {
 }
 
 // ---------------------------------------------------------------- the screen
-/** Words of a storyboard for the drawings: every string plain and short, every list as long as the piece's own. */
-export function wordsOf(defaults, props) {
-  const out = {};
-  for (const [key, sample] of Object.entries(defaults)) {
-    const given = props?.[key];
-    if (Array.isArray(sample)) out[key] = Array.isArray(given) && given.length ? sample.map((_, i) => plain(given[i], 40)) : sample;
-    else if (typeof sample === 'number') out[key] = (typeof given === 'number' || typeof given === 'string') && given !== '' && Number.isFinite(Number(given)) ? Number(given) : sample;
-    else out[key] = given === undefined || given === null ? sample : plain(given, 60);
-  }
-  return out;
-}
-
 export function screen(defaults, drawings) {
   return async (el, props, {look, palette, variant} = {}) => {
     const {draw, moves, beats = []} = drawings[variant] ?? drawings.talk, C = inksOf(palette ?? {main: '#824CFF', dark: '#14161C', light: '#F6F7F9', second: '#E6F75A'});
@@ -225,16 +215,5 @@ export function screen(defaults, drawings) {
       const now = shot.frame(t), show = picture => { for (const c of canvases) paint(c, picture); };
       return now?.then ? now.then(show) : show(now);
     }};
-  };
-}
-/** The drawing's own second at `t`: it runs at its own speed and waits before each beat until its word is said (`times`); a word said early hurries it. */
-export function waited(beats, times, life) {
-  const stops = [[0, 0]];
-  beats.forEach((beat, i) => { if (Number.isFinite(times[i])) stops.push([clamp(times[i], stops.at(-1)[0], life), beat]); });
-  return t => {
-    const i = Math.max(0, stops.findLastIndex(([when]) => t >= when)), [when, from] = stops[i], next = stops[i + 1];
-    if (!next) return from + t - when;
-    const room = next[0] - when, gap = next[1] - from;
-    return room < gap ? from + (t - when) / room * gap : Math.min(next[1], from + t - when);
   };
 }
