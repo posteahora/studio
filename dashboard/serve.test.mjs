@@ -71,6 +71,17 @@ test('files outside the served folders and dotfiles stay forbidden; another host
   assert.equal(status, 403);
 });
 
+test('of a project\'s scratch folder only the frames of the shot are served, by their exact names', async () => {
+  const dir = join(root, 'projects', 'zz-shots-test'), name = 'a'.repeat(40);
+  mkdirSync(join(dir, '.cache/shots'), {recursive: true}); mkdirSync(join(dir, '.cache/passes'), {recursive: true});
+  try {
+    for (const file of [`shots/${name}.jpg`, `shots/${name}.json`, 'passes/final.json']) writeFileSync(join(dir, '.cache', file), 'x');
+    assert.equal((await fetch(`${base}/projects/zz-shots-test/.cache/shots/${name}.jpg`)).status, 200);
+    for (const path of [`shots/${name}.json`, 'passes/final.json', `shots/../passes/final.json`, 'shots/'])
+      assert.equal((await fetch(`${base}/projects/zz-shots-test/.cache/${path}`)).status, 403, path);
+  } finally { rmSync(dir, {recursive: true, force: true}); }
+});
+
 test('a link inside a served folder that leads out of it is not followed', async () => {
   const outside = mkdtempSync(join(tmpdir(), 'serve-outside-')), dir = join(root, 'projects', 'zz-link-test');
   writeFileSync(join(outside, 'secret.txt'), 'not for pages');

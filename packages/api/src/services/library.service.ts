@@ -102,7 +102,7 @@ export function makeLibraryService(deps: {
 
   /**
    * A theme as the dashboard shows it: its own categories, with the shared overlays every theme wears listed in its
-   * overlays (marked shared; the theme's own piece of the same name wins), the shared set pieces as "Effects" before
+   * overlays (marked shared; the theme's own piece of the same name wins), the shared scenes that play the user's own video before
    * the theme's own filters, and the voices, which are the same for every theme.
    */
   const shared = catalog.get('shared');
@@ -134,10 +134,10 @@ export function makeLibraryService(deps: {
       };
       categories = own ? categories.map((category) => (category === own ? all : category)) : [...categories, all];
     }
-    const moments = sharedCategory('signature');
+    const moments = sharedCategory('moments');
     if (moments) {
       const at = categories.findIndex((category) => category.id === 'effects');
-      const entry = { ...moments, id: 'moments', title: 'Effects' };
+      const entry = { ...moments, items: moments.items.map((item) => ({ ...item, extra: { ...item.extra, shared: true } })) };
       categories = at >= 0 ? [...categories.slice(0, at), entry, ...categories.slice(at)] : [entry, ...categories];
     }
     const voices = sharedCategory('voiceover');

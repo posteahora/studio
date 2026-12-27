@@ -24,7 +24,7 @@ import {spawn, spawnSync} from 'node:child_process';
 import {cpSync, existsSync, mkdirSync, mkdtempSync, realpathSync, renameSync, rmSync, writeFileSync} from 'node:fs';
 import {basename, dirname, join, resolve} from 'node:path';
 import {root, problemsOf, projectFile, readProjectJson, readStoryboard, sfxDir} from './check.mjs';
-import {buildFootageTimeline, DEFAULT_THEME} from './timeline.js';
+import {buildFootageTimeline, DEFAULT_THEME, isMoment} from './timeline.js';
 import {openDraft} from './browser.mjs';
 import {checkMedia} from './inputs.mjs';
 import {effectsPython} from './tools.mjs';
@@ -71,6 +71,7 @@ try {
     if (timeline.events.length) blockers.push('storyboard effects');
     if (timeline.cuts.length) blockers.push('shader transitions');
     if (storyboard.footage.look) blockers.push('a footage look');
+    if (timeline.overlays.some(isMoment)) blockers.push('moments (they draw with the finished picture of the shot)');
     if (anyPerson) blockers.push('"behind": "person" graphics (they need the person mask)');
     if (blockers.length) throw Error(`The lean composite cannot do ${blockers.join(', ')} yet. Draw the frames with --frames-dir and composite with the stock make, or wait for a later milestone.`);
   }

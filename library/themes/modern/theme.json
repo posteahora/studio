@@ -39,7 +39,8 @@
   "body": "Sofia Sans",
   "mono": "Lilex",
   "card": "flat",
-  "radius": 28
+  "radius": 28,
+  "lean": 1
  },
  "colors": {
   "main": "#FFFFFF",

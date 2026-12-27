@@ -156,9 +156,10 @@ const themes = readJson(join(libraryDir, 'themes/index.json')).map((slug) =>
 );
 const kits = subdirs(join(libraryDir, 'ui')).map((name) => readCollection(`ui/${name}`, `ui/${name}`, 'kit'));
 
-// Everything every theme can use: shared overlays, sounds, signature effects, voices.
+// Everything every theme can use: shared overlays, scenes with the user's video (moments), sounds, effects, voices.
 const sharedCategories = [
   readCategory('_shared/common/overlays', 'overlays'),
+  readCategory('_shared/common/moments', 'moments'),
   ...subdirs(join(libraryDir, '_shared'))
     .filter((name) => name !== 'common')
     .map((name) => readCategory(`_shared/${name}`, name)),

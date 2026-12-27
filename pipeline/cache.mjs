@@ -183,9 +183,9 @@ export function frameStore(project, width, height, ext, kind = 'frames') {
     touch(key, layer = '') { try { const now = new Date(); utimesSync(path(key, layer), now, now); } catch {} },
   };
 }
-/** Keep a project's cached frames and chunks under a size (default 3 GB, CONTENTSKILLS_CACHE_MB): the least recently used go first, never the ones in `keep`. */
+/** Keep a project's cached frames, chunks and pictures of the shot under a size (default 3 GB, CONTENTSKILLS_CACHE_MB): the least recently used go first, never the ones in `keep`. */
 export function prune(project, keep = new Set(), maxBytes = (Number(process.env.CONTENTSKILLS_CACHE_MB) || 3000) * 1e6) {
-  const files = [...walk(join(cacheDir(project), 'frames')), ...walk(join(cacheDir(project), 'chunks'))].map(file => ({file, stat: statSync(file)}));
+  const files = [...walk(join(cacheDir(project), 'frames')), ...walk(join(cacheDir(project), 'chunks')), ...walk(join(cacheDir(project), 'shots'))].map(file => ({file, stat: statSync(file)}));
   let total = files.reduce((n, f) => n + f.stat.size, 0), removed = 0;
   for (const f of files.sort((a, b) => a.stat.mtimeMs - b.stat.mtimeMs)) {
     if (f.file.endsWith('.tmp') && Date.now() - f.stat.mtimeMs > 3600e3) { rmSync(f.file, {force: true}); total -= f.stat.size; continue; }      // left by a killed render

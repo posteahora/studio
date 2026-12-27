@@ -64,7 +64,7 @@ describe('library: built-in', () => {
     }
   });
 
-  it('shows a theme as the dashboard does: with the shared overlays, the shared effects and the voices', async () => {
+  it('shows a theme as the dashboard does: with the shared overlays, the scenes with the user’s video and the voices', async () => {
     h.as(userA);
     const comic = await api.library.getTheme({ params: { slug: 'comic' } });
     if (!comic.ok) throw new Error(comic.error.message);
@@ -74,8 +74,11 @@ describe('library: built-in', () => {
     const overlays = await api.library.listItems({ params: { slug: 'comic', category: 'overlays' }, query: {} });
     expect(overlays.ok && overlays.data.items.some((item) => item.extra?.shared === true)).toBe(true);
     expect(overlays.ok && overlays.data.items[0]?.extra?.shared).toBeUndefined();
-    const moments = await api.library.listItems({ params: { slug: 'modern', category: 'moments' }, query: { search: 'neon_poster' } });
-    expect(moments.ok && moments.data.items[0]?.previewUrl).toContain('_shared/signature/clips/neon_poster.mp4');
+    const moments = await api.library.listItems({ params: { slug: 'modern', category: 'moments' }, query: { search: 'swiped away' } });
+    expect(moments.ok && moments.data.items.map((item) => item.ref)).toEqual(['moments/feed']);
+    // The older scripted effects of the same idea are off the menu.
+    const old = await api.library.listItems({ params: { slug: 'shared', category: 'signature' }, query: {} });
+    expect(old.ok && old.data.items).toEqual([]);
   });
 
   it('offers no shared overlays beside a set that stands alone, in the theme and in one built on it', async () => {

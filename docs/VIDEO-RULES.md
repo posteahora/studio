@@ -138,8 +138,8 @@ at the top as the storyboard: a grid of frames in order, each with its line and 
 video before sending the page, and again after a change. The strip (`mode: "strip"`: one small frame every few seconds,
 "Your video at a glance" further down the page) is optional.
 
-Effects that change the picture itself are rendered in Python (cut-outs, neon_poster, reel_flythrough,
-text_behind_slice, 3D behind the person, grades). They cost minutes, and they belong to the `make` job, after the user
+Effects that change the picture itself are rendered in Python (cut-outs, relighting,
+edit effects, 3D behind the person, grades). They cost minutes, and they belong to the `make` job, after the user
 approves. The project page plays the clip with the browser-drawn graphics live; say which scenes have a picture
 effect the page cannot play live.
 
@@ -477,6 +477,16 @@ against them before the user sees anything.
 - **No rhythm of techniques.** A talking-head video never settles into "talking head, scene, talking head, scene".
   Where a moment earns a move, choose the one that fits its words: an overlay on the speaker, an effect on the footage (`anamorphic_streak`, `rolling_jello`,
   `bokeh_drift`…), a full-screen scene, a layout change (`pip`, `card`, `window`, `split`, `bottom`), a transition. Plain talking between them is not a gap. Two full-screen cutaways never come one after the other with only a talking head between them.
+- **Neighbours never share a layout.** Sort every marked moment by how the frame is built: the face alone with captions; the face
+  closer or in a window; an object on the field under the face; something round or behind the head; plates on the chest; a screen
+  of type; a diagram; the person's own video inside a scene (category `moments`: a feed, an editor, a cover, a split frame). Two
+  moments in a row are never of the same kind, nor on the same ground colour when both fill the frame, and no piece comes twice
+  in a video. In 30 seconds at least five of these kinds appear, from at least four categories of the library. Lay stills of all
+  the moments side by side before showing the edit: where two neighbours look alike, one of them changes. This picks between moves
+  that already have a reason; it never adds a move.
+- **A scene with the person's video replaces a screen, not the person.** `moments` fit where the words are about videos, reach, a
+  process or a result, or where a name, an objection or a place is said. Two or three in 30 seconds, 3 to 5 seconds each, each
+  with `cutaway` and the captions hidden, and a plain cut on its edges: it starts and ends on the shot by itself.
 - **An overlay is a thing, chosen by meaning.** It shows the object or the action the words name. Words alone are a text effect.
   At most two or three in 30 seconds, and not the ones of the last videos when another fits. If the library has no
   overlay for that thing, the agent changes the nearest one or draws a new one in the theme's look by itself; a loosely related

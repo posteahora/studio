@@ -7,7 +7,7 @@ import {findCaptionStyle, loadCaptionFonts} from '/library/_shared/captions/find
 import {resolveStyle, captionStyle, loadStyleFonts} from '/library/_shared/style.js';
 import {faceKeep, readOccupancy, placeCaption, fitCaption, captionCost, overlap, area, safeZone, needsBacking} from '/library/_shared/placement.js';
 import {measureCaption, measureTexts} from '/library/_shared/inspect.js';
-import {buildFootageTimeline, zoomAt, panesAt, headCut, faceInFrame, faceSeen, projectStats, DEFAULT_THEME, VISUAL_REGION} from '/pipeline/timeline.js';
+import {buildFootageTimeline, zoomAt, panesAt, headCut, faceInFrame, faceSeen, isMoment, projectStats, DEFAULT_THEME, VISUAL_REGION} from '/pipeline/timeline.js';
 
 const $ = id => document.getElementById(id);
 const el = (tag, attrs = {}, ...children) => { const node = Object.assign(document.createElement(tag), attrs); node.append(...children); return node; };
@@ -50,6 +50,28 @@ export async function run({project, storyboard, renderMode, embed = false, capti
 
   // Where the face is in the finished frame at time t, after any zoom and layout.
   const locate = t => faceInFrame(storyboard, track, t, timeline.format);
+  // Moments show the shot itself. In a render its frames are pictures the combiner has made (window.draft.shots, pipeline/shots.mjs);
+  // the preview takes them from the clip as it plays, and cuts the person out along a soft outline round the face.
+  let taken = null; const pictures = new Map();
+  const pictureOf = src => { if (!pictures.has(src)) { if (pictures.size > 6) pictures.delete(pictures.keys().next().value); const i = new Image(); i.src = src; pictures.set(src, i.decode().then(() => i)); } return pictures.get(src); };
+  const shotFor = overlay => {
+    const from = overlay.start - (overlay.offset ?? 0), faceAt = t => { const f = track ? locate(t) : null; return f ? {x: f.x, y: f.y, w: f.w, h: f.h} : undefined; };
+    if (!video) return {async frame(t) {
+      const at = taken?.[Math.round((from + t) * timeline.format.fps)]; if (!at) return null;
+      const [live, cut] = await Promise.all([pictureOf(at.live), at.cut ? pictureOf(at.cut) : null]); return {live, cut, face: faceAt(from + t)};
+    }};
+    const sheet = () => Object.assign(el('canvas'), {width: 540, height: 960}), live = sheet(), cut = sheet(); let held = null;
+    return {frame(t) {
+      const frozen = Math.abs(from + t - time) > .06; if (frozen && held !== null) return held;
+      const x = live.getContext('2d'), zoom = zoomAt(storyboard, track, time), face = faceAt(time), w = 540 * zoom.scale, h = 960 * zoom.scale;
+      if (video.readyState >= 2) x.drawImage(video, zoom.cx * (540 - w), zoom.cy * (960 - h), w, h);
+      const f = face ?? {x: .32, y: .27, w: .36, h: .26}, c = cut.getContext('2d'), cx = (f.x + f.w / 2) * 540, top = (f.y - f.h * .3) * 960, chin = (f.y + f.h) * 960, half = f.w * 540;
+      c.globalCompositeOperation = 'source-over'; c.clearRect(0, 0, 540, 960); c.filter = 'blur(10px)'; c.beginPath(); c.ellipse(cx, (top + chin) / 2, half * .72, (chin - top) * .58, 0, 0, 7); c.fill();
+      c.beginPath(); c.moveTo(cx - half * .5, chin - 20); c.quadraticCurveTo(cx - half * 1.5, chin + 60, cx - half * 1.7, 980); c.lineTo(cx + half * 1.7, 980); c.quadraticCurveTo(cx + half * 1.5, chin + 60, cx + half * .5, chin - 20); c.fill();
+      c.filter = 'none'; c.globalCompositeOperation = 'source-in'; c.drawImage(live, 0, 0); held = frozen && video.readyState >= 2 ? {live, cut, face} : null;
+      return {live, cut, face};
+    }};
+  };
   const views = [];
   const mount = async (overlay, parent) => {
     const host = el('div'), outer = overlay.cutaway ? el('div') : host, from = overlay.theme ?? themeName;      // an overlay may name its own theme: a second style as an accent
@@ -67,6 +89,7 @@ export async function run({project, storyboard, renderMode, embed = false, capti
     // "origin": the video's time at the piece's own 0, so a face-following piece asks locate(origin + t). "at" stays the
     // piece's own (a delay before it animates), never the overlay's start.
     const props = {...overlay.props, life: overlay.life + (overlay.offset ?? 0), origin: overlay.start - (overlay.offset ?? 0), locate, project: stats};
+    if (isMoment(overlay)) props.shot = shotFor(overlay);
     if (overlay.region && !overlay.cutaway) props.clear ??= true;      // a card floating over footage is see-through
     const piece = await loadPiece(host, overlay.piece, props, from, ...(from === themeName ? [style, storyboard.palette] : []));      // an accent theme keeps its own look
     for (const child of host.children) Object.assign(child.style, {display: 'block', width: '100%', height: '100%'});
@@ -242,6 +265,8 @@ export async function run({project, storyboard, renderMode, embed = false, capti
   seek(0);
   const clips = () => [video, blurred, windows[1]?.v].filter(Boolean);
   window.draft = {duration: timeline.duration, fps: timeline.format.fps, seek, footage: true,
+    /** Render mode: the pictures of the shot that moments draw with, by frame number: {live, cut?} addresses. */
+    shots: made => { taken = made; },
     /** Embed mode: play or pause the clip itself (its sound), while the page drives seek(). */
     play: () => { for (const v of clips()) { v.currentTime = time; v.play().catch(() => {}); } }, pause: () => { for (const v of clips()) v.pause(); },
     /** Render mode: is anything drawn under the clip at t? Then the combiner takes that layer as a separate picture. */

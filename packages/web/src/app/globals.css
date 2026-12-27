@@ -2923,6 +2923,11 @@ button.cs-edits-shot {
   cursor: pointer;
   transition: color 0.3s var(--cs-out), background-color 0.18s;
 }
+/* A name too long for one line breaks in even halves: never one word alone. */
+.cs-rail-tab > span:first-child {
+  line-height: 1.15;
+  text-wrap: balance;
+}
 .cs-rail-tab:hover:not([data-active]) {
   background: var(--cs-panel-2);
 }

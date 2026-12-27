@@ -7,6 +7,14 @@ itself; the face comes back after it. About three or four in 30 seconds, with tw
 explain, prove or sell (`video-rules`, "A full screen earns its place"). Set `times` from the transcript so each word or item
 lands as it is said, and hide the captions for those seconds. Prices, results and client's words only as the user gave them.
 
+**Scenes with the person's own video** (category `moments`, the same in every theme): for a few seconds the shot is a reel in a
+feed, a clip in an editor, one of sixteen videos, a magazine cover, two people arguing. Two or three in 30 seconds, where the words
+are about that. The entry takes `"cutaway": true`, 3 to 5 seconds, and a `captionTrack` entry with `"hide": true` for the same
+seconds; no transition on its edges.
+
+**Neighbours.** Before you save, list the moments in order with the kind of each: face, window, field under the face, round the
+head, chest, type screen, diagram, scene with the video. No two in a row alike, no piece twice, at least five kinds in 30 seconds.
+
 **Overlays: take, change or make.** An overlay shows a thing or an action (a price tag, a contract, a map); words alone are
 a text effect. For every moment that needs one, in this order, without asking the user:
 1. **Take** the piece whose thing is the one being said (`contentskills_list_library_items` with a `search` for it, then for its

@@ -264,9 +264,8 @@ theme's first set is worn (`modern`: black and white). The pieces, the live prev
 so do the theme's own caption styles, while the shared ones keep their own colours. The user picks these on the video's own screen ("Colours of this video"), so
 do not change `palette` unless they ask: a storyboard saved without it keeps the colours they chose. On any other theme `palette` is a problem the check names.
 
-An effect entry may carry `"props": {…}`, options for effects that take them (the Signature effects; others ignore it),
-e.g. `{"name": "neon_poster", "at": 1.2, "seconds": 3, "where": "all", "amount": 1, "props": {"text": "FIVE WAYS|TO GET PAID"}}`
-or `{"name": "color_grade", …, "props": {"grade": "warm"}}`; a footage `look` may carry `props` too. The pipeline adds the
+An effect entry may carry `"props": {…}`, options for effects that take them (others ignore it),
+e.g. `{"name": "color_grade", …, "props": {"grade": "warm"}}`; a footage `look` may carry `props` too. The pipeline adds the
 effect's `seconds` and `fps` to them. Every option has a default.
 Effects change the footage only, so captions and graphics are never reframed or distorted; add `"layer": "all"` to an effect to make it hit the whole picture (a glitch that should tear the captions too). Times are seconds into the clip. An overlay with `"offset": 0.4` is already that many seconds into its animation when it appears (a first frame that is fully formed); one whose `end` is past the clip's end is simply still up on the last frame. An overlay is full-frame by default; `"region": {x, y, width, height}`
 floats a diagram in part of the frame, and `"cutaway": true` shows it full screen while the voice
@@ -791,15 +790,18 @@ What each theme contains (overlays live in `panels/` in neon-coast, `scenes/` in
   cuts out the person (PP-HumanSeg), so the light lands on them. Use like any effect:
   `{"footage": {"look": {"name": "light_rembrandt", "amount": 0.8}}}` or a timed effect per section.
   Previews: the Library page, or `contentskills_list_library_items {slug, category: "effects", search: "light"}`.
-- **Effects vs filters.** The **Effects** section (the same in every theme; `contentskills_list_library_items {slug: "shared", category: "signature"}`, catalog id `moments`) holds:
-  the signature set pieces — `text_behind_slice`, `neon_poster`, `reel_flythrough`,
-  `ai_prompt`, `edit_preview`, `raw_vs_edit`, `feed_scroll`, `storyboard_pages`, `insights_zoom`, `catalog_grid`, `lines_of_light`.
-  Each theme's own effects catalog is shown as **Filters**: a filter changes the shot's look (any length, an amount
-  dial); an effect brings its own content (title, cards, reels, a background) and its own few-second timeline, and
-  takes over the frame. In a storyboard both are entries in `effects`. Use one as an effect entry spanning
-  the moment, with options in `"props"`, `"where": "all"` and `"amount": 1`. The same file holds two looks, `cop_lights`
-  (group Lighting) and `color_grade` (group Look), listed in every theme's filters. The person is found with the
-  lighting models.
+- **Scenes with your video** (category `moments`, the same 18 in every theme; `contentskills_list_library_items {slug: "shared", category: "moments"}`):
+  for 2.4 to 8 seconds the person's own shot becomes part of a drawn scene and goes on playing inside it: `feed`, `reel-cascade`,
+  `edit-timeline`, `raw-to-edit`, `ask`, `script-boards`, `timeline-flight`, `reel-results`, `comment-word`, `three-formats`, `many-from-one` for
+  talking about videos; `word-cut`, `magazine-cover`, `works`, `many-screens`, `freeze-name`, `places`, `two-voices` for any subject. They wear the
+  theme's colours, fonts and shapes. One is an overlay entry: `{"piece": "moments/feed", "start": 4, "end": 8, "cutaway": true, "props": {…}}`,
+  with `{"start": 4, "end": 8, "hide": true}` in `captionTrack` (the check asks for it). `props.times` puts its steps on the words. The live
+  preview plays them with the clip; where the person is cut out, the preview's outline is rough and the finished video's is exact.
+  In the made video each frame of the shot is taken first, after the zooms, the look and the layout (`pipeline/shots.mjs`), and kept.
+- **Filters vs scenes.** A theme's own effects catalog is shown as **Filters**: a filter changes the shot's look (any length, an amount
+  dial) and is an entry in `effects`. The older scripted effects of the same idea (`neon_poster`, `reel_flythrough`, `feed_scroll` and the rest, in
+  `library/_shared/signature.py`) are off the menu and still play in videos that name them. That file also holds two looks, `cop_lights`
+  (group Lighting) and `color_grade` (group Look), listed in every theme's filters.
 - **Edit effects** (`contentskills_list_library_items {slug: "shared", category: "edit-fx"}`, code in
   `library/_shared/edit_fx.py` with one file per effect in `library/_shared/edit-fx/`): full-frame looks that keep
   the person's cut-out in front — `layers_3d`, `sunset_rise`, `scrapbook_cutout`, `neon_storyboard`, `title_slice`,

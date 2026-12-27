@@ -171,17 +171,18 @@ agent ("make me a theme from minimal with my colours and the Sora font").
 
 | Preview | Effect | What it does |
 | --- | --- | --- |
-| <img src="docs/readme/effects/neon_poster.jpg" width="110" alt="neon_poster"> | `neon_poster` | Turns you into a game-cover poster with the hook in bold type, then snaps back to live. |
-| <img src="docs/readme/effects/text_behind_slice.jpg" width="110" alt="text_behind_slice"> | `text_behind_slice` | Big title behind you on a colour card; a cut line slices it and the halves slide apart. |
-| <img src="docs/readme/effects/reel_flythrough.jpg" width="110" alt="reel_flythrough"> | `reel_flythrough` | The shot shrinks into a card and the camera flies through playing reels. |
-| <img src="docs/readme/effects/ai_prompt.jpg" width="110" alt="ai_prompt"> | `ai_prompt` | A chat box above your head types the ask as you say it, then sends it. |
-| <img src="docs/readme/effects/edit_preview.jpg" width="110" alt="edit_preview"> | `edit_preview` | The shot shrinks into an "Editing with…" card and plays sped up with a progress line. |
-| <img src="docs/readme/effects/raw_vs_edit.jpg" width="110" alt="raw_vs_edit"> | `raw_vs_edit` | Raw and edited cards play the same moment side by side; the edited one grows to full screen. |
-| <img src="docs/readme/effects/feed_scroll.jpg" width="110" alt="feed_scroll"> | `feed_scroll` | A phone card above your head swipes through reels, each with its view count. |
-| <img src="docs/readme/effects/storyboard_pages.jpg" width="110" alt="storyboard_pages"> | `storyboard_pages` | Storyboard pages above your head, a thumbnail and a line per shot; the pages flip. |
-| <img src="docs/readme/effects/insights_zoom.jpg" width="110" alt="insights_zoom"> | `insights_zoom` | A reel-insights card slides in, the numbers count up and the camera pushes into the views. |
-| <img src="docs/readme/effects/catalog_grid.jpg" width="110" alt="catalog_grid"> | `catalog_grid` | End card: "Comment KEYWORD" over a numbered grid of reels that fills in tile by tile. |
-| <img src="docs/readme/effects/lines_of_light.jpg" width="110" alt="lines_of_light"> | `lines_of_light` | The room goes dark and thin neon lines draw an editing timeline behind you. |
+| <img src="docs/readme/effects/feed.jpg" width="110" alt="feed"> | `feed` | You are swiped away like a reel in a feed and come back as the one that took off. Works in every theme. |
+| <img src="docs/readme/effects/reel-cascade.jpg" width="110" alt="reel-cascade"> | `reel-cascade` | Reels fly past the camera while your shot turns between them. Works in every theme. |
+| <img src="docs/readme/effects/script-boards.jpg" width="110" alt="script-boards"> | `script-boards` | Your shot becomes frame 1 of a drawn plan, ticked off frame by frame. Works in every theme. |
+| <img src="docs/readme/effects/raw-to-edit.jpg" width="110" alt="raw-to-edit"> | `raw-to-edit` | One shot in two halves, as it was filmed and edited; the edge slides across. Works in every theme. |
+| <img src="docs/readme/effects/three-formats.jpg" width="110" alt="three-formats"> | `three-formats` | The frame changes shape round you: upright, square, wide. Works in every theme. |
+| <img src="docs/readme/effects/many-from-one.jpg" width="110" alt="many-from-one"> | `many-from-one` | The camera pulls back: you are one of sixteen videos, each titled its own way. Works in every theme. |
+| <img src="docs/readme/effects/word-cut.jpg" width="110" alt="word-cut"> | `word-cut` | One word on a wall of colour behind you; a cut runs across and the halves fall apart. Works in every theme. |
+| <img src="docs/readme/effects/magazine-cover.jpg" width="110" alt="magazine-cover"> | `magazine-cover` | Your shot is suddenly the cover of a magazine. Works in every theme. |
+| <img src="docs/readme/effects/many-screens.jpg" width="110" alt="many-screens"> | `many-screens` | A wall of phones that all show you, and a number that counts up. Works in every theme. |
+| <img src="docs/readme/effects/freeze-name.jpg" width="110" alt="freeze-name"> | `freeze-name` | The picture stops, you are cut out of it, and your name lands. Works in every theme. |
+| <img src="docs/readme/effects/two-voices.jpg" width="110" alt="two-voices"> | `two-voices` | The frame splits: the objection above, your answer below. Works in every theme. |
+| <img src="docs/readme/effects/comment-word.jpg" width="110" alt="comment-word"> | `comment-word` | The ending: write a word and get all of these. Works in every theme. |
 | <img src="docs/readme/effects/spatial-windows.jpg" width="110" alt="spatial-windows"> | `spatial-windows` | Frosted glass windows float in the air around you, some behind you, with live stats and charts. Works in every theme. |
 | <img src="docs/readme/effects/composer.jpg" width="110" alt="composer"> | `composer` | Claude app: your clip attached, the slash command typed on the keyboard with autocomplete. |
 | <img src="docs/readme/effects/chat.jpg" width="110" alt="chat"> | `chat` | Claude app: your command as a pill, the spinning spark and "Editing with…", then the reply. |

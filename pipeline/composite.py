@@ -2,6 +2,9 @@
   python pipeline/composite.py <plan.json>                   makes the plan's "chunks": [{first, end, file}] — short stretches of the picture
                                                              (frames first..end-1), each written to its own video file without sound
   python pipeline/composite.py <plan.json> <out folder>      with "only": [frame numbers] in the plan: one JPEG per listed frame
+  python pipeline/composite.py <plan.json>                   with "shots": [{index, live, cut}] in the plan: the picture of those frames without
+                                                             any graphics, for the pieces that show the shot itself (pipeline/shots.mjs): a JPEG,
+                                                             and where "cut" is named a WebP of the person alone, the room see-through
 The plan names each frame's graphics picture ("layers": one path per frame, from the frame cache; "under": the picture that goes
 beneath the clip's windows, where there is one). A frame's picture depends only on its number and the plan, never on the frames
 around it, so the video is made in chunks: pipeline/combine.mjs keeps every chunk, makes only those whose frames changed (several
@@ -29,9 +32,10 @@ w, h, fps = plan['width'], plan['height'], plan['fps']
 video = cv2.VideoCapture(plan['footage'])
 strength = {'in': lambda p: 1 - smooth(p), 'out': smooth, 'all': lambda p: 1, 'pulse': lambda p: math.sin(math.pi * p) ** 2}
 only = set(plan['only']) if plan.get('only') else None      # stills mode: just these frames, written as JPEGs into `output` (a folder)
-chunks = [] if only else sorted(plan['chunks'], key=lambda c: c['first'])
+shots = {shot['index']: shot for shot in plan.get('shots', [])}      # shots mode: these frames' own pictures, for pieces that show the shot
+chunks = [] if only or shots else sorted(plan['chunks'], key=lambda c: c['first'])
 chunk_of = {index: chunk for chunk in chunks for index in range(chunk['first'], chunk['end'])}
-needed = only if only else set(chunk_of)
+needed = only or set(shots) or set(chunk_of)
 def encoder_for(chunk):
     """One chunk's encoder. It writes beside the final name and is moved into place when complete, so a killed run leaves no half chunk."""
     chunk['tmp'] = f"{chunk['file']}.{os.getpid()}.tmp.mp4"; Path(chunk['file']).parent.mkdir(parents=True, exist_ok=True)
@@ -120,13 +124,8 @@ def over(image, layer):
     alpha = layer[:, :, 3:4].astype(np.float32) / 255
     return (image * (1 - alpha) + layer[:, :, :3] * alpha).astype(np.uint8)
 
-def behind_person(image, layer, index):
-    """Lay the graphics marked "behind": "person" on the picture everywhere except where the person is (the person stays in front).
-    The person is cut out of the picture as it is shown at this frame (after zoom, look, effects and layout placement)."""
-    if layer is None: return image
-    layer = two_tone(layer, image)
-    alpha = layer[:, :, 3].astype(np.float32) / 255 if layer.shape[2] == 4 else np.ones(layer.shape[:2], np.float32)
-    if not alpha.any(): return image
+def person_cut(image, index):
+    """How much of each pixel is the person (0..1), with the edge pulled in a little, and the picture's colours cleaned at that edge."""
     m = person_mask(image, index)
     r = max(2, round(image.shape[1] / 120)); m = cv2.erode(m, cv2.getStructuringElement(cv2.MORPH_ELLIPSE, (2 * r + 1, 2 * r + 1)))      # choke: the model's edge sits a few px out on the wall
     m = cv2.GaussianBlur(m, (0, 0), r * .5)
@@ -134,8 +133,31 @@ def behind_person(image, layer, index):
     # Edge pixels take the person's own colour, spread outward from inside the matte, so no halo of the old background shows.
     core = (m > .97).astype(np.float32); s = max(3., image.shape[1] / 180)
     fg = cv2.GaussianBlur(image.astype(np.float32) * core[..., None], (0, 0), s) / np.maximum(cv2.GaussianBlur(core, (0, 0), s), 1e-3)[..., None]
-    keep, under = np.clip((m - .7) / .28, 0, 1)[..., None], alpha[..., None]                # only where a graphic sits behind the speaker
-    picture = image * (1 - under) + (image * keep + fg * (1 - keep)) * under
+    keep = np.clip((m - .7) / .28, 0, 1)[..., None]
+    return m, image * keep + fg * (1 - keep)
+
+def save_shot(image, index):
+    """The finished picture of one frame before any graphics, and the person cut out of it."""
+    shot = shots[index]
+    def put(file, picture, options):
+        ok, data = cv2.imencode(Path(file).suffix, picture, options)
+        if not ok: sys.exit(f'The picture of frame {index} could not be written')
+        Path(file).parent.mkdir(parents=True, exist_ok=True); part = f'{file}.{os.getpid()}.tmp'; Path(part).write_bytes(data.tobytes()); os.replace(part, file)
+    put(shot['live'], image, [cv2.IMWRITE_JPEG_QUALITY, 95])
+    if shot.get('cut'):
+        m, clean = person_cut(image, index)
+        put(shot['cut'], np.dstack([np.clip(clean, 0, 255), m * 255]).astype(np.uint8), [cv2.IMWRITE_WEBP_QUALITY, 92])
+
+def behind_person(image, layer, index):
+    """Lay the graphics marked "behind": "person" on the picture everywhere except where the person is (the person stays in front).
+    The person is cut out of the picture as it is shown at this frame (after zoom, look, effects and layout placement)."""
+    if layer is None: return image
+    layer = two_tone(layer, image)
+    alpha = layer[:, :, 3].astype(np.float32) / 255 if layer.shape[2] == 4 else np.ones(layer.shape[:2], np.float32)
+    if not alpha.any(): return image
+    m, clean = person_cut(image, index)
+    under = alpha[..., None]                # only where a graphic sits behind the speaker
+    picture = image * (1 - under) + clean * under
     alpha = (alpha * (1 - m))[..., None]
     return np.clip(picture * (1 - alpha) + layer[:, :, :3] * alpha, 0, 255).astype(np.uint8)
 
@@ -198,25 +220,25 @@ def arranged(state, graded, raw, below):
 shutter = plan.get('shutter') or []        # per frame: None, or the camera's states while the shutter is open (motion blur)
 layout = plan.get('layout')        # per frame: None (the clip fills the frame, unzoomed) or {panes, backdrop}
 last = None
-layers, unders, persons = plan['layers'], plan.get('under') or [], plan.get('person') or []
+layers, unders, persons = plan.get('layers') or [], plan.get('under') or [], plan.get('person') or []
 encoder, current = None, None
 for index in range(max(needed) + 1 if needed else 0):
     if index not in needed: video.grab(); continue          # step over frames nobody asked for
     ok, image = video.read()
     if not ok: image = last = last if last is not None else final_frame()            # hold the final frame if the clip is a frame short
     last = image
-    if not only and chunk_of[index] is not current:
+    if not only and not shots and chunk_of[index] is not current:
         if current: finish(current, encoder)
         current = chunk_of[index]; encoder = encoder_for(current)
     image = cv2.resize(image, (w, h), interpolation=cv2.INTER_AREA)
-    top = cv2.imread(layers[index], cv2.IMREAD_UNCHANGED)
-    if top is None: sys.exit(f'The graphics picture of frame {index} is missing or unreadable: {layers[index]}')
+    top = None if shots else cv2.imread(layers[index], cv2.IMREAD_UNCHANGED)
+    if top is None and not shots: sys.exit(f'The graphics picture of frame {index} is missing or unreadable: {layers[index]}')
     if layout is None:
         states = (shutter[index] if index < len(shutter) else None) or [plan['zoom'][index]]
         image = averaged(zoomed_in(image, z) for z in states) if len(states) > 1 else zoomed_in(image, states[0])
         if plan.get('look'): image = effect(plan['look']['name'], image, 0, plan['look'].get('amount', .6), index, 1, props=options(plan['look']['name'], plan['look'].get('props')))
         image = timed_effects(image, index, 'footage')     # before the graphics, so captions are never reframed or distorted
-    elif top.shape[2] == 3: pass                     # a full-screen cutaway covers everything: nothing underneath to draw
+    elif not shots and top.shape[2] == 3: pass                     # a full-screen cutaway covers everything: nothing underneath to draw
     else:
         raw = image
         if plan.get('look'): image = effect(plan['look']['name'], image, 0, plan['look'].get('amount', .6), index, 1, props=options(plan['look']['name'], plan['look'].get('props')))
@@ -225,11 +247,12 @@ for index in range(max(needed) + 1 if needed else 0):
         below = cv2.imread(below, cv2.IMREAD_UNCHANGED) if below else None
         states = (shutter[index] if index < len(shutter) else None) or [layout[index]]
         image = averaged(arranged(s, graded, raw, below) for s in states) if len(states) > 1 else arranged(states[0], graded, raw, below)
+    if shots: save_shot(image, index); continue
     cut = persons[index] if index < len(persons) else None          # graphics behind the person ("behind": "person"): a third picture
     if cut and top.shape[2] == 4: image = behind_person(image, cv2.imread(cut, cv2.IMREAD_UNCHANGED), index)
     image = over(image, top)
     image = timed_effects(image, index, 'all')
     if only: cv2.imwrite(str(Path(output) / f'{index:05d}.jpg'), image, [cv2.IMWRITE_JPEG_QUALITY, 90])
     else: encoder.stdin.write(image.tobytes())
-if only: sys.exit(0)
+if only or shots: sys.exit(0)
 if current: finish(current, encoder)

@@ -52,7 +52,7 @@ const listItems = defineTool({
   name: 'contentskills_list_library_items',
   title: 'List the items in a theme category',
   description:
-    'Lists the items in one category of a theme (overlays, text, effects, transitions, fonts, captions, d3, three, lottie, scenes, panels, hud, sfx, signature, voiceover …): ' +
+    'Lists the items in one category of a theme (overlays, moments, text, effects, transitions, fonts, captions, d3, three, lottie, scenes, panels, hud, sfx, voiceover …; "moments" are scenes that play the person’s own video inside them): ' +
     'each with the name a storyboard uses for it, what it does and the props it takes. An item with "status": "passed" in its extra has been judged on real clips of people talking: prefer it where it does the job. Use search to narrow a long category.',
   input: Type.Object(
     {

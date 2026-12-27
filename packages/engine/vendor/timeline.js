@@ -617,6 +617,19 @@ export function projectStats(storyboard, edl = null) {
 /** A file inside the project, as a storyboard or a data file names it: "footage.mp4", "edit/clean.mp4". Plain steps down from the project's folder, nothing else. */
 export const isProjectFile = path => typeof path === 'string' && path.length <= 300 && !/[\\\u0000-\u001f]/.test(path) && path.split('/').every(step => step && !/^[.-]/.test(step));
 
+/** A piece that plays the user's own video inside a drawn scene (library/_shared/common/moments). */
+export const isMoment = overlay => typeof overlay?.piece === 'string' && overlay.piece.startsWith('moments/');
+/** What a moment needs from its storyboard entry, as sentences. It is the whole picture for a few seconds, words included. */
+function momentProblems(o, name, storyboard) {
+  const out = [], length = o.end - o.start, hidden = (Array.isArray(storyboard.captionTrack) ? storyboard.captionTrack : []).some(c => c?.hide && c.start <= o.start + .25 && c.end >= o.end - .25);
+  if (o.cutaway !== true || o.region || o.behind || o.raise) out.push(`${name}: a moment is the whole picture: give it "cutaway": true, and no "region", "behind" or "raise".`);
+  if (length < 2.4 || length > 8) out.push(`${name}: a moment runs 2.4 to 8 seconds (4 is its own pace), this one ${+length.toFixed(2)} s.`);
+  if (storyboard.captions && !hidden) out.push(`${name}: a moment has words of its own, and the captions would lie over them. Add {"start": ${o.start}, "end": ${o.end}, "hide": true} to "captionTrack".`);
+  const other = (Array.isArray(storyboard.overlays) ? storyboard.overlays : []).find(p => isObject(p) && p !== o && isMoment(p) && p.start < o.end && o.start < p.end);
+  if (other) out.push(`${name}: another moment ("${other.piece}") plays at the same time. Give each its own stretch.`);
+  return out;
+}
+
 /** `library` = the storyboard theme's {pieces, captions, effects, transitions}; `libraryOf(theme)` reads another theme's, for overlays, effects and transitions that name their own ("theme": "neon-coast"); `sfx` = Set of sound names. */
 export function checkFootageStoryboard(storyboard, library, libraryOf = () => library, sfx = null) {
   const problems = eventSoundProblems(storyboard, sfx), duration = storyboard.footage?.duration;
@@ -631,6 +644,7 @@ export function checkFootageStoryboard(storyboard, library, libraryOf = () => li
     if (from && !from.pieces.has(o.piece)) problems.push(`${name}: not in the ${o.theme ?? 'storyboard'} theme. Pieces: ${[...from.pieces].join(', ')}.`);
     if (!(o.start >= 0 && o.end > o.start)) problems.push(`${name}: needs "start" and a later "end", in seconds.`);
     if (o.start >= duration) problems.push(`${name}: starts after the footage ends (${duration}s).`);
+    if (isMoment(o) && o.end > o.start) problems.push(...momentProblems(o, name, storyboard));
     // "behind": true = under the clip's windows (layouts); "person" = over the clip but behind the person (cut out per frame when the video is made)
     // "around" = the far half behind the person, the near half in front (pieces that wrap round the speaker)
     if (o.behind !== undefined && ![true, false, 'person', 'around'].includes(o.behind)) problems.push(`${name}: "behind" is true (under the clip's windows), "person" (behind the person) or "around" (round the person: the far half behind, the near half in front), got ${JSON.stringify(o.behind)}.`);
