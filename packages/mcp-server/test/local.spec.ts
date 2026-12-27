@@ -4,7 +4,7 @@ import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import { afterEach, beforeEach, describe, expect, it } from 'vitest';
 import { localTools, tools } from '../src/tools';
-import { addFile } from '../src/tools/local.tools';
+import { addFile, isOnDisk } from '../src/tools/local.tools';
 import type { ToolContext } from '../src/tools/tool';
 
 let home: string;
@@ -53,6 +53,15 @@ describe('adding a file from this computer', () => {
     expect(stored).toEqual([]);
   });
 
+  it('opens nothing on another computer', () => {
+    for (const file of ['\\\\evil.test\\s\\x.mp4', '//evil.test/s/x.mp4', '\\\\?\\UNC\\evil.test\\s\\x.mp4', '\\\\.\\pipe\\x', '\\x.mp4', 'C:x.mp4', 'x.mp4']) {
+      expect(isOnDisk(file, 'win32'), file).toBe(false);
+      expect(isOnDisk(file, 'darwin'), file).toBe(false);
+    }
+    expect(isOnDisk('C:\\Users\\ana\\take.mp4', 'win32')).toBe(true);
+    expect(isOnDisk('/Users/ana/take.mp4', 'darwin')).toBe(true);
+  });
+
   it('stores what it checked, also when another file takes its place meanwhile', async () => {
     const file = join(home, 'take.mp4');
     await writeFile(file, 'clip');
@@ -71,7 +80,7 @@ describe('adding a file from this computer', () => {
     await writeFile(file, '');
     await expect(add(file, '')).rejects.toThrow('is empty');
     await truncate(file, 4 * 1024 ** 3 + 1);
-    await expect(add(file, '')).rejects.toThrow('4 GB at most');
+    await expect(add(file, '')).rejects.toThrow('larger than 4 GB');
     await expect(add(file, '', 'raw/run.sh')).rejects.toThrow('"path" must end');
     expect(stored).toEqual([]);
   });

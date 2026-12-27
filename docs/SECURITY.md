@@ -109,8 +109,8 @@ this computer's (`packages/web/next.config.ts`), so a page elsewhere that points
 cannot be served them. The local token file is written owner-only. An agent
 whose shell is kept off the network (Codex) is not given a way onto it, because any address of this computer would let
 it act as the person. It names a file to `contentskills_add_file` instead, together with the SHA-256 of its contents: the
-studio may read more of the disk than the agent's sandbox, so it takes only a file the agent shows it can read itself
-(`packages/mcp-server/src/tools/local.tools.ts`; a hosted service never lists the tool).
+studio may read more of the disk than the agent's sandbox, so it takes only a file on this computer's
+disk whose SHA-256 the agent can give, which it gets by reading the file itself (`packages/mcp-server/src/tools/local.tools.ts`; a hosted service never lists the tool).
 "Fix with Claude Code"
 (`packages/local/src/agent-run.ts`) runs with the person's token, no shell or file tools, a strict MCP
 config and a tool allowlist, under a time cap.

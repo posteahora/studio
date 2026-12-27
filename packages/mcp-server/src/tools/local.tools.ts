@@ -1,7 +1,6 @@
 import { createHash } from 'node:crypto';
 import { constants } from 'node:fs';
 import { open, type FileHandle } from 'node:fs/promises';
-import { isAbsolute } from 'node:path';
 import { Readable } from 'node:stream';
 import { Type } from 'typebox';
 import { TYPES, extensionOf } from './media.tools';
@@ -59,12 +58,12 @@ export const addFile = defineTool({
     if (!contentType) throw new ToolError('"path" must end in .mp4, .mov, .webm, .jpg, .jpeg, .png, .webp, .mp3, .wav or .m4a.');
     // The same words for every reason, so that they do not tell which files exist.
     const refused = new ToolError(`"${file}" could not be read, is empty, is larger than 4 GB (the most one file may be), or does not have that SHA-256. Give its full address, and take the SHA-256 again.`);
-    if (!isAbsolute(file) || file.includes('\0')) throw refused;
+    if (!isOnDisk(file)) throw refused;
     // Never waits, should it be a pipe.
     const handle = await open(file, constants.O_RDONLY | (constants.O_NONBLOCK ?? 0)).catch(() => null);
     if (!handle) throw refused;
     try {
-      const bytes = await sizeIfSame(handle, sha256);
+      const bytes = await inLine(() => sizeIfSame(handle, sha256));
       if (bytes === null) throw refused;
       const { file: created, upload } = unwrap(await api.files.createUpload({ params: { name }, body: { path, contentType } }));
       const body = Readable.toWeb(handle.createReadStream({ autoClose: false, start: 0, end: bytes - 1 })) as ReadableStream;
