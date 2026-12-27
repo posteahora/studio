@@ -1,5 +1,6 @@
 'use client';
 
+import { Checkbox as BaseCheckbox } from '@base-ui/react/checkbox';
 import { Field } from '@base-ui/react/field';
 import { NumberField } from '@base-ui/react/number-field';
 import { Select as BaseSelect } from '@base-ui/react/select';
@@ -19,6 +20,7 @@ import {
 } from 'react';
 import { ScrollArea } from './misc';
 import { cx, splitStyle, type StyleProps } from './style';
+import { Icon } from '@/components/icons';
 import { useT } from '@/lib/i18n';
 
 /* ---------------------------------------------------------------- the frame every field shares */
@@ -442,5 +444,21 @@ export function ColorInput({ label, description, value, onChange, ...props }: Fr
         <input id={id} className="ui-Input-input" value={value} onChange={(event) => onChange(event.target.value)} spellCheck={false} />
       </div>
     </Wrapper>
+  );
+}
+
+/* ---------------------------------------------------------------- one yes or no */
+
+/** A box to tick, with its text beside it. */
+export function Checkbox({ label, checked, onChange, disabled }: { label: ReactNode; checked: boolean; onChange: (checked: boolean) => void; disabled?: boolean }) {
+  return (
+    <label className="ui-Checkbox-root">
+      <BaseCheckbox.Root className="ui-Checkbox-box" checked={checked} disabled={disabled} onCheckedChange={(next) => onChange(next)}>
+        <BaseCheckbox.Indicator className="ui-Checkbox-mark">
+          <Icon.Tick size={14} />
+        </BaseCheckbox.Indicator>
+      </BaseCheckbox.Root>
+      <span>{label}</span>
+    </label>
   );
 }

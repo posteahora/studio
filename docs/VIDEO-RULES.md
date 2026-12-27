@@ -62,8 +62,7 @@ profile themselves on "Connect and settings" (`/settings`) in the web app. Chang
 Make the tool theirs: if `me.name` and `me.handle` are empty, ask for their name, their social handle and (optionally)
 what they do, and save them. Never guess these.
 
-The app safe zone is not a preference: its numbers are fixed in the pipeline (top 220, bottom 450, sides 35, the button
-column right of x 945 below y 1160), the one source for the placement code, the check and the quality check.
+The app safe zone is not a preference: each app's numbers are fixed (`library/_shared/safe-zone.json`), the one source for the placement code, the check and the quality check.
 
 ## Changing a video that exists
 
@@ -139,8 +138,8 @@ at the top as the storyboard: a grid of frames in order, each with its line and 
 video before sending the page, and again after a change. The strip (`mode: "strip"`: one small frame every few seconds,
 "Your video at a glance" further down the page) is optional.
 
-Effects that change the picture itself are rendered in Python (cut-outs, neon_poster, reel_flythrough,
-text_behind_slice, 3D behind the person, grades). They cost minutes, and they belong to the `make` job, after the user
+Effects that change the picture itself are rendered in Python (cut-outs, relighting,
+edit effects, 3D behind the person, grades). They cost minutes, and they belong to the `make` job, after the user
 approves. The project page plays the clip with the browser-drawn graphics live; say which scenes have a picture
 effect the page cannot play live.
 
@@ -350,9 +349,22 @@ A template is a reusable structure, a theme is a style. When a request matches a
 
 A storyboard is where the video is won or lost. Hold every one to this:
 
-- **Plan inside the app safe zone.** TikTok, Reels and Shorts draw their search bar over the top 220 px, and the
-  caption, name and buttons over the bottom 450 px (sides 35 px; the button column right of x 945 below y 1160; 1080x1920). Big text,
-  every graphic box and the face go inside it from the first storyboard; the user should never have to ask.
+- **Plan inside the app safe zone.** TikTok, Reels and Shorts draw their search bar over the top, and the caption, name
+  and buttons over the bottom and the right side. Captions, big text, every graphic box and the face go inside what is
+  left, from the first storyboard; the user should never have to ask. A clip of someone talking is held to the strictest
+  of the three apps, so one video is safe on all of them; `"platforms": ["tiktok"]` (or `"instagram"`, `"youtube"`, one
+  or more) holds it to those only, and `"ads": true` leaves room for an ad's button. On 1080x1920:
+
+  | | top | left | right | right, beside the buttons | bottom | bottom of an ad |
+  |---|---|---|---|---|---|---|
+  | all three (the default) | 288 | 120 | 192 | 227, below y 840 | 450 | 672 |
+  | `instagram` | 269 | 65 | 65 | 227, below y 1152 | 450 | 672 |
+  | `tiktok` | 240 | 120 | 120 | 180, below y 840 | 450 | 660 |
+  | `youtube` | 288 | 48 | 192 | 192 | 450 | 672 |
+
+  Ask which apps the video is for only if a graphic needs the room. A video drawn from scenes, without footage, is still
+  laid out to top 220, bottom 450, sides 35 and x 945 beside the buttons, with its captions between y 1470 and 1660,
+  unless it names its `platforms`.
   The check on save refuses overlay regions and layouts that put a box or the face there, the project page shades
   those edges, and the quality check fails headline words (`text-safe-zone`) or the face (`face-top-bar`) under them.
 - **Lots of visuals by default, when there is no footage.** Most beats show a picture that
@@ -367,7 +379,9 @@ A storyboard is where the video is won or lost. Hold every one to this:
 - **Every beat has a job**: hook, proof, demonstration, payoff, call to action. The visual must make
   the spoken point land faster than the words alone. Cut anything that is only decoration.
 - **Charts wherever a quantity or comparison is spoken or true.** Use the `d3/` pieces with real
-  data: numbers from the script, or facts about the project itself. Never invented figures.
+  data: numbers from the script, or facts about the project itself. Never invented figures. Choose by the thought: change
+  over time, a comparison, a share of a whole, or the steps to a result. One chart, one thought, one figure in the main colour;
+  a single figure said in passing goes beside the speaker, not over them.
 - **Contrast between neighbours.** Consecutive beats should differ in layout, scale, colour or
   direction of motion, and the strongest visuals belong on the strongest lines.
 - **Pace for a video without footage.** Something changes roughly every half second to a second, landing on
@@ -399,15 +413,42 @@ words are the source's own, never retyped), and show a short excerpt, not the wh
 
 Graphics must never sit on the speaker's face, and words must be readable on the picture behind them: light letters over a
 bright part of the picture (a white top, a pale wall) need their own card, tab or outline. The `footage` job measures the
-picture where captions sit and the check on save refuses a caption style with no box when it is too bright. `faces.json` (written by the `footage` job, using
+picture where captions sit and the check on save refuses a caption style with no box when it is too bright ("Choosing captions", below). `faces.json` (written by the `footage` job, using
 the YuNet face detector; `contentskills_list_files {name, prefix: "faces.json"}` gives the link) records where the face is at every moment; its
 `bounds` give the area to keep clear. Put panels and counters above or below that area, and use
 a face-following piece (`props.locate`) when a graphic should follow the face. Zooms push in toward the face automatically.
 
-**The face never sits at the very top of the frame** (the user's rule): above y 220 it is under the app's top bar and
+**The face never sits at the very top of the frame** (the user's rule): above y 288 it is under an app's top bar and
 search field. This holds in every scene and every layout: a small clip window (a plate above a chart, a card) starts at
-y 220 or lower, never at the top edge; in a full layout keep the face (forehead included) below y 220, lowering `face`
+y 288 or lower, never at the top edge; in a full layout keep the face (forehead included) below y 288, lowering `face`
 (fy) or that moment's zoom if needed. The quality check fails it (`face-top-bar`).
+
+## Choosing captions
+
+Every theme can wear the shared caption styles (`contentskills_list_library_items {slug: "shared", category: "captions"}`).
+They come in five groups, and each item's `topics` says what it suits. A theme may have styles of its own
+(`{slug: "<theme>", category: "captions"}`), as `modern` does: take one of those first, because they are drawn in the
+theme's shapes and in the colours of the video. `two-plates` is its main one; its groups are Calm, Everyday (the body of
+most videos), Loud and By topic. Choose in this order:
+
+1. **The picture behind the words.** Calm and dark enough: plain text, a **Calm** style. Bright or busy (a patterned
+   top, a crowd, foliage): letters with an outline or a box of their own, from **Clear**, **Business** or **Loud**.
+   A Calm style over a busy picture gets a soft dark shade by itself; use that when the topic asks for quiet.
+2. **The topic, which also sets the font.** Money, law, health, news and B2B: a plain sans or a classic serif, in a Calm
+   or Business style. Teaching and how-to: Clear. Hooks, sport and hot takes: Loud, heavy or condensed capitals. Humour,
+   games, crafts and lifestyle: a **Character** style, when its idea fits the subject (`game-blocks` for games,
+   `blackboard` for a lesson). A character style on a serious topic makes the speaker look unserious.
+   Words in Cyrillic need a style without the `latinOnly` mark: the others have no such letters.
+3. **One style for the body.** At most one louder one, for the hook or for one line that turns the video
+   (`captionTrack`). Never two character styles in one video.
+
+Then, in every video:
+
+- **Never more than two rows** on screen; `stickers` and `game-blocks` always have one.
+- **The accent is the word that carries the meaning**, one in a phrase at most, marked with `"emphasis"`. In styles
+  that enlarge the key word (`big-quiet`, `key-large`, `two-ribbons`, `serif-line`) mark it in every phrase that has
+  one: without a mark the longest word is taken, and it is not always the right one.
+- **Captions are read, not watched.** Where a graphic or a big word is the event, use a quieter style or hide them.
 
 ## Layout, colour and variety (every video)
 
@@ -415,7 +456,7 @@ These are the user's design rules. They hold in every video and every theme, and
 against them before the user sees anything.
 
 - **Centred means centred.** An element meant to sit in the middle sits on the frame's centre line, to the pixel. A
-  caption drawn as a fixed bar (the search bar, a title strip) stays where its style puts it and keeps its full width:
+  caption drawn as a fixed bar (a title strip) stays where its style puts it and keeps its full width:
   it never drifts, shrinks or slides to dodge a graphic. Make room for it instead (`"captionPlacement": "fixed"` when
   the video's caption style is such a bar, and keep graphics out of its band).
 - **Nothing touches the face.** No tile, chip, card, window or word sits on the face or touches it (forehead, cheeks,
@@ -423,9 +464,38 @@ against them before the user sees anything.
   `props.locate` reports. Face-following pieces enforce it themselves (`logo-pop` pushes items out of the face box,
   `feedback-ribbon` fades front cards before they reach it); a piece that does not follow the face is placed by hand
   against the face track, with the zoom it plays under. Passing behind the head (`behind: "person"`) is fine.
+- **A head is never cropped.** When the speaker, or anyone in a picture, stands in a frame smaller than the screen (a card,
+  a window, half the frame), the whole head is in it, hair included, with the shoulders. Make the person smaller, never the
+  crop tighter. The pipeline places the clip that way in every layout and the quality check fails a window that cannot
+  hold the head (`head-cut`); for a still, choose an upright one with room above the hair.
+- **A full screen earns its place.** Cover the speaker only where the viewer has to remember a word, a number or an order,
+  or has to see the thing itself, and let the face come back after it: about three or four screens and two or three
+  overlays in 30 seconds. Match the screen to its job: open (the subject or the viewer's problem in two to five words),
+  explain (a list, steps, a term, a common belief and the truth), prove (a result, a comparison, before and after, a
+  client's real words), sell (the app in action, a price, the word to comment). Times on the screen follow the voice, and
+  the captions are hidden while the screen says the same words.
 - **No rhythm of techniques.** A talking-head video never settles into "talking head, scene, talking head, scene".
   Where a moment earns a move, choose the one that fits its words: an overlay on the speaker, an effect on the footage (`anamorphic_streak`, `rolling_jello`,
-  `bokeh_drift`…), a full-screen scene, a layout change (`pip`, `card`, `split`, `bottom`), a transition. Plain talking between them is not a gap. Two full-screen cutaways never come one after the other with only a talking head between them.
+  `bokeh_drift`…), a full-screen scene, a layout change (`pip`, `card`, `window`, `split`, `bottom`), a transition. Plain talking between them is not a gap. Two full-screen cutaways never come one after the other with only a talking head between them.
+- **Neighbours never share a layout.** Sort every marked moment by how the frame is built: the face alone with captions; the face
+  closer or in a window; an object on the field under the face; something round or behind the head; plates on the chest; a screen
+  of type; a diagram; the person's own video inside a scene (category `moments`: a feed, an editor, a cover, a split frame). Two
+  moments in a row are never of the same kind, nor on the same ground colour when both fill the frame, and no piece comes twice
+  in a video. In 30 seconds at least five of these kinds appear, from at least four categories of the library. Lay stills of all
+  the moments side by side before showing the edit: where two neighbours look alike, one of them changes. This picks between moves
+  that already have a reason; it never adds a move.
+- **A scene with the person's video replaces a screen, not the person.** `moments` fit where the words are about videos, reach, a
+  process or a result, or where a name, an objection or a place is said. Two or three in 30 seconds, 3 to 5 seconds each, each
+  with `cutaway` and the captions hidden, and a plain cut on its edges: it starts and ends on the shot by itself.
+- **An overlay is a thing, chosen by meaning.** It shows the object or the action the words name. Words alone are a text effect.
+  At most two or three in 30 seconds, and not the ones of the last videos when another fits. If the library has no
+  overlay for that thing, the agent changes the nearest one or draws a new one in the theme's look by itself; a loosely related
+  picture is worse than none.
+- **A transition belongs to a pair of pictures.** The plain cut is the default. A transition stands where the thought changes and is
+  chosen by what is on each side of the cut (speaker to screen, screen to screen, screen back to the speaker), never by how it
+  looks alone. Never between two pictures that are nearly the same, and never one that slices the face and stops there.
+- **One grade, few treatments.** The clip's light and colour are put right once, for the whole video. A treatment for a moment
+  (black and white, two colours, the room gone dark) has a word it starts on and a word it ends on: one or two in a video.
 - **One caption style for the whole video.** Pick it once (`captions`); change it only for a reason the viewer sees
   (a full-screen scene that has its own text gets `hide`). On bright footage (a white top) use a style with its own box or outline, or one that turns its letters to ink there by itself (`"inkOnLight": true`, e.g. Blue chip).
 - **Elements never touch.** Two elements either overlap on purpose, clearly (a card laid over a card, a phone over a
@@ -559,8 +629,9 @@ styles caption words and `"tone": "light"` darkens captions on light backgrounds
 
 ### Captions and the quality check
 
-The frame is 1080×1920; captions
-must stay inside x 35–1045 (945 on the right below y 1160) and y 220–1660 (captions may sit lower than graphics, whose bottom is 1470; the user's preferred caption line is `captions.bottom` in settings, about y 1650 by default, with captions on all the way through). Captions sync: the word being spoken must be
+The frame is 1080×1920; captions stay inside the app safe zone like everything else (the table under "Plan inside the
+app safe zone"), and are on all the way through. **Never three rows:** a caption is one or two rows of text. A phrase
+that would take three is shown as two captions by itself, so there is nothing to set. Captions sync: the word being spoken must be
 in the caption on screen, so a phrase must not span a shot cut, and the last word of a shot must end before the cut.
 
 ### Voice

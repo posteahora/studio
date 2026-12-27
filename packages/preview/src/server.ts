@@ -89,6 +89,9 @@ export const pagePolicy = (hashes: string[], frameAncestors: string[]) =>
 export const inlineHashes = (html: string) =>
   [...html.matchAll(/<script\b(?![^>]*\bsrc\s*=)[^>]*>([\s\S]*?)<\/script>/gi)].map((match) => createHash('sha256').update(match[1] ?? '', 'utf8').digest('base64'));
 
+/** The pages a project's preview link can open instead of the rough-draft player. */
+const VIEWS = new Map([['storyboard', '/embed/storyboard-player.html'], ['colours', '/embed/palette.html']]);
+
 const cookieOf = (request: FastifyRequest, cookie = COOKIE) =>
   (request.headers.cookie ?? '')
     .split(';')
@@ -191,8 +194,8 @@ export function buildPreviewServer(options: PreviewOptions): FastifyInstance {
     const scope = request.protocol === 'https' ? 'SameSite=None; Secure; Partitioned' : 'SameSite=Lax';
     return reply
       .header('set-cookie', `${COOKIE}=${token}; Path=/; HttpOnly; ${scope}; Max-Age=3600`)
-      // The storyboard page's own preview (the picture with the full sound mix), or the rough-draft player.
-      .redirect(`${(request.query as { view?: string }).view === 'storyboard' ? '/embed/storyboard-player.html' : '/pipeline/draft/'}?project=${encodeURIComponent(session.project)}`);
+      // The storyboard page's own preview (the picture with the full sound mix), the colours screen's, or the rough-draft player.
+      .redirect(`${VIEWS.get(String((request.query as { view?: unknown }).view)) ?? '/pipeline/draft/'}?project=${encodeURIComponent(session.project)}`);
   });
 
   // --- Looking at your own themes in the Library ---------------------------------
@@ -214,6 +217,10 @@ export function buildPreviewServer(options: PreviewOptions): FastifyInstance {
 
   app.get('/embed/storyboard-player.html', async (_request, reply) =>
     page(reply.header('cache-control', 'no-store'), readFileSync(join(options.staticDir ?? join(import.meta.dirname, '../static'), 'storyboard-player.html'), 'utf8')),
+  );
+
+  app.get('/embed/palette.html', async (_request, reply) =>
+    page(reply.header('cache-control', 'no-store'), readFileSync(join(options.staticDir ?? join(import.meta.dirname, '../static'), 'palette.html'), 'utf8')),
   );
 
   // A music bed is the user's own (none ship): the storyboard names it, and the preview plays it from their storage.

@@ -84,7 +84,9 @@ function handle(req, res) {
   if (path.endsWith('/')) path += 'index.html';
   const asked = normalize(join(root, path));
   const top = asked.slice(root.length + 1).split(sep)[0];
-  const hidden = asked.slice(root.length).split(sep).some(part => part.startsWith('.'));
+  // The one thing served out of a dot folder: the frames of the shot that moments draw with, by their exact names (pipeline/shots.mjs).
+  const taken = /^projects\/[a-z0-9-]+\/\.cache\/shots\/[0-9a-f]+\.(jpg|webp)$/.test(asked.slice(root.length + 1).split(sep).join('/'));
+  const hidden = !taken && asked.slice(root.length).split(sep).some(part => part.startsWith('.'));
   if (!asked.startsWith(root + sep) || !allowed.includes(top) || hidden) { res.writeHead(403).end('Forbidden'); return; }
   const file = themeFile(asked);      // a theme that extends another serves the parent's piece at its own address (pipeline/tools.mjs)
   let stat, real;

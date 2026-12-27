@@ -172,6 +172,7 @@ def _glyphs(s, font, size, border):
     """Coverage (float 0..1) of s drawn white on black by FFmpeg (Pillow without drawtext), uncropped, at a fixed origin."""
     size = max(6, int(size)); border = max(0, int(border)); pad = border + size // 3 + 4
     Wc, Hc = int(size * (len(s) * .95 + 1)) + 2 * pad, int(size * 1.7) + 2 * pad
+    Wc += Wc % 2; Hc += Hc % 2      # FFmpeg rounds an odd width down, and the picture would not have the size read below
     global _DRAWTEXT
     if _DRAWTEXT is None: _DRAWTEXT = _ffmpeg_has_drawtext()
     if not _DRAWTEXT: return _pil_coverage(s, font_file(font), size, border, Wc, Hc, pad, pad)

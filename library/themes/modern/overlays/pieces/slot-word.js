@@ -12,9 +12,9 @@ export function mount(el, props = defaults) {
   const cx = props.align === 'left' ? 72 + bw / 2 : W / 2;
   const bar = st.root.append('rect').attr('y', y - bh / 2).attr('height', bh).attr('fill', C.coal);
   const wd = word(st.root, w, cx, y + cap / 2, size, {seed: 8});
-  const sw = props.sub ? measure(up(props.sub), 20, {font: '"Valley Sans"', weight: 800, track: .3}) + 36 : 0;
+  const sw = props.sub ? measure(up(props.sub), 20, {font: F.sans, weight: 800, track: .3}) + 36 : 0;
   const tab = props.sub ? st.root.append('rect').attr('x', cx - sw / 2).attr('y', y + bh / 2).attr('width', sw).attr('height', 38).attr('fill', C.signal) : null;
-  const tt = props.sub ? st.root.append('text').attr('x', cx + 3).attr('y', y + bh / 2 + 26).attr('text-anchor', 'middle').attr('fill', C.ink).style('font', '800 20px "Valley Sans"').style('letter-spacing', '.3em').text(up(props.sub)) : null;
+  const tt = props.sub ? st.root.append('text').attr('x', cx + 3).attr('y', y + bh / 2 + 26).attr('text-anchor', 'middle').attr('fill', C.onSignal).style('font', `800 20px ${F.sans}`).style('letter-spacing', '.3em').text(up(props.sub)) : null;
   const life = props.life ?? meta.duration, out = Math.max(.9, life - .4);
   return {seek(t) {
     const a = snap(span(t, 0, STEP * 1.5)), b = snap(span(t, out + .12, STEP * 1.3)), ww = Math.max(6, bw * a) * (1 - b);

@@ -1,0 +1,167 @@
+{
+  "id": "fonts",
+  "title": "Fonts",
+  "summary": "Twelve thin pairs, Albert Sans first: a large light face for headings and a quiet one for small words. All bundled locally with open licences.",
+  "usage": "Albert Sans for everything is the theme's own setting. The others are choices for the same blocks: one pair for a whole video, never two heading faces together (\"style\": {\"fonts\": {\"display\": \"Newsreader\", \"text\": \"Albert Sans\"}}). Each names its small face in its note. Keep the weight light: this theme is loud through size, not through weight.",
+  "groups": [
+    "Headings",
+    "Headings with serifs",
+    "Small words"
+  ],
+  "items": [
+    {
+      "id": "albert-sans",
+      "family": "Albert Sans",
+      "file": "files/AlbertSans-Variable.ttf",
+      "group": "Headings",
+      "weights": [
+        100,
+        900
+      ],
+      "note": "The main face of the theme: headings at 300, giant figures at 200, small words at 400. Even and calm, fits every topic.",
+      "license": "OFL-1.1"
+    },
+    {
+      "id": "hanken-grotesk",
+      "family": "Hanken Grotesk",
+      "file": "files/HankenGrotesk-Variable.ttf",
+      "group": "Headings",
+      "weights": [
+        100,
+        900
+      ],
+      "note": "A little softer and warmer: home, family, care. Small text: Hanken Grotesk.",
+      "license": "OFL-1.1"
+    },
+    {
+      "id": "jost",
+      "family": "Jost",
+      "file": "files/Jost-Variable.ttf",
+      "group": "Headings",
+      "weights": [
+        100,
+        900
+      ],
+      "note": "Pure geometry with a round o: architecture, interiors. Small text: Jost.",
+      "license": "OFL-1.1"
+    },
+    {
+      "id": "quicksand",
+      "family": "Quicksand",
+      "file": "files/Quicksand-Variable.ttf",
+      "group": "Headings",
+      "weights": [
+        300,
+        700
+      ],
+      "note": "Rounded ends, the softest one: children, sweets, pets. Small text: Quicksand at 500.",
+      "license": "OFL-1.1"
+    },
+    {
+      "id": "work-sans",
+      "family": "Work Sans",
+      "file": "files/WorkSans-Variable.ttf",
+      "group": "Headings",
+      "weights": [
+        100,
+        900
+      ],
+      "note": "Wide, with air inside the letters: galleries, photography, travel. Small text: Work Sans.",
+      "license": "OFL-1.1"
+    },
+    {
+      "id": "josefin-sans",
+      "family": "Josefin Sans",
+      "file": "files/JosefinSans-Variable.ttf",
+      "group": "Headings",
+      "weights": [
+        100,
+        700
+      ],
+      "note": "The nineteen-twenties, with low small letters: a boutique, a café, a hotel. Small text: Josefin Sans.",
+      "license": "OFL-1.1"
+    },
+    {
+      "id": "barlow-semi-condensed",
+      "family": "Barlow Semi Condensed",
+      "file": "files/BarlowSemiCondensed-Light.ttf",
+      "group": "Headings",
+      "weights": [
+        300
+      ],
+      "note": "Narrow, so a row holds more words: news, advice, money. Small text: Barlow Semi Condensed.",
+      "license": "OFL-1.1"
+    },
+    {
+      "id": "geist",
+      "family": "Geist",
+      "file": "files/Geist-Variable.ttf",
+      "group": "Headings",
+      "weights": [
+        100,
+        900
+      ],
+      "note": "Exact and technical, at 200: code, gadgets, AI tools. Small text: Geist Mono.",
+      "license": "OFL-1.1"
+    },
+    {
+      "id": "newsreader",
+      "family": "Newsreader",
+      "file": "files/Newsreader-Variable.ttf",
+      "group": "Headings with serifs",
+      "weights": [
+        200,
+        800
+      ],
+      "note": "A light newspaper serif: books, stories, psychology. Small text: Albert Sans.",
+      "license": "OFL-1.1"
+    },
+    {
+      "id": "cormorant",
+      "family": "Cormorant",
+      "file": "files/Cormorant-Variable.ttf",
+      "group": "Headings with serifs",
+      "weights": [
+        300,
+        700
+      ],
+      "note": "Thin and sharp: beauty, jewellery, weddings. Small text: Hanken Grotesk.",
+      "license": "OFL-1.1"
+    },
+    {
+      "id": "italiana",
+      "family": "Italiana",
+      "file": "files/Italiana-Regular.ttf",
+      "group": "Headings with serifs",
+      "weights": [
+        400
+      ],
+      "note": "The sign over a tailor's: hairlines and wide capitals. Fashion, perfume; a few large words only. Small text: Jost.",
+      "license": "OFL-1.1"
+    },
+    {
+      "id": "geist-mono",
+      "family": "Geist Mono",
+      "file": "files/GeistMono-Variable.ttf",
+      "group": "Small words",
+      "weights": [
+        100,
+        900
+      ],
+      "note": "Goes with Geist.",
+      "license": "OFL-1.1"
+    },
+    {
+      "id": "spline-sans-mono",
+      "family": "Spline Sans Mono",
+      "file": "files/SplineSansMono-Variable.ttf",
+      "group": "Small words",
+      "weights": [
+        300,
+        700
+      ],
+      "note": "Small words as on a drawing, with Albert Sans: renovation, design, objects.",
+      "license": "OFL-1.1"
+    }
+  ]
+}

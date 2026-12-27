@@ -1,4 +1,4 @@
-import {C, STEP, stage, label, rule, up, span, snap} from '../../kit.js';
+import {C, F, STEP, stage, label, rule, up, span, snap} from '../../kit.js';
 
 // Small widely tracked labels in the four corners of the frame, each typing on in turn on the beat with a short
 // hairline beside it; a mark (one letter or number) in heavy type top-right. Labels may use '\n'.
@@ -14,7 +14,7 @@ export function mount(el, props = defaults) {
     const rl = rule(st.root, x, y - s - 16, x + (anchor === 'end' ? -60 : 60), y - s - 16, {width: 3});
     return {nodes, rl, lines, at: .1 + i * STEP * .8};
   });
-  const mark = props.mark ? label(st.root, W - m, m + 110, up(props.mark), {size: 72, anchor: 'end', weight: 900, font: 'Pliant', track: 0, opacity: 0, lift: st}) : null;
+  const mark = props.mark ? label(st.root, W - m, m + 110, up(props.mark), {size: 72, anchor: 'end', weight: 900, font: F.head, track: 0, opacity: 0, lift: st}) : null;
   const life = props.life ?? meta.duration, out = Math.max(1, life - .4);
   return {seek(t) {
     items.forEach((it, i) => {

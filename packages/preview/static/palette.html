@@ -1,0 +1,99 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Colours preview</title>
+<style>
+  /* Transparent: the web app draws the ground. "light" matches the frame's own scheme, without which a browser paints it white. */
+  :root { color-scheme: light; background: transparent; }
+  body { margin: 0; background: transparent; }
+  #frames { display: flex; flex-wrap: wrap; gap: 18px; justify-content: center; }
+  .f { --w: clamp(120px, (100vw - 36px) / 3 - .5px, 230px); position: relative; flex: none; width: var(--w); height: calc(var(--w) * 16 / 9); border-radius: 20px; overflow: hidden; background: #8a8d94; }
+  .in { position: absolute; left: 0; top: 0; width: 1080px; height: 1920px; transform-origin: 0 0; }
+  .in canvas { position: absolute; left: 0; top: 0; width: 1080px; height: 1920px; }
+  .in > div { position: absolute; inset: 0; }
+  .in > div > svg { display: block; width: 100%; height: 100%; }
+  /* A low, wide frame (a phone): one row that scrolls sideways. */
+  @media (max-height: 420px) {
+    #frames { flex-wrap: nowrap; justify-content: flex-start; gap: 10px; width: max-content; padding: 0 16px; }
+    .f { --w: calc(100vh * 9 / 16); border-radius: 14px; }
+    body { overflow-y: hidden; scrollbar-width: none; }
+  }
+</style>
+</head>
+<body>
+<div id="frames" aria-hidden="true"></div>
+<script type="module">
+// A theme's blocks over the user's own clip, in the colours being tried out (the web app's "Colours of this video").
+// Which blocks, and their sample words, are the theme's ("palettePreview" in its theme.json).
+//   in   {palette: <id or four colours>, lang: 'en' | 'es' | 'pt'}
+//   out  {colours: true, loaded: true} once it listens, {ready: true} when the blocks are drawn, {height} of the page,
+//        {found: ['#RRGGBB', ...]} the colours of the clip, {failed: true}
+import {loadPiece, loadTheme} from '/library/_shared/loader.js';
+import {coloursOf} from '/library/_shared/palette.js';
+
+const project = new URLSearchParams(location.search).get('project') ?? '';
+const box = document.getElementById('frames');
+const say = message => parent.postMessage({colours: true, ...message}, '*');
+const once = (node, name) => new Promise((ok, no) => { node.addEventListener(name, ok, {once: true}); node.addEventListener('error', () => no(Error(`no ${name}`)), {once: true}); setTimeout(() => no(Error(`no ${name} in time`)), 15000); });
+/** A picture of the clip, drawn as the frame shows it: covering 1080 x 1920. */
+const picture = (video, width) => {
+  const c = document.createElement('canvas'), W = c.width = width, H = c.height = Math.round(width * 16 / 9), k = Math.max(W / video.videoWidth, H / video.videoHeight), w = video.videoWidth * k, h = video.videoHeight * k;
+  c.getContext('2d').drawImage(video, (W - w) / 2, (H - h) / 2, w, h); return c;
+};
+
+try {
+  if (!/^[a-z0-9][a-z0-9-]{0,59}$/.test(project)) throw Error('No project.');
+  const answer = await fetch(`/projects/${project}/storyboard.json`, {cache: 'no-store'});
+  if (!answer.ok) throw Error('The storyboard could not be read.');
+  const storyboard = await answer.json(), theme = String(storyboard.theme ?? ''), blocks = (await loadTheme(theme)).palettePreview ?? [];
+  if (!blocks.length) throw Error(`${theme} has no blocks to show colours on.`);
+
+  const frames = blocks.map(block => {
+    const outer = Object.assign(document.createElement('div'), {className: 'f'}), inner = Object.assign(document.createElement('div'), {className: 'in'});
+    outer.append(inner); box.append(outer); return {block, outer, inner, layer: null};
+  });
+  const fit = () => { for (const f of frames) f.inner.style.transform = `scale(${f.outer.clientWidth / 1080})`; say({height: Math.ceil(box.getBoundingClientRect().height)}); };
+  new ResizeObserver(fit).observe(document.documentElement); fit();
+
+  // The blocks are drawn again for each set tried; one that comes while the last is being drawn waits, and only the newest counts.
+  let wanted = null, drawing = false;
+  async function draw() {
+    if (drawing) return; drawing = true;
+    try {
+      while (wanted) {
+        const {palette, lang} = wanted, layers = []; wanted = null;
+        for (const {block, inner} of frames) {
+          const layer = document.createElement('div'); layer.style.visibility = 'hidden'; inner.append(layer); layers.push(layer);
+          (await loadPiece(layer, block.piece, {...block.props, ...block.say?.[lang], life: 5}, theme, null, palette)).seek(block.at);
+        }
+        frames.forEach((f, i) => { f.layer?.remove(); f.layer = layers[i]; f.layer.style.visibility = ''; });
+        say({ready: true});
+      }
+    } finally { drawing = false; }
+  }
+  addEventListener('message', event => {
+    if (event.source !== parent || !event.data || typeof event.data !== 'object' || !('palette' in event.data)) return;
+    wanted = {palette: event.data.palette, lang: String(event.data.lang)};
+    draw().catch(error => { console.error(error); say({failed: true}); });
+  });
+  say({loaded: true});
+
+  // Under them, the user's own clip; a video without one keeps the plain ground.
+  if (typeof storyboard.footage?.file === 'string') try {
+    const video = Object.assign(document.createElement('video'), {crossOrigin: 'anonymous', muted: true, playsInline: true, preload: 'auto', src: `/projects/${project}/${storyboard.footage.file}`});
+    if (video.readyState < 2) await once(video, 'loadeddata');
+    const pixels = [], length = Number.isFinite(video.duration) ? video.duration : 1;
+    for (const share of [.2, .5, .8]) {
+      const there = once(video, 'seeked'); video.currentTime = length * share; await there;
+      if (share === .2) for (const {block, inner} of frames) { const c = picture(video, 540); c.style.top = `${(block.lift ?? 0) * 1920}px`; inner.prepend(c); }
+      const small = picture(video, 72); pixels.push(...small.getContext('2d').getImageData(0, 0, small.width, small.height).data);
+    }
+    say({found: coloursOf(pixels)});
+    video.removeAttribute('src'); video.load();
+  } catch (error) { console.warn(error); say({found: []}); }      // the blocks are there; only the picture under them is not
+} catch (error) { console.error(error); say({failed: true}); }
+</script>
+</body>
+</html>

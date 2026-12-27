@@ -60,7 +60,7 @@ primitive, in `packages/web/src/ui/`. The pull request says why the existing one
 | Need | Use |
 |---|---|
 | Buttons | `Button`, `ActionIcon` |
-| Fields | `TextInput`, `PasswordInput`, `Textarea`, `NumberInput`, `Select`, `Slider`, `FileButton`, `FileInput`, `ColorInput` |
+| Fields | `TextInput`, `PasswordInput`, `Textarea`, `NumberInput`, `Select`, `Slider`, `FileButton`, `FileInput`, `ColorInput`, `Checkbox` |
 | Layout and text | `Stack`, `Group`, `Center`, `SimpleGrid`, `Card`, `Paper`, `Title`, `Text`, `Anchor`, `Code`, `List`, `Table` |
 | On top of the page | `Modal`, `Menu`, `Tooltip`, `notifications` (toasts) |
 | Waiting and status | `Skeleton`, `Loader`, `Alert`, `Badge`; `cs-pill` for a status, `cs-count` for a number |

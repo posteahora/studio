@@ -28,8 +28,11 @@ import {dirname, extname, join, relative, resolve, sep} from 'node:path';
 import {pathToFileURL} from 'node:url';
 import {DEFAULT_THEME, projectStats} from './timeline.js';
 import {phrases} from '../library/_shared/captions.js';
+import {styles as sharedCaptions} from '../library/_shared/captions/styles.js';
+import {needsBacking, safeZone} from '../library/_shared/placement.js';
 import {root, themeFile, themeParent} from './tools.mjs';
 import {COMMON, themePath} from '../library/_shared/themes.js';
+import {wornPalette} from '../library/_shared/palette.js';
 import {STYLE_NAME, captionGroup, isStyleName} from '../library/_shared/style.js';
 
 const VERSION = 1;                                   // bump to throw every cached frame away
@@ -40,6 +43,8 @@ const memo = (store, key, make) => { if (!store.has(key)) store.set(key, make())
 // ---------- fingerprints of files ----------
 const stamps = new Map();
 /** One file: its content if it is code or data, its size and modified time if it is a font, picture or clip. */
+/** What keeps captions inside the app safe zone: the placement code and the zone this storyboard is held to. */
+const zoneStamp = storyboard => sha([fileStamp(join(root, 'library/_shared/placement.js')), safeZone(storyboard)]);
 export function fileStamp(file) {
   return memo(stamps, file, () => {
     let stat; try { stat = statSync(file); } catch { return 'missing'; }
@@ -146,7 +151,7 @@ const styleSets = new Map();
 async function captionStyle(theme, id) {
   if (!hooked) { hooked = true; register('data:text/javascript,' + encodeURIComponent(`const base = ${JSON.stringify(pathToFileURL(root + sep).href)}; export function resolve(s, c, next) { return next(/^\\/(library|pipeline)\\//.test(s) ? new URL('.' + s, base).href : s, c); }`)); }
   const styles = await memo(styleSets, theme, async () => { try { return (await import(pathToFileURL(join(root, 'library', themePath(theme), 'captions/styles.js')).href)).styles ?? []; } catch { return null; } });
-  return styles === null ? {unreadable: true} : styles.find(s => s.id === id) ?? null;
+  return styles === null ? {unreadable: true} : styles.find(s => s.id === id) ?? sharedCaptions.find(s => s.id === id) ?? null;      // as findCaptionStyle in library/_shared/captions/find.js
 }
 
 /** The style a storyboard names ("style": "profile" | "<reference>" | {...}), read from disk; null without one. Mirrors resolveStyle in library/_shared/style.js. */
@@ -156,6 +161,12 @@ export function readStyle(storyboard) {
   const file = join(root, spec === 'profile' ? 'style/profile.json' : `style/references/${spec}/style.json`);
   if (!existsSync(file)) throw Error(`No such style: "${spec}" (looked for ${relative(root, file)}). Make one with npm run style -- from <reel>`);
   return JSON.parse(readFileSync(file, 'utf8'));
+}
+
+/** The colours the video is drawn in ("palette" in the storyboard, over the theme's own sets), or null for a theme without them. Mirrors loadPiece in library/_shared/loader.js. */
+export function readPalette(storyboard) {
+  const file = join(root, 'library', themePath(storyboard.theme ?? DEFAULT_THEME), 'theme.json');
+  return existsSync(file) ? wornPalette(storyboard.palette, JSON.parse(readFileSync(file, 'utf8')).palettes, readStyle(storyboard)) : null;
 }
 
 // ---------- the store ----------
@@ -172,9 +183,9 @@ export function frameStore(project, width, height, ext, kind = 'frames') {
     touch(key, layer = '') { try { const now = new Date(); utimesSync(path(key, layer), now, now); } catch {} },
   };
 }
-/** Keep a project's cached frames and chunks under a size (default 3 GB, CONTENTSKILLS_CACHE_MB): the least recently used go first, never the ones in `keep`. */
+/** Keep a project's cached frames, chunks and pictures of the shot under a size (default 3 GB, CONTENTSKILLS_CACHE_MB): the least recently used go first, never the ones in `keep`. */
 export function prune(project, keep = new Set(), maxBytes = (Number(process.env.CONTENTSKILLS_CACHE_MB) || 3000) * 1e6) {
-  const files = [...walk(join(cacheDir(project), 'frames')), ...walk(join(cacheDir(project), 'chunks'))].map(file => ({file, stat: statSync(file)}));
+  const files = [...walk(join(cacheDir(project), 'frames')), ...walk(join(cacheDir(project), 'chunks')), ...walk(join(cacheDir(project), 'shots'))].map(file => ({file, stat: statSync(file)}));
   let total = files.reduce((n, f) => n + f.stat.size, 0), removed = 0;
   for (const f of files.sort((a, b) => a.stat.mtimeMs - b.stat.mtimeMs)) {
     if (f.file.endsWith('.tmp') && Date.now() - f.stat.mtimeMs > 3600e3) { rmSync(f.file, {force: true}); total -= f.stat.size; continue; }      // left by a killed render
@@ -194,13 +205,13 @@ export function prune(project, keep = new Set(), maxBytes = (Number(process.env.
  */
 export async function footageFrameKeys(project, storyboard, timeline, {scale, frames, words, edl, browser = null}) {
   const {width, height, fps} = timeline.format, baseTheme = storyboard.theme ?? DEFAULT_THEME, duration = timeline.duration;
-  const look = readStyle(storyboard), head = sha(['footage', baseStamp(browser), width, height, scale, look]);
-  const stats = sha(projectStats(storyboard, edl)), track = sha([storyboard.zooms ?? [], storyboard.layouts ?? [], timeline.track, timeline.format]);
+  const look = readStyle(storyboard), head = sha(['footage', baseStamp(browser), width, height, scale, look, readPalette(storyboard), storyboard.variant ?? null]);
+  const stats = sha(projectStats(storyboard, edl)), track = sha([storyboard.zooms ?? [], storyboard.layouts ?? [], (storyboard.overlays ?? []).filter(o => o.raise).map(o => [o.start, o.end]), timeline.track, timeline.format]);
   const overlays = timeline.overlays.map(o => {
     const theme = o.theme ?? baseTheme, info = pieceInfo(theme, o.piece), {index, life, end, ...spec} = o;
     return {start: o.start, end, offset: o.offset ?? 0, behind: o.behind === true, person: o.behind === 'person',
       // an "exit" slice behind the person aims its cut line just above the head, so it depends on the face track too
-      fixed: sha([storyboard.overlays[index], life, theme, info.stamp, themeStamp(theme), filesIn(o.props), info.project ? stats : 0, info.locate ? track : 0, o.cutaway ? 1 : 0, ...(o.exit ? [track] : [])])};
+      fixed: sha([storyboard.overlays[index], o.props?.opened ? 1 : 0, o.props?.stays ? 1 : 0, life, theme, info.stamp, themeStamp(theme), filesIn(o.props), info.project ? stats : 0, info.locate ? track : 0, o.cutaway ? 1 : 0, ...(o.exit ? [track] : [])])};
   });
   const spans = storyboard.captionTrack ?? [], sets = new Map();
   const setFor = async (style, theme) => {
@@ -215,7 +226,9 @@ export async function footageFrameKeys(project, storyboard, timeline, {scale, fr
   const main = storyboard.captions ? await setFor(storyboard.captions, baseTheme) : null;
   const spanSets = []; for (const span of spans) spanSets.push(span.hide ? null : span.style ? await setFor(span.style, span.theme ?? baseTheme) : main);
   // Captions place themselves off the face and clear of graphics (library/_shared/placement.js): what decides where they go.
-  const placement = storyboard.captionPlacement === 'fixed' ? 0 : sha([track, fileStamp(join(root, 'library/_shared/placement.js')), fileStamp(join(root, 'projects', project, 'out/occupancy.json'))]);
+  // A bright or busy picture behind them gives plain letters a shade (mountCaptions in library/_shared/captions.js).
+  let busy = false; try { busy = needsBacking(JSON.parse(readFileSync(join(root, 'projects', project, 'faces.json'), 'utf8')).captionBand); } catch { /* no faces.json: no shade */ }
+  const placement = storyboard.captionPlacement === 'fixed' ? sha([zoneStamp(storyboard), busy]) : sha([track, busy, zoneStamp(storyboard), fileStamp(join(root, 'projects', project, 'out/occupancy.json'))]);
   const ramp = (t, a, b, len = .16) => Math.max(0, Math.min(1, (t - a) / len, (b - t) / len));
   const keys = [], under = [], person = [];
   for (let frame = 0; frame < frames; frame++) {
@@ -239,9 +252,9 @@ export async function footageFrameKeys(project, storyboard, timeline, {scale, fr
  */
 export async function shotFrameKeys(project, storyboard, timeline, {scale, frames, browser = null}) {
   const {width, height, fps} = timeline.format, theme = storyboard.theme ?? DEFAULT_THEME;
-  const look = readStyle(storyboard), head = sha(['shots', baseStamp(browser), themeStamp(theme), width, height, scale, look, storyboard.room ?? null, storyboard.captionAt ?? null]);
+  const look = readStyle(storyboard), head = sha(['shots', baseStamp(browser), themeStamp(theme), width, height, scale, look, readPalette(storyboard), storyboard.variant ?? null, storyboard.room ?? null, storyboard.captionAt ?? null]);
   const found = look?.captions ? {group: captionGroup(look.captions)} : storyboard.captions ? await captionStyle(theme, storyboard.captions) : null;
-  const placement = storyboard.captionPlacement === 'fixed' ? 0 : fileStamp(join(root, 'library/_shared/placement.js'));      // captions kept inside the safe zone
+  const placement = zoneStamp(storyboard);      // captions kept inside the safe zone
   const captions = !found ? null : found.unreadable ? {stamp: sha([storyboard.captions, captionStamp(theme), timeline.words]), list: null} : {stamp: sha([storyboard.captions, captionStamp(theme)]), list: phrases(timeline.words, found.group)};
   // every graphic a shot draws is in its key: the background, the visual and each full-frame overlay (one or a list)
   const drawn = spec => spec?.piece ? [spec, pieceInfo(spec.theme ?? theme, spec.piece).stamp, filesIn(spec.props)] : null;

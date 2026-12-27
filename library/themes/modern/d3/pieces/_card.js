@@ -1,7 +1,7 @@
 // Shared diagram card for the modern d3 pieces (the underscore keeps it out of piece ids).
 // A 1000x1000 editorial card on charcoal (or nothing when `clear`, with the kit's faint lift under
 // everything so white reads on footage): a tiny tracked kicker and a Lilex index at the top, the
-// title as THE BIG WORD (heavy Pliant capitals building letter by letter through a ghost), a
+// title as THE BIG WORD (heavy capitals building letter by letter through a ghost), a
 // hairline rule snapping across under it, and a footer with "Illustrative data" and a running
 // timecode. Pieces start their body at `card.T` (s). Fills are studio-light picture tones (kit TONES),
 // everything else is white / grey on charcoal. All motion is set from seek(t).
@@ -10,7 +10,7 @@ export * from '../../kit.js';
 
 export const BODY = {x0: 80, x1: 920, y0: 250, y1: 880};
 
-/** Heavy figure text (Pliant 800), for values and numbers. */
+/** Heavy figure text (the heading face), for values and numbers. */
 export const heavy = (parent, x, y, str, size, o = {}) => label(parent, x, y, str, {size, font: F.head, weight: 800, track: .01, ...o});
 /** Short number formatting: 12400 -> 12.4K. */
 export const short = v => { const a = Math.abs(v); return a >= 1e9 ? +(v / 1e9).toFixed(1) + 'B' : a >= 1e6 ? +(v / 1e6).toFixed(1) + 'M' : a >= 1e4 ? +(v / 1e3).toFixed(1) + 'K' : String(Math.round(v * 10) / 10); };

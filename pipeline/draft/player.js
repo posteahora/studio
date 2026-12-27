@@ -6,11 +6,11 @@
 //   /pipeline/draft/?project=<name>&render=1   bare frame for the combiner (window.draft.seek)
 //   ...&render=1&embed=1                       bare frame that still shows the footage, for pages that embed the picture (the storyboard page)
 import {resolveStyle, captionStyle as styleCaptions, loadStyleFonts} from '/library/_shared/style.js';
-import {loadPiece, loadTheme, loadThemeFonts} from '/library/_shared/loader.js';
-import {themePath} from '/library/_shared/themes.js';
-import {mountCaptions} from '/library/_shared/captions.js';
+import {frameOf, loadPiece, loadThemeFonts, paletteFor} from '/library/_shared/loader.js';
+import {mountCaptions, contentRect} from '/library/_shared/captions.js';
+import {findCaptionStyle, isShared, loadCaptionFonts} from '/library/_shared/captions/find.js';
 import {measureCaption, measureTexts} from '/library/_shared/inspect.js';
-import {placeCaption, fitCaption, SAFE} from '/library/_shared/placement.js';
+import {placeCaption, fitCaption, safeZone} from '/library/_shared/placement.js';
 import {buildTimeline, pickOf, describe, STATUSES, DEFAULT_THEME, voiceRuns} from '/pipeline/timeline.js';
 
 const params = new URLSearchParams(location.search), project = params.get('project'), renderMode = params.has('render'), embed = renderMode && params.has('embed');
@@ -37,15 +37,16 @@ if (!project) {
   const mounted = new Map();          // "shot:candidate" -> mounted view, reused between rebuilds
   let timeline, shotViews = [], tracks = [], captions, time = 0, playing = false;
 
-  const themeName = storyboard.theme ?? DEFAULT_THEME, theme = await loadTheme(themeName);
-  const {styles: captionStyles} = await import(`/library/${themePath(themeName)}/captions/styles.js`);
+  const themeName = storyboard.theme ?? DEFAULT_THEME;
   await loadThemeFonts(themeName);
-  frame.style.background = theme.frame.background;
-  frame.style.setProperty('--heading-font', theme.frame.headingFont); frame.style.setProperty('--heading-color', theme.frame.headingColor);
   const style = await resolveStyle(storyboard.style, async path => { const r = await fetch('/' + path, {cache: 'no-store'}); return r.ok ? r.json() : null; });      // the user's look over the theme
   await loadStyleFonts(style);
-  const captionStyle = style?.captions ? styleCaptions(style.captions) : captionStyles.find(s => s.id === storyboard.captions);
-  if (captionStyle) await document.fonts.load(`20px "${captionStyle.font}"`);
+  const ground = await frameOf(themeName, storyboard.palette, style);       // "palette": the video's colours
+  frame.style.background = ground.background;
+  frame.style.setProperty('--heading-font', ground.headingFont); frame.style.setProperty('--heading-color', ground.headingColor);
+  const captionStyle = style?.captions ? styleCaptions(style.captions) : storyboard.captions ? await findCaptionStyle(themeName, storyboard.captions) : null;
+  if (captionStyle) await loadCaptionFonts(captionStyle);
+  const captionColours = await paletteFor(themeName, storyboard.palette, style);
   const layer = el('div', {id: 'captions'});
   // a narrating character over every shot, under the captions (library/_shared/presenters, storyboard.presenter)
   const presenterLayer = el('div', {id: 'presenter'}); Object.assign(presenterLayer.style, {position: 'absolute', inset: '0', pointerEvents: 'none', zIndex: '5'});
@@ -59,7 +60,7 @@ if (!project) {
       if (!spec?.piece) return () => {};
       const host = el('div', {className}); root.append(host);
       // a piece may borrow from a second theme ("theme" on the slot): it keeps that theme's own look, not the user's style
-      const from = spec.theme ?? themeName, piece = await loadPiece(host, spec.piece, spec.props, from, from === themeName ? style : null); pieces.push(piece);
+      const from = spec.theme ?? themeName, piece = await loadPiece(host, spec.piece, spec.props, from, ...(from === themeName ? [style, storyboard.palette, storyboard.variant] : [])); pieces.push(piece);
       // with a presenter at the bottom, the graphics are scaled up into the space above it; the slot itself (the theme's
       // field colour) still fills the frame, and captions are not touched
       // storyboard.room = {scale, origin} does the same to keep the graphics clear of a caption band (no presenter needed)
@@ -122,7 +123,8 @@ if (!project) {
     for (const t of tracks) t.el.pause();
     tracks = renderMode ? [] : voiceRuns(timeline.shots).filter(r => r.offset != null).map(r => ({...r, el: new Audio(`/projects/${project}/voice/${r.file}`)}));
     layer.replaceChildren();
-    captions = captionStyle ? mountCaptions(layer, captionStyle, timeline.words) : {seek() {}};
+    captions = captionStyle ? mountCaptions(layer, captionStyle, timeline.words, {palette: captionColours}) : {seek() {}};
+    if (captionStyle && (isShared(captionStyle) || captionStyle.overClip)) captions.box.style.bottom = '18%';      // drawn for a clip of a person; here the graphics fill the middle, so it goes down to the captions' own lane
     presenter?.dispose(); presenter = null;
     if (storyboard.presenter) {
       const {mountPresenter} = await import('/library/_shared/presenters/presenter.js');
@@ -131,6 +133,11 @@ if (!project) {
     fit(); seek(Math.min(time, timeline.duration));
   }
 
+  /** The caption's box in page pixels, `k` frame pixels each: the room its whole phrase needs where the style says so, else its box now. */
+  function captionRect(k) {
+    const room = captions.room?.(timeline.format.width), f = layer.getBoundingClientRect();
+    return room ? new DOMRect(f.left + room[0] / k, f.top + room[1] / k, (room[2] - room[0]) / k, (room[3] - room[1]) / k) : contentRect(captions.box);
+  }
   function seek(t) {
     time = Math.max(0, Math.min(timeline.duration, t));
     // The last shot stays up at the very end instead of cutting to an empty frame.
@@ -144,24 +151,25 @@ if (!project) {
     // storyboard.captionAt = y px: the caption's bottom edge sits there in every shot (a fixed band the graphics keep clear of, see "room")
     if (captions.box && storyboard.captionAt) {
       layer.style.transform = '';
-      const r = document.createRange(); r.selectNodeContents(captions.box); const b = r.getBoundingClientRect(), f = frame.getBoundingClientRect(), k = timeline.format.width / f.width;
+      const f = frame.getBoundingClientRect(), k = timeline.format.width / f.width, b = captionRect(k);
       if (b.height > 0) {
+        const zone = safeZone(storyboard);
         // inside the app safe zone (safe-zone.json): below y `split` the right edge is `rightLow` (the app's buttons). Centre
         // the caption on the frame, as a viewer expects, and move it left only as far as a wide one needs to clear the
-        // buttons; shrink it if it is wider than the lane (x 35-945) less 50 px
-        const left = (b.left - f.left) * k, right = (b.right - f.left) * k, bottom = (b.bottom - f.top) * k, sc = Math.min(1, (SAFE.rightLow - SAFE.left - 50) / Math.max(1, right - left));
-        const half = sc * (right - left) / 2, cx = Math.max(SAFE.left + 25 + half, Math.min(timeline.format.width / 2, SAFE.rightLow - 25 - half));
+        // buttons; shrink it if it is wider than the lane less 50 px
+        const left = (b.left - f.left) * k, right = (b.right - f.left) * k, bottom = (b.bottom - f.top) * k, sc = Math.min(1, (zone.rightLow - zone.left - 50) / Math.max(1, right - left));
+        const half = sc * (right - left) / 2, cx = Math.max(zone.left + 25 + half, Math.min(timeline.format.width / 2, zone.rightLow - 25 - half));
         layer.style.transformOrigin = '0 0';
-        layer.style.transform = `translate(${(cx - sc * (left + right) / 2).toFixed(1)}px, ${(storyboard.captionAt - sc * bottom).toFixed(1)}px) scale(${sc.toFixed(4)})`;
+        layer.style.transform = `translate(${(cx - sc * (left + right) / 2).toFixed(1)}px, ${(Math.min(storyboard.captionAt, zone.captionBottom) - sc * bottom).toFixed(1)}px) scale(${sc.toFixed(4)})`;
       }
     } else if (captions.box) {
-      // "captionPlacement": "fixed" keeps the style's own spot, only fitted into the safe zone's width when it is wider there
-      // (a very long word); otherwise placeCaption picks the spot. Either way the caption scales about its own centre.
+      // "captionPlacement": "fixed" keeps the style's own spot, only fitted into the safe zone where it runs out of it;
+      // otherwise placeCaption picks the spot. Either way the caption scales about its own centre.
       layer.style.transform = '';
-      const r = document.createRange(); r.selectNodeContents(captions.box); const b = r.getBoundingClientRect(), f = frame.getBoundingClientRect(), k = timeline.format.width / f.width;
+      const f = frame.getBoundingClientRect(), k = timeline.format.width / f.width, b = captionRect(k);
       if (b.height > 0) {
-        const rect = [(b.left - f.left) * k, (b.top - f.top) * k, (b.right - f.left) * k, (b.bottom - f.top) * k], size = {W: timeline.format.width, H: timeline.format.height};
-        const spot = storyboard.captionPlacement === 'fixed' ? {...fitCaption(rect, size), dy: 0} : placeCaption(rect, size);
+        const rect = [(b.left - f.left) * k, (b.top - f.top) * k, (b.right - f.left) * k, (b.bottom - f.top) * k], size = {W: timeline.format.width, H: timeline.format.height, zone: safeZone(storyboard)};
+        const spot = storyboard.captionPlacement === 'fixed' ? fitCaption(rect, size) : placeCaption(rect, size);
         if (Math.abs(spot.dx) > .5 || Math.abs(spot.dy) > .5 || spot.scale !== 1) {
           layer.style.transformOrigin = `${((rect[0] + rect[2]) / 2).toFixed(1)}px ${((rect[1] + rect[3]) / 2).toFixed(1)}px`;
           layer.style.transform = `translate(${spot.dx.toFixed(1)}px, ${spot.dy.toFixed(1)}px) scale(${spot.scale.toFixed(4)})`;

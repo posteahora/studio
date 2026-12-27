@@ -1,19 +1,254 @@
 {
   "id": "fonts",
   "title": "Fonts",
-  "summary": "A tall heavy grotesque for one big off-white word on black, a clean compact sans for small labels and credits, and a mono for frame numbers. All bundled locally with open licences.",
-  "usage": "The theme sets its big word in Pliant 900 capitals with light tracking (about .06em), small labels in Valley Sans 600 widely tracked capitals, and counters and frame numbers in Lilex 600. Archivo Black, Unbounded, Syne and Anton are alternates for the big word; Outfit, DM Sans, Space Grotesk and Manrope for sentence-case notes; Bebas Neue for tall condensed numerals. Kit names: F.head = Pliant, F.sans = Valley Sans, F.mono = Lilex.",
+  "summary": "Twelve heading faces, each with a text face to go with it. Sofia Sans Extra Condensed is the main one. All bundled locally with open licences.",
+  "usage": "Set headings, captions and numbers in Sofia Sans Extra Condensed 900 capitals and small text in Sofia Sans 700. The other heading faces are choices for the same blocks: use one pair for a whole video, never two heading faces together. Each heading face names its text face in its note. For Cyrillic text choose a face whose note says it has it. The pieces already in this theme still draw with the faces under \"Earlier look\": F.head = Pliant, F.sans = Valley Sans, F.mono = Lilex.",
   "groups": [
-    "Display",
-    "Sans",
-    "Mono"
+    "Condensed",
+    "Slanted",
+    "Wide",
+    "Cut corners",
+    "Text",
+    "Earlier look"
   ],
   "items": [
+    {
+      "id": "sofia-sans-extra-condensed",
+      "family": "Sofia Sans Extra Condensed",
+      "file": "files/SofiaSansExtraCondensed-Variable.ttf",
+      "group": "Condensed",
+      "weights": [
+        100,
+        900
+      ],
+      "note": "The main heading face of the theme, at 900. Narrow, so long words stay large. Small text: Sofia Sans. Has Cyrillic.",
+      "license": "OFL-1.1"
+    },
+    {
+      "id": "big-shoulders-display",
+      "family": "Big Shoulders Display",
+      "file": "files/BigShouldersDisplay-Variable.ttf",
+      "group": "Condensed",
+      "weights": [
+        100,
+        900
+      ],
+      "note": "Tall with straight sides, like a shop sign, at 900. Small text: Instrument Sans.",
+      "license": "OFL-1.1"
+    },
+    {
+      "id": "saira-extra-condensed",
+      "family": "Saira Extra Condensed",
+      "file": "files/SairaExtraCondensed-Black.ttf",
+      "group": "Condensed",
+      "weights": [
+        900
+      ],
+      "note": "Narrow, square and technical. Small text: Saira.",
+      "license": "OFL-1.1"
+    },
+    {
+      "id": "barlow-condensed-italic",
+      "family": "Barlow Condensed Italic",
+      "file": "files/BarlowCondensedItalic-ExtraBold.ttf",
+      "group": "Slanted",
+      "weights": [
+        800
+      ],
+      "note": "Sporty: the letters lean the way the plates are cut. Small text: Barlow.",
+      "license": "OFL-1.1"
+    },
+    {
+      "id": "kanit-italic",
+      "family": "Kanit Italic",
+      "file": "files/KanitItalic-ExtraBold.ttf",
+      "group": "Slanted",
+      "weights": [
+        800
+      ],
+      "note": "Dense and bold, with slanted stroke ends. Small text: Kanit.",
+      "license": "OFL-1.1"
+    },
+    {
+      "id": "exo-2-italic",
+      "family": "Exo 2 Italic",
+      "file": "files/Exo2Italic-Variable.ttf",
+      "group": "Slanted",
+      "weights": [
+        100,
+        900
+      ],
+      "note": "Fast, softer than the other slanted faces, at 900. Small text: Exo 2. Has Cyrillic.",
+      "license": "OFL-1.1"
+    },
+    {
+      "id": "archivo-expanded",
+      "family": "Archivo Expanded",
+      "file": "files/ArchivoExpanded-Variable.ttf",
+      "group": "Wide",
+      "weights": [
+        100,
+        900
+      ],
+      "note": "Heavy and sure of itself, for short words, at 900. Archivo fixed at its widest setting. Small text: Instrument Sans.",
+      "license": "OFL-1.1"
+    },
+    {
+      "id": "unbounded",
+      "family": "Unbounded",
+      "file": "files/Unbounded-Variable.ttf",
+      "group": "Wide",
+      "weights": [
+        200,
+        900
+      ],
+      "note": "Round and modern, the widest face here, for one short word at 800. Small text: Onest. Has Cyrillic.",
+      "license": "OFL-1.1"
+    },
+    {
+      "id": "dela-gothic-one",
+      "family": "Dela Gothic One",
+      "file": "files/DelaGothicOne-Regular.ttf",
+      "group": "Wide",
+      "weights": [
+        400
+      ],
+      "note": "A poster face with unusual strokes. Small text: Golos Text. Latin and Cyrillic only: the Japanese letters were removed to keep the file small.",
+      "license": "OFL-1.1"
+    },
+    {
+      "id": "tektur",
+      "family": "Tektur",
+      "file": "files/Tektur-Variable.ttf",
+      "group": "Cut corners",
+      "weights": [
+        400,
+        900
+      ],
+      "note": "The corners of its letters are already cut, at 900. Small text: Golos Text. Has Cyrillic.",
+      "license": "OFL-1.1"
+    },
+    {
+      "id": "chakra-petch",
+      "family": "Chakra Petch",
+      "file": "files/ChakraPetch-Bold.ttf",
+      "group": "Cut corners",
+      "weights": [
+        700
+      ],
+      "note": "Thinner and stricter, for technology. It also sets the small text of its pair.",
+      "license": "OFL-1.1"
+    },
+    {
+      "id": "russo-one",
+      "family": "Russo One",
+      "file": "files/RussoOne-Regular.ttf",
+      "group": "Cut corners",
+      "weights": [
+        400
+      ],
+      "note": "Sturdy and square, close to games. Small text: Golos Text. Has Cyrillic.",
+      "license": "OFL-1.1"
+    },
+    {
+      "id": "sofia-sans",
+      "family": "Sofia Sans",
+      "file": "files/SofiaSans-Variable.ttf",
+      "group": "Text",
+      "weights": [
+        100,
+        900
+      ],
+      "note": "Small text with Sofia Sans Extra Condensed, at 700. Has Cyrillic.",
+      "license": "OFL-1.1"
+    },
+    {
+      "id": "instrument-sans",
+      "family": "Instrument Sans",
+      "file": "files/InstrumentSans-Variable.ttf",
+      "group": "Text",
+      "weights": [
+        400,
+        700
+      ],
+      "note": "Small text with Big Shoulders Display and Archivo Expanded, at 650.",
+      "license": "OFL-1.1"
+    },
+    {
+      "id": "saira",
+      "family": "Saira",
+      "file": "files/Saira-Variable.ttf",
+      "group": "Text",
+      "weights": [
+        100,
+        900
+      ],
+      "note": "Small text with Saira Extra Condensed, at 650.",
+      "license": "OFL-1.1"
+    },
+    {
+      "id": "barlow",
+      "family": "Barlow",
+      "file": "files/Barlow-SemiBold.ttf",
+      "group": "Text",
+      "weights": [
+        600
+      ],
+      "note": "Small text with Barlow Condensed Italic.",
+      "license": "OFL-1.1"
+    },
+    {
+      "id": "kanit",
+      "family": "Kanit",
+      "file": "files/Kanit-Medium.ttf",
+      "group": "Text",
+      "weights": [
+        500
+      ],
+      "note": "Small text with Kanit Italic.",
+      "license": "OFL-1.1"
+    },
+    {
+      "id": "exo-2",
+      "family": "Exo 2",
+      "file": "files/Exo2-Variable.ttf",
+      "group": "Text",
+      "weights": [
+        100,
+        900
+      ],
+      "note": "Small text with Exo 2 Italic, at 650. Has Cyrillic.",
+      "license": "OFL-1.1"
+    },
+    {
+      "id": "onest",
+      "family": "Onest",
+      "file": "files/Onest-Variable.ttf",
+      "group": "Text",
+      "weights": [
+        100,
+        900
+      ],
+      "note": "Small text with Unbounded, at 650. Has Cyrillic.",
+      "license": "OFL-1.1"
+    },
+    {
+      "id": "golos-text",
+      "family": "Golos Text",
+      "file": "files/GolosText-Variable.ttf",
+      "group": "Text",
+      "weights": [
+        400,
+        900
+      ],
+      "note": "Small text with Dela Gothic One, Tektur and Russo One, at 650. Has Cyrillic.",
+      "license": "OFL-1.1"
+    },
     {
       "id": "pliant",
       "family": "Pliant",
       "file": "files/Pliant-Variable.ttf",
-      "group": "Display",
+      "group": "Earlier look",
       "weights": [
         100,
         900
@@ -25,7 +260,7 @@
       "id": "valley-sans",
       "family": "Valley Sans",
       "file": "files/ValleySans-Variable.ttf",
-      "group": "Sans",
+      "group": "Earlier look",
       "weights": [
         100,
         900
@@ -37,7 +272,7 @@
       "id": "lilex",
       "family": "Lilex",
       "file": "files/Lilex-Variable.ttf",
-      "group": "Mono",
+      "group": "Earlier look",
       "weights": [
         100,
         700
@@ -49,7 +284,7 @@
       "id": "archivo-black",
       "family": "Archivo Black",
       "file": "files/ArchivoBlack-Regular.ttf",
-      "group": "Display",
+      "group": "Earlier look",
       "weights": [
         400
       ],
@@ -57,22 +292,10 @@
       "license": "OFL-1.1"
     },
     {
-      "id": "unbounded",
-      "family": "Unbounded",
-      "file": "files/Unbounded-Variable.ttf",
-      "group": "Display",
-      "weights": [
-        200,
-        900
-      ],
-      "note": "Wide rounded geometric alternate for one short word.",
-      "license": "OFL-1.1"
-    },
-    {
       "id": "syne",
       "family": "Syne",
       "file": "files/Syne-Variable.ttf",
-      "group": "Display",
+      "group": "Earlier look",
       "weights": [
         400,
         800
@@ -84,7 +307,7 @@
       "id": "anton",
       "family": "Anton",
       "file": "files/Anton-Regular.ttf",
-      "group": "Display",
+      "group": "Earlier look",
       "weights": [
         400
       ],
@@ -95,7 +318,7 @@
       "id": "bebas-neue",
       "family": "Bebas Neue",
       "file": "files/BebasNeue-Regular.ttf",
-      "group": "Display",
+      "group": "Earlier look",
       "weights": [
         400
       ],
@@ -106,7 +329,7 @@
       "id": "outfit",
       "family": "Outfit",
       "file": "files/Outfit-Variable.ttf",
-      "group": "Sans",
+      "group": "Earlier look",
       "weights": [
         100,
         900
@@ -118,7 +341,7 @@
       "id": "dm-sans",
       "family": "DM Sans",
       "file": "files/DMSans-Variable.ttf",
-      "group": "Sans",
+      "group": "Earlier look",
       "weights": [
         100,
         900
@@ -130,7 +353,7 @@
       "id": "space-grotesk",
       "family": "Space Grotesk",
       "file": "files/SpaceGrotesk-Variable.ttf",
-      "group": "Sans",
+      "group": "Earlier look",
       "weights": [
         300,
         700
@@ -142,7 +365,7 @@
       "id": "manrope",
       "family": "Manrope",
       "file": "files/Manrope-Variable.ttf",
-      "group": "Sans",
+      "group": "Earlier look",
       "weights": [
         200,
         800

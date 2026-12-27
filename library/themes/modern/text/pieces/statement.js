@@ -1,43 +1,29 @@
-import {C, STEP, stage, g, panel, word, label, rule, corners, wrap, capH, measure, up, span, snap} from '../../kit.js';
+import {C, F, screen, plate, rise, setIn, type, measure, fit, capH, cues, up, span, snap} from '../../kit.js';
 
-// A sentence in heavy capitals, left-aligned, one word per beat. Each word builds letter by letter (ghost, then
-// solid); words in `emphasis` sit on a picture block that wipes in behind them. A tag above, a rule and a foot below.
-export const meta = {duration: 6, live: true};
-export const defaults = {
-  statement: 'Good ideas get better the moment you ship them', emphasis: ['SHIP'], tag: 'FIELD NOTE 07',
-  labels: ['', 'OBSERVED', '', 'KEEP GOING'], foot: 'SHIP IT, THEN FIX IT', tone: 'ember', field: 'charcoal',
-};
+// The one thought the video is about, filling the screen line by line: each line as large as its words allow, each word
+// rising as it is said, the marked words on a plate of the main colour. Once a video. Props: statement (a sentence, or
+// an array of lines), emphasis (the words to mark), tag (small, above), foot (small, below), times (when each word is
+// said, seconds into the piece), step (the beat without times), life.
+export const meta = {duration: 5, live: true, opens: true};
+export const defaults = {statement: ['You don\'t lack', 'clients.', 'You lack', 'a system'], emphasis: ['a system'], tag: '', foot: '', step: .2};
 
 export function mount(el, props = defaults) {
-  const st = stage(el, {mode: 'tall', field: props.field}), {W, H, k} = st, m = 80, text = up(props.statement), emph = new Set([].concat(props.emphasis ?? []).map(up));
-  const o = {track: .02};
-  let size = 150 * (.65 + .35 * k), lines;
-  for (; size > 40; size -= 4) { lines = wrap(text, size, W - m * 2, o); if (lines.length * capH(size, o) * 1.42 < H * .58) break; }
-  const cap = capH(size, o), pitch = cap * 1.42, top = H * .5 - (lines.length * pitch - (pitch - cap)) / 2;
-  const blocks = g(st), type = g(st), items = [];
-  let n = 0;
-  lines.forEach((line, li) => {
-    let x = m; const y = top + cap + li * pitch;
-    line.split(' ').forEach(wd => {
-      const w = measure(wd, size, o), isE = emph.has(wd.replace(/[^\w']/g, ''));
-      const p = isE ? panel(st, blocks, {x: x - size * .12, y: y - cap - size * .14, w: w + size * .24, h: cap + size * .28, tone: props.tone}) : null;
-      items.push({w: word(type, wd, x, y, size, {anchor: 'start', seed: n + 2, track: o.track, order: 'left', color: isE && !props.image ? C.ink : st.fg}), p, at: .5 + n * STEP * 1.1, box: p ? {...p.box} : null});
-      x += w + measure(' ', size, o) + size * .06; n++;
-    });
+  const page = screen(el, props), {root, st} = page, given = props.statement ?? defaults.statement, o = {weight: 900, track: 0}, bare = w => up(w).replace(/[^\p{L}\p{N}]/gu, '');
+  const marked = new Set([].concat(props.emphasis ?? []).flatMap(e => String(e).split(/\s+/)).map(bare)), ratio = capH(100, o) / 100;
+  const base = setIn(Array.isArray(given) ? given.map(up) : up(given), 768, 1000, {cap: 250, lines: 6}), WIDTH = 733;
+  let sizes = base.lines.map(l => Math.min(fit(l, WIDTH, 4000, o), base.size * 1.5, 250 / ratio));
+  const tall = s => s.reduce((sum, v) => sum + v * ratio * 1.46, 0), room = props.tag ? 1000 : 1090, k = Math.min(1, room / tall(sizes)); sizes = sizes.map(s => s * k);
+  let y = (props.tag ? 400 : 310) + Math.max(0, (room - tall(sizes)) * .3), n = 0; const total = base.lines.join(' ').split(' ').length, at = cues(props, total, .4, .2), items = [];
+  base.lines.forEach((line, i) => {
+    const size = sizes[i], cap = size * ratio, words = line.split(' '), space = measure('a b', size, o) - measure('ab', size, o); let x = 120, run = null; y += cap * 1.24;
+    words.forEach(w => {
+      const wide = measure(w, size, o), hit = marked.has(bare(w)), when = at[n++];
+      if (hit && run) { run.text += ' ' + w; } else if (hit) { run = {text: w, x, y, size, cap, when}; items.push(run); } else run = null;
+      if (!hit) items.push({r: rise(root, st, w, x, y, size), when});
+      x += wide + space;
+    }); y += cap * .22;
   });
-  const tag = props.tag ? label(st.root, m, top - 60 * (.7 + .3 * k), up(props.tag), {size: 22 + 4 * k, track: .32, color: st.fg}) : null;
-  const ry = top + lines.length * pitch + 30 * k, rl = rule(st.root, m, ry, W - m, ry, {width: 2, color: st.fg});
-  const foot = props.foot ? label(st.root, m, ry + 56 * (.7 + .3 * k), up(props.foot), {size: 20 + 4 * k, track: .3, color: st.fg, opacity: .8}) : null;
-  const cl = corners(st, st.root, props.labels), end = .5 + n * STEP * 1.1, out = meta.duration - .7;
-  return {seek(t) {
-    st.tick(t);
-    items.forEach(it => {
-      it.w.seek(t, {at: it.at, step: .03, hold: .07, out, outStep: .02});
-      if (it.p) { const a = snap(span(t, it.at - .05, STEP)), b = snap(span(t, out, STEP)); it.p.set({w: it.box.w * a * (1 - b), opacity: a > 0 && b < 1 ? 1 : 0}); }
-    });
-    tag?.attr('opacity', t > .2 && t < out ? 1 : 0);
-    rl.range(snap(span(t, out, STEP * 2)), snap(span(t, end, STEP * 3)));
-    foot?.attr('opacity', t > end + .3 && t < out ? .8 : 0);
-    cl(t, .4, out);
-  }};
+  for (const it of items) if (it.text) it.p = plate(root, st, it.text, {x: it.x - 26, y: it.y - it.cap * 1.32, h: it.cap * 1.62, cap: it.cap, max: 790 - (it.x - 120), left: it.cap * .3, right: it.cap * .3, pad: 14});
+  const small = (s, yy) => s ? type(root, String(s), 120, yy, 46, {font: F.sans, weight: 700}) : null, tag = small(props.tag, 334), foot = small(props.foot, Math.min(1452, y + 90));
+  return {seek(t) { page.seek(t); items.forEach(it => it.p ? it.p.seek(snap(span(t, it.when, .45))) : it.r.seek(snap(span(t, it.when, .5)))); tag?.attr('opacity', span(t, .3, .2)); foot?.attr('opacity', span(t, at.at(-1) + .5, .2)); }};
 }

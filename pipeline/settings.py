@@ -30,6 +30,18 @@ def settings():
 
 
 @lru_cache(maxsize=1)
-def safe_zone():
-    """The app safe zone on a 1080x1920 frame (library/_shared/safe-zone.json, shared with placement.js)."""
+def _zones():
     return _read(os.path.join(ROOT, 'library', '_shared', 'safe-zone.json'))
+
+
+def safe_zone(storyboard=None):
+    """The app safe zone a storyboard is held to, on a 1080x1920 frame: safeZone() of library/_shared/placement.js in
+    Python. A clip of someone talking, or a storyboard that names its "platforms", gets the strictest of those apps."""
+    zones, sb = _zones(), storyboard if isinstance(storyboard, dict) else {}
+    asked = sb.get('platforms') if isinstance(sb.get('platforms'), list) else []
+    named = [p for p in zones['platforms'] if p in asked]
+    if not sb.get('footage') and not named: return {k: v for k, v in zones.items() if isinstance(v, (int, float))}
+    use = [zones['platforms'][p] for p in named or zones['platforms']]
+    zone = {k: pick(z[k] for z in use) for k, pick in (('left', max), ('top', max), ('right', min), ('rightLow', min), ('split', min))}
+    zone['bottom'] = zone['captionBottom'] = min(z['adsBottom' if sb.get('ads') is True else 'bottom'] for z in use)
+    return zone

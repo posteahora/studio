@@ -70,6 +70,7 @@ def closure(roots, skip=()):
             except ValueError: continue
             parts.add(f'{rel}:{getattr(obj, "__qualname__", "")}#cell{i}={text}'); stack += fns
         if any(d in src for d in DYNAMIC): whole.add(rel)
+        if callable(getattr(obj, 'measure', None)): stack.append(obj.measure)     # what it asks of the whole clip (effects_engine.measured)
         g = getattr(obj, '__globals__', None) or vars(sys.modules.get(obj.__module__, types.SimpleNamespace()))
         try: tree = ast.parse(src)
         except SyntaxError: whole.add(rel); continue

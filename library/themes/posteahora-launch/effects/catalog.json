@@ -1,0 +1,80 @@
+{
+  "id": "effects",
+  "title": "Filters",
+  "summary": "Eight filters: three grades for a whole video, one for \"how it was before\" and a moment for each look of the theme. The face keeps its own light and colour in all of them; only the room changes. A filter adds no things of its own.",
+  "usage": "Every video takes one grade as its look: \"footage\": {\"look\": {\"name\": \"grade_clean\", \"amount\": 1}}. A moment has a reason in the words, one or two in a video, never two at once: {\"name\": \"inside_bubble\", \"at\": 2.4, \"seconds\": 2, \"where\": \"all\", \"amount\": 1}. The four marked with a look (\"variant\") go only with it. They time themselves over their seconds.",
+  "groups": [
+    "Whole video",
+    "A moment"
+  ],
+  "items": [
+    {
+      "id": "grade_clean",
+      "name": "Daylight",
+      "group": "Whole video",
+      "src": "clips/grade_clean.mp4",
+      "portrait": true,
+      "description": "The one to start with, for any video: brings the face up to a good level and takes out the camera's cast, leaves skin alone. \"footage\": {\"look\": {\"name\": \"grade_clean\", \"amount\": 1}}."
+    },
+    {
+      "id": "grade_warm",
+      "name": "Warm",
+      "group": "Whole video",
+      "src": "clips/grade_warm.mp4",
+      "portrait": true,
+      "description": "Lamp light in the room and only a breath of it on the person: a story told at home, tips, thanks to customers. A look for the whole video."
+    },
+    {
+      "id": "grade_evening",
+      "name": "Evening",
+      "group": "Whole video",
+      "src": "clips/grade_evening.mp4",
+      "portrait": true,
+      "description": "The room is lit by the video's main colour while the person stays in daylight: a launch, news, a video with a plain or untidy wall. Needs a person on screen. A look for the whole video."
+    },
+    {
+      "id": "old_days",
+      "name": "How it was before",
+      "group": "A moment",
+      "src": "clips/old_days.mp4",
+      "portrait": true,
+      "description": "A flat old picture with grain; at the end the colour comes back from the person outwards. For \"before\", the hard way, an old habit; end it on the word that brings the change. 1.5 to 3 s, \"where\": \"all\", \"amount\": 1."
+    },
+    {
+      "id": "inside_bubble",
+      "name": "Inside the bubble",
+      "group": "A moment",
+      "variant": "talk",
+      "src": "clips/inside_bubble.mp4",
+      "portrait": true,
+      "description": "The live picture stays inside a speech bubble round the head and shoulders, the frame round it is printed in two of the video's colours. For a direct word to the viewer or an answer to a question. 1.5 to 3 s, \"where\": \"all\", \"amount\": 1."
+    },
+    {
+      "id": "bolt_storm",
+      "name": "Storm",
+      "group": "A moment",
+      "variant": "bolt",
+      "src": "clips/bolt_storm.mp4",
+      "portrait": true,
+      "description": "One flash, the room goes dark and lightning burns behind the person. For the strongest promise or a warning, once in a video. Needs a person on screen. 1.5 to 2.5 s, \"where\": \"all\", \"amount\": 1."
+    },
+    {
+      "id": "room_off",
+      "name": "Background removed",
+      "group": "A moment",
+      "variant": "ui",
+      "src": "clips/room_off.mp4",
+      "portrait": true,
+      "description": "The room is lifted off as in an editor, with a running outline round the person. For talking about editing, tools and \"in one click\". Needs a person on screen. 1.5 to 3 s, \"where\": \"all\", \"amount\": 1."
+    },
+    {
+      "id": "magazine_cut",
+      "name": "Cut from a magazine",
+      "group": "A moment",
+      "variant": "cutout",
+      "src": "clips/magazine_cut.mp4",
+      "portrait": true,
+      "description": "The person is cut out with a white edge of paper, the room becomes a page printed in dots. For an introduction, an opinion, a strong sentence. Needs a person on screen. 1.5 to 3 s, \"where\": \"all\", \"amount\": 1."
+    }
+  ]
+}

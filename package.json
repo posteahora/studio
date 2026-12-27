@@ -29,6 +29,7 @@
     "theme:export": "node scripts/theme.mjs export",
     "theme:check": "node scripts/theme.mjs check",
     "theme:test": "node scripts/theme.mjs test",
+    "effect:bench": "node scripts/effect-bench.mjs",
     "engine:sync": "npm run sync -w @contentskills/engine",
     "db:stop": "supabase stop",
     "smoke": "node scripts/smoke.mjs"

@@ -11,6 +11,10 @@ export interface LibrarySets {
   captions: Set<string>;
   effects: Set<string>;
   transitions: Set<string>;
+  /** What a piece's catalog entry asks for: the look it is drawn for, and how many of the user's own pictures. */
+  needs?: Map<string, { variant?: string; images?: number }>;
+  /** The ids of the theme's looks, the default first. */
+  looks?: string[];
 }
 
 export const STATUSES: string[];

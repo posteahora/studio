@@ -54,6 +54,28 @@ describe('what the checker catches', () => {
     expect(check({ ...faceless, theme: 'nope' }).problems).toEqual(['No such theme "nope". List the themes to see which exist.']);
   });
 
+  it('names a look the theme does not have, and captions or transitions made for another look', () => {
+    const video = (more: object) => ({ ...copy(talkingHead), theme: 'posteahora-launch', captions: 'replies', ...more }) as unknown as Storyboard;
+    const about = (more: object) => check(video(more)).problems.filter((problem) => /\blook\b(?!-)/.test(problem)).join('\n');
+    expect(about({})).toBe('');
+    expect(about({ variant: 'bolt', captions: 'joint' })).toBe('');
+    expect(about({ variant: 'neon' })).toContain('"neon" does not exist in posteahora-launch. Write "variant" as one of: talk, bolt, ui, cutout');
+    expect(about({ variant: { toString: null } })).toContain('"variant" is the id of a look');
+    expect(about({ variant: 'bolt' })).toContain('captions "replies" belong to the look "talk" of posteahora-launch, and this video wears "bolt"');
+    const opened = [{ name: 'bubble_open', at: 7.8, seconds: 0.6 }];
+    expect(about({ transitions: opened })).toBe('');
+    expect(about({ variant: 'bolt', captions: 'joint', transitions: opened })).toContain('"bubble_open" belongs to the look "talk" of posteahora-launch, and this video wears "bolt". Use "bolt_crack" instead');
+    expect(about({ theme: 'modern', variant: 'bolt' })).toContain('Remove "variant"');
+  });
+
+  it('keeps a video to the pieces of its look, with its own pictures', () => {
+    const video = (overlays: object[], more: object = {}) => ({ ...copy(talkingHead), theme: 'nordic', captions: 'line-grows', overlays, ...more }) as unknown as Storyboard;
+    const about = (piece: string, props: object, more?: object) => check(video([{ piece, start: 0, end: 3, props }], more)).problems.filter((problem) => problem.includes(piece)).join('\n');
+    expect(about('overlays/new-price', {}, { variant: 'line' })).toContain('it is drawn for the look "window" and this video wears "line"');
+    expect(about('overlays/new-price', {}, { variant: 'window', captions: 'labels' })).not.toContain('look "window"');
+    expect(about('overlays/product', {}, { variant: 'window', captions: 'labels' })).toContain('picture');
+  });
+
   it('names a candidate field it does not know instead of dropping it', () => {
     const broken = copy(faceless) as Storyboard;
     broken.shots[0].candidates[0].overlays = [{ piece: 'scenes/backdrop' }];
@@ -296,6 +318,18 @@ describe('ideas', () => {
     expect(check(withIdeas(back), real).problems.join(' ')).toContain('../../secret');
   });
 
+  it('refuses an idea that brings in an item taken off the menu, which a storyboard may still show', () => {
+    const shared = copy(base.shared);
+    const overlays = shared.categories.find((category) => category.id === 'overlays')!;
+    overlays.retired.push(...overlays.items.splice(overlays.items.findIndex((item) => item.ref === 'overlays/mark-circle'), 1));
+    const entry = { piece: 'overlays/mark-circle', start: 0.2, end: 1 };
+    const tried = withIdeas(idea({ change: { overlays: [entry] } }));
+    expect(check(tried, real).problems).toEqual([]);
+    expect(check(tried, { ...real, shared }).problems).toEqual(['Idea 1 "closer": "overlays/mark-circle" is off the menu. Choose one that the library still lists.']);
+    const shown = { ...copy(talkingHead), overlays: [...talkingHead.overlays, entry] } as unknown as Storyboard;
+    expect(check(shown, { ...real, shared }).problems.join(' ')).not.toContain('off the menu');
+  });
+
   it('keeps an idea inside its section, and to the lists it may change', () => {
     expect(check(withIdeas(idea({ change: { zooms: [{ start: 30, end: 31, scale: 1.1 }] } })), real).problems[0]).toContain('outside section');
     expect(check(withIdeas(idea({ change: { theme: 'modern' } })), real).problems[0]).toContain('not "theme"');
@@ -355,7 +389,33 @@ describe('custom themes', () => {
     const themes = (slug: string) => (slug === 'my-brand' ? custom : catalog.get(slug));
     const faces = { captionBand: { light: 0.6 } };
     const over = (captions: string) => check({ ...talkingHead, theme: 'my-brand', captions }, { themes, faces }).problems.filter((problem) => problem.startsWith('captions "'));
-    expect(over('marker-slip')).toEqual([expect.stringMatching(/^captions "marker-slip": plain letters .* outline: marker-box\.$/)]);
+    expect(over('marker-slip')).toEqual([expect.stringMatching(/^captions "marker-slip": plain letters .* outline: marker-box, clean, /)]);
     expect(over('marker-box')).toEqual([]);
+    // One every theme can use: plain letters get a shade there.
+    expect(over('clean')).toEqual([]);
+  });
+
+  it('does the same over a busy picture, such as a patterned top', () => {
+    const plain = (busy: number) =>
+      check({ ...talkingHead, theme: 'minimal', captions: 'top-line' }, { faces: { captionBand: { light: 0, busy } } }).problems.filter((problem) => problem.startsWith('captions "'));
+    expect(plain(0.8)).toEqual([expect.stringMatching(/busy for 80% of the clip/)]);
+    expect(plain(0.1)).toEqual([]);
+  });
+
+  it('holds a graphic to the safe zone of the apps the video is for', () => {
+    const at = (y: number, height: number, more: Storyboard = {}) =>
+      check({ ...talkingHead, ...more, overlays: [{ piece: 'text/lower-third', start: 1, end: 3, region: { x: 120, y, width: 700, height } }] }, { edl: { duration: { after: 36.167 } }, faces: { duration: 36.167 } })
+        .problems.filter((problem) => /under the app's|into the app's/.test(problem));
+    expect(at(240, 300)).toHaveLength(1); // clear on TikTok, under the top bar on the other two
+    expect(at(240, 300, { platforms: ['tiktok'] })).toEqual([]);
+    expect(at(1100, 360)).toEqual([]);
+    expect(at(1100, 360, { ads: true })).toHaveLength(1); // an ad has a button there
+  });
+
+  it('names the apps it knows when "platforms" holds something else', () => {
+    for (const platforms of [['vine'], [], 'tiktok', [{}]]) {
+      expect(check({ ...faceless, platforms }).problems).toEqual([expect.stringMatching(/"platforms" lists the apps.*"instagram", "tiktok", "youtube"/)]);
+    }
+    expect(check({ ...faceless, ads: 'yes' }).problems).toEqual([expect.stringMatching(/"ads" is true/)]);
   });
 });

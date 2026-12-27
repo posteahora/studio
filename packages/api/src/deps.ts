@@ -57,6 +57,7 @@ export function makeDeps(infra: {
     readJson: files.readJson,
     styleFor: (userId) => settings.getStyle(userId),
     stylesFor: (userId) => settings.listStyles(userId),
+    paletteFor: async (userId) => (await settings.get(userId)).own.palette,
     musicFor: (userId) => music.names(userId),
     linkFor: (key) => infra.storage.createDownloadUrl(key, 3600),
     hasOpenStoryboardNotes: async (projectId) =>

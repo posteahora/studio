@@ -40,7 +40,7 @@ Also read `docs/REFERENCE.md` (storyboard formats), `CLAUDE.md`, and `library/_s
 | `transitions/` | `catalog.json`, `make_previews.py`, `clips/`: the theme's own transitions plus a selection from `library/_shared/shader_transitions.py` that suits the theme | 8 |
 | `transitions/theme_transitions.py` | `PALETTE` (the theme's backdrop, edge and glow colours for the shared transitions, plus its own colour names), and `PIXEL = {name: fragment GLSL}` / `VERTEX = {name: mesh spec}` for transitions only this theme has, written with the shared engine's helpers. Deterministic: hashes of cell ids and `seed` only. See README, Transitions | 6 own |
 | `fonts/` | `files/*.ttf` with licence texts, `catalog.json`. Open licences only (google/fonts raw URLs) | 10 |
-| `captions/` | `styles.js` (uses `library/_shared/captions.js`), `catalog.json` | 5 |
+| `captions/` | `styles.js` (uses `library/_shared/captions.js`), `catalog.json`: styles that only fit this theme, or `export const styles = []`; the shared set (`library/_shared/captions/`) works in every theme | |
 | `d3/` | diagrams on 1000×1000 cards; support `clear: true` | 10 |
 | `three/` | 3D scenes | 6 |
 | `lottie/` | `generate.mjs` writing `animations/*.json` | 10 |

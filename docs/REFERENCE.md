@@ -24,7 +24,7 @@ Write more candidates than you need; the rough draft is where the usable ones ge
 ```json
 {
   "title": "Five ways creators earn",
-  "captions": "box-highlight",
+  "captions": "card-marker",
   "voice": {"provider": "kokoro", "voice": "af_maple", "speed": 1.0},
   "shots": [
     {"id": "hook", "title": "One way to get paid?", "narration": "Most creators only know one way to get paid.",
@@ -256,13 +256,26 @@ giving `cut` a `words.json` of your own; it always transcribes the take. Correct
 }
 ```
 
-An effect entry may carry `"props": {…}`, options for effects that take them (the Signature effects; others ignore it),
-e.g. `{"name": "neon_poster", "at": 1.2, "seconds": 3, "where": "all", "amount": 1, "props": {"text": "FIVE WAYS|TO GET PAID"}}`
-or `{"name": "color_grade", …, "props": {"grade": "warm"}}`; a footage `look` may carry `props` too. The pipeline adds the
+**Colours (`"palette"`).** A theme that lists colour sets (`palettes` in its `theme.json`; today `modern`, `nordic` and `posteahora-launch`) is drawn in the one
+the storyboard names: `"palette": "blue-lemon"`, or four colours of the user's own, each as `#RRGGBB`:
+`"palette": {"name": "My brand", "main": "#824CFF", "dark": "#110D1C", "light": "#F6F2FF", "second": "#F6F2FF"}`. `main` is for titles
+and big blocks, `dark` and `light` for backgrounds and the text on each other, `second` for names and small details. Left out, the
+theme's first set is worn (`modern`: black and white; `nordic`: snow and graphite; `posteahora-launch`: violet and lime). The pieces, the live preview, the stills and the theme's transitions all follow it;
+so do the theme's own caption styles, while the shared ones keep their own colours. The user picks these on the video's own screen ("Colours of this video"), so
+do not change `palette` unless they ask: a storyboard saved without it keeps the colours they chose. On any other theme `palette` is a problem the check names.
+
+**The look inside a theme (`"variant"`).** A theme may draw every block in more than one way (`variants` in its `theme.json`, each
+with what it is for; today `posteahora-launch`: `talk`, `bolt`, `ui`, `cutout`; `nordic`: `line`, `window`). `"variant": "bolt"` in the storyboard puts the
+whole video in that look; left out, the first one is worn. A piece of `posteahora-launch` needs nothing else: the same id and props are drawn in the look of
+the video. In `nordic` a piece belongs to one look (`variant` in its catalog entry; without one it goes with both), and the check refuses the others. Caption styles made for one look carry its id in the catalog (`variant`), and the check refuses those of another. One look
+for a whole video, chosen by its topic and tone; do not change it after the user approved the storyboard unless they ask.
+
+An effect entry may carry `"props": {…}`, options for effects that take them (others ignore it),
+e.g. `{"name": "color_grade", …, "props": {"grade": "warm"}}`; a footage `look` may carry `props` too. The pipeline adds the
 effect's `seconds` and `fps` to them. Every option has a default.
 Effects change the footage only, so captions and graphics are never reframed or distorted; add `"layer": "all"` to an effect to make it hit the whole picture (a glitch that should tear the captions too). Times are seconds into the clip. An overlay with `"offset": 0.4` is already that many seconds into its animation when it appears (a first frame that is fully formed); one whose `end` is past the clip's end is simply still up on the last frame. An overlay is full-frame by default; `"region": {x, y, width, height}`
 floats a diagram in part of the frame, and `"cutaway": true` shows it full screen while the voice
-and captions carry on. Zooms push in toward the speaker's face, which `faces.json` tracks; they ease
+and captions carry on (a piece that opens on its own, such as the screens of `modern`, opens over the picture). Zooms push in toward the speaker's face, which `faces.json` tracks, and bring it to the middle of the width as far as the edges of the picture allow; they ease
 in and out over `ramp` seconds (0.22), or set `rampIn` / `rampOut` separately — `0` is a hard punch,
 for a zoom that starts or ends on a jump cut. Eased zooms and layout moves get motion blur by themselves (a 180° shutter);
 a hard punch stays sharp.
@@ -288,12 +301,14 @@ Each entry holds until the next one:
 ]
 ```
 
-- `to` is a preset: `full`, `card`, `top`, `bottom` (half the frame, graphics in the other half), `pip`, `split`
+- `to` is a preset: `full`, `card`, `window` (upright, its sides leaning, with room for points under it), `top`, `bottom` (half the frame, graphics in the other half), `pip`, `split`
   (two windows; the second shows the clip without the look or effects, for a before/after). Any of `x`, `y`, `width`,
-  `height` (frame pixels, 1080×1920), `rotate` (degrees, for a tilted card), `radius`, `shadow` (0–1), `border` (px, a white
+  `height` (frame pixels, 1080×1920), `rotate` (degrees, for a tilted card), `slant` (px the top edge leans to the right, for a leaning window), `radius`, `shadow` (0–1), `border` (px, a white
   hairline frame), `zoom` and `second: {x, y, width, height, raw}` override the preset, or describe a window without one.
 - The clip always fills its window (cropped, never stretched). `face: [u, v]` says where in the window the speaker's face
   sits (default a little above the middle), so the face track still steers the crop; zooms push in inside the window.
+- **A window never cuts off the head.** The clip is placed so that the hair and the chin stay inside with the shoulders under them, and
+  a zoom goes no further than that. A window too low or too wide to hold a head fails the quality check (`head-cut`): make it upright.
 - `ramp` is the move's length in seconds (0.3; `0` is a hard switch for a jump cut) and `ease` its feel: `glide` (fast arrival,
   long settle — the default), `smooth`, `linear` or `back` (a small overshoot).
 - `backdrop` is what shows around the window: `"blur"` (a blurred, enlarged, dimmed copy of the clip — the default) or a
@@ -315,6 +330,9 @@ Each entry holds until the next one:
   far half (`props.part: "back"`) behind the person and its near half (`"front"`) over them, so the back cards pass behind
   the head and hair. The library card shows it over `_shared/sample/person.webm`, the sample clip's person cut out
   (`_shared/sample/make_person.py`; run it again whenever `sample/clip.mp4` changes).
+- `"raise": true` moves the picture up while the overlay stands, for a piece on a field of colour under the face (the modern
+  theme's objects, `library/themes/modern/objects.js`). How far is worked out from the face track, once for the whole overlay: enough
+  for the chin to clear the field, never so much that the top of the head leaves the frame. The field covers what opens below.
 - `"behind": "person"` draws the overlay over the clip but behind the speaker: when the video is made, the person is cut out
   of each frame (`person_mask`, the same segmenter the lighting effects use) and stays in front.
   A tall title card fills the frame, so it becomes a coloured card behind the person. (`"behind": true` is unchanged: under
@@ -332,10 +350,17 @@ Each entry holds until the next one:
 `{"piece": "text/keyword-slam", "theme": "neon-coast", …}` — and is then checked against, and loaded from, that theme.
 Everything else stays in the storyboard's theme. Use it sparingly and on purpose (see the `video-rules` playbook).
 
-**Captions that change along the way.** `"captionTrack": [{"start": 7.8, "end": 11.6, "style": "kinetic-ink"}]` switches
+**Caption styles.** The same shared set works in every theme (`library/_shared/captions/`, 42 styles in five groups:
+Calm, Business, Clear, Loud, Character); how to choose is in the `video-rules` playbook, "Choosing captions". A custom theme
+may add its own, and its own style wins over a shared one with the same id. `modern` has fourteen, in the colours of the video. The Calm styles draw a soft dark shade behind
+themselves when the picture there is bright or busy. The styles that used to belong to each theme still work in the storyboards
+that name them, but they are no longer listed.
+
+**Captions that change along the way.** `"captionTrack": [{"start": 7.8, "end": 11.6, "style": "key-large"}]` switches
 the caption style for a while (dark captions while the backdrop is light, say); an entry may also carry `"theme"`,
 `"dy"` (move the captions by this many pixels, eased), `"tone"` (the words spoken in it take that tone, e.g. `"light"` for dark
-ink over a light backdrop; only styles that know tones act on it, today the minimal theme's) or `"hide": true`. `"emphasis": {"9": 2, "14": 1}` marks words by
+ink over a light backdrop; only styles that know tones act on it, today the minimal theme's), `"label"` (a short text over the captions,
+such as `"Step 1"`, at most 24 characters; only a style with a label draws it, today `label` of the `modern` theme) or `"hide": true`. `"emphasis": {"9": 2, "14": 1}` marks words by
 their number in `words.json` (a list of numbers works too): styles that know about emphasis draw them larger, and level 2
 puts the word on screen alone. `"captionBreaks": [27]` starts a new caption phrase at that word.
 
@@ -518,6 +543,18 @@ On a shot, `transition` is the one INTO that shot from the shot before. In a foo
 A transition is centred on its cut and covers the whole frame: up to the cut the outgoing picture keeps
 moving while the incoming one is held on its first frame, after it the reverse. Length and audio never change.
 
+A full-screen piece that opens by itself (the screens of `modern`) stands open from its first frame when a transition is on the
+cut where it starts, and to its last one when a transition is on the cut where it ends: the transition does the opening. Hide the captions
+(`captionTrack`) from the first frame of the transition, `at` minus half its `seconds`, or they are cut with the picture.
+In `modern` each transition is made for one pair of pictures and the catalog's groups say which: speaker to screen
+(`slant_wipe`, `frame_cut`), speaker to what is shown (`slant_card`), screen to screen (`slant_push`, `plate_open`), screen back to
+the speaker (`slant_window`), speaker to speaker (`plate_sweep`, `slant_flash`). `frame_cut` finds the line under the chin and
+`plate_open` the marked plate; put `plate_open` only where the plate has already landed.
+In `posteahora-launch` there is one for each pair in each of its looks: `talk` has `bubble_open`, `next_reply`, `bubble_fold` and
+`bubble_breath`, and so on. One made for another look than the video's `variant` is refused, with the one to use instead.
+In `nordic` twelve belong to the look `line` (a hairline opens, wipes or parts the pictures, below the chin) and twelve to `window` (the
+picture becomes a window, moves on or turns); each is for two different pictures. `open_on_line` finds the chin itself.
+
 They are GLSL shaders run on the GPU by the pipeline's shader engine (moderngl, offscreen):
 pixel transitions are one fragment shader; 3D mesh transitions cut the frame into tiles that a vertex
 shader moves in space. All are pure functions of the two frames and the progress. To add one, write a pixel
@@ -571,7 +608,7 @@ end, so problems show up while the storyboard is still cheap to change. Writes `
 | Check | Level | What fails |
 |---|---|---|
 | `captions-on-face` | FAIL | A caption covers more than 3% of the face |
-| `captions-safe-zone` | FAIL | A caption outside the app safe zone (top 220, bottom 450, sides 35, right edge x 945 below y 1160) |
+| `captions-safe-zone` | FAIL | A caption outside the app safe zone of the apps the video is for (`"platforms"`; numbers in `video-rules`) |
 | `captions-collide` | FAIL | A caption sits on a graphic |
 | `captions-sync` | FAIL | The word being said is not in the caption on screen (more than 3% of spoken frames) |
 | `captions-heard` | FAIL/WARN | The finished audio is transcribed again on the service and compared with the captions: words heard but not shown, or shown but not heard (FAIL above 8%) |
@@ -591,7 +628,7 @@ Full-screen cutaways are skipped by the face checks.
 **How captions keep clear.** In footage projects each caption phrase picks a spot: the
 bottom of the safe zone, under the chin, above the head, then smaller sizes. It re-checks every frame and jumps to a
 clear spot if a graphic or the face moves into it. With no clear spot it gives up the safe zone first, then overlap with
-graphics, and never the face. `"captionPlacement": "fixed"` keeps each caption style's own position; a caption wider than the app safe zone there (a very long word) shrinks about its own centre to fit it. `"noVoice": true` says nobody speaks (the reaction-demo template: music only, or no sound until one is added in the app), so the voice level and the silence checks are skipped. `"captionsOnGraphics": true` says the captions sit on a graphic on purpose (the watchlist template runs them inside its media window), so `captions-collide` is not checked; every other caption check still is. A caption word written differently from how it is said carries what is heard: `{"text": "/poster", "start": 1.4, "end": 2.3, "solo": true, "spoken": ["slash", "poster"]}` in `words.json` (`solo` keeps it a caption of its own), and `captions-heard` counts those heard words as shown. Write such a word with `contentskills_get_words` and `contentskills_save_words` (fields beyond `text`, `start` and `end` are kept).
+graphics, and never the face. `"captionPlacement": "fixed"` keeps each caption style's own position, only moved or shrunk as far as it needs to be inside the app safe zone. `"platforms": ["instagram", "tiktok", "youtube"]` (one or more) says which apps the video is for, and so which safe zone it is held to: all three when left out; `"ads": true` leaves room for an ad's button at the bottom. `"noVoice": true` says nobody speaks (the reaction-demo template: music only, or no sound until one is added in the app), so the voice level and the silence checks are skipped. `"captionsOnGraphics": true` says the captions sit on a graphic on purpose (the watchlist template runs them inside its media window), so `captions-collide` is not checked; every other caption check still is. A caption word written differently from how it is said carries what is heard: `{"text": "/poster", "start": 1.4, "end": 2.3, "solo": true, "spoken": ["slash", "poster"]}` in `words.json` (`solo` keeps it a caption of its own), and `captions-heard` counts those heard words as shown. Write such a word with `contentskills_get_words` and `contentskills_save_words` (fields beyond `text`, `start` and `end` are kept).
 
 **Files it uses.** The `make` job writes `out/layout.json` (face, caption box, words, size and colours on every frame,
 and the words the captions come from) and, for footage, `out/occupancy.json` (where graphics are drawn, 5 times a
@@ -714,7 +751,7 @@ names its theme (`"theme": "neon-coast"`).
 
 | Theme | Look |
 | --- | --- |
-| `modern` | Fast editorial opener: near-black charcoal canvas around full-bleed vertical pictures, colour only from the footage; staggered strips, mosaics, slot reveals. The default. |
+| `modern` | Cutline: leaning plates and a slanted cut across the picture, one very bold condensed face. Black and white, or any of 12 colour sets, or the user's own colours (`palette`). The default. |
 | `neon-coast` | Neon coast at dusk: tilted panels with cut corners on a black page, layered lettering with a dark extruded edge and a sunset fill, violet-to-orange skies, palms and neon script. |
 | `minimal` | Quiet product-launch explainer: one hero object on near-black (or warm light grey), the caption is one line at the top revealed word by word (bold, italic-serif or blue-highlight emphasis), Apple-like cards, chips, gauges and ticking numbers. Full-frame `scenes/` timed to the voice. |
 | `editorial` | Magazine page: colours measured on the footage (daylight paper, aubergine ink, wine, blush), a condensed high-contrast serif with an italic accent word, Didone numerals, small tracked labels, hairline rules and folios; text rises behind a rule, cards glide, soft focus pulls and glides between pictures. Nothing bounces or flashes. |
@@ -732,43 +769,68 @@ names its theme (`"theme": "neon-coast"`).
 
 What each theme contains (overlays live in `panels/` in neon-coast, `scenes/` in minimal, `hud/` in futuristic, `overlays/` elsewhere; the Library page calls them all Overlays). The 11 Effects (set pieces) are shared by every theme and not counted here. `contentskills_list_themes` gives the live counts per category:
 
-| Theme | Overlays | Text animations | Filters | Transitions | Fonts | Captions | D3 | Three.js | Lottie | Total |
-| --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
-| `modern` | 15 | 19 | 24 | 11 | 12 | 6 | 10 | 6 | 12 | 115 |
-| `neon-coast` | 14 | 19 | 29 | 11 | 23 | 6 | 12 | 8 | 13 | 135 |
-| `minimal` | 18 | – | – | 4 | 4 | 1 | – | – | – | 27 |
-| `editorial` | 32 | 19 | 26 | 14 | 17 | 7 | 18 | 6 | 13 | 152 |
-| `glass` | 33 | 19 | 34 | 18 | 12 | 12 | 16 | 7 | 12 | 163 |
-| `fashion` | 33 | 19 | 34 | 18 | 12 | 11 | 16 | 7 | 12 | 162 |
-| `futuristic` | 23 | 19 | 34 | 20 | 40 | 4 | 28 | 22 | 35 | 225 |
-| `comic` | 16 | 19 | 26 | 15 | 13 | 6 | 12 | 8 | 13 | 128 |
-| `lifestyle` | 19 | 19 | 28 | 12 | 13 | 7 | 12 | 7 | 14 | 131 |
-| `historical` | 15 | 19 | 31 | 13 | 17 | 6 | 12 | 7 | 12 | 132 |
-| `grunge` | 14 | 19 | 30 | 14 | 16 | 6 | 12 | 7 | 16 | 134 |
-| `horror` | 16 | 19 | 27 | 15 | 16 | 7 | 12 | 7 | 15 | 134 |
-| `lines-of-light` | 14 | 19 | 27 | 12 | 15 | 6 | 12 | 7 | 12 | 124 |
-| `psychedelic` | 33 | 19 | 34 | 18 | 14 | 11 | 16 | 7 | 12 | 164 |
-| `chalkboard` | 35 | 19 | 37 | 20 | 11 | 5 | 16 | 7 | 12 | 162 |
+| Theme | Overlays | Text animations | Filters | Transitions | Fonts | D3 | Three.js | Lottie | Total |
+| --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| `modern` | 18 | 28 | 8 | 8 | 12 | 10 | 24 | 12 | 120 |
+| `neon-coast` | 14 | 19 | 29 | 11 | 23 | 12 | 8 | 13 | 129 |
+| `minimal` | 18 | – | – | 4 | 4 | – | – | – | 26 |
+| `editorial` | 32 | 19 | 26 | 14 | 17 | 18 | 6 | 13 | 145 |
+| `glass` | 33 | 19 | 34 | 18 | 12 | 16 | 7 | 12 | 151 |
+| `fashion` | 33 | 19 | 34 | 18 | 12 | 16 | 7 | 12 | 151 |
+| `futuristic` | 23 | 19 | 34 | 20 | 40 | 28 | 22 | 35 | 221 |
+| `comic` | 16 | 19 | 26 | 15 | 13 | 12 | 8 | 13 | 122 |
+| `lifestyle` | 19 | 19 | 28 | 12 | 13 | 12 | 7 | 14 | 124 |
+| `historical` | 15 | 19 | 31 | 13 | 17 | 12 | 7 | 12 | 126 |
+| `grunge` | 14 | 19 | 30 | 14 | 16 | 12 | 7 | 16 | 128 |
+| `horror` | 16 | 19 | 27 | 15 | 16 | 12 | 7 | 15 | 127 |
+| `lines-of-light` | 14 | 19 | 27 | 12 | 15 | 12 | 7 | 12 | 118 |
+| `psychedelic` | 33 | 19 | 34 | 18 | 14 | 16 | 7 | 12 | 153 |
+| `chalkboard` | 35 | 19 | 37 | 20 | 11 | 16 | 7 | 12 | 157 |
 
 - **Text animations** (category `text`) are the same 19 pieces in every theme that has them (11 full-frame title cards, 8
   footage overlays), drawn in that theme's style, so a storyboard can switch themes and keep its text.
 - **Filters** (category `effects`) and **transitions** can be theme-specific: a built-in theme's `effects/theme_effects.py` and
   `transitions/theme_transitions.py` add to the shared engines without editing them. Not available in the hosted
   service: Python filters or effects in a custom theme; a custom theme uses its parent's.
-- **Lighting** (group "Lighting" in every theme's filters): 9 relighting setups for footage of a person,
+- **Filters of `modern`**: three grades for a whole video (`grade_clean`, `grade_warm`, `grade_deep`; every video takes one as `footage.look`,
+  `amount` 1), which measure the clip once and put its light and cast right first, and five treatments for a moment (`person_colour`,
+  `mono_cut`, `two_inks`, `back_plate`, `soft_room`: `"where": "all"`, `"amount": 1`), in the colours of the video.
+- **Filters of `posteahora-launch`**: three grades (`grade_clean`, `grade_warm`, `grade_evening`), `old_days` for "how it was before", and one
+  moment for each look (`variant`): `inside_bubble` (talk), `bolt_storm` (bolt), `room_off` (ui), `magazine_cut` (cutout). Same way to use them. What the
+  themes share is in `library/_shared/grading.py`.
+- **Filters of `nordic`**: four for a whole video (`grade_clean`, `quiet_room`, `linen`, `north_morning`; the face keeps its natural light in each), two for
+  one phrase (`black_white`, `bright_room`), two moments for each look, and eight of frosted glass (`glass_all`, `glass_right`, `glass_left`, `glass_down`, `glass_above`, `glass_below`,
+  `glass_behind`, `ribbed_below`): they make room and add nothing themselves. Put an overlay on the glass, or use a `moments/glass-…` scene, which has both.
+- **What a piece of `nordic` needs**: `images` in its catalog entry is the least number of the user's own pictures it shows (props `images`, by their
+  address, `/projects/<name>/img/…`); with fewer, the check refuses it instead of showing samples.
+- **Lighting** (group "Lighting" in most themes' filters): 9 relighting setups for footage of a person,
   spotlight, flashlight, silhouette, projector, neon, golden_hour, under_light, low_key and rim (`light_<name>`). Each frame finds the face (YuNet) and
   cuts out the person (PP-HumanSeg), so the light lands on them. Use like any effect:
   `{"footage": {"look": {"name": "light_rembrandt", "amount": 0.8}}}` or a timed effect per section.
   Previews: the Library page, or `contentskills_list_library_items {slug, category: "effects", search: "light"}`.
-- **Effects vs filters.** The **Effects** section (the same in every theme; `contentskills_list_library_items {slug: "shared", category: "signature"}`, catalog id `moments`) holds:
-  the signature set pieces — `text_behind_slice`, `neon_poster`, `reel_flythrough`,
-  `ai_prompt`, `edit_preview`, `raw_vs_edit`, `feed_scroll`, `storyboard_pages`, `insights_zoom`, `catalog_grid`, `lines_of_light`.
-  Each theme's own effects catalog is shown as **Filters**: a filter changes the shot's look (any length, an amount
-  dial); an effect brings its own content (title, cards, reels, a background) and its own few-second timeline, and
-  takes over the frame. In a storyboard both are entries in `effects`. Use one as an effect entry spanning
-  the moment, with options in `"props"`, `"where": "all"` and `"amount": 1`. The same file holds two looks, `cop_lights`
-  (group Lighting) and `color_grade` (group Look), listed in every theme's filters. The person is found with the
-  lighting models.
+- **3D of `modern`** (category `three`): 24 scenes built from the user's own things, in the colours of the video. Their work (`reel-ring`,
+  `case-deck`, `photo-slats`, `gallery-walk`, `video-wall`, `three-reels`, `podium`), an app or a site (`phone`, `laptop`, `app-layers`), a shop
+  or a place (`product-box`, `shopfront`, `floor-plan`, `neighbourhood`, `billboard`, `plans`), an explanation (`steps-cube`, `book`,
+  `solid-word`, `clients-globe`) and four that stand round the speaker (`screen-behind`, `windows-around` and `photos-around` with
+  `"behind": "around"`; `message-blocks` and `three-reels` as plain overlays on the chest). The others are the whole picture:
+  `"cutaway": true`, about 4 seconds. A scene shows a real picture or it is not used: the check names the ones left with a sample
+  (`OWN_THINGS` in `pipeline/timeline.js`). A `src` may be a photo, a screenshot or a video. The kit is `library/_shared/scene3d.js`.
+- **3D of `posteahora-launch`** (category `three`): `many-reels`, `from-chat`, `every-network`, and `round-speaker` with `"behind": "around"`, each drawn
+  in the four looks. `items` are the user's own reels ({src, name, text}). The kit is `solid.js` in the theme's folder.
+- **The shot edited in front of the viewer** (`posteahora-launch`, category `moments`): `one-ask`, `three-asks`, `look-pick` and `plan-yes`, each in the
+  four looks. They need the face in the shot, last 4 to 5 seconds and end on the edited shot. `title` and `lines` are the video's own words. Kit: `stage.js`.
+- **Scenes with your video** (category `moments`, the same 18 in every theme; `contentskills_list_library_items {slug: "shared", category: "moments"}`):
+  for 2.4 to 8 seconds the person's own shot becomes part of a drawn scene and goes on playing inside it: `feed`, `reel-cascade`,
+  `edit-timeline`, `raw-to-edit`, `ask`, `script-boards`, `timeline-flight`, `reel-results`, `comment-word`, `three-formats`, `many-from-one` for
+  talking about videos; `word-cut`, `magazine-cover`, `works`, `many-screens`, `freeze-name`, `places`, `two-voices` for any subject. They wear the
+  theme's colours, fonts and shapes. One is an overlay entry: `{"piece": "moments/feed", "start": 4, "end": 8, "cutaway": true, "props": {…}}`,
+  with `{"start": 4, "end": 8, "hide": true}` in `captionTrack` (the check asks for it). `props.times` puts its steps on the words. The live
+  preview plays them with the clip; where the person is cut out, the preview's outline is rough and the finished video's is exact.
+  In the made video each frame of the shot is taken first, after the zooms, the look and the layout (`pipeline/shots.mjs`), and kept.
+- **Filters vs scenes.** A theme's own effects catalog is shown as **Filters**: a filter changes the shot's look (any length, an amount
+  dial) and is an entry in `effects`. The older scripted effects of the same idea (`neon_poster`, `reel_flythrough`, `feed_scroll` and the rest, in
+  `library/_shared/signature.py`) are off the menu and still play in videos that name them. That file also holds two looks, `cop_lights`
+  (group Lighting) and `color_grade` (group Look), listed in every theme's filters.
 - **Edit effects** (`contentskills_list_library_items {slug: "shared", category: "edit-fx"}`, code in
   `library/_shared/edit_fx.py` with one file per effect in `library/_shared/edit-fx/`): full-frame looks that keep
   the person's cut-out in front — `layers_3d`, `sunset_rise`, `scrapbook_cutout`, `neon_storyboard`, `title_slice`,

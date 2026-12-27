@@ -250,7 +250,7 @@ export function movesWith(storyboard, chosen) {
  * @param judge  (storyboard, full) -> its problems (the caller's own checks, run on the storyboard with the idea in place; not
  *   `full`: only whether it can be drawn, not how a talking head should move)
  */
-export function checkIdeas(storyboard, judge) {
+export function checkIdeas(storyboard, judge, hidden = () => false) {
   if (storyboard.ideas == null) return [];
   if (!storyboard.footage) return ['"ideas" are for a talking-head storyboard. In a video from a script, give the shot more "candidates" instead.'];
   if (!Array.isArray(storyboard.sections) || !storyboard.sections.length) return ['"ideas" belong to sections: name the parts of the video in "sections" first.'];
@@ -280,6 +280,18 @@ export function checkIdeas(storyboard, judge) {
     }
     // Going back is not counted against the moves there is room for: it was in the storyboard once. It must still be drawable.
     if (!mine.length) mine.push(...judge(withIdea(storyboard, section, idea), idea.id !== BEFORE).filter(p => !already.has(p)).map(p => `${name}, once chosen: ${p}`));
+    // Off the menu for a new choice; what the storyboard already shows may stay in one.
+    // Each item is looked up once, however many entries name it.
+    if (!mine.length && idea.id !== BEFORE) for (const list of lists) {
+      const usedOf = e => e.piece ?? e.name ?? e.style, keyOf = e => JSON.stringify([usedOf(e), e.theme || null]);
+      const seen = new Set(objectsOf(storyboard[list]).map(keyOf));
+      for (const e of objectsOf(change[list])) {
+        const key = keyOf(e);
+        if (!usedOf(e) || seen.has(key)) continue;
+        seen.add(key);
+        if (hidden(list, e)) mine.push(`${name}: "${usedOf(e)}" is off the menu. Choose one that the library still lists.`);
+      }
+    }
     problems.push(...mine);
   }
   return problems;

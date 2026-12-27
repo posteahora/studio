@@ -1,13 +1,13 @@
 // Rough draft for a footage project: one recorded clip with theme graphics superimposed.
 // Preview plays the real video underneath; in render mode the video is left out and the page
 // is transparent, so the combiner can lay the graphics over the footage itself.
-import {loadPiece, loadTheme, loadThemeFonts} from '/library/_shared/loader.js';
-import {themePath} from '/library/_shared/themes.js';
-import {mountCaptions, back} from '/library/_shared/captions.js';
+import {frameOf, loadPiece, loadTheme, loadThemeFonts, paletteFor} from '/library/_shared/loader.js';
+import {mountCaptions, contentRect, back} from '/library/_shared/captions.js';
+import {findCaptionStyle, loadCaptionFonts} from '/library/_shared/captions/find.js';
 import {resolveStyle, captionStyle, loadStyleFonts} from '/library/_shared/style.js';
-import {faceKeep, readOccupancy, placeCaption, fitCaption, captionCost, overlap, area} from '/library/_shared/placement.js';
+import {faceKeep, readOccupancy, placeCaption, fitCaption, captionCost, overlap, area, safeZone, needsBacking} from '/library/_shared/placement.js';
 import {measureCaption, measureTexts} from '/library/_shared/inspect.js';
-import {buildFootageTimeline, zoomAt, panesAt, faceInFrame, faceSeen, projectStats, DEFAULT_THEME, VISUAL_REGION} from '/pipeline/timeline.js';
+import {buildFootageTimeline, zoomAt, panesAt, headCut, faceInFrame, faceSeen, isMoment, projectStats, DEFAULT_THEME, VISUAL_REGION} from '/pipeline/timeline.js';
 
 const $ = id => document.getElementById(id);
 const el = (tag, attrs = {}, ...children) => { const node = Object.assign(document.createElement(tag), attrs); node.append(...children); return node; };
@@ -21,7 +21,7 @@ export async function run({project, storyboard, renderMode, embed = false, capti
   // Where graphics are drawn, a few times a second (written by the combiner's first pass); captions keep clear of them.
   const occupancy = readOccupancy(await get('out/occupancy.json'));
   const timeline = buildFootageTimeline(storyboard, words, faces), {width, height} = timeline.format, track = timeline.track;
-  const themeName = storyboard.theme ?? DEFAULT_THEME, theme = await loadTheme(themeName), layouts = timeline.layouts;
+  const themeName = storyboard.theme ?? DEFAULT_THEME, layouts = timeline.layouts;
   // Numbers a piece may show about this very edit (props.project): counts from the storyboard and, if the clip was cleaned with `npm run cut`, its edit decision list.
   const stats = projectStats(storyboard, storyboard.overlays?.some(o => o.props?.use === 'project') ? await get('edit/edl.json') : null);
   await loadThemeFonts(themeName);
@@ -50,11 +50,33 @@ export async function run({project, storyboard, renderMode, embed = false, capti
 
   // Where the face is in the finished frame at time t, after any zoom and layout.
   const locate = t => faceInFrame(storyboard, track, t, timeline.format);
+  // Moments show the shot itself. In a render its frames are pictures the combiner has made (window.draft.shots, pipeline/shots.mjs);
+  // the preview takes them from the clip as it plays, and cuts the person out along a soft outline round the face.
+  let taken = null; const pictures = new Map();
+  const pictureOf = src => { if (!pictures.has(src)) { if (pictures.size > 6) pictures.delete(pictures.keys().next().value); const i = new Image(); i.src = src; pictures.set(src, i.decode().then(() => i)); } return pictures.get(src); };
+  const shotFor = overlay => {
+    const from = overlay.start - (overlay.offset ?? 0), faceAt = t => { const f = track ? locate(t) : null; return f ? {x: f.x, y: f.y, w: f.w, h: f.h} : undefined; };
+    if (!video) return {async frame(t) {
+      const at = taken?.[Math.round((from + t) * timeline.format.fps)]; if (!at) return null;
+      const [live, cut] = await Promise.all([pictureOf(at.live), at.cut ? pictureOf(at.cut) : null]); return {live, cut, face: faceAt(from + t)};
+    }};
+    const sheet = () => Object.assign(el('canvas'), {width: 540, height: 960}), live = sheet(), cut = sheet(); let held = null;
+    return {frame(t) {
+      const frozen = Math.abs(from + t - time) > .06; if (frozen && held !== null) return held;
+      const x = live.getContext('2d'), zoom = zoomAt(storyboard, track, time), face = faceAt(time), w = 540 * zoom.scale, h = 960 * zoom.scale;
+      if (video.readyState >= 2) x.drawImage(video, zoom.cx * (540 - w), zoom.cy * (960 - h), w, h);
+      const f = face ?? {x: .32, y: .27, w: .36, h: .26}, c = cut.getContext('2d'), cx = (f.x + f.w / 2) * 540, top = (f.y - f.h * .3) * 960, chin = (f.y + f.h) * 960, half = f.w * 540;
+      c.globalCompositeOperation = 'source-over'; c.clearRect(0, 0, 540, 960); c.filter = 'blur(10px)'; c.beginPath(); c.ellipse(cx, (top + chin) / 2, half * .72, (chin - top) * .58, 0, 0, 7); c.fill();
+      c.beginPath(); c.moveTo(cx - half * .5, chin - 20); c.quadraticCurveTo(cx - half * 1.5, chin + 60, cx - half * 1.7, 980); c.lineTo(cx + half * 1.7, 980); c.quadraticCurveTo(cx + half * 1.5, chin + 60, cx + half * .5, chin - 20); c.fill();
+      c.filter = 'none'; c.globalCompositeOperation = 'source-in'; c.drawImage(live, 0, 0); held = frozen && video.readyState >= 2 ? {live, cut, face} : null;
+      return {live, cut, face};
+    }};
+  };
   const views = [];
   const mount = async (overlay, parent) => {
     const host = el('div'), outer = overlay.cutaway ? el('div') : host, from = overlay.theme ?? themeName;      // an overlay may name its own theme: a second style as an accent
     if (overlay.cutaway) {          // full screen: covers the footage with the theme background
-      const bg = (await loadTheme(from)).frame.background;
+      const bg = (await frameOf(from, ...(from === themeName ? [storyboard.palette, style] : []))).background;
       if (overlay.cell && overlay.region) {     // one cell of a grid of cutaways: only its own box gets the theme background
         box(outer, overlay.region); Object.assign(outer.style, {background: bg, overflow: 'hidden', borderRadius: (overlay.radius ?? 14) + 'px'});
         Object.assign(host.style, {position: 'absolute', inset: '0'}); outer.append(host);
@@ -67,9 +89,13 @@ export async function run({project, storyboard, renderMode, embed = false, capti
     // "origin": the video's time at the piece's own 0, so a face-following piece asks locate(origin + t). "at" stays the
     // piece's own (a delay before it animates), never the overlay's start.
     const props = {...overlay.props, life: overlay.life + (overlay.offset ?? 0), origin: overlay.start - (overlay.offset ?? 0), locate, project: stats};
+    if (isMoment(overlay)) props.shot = shotFor(overlay);
     if (overlay.region && !overlay.cutaway) props.clear ??= true;      // a card floating over footage is see-through
-    const piece = await loadPiece(host, overlay.piece, props, from, from === themeName ? style : null);      // an accent theme keeps its own look
+    const piece = await loadPiece(host, overlay.piece, props, from, ...(from === themeName ? [style, storyboard.palette, storyboard.variant] : []));      // an accent theme keeps its own look
     for (const child of host.children) Object.assign(child.style, {display: 'block', width: '100%', height: '100%'});
+    // a piece that opens by itself is a screen of its own, whatever folder it is in: it takes the whole frame
+    if (overlay.cutaway && !overlay.region && piece.meta?.opens) box(host, {x: 0, y: 0, width, height});
+    if (overlay.cutaway && !overlay.cell && piece.meta?.opens) outer.style.background = 'transparent';      // it opens over the clip itself, and covers it once open
     return {outer, piece};
   };
   for (const overlay of timeline.overlays) {
@@ -131,9 +157,9 @@ export async function run({project, storyboard, renderMode, embed = false, capti
     const one = style?.captions && styleId !== storyboard.captions && /word/.test(styleId), mine = style?.captions && from === themeName && !plain;
     const tag = (one ? 'profile-word' : 'profile') + (size !== 1 || words ? `-${String(size).replace('.', '_')}-${words}` : '');
     const own = mine ? captionStyle({...style.captions, ...(one ? {words: 1} : {}), ...(words ? {words} : {}), ...(size !== 1 ? {size: (style.captions.size ?? 5.4) * size} : {})}, tag) : null;
-    const capStyle = own ?? (await import(`/library/${themePath(from)}/captions/styles.js`)).styles.find(s => s.id === styleId);
+    const capStyle = own ?? await findCaptionStyle(from, styleId);
     let set = {seek() {}, host: null};
-    if (capStyle) { await loadThemeFonts(from); await document.fonts.load(`20px "${capStyle.font}"`); const host = fill(el('div')); layer.append(host); set = {...mountCaptions(host, capStyle, timeline.words), host, key}; }
+    if (capStyle) { await loadThemeFonts(from); await loadCaptionFonts(capStyle); const host = fill(el('div')); layer.append(host); set = {...mountCaptions(host, capStyle, timeline.words, {busy: needsBacking(faces?.captionBand), palette: await paletteFor(from, ...(from === themeName ? [storyboard.palette, style] : []))}), host, key}; }
     captionSets.set(key, set); return set;
   };
   // captionsOff: the caller draws the captions itself (lean-make's subtitle burn-in), so the page
@@ -145,11 +171,11 @@ export async function run({project, storyboard, renderMode, embed = false, capti
   // Face-aware captions: each phrase takes the first clear spot (bottom of the safe zone, under the chin, above the head, smaller),
   // and is checked again every frame: if a graphic arrives on it or the face moves into it, it pops up in a clear spot
   // (a jump, never a slide, which could cross the face). "captionPlacement": "fixed" keeps the style's own position.
-  const autoPlace = storyboard.captionPlacement !== 'fixed', step = 1 / timeline.format.fps;
+  const zone = safeZone(storyboard), autoPlace = storyboard.captionPlacement !== 'fixed', step = 1 / timeline.format.fps;
   const cutawayOn = t => views.some(({overlay}) => overlay.cutaway && overlay.behind !== 'person' && t >= overlay.start && t < overlay.end);      // behind the person, the face is still in view
   const faceBox = t => track && !cutawayOn(t) ? faceKeep(locate(t), width, height) : null;
   const toFrame = b => { const f = frame.getBoundingClientRect(), k = width / f.width; return [(b.left - f.left) * k, (b.top - f.top) * k, (b.right - f.left) * k, (b.bottom - f.top) * k]; };
-  const textRect = node => { const r = document.createRange(); r.selectNodeContents(node); const b = r.getBoundingClientRect(); return b.width > 0 && b.height > 0 ? toFrame(b) : null; };
+  const textRect = node => { const b = contentRect(node); return b.width > 0 && b.height > 0 ? toFrame(b) : null; };
   // Stateless, so any frame drawn on its own (parallel browsers, the frame cache) matches: the phrase's spot is found by
   // replaying it frame by frame from its start — first spot, then a jump whenever that spot stops being clear.
   function spotAt(phrase, rect, t) {
@@ -158,7 +184,7 @@ export async function run({project, storyboard, renderMode, embed = false, capti
     const ctxAt = u => {
       const face = faceBox(u), next = faceBox(u + step);
       const nextFace = next && (!face || overlap(face, next) < .8 * area(next)) ? next : null;
-      return {face, W: width, H: height,
+      return {face, W: width, H: height, zone,
               covered: r => Math.max(occupancy.covered(u, r), occupancy.covered(u + step, r), nextFace ? overlap(r, nextFace) / Math.max(1, area(r)) * 2 : 0)};
     };
     const moved = p => { const cx = (rect[0] + rect[2]) / 2 + p.dx, cy = (rect[1] + rect[3]) / 2 + p.dy, hw = (rect[2] - rect[0]) * p.scale / 2, hh = (rect[3] - rect[1]) * p.scale / 2; return [cx - hw, cy - hh, cx + hw, cy + hh]; };
@@ -170,13 +196,25 @@ export async function run({project, storyboard, renderMode, embed = false, capti
     }
     return spot ?? placeCaption(rect, ctxAt(t));
   }
+  // One spot that is clear from the first frame of the phrase to its last, so the caption stands still while the head moves;
+  // null when there is none (a graphic lands halfway through), and the caption then has to jump.
+  const still = new Map();
+  function wholePhraseAt(phrase, rect) {
+    if (!still.has(phrase)) {
+      const times = [], gap = Math.max(.1, (phrase.end - phrase.start) / 60); for (let u = phrase.start; u < phrase.end; u += gap) times.push(u); times.push(Math.max(phrase.start, phrase.end - step));
+      const faces = times.map(faceBox).filter(Boolean), face = faces.length ? [0, 1, 2, 3].map(i => Math[i < 2 ? 'min' : 'max'](...faces.map(f => f[i]))) : null;
+      const spot = placeCaption(rect, {face, W: width, H: height, zone, covered: r => Math.max(...times.map(u => occupancy.covered(u, r)))});
+      still.set(phrase, spot.cost <= .01 ? spot : null);
+    }
+    return still.get(phrase);
+  }
   // `shift`: how far a captionTrack "dy" moves the whole caption layer now. Then, and with "captionPlacement": "fixed", the
-  // caption keeps its own spot, only fitted into the safe zone's width when it is wider there (a very long word).
+  // caption keeps its own spot, only fitted into the safe zone where it runs out of it.
   function placeCaptions(set, t, shift) {
     set.host.style.transform = '';
-    const phrase = set.phraseAt?.(t), rect = phrase ? textRect(set.box) : null;
+    const phrase = set.phraseAt?.(t), room = phrase ? set.room(width) : null, rect = room ? [room[0], room[1] + shift, room[2], room[3] + shift] : phrase ? textRect(set.box) : null;
     if (!rect) return;
-    const placed = autoPlace && Math.abs(shift) <= .5, spot = placed ? spotAt(phrase, rect, t) : {...fitCaption(rect, {W: width, H: height}), dy: 0};
+    const placed = autoPlace && Math.abs(shift) <= .5, spot = placed ? (room && wholePhraseAt(phrase, rect)) ?? spotAt(phrase, rect, t) : fitCaption(rect, {W: width, H: height, zone});
     const pop = spot.pop != null ? .6 + .4 * back((t - spot.pop) / .14) : 1;
     if (Math.abs(spot.dx) < .5 && Math.abs(spot.dy) < .5 && spot.scale === 1 && pop === 1) return;
     set.host.style.transformOrigin = `${(rect[0] + rect[2]) / 2}px ${(rect[1] + rect[3]) / 2 - shift}px`;      // the host's own coordinates: the layer above it is moved by `shift`
@@ -220,13 +258,15 @@ export async function run({project, storyboard, renderMode, embed = false, capti
     backdrop.style.background = back === 'blur' ? '#000' : back; blurred.style.visibility = back === 'blur' && !full ? 'visible' : 'hidden';
     windows.forEach(({w, v}, i) => {
       const p = panes[i]; w.style.visibility = p ? 'visible' : 'hidden'; if (!p) return;
-      Object.assign(w.style, {left: p.x + 'px', top: p.y + 'px', width: p.width + 'px', height: p.height + 'px', transform: `rotate(${p.rotate}deg)`, borderRadius: p.radius + 'px', opacity: p.k, boxShadow: p.shadow > .01 ? `0 ${24 * p.shadow}px ${80 * p.shadow}px rgba(0,0,0,${.45 * p.shadow})` : 'none', outline: p.border > .1 ? `${p.border}px solid #fff` : 'none'});
+      Object.assign(w.style, {left: p.x + 'px', top: p.y + 'px', width: p.width + 'px', height: p.height + 'px', transform: `rotate(${p.rotate}deg)`, clipPath: p.slant > .5 ? `polygon(${p.slant}px 0, 100% 0, calc(100% - ${p.slant}px) 100%, 0 100%)` : 'none', borderRadius: p.radius + 'px', opacity: p.k, boxShadow: p.shadow > .01 ? `0 ${24 * p.shadow}px ${80 * p.shadow}px rgba(0,0,0,${.45 * p.shadow})` : 'none', outline: p.border > .1 ? `${p.border}px solid #fff` : 'none'});
       v.style.transform = `translate(${p.tx}px, ${p.ty}px) scale(${p.s})`;
     });
   }
   seek(0);
   const clips = () => [video, blurred, windows[1]?.v].filter(Boolean);
   window.draft = {duration: timeline.duration, fps: timeline.format.fps, seek, footage: true,
+    /** Render mode: the pictures of the shot that moments draw with, by frame number: {live, cut?} addresses. */
+    shots: made => { taken = made; },
     /** Embed mode: play or pause the clip itself (its sound), while the page drives seek(). */
     play: () => { for (const v of clips()) { v.currentTime = time; v.play().catch(() => {}); } }, pause: () => { for (const v of clips()) v.pause(); },
     /** Render mode: is anything drawn under the clip at t? Then the combiner takes that layer as a separate picture. */
@@ -252,7 +292,7 @@ export async function run({project, storyboard, renderMode, embed = false, capti
       const span = spans.find(s => time >= s.start && time < s.end), cap = [...captionSets.values()].find(s => s.host && s.host.style.visibility !== 'hidden' && s.phraseAt?.(time));
       const f = track && !cutawayOn(time) && faceSeen(track, time) ? locate(time) : null;      // no face where the tracker saw none (black under an app screen)
       return {t: time, face: f ? [f.x * width, f.y * height, (f.x + f.w) * width, (f.y + f.h) * height].map(v => Math.round(v)) : null,
-        caption: cap ? measureCaption(cap.box, frame, width) : null, cutaway: cutawayOn(time), ...(track && !f && !cutawayOn(time) ? {noFace: true} : {}), hidden: !storyboard.captions || Boolean(span?.hide),
+        caption: cap ? measureCaption(cap.box, frame, width) : null, cutaway: cutawayOn(time), ...(track && !f && !cutawayOn(time) ? {noFace: true} : {}), ...(f && layouts && headCut(storyboard, track, time, timeline.format) > .02 ? {headCut: Math.round(headCut(storyboard, track, time, timeline.format) * 100) / 100} : {}), hidden: !storyboard.captions || Boolean(span?.hide),
         ...(texts ? {texts: measureTexts(views.filter(v => v.outer.style.visibility !== 'hidden').map(v => [v.overlay.piece, v.outer]), frame, width)} : {})};
     },
     /** The words the captions are built from (words.json), for the caption sync check. */
@@ -264,7 +304,7 @@ export async function run({project, storyboard, renderMode, embed = false, capti
   const fit = () => { const area = $('viewer').getBoundingClientRect(); frame.style.transform = `scale(${Math.min((area.width - 40) / width, (area.height - 40) / height)})`; };
   fit(); addEventListener('resize', fit);
   $('title').textContent = storyboard.title; $('cuts').hidden = true;
-  $('note').textContent = `Footage with ${timeline.overlays.length} graphics from the ${theme.title} theme. The color grade, effects, transitions and sound effects are added when the video is made, not in this preview.`;
+  $('note').textContent = `Footage with ${timeline.overlays.length} graphics from the ${(await loadTheme(themeName)).title} theme. The color grade, effects, transitions and sound effects are added when the video is made, not in this preview.`;
   $('next').textContent = `Make the video:  npm run make ${project}`;
   $('scrub').max = String(timeline.duration);
   $('shots').replaceChildren(...[...timeline.overlays].sort((a, b) => a.start - b.start).map(o => {

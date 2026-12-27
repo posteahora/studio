@@ -1,29 +1,24 @@
-import {C, STEP, stage, g, strips, veil, words, label, corners, frameTag, fit, up, span, snap} from '../../kit.js';
+import {C, screen, slab, setIn, rows, up, span, snap, easeIn, mix} from '../../kit.js';
 
-// Three picture strips slide in from alternate ends with staggered edges; the headline builds letter by
-// letter in a scattered order (ghost, then solid) across them. Near the end the letters drop out again and
-// the strips leave. `images` (optional) puts stills in the strips instead of studio tones.
-export const meta = {duration: 4.5, live: true};
-export const defaults = {
-  lines: ['MAKE IT', 'LOUD'], kicker: 'ONE IDEA. FULL VOLUME.', note: 'SAY THE THING YOU MEAN',
-  labels: ['VOL. 01', 'NO. 26', 'KINETIC TYPE', 'SIDE A'], foot: '9:16 / 24 FPS', tones: ['steel', 'ink', 'bone'], images: [], field: 'charcoal',
-};
+// The opening line, cut in two: two fields slide in along a diagonal from opposite sides, cover the picture and carry
+// half of the words each; they leave past each other. For the first seconds: the subject, or the viewer's problem, in two
+// to five words. Props: lines (two; more are shared out), kicker (small, above the first), life.
+export const meta = {duration: 3.5, live: true, opens: true};
+export const defaults = {lines: ['YOU CHARGE', 'TOO LITTLE'], kicker: ''};
 
 export function mount(el, props = defaults) {
-  const st = stage(el, {mode: 'tall', field: props.field}), {W, H, k} = st, lines = [].concat(props.lines).map(up);
-  const pics = g(st), sp = strips(st, pics, {n: 3, tones: props.tones, images: props.images ?? []});
-  veil(st, pics, .32);
-  const type = g(st), size = fit(lines, W * .84, 230 * (.75 + .25 * k)), block = words(type, lines, W / 2, H * .5, size, {lift: st});
-  const kick = props.kicker ? label(type, W / 2, block.top - 48 * (.7 + .3 * k), up(props.kicker), {size: 24 + 6 * k, anchor: 'middle', track: .32, color: C.signal}) : null;
-  const note = props.note ? label(type, W / 2, block.bottom + 70 * (.7 + .3 * k), up(props.note), {size: 20 + 4 * k, anchor: 'middle', track: .3, opacity: .85}) : null;
-  const cl = corners(st, st.root, props.labels), tag = props.foot ? frameTag(st.root, st, {text: props.foot}) : null;
-  const out = meta.duration - .9;
+  const {root, st, end, opened} = screen(el, props, {ground: null}), open = screenOpen(st), all = [].concat(props.lines ?? defaults.lines).map(up).filter(Boolean), half = Math.ceil(all.length / 2);
+  const low = slab(root, C.coal, 1018, 768, 'bottom'), high = slab(root, C.signal, 1019, 769, 'top');
+  const a = setIn(all.slice(0, half), 768, props.kicker ? 390 : 450, {cap: 300}), b = setIn(all.slice(half), 733, 340, {cap: 240});
+  const ga = high.append('g'), gb = low.append('g'), first = rows(ga, st, a, 120, 760 - a.h, {color: C.onSignal}), second = rows(gb, st, b, 120, 1090, {color: C.white});
+  const kick = props.kicker ? rows(ga, st, setIn([props.kicker], 700, 40, {cap: 34, font: '"Sofia Sans"', weight: 700}), 120, 300, {color: C.onSignal}) : null;
   return {seek(t) {
-    st.tick(t);
-    sp.seek(t, 0, out + .45);
-    block.seek(t, {at: .45, step: .05, out}, .22);
-    kick?.attr('opacity', t > .3 && t < out + .1 ? 1 : 0);
-    note?.attr('opacity', t > 1.3 && t < out + .2 ? .85 : 0);
-    cl(t, .5, out); tag?.attr('opacity', t > .2 ? .75 : 0);
+    open();
+    const q = opened ? 1 : snap(span(t, 0, .6)), o = end == null ? 0 : easeIn(span(t, end, .42)), x = -1300 * (1 - q) + 1300 * o, d = -250 / 1080;
+    high.attr('transform', `translate(${x.toFixed(1)} ${(x * d).toFixed(1)})`); low.attr('transform', `translate(${(-x).toFixed(1)} ${(-x * d).toFixed(1)})`);
+    first.seek(t, .28); second.seek(t, .42); kick?.seek(t, .5);
+    const drift = mix(0, 1, span(t, .6, 5)) * 26; ga.attr('transform', `translate(${drift.toFixed(1)} ${(drift * d).toFixed(1)})`); gb.attr('transform', `translate(${(-drift).toFixed(1)} ${(-drift * d).toFixed(1)})`);
   }};
 }
+/** The two fields are the way in and out here, so the screen's own slanted opening stays wide open. */
+function screenOpen(st) { const clip = st.defs.select('clipPath polygon'); return () => clip.attr('points', '-1200,-1000 2280,-1000 2280,2920 -1200,2920'); }

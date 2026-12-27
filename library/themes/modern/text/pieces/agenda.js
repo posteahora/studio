@@ -1,41 +1,26 @@
-import {C, STEP, stage, g, panel, word, label, mono, rule, corners, fit, capH, up, pad, span, snap} from '../../kit.js';
+import {C, F, screen, plate, setIn, rows, type, fit, capH, cues, up, span, snap} from '../../kit.js';
 
-// A list. The title builds at the top; then each item lands on its beat: a thin picture strip wipes in at the
-// left as its thumbnail, a frame number in mono and the item in heavy capitals building letter by letter.
-// `step` is the time between items.
-export const meta = {duration: 6, live: true};
-export const defaults = {
-  title: 'THE PLAN', kicker: 'FOUR MOVES', items: ['FIND THE HOOK', 'WRITE IT SHORT', 'CUT THE FLUFF', 'POST IT TODAY'],
-  labels: ['AGENDA', 'TODAY'], step: .8, tones: ['ember', 'teal', 'bone', 'rose', 'steel', 'olive'], field: 'charcoal',
-};
+// A list, told item by item: each one arrives on a leaning plate in the main colour as it is said, and the ones before it
+// step back to grey. Three to six items: mistakes, reasons, tips. Props: title, kicker (small, above it), items,
+// numbered (true), times (when each item is said, seconds into the piece), step (the beat without times), life.
+export const meta = {duration: 5, live: true, opens: true};
+export const defaults = {title: 'THREE MISTAKES', kicker: '', items: ['Cutting the price', 'Setting no deadline', 'Saying sorry'], numbered: true, step: .95};
 
 export function mount(el, props = defaults) {
-  const st = stage(el, {mode: 'tall', field: props.field}), {W, H, k} = st, m = 80, items = [].concat(props.items).map(up).slice(0, 7), n = items.length;
-  const tsize = fit(up(props.title), W - m * 2, 170 * (.6 + .4 * k)), tcap = capH(tsize), ty = H * .16 + tcap;
-  const title = word(st.root, up(props.title), m, ty, tsize, {anchor: 'start', seed: 3, color: st.fg});
-  const kick = props.kicker ? label(st.root, m, ty - tcap - 34 * (.6 + .4 * k), up(props.kicker), {size: 22 + 4 * k, track: .32, color: st.fg}) : null;
-  const top = ty + 70 * (.6 + .4 * k), room = H * .92 - top, rowH = Math.min(220 * (.6 + .4 * k), room / n), thumbW = rowH * .55;
-  const isize = Math.min(fit(items, W - m * 2 - thumbW - 120, 92 * (.6 + .4 * k), {track: .02}), rowH * .4), icap = capH(isize);
-  const step = props.step ?? .8, at0 = .9;
-  const rows = items.map((it, i) => {
-    const y = top + i * rowH, cy = y + rowH / 2;
-    const p = panel(st, st.root, {x: m, y: y + rowH * .1, w: thumbW, h: rowH * .8, tone: props.tones[i % props.tones.length]});
-    const num = mono(st.root, m + thumbW + 30, cy - icap / 2 - 14, pad(i + 1) + ' /', {size: 20 + 4 * k, color: st.fg, opacity: .7});
-    const w = word(st.root, it, m + thumbW + 30, cy + icap / 2 + 18 * (.6 + .4 * k), isize, {anchor: 'start', seed: i + 4, track: .02, color: st.fg});
-    const r = rule(st.root, m + thumbW + 30, y + rowH, W - m, y + rowH, {width: 1.5, color: C.mute});
-    return {p, num, w, r, at: at0 + i * step, h: rowH * .8, y: y + rowH * .1};
+  const page = screen(el, props), {root, st} = page, items = [].concat(props.items ?? defaults.items).map(i => up(i?.text ?? i)).slice(0, 8), n = items.length, o = {weight: 900, track: 0}, numbered = props.numbered !== false;
+  const top = props.kicker ? 370 : 310, head = setIn(up(props.title ?? defaults.title), 768, 260, {cap: 150, lines: String(props.title ?? '').length > 20 ? 2 : 1}), title = rows(root, st, head, 120, top);
+  const kick = props.kicker ? type(root, String(props.kicker), 120, 334, 46, {font: F.sans, weight: 700}) : null;
+  const y0 = title.bottom + 96, pitch = Math.min(186, (1452 - y0) / n), h = pitch * .87, lead = numbered ? h * .8 : h * .42;
+  const size = fit(items, 733 - lead + 20, h * .46 * 100 / capH(100, o), o), at = cues({...props, times: props.times ?? (Array.isArray(props.items) && props.items.some(i => typeof i?.at === 'number') ? props.items.map(i => i?.at) : null)}, n, .7, .95);
+  const list = items.map((item, i) => {
+    const move = root.append('g'), p = plate(move, st, '', {x: 96, y: y0 + i * pitch, h, width: 800, fill: C.signal, color: C.onSignal}); p.seek(1);
+    const num = numbered ? p.text(i + 1, h * .38, {size}).attr('opacity', .6) : null, words = p.text(item, lead, {size}); return {move, ground: p.root.select('rect'), num, words, at: at[i]};
   });
-  const cl = corners(st, st.root, [null, props.labels?.[0], null, props.labels?.[1]]), out = Math.max(at0 + n * step + .8, meta.duration - .7);
   return {seek(t) {
-    st.tick(t);
-    title.seek(t, {at: .1, out}); kick?.attr('opacity', t > .3 && t < out ? 1 : 0);
-    rows.forEach((r, i) => {
-      const a = snap(span(t, r.at, STEP * 1.2)), b = snap(span(t, out + i * .05, STEP));
-      r.p.set({h: r.h * a * (1 - b), y: r.y, opacity: a > 0 && b < 1 ? 1 : 0, zoom: 1.2 - .2 * a});
-      r.num.attr('opacity', t > r.at + .1 && t < out ? .7 : 0);
-      r.w.seek(t, {at: r.at + .1, step: .03, hold: .07, out: out + i * .05, outStep: .02});
-      r.r.range(0, snap(span(t, r.at, STEP * 3)) * (t < out ? 1 : 0));
+    page.seek(t); title.seek(t, .25); kick?.attr('opacity', t > .4 ? 1 : 0);
+    list.forEach((r, i) => {
+      const on = i === n - 1 || t < list[i + 1].at, fg = on ? C.onSignal : C.white, q = snap(span(t, r.at - .1, .5));
+      r.move.attr('transform', `translate(${(-1000 * (1 - q) + (on ? 24 * q : 0)).toFixed(1)} 0)`).attr('opacity', q > 0 ? 1 : 0); r.ground.attr('fill', on ? C.signal : C.graphite); r.words.attr('fill', fg); r.num?.attr('fill', fg);
     });
-    cl(t, .4, out);
   }};
 }

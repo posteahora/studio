@@ -17,6 +17,7 @@ import {spawn, spawnSync} from 'node:child_process';
 import {copyFileSync, existsSync, mkdirSync, readFileSync, renameSync, rmSync, statSync, writeFileSync} from 'node:fs';
 import {join} from 'node:path';
 import {themePath} from '../library/_shared/themes.js';
+import {shadesOf} from '../library/_shared/palette.js';
 import {cpus} from 'node:os';
 import {fileURLToPath} from 'node:url';
 import {DEFAULT_THEME, buildTimeline, effectPlan, transitionPlan, pickOf, buildFootageTimeline, zoomAt, windowsAt, shutterStates, voiceRuns} from './timeline.js';
@@ -25,7 +26,8 @@ import {root, problemsOf, projectFile, readStoryboard, readVoice, readProjectJso
 import {effectsPython, browserBinary} from './tools.mjs';
 import {openDraft} from './browser.mjs';
 import {checkMedia} from './inputs.mjs';
-import {cacheDir, effectStamps, fileStamp, fingerprint, footageFrameKeys, frameStore, passStamp, prune, readStyle, sha, shotFrameKeys} from './cache.mjs';
+import {cacheDir, effectStamps, fileStamp, fingerprint, footageFrameKeys, frameStore, passStamp, prune, readPalette, readStyle, sha, shotFrameKeys} from './cache.mjs';
+import {shotPlan} from './shots.mjs';
 import {requireApproval} from './approve.mjs';
 import {lockProject} from './lock.mjs';
 import {clocked, clockedSync} from './timing.mjs';
@@ -36,6 +38,8 @@ const since = t0 => `${((performance.now() - t0) / 1000).toFixed(1)} s`;
 const timed = (label, work) => { const t = performance.now(), result = work(); console.log(`${label[0].toUpperCase() + label.slice(1)}: ${since(t)}`); return result; };
 const DEFAULT_JOBS = Math.max(1, Math.min(8, Number(process.env.CONTENTSKILLS_JOBS) || 4));
 const COMPOSITORS = Math.max(1, Math.min(8, Number(process.env.CONTENTSKILLS_COMPOSITORS) || Math.max(2, cpus().length - 4)));      // compositing processes at once (each is one core of numpy plus an encoder)
+/** The video's colours, for the transitions of a theme that has colour sets (pipeline/transitions.py). */
+const paletteOf = storyboard => { const palette = readPalette(storyboard); return palette ? {palette: shadesOf(palette)} : {}; };
 const PAD = .5;      // a section preview starts this long before the section and runs this long after it, so the transitions at its edges are whole
 /** Shader transitions: a pass over the finished picture (GPU, pipeline/transitions.py). Audio in `from` is carried over. */
 function applyTransitions(plan, from, to, planFile) {
@@ -135,8 +139,39 @@ export async function combineFootage(project, storyboard, scale, {only = null, s
   const accents = [...new Set(timeline.events.map(e => e.theme).filter(Boolean))].map(themeDir), footage = projectFile(project, storyboard.footage.file);
   const plan = {themeDir: themeDir(), accentThemeDirs: accents, fps, frames, width: W, height: H, formatWidth: width, footage,
     // a style's grade ("style" in the storyboard, library/_shared/style.js) takes the place of the theme's look
-    look: readStyle(storyboard)?.grade ? {name: 'style_grade', amount: 1, props: readStyle(storyboard).grade} : storyboard.footage.look ?? null, events: timeline.events, layout, shutter, zoom: Array.from({length: frames}, (_, i) => { const z = zoomAt(storyboard, timeline.track, i / fps); return [z.scale, z.cx, z.cy]; })};
-  const draw = (wanted, total = wanted.length) => drawFrames({wanted, keys, store, noCache, jobs, quiet: Boolean(only), total, layers: frame => ['', ...(under[frame] ? ['.u'] : []), ...(person[frame] ? ['.p'] : [])], open: () => openDraft(project, {width, height, scale, transparent: true}),
+    look: readStyle(storyboard)?.grade ? {name: 'style_grade', amount: 1, props: readStyle(storyboard).grade} : storyboard.footage.look ?? null, events: timeline.events, ...paletteOf(storyboard), layout, shutter, zoom: Array.from({length: frames}, (_, i) => { const z = zoomAt(storyboard, timeline.track, i / fps); return [z.scale, z.cx, z.cy]; })};
+  // Each chunk is keyed on the code of the effects actually on it (pipeline/effect_stamps.py), not the whole effects files,
+  // so editing one effect re-makes only the chunks that effect is on. Without the per-effect fingerprints: the whole files.
+  const fx = effectStamps(project, [themeDir(), ...accents], effectsPython()), fxStamp = name => fx ? fx.effects[name] ?? fx.builtin : null;
+  const engine = fx ? sha([W, H, fps, width, footage, fileStamp(footage), plan.look, plan.palette ?? null, plan.look && fxStamp(plan.look.name), fx.base, accents])
+    : sha([W, H, fps, width, footage, fileStamp(footage), plan.look, plan.palette ?? null, passStamp(['pipeline/composite.py', 'library/_shared/effects_engine.py', 'library/_shared/lighting.py', 'library/_shared/grading.py', 'library/_shared/signature.py', 'library/_shared/signature_kit.py'], [themeDir(), ...accents]), accents]);
+  const range = section ? resolveRange(sectionsOf(storyboard, {words}), section, timeline.duration) : null;
+  const planFile = extra => { const file = join(outDir, `.composite-${process.pid}-${extra.n ?? 0}.json`); writeFileSync(file, JSON.stringify({...plan, ...extra})); return file; };
+  // Moments show the shot itself: the frames under them are made first, as pictures the page can draw (pipeline/shots.mjs).
+  const shots = shotPlan(timeline, storyboard), shotsDir = join(cacheDir(project), 'shots');
+  const shotKey = frame => sha([engine, frame, layout ? layout[frame] : plan.zoom[frame], shutter[frame], timeline.events.filter(e => e.layer === 'footage' && e.start <= frame && frame < e.end).map(e => [e, fxStamp(e.effect)])]);
+  const shotNames = ({frame, person}) => { const key = shotKey(frame); return {live: `${key}.jpg`, ...(person ? {cut: `${key}.webp`} : {})}; };
+  if (shots) for (let i = 0; i < frames; i++) { const needs = shots.needs(i); if (needs.length) keys[i] = sha([keys[i], needs.map(shotNames)]); }
+  /** Makes the pictures that drawing `wanted` needs and are not there yet. Returns what the page is told: frame -> addresses. */
+  const makeShots = async wanted => {
+    if (!shots) return null;
+    const list = new Map(); for (const i of wanted) for (const need of shots.needs(i)) if (!list.has(need.frame)) list.set(need.frame, shotNames(need));
+    const missing = [...list].filter(([, names]) => noCache || !Object.values(names).every(name => existsSync(join(shotsDir, name)))).sort(([a], [b]) => a - b);
+    if (missing.length) {
+      mkdirSync(shotsDir, {recursive: true}); const t = performance.now(), workers = Math.min(COMPOSITORS, Math.ceil(missing.length / 10)), share = Math.ceil(missing.length / workers);
+      const files = Array.from({length: workers}, (_, n) => planFile({n: `shots-${n}`, shots: missing.slice(n * share, (n + 1) * share).map(([index, names]) => ({index, ...Object.fromEntries(Object.entries(names).map(([kind, name]) => [kind, join(shotsDir, name)]))}))}));
+      try {
+        const codes = await Promise.all(files.map(file => new Promise(done => spawn(effectsPython(), [join(root, 'pipeline/composite.py'), file], {stdio: 'inherit'}).on('exit', done).on('error', () => done(1)))));
+        if (codes.some(code => code !== 0)) throw Error('Taking the pictures of the shot for its moments failed.');
+      } finally { for (const file of files) rmSync(file, {force: true}); }
+      if (!only) console.log(`Moments: took ${missing.length} frames of the shot in ${since(t)}`);
+    }
+    return Object.fromEntries([...list].map(([frame, names]) => [frame, Object.fromEntries(Object.entries(names).map(([kind, name]) => [kind, `/projects/${project}/.cache/shots/${name}`]))]));
+  };
+  const draw = async (wanted, total = wanted.length) => {
+    const layersOf = frame => ['', ...(under[frame] ? ['.u'] : []), ...(person[frame] ? ['.p'] : [])];
+    const pictures = await makeShots(noCache ? wanted : wanted.filter(frame => !layersOf(frame).every(layer => store.has(keys[frame], layer))));
+    return drawFrames({wanted, keys, store, noCache, jobs, quiet: Boolean(only), total, layers: layersOf, open: async () => { const draft = await openDraft(project, {width, height, scale, transparent: true}); if (pictures) await draft.evaluate(`window.draft.shots(${JSON.stringify(pictures)})`); return draft; },
     shoot: async (draft, frame) => {
       await draft.evaluate(`window.draft.seek(${frame / fps})`);
       if (!under[frame] && !person[frame]) return {'': await draft.screenshot()};
@@ -149,8 +184,8 @@ export async function combineFootage(project, storyboard, scale, {only = null, s
       await draft.evaluate(`window.draft.layer('both')`);
       return pictures;
     }});
+  };
   const layersFor = wanted => { const need = new Set(wanted); return {layers: keys.map((key, frame) => need.has(frame) ? store.path(key) : null), under: keys.map((key, frame) => need.has(frame) && under[frame] ? store.path(key, '.u') : null), person: keys.map((key, frame) => need.has(frame) && person[frame] ? store.path(key, '.p') : null)}; };
-  const planFile = extra => { const file = join(outDir, `.composite-${process.pid}-${extra.n ?? 0}.json`); writeFileSync(file, JSON.stringify({...plan, ...extra})); return file; };
 
   if (only) {            // stills for review (pipeline/frames.mjs): the composited picture of single frames, before transitions
     const counts = await clocked(`drawing the graphics of ${only.length} frame(s)`, () => draw(only)), stills = join(outDir, 'frames'), file = planFile({...layersFor(only), only}); mkdirSync(stills, {recursive: true});
@@ -161,22 +196,16 @@ export async function combineFootage(project, storyboard, scale, {only = null, s
   // The chunks: what each is made from, frame by frame. A frame's picture depends on its number (the clip's own frame, and the
   // grain of effects), its graphics, where the clip's windows are, and the look and effects on it at that moment.
   const SIZE = Math.max(1, Math.round(fps / 2)), chunkStore = frameStore(project, W, H, 'mp4', 'chunks');
-  // Each chunk is keyed on the code of the effects actually on it (pipeline/effect_stamps.py), not the whole effects files,
-  // so editing one effect re-makes only the chunks that effect is on. Without the per-effect fingerprints: the whole files.
-  const fx = effectStamps(project, [themeDir(), ...accents], effectsPython()), fxStamp = name => fx ? fx.effects[name] ?? fx.builtin : null;
-  const engine = fx ? sha([W, H, fps, width, footage, fileStamp(footage), plan.look, plan.look && fxStamp(plan.look.name), fx.base, accents])
-    : sha([W, H, fps, width, footage, fileStamp(footage), plan.look, passStamp(['pipeline/composite.py', 'library/_shared/effects_engine.py', 'library/_shared/lighting.py', 'library/_shared/signature.py', 'library/_shared/signature_kit.py'], [themeDir(), ...accents]), accents]);
   const chunks = Array.from({length: Math.ceil(frames / SIZE)}, (_, n) => {
     const first = n * SIZE, end = Math.min(frames, first + SIZE), made = [];
     for (let i = first; i < end; i++) made.push([i, keys[i], under[i], layout ? layout[i] : plan.zoom[i], shutter[i], timeline.events.filter(e => e.start <= i && i < e.end).map(e => [e, fxStamp(e.effect)])]);
     const key = sha([engine, made]);
     return {n, first, end, key, file: chunkStore.path(key)};
   });
-  const range = section ? resolveRange(sectionsOf(storyboard, {words}), section, timeline.duration) : null;
   // A section preview is made of whole chunks: the section with PAD either side, widened to the chunks it touches.
   const mine = range ? chunks.filter(c => c.end > (range.start - PAD) * fps + 1e-6 && c.first < (range.end + PAD) * fps - 1e-6) : chunks, from = mine[0].first, to = mine.at(-1).end, count = to - from;
   const passes = join(cacheDir(project), 'passes', `${W}x${H}`), stampOf = name => { try { return JSON.parse(readFileSync(join(passes, name + '.json'), 'utf8')); } catch { return {}; } };
-  const cuts = {fps, cuts: timeline.cuts.map(c => c.theme ? {...c, themeDir: themeDir(c.theme)} : c), themeDir: themeDir()}, cutThemes = [themeDir(), ...new Set(timeline.cuts.map(c => c.theme).filter(Boolean).map(themeDir))];
+  const cuts = {fps, cuts: timeline.cuts.map(c => c.theme ? {...c, themeDir: themeDir(c.theme)} : c), themeDir: themeDir(), ...paletteOf(storyboard)}, cutThemes = [themeDir(), ...new Set(timeline.cuts.map(c => c.theme).filter(Boolean).map(themeDir))];
   const joinedStamp = sha([chunks.map(c => c.key), fileStamp(footage)]);
   const transitionStamp = sha([joinedStamp, cuts, passStamp(['pipeline/transitions.py', 'library/_shared/shader_transitions.py'], cutThemes)]);
   const voiceLufs = timeline.voiceLufs ?? houseLufs();   // house mix: the voice at the user's level (settings audio.voiceLufs), always the loudest thing (pipeline/sounds.py)
@@ -323,7 +352,7 @@ export async function combineFootage(project, storyboard, scale, {only = null, s
   writeFileSync(join(passes, 'final.json'), JSON.stringify({stamp: soundStamp, size: stat.size, mtimeMs: Math.round(stat.mtimeMs), made: new Date().toISOString()}) + '\n');
   // what out/cut.mp4 is made of, chunk by chunk: a patch (npm run patch) replaces one section of it and keeps the rest exactly
   writeManifest(project, {fps, frames, size: [W, H], chunks: chunks.map(c => c.key), cuts: cuts.cuts, sounds: timeline.sounds, voiceGains: timeline.voiceGains ?? [], storyboard, made: new Date().toISOString()});
-  prune(project, new Set([...keys.flatMap((key, i) => [store.path(key), under[i] && store.path(key, '.u'), person[i] && store.path(key, '.p')]), ...chunks.map(c => c.file)].filter(Boolean)));
+  prune(project, new Set([...keys.flatMap((key, i) => [store.path(key), under[i] && store.path(key, '.u'), person[i] && store.path(key, '.p')]), ...chunks.map(c => c.file), ...(shots ? keys.flatMap((_, i) => shots.needs(i).flatMap(need => Object.values(shotNames(need)).map(name => join(shotsDir, name)))) : [])].filter(Boolean)));
   console.log(`Wrote projects/${project}/out/cut.mp4 · ${timeline.overlays.length} graphics · ${timeline.events.length} effect(s) · ${timeline.cuts.length} transition(s)${mixed} · original ${mixed ? 'voice' : 'audio'} · ${since(t0)}`);
   return {output, shots: 1, total: 1, unreviewed: [], ...counts, chunks: {made: madeChunks, total: chunks.length}};
 }
@@ -362,13 +391,13 @@ export async function combine(project, {all = false, partial = false, scale = .5
     const plan = effectPlan(timeline, scale), events = plan.events.filter(e => e.end > from && e.start < to);
     if (events.length) {
       const planFile = join(outDir, `.effects-${tag}.json`), treated = join(outDir, `.treated-${tag}.mp4`); scratch.push(planFile, treated);
-      writeFileSync(planFile, JSON.stringify({...plan, events, first: from, themeDir: join(root, 'library', themePath(storyboard.theme ?? DEFAULT_THEME))}));
+      writeFileSync(planFile, JSON.stringify({...plan, events, first: from, ...paletteOf(storyboard), themeDir: join(root, 'library', themePath(storyboard.theme ?? DEFAULT_THEME))}));
       run(effectsPython(), [join(root, 'pipeline/effects.py'), picture, treated, planFile], 'The effects pass');
       picture = treated;
     }
 
     // Transitions: a third pass, across the cuts, over the whole frame.
-    const cuts = transitionPlan(timeline), inside = cuts.cuts.map(c => ({...c, frame: c.frame - from, ...(c.theme ? {themeDir: join(root, 'library', themePath(c.theme))} : {})})).filter(c => c.frame > 0 && c.frame < frames);   // a borrowed transition draws in its own theme's colours
+    const cuts = {...transitionPlan(timeline), ...paletteOf(storyboard)}, inside = cuts.cuts.map(c => ({...c, frame: c.frame - from, ...(c.theme ? {themeDir: join(root, 'library', themePath(c.theme))} : {})})).filter(c => c.frame > 0 && c.frame < frames);   // a borrowed transition draws in its own theme's colours
     if (inside.length) {
       const blended = join(outDir, `.blended-${tag}.mp4`); scratch.push(blended);
       applyTransitions({...cuts, cuts: inside, themeDir: join(root, 'library', themePath(storyboard.theme ?? DEFAULT_THEME))}, picture, blended, join(outDir, `.transitions-${tag}.json`));

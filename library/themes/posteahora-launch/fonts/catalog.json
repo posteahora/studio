@@ -1,19 +1,164 @@
 {
   "id": "fonts",
   "title": "Fonts",
-  "summary": "Akt, a clean 2025 grotesque, for everything; Redaction Bold, an upright serif, for the one accent word; Intel One Mono for tiny subtitles. Six more faces added to Google Fonts in 2025-2026 for the caption styles and headlines: Firjar, Xmind, Miranda Sans, Finlandica Headline, Libre Caslon Condensed and SUSE Mono. All bundled locally with open licences.",
-  "usage": "Kit names: F.sans = Akt (UI text 500-700, the top caption line, giant numbers at 800), F.serif = Redaction (accent words, weight 700, upright), F.mono = \"Intel One Mono\" (tiny subtitles, URLs, counters in chips), F.tight = Akt (tracked small capitals labels).",
+  "summary": "Outfit for headings with Manrope for small words, the faces of PosteAhora's site, and eight other heading faces, each with a text face to go with it. All bundled locally with open licences.",
+  "usage": "Outfit 800 for headings and captions, Manrope for small words. The other heading faces are choices for the same blocks: use one pair for a whole video, never two heading faces together (\"style\": {\"fonts\": {\"display\": \"Sora\", \"text\": \"Manrope\"}}). Each names its text face in its note. For Cyrillic words choose a face whose note says it has it. The theme's first scenes still draw with the faces under \"Earlier look\".",
   "groups": [
-    "Sans",
-    "Serif",
-    "Mono"
+    "Brand",
+    "Close to the brand",
+    "With character",
+    "Soft, with Cyrillic",
+    "Earlier look"
   ],
   "items": [
+    {
+      "id": "outfit",
+      "family": "Outfit",
+      "file": "files/Outfit-Variable.ttf",
+      "group": "Brand",
+      "weights": [
+        100,
+        900
+      ],
+      "note": "The main heading face of the theme, at 800; at 900 with tight letters it is louder. The face of PosteAhora's site and of the Studio. Small text: Manrope. For a calmer, more expensive look set the one word that matters in Instrument Serif Italic. No Cyrillic.",
+      "license": "OFL-1.1"
+    },
+    {
+      "id": "manrope",
+      "family": "Manrope",
+      "file": "files/Manrope-Variable.ttf",
+      "group": "Brand",
+      "weights": [
+        200,
+        800
+      ],
+      "note": "The face for small words, at 600 to 800. Has Cyrillic.",
+      "license": "OFL-1.1"
+    },
+    {
+      "id": "instrument-serif-italic",
+      "family": "Instrument Serif Italic",
+      "file": "files/InstrumentSerif-Italic.ttf",
+      "group": "Brand",
+      "weights": [
+        400
+      ],
+      "note": "Only for the one word that matters inside a heading in Outfit, a little larger than the words round it.",
+      "license": "OFL-1.1"
+    },
+    {
+      "id": "urbanist",
+      "family": "Urbanist",
+      "file": "files/Urbanist-Variable.ttf",
+      "group": "Close to the brand",
+      "weights": [
+        100,
+        900
+      ],
+      "note": "Geometric, a little sharper than Outfit, at 900. Sets its own small text at 700.",
+      "license": "OFL-1.1"
+    },
+    {
+      "id": "sora",
+      "family": "Sora",
+      "file": "files/Sora-Variable.ttf",
+      "group": "Close to the brand",
+      "weights": [
+        100,
+        800
+      ],
+      "note": "Wide and technical, holds figures well, at 800. Small text: Manrope.",
+      "license": "OFL-1.1"
+    },
+    {
+      "id": "lexend",
+      "family": "Lexend",
+      "file": "files/Lexend-Variable.ttf",
+      "group": "Close to the brand",
+      "weights": [
+        100,
+        900
+      ],
+      "note": "The easiest to read on the move: plain open letters, at 800. Sets its own small text at 500.",
+      "license": "OFL-1.1"
+    },
+    {
+      "id": "bricolage-grotesque",
+      "family": "Bricolage Grotesque",
+      "file": "files/BricolageGrotesque-Variable.ttf",
+      "group": "With character",
+      "weights": [
+        200,
+        800
+      ],
+      "note": "Lively, with unusual cuts in the letters, at 800. Small text: Manrope.",
+      "license": "OFL-1.1"
+    },
+    {
+      "id": "gabarito",
+      "family": "Gabarito",
+      "file": "files/Gabarito-Variable.ttf",
+      "group": "With character",
+      "weights": [
+        400,
+        900
+      ],
+      "note": "Dense and friendly, large even with a short word, at 900. Small text: Manrope.",
+      "license": "OFL-1.1"
+    },
+    {
+      "id": "rubik",
+      "family": "Rubik",
+      "file": "files/Rubik-Variable.ttf",
+      "group": "Soft, with Cyrillic",
+      "weights": [
+        300,
+        900
+      ],
+      "note": "Rounded corners, like the tile of the sign, at 800. Sets its own small text at 600. Has Cyrillic.",
+      "license": "OFL-1.1"
+    },
+    {
+      "id": "unbounded",
+      "family": "Unbounded",
+      "file": "files/Unbounded-Variable.ttf",
+      "group": "Soft, with Cyrillic",
+      "weights": [
+        200,
+        900
+      ],
+      "note": "Round and wide, the most festive one: a launch, a new feature. At 800. Small text: Onest. Has Cyrillic.",
+      "license": "OFL-1.1"
+    },
+    {
+      "id": "onest",
+      "family": "Onest",
+      "file": "files/Onest-Variable.ttf",
+      "group": "Soft, with Cyrillic",
+      "weights": [
+        100,
+        900
+      ],
+      "note": "The small text for Unbounded, at 650. Has Cyrillic.",
+      "license": "OFL-1.1"
+    },
+    {
+      "id": "nunito",
+      "family": "Nunito",
+      "file": "files/Nunito-Variable.ttf",
+      "group": "Soft, with Cyrillic",
+      "weights": [
+        200,
+        1000
+      ],
+      "note": "Round ends of the letters, the softest one, at 900. Sets its own small text at 800. Has Cyrillic.",
+      "license": "OFL-1.1"
+    },
     {
       "id": "akt",
       "family": "Akt",
       "file": "files/Akt-Variable.ttf",
-      "group": "Sans",
+      "group": "Earlier look",
       "weights": [
         100,
         900
@@ -25,7 +170,7 @@
       "id": "redaction",
       "family": "Redaction",
       "file": "files/Redaction-Bold.ttf",
-      "group": "Serif",
+      "group": "Earlier look",
       "weights": [
         700
       ],
@@ -36,7 +181,7 @@
       "id": "intel-one-mono",
       "family": "Intel One Mono",
       "file": "files/IntelOneMono-Variable.ttf",
-      "group": "Mono",
+      "group": "Earlier look",
       "weights": [
         300,
         700
@@ -48,7 +193,7 @@
       "id": "firjar",
       "family": "Firjar",
       "file": "files/Firjar-Variable.ttf",
-      "group": "Sans",
+      "group": "Earlier look",
       "weights": [
         100,
         800
@@ -60,7 +205,7 @@
       "id": "xmind",
       "family": "Xmind",
       "file": "files/Xmind-Variable.ttf",
-      "group": "Sans",
+      "group": "Earlier look",
       "weights": [
         100,
         900
@@ -72,7 +217,7 @@
       "id": "miranda-sans",
       "family": "Miranda Sans",
       "file": "files/MirandaSans-Variable.ttf",
-      "group": "Sans",
+      "group": "Earlier look",
       "weights": [
         400,
         700
@@ -84,7 +229,7 @@
       "id": "finlandica-headline",
       "family": "Finlandica Headline",
       "file": "files/FinlandicaHeadline-Variable.ttf",
-      "group": "Sans",
+      "group": "Earlier look",
       "weights": [
         100,
         900
@@ -96,7 +241,7 @@
       "id": "libre-caslon-condensed",
       "family": "Libre Caslon Condensed",
       "file": "files/LibreCaslonCondensed-Variable.ttf",
-      "group": "Serif",
+      "group": "Earlier look",
       "weights": [
         400,
         700
@@ -108,7 +253,7 @@
       "id": "suse-mono",
       "family": "SUSE Mono",
       "file": "files/SUSEMono-Variable.ttf",
-      "group": "Mono",
+      "group": "Earlier look",
       "weights": [
         100,
         800

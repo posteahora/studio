@@ -1,3 +1,4 @@
+import {F} from '../../kit.js';
 import {card, heavy, figure, SERIES, HOT, C, STEP, panel, label, rule, up, span, snap, fit, wrap} from './_card.js';
 
 // Comparison columns as tall vertical picture strips with staggered tops, sliding in from alternate
@@ -18,7 +19,7 @@ export function mount(el, props = defaults) {
     const shade = g.append('rect').attr('x', x).attr('y', top).attr('width', cw).attr('fill', C.bg).attr('opacity', .86);
     const ln = rule(g, x, lvl, x + cw, lvl, {width: 3});
     const val = heavy(g, x + 16, lvl - 20, '', vs);
-    const lines = wrap(up(d.label), 18, cw - 32, {font: '"Valley Sans"', weight: 600, track: .22}).slice(0, 2), fh = 76 + (lines.length - 1) * 26;
+    const lines = wrap(up(d.label), 18, cw - 32, {font: F.sans, weight: 600, track: .22}).slice(0, 2), fh = 76 + (lines.length - 1) * 26;
     g.append('rect').attr('x', x).attr('y', y1 - fh).attr('width', cw).attr('height', fh).attr('fill', C.ink).attr('opacity', .55);
     const lab = label(g, x + 16, y1 - 28 - (lines.length - 1) * 26, lines.join('\n'), {size: 18, track: .22});
     return {d, x, top, h, lvl, p, g, shade, ln, val, lab, at: T - .1 + i * STEP * .5, dir: i % 2 ? -1 : 1};

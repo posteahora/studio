@@ -33,7 +33,7 @@ describe('library: built-in', () => {
     const result = await api.library.listThemes();
     if (!result.ok) throw new Error(result.error.message);
     const themes = result.data.themes;
-    expect(themes.filter((theme) => theme.kind === 'theme')).toHaveLength(22);
+    expect(themes.filter((theme) => theme.kind === 'theme')).toHaveLength(23);
     expect(themes.map((theme) => theme.slug)).toEqual(expect.arrayContaining(['glass', 'blank', 'ui/claude', 'shared']));
     expect(themes.every((theme) => theme.source === 'builtin')).toBe(true);
   });
@@ -64,20 +64,42 @@ describe('library: built-in', () => {
     }
   });
 
-  it('shows a theme as the dashboard does: with the shared overlays, the shared effects and the voices', async () => {
+  it('shows a theme as the dashboard does: with the shared overlays, the scenes with the user’s video and the voices', async () => {
     h.as(userA);
-    const modern = await api.library.getTheme({ params: { slug: 'modern' } });
-    if (!modern.ok) throw new Error(modern.error.message);
-    const ids = modern.data.categories.map((category) => category.id);
+    const comic = await api.library.getTheme({ params: { slug: 'comic' } });
+    if (!comic.ok) throw new Error(comic.error.message);
+    const ids = comic.data.categories.map((category) => category.id);
     expect(ids.indexOf('moments')).toBe(ids.indexOf('effects') - 1);
     expect(ids).toContain('voiceover');
-    // 17 of its own overlays plus the 72 every theme wears.
-    expect(modern.data.categories.find((category) => category.id === 'overlays')!.count).toBeGreaterThan(17);
-    const overlays = await api.library.listItems({ params: { slug: 'modern', category: 'overlays' }, query: {} });
+    const overlays = await api.library.listItems({ params: { slug: 'comic', category: 'overlays' }, query: {} });
     expect(overlays.ok && overlays.data.items.some((item) => item.extra?.shared === true)).toBe(true);
     expect(overlays.ok && overlays.data.items[0]?.extra?.shared).toBeUndefined();
-    const moments = await api.library.listItems({ params: { slug: 'modern', category: 'moments' }, query: { search: 'neon_poster' } });
-    expect(moments.ok && moments.data.items[0]?.previewUrl).toContain('_shared/signature/clips/neon_poster.mp4');
+    const moments = await api.library.listItems({ params: { slug: 'modern', category: 'moments' }, query: { search: 'swiped away' } });
+    expect(moments.ok && moments.data.items.map((item) => item.ref)).toEqual(['moments/feed']);
+    // A theme with such scenes of its own lists them first, in one category, and shows none that is empty.
+    const own = await api.library.getTheme({ params: { slug: 'posteahora-launch' } });
+    const names = own.ok ? own.data.categories.map((category) => category.id) : [];
+    expect(names.filter((id) => id === 'moments')).toHaveLength(1);
+    expect(names).not.toContain('scenes');
+    const scenes = await api.library.listItems({ params: { slug: 'posteahora-launch', category: 'moments' }, query: {} });
+    const refs = scenes.ok ? scenes.data.items.map((item) => item.ref) : [];
+    expect(refs[0]).toBe('moments/chat-phone');
+    expect(refs).toContain('moments/feed');
+    // The older scripted effects of the same idea are off the menu.
+    const old = await api.library.listItems({ params: { slug: 'shared', category: 'signature' }, query: {} });
+    expect(old.ok && old.data.items).toEqual([]);
+  });
+
+  it('offers no shared overlays beside a set that stands alone, in the theme and in one built on it', async () => {
+    h.as(userA);
+    const made = await api.library.createTheme({ body: { slug: 'my-cut', title: 'My cut', summary: null, extends: 'modern', manifest: {} } });
+    if (!made.ok) throw new Error(made.error.message);
+    for (const slug of ['modern', 'my-cut']) {
+      const overlays = await api.library.listItems({ params: { slug, category: 'overlays' }, query: {} });
+      if (!overlays.ok) throw new Error(overlays.error.message);
+      expect(overlays.data.items.some((item) => item.ref === 'overlays/price-tag')).toBe(true);
+      expect(overlays.data.items.filter((item) => item.extra?.shared === true)).toEqual([]);
+    }
   });
 
   it('lists and searches the items of a category, with hosted preview links', async () => {
@@ -85,7 +107,7 @@ describe('library: built-in', () => {
     const effects = await api.library.listItems({ params: { slug: 'modern', category: 'effects' }, query: {} });
     if (!effects.ok) throw new Error(effects.error.message);
     expect(effects.data.items).toHaveLength(effects.data.category.count);
-    expect(effects.data.items[0]?.previewUrl).toBe('https://assets.test/library/themes/modern/effects/clips/editorial_grade.mp4');
+    expect(effects.data.items[0]?.previewUrl).toBe('https://assets.test/library/themes/modern/effects/clips/grade_clean.mp4');
 
     const sounds = await api.library.listItems({ params: { slug: 'shared', category: 'sfx' }, query: { search: 'whoosh' } });
     if (!sounds.ok) throw new Error(sounds.error.message);

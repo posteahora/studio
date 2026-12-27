@@ -27,7 +27,7 @@ while True:
         if not event['start'] <= frame < event['end']: continue
         progress = (frame - event['start']) / max(1, event['end'] - event['start'] - 1)
         amount = max(0.0, min(1.0, event['amount'] * strength[event['where']](progress)))
-        props = {**event.get('props', {}), 'seconds': (event['end'] - event['start']) / plan['fps'], 'fps': plan['fps']}      # options, for effects that take them
+        props = {**event.get('props', {}), **({'palette': plan['palette']} if plan.get('palette') else {}), 'seconds': (event['end'] - event['start']) / plan['fps'], 'fps': plan['fps']}      # options, for effects that take them
         if event.get('full'): image = effect(event['effect'], image, progress, amount, frame, 1, props=props)
         else: image[y:y + h, x:x + w] = effect(event['effect'], image[y:y + h, x:x + w].copy(), progress, amount, frame, 1, props=props)
     encoder.stdin.write(image.tobytes()); frame += 1

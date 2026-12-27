@@ -1,4 +1,4 @@
-import {C, STEP, stage, measure, capH, up, span, snap} from '../../kit.js';
+import {C, F, STEP, stage, measure, capH, up, span, snap} from '../../kit.js';
 
 // A charcoal band across the frame with heavy capitals running through it, solid and ghosted words alternating,
 // and a small sub label in a white tab at its left end. The band wipes in from the left and out to the right.
@@ -12,10 +12,10 @@ export function mount(el, props = defaults) {
   const root = st.root.attr('transform', `rotate(${props.tilt ?? 0} ${W / 2} ${y})`);
   const band = root.append('rect').attr('y', y - h / 2).attr('height', h).attr('fill', C.coal);
   const run = root.append('g').attr('clip-path', `url(#${cid})`).append('g');
-  for (let i = 0; i < reps; i++) run.append('text').attr('x', i * unit).attr('y', y + cap / 2).attr('fill', C.white).attr('fill-opacity', i % 2 ? .3 : 1).style('font', `800 ${size}px Pliant`).style('letter-spacing', '.04em').text(text);
-  const tabW = props.sub ? measure(up(props.sub), h * .2, {font: '"Valley Sans"', weight: 700, track: .3}) + 44 : 0;
+  for (let i = 0; i < reps; i++) run.append('text').attr('x', i * unit).attr('y', y + cap / 2).attr('fill', C.white).attr('fill-opacity', i % 2 ? .3 : 1).style('font', `800 ${size}px ${F.head}`).style('letter-spacing', '.04em').text(text);
+  const tabW = props.sub ? measure(up(props.sub), h * .2, {font: F.sans, weight: 700, track: .3}) + 44 : 0;
   const tab = props.sub ? root.append('rect').attr('x', 0).attr('y', y - h / 2 - h * .36).attr('width', tabW + 24).attr('height', h * .36).attr('fill', C.white) : null;
-  const sub = props.sub ? root.append('text').attr('x', 34).attr('y', y - h / 2 - h * .11).attr('fill', C.ink).style('font', `700 ${h * .2}px "Valley Sans"`).style('letter-spacing', '.3em').text(up(props.sub)) : null;
+  const sub = props.sub ? root.append('text').attr('x', 34).attr('y', y - h / 2 - h * .11).attr('fill', C.ink).style('font', `700 ${h * .2}px ${F.sans}`).style('letter-spacing', '.3em').text(up(props.sub)) : null;
   const life = props.life ?? meta.duration, out = Math.max(.8, life - .35);
   return {seek(t) {
     const a = snap(span(t, 0, STEP * 1.5)), b = snap(span(t, out, STEP * 1.5));

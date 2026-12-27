@@ -140,6 +140,9 @@ describe('the preview origin', () => {
     expect(started.statusCode).toBe(302);
     expect(started.headers.location).toBe('/pipeline/draft/?project=video');
     expect((await get(`/start?token=${token}&view=storyboard`)).headers.location).toBe('/embed/storyboard-player.html?project=video');
+    expect((await get(`/start?token=${token}&view=colours`)).headers.location).toBe('/embed/palette.html?project=video');
+    // Only the pages it knows: a view is never a place to be sent to.
+    expect((await get(`/start?token=${token}&view=constructor`)).headers.location).toBe('/pipeline/draft/?project=video');
     const setCookie = String(started.headers['set-cookie']);
     expect(setCookie).toContain('HttpOnly');
     expect(setCookie).toContain('SameSite=Lax');

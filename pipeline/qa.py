@@ -18,9 +18,12 @@ ROOT = str(Path(__file__).resolve().parents[1])
 WARN, FAIL = 'WARN', 'FAIL'
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from settings import settings, safe_zone
-# The app safe zone (library/_shared/safe-zone.json, the same numbers library/_shared/placement.js uses), 1080x1920.
-_Z = safe_zone()
-SAFE = dict(left=_Z['left'], top=_Z['top'], right=_Z['right'], right_low=_Z['rightLow'], split=_Z['split'], bottom=_Z['bottom'], caption_bottom=_Z['captionBottom'])
+def zone_of(storyboard=None):
+    """The app safe zone this video is held to (settings.safe_zone: the apps its storyboard is for), 1080x1920."""
+    z = safe_zone(storyboard)
+    return dict(left=z['left'], top=z['top'], right=z['right'], right_low=z['rightLow'], split=z['split'], bottom=z['bottom'], caption_bottom=z['captionBottom'])
+
+SAFE = zone_of()      # main() sets it for the video being checked
 VOICE_LUFS = float(settings().get('audio', {}).get('voiceLufs', -14))   # the house voice level (settings audio.voiceLufs)
 
 
@@ -157,19 +160,22 @@ def no_voice(folder):
     except (OSError, ValueError): return False
 
 
+def storyboard_of(folder):
+    try: return json.load(open(os.path.join(os.path.dirname(folder), 'storyboard.json')))
+    except (OSError, ValueError): return None
+
+
 def captions_on_graphics(folder):
     """True when the storyboard says its captions sit on a graphic on purpose ("captionsOnGraphics": true), as in the
     watchlist template, whose captions run inside the media window. captions-collide is then not checked; the other
     caption checks (face, safe zone, sync, size, contrast) still are."""
-    path = os.path.join(os.path.dirname(folder), 'storyboard.json')
-    try: return bool(json.load(open(path)).get('captionsOnGraphics'))
-    except (OSError, ValueError): return False
+    return bool((storyboard_of(folder) or {}).get('captionsOnGraphics'))
 
 
 def check_layout(layout, issues, info):
     W, H = layout['W'], layout['H']; sx, sy = W / 1080, H / 1920; occ = Occupancy(layout['occupancy']) if layout.get('occupancy') else None
     z = {k: v * (sx if k in ('left', 'right', 'right_low') else sy) for k, v in SAFE.items()}; tol = 6 * sx
-    on_face, off_safe, clash, cover, lost, worst, high, on_text = [], [], [], [], 0, (0, None), [], []
+    on_face, off_safe, clash, cover, lost, worst, high, on_text, beheaded = [], [], [], [], 0, (0, None), [], [], []
     frames = layout['frames']
     for fr in frames:
         t, cap, face = fr['t'], (fr.get('caption') or {}).get('rect'), fr.get('face')
@@ -178,6 +184,7 @@ def check_layout(layout, issues, info):
         fb = face_box(face) if face else None
         if fb and occ and occ.covered(t, fb) > .25: cover.append(t)
         if fb and fb[1] < z['top'] - tol: high.append(t)
+        if fr.get('headCut'): beheaded.append(t)            # the clip's window cuts off part of the head
         # a headline-size word drawn by a graphic across the face (user: big words never on the face)
         if fb and any(len(x) > 3 and x[3] and x[2] >= 60 * sy and overlap(x[3], fb) > .2 * max(1, area(x[3])) for x in fr.get('texts', [])): on_text.append(t)        # the face (with forehead) under the app's top bar / search field
         if not cap: continue
@@ -199,7 +206,9 @@ def check_layout(layout, issues, info):
     if clash: issues.append(dict(check='captions-collide', level=FAIL, msg='captions run into a graphic at ' + fmt(ranges(clash)), at=clash[0],
                                  fix='no clear spot for the caption: end the graphic sooner, start it after the phrase, give it a smaller "region", or hide captions for that span (captionTrack "hide")'))
     if high: issues.append(dict(check='face-top-bar', level=FAIL, msg='the face is under the app\'s top bar (above y ' + str(SAFE['top']) + ') at ' + fmt(ranges(high)), at=high[0],
-                                fix='the user never wants the face at the very top: start the clip\'s window lower (layout "y" so the face with forehead stays below y 220, e.g. y 300+ for a small window), lower "face" (fy) in a full layout, or lower that moment\'s zoom'))
+                                fix='the user never wants the face at the very top: start the clip\'s window lower (layout "y" so the face with forehead stays below that line), lower "face" (fy) in a full layout, or lower that moment\'s zoom'))
+    if beheaded: issues.append(dict(check='head-cut', level=FAIL, msg='the clip\'s window cuts off part of the head at ' + fmt(ranges(beheaded)), at=beheaded[0],
+                                    fix='a head is never cropped: the window has to hold the whole head with the shoulders. Use the layout "window", or make the window taller or narrower (the clip gets smaller in it), and lower the zooms inside it'))
     # words drawn by graphics (cutaways too: the app's bars sit over everything) outside the app safe zone are hidden
     # under its search field, caption or buttons. Big words there fail; small print warns .
     big_out, small_out = {}, {}
@@ -210,8 +219,8 @@ def check_layout(layout, issues, info):
             right = z['right_low'] if r[3] > z['split'] else z['right']
             side = 'top bar and search field' if r[1] < z['top'] - tol else 'caption and buttons' if r[3] > z['bottom'] + tol else 'right-side buttons' if r[2] > right + tol and r[3] > z['split'] else 'edge' if r[0] < z['left'] - tol or r[2] > right + tol else None
             if not side: continue
-            # headline-size words under the top bar or the bottom caption fail; small print and words near a side edge warn
-            (big_out if h >= 60 * sy and side in ('top bar and search field', 'caption and buttons') else small_out).setdefault((label, text), []).append((fr['t'], side, r))
+            # headline-size words under the top bar, the bottom caption or the buttons fail; small print and words near a side edge warn
+            (big_out if h >= 60 * sy and side != 'edge' else small_out).setdefault((label, text), []).append((fr['t'], side, r))
     # big words seen there in two samples or more fail (one sample is usually a word sliding in); the rest warn
     fails = {k: v for k, v in big_out.items() if len(v) >= 2}
     warns = {**small_out, **{k: v for k, v in big_out.items() if len(v) < 2}}
@@ -227,7 +236,7 @@ def check_layout(layout, issues, info):
                                    fix='the user never wants big words on the face: move the word above the head or below the chin (its "y"), inside the safe zone'))
     rs = [r for r in ranges(cover) if r[1] - r[0] >= 0.5]
     if rs: issues.append(dict(check='overlay-on-face', level=WARN, msg='a graphic covers the face at ' + fmt(rs), at=rs[0][0],
-                              fix='move it above or below the face, use "behind": true, or make it a full-screen "cutaway" if covering is intended'))
+                              fix='move it above or below the face, give an object on a dark field "raise": true, use "behind": true, or make it a full-screen "cutaway" if covering is intended'))
     seen = [f for f in frames if not f.get('cutaway')]
     if layout.get('kind') == 'footage' and seen and lost > 0.3 * len(seen):
         issues.append(dict(check='face-tracking', level=WARN, msg=f'no face track for {lost / len(seen):.0%} of the frames', fix='run npm run footage again so faces.json exists; captions could not avoid the face'))
@@ -460,6 +469,7 @@ def main():
     args = cli.parse_args()
     findings_exit = 3 if args.distinct_findings_exit else 1
     folder = os.path.join(ROOT, 'projects', args.target, 'out') if not args.target.endswith('.mp4') else os.path.dirname(os.path.abspath(args.target))
+    global SAFE; SAFE = zone_of(storyboard_of(folder))
     issues = []
     if args.preview:            # before the make: placement, captions against the words, text size, contrast where the caption has its own box or outline
         lp = os.path.join(folder, 'layout-preview.json')

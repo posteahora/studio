@@ -2,6 +2,8 @@
 // and the size of the text inside graphics. Used by both draft players' window.draft.layout().
 // All sizes are frame pixels (1080x1920), whatever the preview's zoom.
 
+import {contentRect} from './captions.js';
+
 const rgba = c => { const m = /rgba?\(([^)]+)\)/.exec(c || ''); if (!m) return null; const [r, g, b, a = 1] = m[1].split(/[\s,/]+/).filter(Boolean).map(Number); return [r, g, b, a]; };
 const rgb = c => c && c.slice(0, 3).map(Math.round);
 /** WCAG relative luminance and contrast ratio (1 to 21). */
@@ -30,8 +32,7 @@ const scaleOf = (node, frame, W) => (node.getBoundingClientRect().width / Math.m
  * of them reads best (null when the words sit straight on the picture: pipeline/qa.py then measures the picture).
  */
 export function measureCaption(box, frame, W) {
-  const f = frame.getBoundingClientRect(), k = W / f.width, range = document.createRange(); range.selectNodeContents(box);
-  const b = range.getBoundingClientRect(); if (!(b.width > 0 && b.height > 0)) return null;
+  const f = frame.getBoundingClientRect(), k = W / f.width, b = contentRect(box); if (!(b.width > 0 && b.height > 0)) return null;
   const s = scaleOf(box, frame, W), runs = new Map(); let font = Infinity;
   const walk = document.createTreeWalker(box, NodeFilter.SHOW_TEXT);
   for (let n = walk.nextNode(); n; n = walk.nextNode()) {

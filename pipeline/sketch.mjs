@@ -14,6 +14,7 @@ import {buildTimeline, checkStoryboard, describe, faceInFrame, DEFAULT_FORMAT, D
 import {root, readLibrary, libraryOf, readStoryboard, readVoice} from './check.mjs';
 import {openDraft} from './browser.mjs';
 import {combineFootage} from './combine.mjs';
+import {safeZone} from '../library/_shared/placement.js';
 import {browserBinary, effectsPython} from './tools.mjs';
 
 const SCALE = .35, LETTERS = 'ABCDEFGH';
@@ -112,8 +113,9 @@ try {
   if (args.includes('--cols')) board.cols = Number(args[args.indexOf('--cols') + 1]) || board.cols;
   const all = board.rows.flatMap(r => r.panels);
   all.forEach((p, i) => { p.file = `${String(i + 1).padStart(2, '0')}-${p.name.replace(/[^\w.-]+/g, '_')}.jpg`; p.dst = join(panelsDir, p.file); });
+  const zone = safeZone(storyboard), safe = [zone.left / 1080, zone.top / 1920, zone.right / 1080, zone.bottom / 1920];
   const manifest = join(raw, 'manifest.json');
-  writeFileSync(manifest, JSON.stringify({panels: all.map(p => ({src: p.src, dst: p.dst, face: p.face, boxes: p.boxes, safe: true}))}));
+  writeFileSync(manifest, JSON.stringify({panels: all.map(p => ({src: p.src, dst: p.dst, face: p.face, boxes: p.boxes, safe}))}));
   const py = spawnSync(effectsPython(), [join(root, 'pipeline/sketch.py'), manifest], {stdio: 'inherit'});
   if (py.status !== 0) throw Error('Sketching the frames failed');
   const panelW = 250, html = join(out, 'storyboard.html');

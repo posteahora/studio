@@ -1,24 +1,25 @@
-import {C, STEP, stage, word, label, fit, capH, count, up, span, snap} from '../../kit.js';
+import {C, F, STEP, stage, plate, field, sliced, fit, capH, count, up, span, snap} from '../../kit.js';
 
-// A statistic in huge heavy type that counts up to its value, then settles solid; a tracked label under it and
-// a small note in a white tab above. Pass the value as a string ('87%', '$4.2M', '10,000'). Props: value,
-// label, note, y (the figure's centre), size.
+// A figure on a field of the main colour that meets the picture along a diagonal. The figure counts up, then is cut
+// through and its lower half shifts; what it counts stands under it on a leaning plate. Pass the value as a string
+// ('87%', '$4.2M', '10,000'). Props: value, label, note (small, above the figure), y (the figure's centre: in the upper
+// half the field hangs from the top, in the lower half it stands on the bottom), size (height of the figure).
 export const meta = {duration: 3.5, live: true};
-export const defaults = {value: '87%', label: 'OF VIEWERS STAY', note: 'ILLUSTRATIVE', y: 1540, size: 300};
+export const defaults = {value: '4×', label: 'uploads by hand', note: '', y: 483, size: 366};
 
 export function mount(el, props = defaults) {
-  const st = stage(el, {mode: 'overlay'}), {W} = st, v = String(props.value), y = props.y ?? 1540;
-  const size = fit(v, W * .8, props.size ?? 300, {weight: 900, track: -.02}), cap = capH(size, {weight: 900});
-  const num = st.root.append('text').attr('x', W / 2).attr('y', y + cap / 2).attr('text-anchor', 'middle').attr('fill', C.white).attr('filter', st.url('lift')).style('font', `900 ${size}px Pliant`).style('letter-spacing', '-0.02em');
-  const lab = props.label ? word(st.root, up(props.label), W / 2, y + cap / 2 + 70, Math.min(48, fit(up(props.label), W * .8, 48)), {seed: 2, lift: st}) : null;
-  const nt = props.note ? up(props.note) : '', nw = nt.length * 13 + 40;
-  const tab = nt ? st.root.append('rect').attr('x', W / 2 - nw / 2).attr('y', y - cap / 2 - 70).attr('width', nw).attr('height', 38).attr('fill', C.signal) : null;
-  const tn = nt ? st.root.append('text').attr('x', W / 2 + 3).attr('y', y - cap / 2 - 44).attr('text-anchor', 'middle').attr('fill', C.ink).style('font', '800 17px "Valley Sans"').style('letter-spacing', '.3em').text(nt) : null;
+  const st = stage(el, {mode: 'overlay'}), v = String(props.value ?? defaults.value), y = props.y ?? 483, x = 120, o = {weight: 900, track: 0};
+  const size = fit(v, 760, (props.size ?? 366) * 100 / capH(100, o), o), cap = capH(size, o), base = y + cap / 2, foot = base + (props.label ? 222 : 60);
+  const ground = field(st.root, st, y > 960 ? {yLeft: base - cap - 80, yRight: base - cap - 320, from: 'bottom'} : {yLeft: foot + 72, yRight: foot - 168});
+  const num = sliced(st.root, st, v, x, base, size, {shift: Math.max(12, cap * .074), at: .46});
+  // The plate takes the second colour, or the dark one in a set where the second is the main one again.
+  const same = C.second === C.signal, lab = props.label ? plate(st.root, st, String(props.label), {x: x - 6, y: base + 102, h: 120, cap: 45, max: 800, font: F.sans, weight: 700, fill: same ? C.coal : C.second, color: same ? C.white : C.onSecond}) : null;
+  const note = props.note ? st.root.append('text').attr('x', x).attr('y', base - cap - 36).attr('fill', C.onSignal).style('font', `700 34px ${F.sans}`).text(up(props.note)) : null;
   const life = props.life ?? meta.duration, out = Math.max(1.2, life - .4);
   return {seek(t) {
-    const q = snap(span(t, .05, .9)), on = t < out + .15;
-    num.text(count(v, q)).attr('opacity', on ? 1 : 0).attr('fill-opacity', q < .999 ? .4 + .5 * q : 1);
-    lab?.seek(t, {at: .5, step: .025, hold: .06, out, outStep: .02});
-    const tb = t > .3 && t < out; tab?.attr('opacity', tb ? 1 : 0); tn?.attr('opacity', tb ? 1 : 0);
+    ground.seek(snap(span(t, 0, STEP * 2)) * (1 - snap(span(t, out, STEP * 1.8))));
+    num.text(count(v, snap(span(t, .15, .8)))); num.seek(t > .15 && t < out + .06, snap(span(t, .95, STEP * 1.5)));
+    lab?.seek(snap(span(t, .5, STEP * 1.8)), snap(span(t, out - .05, STEP)));
+    note?.attr('opacity', t > .4 && t < out ? 1 : 0);
   }};
 }

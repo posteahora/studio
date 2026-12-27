@@ -107,6 +107,7 @@ def _kglyphs(s, font, size):
     import subprocess, tempfile
     size = max(6, int(size)); pad = size // 3 + 4
     Wc, Hc = int(size * (len(s) * .95 + 1)) + 2 * pad, int(size * 1.7) + 2 * pad
+    Wc += Wc % 2; Hc += Hc % 2      # FFmpeg rounds an odd width down, and the picture would not have the size read below
     import signature as _sig
     if _sig._DRAWTEXT is None: _sig._DRAWTEXT = _sig._ffmpeg_has_drawtext()
     if _sig._DRAWTEXT:

@@ -29,6 +29,7 @@
 //                      out {ready: true, duration, voice} and {t, playing} as it moves
 import {buildTimeline, buildFootageTimeline, voiceRuns, objectsOf} from '/pipeline/timeline.js';
 import {settings} from '/library/_shared/settings.js';
+import {safeZone} from '/library/_shared/placement.js';
 
 const project = new URLSearchParams(location.search).get('project') ?? '';
 const $ = id => document.getElementById(id);
@@ -44,6 +45,9 @@ const MOST = 150e6;      // bytes: a long clip is not read whole into the page o
 if (!/^[a-z0-9][a-z0-9-]{0,59}$/.test(project)) fail('No project.');
 else try {
   const storyboard = await (await fetch(`/projects/${project}/storyboard.json`, {cache: 'no-store'})).json();
+  // what the apps this video is for leave clear of their own buttons and words
+  const z = safeZone(storyboard), clear = `M${z.left} ${z.top}H${z.right}V${z.split}H${z.rightLow}V${z.bottom}H${z.left}Z`;
+  $('safe').querySelector('.out').setAttribute('d', `M0 0H1080V1920H0Z ${clear}`); $('safe').querySelector('.line').setAttribute('d', clear);
   const voice = await fetch(`/projects/${project}/voice/voice.json`, {cache: 'no-store'}).then(r => (r.ok ? r.json() : null)).catch(() => null);
   // A talking video's own sound is the clip's, played by the draft player in the frame below; everything laid under it
   // (the sound effects, the music) is played here, the same for both kinds of video.

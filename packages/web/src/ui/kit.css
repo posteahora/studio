@@ -1188,3 +1188,24 @@ body {
 .ui-burger[data-opened] span { background: transparent; }
 .ui-burger[data-opened] span::before { transform: translateY(6px) rotate(45deg); }
 .ui-burger[data-opened] span::after { transform: translateY(-6px) rotate(-45deg); }
+
+/* ---------------------------------------------------------------- checkbox */
+.ui-Checkbox-root { display: flex; align-items: center; gap: 9px; font-size: 14px; font-weight: 600; cursor: pointer; }
+.ui-Checkbox-box {
+  flex: none;
+  display: grid;
+  place-items: center;
+  width: 20px;
+  height: 20px;
+  padding: 0;
+  border: 1.5px solid var(--cs-line-strong);
+  border-radius: 6px;
+  background: var(--cs-surface);
+  color: #fff;
+  cursor: pointer;
+  transition: background 0.15s, border-color 0.15s;
+}
+.ui-Checkbox-root:hover .ui-Checkbox-box { border-color: var(--cs-accent); }
+.ui-Checkbox-box[data-checked] { background: var(--cs-accent-dark); border-color: var(--cs-accent-dark); }
+.ui-Checkbox-box:focus-visible { outline: 2px solid var(--cs-accent); outline-offset: 2px; }
+.ui-Checkbox-mark { display: grid; }

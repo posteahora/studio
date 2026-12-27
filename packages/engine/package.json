@@ -5,6 +5,7 @@
   "type": "module",
   "exports": {
     ".": "./src/index.ts",
+    "./palette": { "types": "./vendor/palette.d.ts", "default": "./vendor/palette.js" },
     "./sections": { "types": "./vendor/sections.d.ts", "default": "./vendor/sections.js" }
   },
   "scripts": {

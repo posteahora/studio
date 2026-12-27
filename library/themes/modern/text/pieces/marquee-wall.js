@@ -1,4 +1,4 @@
-import {C, STEP, stage, g, measure, capH, up, span, snap, hash} from '../../kit.js';
+import {C, F, STEP, stage, g, measure, capH, up, span, snap, hash} from '../../kit.js';
 
 // A wall of heavy capitals in rows that run in alternate directions, solid and ghost rows taking turns.
 // On each beat one row snaps solid while the others stay ghosted, so the wall pulses in time. Rows repeat
@@ -11,7 +11,7 @@ export function mount(el, props = defaults) {
   const n = Math.max(5, Math.round(H / 190)), rh = H / n, o = {track: .02}, size = rh * .8 / (capH(100, o) / 100), cap = capH(size, o);
   const lines = Array.from({length: n}, (_, i) => {
     const str = rows[i % rows.length] + '  /  ', w = measure(str, size, o) + size * .2, reps = Math.ceil(W / w) + 2;
-    const gr = st.root.append('g'), node = gr.append('text').attr('y', i * rh + (rh + cap) / 2).style('font', `800 ${size}px Pliant`).style('letter-spacing', `${o.track}em`).attr('fill', st.fg).text(str.repeat(reps));
+    const gr = st.root.append('g'), node = gr.append('text').attr('y', i * rh + (rh + cap) / 2).style('font', `800 ${size}px ${F.head}`).style('letter-spacing', `${o.track}em`).attr('fill', st.fg).text(str.repeat(reps));
     return {gr, node, w, dir: i % 2 ? 1 : -1, v: (40 + 30 * hash(i, 4)) * (props.speed ?? 1)};
   });
   return {seek(t) {

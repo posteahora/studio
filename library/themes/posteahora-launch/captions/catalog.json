@@ -1,14 +1,162 @@
 {
  "id": "captions",
  "title": "Captions",
- "summary": "Nine caption styles in the Launch Day look, rounded like its chips and flat, with one violet as the only accent: the line at the top, a blue chip under the spoken word, a white pill, a growing underline, a chat bubble, a search bar, a serif quote, one word on a card and a marker on key words.",
- "usage": "In a storyboard: {\"captions\": \"top-line\", \"captionPlacement\": \"fixed\"} (top-line, search-bar and serif-quote sit at the top; the rest low). Per shot: \"emphasis\": {\"word\": 1|2|3}: top-line draws bold, a Redaction serif and a blue highlight; marker and word-card put key words on blue; serif-quote sets them bold. \"tone\": \"dark\" on dark pictures turns ink type white (top-line, blue-chip, underline, serif-quote, marker); without it they are ink for the paper stage. Styles: library/themes/minimal/captions/styles.js.",
+ "summary": "Sixteen caption styles, four for each of the theme's looks: speech bubbles, plates cut by the bolt, parts of an editor, torn paper. They are drawn in the colours of the video and read on any picture.",
+ "usage": "In a storyboard: {\"variant\": \"talk\", \"captions\": \"replies\"}. A style belongs to one look (\"variant\"): keep to those of the look the video wears. One style for the body of the video and at most one other for a single strong line, on the \"captionTrack\". \"emphasis\" marks the word that matters; without it the longest word is taken. Styles: library/themes/posteahora-launch/captions/styles.js.",
  "groups": [
+  "Conversation",
+  "Bolt",
+  "Large interface",
+  "Cut out",
   "Word highlight",
   "Build-up",
   "One word"
  ],
  "items": [
+  {
+   "id": "replies",
+   "name": "Replies",
+   "group": "Conversation",
+   "piece": "captions/replies",
+   "variant": "talk",
+   "description": "Each half of the phrase in a bubble of its own, the second one brighter. The look's everyday captions: any topic, any picture.",
+   "backed": true
+  },
+  {
+   "id": "first-person",
+   "name": "First person",
+   "group": "Conversation",
+   "piece": "captions/first-person",
+   "variant": "talk",
+   "description": "One light bubble whose tail points up at the speaker; the word that matters in the main colour. Personal stories, opinions.",
+   "backed": true
+  },
+  {
+   "id": "typing",
+   "name": "Typing",
+   "group": "Conversation",
+   "piece": "captions/typing",
+   "variant": "talk",
+   "description": "Words come into a bubble as they are said, and three dots type while more is to come. Short lines, suspense, a secret about to be told.",
+   "backed": true
+  },
+  {
+   "id": "question",
+   "name": "Question and answer",
+   "group": "Conversation",
+   "piece": "captions/question",
+   "variant": "talk",
+   "description": "A phrase with a question mark is a light bubble on the left, any other a bright one on the right. Objections, interviews, \"people ask me\".",
+   "backed": true
+  },
+  {
+   "id": "joint",
+   "name": "Joint",
+   "group": "Bolt",
+   "piece": "captions/joint",
+   "variant": "bolt",
+   "description": "Two plates that meet along the bolt: the first half dark, the second bright. The look's everyday captions: any topic, any picture.",
+   "backed": true
+  },
+  {
+   "id": "flash",
+   "name": "Flash",
+   "group": "Bolt",
+   "piece": "captions/flash",
+   "variant": "bolt",
+   "description": "The word that matters large, with a bolt in front of it; the words round it small. For the strong lines, not the whole video.",
+   "backed": true
+  },
+  {
+   "id": "stroke",
+   "name": "Stroke",
+   "group": "Bolt",
+   "piece": "captions/stroke",
+   "variant": "bolt",
+   "description": "A dark plate cut by the bolt, and a straight stroke under the word that matters. Explanations, longer sentences.",
+   "backed": true
+  },
+  {
+   "id": "charge",
+   "name": "Charge",
+   "group": "Bolt",
+   "piece": "captions/charge",
+   "variant": "bolt",
+   "description": "The colour fills the plate as the words are said, its front edge a bolt. Fast speech, counting down.",
+   "backed": true
+  },
+  {
+   "id": "track",
+   "name": "Track",
+   "group": "Large interface",
+   "piece": "captions/track",
+   "variant": "ui",
+   "description": "Words lie as clips on an editor's track, a playhead goes over them. Videos about making videos.",
+   "backed": true
+  },
+  {
+   "id": "selection",
+   "name": "Selection",
+   "group": "Large interface",
+   "piece": "captions/selection",
+   "variant": "ui",
+   "description": "A dark plate; the word that matters is taken into a selection frame. The look's everyday captions: step-by-step, app demos.",
+   "backed": true
+  },
+  {
+   "id": "button",
+   "name": "Button",
+   "group": "Large interface",
+   "piece": "captions/button",
+   "variant": "ui",
+   "description": "The word that matters is a button that a cursor presses. A call to action, a command, one word to remember.",
+   "backed": true
+  },
+  {
+   "id": "slider",
+   "name": "Slider",
+   "group": "Large interface",
+   "piece": "captions/slider",
+   "variant": "ui",
+   "description": "A light card, and under the words a slider that follows the voice. Lessons and long sentences.",
+   "backed": true
+  },
+  {
+   "id": "clippings",
+   "name": "Clippings",
+   "group": "Cut out",
+   "piece": "captions/clippings",
+   "variant": "cutout",
+   "description": "The two halves of a phrase on torn strips of paper, laid down one after the other. The look's everyday captions: any topic, any picture.",
+   "backed": true
+  },
+  {
+   "id": "pen",
+   "name": "Pen",
+   "group": "Cut out",
+   "piece": "captions/pen",
+   "variant": "cutout",
+   "description": "The word that matters large and circled by hand; the words round it small. Tips, lists.",
+   "backed": true
+  },
+  {
+   "id": "highlighter",
+   "name": "Highlighter",
+   "group": "Cut out",
+   "piece": "captions/highlighter",
+   "variant": "cutout",
+   "description": "A torn sheet of paper; a highlighter goes over the word that matters. Quotes, facts, figures.",
+   "backed": true
+  },
+  {
+   "id": "die-cut",
+   "name": "Die-cut",
+   "group": "Cut out",
+   "piece": "captions/die-cut",
+   "variant": "cutout",
+   "description": "One or two words cut out as a sticker with a thick light edge. Funny, lively moments; not the whole video.",
+   "backed": true
+  },
   {
    "id": "top-line",
    "name": "Top line",

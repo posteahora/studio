@@ -1,0 +1,157 @@
+{
+ "id": "moments",
+ "title": "Scenes with your video",
+ "summary": "Sixteen scenes that show how a video is made with an AI app: the request in the chat, the steps, a note, the finished clip, the whole way from clip to post. In four of them the shot itself is edited in front of the viewer: one request, three requests, a choice of looks, a plan that is approved. Each is drawn four times, once for each look of the theme (\"variant\"), and most play the person's own video inside. The eighteen scenes every theme shares go with them.",
+ "usage": "\"variant\": \"talk\", \"overlays\": [{\"piece\": \"moments/chat-result\", \"start\": 4, \"end\": 7.2, \"cutaway\": true, \"props\": {\"chat\": \"Claude Code\", \"ask\": \"Edit my clip\", \"title\": \"Done, take a look\", \"label\": \"edited clip\", \"times\": [0.2, 1.4]}}], \"captionTrack\": [{\"start\": 4, \"end\": 7.2, \"hide\": true}]. A scene takes 2 seconds to build: give it 3 to 4.5. Keep the words short, or they get small: a request of two to four words, steps and labels of two or three. Write every word in the language of the video and say only what is true of the app shown. At most two of these scenes in a row, and never the same one twice in a video. The four scenes under \"The shot is edited\" need the person's face in the shot and 4 to 5 seconds, and end on the edited shot: cut to something else after them. Their title and captions (\"title\", \"lines\") are the video's own words.",
+ "groups": [
+  "From the chat",
+  "The video's way",
+  "The shot is edited"
+ ],
+ "items": [
+  {
+   "id": "chat-phone",
+   "name": "The request on a phone",
+   "group": "From the chat",
+   "piece": "moments/chat-phone",
+   "description": "The request goes out in the chat of an AI app and the app gets to work. For \"I just ask for it\", \"from the chat\". Props: chat (the app: \"Claude Code\", \"Codex\"), ask (the request, 2 lines), reply, steps (4 short ones, look bolt), hint, send (look ui).",
+   "seconds": 3.2,
+   "cutaway": true
+  },
+  {
+   "id": "chat-work",
+   "name": "It works through the job",
+   "group": "From the chat",
+   "piece": "moments/chat-work",
+   "description": "The steps of the edit are ticked one after another in the chat. For \"it does the rest\", \"while I have a coffee\". Props: chat, ask, steps (4), status, done, where. times: when each of the four steps is said.",
+   "seconds": 3.2,
+   "cutaway": true
+  },
+  {
+   "id": "chat-either",
+   "name": "Two chats, one video",
+   "group": "From the chat",
+   "piece": "moments/chat-either",
+   "description": "One request to either of two chats, the same video comes out. For \"use the one you have\". Props: chats (2), ask (2 lines), title, note (2 words, \"same video\"), foot. times: the first chat, the second, the request.",
+   "seconds": 3.2,
+   "cutaway": true
+  },
+  {
+   "id": "chat-fix",
+   "name": "A change in words",
+   "group": "From the chat",
+   "piece": "moments/chat-fix",
+   "description": "\"Make this one shorter\", and the scene is shorter. For notes, second rounds, \"no editor to learn\". Props: chat, ask (2 lines), before and after (figures), was, done, foot. times: the request, the result.",
+   "seconds": 3.2,
+   "cutaway": true
+  },
+  {
+   "id": "chat-result",
+   "name": "The finished clip in the chat",
+   "group": "From the chat",
+   "piece": "moments/chat-result",
+   "description": "The answer in the chat is the edited video, the person's own. For the reveal, \"and this is what came back\". Props: chat, ask, title (what the chat says), label (on the video). times: the request, the video.",
+   "seconds": 3.2,
+   "cutaway": true
+  },
+  {
+   "id": "chat-asks",
+   "name": "A command over the person",
+   "group": "From the chat",
+   "piece": "moments/chat-asks",
+   "description": "One request laid over the person, who stays in the picture. For a command said out loud: \"add captions\". Props: chat, ask, question (what the chat asks first), said (a caption under it), where. times: the question, the request.",
+   "seconds": 3.2,
+   "cutaway": true
+  },
+  {
+   "id": "clip-in",
+   "name": "The clip goes in",
+   "group": "The video's way",
+   "piece": "moments/clip-in",
+   "description": "The raw clip is dropped into the studio. For the first step: \"you only film it\". Props: title (2 lines), file, length, me, reply, foot. times: the clip, the answer.",
+   "seconds": 3.2,
+   "cutaway": true
+  },
+  {
+   "id": "choices",
+   "name": "Three ideas, one is picked",
+   "group": "The video's way",
+   "piece": "moments/choices",
+   "description": "The options for one moment of the video; the middle one is picked. For \"it suggests, I choose\". Props: title, options (3 names), figure (what the middle one shows, \"1→4\"), note (on the frame). times: the options, the choice.",
+   "seconds": 3.2,
+   "cutaway": true
+  },
+  {
+   "id": "frame-note",
+   "name": "A note on a frame",
+   "group": "The video's way",
+   "piece": "moments/frame-note",
+   "description": "A note is left on a frame, and the frame after it has larger words. For \"I circle it and write\", rounds of notes, control. Props: note, word (what changes), before, after, at, title. times: the note, the change.",
+   "seconds": 3.2,
+   "cutaway": true
+  },
+  {
+   "id": "style-pick",
+   "name": "Theme, colours, captions",
+   "group": "The video's way",
+   "piece": "moments/style-pick",
+   "description": "The style of the video is chosen on the person's own picture. For \"make it yours\", brand colours. Props: labels (3), theme (the chosen one), other, word (a caption). times: when each of the three is said.",
+   "seconds": 3.2,
+   "cutaway": true
+  },
+  {
+   "id": "building",
+   "name": "The video comes together",
+   "group": "The video's way",
+   "piece": "moments/building",
+   "description": "The scenes gather and the count goes up. For the wait: \"it builds by itself\". Props: title, label (on the video), scenes (how many), ready (how many are done at the end), foot, figure, words (2, on the film). times: when it starts, when it is nearly done.",
+   "seconds": 3.2,
+   "cutaway": true
+  },
+  {
+   "id": "whole-path",
+   "name": "The whole way in five steps",
+   "group": "The video's way",
+   "piece": "moments/whole-path",
+   "description": "From the clip to the post on one screen. For the overview or the end of a tutorial. Props: title, steps (5), said (the same five as things people say, look talk). times: when each of the five is said.",
+   "seconds": 3.2,
+   "cutaway": true
+  },
+  {
+   "id": "one-ask",
+   "name": "One request, a new shot",
+   "group": "The shot is edited",
+   "piece": "moments/one-ask",
+   "description": "The person goes on talking while one request turns the shot into an edited one: new ground, a title, captions. For \"I only ask\", a before and after. Props: ask (two to four words), title, lines (three short captions), app (look ui). times: the request, the change.",
+   "seconds": 4.2,
+   "cutaway": true
+  },
+  {
+   "id": "three-asks",
+   "name": "Three requests in a row",
+   "group": "The shot is edited",
+   "piece": "moments/three-asks",
+   "description": "A background, a title and captions come one after another, each on its request. For what an edit is made of. Props: asks (three: the background, the title, the captions), title, lines (three). times: when each is said.",
+   "seconds": 4.2,
+   "cutaway": true
+  },
+  {
+   "id": "look-pick",
+   "name": "Choosing a look",
+   "group": "The shot is edited",
+   "piece": "moments/look-pick",
+   "description": "The same shot in the four looks of the theme; one is picked and opens to the whole frame. For \"choose a style\", \"the same video, another mood\". Props: names (five short ones: bolt, chat, paper, frame, one more), say (look talk), button (look ui), note (look cutout), lines (three). times: the looks, the choice.",
+   "seconds": 4.2,
+   "cutaway": true
+  },
+  {
+   "id": "plan-yes",
+   "name": "The plan and the yes",
+   "group": "The shot is edited",
+   "piece": "moments/plan-yes",
+   "description": "The plan of the video, the person's approval, the finished video. For \"nothing is made before you approve it\". Props: parts (four, one word each), at (their times), titles (three, on the last three parts), plan and yes (look talk), ask and approved (the other looks), title, lines (three). times: the plan, the yes.",
+   "seconds": 4.2,
+   "cutaway": true
+  }
+ ]
+}
