@@ -195,7 +195,7 @@ Read [references/posteahora-workflows.md](references/posteahora-workflows.md) an
 
 ### Set Up / Connect PosteAhora Shortcut (`Set up PosteAhora` / `Connect PosteAhora`)
 - First quietly check if the PosteAhora tools are already available (`list_accounts`). If already connected, celebrate in 1 line and show their connected accounts.
-- If NOT connected yet, **never** ask the user to paste an API key into chat. Walk them through "Connecting PosteAhora" in the `post-scheduler` skill (a custom connector, `https://mcp.posteahora.com/mcp`; the studio's Connections page shows it with copy buttons), then have them type **`Check my PosteAhora connection`**.
+- If NOT connected yet, **never** ask the user to paste an API key into chat. Walk them through "Connecting PosteAhora" in the `post-scheduler` skill (one link: PosteAhora's page in Claude's directory, or the install link for Cursor; the studio's Connections page has both), then have them type **`Check my PosteAhora connection`**.
 
 ### Standalone Auto-DM Shortcut (`Create a new DM automation...`)
 When asked directly in any session (e.g. *"Create a new DM automation using the word LIST and my freebie link https://..."*):

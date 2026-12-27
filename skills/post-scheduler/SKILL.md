@@ -138,13 +138,12 @@ Go one part at a time and wait for the user after each.
 
 1. **Account.** They sign up or sign in at https://posteahora.com. It is a paid service of its own; plans are at https://posteahora.com/pricing. Never quote a price from memory.
 2. **Social accounts.** At https://posteahora.com/connections they press Connect next to each network they post to. Instagram needs a Business or Creator account, Facebook needs a Page.
-3. **Claude.** In Claude: Settings, Connectors, "Add custom connector". Name `PosteAhora`, address `https://mcp.posteahora.com/mcp`, then Connect and sign in. The studio's Connections page shows the same steps with copy buttons. In a terminal:
+3. **Your app.** Give only the line for the app they are using you in. The studio's Connections page has the same links.
+   - **Claude** (the app, claude.ai or Claude Code signed in with their Claude account): open https://claude.ai/directory/connectors/posteahora, PosteAhora's page in Claude's own directory, press Connect and sign in.
+   - **Cursor** (now called Grok Build): open https://cursor.com/en/install-mcp?name=PosteAhora&config=eyJ1cmwiOiJodHRwczovL21jcC5wb3N0ZWFob3JhLmNvbS9tY3AifQ%3D%3D, confirm the install in the app and sign in when the browser opens.
+   - **Any other agent**: add `https://mcp.posteahora.com/mcp` as an MCP server (Streamable HTTP) in its settings and sign in. Do this for them when you can.
 
-```bash
-claude mcp add --transport http PosteAhora https://mcp.posteahora.com/mcp
-```
-
-Claude may need a new chat before the tools appear. Never ask for a password or an API key, and never type one for them.
+The app may need a new chat before the tools appear. Never ask for a password or an API key, and never type one for them.
 
 ## What NOT to Do
 
