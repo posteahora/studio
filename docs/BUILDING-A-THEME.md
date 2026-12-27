@@ -199,7 +199,8 @@ A base theme can draw all of its blocks in more than one way, and a video wears 
 - A piece gets the id as `variant` in the third argument of `mount`, beside `look`, `theme` and `palette`. One piece draws every look
   with the same props, so a video can change its look without changing its storyboard.
 - That theme draws with two kits: `draw.js` (a finished drawing whose parts come in, for scenes with the person's video) and `film.js`
-  (every frame drawn anew from its second, for letters that are typed, counters and lines that grow).
+  (every frame drawn anew from its second, for letters that are typed, counters and lines that grow); it also loads the user's
+  pictures, and with `around: true` a drawing has a part behind the person and a part in front).
 - A caption style made for one look has `"variant"` in `captions/catalog.json`; the check keeps a video to the styles of its own look.
 
 ### Fonts

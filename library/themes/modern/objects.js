@@ -16,6 +16,7 @@
 // WORDS FROM A STORYBOARD ARE DATA: they reach the picture only through text() and words(), which escape them, and pictures
 // only through photo(), which sets the address as an attribute. Never put a prop into a tag any other way.
 import {AIR, C, F, fit, measure, stage} from './kit.js';
+import {countUp} from '/library/_shared/counted.js';
 import {blend, contrast} from '/library/_shared/palette.js';
 
 // ---------------------------------------------------------------- colours, put on when a piece mounts
@@ -41,13 +42,8 @@ export const num = (value, from, to, fallback = from) => (typeof value === 'numb
 export const list = (value, most) => [].concat(value ?? []).slice(0, most);
 /** Words from a storyboard: at most 200 letters of them, and nothing for what isn't text or a number. */
 export const plain = value => typeof value === 'string' ? value.slice(0, 200) : typeof value === 'number' || typeof value === 'boolean' ? String(value) : '';
-/** An amount on its way up to what the storyboard says ("+1,200", "1.200", "2.4 m"), in the storyboard's own way of writing it. */
-export function counted(value, q) {
-  const s = plain(value), m = s.match(/\d[\d.,]*\d|\d/); if (q >= 1 || !m) return s;
-  const sep = /^\d{1,3}([.,]\d{3})+$/.test(m[0]) ? m[0].match(/[.,]/)[0] : null, cut_ = sep ? null : m[0].match(/^(\d+)[.,](\d+)$/), n = sep ? Number(m[0].replace(/[.,]/g, '')) : Number(m[0].replace(',', '.')) || 0;
-  const now = sep ? String(Math.round(n * q)).replace(/\B(?=(\d{3})+$)/g, sep) : cut_ ? (n * q).toFixed(Math.min(6, cut_[2].length)).replace('.', m[0][cut_[1].length]) : String(Math.round(n * q));
-  return s.slice(0, m.index) + now + s.slice(m.index + m[0].length);
-}
+/** An amount on its way up to what the storyboard says (library/_shared/counted.js). */
+export const counted = (value, q) => countUp(plain(value), q);
 
 // ---------------------------------------------------------------- shapes, as SVG text
 const esc = s => plain(s).replace(/[&<>"']/g, c => `&#${c.charCodeAt(0)};`), f1 = v => (Number(v) || 0).toFixed(1);

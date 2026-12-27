@@ -34,12 +34,19 @@ test('a frame drawn in one look is not used for another', async () => {
   assert.equal(await keys('ui'), await keys('ui'));
 });
 
+test('an overlay that shows the user\'s pictures is refused without them', () => {
+  const said = props => problemsOf(video({overlays: [{piece: 'overlays/before-after', start: 2, end: 5, props}]})).join();
+  assert.match(said({}), /"images", 2 pictures of the user's own \(0 given\)/);
+  assert.match(said({images: ['/projects/v/old.jpg', 'new.jpg']}), /\(1 given\)/);
+  assert.doesNotMatch(said({images: ['/projects/v/old.jpg', '/projects/v/new.jpg']}), /pictures of the user's own/);
+});
+
 test('a colour set may put every screen on one ground', () => {
   assert.equal(paletteOf('night', theme.palettes).ground, 'dark'); assert.equal('ground' in paletteOf('brand', theme.palettes), false);
 });
 
 test('every scene of the theme has its file, and is drawn in every look', () => {
-  for (const category of ['moments', 'text']) {
+  for (const category of ['moments', 'text', 'overlays']) {
     const ids = JSON.parse(readFileSync(join(dir, category, 'catalog.json'), 'utf8')).items.map(item => item.id).sort();
     assert.deepEqual(readdirSync(join(dir, category, 'pieces')).map(file => file.replace('.js', '')).sort(), ids);
     for (const id of ids) for (const variant of theme.variants) assert.match(readFileSync(join(dir, category, `pieces/${id}.js`), 'utf8'), new RegExp(`^  ${variant.id}: \\{`, 'm'), `${id}: ${variant.id}`);

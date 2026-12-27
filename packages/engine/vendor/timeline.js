@@ -630,6 +630,13 @@ function momentProblems(o, name, storyboard) {
   return out;
 }
 
+/** How many pictures of the user's these overlays of `posteahora-launch` need; without them they draw samples, which are for the library's pages only. */
+export const OWN_PICTURES = {'overlays/examples': 4, 'overlays/before-after': 2};
+function pictureProblems(o, name) {
+  const wanted = Object.hasOwn(OWN_PICTURES, o.piece) ? OWN_PICTURES[o.piece] : 0, images = Array.isArray(o.props?.images) ? o.props.images : [], own = images.filter(src => typeof src === 'string' && /^\/projects\/|^https:\/\//.test(src)).length;
+  return own >= wanted ? [] : [`${name}: give it "images", ${wanted} pictures of the user's own (${own} given), each by its address from the root ("/projects/<name>/img/before.jpg"); without them the library's samples would show. No such pictures? Ask the user for them, or choose another piece.`];
+}
+
 /**
  * What each 3D scene of `modern` shows of the user's: a prop with a picture ("image"), the "src" of every entry of "items", or, with a
  * list, any one of its props. The library shows these scenes with drawn samples, which must never end up in somebody's video.
@@ -666,6 +673,7 @@ export function checkFootageStoryboard(storyboard, library, libraryOf = () => li
     if (o.start >= duration) problems.push(`${name}: starts after the footage ends (${duration}s).`);
     if (isMoment(o) && o.end > o.start) problems.push(...momentProblems(o, name, storyboard));
     if ((o.theme ?? storyboard.theme) === 'modern') problems.push(...sampleProblems(o, name));
+    if ((o.theme ?? storyboard.theme) === 'posteahora-launch') problems.push(...pictureProblems(o, name));
     // "behind": true = under the clip's windows (layouts); "person" = over the clip but behind the person (cut out per frame when the video is made)
     // "around" = the far half behind the person, the near half in front (pieces that wrap round the speaker)
     if (o.behind !== undefined && ![true, false, 'person', 'around'].includes(o.behind)) problems.push(`${name}: "behind" is true (under the clip's windows), "person" (behind the person) or "around" (round the person: the far half behind, the near half in front), got ${JSON.stringify(o.behind)}.`);

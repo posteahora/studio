@@ -1,0 +1,103 @@
+{
+ "id": "overlays",
+ "title": "Overlays",
+ "summary": "Ten objects that stand for what is said, one for each thing a business video keeps saying: examples, before and after, growth, the week's posts, every network, time saved, the voice, the price, a client, the next step. Each is drawn four times, once for each look of the theme (\"variant\").",
+ "usage": "{\"piece\": \"overlays/time-saved\", \"start\": 6.2, \"end\": 9.2, \"props\": {\"before\": \"3 hours\", \"after\": \"10 min\", \"times\": [0.4, 1.3]}}. Choose by the meaning of the sentence: at most two or three in 30 seconds, and none where the words do not ask for one. times: when each thing in it is said, in seconds into the piece; the drawing waits for them. Three seconds is a good length. They stand low on the chest, where captions do: hide the captions meanwhile (captionTrack \"hide\"). Write every word in the language of the video, two or three words at most. Figures, prices and clients only as the person says them. When none fits the meaning, take the nearest and change it, or draw one with library/themes/posteahora-launch/film.js.",
+ "groups": [
+  "Proof",
+  "Explaining",
+  "Asking"
+ ],
+ "items": [
+  {
+   "id": "examples",
+   "name": "Examples round the person",
+   "group": "Proof",
+   "piece": "overlays/examples",
+   "description": "The user's own pictures come round the head: speech bubbles, a slanted ring, a strip of film, prints. For \"I have made hundreds\", \"look at these\". Props: images (four to eight of the user's own; it does not play without them). Give the entry \"behind\": \"around\".",
+   "seconds": 3.2,
+   "over": true
+  },
+  {
+   "id": "before-after",
+   "name": "Before and after",
+   "group": "Proof",
+   "piece": "overlays/before-after",
+   "description": "What it was and what it became, in one object low on the chest. Props: images (two of the same thing, before and after; it does not play without them), label (what changed, one or two words). times: when each is said.",
+   "seconds": 3.2,
+   "over": true
+  },
+  {
+   "id": "growth",
+   "name": "It grows",
+   "group": "Proof",
+   "piece": "overlays/growth",
+   "description": "A rising line, bars or a bubble that swells, with the figure in front. Only with a figure the person says. Props: to (\"48,200\", looks talk and bolt), gain (\"+320%\", looks ui and cutout). times: when the rise starts, when the figure is said. Give the entry \"behind\": \"around\" (look talk needs none).",
+   "seconds": 3.2,
+   "over": true
+  },
+  {
+   "id": "week-posts",
+   "name": "The week is planned",
+   "group": "Explaining",
+   "piece": "overlays/week-posts",
+   "description": "Three posts take their days: replies with the hours, seven plates, a calendar, leaves torn off. Props: days (seven letters, Monday first), on (which three, \"1\" to \"7\"), posts (the three days in short), hours, dates (look cutout). times: when each of the three is said. In look ui give the entry \"behind\": \"around\".",
+   "seconds": 3.2,
+   "over": true
+  },
+  {
+   "id": "all-networks",
+   "name": "One video, every network",
+   "group": "Explaining",
+   "piece": "overlays/all-networks",
+   "description": "The clip goes out to four networks, shown as plain signs. Props: images (one: a frame of the video). times: when the clip and when the networks are said. In looks talk and bolt give the entry \"behind\": \"around\".",
+   "seconds": 3.2,
+   "over": true
+  },
+  {
+   "id": "time-saved",
+   "name": "Hours become minutes",
+   "group": "Explaining",
+   "piece": "overlays/time-saved",
+   "description": "The old time breaks, shrinks or is crossed out, and the new one stands there. Only with times that are true. Props: before, after (\"3 hours\", \"10 min\"), question (look talk). times: when each time is said.",
+   "seconds": 3.2,
+   "over": true
+  },
+  {
+   "id": "voice",
+   "name": "The voice",
+   "group": "Explaining",
+   "piece": "overlays/voice",
+   "description": "A voice note, a wave, a microphone: \"you only have to talk\", a podcast, clean sound. No props.",
+   "seconds": 3.2,
+   "over": true
+  },
+  {
+   "id": "price",
+   "name": "What it costs",
+   "group": "Asking",
+   "piece": "overlays/price",
+   "description": "The old price goes and the new one takes its place. Only true prices. Props: before, after (\"$29\", \"$0\"), word (\"Free\", look talk). times: when the old and the new price are said.",
+   "seconds": 3.2,
+   "over": true
+  },
+  {
+   "id": "client-writes",
+   "name": "A client writes",
+   "group": "Asking",
+   "piece": "overlays/client-writes",
+   "description": "A question and its answer, notifications, a letter, a count of new clients. Props: question and answer (look talk), titles and notes (two each, look ui), count and of (look bolt: \"+7\", two short lines), greeting (look cutout, over the question). times: when the client writes, when the second thing is said.",
+   "seconds": 3.2,
+   "over": true
+  },
+  {
+   "id": "next-step",
+   "name": "What to do now",
+   "group": "Asking",
+   "piece": "overlays/next-step",
+   "description": "One ask at the end: the link, a word in the comments, a download. Props: say (looks bolt and cutout), word and hint (look talk), button (look ui). times: when the ask is said, when its action is.",
+   "seconds": 3.2,
+   "over": true
+  }
+ ]
+}

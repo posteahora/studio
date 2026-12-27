@@ -4,11 +4,18 @@
 // `export const mount = film(defaults, {talk, bolt, ui, cutout}, {over})`. Each look is {draw(k, p, t), beats}: `draw` returns
 // the SVG of the 360 x 640 frame at second t, `beats` are the drawing's own seconds at which each of props.times lands.
 // `over: true` is for a piece that stands on the picture: no ground, and it leaves by itself at the end of its life. `lift`
-// raises such a piece, so that its words stay above the apps' own buttons and below the chin.
+// raises such a piece, so that its words stay above the apps' own buttons and below the chin; a look may set its own.
+// `around: true` is for a piece that is partly behind the person: `draw` returns [behind, in front], the storyboard entry takes
+// "behind": "around", and `lift` moves only the front.
+//
+// The user's pictures come in props.images. They are loaded once, before the first frame, and drawn with k.photo(i, x, y, w, h);
+// a drawing with more places than pictures shows them again, and one without any draws samples in the colours of the video.
+// Their addresses are only ever set as an attribute.
 //
 // `k` has every tool of draw.js and the moves below. Words go through k.T or k.M, measured whole before they are drawn, so
 // a line that is still being typed (`of`: the whole line) has the size it will end with. A line that has to be made smaller
 // keeps its middle where it was.
+import {countUp} from '/library/_shared/counted.js';
 import {contrast} from '/library/_shared/palette.js';
 import {glide, inksOf, land, mix, NS, part, soft, tools, waited, wordsOf} from './draw.js';
 
@@ -24,8 +31,8 @@ function widthOf(s, size, weight, font, ls) {
 }
 
 /** The moves, for tools `k` and faces `fonts`. `a` is always the second a move starts, `d` how long it takes. */
-function moves(k, fonts) {
-  const {G, P, clip, points, torn, rot, sow, on, D, L, WH} = k, g = (transform, s, opacity = 1) => opacity <= 0 ? '' : `<g transform="${transform}"${opacity < 1 ? ` opacity="${opacity.toFixed(3)}"` : ''}>${s}</g>`;
+function moves(k, fonts, pictures) {
+  const {G, P, R, O, clip, points, torn, rot, sow, on, V, V3, D, W, L, WH} = k, g = (transform, s, opacity = 1) => opacity <= 0 ? '' : `<g transform="${transform}"${opacity < 1 ? ` opacity="${opacity.toFixed(3)}"` : ''}>${s}</g>`;
   const T = (x, y, s, size, fill, {w = 800, a = 'start', fit = a === 'start' ? 344 - x : a === 'end' ? x - 16 : 2 * Math.min(x - 14, 346 - x), ls = -.025, font = fonts.head, of = s, more = ''} = {}) => {
     const wide = widthOf(of, size, w, font, ls), z = wide > fit ? size * Math.max(1, fit) / wide : size;
     return `<text x="${x}" y="${(y - (size - z) * .35).toFixed(2)}" font-family="${escape(font)}" font-size="${z.toFixed(2)}" font-weight="${w}" fill="${fill}" text-anchor="${a}" letter-spacing="${ls}em" ${more}>${escape(s)}</text>`;
@@ -58,7 +65,18 @@ function moves(k, fonts) {
   };
   /** `c` where it can be read on `ground`, else the colour of plain words there. */
   const ink = (c, ground) => contrast(c, ground) >= 3 ? c : on(ground);
-  return {...k, g, T, M, span, poly, pop, up, drop, slide, draw, typed, cut, shake, letters, ransom, ink, part, soft, snap, glide, land, mix};
+  /** Comes in from (dx, dy) away. */
+  const come = (t, a, dx, dy, s, d = .45) => { const q = snap(part(t, a, d)); return q <= 0 ? '' : g(`translate(${dx * (1 - q)} ${dy * (1 - q)})`, s, Math.min(1, q * 3)); };
+  /** Lifts a thing off the picture under it. */
+  const raised = (s, q = .28) => `<g style="filter:drop-shadow(0 6px 9px rgba(11,7,20,${q}))">${s}</g>`;
+  /** What stands for a picture that was not given: somebody talking, a room, bars, a clip. */
+  const sample = i => { const [back, a, b] = [[V3, D, L], [L, D, V], [D, V, L], [W, V3, D]][i % 4]; return R(0, 0, 100, 100, 0, back) + [O(50, 40, 17, a) + P('M18 100a32 36 0 0 1 64 0z', b), R(0, 70, 100, 30, 0, a) + R(16, 48, 42, 26, 5, b) + O(76, 28, 11, WH), R(18, 56, 16, 44, 0, a) + R(42, 38, 16, 62, 0, a) + R(66, 20, 16, 80, 0, b), O(50, 50, 25, a) + G([[43, 37], [64, 50], [43, 63]], b)][(i * 3 + (i >> 2)) % 4]; };
+  /** The user's picture number i, filling a box round its middle. */
+  const photo = (i, x, y, w, h) => { const own = pictures[i % pictures.length]; return `<svg x="${x}" y="${y}" width="${w}" height="${h}" viewBox="0 0 ${own ? `${own.w} ${own.h}` : '100 100'}" preserveAspectRatio="xMidYMid slice">${own ? `<use href="#${own.id}"/>` : sample(i)}</svg>`; };
+  /** The same with round corners and an edge. */
+  const card = (i, x, y, w, h, r, e = 0, edge = WH) => (e ? R(x - e, y - e, w + 2 * e, h + 2 * e, r + e, edge) : '') + clip(R(x, y, w, h, r, D), photo(i, x, y, w, h));
+  const slanted = (x, y, w, h, s = 12) => [[x + s, y], [x + w, y], [x + w - s, y + h], [x, y + h]];
+  return {...k, g, T, M, span, poly, pop, up, drop, slide, come, raised, photo, card, slanted, count: countUp, draw, typed, cut, shake, letters, ransom, ink, part, soft, snap, glide, land, mix};
 }
 
 /** A line in two parts of about the same length. One word alone is the second part, the one that is set larger. */
@@ -69,15 +87,27 @@ export function halves(s) {
   return best.two;
 }
 
-export function film(defaults, drawings, {over = false, lift = 0, stands = STANDS} = {}) {
-  return (el, props, {look, palette, variant} = {}) => {
-    const {draw, beats = []} = drawings[variant] ?? drawings.talk, C = inksOf(palette ?? {main: '#824CFF', dark: '#14161C', light: '#F6F7F9', second: '#E6F75A'}), fonts = {head: look?.head ?? 'Outfit', body: look?.body ?? 'Manrope'};
-    const svg = document.createElementNS(NS, 'svg'), p = wordsOf(defaults, props), life = Number(props?.life) || 0;
-    svg.setAttribute('viewBox', '0 0 360 640'); svg.setAttribute('preserveAspectRatio', 'xMidYMid slice'); Object.assign(svg.style, {display: 'block', width: '100%', height: '100%', overflow: 'hidden'}); el.append(svg);
+let made = 0;
+/** The user's pictures, loaded and put into the drawing's defs, so that no frame is drawn before they are there. */
+const load = (images, defs, most) => Promise.all((Array.isArray(images) ? images : []).slice(0, most).map(async src => {
+  if (typeof src !== 'string' || !src) return null;
+  const image = new Image(); image.src = src; try { await image.decode(); } catch { return null; }
+  const own = {id: `film-${++made}`, w: image.naturalWidth, h: image.naturalHeight}, node = document.createElementNS(NS, 'image');
+  for (const [key, value] of Object.entries({id: own.id, href: src, width: own.w, height: own.h})) node.setAttribute(key, value);
+  defs.append(node); return own;
+}));
+
+export function film(defaults, drawings, {over = false, around = false, lift: raise = 0, stands = STANDS} = {}) {
+  return async (el, props, {look, palette, variant} = {}) => {
+    const {draw, beats = [], lift = raise} = drawings[variant] ?? drawings.talk, C = inksOf(palette ?? {main: '#824CFF', dark: '#14161C', light: '#F6F7F9', second: '#E6F75A'}), fonts = {head: look?.head ?? 'Outfit', body: look?.body ?? 'Manrope'};
+    const svg = document.createElementNS(NS, 'svg'), defs = document.createElementNS(NS, 'defs'), sheet = document.createElementNS(NS, 'g'), p = wordsOf(defaults, props), life = Number(props?.life) || 0;
+    svg.setAttribute('viewBox', '0 0 360 640'); svg.setAttribute('preserveAspectRatio', 'xMidYMid slice'); Object.assign(svg.style, {display: 'block', width: '100%', height: '100%', overflow: 'hidden'}); svg.append(defs, sheet); el.append(svg);
+    const pictures = (await load(props?.images, defs, 8)).filter(Boolean);
     const clockOf = Array.isArray(props?.times) && props.times.some(Number.isFinite) ? waited(beats, props.times, Math.max(stands, life)) : t => t;
     return {seek(t) {
-      const gone = over && life ? part(t, life - .22, .2) : 0, k = moves(tools(C, fonts), fonts), s = draw(k, p, clockOf(t));
-      svg.innerHTML = gone || lift ? k.g(`translate(0 ${30 * gone - lift})`, s, 1 - gone) : s;
+      const gone = over && life ? part(t, life - .22, .2) : 0, k = moves(tools(C, fonts), fonts, pictures), drawn = draw(k, p, clockOf(t));
+      const placed = (s, up) => s && (gone || up) ? k.g(`translate(0 ${30 * gone - up})`, s, 1 - gone) : s, [behind, front] = around ? drawn : ['', drawn];
+      sheet.innerHTML = (props?.part === 'front' ? '' : placed(behind, 0)) + (props?.part === 'back' ? '' : placed(front, lift));
     }};
   };
 }
