@@ -6,7 +6,7 @@
 //   /pipeline/draft/?project=<name>&render=1   bare frame for the combiner (window.draft.seek)
 //   ...&render=1&embed=1                       bare frame that still shows the footage, for pages that embed the picture (the storyboard page)
 import {resolveStyle, captionStyle as styleCaptions, loadStyleFonts} from '/library/_shared/style.js';
-import {frameOf, loadPiece, loadThemeFonts} from '/library/_shared/loader.js';
+import {frameOf, loadPiece, loadThemeFonts, paletteFor} from '/library/_shared/loader.js';
 import {mountCaptions, contentRect} from '/library/_shared/captions.js';
 import {findCaptionStyle, isShared, loadCaptionFonts} from '/library/_shared/captions/find.js';
 import {measureCaption, measureTexts} from '/library/_shared/inspect.js';
@@ -46,6 +46,7 @@ if (!project) {
   frame.style.setProperty('--heading-font', ground.headingFont); frame.style.setProperty('--heading-color', ground.headingColor);
   const captionStyle = style?.captions ? styleCaptions(style.captions) : storyboard.captions ? await findCaptionStyle(themeName, storyboard.captions) : null;
   if (captionStyle) await loadCaptionFonts(captionStyle);
+  const captionColours = await paletteFor(themeName, storyboard.palette, style);
   const layer = el('div', {id: 'captions'});
   // a narrating character over every shot, under the captions (library/_shared/presenters, storyboard.presenter)
   const presenterLayer = el('div', {id: 'presenter'}); Object.assign(presenterLayer.style, {position: 'absolute', inset: '0', pointerEvents: 'none', zIndex: '5'});
@@ -122,8 +123,8 @@ if (!project) {
     for (const t of tracks) t.el.pause();
     tracks = renderMode ? [] : voiceRuns(timeline.shots).filter(r => r.offset != null).map(r => ({...r, el: new Audio(`/projects/${project}/voice/${r.file}`)}));
     layer.replaceChildren();
-    captions = captionStyle ? mountCaptions(layer, captionStyle, timeline.words) : {seek() {}};
-    if (captionStyle && isShared(captionStyle)) captions.box.style.bottom = '18%';      // drawn for a clip of a person; here the graphics fill the middle, so it goes down to the captions' own lane
+    captions = captionStyle ? mountCaptions(layer, captionStyle, timeline.words, {palette: captionColours}) : {seek() {}};
+    if (captionStyle && (isShared(captionStyle) || captionStyle.overClip)) captions.box.style.bottom = '18%';      // drawn for a clip of a person; here the graphics fill the middle, so it goes down to the captions' own lane
     presenter?.dispose(); presenter = null;
     if (storyboard.presenter) {
       const {mountPresenter} = await import('/library/_shared/presenters/presenter.js');

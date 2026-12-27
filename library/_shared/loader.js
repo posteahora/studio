@@ -74,6 +74,9 @@ async function lookOf(theme, style, palette) {
 const LOOK = {surface: '#2b2b2e', ink: '#f5f5f2', dim: '#9a9a9f', line: '#5d5d62', accent: '#ff5a1f', accent2: '#e8e5de',
   head: 'Montserrat', headWeight: 800, body: 'Inter Tight', mono: 'Space Mono', card: 'flat', radius: 28};
 
+/** The colours a video wears in this theme, or null for a theme without colour sets. `spec` is the storyboard's "palette"; without it, the theme's default. */
+export const paletteFor = async (theme, spec = null, style = null) => wornPalette(spec, (await loadTheme(theme)).palettes, style);
+
 /** The theme's frame (its ground and heading colours) in the video's colours. `spec` is the storyboard's "palette". */
 export async function frameOf(theme, spec = null, style = null) {
   const {frame, palettes} = await loadTheme(theme), palette = wornPalette(spec, palettes, style);
@@ -88,7 +91,7 @@ export async function loadPiece(el, id, props, theme = 'editorial', style = null
   const {category, name} = parsePieceId(id);
   if (vendor[category] && !window[global[category]]) await script('/library/_shared/vendor/' + vendor[category]);
   await loadThemeFonts(theme);
-  const palette = wornPalette(spec, (await loadTheme(theme)).palettes, style);
+  const palette = await paletteFor(theme, spec, style);
   await styleKit(theme, style, palette);
   if (category === 'lottie') {
     const response = await fetch(`/library/${themePath(theme)}/lottie/animations/${name}.json`);

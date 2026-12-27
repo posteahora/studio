@@ -20,11 +20,19 @@ test('assColour flips #RRGGBB into &HAABBGGRR', () => {
 
 test('a theme style is read as data: font, grouping, colour, position', () => {
   const style = readThemeStyle(root, 'modern', 'heavy');
-  assert.equal(style.font, 'Montserrat');
+  assert.equal(style.font, 'Pliant');
   assert.deepEqual(style.group, {maxWords: 3, maxChars: 12});
-  assert.equal(style.color, '#f5f5f2');
+  assert.equal(style.color, '#f4f2ed');
   assert.equal(style.uppercase, true);
   assert.equal(style.bottomPct, 16.3);
+});
+
+test('a style in the colours of the video is read with the storyboard\'s palette', () => {
+  const of = palette => resolveLook({root, theme: 'modern', storyboard: {captions: 'live-word', ...(palette ? {palette} : {})}, width: 1080, height: 1920});
+  assert.equal(of().color, '#FFFFFF');
+  assert.equal(of().font, 'Sofia Sans Extra Condensed');
+  assert.equal(of('orange').highlight, '#FF8A1F');
+  assert.equal(of({main: '#824CFF', dark: '#110D1C', light: '#F6F2FF', second: '#F6F2FF'}).color, '#F6F2FF');
 });
 
 test('highlight mode: one event per word, the spoken word in the highlight colour', () => {

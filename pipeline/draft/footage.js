@@ -1,7 +1,7 @@
 // Rough draft for a footage project: one recorded clip with theme graphics superimposed.
 // Preview plays the real video underneath; in render mode the video is left out and the page
 // is transparent, so the combiner can lay the graphics over the footage itself.
-import {frameOf, loadPiece, loadTheme, loadThemeFonts} from '/library/_shared/loader.js';
+import {frameOf, loadPiece, loadTheme, loadThemeFonts, paletteFor} from '/library/_shared/loader.js';
 import {mountCaptions, contentRect, back} from '/library/_shared/captions.js';
 import {findCaptionStyle, loadCaptionFonts} from '/library/_shared/captions/find.js';
 import {resolveStyle, captionStyle, loadStyleFonts} from '/library/_shared/style.js';
@@ -133,7 +133,7 @@ export async function run({project, storyboard, renderMode, embed = false, capti
     const own = mine ? captionStyle({...style.captions, ...(one ? {words: 1} : {}), ...(words ? {words} : {}), ...(size !== 1 ? {size: (style.captions.size ?? 5.4) * size} : {})}, tag) : null;
     const capStyle = own ?? await findCaptionStyle(from, styleId);
     let set = {seek() {}, host: null};
-    if (capStyle) { await loadThemeFonts(from); await loadCaptionFonts(capStyle); const host = fill(el('div')); layer.append(host); set = {...mountCaptions(host, capStyle, timeline.words, {busy: needsBacking(faces?.captionBand)}), host, key}; }
+    if (capStyle) { await loadThemeFonts(from); await loadCaptionFonts(capStyle); const host = fill(el('div')); layer.append(host); set = {...mountCaptions(host, capStyle, timeline.words, {busy: needsBacking(faces?.captionBand), palette: await paletteFor(from, ...(from === themeName ? [storyboard.palette, style] : []))}), host, key}; }
     captionSets.set(key, set); return set;
   };
   // captionsOff: the caller draws the captions itself (lean-make's subtitle burn-in), so the page

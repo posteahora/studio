@@ -264,7 +264,7 @@ the storyboard names: `"palette": "blue-lemon"`, or four colours of the user's o
 `"palette": {"name": "My brand", "main": "#824CFF", "dark": "#110D1C", "light": "#F6F2FF", "second": "#F6F2FF"}`. `main` is for titles
 and big blocks, `dark` and `light` for backgrounds and the text on each other, `second` for names and small details. Left out, the
 theme's first set is worn (`modern`: black and white). The pieces, the live preview, the stills and the theme's transitions all follow it;
-the shared caption styles keep their own colours. The user picks these on the video's own screen ("Colours of this video"), so
+so do the theme's own caption styles, while the shared ones keep their own colours. The user picks these on the video's own screen ("Colours of this video"), so
 do not change `palette` unless they ask: a storyboard saved without it keeps the colours they chose. On any other theme `palette` is a problem the check names.
 
 An effect entry may carry `"props": {…}`, options for effects that take them (the Signature effects; others ignore it),
@@ -345,14 +345,15 @@ Everything else stays in the storyboard's theme. Use it sparingly and on purpose
 
 **Caption styles.** The same shared set works in every theme (`library/_shared/captions/`, 42 styles in five groups:
 Calm, Business, Clear, Loud, Character); how to choose is in the `video-rules` playbook, "Choosing captions". A custom theme
-may add its own, and its own style wins over a shared one with the same id. The Calm styles draw a soft dark shade behind
+may add its own, and its own style wins over a shared one with the same id. `modern` has fourteen, in the colours of the video. The Calm styles draw a soft dark shade behind
 themselves when the picture there is bright or busy. The styles that used to belong to each theme still work in the storyboards
 that name them, but they are no longer listed.
 
 **Captions that change along the way.** `"captionTrack": [{"start": 7.8, "end": 11.6, "style": "key-large"}]` switches
 the caption style for a while (dark captions while the backdrop is light, say); an entry may also carry `"theme"`,
 `"dy"` (move the captions by this many pixels, eased), `"tone"` (the words spoken in it take that tone, e.g. `"light"` for dark
-ink over a light backdrop; only styles that know tones act on it, today the minimal theme's) or `"hide": true`. `"emphasis": {"9": 2, "14": 1}` marks words by
+ink over a light backdrop; only styles that know tones act on it, today the minimal theme's), `"label"` (a short text over the captions,
+such as `"Step 1"`, at most 24 characters; only a style with a label draws it, today `label` of the `modern` theme) or `"hide": true`. `"emphasis": {"9": 2, "14": 1}` marks words by
 their number in `words.json` (a list of numbers works too): styles that know about emphasis draw them larger, and level 2
 puts the word on screen alone. `"captionBreaks": [27]` starts a new caption phrase at that word.
 

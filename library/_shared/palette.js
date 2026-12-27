@@ -89,7 +89,8 @@ export function shadesOf(palette) {
   const mark = contrast(main, dark) >= 3 ? main : contrast(second, dark) >= 3 ? second : light;
   const item = main === light ? second : main;                                      // the one row of a list that stands out from the light ones
   const button = contrast(main, dark) > 3 ? dark : second;                          // a plate laid on the main colour
-  return {main, dark, light, second, onMain: on(main), onSecond: on(second), mark, item, onItem: on(item), button, onButton: on(button),
+  const tag = contrast(main, light) >= 1.25 ? main : dark;                          // a label laid on the light colour
+  return {main, dark, light, second, onMain: on(main), onSecond: on(second), mark, onMark: on(mark), tag, onTag: on(tag), item, onItem: on(item), button, onButton: on(button),
     deep: blend(dark, '#000000', .35), graphite: blend(dark, light, .13), line: blend(dark, light, .2), mute: blend(dark, light, .38), dim: blend(dark, light, .62), bone: blend(light, dark, .12)};
 }
 // ---------------------------------------------------------------- colours out of a picture

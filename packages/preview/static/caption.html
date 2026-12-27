@@ -65,7 +65,9 @@ if (/^(ui\/)?[a-z0-9][a-z0-9-]{0,39}$/.test(theme)) {
   if (style) {
     await loadCaptionFonts(style);
     // A theme whose captions follow the picture's tone (ink on a light stage) names the sample footage's tone.
-    const words = sampleTone ? sample.words.map((word) => ({ ...word, tone: word.tone ?? sampleTone })) : sample.words;
+    // A style with a label above the words shows a sample one.
+    const extra = { ...(sampleTone ? { tone: sampleTone } : {}), ...(style.sampleLabel ? { label: style.sampleLabel } : {}) };
+    const words = sample.words.map((word) => ({ ...extra, ...word }));
     const captions = mountCaptions(document.getElementById('layer'), style, words, { busy: true });
     video.src = '/library/_shared/sample/clip.mp4';
     video.play().catch(() => {});

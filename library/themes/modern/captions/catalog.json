@@ -1,14 +1,149 @@
 {
   "id": "captions",
   "title": "Captions",
-  "summary": "Eight caption styles in the modern look, playing over the sample clip with its real word timings: heavy white capitals with ghosted words to come, one huge word at a time building letter by letter, one outlined word at a fixed spot, a scattered letter stagger, a charcoal block on the spoken word, quiet tracked credit lines and charcoal on white tabs for bright footage, and its reverse (white on charcoal tabs) for white screens.",
-  "usage": "In a storyboard: {\"captions\": \"heavy\"}. Styles: library/themes/modern/captions/styles.js.",
+  "summary": "Fourteen caption styles in Cutline's own language, the slanted cut: leaning plates, slanted edges and lines, a word sliced in two. They are drawn in the colours of the video.",
+  "usage": "In a storyboard: {\"captions\": \"two-plates\"}. Choose by the picture, then by the topic (\"topics\"): a style with a plate reads on any picture, one of plain letters gets a soft dark shade over a busy one. One style for the body of the video and at most one from Loud, for the hook. \"emphasis\" marks the word that matters. \"label\" needs a \"label\" on its \"captionTrack\" entry: {\"start\": 3, \"end\": 9, \"style\": \"label\", \"label\": \"Step 1\"}. Styles: library/themes/modern/captions/styles.js.",
   "groups": [
-    "Word highlight",
-    "Build-up",
-    "Quiet"
+    "Calm",
+    "Everyday",
+    "Loud",
+    "By topic"
   ],
   "items": [
+    {
+      "id": "bright-line",
+      "group": "Calm",
+      "topics": [
+        "any"
+      ],
+      "backed": true,
+      "shade": true
+    },
+    {
+      "id": "thin-bold",
+      "group": "Calm",
+      "topics": [
+        "beauty",
+        "travel",
+        "lifestyle",
+        "story"
+      ],
+      "backed": true,
+      "shade": true
+    },
+    {
+      "id": "slanted-edge",
+      "group": "Calm",
+      "topics": [
+        "business",
+        "news",
+        "finance"
+      ],
+      "backed": true
+    },
+    {
+      "id": "two-plates",
+      "group": "Everyday",
+      "topics": [
+        "any"
+      ],
+      "backed": true
+    },
+    {
+      "id": "live-word",
+      "group": "Everyday",
+      "topics": [
+        "education",
+        "marketing"
+      ],
+      "backed": true
+    },
+    {
+      "id": "colour-chase",
+      "group": "Everyday",
+      "topics": [
+        "education"
+      ],
+      "backed": true
+    },
+    {
+      "id": "slanted-line",
+      "group": "Everyday",
+      "topics": [
+        "business",
+        "education",
+        "lifestyle"
+      ],
+      "backed": true,
+      "shade": true
+    },
+    {
+      "id": "label",
+      "group": "Everyday",
+      "topics": [
+        "education",
+        "business"
+      ],
+      "backed": true
+    },
+    {
+      "id": "cut-word",
+      "group": "Loud",
+      "topics": [
+        "marketing",
+        "story"
+      ],
+      "backed": true,
+      "shade": true
+    },
+    {
+      "id": "single-word",
+      "group": "Loud",
+      "topics": [
+        "music",
+        "marketing"
+      ],
+      "backed": true
+    },
+    {
+      "id": "staircase",
+      "group": "Loud",
+      "topics": [
+        "marketing",
+        "lifestyle"
+      ],
+      "backed": true
+    },
+    {
+      "id": "outline-fill",
+      "group": "Loud",
+      "topics": [
+        "sport",
+        "music"
+      ],
+      "backed": true,
+      "shade": true
+    },
+    {
+      "id": "tech-frame",
+      "group": "By topic",
+      "topics": [
+        "technology"
+      ],
+      "backed": true,
+      "latinOnly": true
+    },
+    {
+      "id": "sport-lines",
+      "group": "By topic",
+      "topics": [
+        "sport",
+        "cars"
+      ],
+      "backed": true,
+      "shade": true,
+      "latinOnly": true
+    },
     {
       "id": "heavy",
       "group": "Word highlight"

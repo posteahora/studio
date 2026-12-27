@@ -271,6 +271,9 @@ JavaScript module, up to 300 KB. Saving again replaces it; until one is saved th
   A style that draws its own box or outline says `backed: true`, as in a built-in theme's catalog, so
   it is allowed over a bright picture. A style that keeps an id of the parent's keeps the parent's
   `backed` (a copy of the parent's file loses nothing); if you take its box away, say `backed: false`.
+  In a theme with colour sets a style can follow the colours of the video: give it `palette: {main, dark, light, second}`
+  (its colours when there are none to follow) and write `var(--c-main)`, `var(--c-onMain)` and so on in its css and html
+  (the names are those of `shadesOf` in `library/_shared/palette.js`).
   The save returns the ids it read, and `contentskills_list_library_items {category:
   "captions"}` lists them. Unlike the kit, this file is also read on the machine that makes the
   video (to learn which phrase is on screen), not only in the browser: it is taken when PosteAhora Studio
