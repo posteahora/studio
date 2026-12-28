@@ -90,7 +90,7 @@ export function PublishView({ name }: { name: string }) {
   const draft = useRef<Draft | null>(null);
 
   const connect = useMutation({
-    mutationFn: connectPosteAhora,
+    mutationFn: () => connectPosteAhora(t.locale),
     onSuccess: () => setAway(true),
     onError: (error) => notifications.show({ color: 'red', message: t.server(error.message) }),
   });
