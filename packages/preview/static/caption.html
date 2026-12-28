@@ -16,13 +16,21 @@
 <script type="module">
 // One caption style of one theme, drawn live over the sample footage: what the
 // open-source dashboard shows on each caption card (dashboard/app.js, captionCard).
-//   /embed/caption.html?theme=<theme>&style=<id>
+//   /embed/caption.html?theme=<theme>&style=<id>[&still=1]
+// With still it opens on its cover, one frame with words on it, and draws nothing more until the page around it posts
+// {play: true}, which plays it from the start; {rest: true} puts the cover back.
 import { mountCaptions } from '/library/_shared/captions.js';
 import { loadThemeFonts } from '/library/_shared/loader.js';
 import { themePath } from '/library/_shared/themes.js';
 import { findCaptionStyle, loadCaptionFonts } from '/library/_shared/captions/find.js';
 
 const params = new URLSearchParams(location.search);
+const still = params.has('still');
+// The sample's longest word is being said here, the hardest one for a style to fit.
+const COVER = 2.8;
+// What the page around it asked for last, kept from before the style is ready.
+let asked = null, obey = null;
+addEventListener('message', (event) => { asked = event.data; obey?.(asked); });
 const theme = params.get('theme') ?? '';
 const id = params.get('style') ?? '';
 const stage = document.getElementById('stage'), video = document.getElementById('clip');
@@ -70,9 +78,17 @@ if (/^(ui\/)?[a-z0-9][a-z0-9-]{0,39}$/.test(theme)) {
     const words = sample.words.map((word) => ({ ...extra, ...word }));
     const captions = mountCaptions(document.getElementById('layer'), style, words, { busy: true });
     video.src = '/library/_shared/sample/clip.mp4';
-    video.play().catch(() => {});
-    let frames = 0;
-    requestAnimationFrame(function tick() { captions.seek(video.currentTime); if (band && frames++ % 15 === 0 && video.currentTime < 3) measure(); requestAnimationFrame(tick); });
+    let frames = 0, frame = 0;
+    const tick = () => { captions.seek(video.currentTime); if (band && frames++ % 15 === 0 && video.currentTime < 3) measure(); frame = requestAnimationFrame(tick); };
+    const play = () => { cancelAnimationFrame(frame); video.play().catch(() => {}); frame = requestAnimationFrame(tick); };
+    // It asks for frames only while it plays: a style that stands still costs nothing.
+    const rest = () => { cancelAnimationFrame(frame); video.pause(); video.currentTime = COVER; captions.seek(COVER); if (band) measure(); };
+    obey = (data) => {
+      if (data?.play) { video.currentTime = 0; play(); }
+      if (data?.rest) rest();
+    };
+    if (still) rest(); else play();
+    if (asked) obey(asked);
   }
 }
 </script>

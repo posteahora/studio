@@ -6,7 +6,7 @@ import { Icon } from '@/components/icons';
 import { createContext, useContext, useEffect, useRef, useState, type ReactNode } from 'react';
 import { env } from '@/lib/env';
 import { useT } from '@/lib/i18n';
-import { canHover, useInView } from '@/lib/pointer-play';
+import { useInView, usePointed } from '@/lib/pointer-play';
 
 const SAMPLE = () => `${env.previewUrl}/library/_shared/sample/clip.mp4`;
 
@@ -22,14 +22,21 @@ const fill = { position: 'absolute', inset: 0, width: '100%', height: '100%', bo
 // page with no scheme of its own would get an opaque white backdrop, hiding the sample footage under an overlay.
 const framed = { ...fill, pointerEvents: 'none', colorScheme: 'normal' } as const;
 
-/** A video that plays only while it is on screen; paused, it shows a frame from its middle rather than black. */
+/** Where a clip's cover is taken: early, but past a fade-in, rather than its first frame, which is often black. */
+const coverAt = (video: HTMLVideoElement) => Math.min(0.8, (video.duration || 1.6) / 2);
+
+/** A video that shows its cover, a still, and plays from the start only while told to. */
 function LoopVideo({ src, play }: { src: string; play: boolean }) {
   const video = useRef<HTMLVideoElement>(null);
   useEffect(() => {
     const element = video.current;
-    if (!element) return;
-    if (play) void element.play().catch(() => undefined);
-    else element.pause();
+    if (!element || !play) return;
+    element.currentTime = 0;
+    void element.play().catch(() => undefined);
+    return () => {
+      element.pause();
+      element.currentTime = coverAt(element);
+    };
   }, [play]);
   return (
     <video
@@ -43,13 +50,12 @@ function LoopVideo({ src, play }: { src: string; play: boolean }) {
       // Seeking makes the browser fetch and paint that frame; a video only given metadata shows black.
       onLoadedMetadata={(event) => {
         const element = event.currentTarget;
-        if (element.paused && element.currentTime === 0) element.currentTime = Math.min(0.8, (element.duration || 1.6) / 2);
+        if (element.paused) element.currentTime = coverAt(element);
       }}
     />
   );
 }
 
-/** Whether this screen has a pointer that hovers: there, clips play under it; on a phone they play while in view. */
 /** A catalog name as a title: "text_behind slice" reads "Text behind slice". Names already capitalised are kept. */
 export const titleOf = (name: string) => {
   const spaced = name.replace(/_/g, ' ').replace(/\s+/g, ' ').trim();
@@ -81,38 +87,57 @@ const Clickable = ({ onOpen, children, innerRef }: { onOpen?: () => void; childr
   );
 
 /**
- * An effect, a transition or a set piece: a still from its preview clip, which plays while the pointer is over the
- * card (or, on a phone, while the card is on screen). A grid of clips all moving at once is noise.
+ * A page of the preview service that draws one item. It shows its cover, a still, and does no work until `play`; then
+ * it plays from the start, and goes back to the cover after (`still=1`: the page takes {play} and {rest} messages).
  */
-export function ClipCard({ item, onOpen }: { item: LibraryItem; onOpen: () => void }) {
-  const t = useT();
+function LiveFrame({ src, title, play }: { src: string; title: string; play: boolean }) {
+  const frame = useRef<HTMLIFrameElement>(null);
+  const [loaded, setLoaded] = useState(false);
+  useEffect(() => {
+    if (loaded) frame.current?.contentWindow?.postMessage(play ? { play: true } : { rest: true }, new URL(src).origin);
+  }, [loaded, play, src]);
+  return <iframe ref={frame} src={src} title={title} tabIndex={-1} style={framed} onLoad={() => setLoaded(true)} />;
+}
+
+/**
+ * A card with something that moves: its cover, which plays while the pointer or the keyboard is on the card. A grid of
+ * them all moving at once is noise, and more than a computer can draw. `media` is drawn only while the card is on screen.
+ */
+function PlayCard({ item, tag, dark, onOpen, media }: { item: LibraryItem; tag?: string | null; dark?: boolean; onOpen: () => void; media: ((playing: boolean) => ReactNode) | null }) {
   const [ref, inView] = useInView<HTMLButtonElement & HTMLDivElement>();
-  const [hovered, setHovered] = useState(false);
-  const [hover] = useState(canHover);
-  const playing = inView && (hover ? hovered : true);
+  const [pointed, pointing] = usePointed();
+  const playing = inView && pointed;
   return (
-    <div className="cs-clip-wrap" onPointerEnter={() => setHovered(true)} onPointerLeave={() => setHovered(false)} onFocus={() => setHovered(true)} onBlur={() => setHovered(false)}>
+    <div className="cs-clip-wrap" {...pointing}>
       <Clickable onOpen={onOpen} innerRef={ref}>
-        {/* Every preview clip is a whole vertical short: shown at 9:16, never cropped. */}
-        <Frame ratio="9 / 16" dark>
-          {item.previewUrl ? (
-            <>
-              {inView && <LoopVideo src={item.previewUrl} play={playing} />}
-              {hover && (
-                <span className="cs-clip-badge" data-playing={playing ? '' : undefined} aria-hidden="true">
-                  {playing ? <Icon.Pause size={12} /> : <Icon.Play size={12} />}
-                </span>
-              )}
-            </>
-          ) : (
-            <Text size="xs" c="dimmed" style={{ position: 'absolute', inset: 0, display: 'grid', placeItems: 'center', padding: 12, textAlign: 'center' }}>
-              {item.group === 'Yours' ? t('No preview: it shows in a video that uses it') : t('Preview unavailable')}
-            </Text>
-          )}
-        </Frame>
-        <Body item={item} />
+        {media && (
+          <Frame ratio="9 / 16" dark={dark}>
+            {inView && media(playing)}
+            <span className="cs-clip-badge" data-playing={playing ? '' : undefined} aria-hidden="true">
+              {playing ? <Icon.Pause size={12} /> : <Icon.Play size={12} />}
+            </span>
+          </Frame>
+        )}
+        <Body item={item} tag={tag} />
       </Clickable>
     </div>
+  );
+}
+
+/** An effect, a transition or a set piece: its preview clip. Every one is a whole vertical short, shown at 9:16, never cropped. */
+export function ClipCard({ item, onOpen }: { item: LibraryItem; onOpen: () => void }) {
+  const t = useT();
+  const src = item.previewUrl;
+  if (src) return <PlayCard item={item} dark onOpen={onOpen} media={(playing) => <LoopVideo src={src} play={playing} />} />;
+  return (
+    <Clickable onOpen={onOpen}>
+      <Frame ratio="9 / 16" dark>
+        <Text size="xs" c="dimmed" style={{ position: 'absolute', inset: 0, display: 'grid', placeItems: 'center', padding: 12, textAlign: 'center' }}>
+          {item.group === 'Yours' ? t('No preview: it shows in a video that uses it') : t('Preview unavailable')}
+        </Text>
+      </Frame>
+      <Body item={item} />
+    </Clickable>
   );
 }
 
@@ -126,56 +151,38 @@ export function useLivePage() {
   return (path: string) => (start ? `${start}&to=${encodeURIComponent(path)}` : `${env.previewUrl}${path}`);
 }
 
-/** A piece drawn live by the open-source stage page, in the short's own 9:16 frame; an overlay is shown over the sample footage, as it would be used. */
+/** A piece drawn by the open-source stage page, in the short's own 9:16 frame; an overlay is shown over the sample footage, as it would be used. */
 export function PieceCard({ theme, item, onOpen }: { theme: string; item: LibraryItem; onOpen: () => void }) {
   const t = useT();
-  const [ref, inView] = useInView<HTMLButtonElement & HTMLDivElement>();
-  const over = item.extra?.over === true;
-  const live = Boolean(env.previewUrl && item.ref);
   const page = useLivePage();
+  const over = item.extra?.over === true;
+  const src = env.previewUrl && item.ref ? page(`/library/_shared/stage.html?theme=${encodeURIComponent(theme)}&piece=${encodeURIComponent(item.ref)}&still=1${over ? '&clear=1' : ''}`) : null;
   return (
-    <Clickable onOpen={onOpen} innerRef={ref}>
-      {live && (
-        <Frame ratio="9 / 16" dark={over}>
-          {over && <LoopVideo src={SAMPLE()} play={inView} />}
-          {inView && (
-            <iframe
-              src={page(`/library/_shared/stage.html?theme=${encodeURIComponent(theme)}&piece=${encodeURIComponent(item.ref!)}${over ? '&clear=1' : ''}`)}
-              title={t('{name} preview', { name: item.name })}
-              tabIndex={-1}
-              style={framed}
-            />
-          )}
-        </Frame>
-      )}
-      <Body item={item} tag={item.extra?.shared ? `${item.group ?? 'Shared'} · shared` : null} />
-    </Clickable>
+    <PlayCard
+      item={item}
+      tag={item.extra?.shared ? `${item.group ?? 'Shared'} · shared` : null}
+      dark={over}
+      onOpen={onOpen}
+      media={
+        src
+          ? (playing) => (
+              <>
+                {over && <LoopVideo src={SAMPLE()} play={playing} />}
+                <LiveFrame src={src} title={t('{name} preview', { name: item.name })} play={playing} />
+              </>
+            )
+          : null
+      }
+    />
   );
 }
 
-/** A caption style, live over the whole vertical sample video (9:16), as it sits in a finished short. */
+/** A caption style over the whole vertical sample video (9:16), as it sits in a finished short. */
 export function CaptionCard({ theme, item, onOpen }: { theme: string; item: LibraryItem; onOpen: () => void }) {
   const t = useT();
-  const [ref, inView] = useInView<HTMLButtonElement & HTMLDivElement>();
   const page = useLivePage();
-  return (
-    <Clickable onOpen={onOpen} innerRef={ref}>
-      {env.previewUrl && (
-        <Frame ratio="9 / 16" dark>
-          {inView && (
-            <iframe
-              src={page(`/embed/caption.html?theme=${encodeURIComponent(theme)}&style=${encodeURIComponent(item.id)}`)}
-              title={t('{name} caption style', { name: item.name })}
-              tabIndex={-1}
-              allow="autoplay"
-              style={framed}
-            />
-          )}
-        </Frame>
-      )}
-      <Body item={item} />
-    </Clickable>
-  );
+  const src = env.previewUrl ? page(`/embed/caption.html?theme=${encodeURIComponent(theme)}&style=${encodeURIComponent(item.id)}&still=1`) : null;
+  return <PlayCard item={item} dark onOpen={onOpen} media={src ? (playing) => <LiveFrame src={src} title={t('{name} caption style', { name: item.name })} play={playing} /> : null} />;
 }
 
 const clock = (seconds: number) => `${Math.floor(seconds / 60)}:${String(Math.floor(seconds % 60)).padStart(2, '0')}`;

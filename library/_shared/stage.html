@@ -15,11 +15,23 @@
 //   /library/_shared/stage.html?theme=<theme>&piece=<category>/<name>[&t=<seconds>][&props=<json>]
 // With ?t= it shows that single moment and stays still. The parent page can also
 // post {seek: seconds} or {play: true} to scrub it.
+// With ?still it opens on its cover, one telling moment, and draws nothing more until told: {play: true} plays it from
+// the start, {rest: true} puts the cover back. For a page that shows many pieces at once.
 // A piece that wraps round the speaker (meta.wraps), shown over the footage (&clear), is drawn as it is in a made
 // video with "behind": "around": the sample clip, the piece's far half, the person cut out of the clip
 // (sample/person.webm, made by sample/make_person.py), then the near half.
 import {loadPiece} from './loader.js';
 const params = new URLSearchParams(location.search), id = params.get('piece'), el = document.getElementById('stage');
+const still = params.has('still');
+// A piece may keep clips of its own running out of sight (a 3D scene with a video on a wall). On its cover they stand still too:
+// what the piece starts is noted, and runs only while the piece plays.
+let resting = still;
+const started = new Set(), run = HTMLMediaElement.prototype.play;
+if (still) HTMLMediaElement.prototype.play = function () { started.add(this); return resting ? Promise.resolve() : run.call(this); };
+const rest = on => { resting = on; for (const v of started) on ? v.pause() : run.call(v).catch(() => {}); };
+// What the parent page asked for last, kept from before the piece is ready.
+let asked = null, obey = null;
+addEventListener('message', e => { asked = e.data; obey?.(asked); });
 try {
   const props = params.has('props') ? JSON.parse(params.get('props')) : undefined, theme = params.get('theme') || undefined;
   let piece = await loadPiece(el, id, props, theme), clips = null;
@@ -37,30 +49,38 @@ try {
   if (params.has('clear')) document.documentElement.style.background = document.body.style.background = el.style.background = 'transparent';
   if (piece.background) el.style.background = piece.background;
   const hold = piece.loops ? 0 : 0.8;   // rest on the end state before repeating, unless the piece is a seamless loop
-  let playing = !params.has('t'), origin = performance.now(), last = 0;
+  const cover = piece.duration * .5;   // built up by then, and not yet leaving
+  const first = params.has('t') ? Number(params.get('t')) : still ? cover : 0;
+  let last = 0;
   const show = t => { last = Math.max(0, Math.min(piece.duration, t)); piece.seek(last); };
-  show(params.has('t') ? Number(params.get('t')) : 0);
+  show(first);
   if (clips) {
     const {clip, person} = clips, both = [clip, person];
     await Promise.all(both.map(v => v.readyState >= 2 ? null : new Promise(r => v.addEventListener('loadeddata', r, {once: true}))));
-    if (params.has('t')) await Promise.all(both.map(v => new Promise(r => { v.addEventListener('seeked', r, {once: true}); v.currentTime = Number(params.get('t')) % clip.duration; })));
-    else {
-      await Promise.all(both.map(v => v.play().catch(() => {})));
-      // the cut-out follows the clip: two videos drift apart a little, so the person is pulled back onto the clip's frame
-      requestAnimationFrame(function sync() { if (Math.abs(person.currentTime - clip.currentTime) > .05) person.currentTime = clip.currentTime; requestAnimationFrame(sync); });
-    }
+    if (params.has('t') || still) await Promise.all(both.map(v => new Promise(r => { v.addEventListener('seeked', r, {once: true}); v.currentTime = first % clip.duration; })));
+    else await Promise.all(both.map(v => v.play().catch(() => {})));
   }
   window.piece = {duration: piece.duration, seek: show};
   window.__ready = true;
   parent.postMessage({piece: id, ready: true, duration: piece.duration}, '*');
-  addEventListener('message', e => {
-    if (typeof e.data?.seek === 'number') { playing = false; show(e.data.seek); }
-    if (e.data?.play) { playing = true; origin = performance.now() - last * 1000; }
-  });
-  requestAnimationFrame(function loop(now) {
-    if (playing) { show(((now - origin) / 1000) % (piece.duration + hold)); parent.postMessage({piece: id, t: last}, '*'); }
-    requestAnimationFrame(loop);
-  });
+  // It asks for frames only while it plays: a piece that stands still costs nothing.
+  let frame = 0, origin = 0;
+  const loop = now => {
+    show(((now - origin) / 1000) % (piece.duration + hold)); parent.postMessage({piece: id, t: last}, '*');
+    // the cut-out follows the clip: two videos drift apart a little, so the person is pulled back onto the clip's frame
+    if (clips && Math.abs(clips.person.currentTime - clips.clip.currentTime) > .05) clips.person.currentTime = clips.clip.currentTime;
+    frame = requestAnimationFrame(loop);
+  };
+  const stop = () => { cancelAnimationFrame(frame); frame = 0; };
+  const play = () => { stop(); origin = performance.now() - last * 1000; frame = requestAnimationFrame(loop); };
+  const setClips = (time, go) => { for (const v of clips ? [clips.clip, clips.person] : []) { v.pause(); v.currentTime = time % v.duration; if (go) v.play().catch(() => {}); } };
+  obey = data => {
+    if (typeof data?.seek === 'number') { stop(); show(data.seek); }
+    if (data?.play) { if (resting) { last = 0; rest(false); setClips(0, true); } play(); }
+    if (data?.rest && !resting) { stop(); rest(true); show(cover); setClips(cover, false); }
+  };
+  if (!params.has('t') && !still) play();
+  if (asked) obey(asked);
 } catch (error) {
   const box = document.getElementById('error'); box.style.display = 'block'; box.textContent = String(error.stack || error);
   window.__error = String(error);
