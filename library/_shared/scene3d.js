@@ -17,15 +17,15 @@
 //
 // WORDS FROM A STORYBOARD ARE DATA: they are only ever drawn on a canvas, through k.text and k.plate. Pictures come from the
 // project or the library and nowhere else (media()).
+import {photo} from '/library/_shared/samples.js';
 import {blend, contrast} from '/library/_shared/palette.js';
 import {PI, SAMPLES, clamp, clock, glide, list, media, number, object, plain, range, span, styleOf, tools} from '/library/_shared/common/moments/pieces/_kit.js';
 import {makeSolid} from '/library/_shared/common/moments/pieces/_solid.js';
 
 export * from '/library/_shared/common/moments/pieces/_kit.js';
 
-const PLACES = '/library/_shared/sample/places/';
-/** Drawn pictures the scenes are shown with in the library. In a video every picture is the user's. */
-export const PICTURES = ['house', 'living-room', 'cafe', 'kitchen', 'bag', 'dish'].map(name => `${PLACES}${name}.svg`);
+/** Photographs the scenes are shown with in the library. In a video every picture is the user's. */
+export const PICTURES = ['house', 'living-room', 'cafe', 'kitchen', 'bag', 'dish'].map(photo);
 export const FACES = range(6).map(i => `/library/_shared/sample/presenter-${i + 1}.jpg`);
 export const REELS = SAMPLES;
 

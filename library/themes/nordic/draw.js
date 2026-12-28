@@ -22,6 +22,7 @@
 // round), `main` fills areas, `second` is the soft ground. Nothing else is coloured but the pictures.
 import {blend, contrast} from '/library/_shared/palette.js';
 import {clamp, headOf, media, sampleShot} from '/library/_shared/common/moments/pieces/_kit.js';
+import {PHOTOS} from '/library/_shared/samples.js';
 import {waited, wordsOf} from '/library/_shared/timed.js';
 
 export {clamp};
@@ -183,20 +184,19 @@ function outline(cut, colour, width) {
   stamp(gap + width * 2); b.globalCompositeOperation = 'destination-out'; stamp(gap); b.drawImage(flat, 0, 0); return sheet;
 }
 
-/** The sample pictures of the library's pages: places drawn for it. */
-const SAMPLES = ['dish', 'cafe', 'living-room', 'kitchen', 'house', 'bag'].map(name => `/library/_shared/sample/places/${name}.svg`);
 const OWN = /^(\/(projects|library)\/|https:\/\/)/;
-async function load(images, most) {
-  const asked = (Array.isArray(images) ? images : []).filter(src => typeof src === 'string' && OWN.test(src)).slice(0, most), wanted = asked.length ? asked : SAMPLES;
+/** The pictures given, or the sample ones of the piece (library/_shared/samples.js). */
+async function load(images, most, samples = PHOTOS) {
+  const asked = (Array.isArray(images) ? images : []).filter(src => typeof src === 'string' && OWN.test(src)).slice(0, most), wanted = asked.length ? asked : samples;
   const found = await Promise.all(wanted.map(async src => { const image = new Image(); image.src = src; try { await image.decode(); return image; } catch { return null; } })); return found.filter(Boolean);
 }
 
 export function piece(defaults, {draw, beats = []}, {over = false, around = false, shot: films = false, stops = [], stills = [], ground = 'paper', stands = STANDS, leaves = false} = {}) {
-  return async (el, props = defaults, {look, palette} = {}) => {
+  return async (el, props = defaults, {look, palette, samples} = {}) => {
     const canvas = Object.assign(document.createElement('canvas'), {width: 1080, height: 1920}), c = canvas.getContext('2d'); Object.assign(canvas.style, {display: 'block', width: '100%', height: '100%', objectFit: 'cover'}); el.append(canvas);
     const {ground: _, images, ...sample} = defaults, p = wordsOf(sample, props), life = Number(props?.life) || 0, times = Array.isArray(props?.times) ? props.times : [], said = times.some(Number.isFinite);
     const font = name => String(name).replace(/["\\]/g, ''), fonts = {head: font(look?.head ?? 'Albert Sans'), body: font(look?.body ?? 'Albert Sans')};
-    const pictures = images === undefined ? [] : await load(props?.images, 12), film = {live: null, cut: null, held: []};
+    const pictures = images === undefined ? [] : await load(props?.images, 12, samples), film = {live: null, cut: null, held: []};
     const k = brush(inksOf(palette ?? DEFAULT, ['paper', 'soft', 'main'].includes(props?.ground) ? props.ground : ground), fonts, pictures, film);
     const clockOf = said ? waited(beats, times, Math.max(stands, life)) : t => t, given = typeof props?.shot?.frame === 'function' ? props.shot : null, source = films ? given ?? await sampleShot() : null, held = [];
     // the seconds at which the video is held: pipeline/shots.mjs works them out the same way

@@ -1,9 +1,10 @@
 // Direct messages: a client writes the word, and the answer with the link comes back by itself. For automatic replies, sales in
 // messages, a gift for a word. Props: name (the client), text (their word), title (your answer), note (what is behind the link), src.
-import {app, out, span, land, plain, PLACES} from '../../app.js';
+import {app, out, span, land, plain} from '../../app.js';
+import {photo} from '/library/_shared/samples.js';
 
 export const meta = {duration: 4.5, live: true, opens: true, person: true};
-export const defaults = {name: 'marta.studio', text: 'GUIDE', title: 'Here you are, Marta!', note: 'Guide: 7 hooks', src: PLACES[0]};
+export const defaults = {name: 'marta.studio', text: 'GUIDE', title: 'Here you are, Marta!', note: 'Guide: 7 hooks', src: photo('book')};
 
 export const mount = app(defaults, {beats: [.4, 1.2, 1.9]}, {name: p => p.name, icon: 'send', tone: 'day', accent: '#6A3DE8', h: 610, note: 'now'}, (a, p) => {
   const show = a.show(p.src), word = plain(p.text, 22), answer = plain(p.title, 34);

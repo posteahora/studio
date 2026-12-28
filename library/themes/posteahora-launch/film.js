@@ -98,11 +98,12 @@ const load = (images, defs, most) => Promise.all((Array.isArray(images) ? images
 }));
 
 export function film(defaults, drawings, {over = false, around = false, lift: raise = 0, stands = STANDS} = {}) {
-  return async (el, props, {look, palette, variant} = {}) => {
+  return async (el, props, {look, palette, variant, samples = []} = {}) => {
     const {draw, beats = [], lift = raise} = drawings[variant] ?? drawings.talk, C = inksOf(palette ?? {main: '#824CFF', dark: '#14161C', light: '#F6F7F9', second: '#E6F75A'}), fonts = {head: look?.head ?? 'Outfit', body: look?.body ?? 'Manrope'};
     const svg = document.createElementNS(NS, 'svg'), defs = document.createElementNS(NS, 'defs'), sheet = document.createElementNS(NS, 'g'), p = wordsOf(defaults, props), life = Number(props?.life) || 0;
     svg.setAttribute('viewBox', '0 0 360 640'); svg.setAttribute('preserveAspectRatio', 'xMidYMid slice'); Object.assign(svg.style, {display: 'block', width: '100%', height: '100%', overflow: 'hidden'}); svg.append(defs, sheet); el.append(svg);
-    const pictures = (await load(props?.images, defs, 8)).filter(Boolean);
+    // on the library's pages, which give no "life", published posts stand in for the pictures; a video without any keeps the drawn samples
+    const pictures = (await load(!life && !props?.images?.length ? samples : props?.images, defs, 8)).filter(Boolean);
     const clockOf = Array.isArray(props?.times) && props.times.some(Number.isFinite) ? waited(beats, props.times, Math.max(stands, life)) : t => t;
     return {seek(t) {
       const gone = over && life ? part(t, life - .22, .2) : 0, k = moves(tools(C, fonts), fonts, pictures), drawn = draw(k, p, clockOf(t));

@@ -38,7 +38,7 @@ function knitted(k) {
   const along = (sign, at, step, colour, from = 0) => k.mark(c => k.saved(c, () => { c.fillStyle = wool(c, colour); for (let x = from; x < 60; x += step) sign.forEach((r, j) => r.forEach((lit, i) => { if (lit) c.fillRect((x + i) * CELL[0], (at + j) * CELL[1], CELL[0], CELL[1]); })); }));
   const T = (x, y, s, size, colour, o = {}) => k.words(big, x, y, up(s), size, own && size >= 21 ? c => wool(c, colour, size > 60 ? .7 : .46) : colour, o);
   const wide = (s, size, face = big) => k.wideOf(face === big ? up(s) : s, size, face), wrap = (s, size, room, most, face = big) => k.wrapOf(face === big ? up(s) : s, size, room, most, face);
-  const head = (x, y, s, size, colour = k.K, {room = 304, most = 2, q = 1, ...o} = {}) => { const w = wrap(s, size, room, most); let left = q >= 1 ? Infinity : Math.floor(q * w.rows.join('').length); return w.rows.map((row, i) => { const seen = row.slice(0, Math.max(0, left)); left -= row.length; return T(x, y + i * w.size * k.lead, seen, w.size, colour, {...o, of: up(row), fit: 400}); }).join(''); };
+  const head = (x, y, s, size, colour = k.K, {room = 268, most = 2, q = 1, ...o} = {}) => { const w = wrap(s, size, room, most); let left = q >= 1 ? Infinity : Math.floor(q * w.rows.join('').length); return w.rows.map((row, i) => { const seen = row.slice(0, Math.max(0, left)); left -= row.length; return T(x, y + i * w.size * k.lead, seen, w.size, colour, {...o, of: up(row), fit: 400}); }).join(''); };
   const jumper = () => k.kept(`knitted ${GREEN} ${G} ${k.second}`, () => stitched(0, 0, 360, 640, GREEN) + along(ZIG, 4, 6, G) + along(DOTS, 10, 4, k.second) + along(DOTS, 2, 4, k.second) + along(LINE, 102, 1, G) + along(DOTS, 104, 4, k.second) + along(FIR, 106, 12, G, 2) + along(DOTS, 118, 4, k.second) + along(STAR, 120, 10, G, 1));
   const thread = (x, y, w, h, colour = k.second) => k.mark(c => k.saved(c, () => { c.beginPath(); c.roundRect(x + 6, y + 6, w - 12, h - 12, 5); c.setLineDash([7, 5]); c.lineCap = 'round'; c.strokeStyle = colour; c.lineWidth = 2; c.stroke(); }));
   const patch = (x, y, w, h) => k.raised(R(x, y, w, h, G, 8), {y: 3, b: 8, o: .4}) + thread(x, y, w, h);
@@ -48,16 +48,16 @@ function knitted(k) {
   const band = (y, h) => k.raised(k.clip(-4, y, 368, h, k.g({y: y % 5}, stitched(-6, y - 10, 372, h + 20, G)) + k.g({y: y + 6 - 20}, along(DOTS, 4, 4, GREEN)) + k.g({y: y + h - 11 - 20}, along(DOTS, 4, 4, GREEN))), {y: 4, b: 9, o: .36});
   return {
     size: 52, lead: .78, rad: 7, pad: 14, stroke: 2.8, T, wide, wrap, head, sized: (s, size, room, face = big) => k.sizedOf(face === big ? up(s) : s, size, room, face), stitched, along, jumper, thread, patch, mat: patch, TOYS: [W, k.second, blend(G, W, .62), blend(k.second, W, .5)], band, hem, signs: {FLAKE, FIR, STAR, ZIG, DOTS},
-    tall: (s, size, room = 280, most = 2) => { const w = wrap(s, size, room, most); return w.rows.length * w.size * .78; },
+    tall: (s, size, room = 260, most = 2) => { const w = wrap(s, size, room, most); return w.rows.length * w.size * .78; },
     ground: () => jumper(),
-    title: (t, s, {size = k.size, y = 102, room = 280, bare = true} = {}) => k.in(t, .04, (bare ? patch(20, y - 14, 320, k.tall(s, size, room) + 22) : '') + head(180, y + size * .64, s, size, k.K, {room, a: 'middle'})),
+    title: (t, s, {size = k.size, y = 102, room = 260, bare = true} = {}) => k.in(t, .04, (bare ? patch(16, y - 14, 292, k.tall(s, size, room) + 22) : '') + head(162, y + size * .64, s, size, k.K, {room, a: 'middle'})),
     page(t, {title = '', photo: i = null, share = .4, size = k.size} = {}) {
       const top = 88, y0 = title ? 102 + k.tall(title, size) + 8 : 106, py = i === null ? 0 : Math.round(640 * (1 - share)), foot = i === null ? 490 : Math.min(490, py - 24);
-      return {m: jumper() + (i === null ? '' : k.in(t, .1, k.raised(R(20, py, 320, 600 - py, G, 8), {y: 3, b: 8, o: .4}) + k.clip(27, py + 7, 306, 586 - py, k.photo(i, 27, py + 7, 306, 586 - py, 1.08 - .08 * soft(part(t, .1, 3))), 4) + thread(23, py + 3, 314, 594 - py), 1)) + patch(20, top, 320, foot + 14 - top) + (title ? k.title(t, title, {size, bare: false}) : ''), x: 40, y: y0, w: 280, h: foot - y0 - 4, ax: 180, a: 'middle'};
+      return {m: jumper() + (i === null ? '' : k.in(t, .1, k.raised(R(20, py, 320, 600 - py, G, 8), {y: 3, b: 8, o: .4}) + k.clip(27, py + 7, 306, 586 - py, k.photo(i, 27, py + 7, 306, 586 - py, 1.08 - .08 * soft(part(t, .1, 3))), 4) + thread(23, py + 3, 314, 594 - py), 1)) + patch(16, top, 292, foot + 14 - top) + (title ? k.title(t, title, {size, bare: false}) : ''), x: 32, y: y0, w: 260, h: foot - y0 - 4, ax: 162, a: 'middle'};
     },
     stage(t, {title = '', share = .52, size = k.size} = {}) {
       const y = Math.round(640 * (1 - share)), y0 = title ? 102 + k.tall(title, size) + 8 : 104, q = glide(part(t, 0, .6));
-      return {m: jumper() + R(mix(-20, 20, q), mix(-20, y - 8, q), mix(400, 320, q), mix(700, 616 - y, q), G, 8) + k.window(mix(0, 27, q), mix(0, y - 1, q), mix(360, 306, q), mix(640, 602 - y, q), 1) + (q >= 1 ? thread(23, y - 5, 314, 610 - y) : '') + k.g({o: q}, patch(20, 88, 320, y - 20 - 88)) + (title ? k.title(Math.max(0, t - .3), title, {size, bare: false}) : ''), x: 40, y: y0, w: 280, h: y - 32 - y0, ax: 180, a: 'middle', win: [27, y - 1, 306, 602 - y]};
+      return {m: jumper() + R(mix(-20, 20, q), mix(-20, y - 8, q), mix(400, 320, q), mix(700, 616 - y, q), G, 8) + k.window(mix(0, 27, q), mix(0, y - 1, q), mix(360, 306, q), mix(640, 602 - y, q), 1) + (q >= 1 ? thread(23, y - 5, 314, 610 - y) : '') + k.g({o: q}, patch(16, 88, 292, y - 20 - 88)) + (title ? k.title(Math.max(0, t - .3), title, {size, bare: false}) : ''), x: 32, y: y0, w: 260, h: y - 32 - y0, ax: 162, a: 'middle', win: [27, y - 1, 306, 602 - y]};
     },
     rule: (x, y, w, q = 1, colour = L) => range(Math.floor(w * q / 9)).map(i => R(x + i * 9, y - 1, 5.4, 2, colour, 1)).join(''),
     row(x, y, w, h, {n, head: s, sub, value, on, q = 1}) {
@@ -65,7 +65,7 @@ function knitted(k) {
       return (n === undefined ? '' : T(x + 18, y + h / 2 + 15, n, 48, Q, {a: 'middle', fit: 40})) + T(l, base, s, 33, k.K, {fit: room}) + (sub ? M(l, base + 22, sub, 18, S, {fit: room}) : '') + (value ? T(x + w, base, value, 31, on ? Q : k.K, {a: 'end', fit: 88}) : '') + k.rule(l, y + h - 2, w - (l - x), q);
     },
     panel: (x, y, w, h, {on = false} = {}) => R(x, y, w, h, on ? Q : blend(G, GREEN, .13), 7) + (on ? thread(x - 2, y - 2, w + 4, h + 4) : ''),
-    tag(x, y, s, size = 18, {f = Q, c, a = 'start', room = 290} = {}) { const z = k.sizedOf(s, size, room - size * 1.6, small), w = k.wideOf(s, z, small) + size * 1.6, l = a === 'middle' ? x - w / 2 : a === 'end' ? x - w : x, h = size * 1.8; return R(l, y - size * 1.24, w, h, f, 6) + k.outline(l + 3.5, y - size * 1.24 + 3.5, w - 7, h - 7, f === k.second ? G : k.second, 1.2, 4) + M(l + w / 2, y, s, z, c ?? k.on(f), {a: 'middle', fit: w}); },
+    tag(x, y, s, size = 18, {f = Q, c, a = 'start', room = 268} = {}) { const z = k.sizedOf(s, size, room - size * 1.6, small), w = k.wideOf(s, z, small) + size * 1.6, l = a === 'middle' ? x - w / 2 : a === 'end' ? x - w : x, h = size * 1.8; return R(l, y - size * 1.24, w, h, f, 6) + k.outline(l + 3.5, y - size * 1.24 + 3.5, w - 7, h - 7, f === k.second ? G : k.second, 1.2, 4) + M(l + w / 2, y, s, z, c ?? k.on(f), {a: 'middle', fit: w}); },
     hi: (x, y, w, size, q = 1) => range(Math.floor(w * q / 9)).map(i => R(x + i * 9, y + size * .1, 6, 4, k.second, 2)).join(''),
     ring: (x, y, r, q, {w = 20} = {}) => k.O(x, y, r, null, {stroke: blend(G, GREEN, .16), sw: w}) + (q > 0 ? P(k.arc(x, y, r, 0, Math.min(.9999, q)), null, {stroke: Q, sw: w}) + P(k.arc(x, y, r, 0, Math.min(.9999, q)), null, {stroke: k.second, sw: 1.6, dash: [6, 5]}) : ''),
     bar: (x, y, w, h, q, {i = 0, on = false} = {}) => R(x, y, w, h, blend(G, GREEN, .16), 4) + (h > 13 && q > 0 ? k.clip(x, y, w * q, h, stitched(x, y, w, h, on ? Q : k.hues[(i + 1) % k.hues.length]), 4) : R(x, y, w * q, h, on ? Q : k.hues[(i + 1) % k.hues.length], 4)),
@@ -90,14 +90,14 @@ function evening(k) {
   return {
     size: 47, lead: .94, rad: 14, pad: 14, stroke: 1.7, quill: ITALIC[k.small.font], tree, garland, bauble, shade, gold, stands,
     ground: t => tree() + garland(t, 58, {q: glide(part(t, 0, .9))}) + garland(t, 540, {a: 28, q: glide(part(t, .1, .9))}),
-    title: (t, s, {size = k.size, y = 102, room = 300} = {}) => k.in(t, .04, k.head(180, y + size * .74, s, size, K, {room, a: 'middle'})),
+    title: (t, s, {size = k.size, y = 102, room = 268} = {}) => k.in(t, .04, k.head(162, y + size * .74, s, size, K, {room, a: 'middle'})),
     page(t, {title = '', photo: i = null, share = .4, size = k.size} = {}) {
-      const y0 = title ? 102 + k.tall(title, size, 300) + 14 : 108, py = i === null ? 0 : Math.round(640 * (1 - share)), foot = i === null ? 500 : Math.min(FOOT, py - 14), q = glide(part(t, .1, .7));
-      return {m: (i === null ? k.ground(t) : tree() + garland(t, 58) + (q > 0 ? k.g({y: 40 * (1 - q), o: q}, gold(24, py, 312, 616 - py, k.photo(i, 24, py, 312, 616 - py, 1.08 - .08 * soft(part(t, .1, 3))), 44)) : '')) + (title ? k.title(t, title, {size}) : ''), x: 30, y: y0, w: 300, h: foot - y0, ax: 180, a: 'middle'};
+      const y0 = title ? 102 + k.tall(title, size, 268) + 14 : 108, py = i === null ? 0 : Math.round(640 * (1 - share)), foot = i === null ? 500 : Math.min(FOOT, py - 14), q = glide(part(t, .1, .7));
+      return {m: (i === null ? k.ground(t) : tree() + garland(t, 58) + (q > 0 ? k.g({y: 40 * (1 - q), o: q}, gold(24, py, 312, 616 - py, k.photo(i, 24, py, 312, 616 - py, 1.08 - .08 * soft(part(t, .1, 3))), 44)) : '')) + (title ? k.title(t, title, {size}) : ''), x: 28, y: y0, w: 268, h: foot - y0, ax: 162, a: 'middle'};
     },
     stage(t, {title = '', share = .52, size = k.size} = {}) {
-      const y = Math.round(640 * (1 - share)), y0 = title ? 102 + k.tall(title, size, 300) + 8 : 106, q = glide(part(t, 0, .7));
-      return {m: k.live() + stands(y + 22, q) + garland(t, 58, {q}) + (title ? k.title(Math.max(0, t - .3), title, {size}) : ''), x: 30, y: y0, w: 300, h: y - 6 - y0, ax: 180, a: 'middle', win: [0, y, 360, 640 - y]};
+      const y = Math.round(640 * (1 - share)), y0 = title ? 102 + k.tall(title, size, 268) + 8 : 106, q = glide(part(t, 0, .7));
+      return {m: k.live() + stands(y + 22, q) + garland(t, 58, {q}) + (title ? k.title(Math.max(0, t - .3), title, {size}) : ''), x: 28, y: y0, w: 268, h: y - 6 - y0, ax: 162, a: 'middle', win: [0, y, 360, 640 - y]};
     },
     rule: (x, y, w, q = 1, colour = B) => R(x, y - .5, w * q, 1, colour),
     row(x, y, w, h, {n, head, sub, value, on, q = 1}) {
@@ -105,13 +105,13 @@ function evening(k) {
       return (n === undefined ? '' : R(x + 20, y + h / 2 + 2 - r - 7, 8, 7, Q, 2) + O(x + 24, y + h / 2 + 2, r, N, {o: .6}) + O(x + 24, y + h / 2 + 2, r, null, {stroke: Q, sw: 1.3}) + T(x + 24, y + h / 2 + 10, n, 27, K, {a: 'middle', fit: r * 1.5})) + T(l, base, head, 33, K, {fit: room}) + (sub ? M(l, base + 24, sub, 21, S, {fit: room}) : '') + (value ? T(x + w, base, value, 30, on ? Q : K, {a: 'end', fit: 92}) : '') + k.rule(l, y + h - 2, w - (l - x), q);
     },
     panel: (x, y, w, h, {on = false} = {}) => R(x, y, w, h, on ? Q : N, Math.min(h / 2, 22), on ? 1 : .5) + (on ? '' : k.outline(x + .6, y + .6, w - 1.2, h - 1.2, blend(Q, G, .45), 1, Math.min(h / 2, 22))),
-    tag(x, y, s, size = 18, {f = Q, c, a = 'start', room = 300} = {}) { const z = k.sized(s, size * 1.14, room - size * 1.6, k.small), w = k.wide(s, z, k.small) + size * 1.6, l = a === 'middle' ? x - w / 2 : a === 'end' ? x - w : x; return R(l, y - size * 1.2, w, size * 1.72, f, size) + (f === k.CARD ? k.outline(l + .6, y - size * 1.2 + .6, w - 1.2, size * 1.72 - 1.2, Q, 1.1, size) : '') + M(l + w / 2, y, s, z, c ?? k.on(f), {a: 'middle', fit: w}); },
+    tag(x, y, s, size = 18, {f = Q, c, a = 'start', room = 268} = {}) { const z = k.sized(s, size * 1.14, room - size * 1.6, k.small), w = k.wide(s, z, k.small) + size * 1.6, l = a === 'middle' ? x - w / 2 : a === 'end' ? x - w : x; return R(l, y - size * 1.2, w, size * 1.72, f, size) + (f === k.CARD ? k.outline(l + .6, y - size * 1.2 + .6, w - 1.2, size * 1.72 - 1.2, Q, 1.1, size) : '') + M(l + w / 2, y, s, z, c ?? k.on(f), {a: 'middle', fit: w}); },
     hi: (x, y, w, size, q = 1) => R(x, y + size * .18, w * q, 1.6, Q),
     ring: (x, y, r, q, {w = 20} = {}) => O(x, y, r, null, {stroke: B, sw: 1.4}) + (q > 0 ? k.glow(P(k.arc(x, y, r, 0, Math.min(.9999, q)), null, {stroke: Q, sw: w * .3}), lamp, 5) : ''),
     bar: (x, y, w, h, q, {i = 0, on = false} = {}) => R(x, y, w, h, B, h / 2, .5) + (on ? k.glow(R(x, y, w * q, h, Q, h / 2), lamp, 4) : R(x, y, w * q, h, k.hues[(i + 1) % k.hues.length], h / 2)),
     col: (x, foot, w, h, q, {on = false} = {}) => h * q < 2 ? '' : k.fade(x, foot - h * q, w, h * q, on ? [[0, Q], [1, Q, .35]] : [[0, blend(G, Q, .42)], [1, blend(G, Q, .42), .3]]) + R(x, foot - h * q - 1, w, 2, on ? blend(Q, WHITE, .4) : Q),
     pic: (i, x, y, w, h) => gold(x, y + 1, w, h - 2, k.photo(i, x, y, w, h)),
-    cardOf: (x, y, w, h, t = 0) => shade(y - 38) + garland(t, y - 16, {a: 12, x: 34, w: 292, n: 8, s: .56}),
+    cardOf: (x, y, w, h, t = 0) => shade(y - 38) + garland(t, y - 16, {a: 12, x, w, n: 8, s: .56}),
     arrive: (q, x, y, w, h, marks) => k.g({y: 18 * (1 - q), o: q}, marks),
   };
 }
@@ -136,14 +136,14 @@ function paper(k) {
   return {
     size: 38, lead: 1.08, rad: 14, pad: 18, stroke: 2.8, hill, fir, house, flake, falling, sky, town, framed, stands, snow, near, wave,
     ground: t => sky(t) + town(538),
-    title: (t, s, {size = k.size, y = 96, room = 308} = {}) => k.in(t, .04, k.head(180, y + size * .84, s, size, K, {room, a: 'middle'})),
+    title: (t, s, {size = k.size, y = 96, room = 268} = {}) => k.in(t, .04, k.head(162, y + size * .84, s, size, K, {room, a: 'middle'})),
     page(t, {title = '', photo: i = null, share = .4, size = k.size} = {}) {
-      const y0 = title ? 96 + k.tall(title, size, 308) + 12 : 104, py = i === null ? 0 : Math.round(640 * (1 - share)), foot = i === null ? 504 : Math.min(FOOT, py - 20), q = glide(part(t, .1, .7));
-      return {m: (i === null ? k.ground(t) : sky(t) + (q > 0 ? k.g({y: 300 * (1 - q)}, hill(py - 8, 7, snow, 1) + k.within(wave(py + 1, 7, 1), k.photo(i, 0, py - 10, 360, 650 - py, 1.08 - .08 * soft(part(t, .1, 3)))) + hill(612, 6, snow, 3) + fir(30, 636, .8) + fir(334, 638, .9)) : '')) + (title ? k.title(t, title, {size}) : ''), x: 28, y: y0, w: 304, h: foot - y0, ax: 180, a: 'middle'};
+      const y0 = title ? 96 + k.tall(title, size, 268) + 12 : 104, py = i === null ? 0 : Math.round(640 * (1 - share)), foot = i === null ? 504 : Math.min(FOOT, py - 20), q = glide(part(t, .1, .7));
+      return {m: (i === null ? k.ground(t) : sky(t) + (q > 0 ? k.g({y: 300 * (1 - q)}, hill(py - 8, 7, snow, 1) + k.within(wave(py + 1, 7, 1), k.photo(i, 0, py - 10, 360, 650 - py, 1.08 - .08 * soft(part(t, .1, 3)))) + hill(612, 6, snow, 3) + fir(30, 636, .8) + fir(334, 638, .9)) : '')) + (title ? k.title(t, title, {size}) : ''), x: 28, y: y0, w: 268, h: foot - y0, ax: 162, a: 'middle'};
     },
     stage(t, {title = '', share = .52, size = k.size} = {}) {
-      const y = Math.round(640 * (1 - share)), y0 = title ? 96 + k.tall(title, size, 308) + 8 : 100, q = glide(part(t, 0, .7));
-      return {m: k.live() + stands(t, y + 24, q) + (title ? k.title(Math.max(0, t - .3), title, {size}) : ''), x: 28, y: y0, w: 304, h: y - 4 - y0, ax: 180, a: 'middle', win: [0, y, 360, 640 - y]};
+      const y = Math.round(640 * (1 - share)), y0 = title ? 96 + k.tall(title, size, 268) + 8 : 100, q = glide(part(t, 0, .7));
+      return {m: k.live() + stands(t, y + 24, q) + (title ? k.title(Math.max(0, t - .3), title, {size}) : ''), x: 28, y: y0, w: 268, h: y - 4 - y0, ax: 162, a: 'middle', win: [0, y, 360, 640 - y]};
     },
     rule: (x, y, w, q = 1, colour = blend(G, K, .22)) => R(x, y - .7, w * q, 1.4, colour, 1),
     row(x, y, w, h, {n, head, sub, value, on, q = 1}) {
@@ -151,7 +151,7 @@ function paper(k) {
       return k.raised(R(x, top, w * mix(.9, 1, q), v, snow, 16), {y: 3, b: 7, o: .15}) + (n === undefined ? '' : O(x + 30, top + v / 2, 17, Q) + T(x + 30, top + v / 2 + 7, n, 20, k.on(Q), {a: 'middle', fit: 24})) + T(l, base, head, 25, K, {fit: room}) + (sub ? M(l, base + 22, sub, 18, S, {fit: room}) : '') + (value ? T(x + w - 14, base, value, 23, on ? Q : K, {a: 'end', fit: 84}) : '');
     },
     panel: (x, y, w, h, {on = false} = {}) => k.raised(R(x, y, w, h, on ? Q : snow, 14), {y: 3, b: 7, o: .15}),
-    tag(x, y, s, size = 18, {f = Q, c, a = 'start', room = 304} = {}) { const z = k.sized(s, size, room - size * 1.5, k.small), w = k.wide(s, z, k.small) + size * 1.5, l = a === 'middle' ? x - w / 2 : a === 'end' ? x - w : x; return k.raised(R(l, y - size * 1.24, w, size * 1.8, f, size), {y: 2, b: 5, o: .22}) + M(l + w / 2, y, s, z, c ?? k.on(f), {a: 'middle', fit: w}); },
+    tag(x, y, s, size = 18, {f = Q, c, a = 'start', room = 268} = {}) { const z = k.sized(s, size, room - size * 1.5, k.small), w = k.wide(s, z, k.small) + size * 1.5, l = a === 'middle' ? x - w / 2 : a === 'end' ? x - w : x; return k.raised(R(l, y - size * 1.24, w, size * 1.8, f, size), {y: 2, b: 5, o: .22}) + M(l + w / 2, y, s, z, c ?? k.on(f), {a: 'middle', fit: w}); },
     hi: (x, y, w, size, q = 1) => R(x, y + size * .16, w * q, 6, k.second, 3),
     ring: (x, y, r, q, {w = 20} = {}) => k.raised(O(x, y, r + w * .9, snow), {y: 4, b: 10, o: .16}) + O(x, y, r, null, {stroke: far, sw: w}) + (q > 0 ? P(k.arc(x, y, r, 0, Math.min(.9999, q)), null, {stroke: Q, sw: w, cap: 'round'}) : ''),
     bar: (x, y, w, h, q, {i = 0, on = false} = {}) => R(x, y, w, h, snow, h / 2, .8) + R(x, y, w * q, h, on ? Q : k.hues[(i + 1) % k.hues.length], h / 2),

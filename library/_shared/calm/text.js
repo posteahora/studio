@@ -52,8 +52,8 @@ export const book = {defaults: {images: [], title: 'The quiet kitchen', author: 
 }};
 
 export const coupon = {defaults: {value: '-20%', label: 'on your first order', code: 'HOLA20', note: 'until Sunday'}, beats: [.3, 1.3], draw(k, p, t) {
-  const b = k.page(t), h = Math.min(330, b.h); return b.m + k.in(t, .05, k.panel(b.x, b.y, b.w, h) + k.T(180, b.y + 108, p.value, 82, k.inkOf(false), {a: 'middle', fit: 236}) + k.M(180, b.y + 146, p.label, 22, k.quietOf(false), {a: 'middle', fit: b.w - 40}))
-    + k.D([[b.x + 14, b.y + 182], [b.x + b.w - 14, b.y + 182]], k.quietOf(false), 1.6, glide(part(t, .8, .5)), {dash: [5, 6]}) + k.in(t, 1.3, k.tag(180, b.y + 246, p.code, 34, {a: 'middle', room: b.w - 40}) + k.M(180, b.y + 298, p.note, 20, k.quietOf(false), {a: 'middle', fit: b.w - 40}), 1);
+  const b = k.page(t), h = Math.min(330, b.h); return b.m + k.in(t, .05, k.panel(b.x, b.y, b.w, h) + k.T(b.x + b.w / 2, b.y + 108, p.value, 82, k.inkOf(false), {a: 'middle', fit: b.w - 48}) + k.M(b.x + b.w / 2, b.y + 146, p.label, 22, k.quietOf(false), {a: 'middle', fit: b.w - 40}))
+    + k.D([[b.x + 14, b.y + 182], [b.x + b.w - 14, b.y + 182]], k.quietOf(false), 1.6, glide(part(t, .8, .5)), {dash: [5, 6]}) + k.in(t, 1.3, k.tag(b.x + b.w / 2, b.y + 246, p.code, 34, {a: 'middle', room: b.w - 40}) + k.M(b.x + b.w / 2, b.y + 298, p.note, 20, k.quietOf(false), {a: 'middle', fit: b.w - 40}), 1);
 }};
 
 export const giveaway = {defaults: {images: [], title: 'We give one away', items: ['Follow the page', 'Tag a friend', 'Save this reel'], note: 'winner on Friday'}, beats: [.8, 1.4, 2], draw(k, p, t) {

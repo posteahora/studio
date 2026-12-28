@@ -12,7 +12,7 @@ const WEIGHTS = {'Josefin Sans': [300, 400], 'Poppins': [300, 400], 'Montserrat'
 const FACES = {only: [['Jost', 400, -.01], ['Jost', 400]]};
 
 export const {make, brush, piece} = hand({fallback: DEFAULT, inks, faces: facesFrom(FACES, ['Jost', 'Jost'], WEIGHTS), tools: k => {
-  const {T, M, R, O, P, clip, photo, G, K, S, Q, L} = k, X = 30, W = 300;
+  const {T, M, R, O, P, clip, photo, G, K, S, Q, L} = k, X = 28, W = 268;
   const field = () => R(0, 0, 360, 640, G), hoop = (x, y, r, q = 1, c = Q) => O(x, y, r, null, {stroke: Q, sw: 1.8}) + (q > 0 ? k.slice(x, y, r, 0, q, c) : '');
   return {
     size: 38, lead: 1.13, hoop, field, pad: 0,

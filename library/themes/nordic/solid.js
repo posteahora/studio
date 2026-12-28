@@ -13,6 +13,7 @@
 // shot     shows the person's own video: s.live(w, h, sy) and s.cut(w, h) are its textures
 import {media, sampleShot} from '/library/_shared/common/moments/pieces/_kit.js';
 import {makeSolid} from '/library/_shared/common/moments/pieces/_solid.js';
+import {PHOTOS} from '/library/_shared/samples.js';
 import {solids} from '/library/_shared/scene3d.js';
 import {blend} from '/library/_shared/palette.js';
 import {waited, wordsOf} from '/library/_shared/timed.js';
@@ -20,12 +21,11 @@ import {DEFAULT, brush, clamp, glide, inksOf, mix, part, soft} from './draw.js';
 
 export {clamp, glide, mix, part, soft};
 export const PI = Math.PI, UNIT = 100 / 3, STANDS = 4;
-const SAMPLES = ['dish', 'cafe', 'living-room', 'kitchen', 'house', 'bag'].map(name => `/library/_shared/sample/places/${name}.svg`);
 
 export function solid(defaults, {build, beats = []}, {around = false, shot: films = false} = {}) {
-  return async (el, props = defaults, {look, palette} = {}) => {
+  return async (el, props = defaults, {look, palette, samples = PHOTOS} = {}) => {
     const {images, ground: _, ...sample} = defaults, p = wordsOf(sample, props), query = new URLSearchParams(location.search), exact = query.has('render') && !query.has('embed'), life = Number(props?.life) || 0, times = Array.isArray(props?.times) ? props.times : [];
-    const asked = (Array.isArray(props?.images) ? props.images : []).filter(src => typeof src === 'string' && src).slice(0, 12), held = images === undefined ? [] : await Promise.all((asked.length ? asked : SAMPLES).map(src => media(src, exact)));
+    const asked = (Array.isArray(props?.images) ? props.images : []).filter(src => typeof src === 'string' && src).slice(0, 12), held = images === undefined ? [] : await Promise.all((asked.length ? asked : samples).map(src => media(src, exact)));
     const C = inksOf(palette ?? DEFAULT, ['paper', 'soft', 'main'].includes(props?.ground) ? props.ground : 'paper'), night = palette?.ground === 'dark', name = font => String(font).replace(/["\\]/g, '');
     // what solids are made of: white on a light paper, a lighter shade of it on a dark one
     Object.assign(C, {white: blend(C.N, C.W, night ? .16 : .55), side: blend(C.N, night ? C.W : C.K, night ? .3 : .1), edge: night ? blend(C.N, C.W, .4) : C.W});

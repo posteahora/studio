@@ -6,10 +6,11 @@
 // `props.joined` [before, after] is for windows that follow one another on a cut: true where a neighbour stands there already, so the
 // window does not arrive (or leave) again and its parts are there at once. `big: true` sets the name in the header larger, where it is the question of the screen.
 // `full: true` makes the window a whole phone screen (960 x 1230) with the shot shown inside it by a.shot(), and no person in front.
+import {photo} from '../../_shared/samples.js';
 import {moment, headOf, glide, out, land, span, mix, clamp, plain, list, object, number, figure, range, PI} from '../../_shared/common/moments/pieces/_kit.js';
 
 export {glide, out, land, span, mix, clamp, plain, list, object, number, figure, range, PI};
-export const PLACES = ['kitchen', 'living-room', 'cafe', 'house', 'dish', 'bag'].map(name => `/library/_shared/sample/places/${name}.svg`);
+export const PLACES = ['kitchen', 'living-room', 'cafe', 'house', 'dish', 'bag'].map(photo);
 const UI = '"Geist"', MONO = '"Geist Mono"', SERIF = '"Source Serif 4"';
 const TONES = {
   day: {bg: '#FFFFFF', panel: '#F3F3F1', line: '#E5E5E2', ink: '#17181A', soft: '#6C6F74'},

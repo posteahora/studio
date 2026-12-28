@@ -11,6 +11,7 @@
 // The picture: k.live is the shot at this moment, k.cut the same with everything but the person cut away (pieces with
 // `person: true` in their meta). In a render both are the finished picture (after zooms, look and layout), made for
 // each frame by pipeline/composite.py. In the live preview the cut-out is a soft outline round the face.
+import {POSTS} from '/library/_shared/samples.js';
 import {blend, contrast, shadesOf} from '/library/_shared/palette.js';
 
 export const PI = Math.PI;
@@ -39,9 +40,8 @@ export const number = value => { const n = typeof value === 'number' || typeof v
 /** 12480 as "12.480" or "12,480": the separator is the storyboard's. */
 export const figure = (n, thousands = ',') => String(Math.round(n)).replace(/\B(?=(\d{3})+(?!\d))/g, plain(thousands, 1) || ' ');
 
-const REELS = '/library/_shared/signature/reels/';
-/** The sample reels a piece is demonstrated with. */
-export const SAMPLES = ['batch_filming_day', 'hooks_that_stop_the_scroll', 'my_first_viral_reel', 'one_video_five_networks', 'plan_a_week_of_posts', 'posting_without_burnout', 'reply_to_every_comment', 'what_to_post_on_monday'].map(name => `${REELS}${name}.mp4`);
+/** The sample posts and reels a piece is demonstrated with. */
+export const SAMPLES = POSTS;
 
 // ---------- time ----------
 /**

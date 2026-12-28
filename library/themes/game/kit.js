@@ -105,4 +105,4 @@ function tools(k) {
   return {pixels, sprite, coin, heart, star, cloud, block, word, ground, hill, sky, turf, tileWide, built, win, field, parchment, tree, night, scan, bar, rays, button, orb, gold, ribbon, finger, pill, confetti, pin, streets, arrow, mini, dusk, band, icon, typing, plus};
 }
 
-export const piece = sheet({fallback: DEFAULT, inks: inksOf, faces: facesOf, tools, brush: look => ({accents: {font: OWN, narrow: 'Jersey 10', tall, signs}, edge: look === 'mobile' || look === 'world' ? 6 : 5, lead: look === 'platformer' || look === 'arcade' ? 1.5 : 1.02})});
+export const piece = sheet({fallback: DEFAULT, inks: inksOf, faces: facesOf, tools, brush: look => ({aside: 14, room: 276, accents: {font: OWN, narrow: 'Jersey 10', tall, signs}, edge: look === 'mobile' || look === 'world' ? 6 : 5, lead: look === 'platformer' || look === 'arcade' ? 1.5 : 1.02})});

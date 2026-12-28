@@ -16,17 +16,17 @@ export const {make, brush, piece} = hand({fallback: DEFAULT, inks, faces: facesF
   /** An index card with its tab from tx, tw wide, and a word on it. */
   const tab = (x, y, w, h, f, tx, tw, s = '') => P(`M${x} ${y + 10}V${y + h}H${x + w}V${y + 10}a10 10 0 0 0 -10 -10H${tx + tw + 18}c-10 0 -10 -26 -20 -26H${tx + 8}c-10 0 -10 26 -20 26H${x + 10}a10 10 0 0 0 -10 10Z`, f) + (s === '' ? '' : M(tx + tw / 2, y + 2, s, 18, k.on(f), {a: 'middle', fit: tw - 8}));
   const box = (x, y, s, q = 0) => R(x, y, s, s, q > 0 ? K : 'transparent', s * .27) + P(`M${x + s * .27} ${y}h${s * .46}a${s * .27} ${s * .27} 0 0 1 ${s * .27} ${s * .27}v${s * .46}a${s * .27} ${s * .27} 0 0 1 ${-s * .27} ${s * .27}h${-s * .46}a${s * .27} ${s * .27} 0 0 1 ${-s * .27} ${-s * .27}v${-s * .46}a${s * .27} ${s * .27} 0 0 1 ${s * .27} ${-s * .27}Z`, null, {stroke: K, sw: 2}) + (q > 0 ? D([[x + s * .24, y + s * .52], [x + s * .44, y + s * .72], [x + s * .78, y + s * .28]], W, s * .13, q, {cap: 'round'}) : '');
-  const table = (t = 9) => { const q = i => 60 * (1 - glide(part(t, i * .07, .5))); return R(0, 0, 360, 640, G) + tab(20, 92 + q(0), 320, 560, A, 236, 76) + tab(20, 104 + q(1), 320, 560, green, 140, 76) + tab(20, 116 + q(2), 320, 560, W, 44, 76); };
+  const table = (t = 9) => { const q = i => 60 * (1 - glide(part(t, i * .07, .5))); return R(0, 0, 360, 640, G) + tab(14, 92 + q(0), 300, 560, A, 218, 72) + tab(14, 104 + q(1), 300, 560, green, 126, 72) + tab(14, 116 + q(2), 300, 560, W, 34, 72); };
   return {
     size: 36, lead: 1.08, rad: 10, pen: K, tab, box, pad: 18, ground: table,
-    title: (t, s, {size = k.size, y = 134, room = 272} = {}) => k.in(t, .12, k.head(44, y + size * .78, s, size, K, {room})),
+    title: (t, s, {size = k.size, y = 134, room = 264} = {}) => k.in(t, .12, k.head(32, y + size * .78, s, size, K, {room})),
     page(t, {title = '', photo: i = null, share = .4, size = k.size} = {}) {
-      const y0 = title ? 134 + k.tall(title, size, 272) + 14 : 134, y = i === null ? FOOT + 20 : 640 * (1 - share);
-      return {m: table(t) + (i === null ? '' : k.in(t, .15, clip(36, y, 288, 660 - y, photo(i, 36, y, 288, 660 - y), 10))) + (title ? k.title(t, title, {size}) : ''), x: 44, y: y0, w: 272, h: Math.min(FOOT, y - 18) - y0, ax: 44, a: 'start'};
+      const y0 = title ? 134 + k.tall(title, size, 264) + 14 : 134, y = i === null ? FOOT + 20 : 640 * (1 - share);
+      return {m: table(t) + (i === null ? '' : k.in(t, .15, clip(26, y, 276, 660 - y, photo(i, 26, y, 276, 660 - y), 10))) + (title ? k.title(t, title, {size}) : ''), x: 32, y: y0, w: 264, h: Math.min(FOOT, y - 18) - y0, ax: 32, a: 'start'};
     },
     stage(t, {title = '', share = .52, size = k.size} = {}) {
-      const y = 640 * (1 - share), q = glide(part(t, 0, .6)), y0 = title ? 134 + k.tall(title, size, 272) + 12 : 134;
-      return {m: table() + k.window(36 * q, y * q, 360 - 72 * q, 640 - (y - 20) * q, q) + (title ? k.title(Math.max(0, t - .3), title, {size}) : ''), x: 44, y: y0, w: 272, h: y - 16 - y0, ax: 44, a: 'start', win: [36, y, 288, 660 - y]};
+      const y = 640 * (1 - share), q = glide(part(t, 0, .6)), y0 = title ? 134 + k.tall(title, size, 264) + 12 : 134;
+      return {m: table() + k.window(26 * q, y * q, 360 - 84 * q, 640 - (y - 20) * q, q) + (title ? k.title(Math.max(0, t - .3), title, {size}) : ''), x: 32, y: y0, w: 264, h: y - 16 - y0, ax: 32, a: 'start', win: [26, y, 276, 660 - y]};
     },
     panel: (x, y, w, h, {on = false, i = 0} = {}) => R(x, y, w, h, on ? K : [A, green, coral, Q][i % 4], 10),
     inkOf: lit => lit ? k.on(K) : k.on(A),
@@ -34,7 +34,7 @@ export const {make, brush, piece} = hand({fallback: DEFAULT, inks, faces: facesF
       const base = y + h / 2 + (sub ? -2 : 9), l = x + (n === undefined ? 0 : 46), room = w - (l - x) - (value ? 90 : 0);
       return (n === undefined ? '' : R(x, base - 24, 32, 32, k.hues[(n - 1) % 4], 9) + M(x + 16, base - 1, n, 20, k.on(k.hues[(n - 1) % 4]), {a: 'middle'})) + T(l, base, head, 26, K, {fit: room}) + (sub ? M(l, base + 23, sub, 18, S, {fit: room}) : '') + (value ? M(x + w, base, value, 23, K, {a: 'end', fit: 86}) : '') + k.rule(x, y + h, w, q);
     },
-    tag(x, y, s, size = 18, {f = Q, c, a = 'start', room = 272} = {}) { const z = k.sized(s, size, room - size * 1.4, k.small), w = k.wide(s, z, k.small) + size * 1.4, l = a === 'middle' ? x - w / 2 : a === 'end' ? x - w : x; return R(l, y - size * 1.2, w, size * 1.76, f, 9) + M(l + w / 2, y, s, z, c ?? k.on(f), {a: 'middle', fit: w}); },
+    tag(x, y, s, size = 18, {f = Q, c, a = 'start', room = 264} = {}) { const z = k.sized(s, size, room - size * 1.4, k.small), w = k.wide(s, z, k.small) + size * 1.4, l = a === 'middle' ? x - w / 2 : a === 'end' ? x - w : x; return R(l, y - size * 1.2, w, size * 1.76, f, 9) + M(l + w / 2, y, s, z, c ?? k.on(f), {a: 'middle', fit: w}); },
     tick: (x, y, s = 22, q = 1) => box(x - s / 2, y - s / 2, s, q),
     bar: (x, y, w, h, q, {i = 0, on = false} = {}) => R(x, y, w, h, L, Math.min(8, h / 2)) + R(x, y, Math.max(w * q, q ? h : 0), h, on ? K : k.hues[i % 4], Math.min(8, h / 2)),
     col: (x, foot, w, h, q, {on = false, i = 0} = {}) => R(x, foot - h * q, w, h * q, on ? K : [A, green, coral][i % 3], 7),
