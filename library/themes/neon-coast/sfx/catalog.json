@@ -1,0 +1,191 @@
+{
+ "id": "sfx",
+ "title": "Sounds",
+ "summary": "This theme's own sounds: night-drive sweep, big snare, drum-machine tap, synth. Made in code, with no recordings, so any video may use them.",
+ "usage": "They answer to the same names as the shared sounds and play in their place in a video in this theme: \"sound\": \"whoosh\" on an overlay, effect, transition or layout, or \"sounds\": [{\"name\": \"whoosh\", \"at\": 3.8, \"gain\": -14}]. A name not listed here plays the shared sound.",
+ "groups": [
+  "Moves",
+  "Hits",
+  "Interface",
+  "Rewards",
+  "Colour"
+ ],
+ "items": [
+  {
+   "id": "whoosh",
+   "name": "Night-drive sweep",
+   "group": "Moves",
+   "file": "whoosh.wav",
+   "seconds": 0.5,
+   "description": "A cut or a transition."
+  },
+  {
+   "id": "whoosh_fast",
+   "name": "Night-drive sweep, quick",
+   "group": "Moves",
+   "file": "whoosh_fast.wav",
+   "seconds": 0.32,
+   "description": "A whip or a punch-in."
+  },
+  {
+   "id": "whoosh_low",
+   "name": "Night-drive sweep, long and low",
+   "group": "Moves",
+   "file": "whoosh_low.wav",
+   "seconds": 0.64,
+   "description": "A card or a panel sliding in, the picture changing place."
+  },
+  {
+   "id": "swish",
+   "name": "Night-drive sweep, small",
+   "group": "Moves",
+   "file": "swish.wav",
+   "seconds": 0.26,
+   "description": "A small thing arriving: a word, a tab, a line."
+  },
+  {
+   "id": "riser",
+   "name": "Night-drive sweep, rising",
+   "group": "Moves",
+   "file": "riser.wav",
+   "seconds": 0.8,
+   "description": "Climbs for most of a second: end it on a cut or a hit."
+  },
+  {
+   "id": "pop",
+   "name": "Synth, a pop",
+   "group": "Interface",
+   "file": "pop.wav",
+   "seconds": 0.3,
+   "description": "A graphic popping in."
+  },
+  {
+   "id": "pop_hi",
+   "name": "Synth, a higher pop",
+   "group": "Interface",
+   "file": "pop_hi.wav",
+   "seconds": 0.26,
+   "description": "A second, smaller graphic."
+  },
+  {
+   "id": "click",
+   "name": "Drum-machine tap, one click",
+   "group": "Interface",
+   "file": "click.wav",
+   "seconds": 0.045,
+   "description": "A press or a choice."
+  },
+  {
+   "id": "tick",
+   "name": "Drum-machine tap, soft",
+   "group": "Interface",
+   "file": "tick.wav",
+   "seconds": 0.05,
+   "description": "A counter or a list moving on."
+  },
+  {
+   "id": "key_run",
+   "name": "Drum-machine tap, a run",
+   "group": "Interface",
+   "file": "key_run.wav",
+   "seconds": 0.785,
+   "description": "Typing, a prompt, a chat."
+  },
+  {
+   "id": "thump",
+   "name": "Big snare, small",
+   "group": "Hits",
+   "file": "thump.wav",
+   "seconds": 0.42,
+   "description": "A heavy thing set down."
+  },
+  {
+   "id": "impact",
+   "name": "Big snare",
+   "group": "Hits",
+   "file": "impact.wav",
+   "seconds": 0.661,
+   "description": "A flash, a shake, the word that matters."
+  },
+  {
+   "id": "stamp",
+   "name": "Big snare, short and dry",
+   "group": "Hits",
+   "file": "stamp.wav",
+   "seconds": 0.36,
+   "description": "A verdict, a slammed word."
+  },
+  {
+   "id": "sub_drop",
+   "name": "Big snare, with a drop under it",
+   "group": "Hits",
+   "file": "sub_drop.wav",
+   "seconds": 0.749,
+   "description": "The floor falling away before a reveal."
+  },
+  {
+   "id": "ding",
+   "name": "Synth, one clear note",
+   "group": "Rewards",
+   "file": "ding.wav",
+   "seconds": 0.951,
+   "description": "Done, approved, right."
+  },
+  {
+   "id": "notif",
+   "name": "Synth, two notes",
+   "group": "Interface",
+   "file": "notif.wav",
+   "seconds": 0.69,
+   "description": "A message or a comment."
+  },
+  {
+   "id": "blip_up",
+   "name": "Synth, a step up",
+   "group": "Interface",
+   "file": "blip_up.wav",
+   "seconds": 0.5,
+   "description": "Something switched on or added."
+  },
+  {
+   "id": "coin",
+   "name": "Synth, a quick reward",
+   "group": "Rewards",
+   "file": "coin.wav",
+   "seconds": 0.75,
+   "description": "Money, a price, a point won."
+  },
+  {
+   "id": "win",
+   "name": "Synth, a small fanfare",
+   "group": "Rewards",
+   "file": "win.wav",
+   "seconds": 1.002,
+   "description": "The result, the goal reached."
+  },
+  {
+   "id": "reject",
+   "name": "Synth, falling",
+   "group": "Colour",
+   "file": "reject.wav",
+   "seconds": 0.6,
+   "description": "Wrong, a mistake, a no."
+  },
+  {
+   "id": "shutter",
+   "name": "Drum-machine tap, twice",
+   "group": "Interface",
+   "file": "shutter.wav",
+   "seconds": 0.109,
+   "description": "A photo or a screenshot taken."
+  },
+  {
+   "id": "glitch",
+   "name": "Night-drive sweep, broken up",
+   "group": "Colour",
+   "file": "glitch.wav",
+   "seconds": 0.332,
+   "description": "A fault, a tear in the picture."
+  }
+ ]
+}

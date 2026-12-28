@@ -27,9 +27,10 @@
 // as the made video mixes them. The page around it (play, scrub, the scenes) is the web app's, which drives this
 // one with messages:   in  {play: true} {pause: true} {seek: seconds} {safe: boolean}
 //                      out {ready: true, duration, voice} and {t, playing} as it moves
-import {buildTimeline, buildFootageTimeline, voiceRuns, objectsOf} from '/pipeline/timeline.js';
+import {buildTimeline, buildFootageTimeline, voiceRuns, objectsOf, DEFAULT_THEME} from '/pipeline/timeline.js';
 import {settings} from '/library/_shared/settings.js';
 import {safeZone} from '/library/_shared/placement.js';
+import {themePath} from '/library/_shared/themes.js';
 
 const project = new URLSearchParams(location.search).get('project') ?? '';
 const $ = id => document.getElementById(id);
@@ -64,7 +65,9 @@ else try {
     L.threshold.value = -3; L.knee.value = 0; L.ratio.value = 20; L.attack.value = .002; L.release.value = .1; L.connect(ctx.destination);
     mix.voice = ctx.createGain(); mix.voice.connect(L); mix.music = ctx.createGain(); mix.music.gain.value = 0; mix.music.connect(L);
   }
-  for (const name of new Set(sfx.map(x => x.name))) buffers[name] = fetch(`/library/_shared/sfx/${name}.wav`).then(r => r.arrayBuffer()).then(b => ctx.decodeAudioData(b)).catch(() => null);
+  // The theme's own sound of that name, or the shared one, as pipeline/sounds.py picks them.
+  const effectFile = async name => { const own = await fetch(`/library/${themePath(storyboard.theme ?? DEFAULT_THEME)}/sfx/${name}.wav`); return own.ok ? own : fetch(`/library/_shared/sfx/${name}.wav`); };
+  for (const name of new Set(sfx.map(x => x.name))) buffers[name] = effectFile(name).then(r => r.arrayBuffer()).then(b => ctx.decodeAudioData(b)).catch(() => null);
   sfx.buffers = buffers;
   const music = timeline.music ?? {}, musicUrl = /^[a-z0-9][a-z0-9_-]{0,39}$/.test(music.name ?? '') ? `/library/_shared/music/${music.name}.mp3` : null;
   // (crossOrigin: here the files come from object storage by a redirect; without it the mixer would hear silence)

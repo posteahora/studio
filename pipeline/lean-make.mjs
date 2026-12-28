@@ -23,7 +23,7 @@
 import {spawn, spawnSync} from 'node:child_process';
 import {cpSync, existsSync, mkdirSync, mkdtempSync, realpathSync, renameSync, rmSync, writeFileSync} from 'node:fs';
 import {basename, dirname, join, resolve} from 'node:path';
-import {root, problemsOf, projectFile, readProjectJson, readStoryboard, sfxDir} from './check.mjs';
+import {root, problemsOf, projectFile, readProjectJson, readStoryboard, soundDirs} from './check.mjs';
 import {buildFootageTimeline, DEFAULT_THEME, isMoment} from './timeline.js';
 import {openDraft} from './browser.mjs';
 import {checkMedia} from './inputs.mjs';
@@ -233,7 +233,7 @@ try {
     if (!noSound && (sounds.length || music || voiceLufs !== null)) {
       const mixed = join(tempDir, 'mixed.mp4'), soundPlan = join(tempDir, 'sounds.json'), t = performance.now();
       const voiceGains = (timeline.voiceGains ?? []).map(g => ({...g, start: g.start - from / fps, end: g.end - from / fps})).filter(g => g.end > 0);
-      writeFileSync(soundPlan, JSON.stringify({sfxDir: sfxDir(), sounds, ...(music ? {music} : {}), voiceLufs, voiceEq: timeline.voiceEq ?? null, voiceGains, report: join(dir, 'out', 'lean', 'sound-report.json')}));
+      writeFileSync(soundPlan, JSON.stringify({...soundDirs(theme), sounds, ...(music ? {music} : {}), voiceLufs, voiceEq: timeline.voiceEq ?? null, voiceGains, report: join(dir, 'out', 'lean', 'sound-report.json')}));
       run(effectsPython(), [join(root, 'pipeline/sounds.py'), staging, mixed, soundPlan], 'The sound-effects mix');
       final = mixed; console.log(`Sound effects: ${since(t)} (${sounds.length} cue(s), voice to ${voiceLufs} LUFS)`);
     }

@@ -675,7 +675,8 @@ Every sound effect in the shared library is synthesized in code, so they can be 
 ### Sound effects follow the picture
 
 Automatic. Every event brings its own sound (the picture decides the sound): a whoosh into each cut and transition, a swish on each layout move, and a sound
-for each graphic as it lands, picked from its name (a slam stamps, a counter ticks, a card pops, money chimes). A taste
+for each graphic as it lands, picked from its name (a slam stamps, a counter ticks, a card pops, money chimes). Each
+theme answers with its own sound of that name (eight-bit in Game, soft in Nordic). A taste
 filter keeps it sparse, about one sound every 1.5-2 s: cuts and slams always play; pops and ticks need 0.35 s of room and
 at most one a second. Do not place sounds by hand by default. Only for a moment that needs a specific sound: set `"sound":
 "<sfx id>"` (or `null` for silence) on that overlay, effect, transition or layout, or add it to `"sounds"`. A storyboard

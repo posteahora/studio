@@ -143,7 +143,7 @@ def main():
     argv = sys.argv[1:]; force = '--force' in argv
     only = set(argv[argv.index('--only') + 1].split(',')) if '--only' in argv else None
     path = here / 'catalog.json'
-    catalog = json.loads(path.read_text()) if path.exists() else {'id': 'sfx', 'title': 'Sound effects',
+    catalog = json.loads(path.read_text()) if path.exists() else {'id': 'sfx', 'title': 'Sounds',
         'summary': 'Short sound effects shared by every theme. Each file peaks at -3 dBFS; a storyboard sets how loud each one plays.',
         'usage': 'In a footage storyboard: "sounds": [{"name": "whoosh", "at": 3.8, "gain": -14}]. gain is dB (default -14); the voice is never changed.',
         'groups': ['Moves', 'Interface', 'Hits', 'Colour'], 'items': []}
