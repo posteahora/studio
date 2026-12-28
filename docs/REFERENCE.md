@@ -766,14 +766,12 @@ names its theme (`"theme": "signal"`).
 | Theme | Look |
 | --- | --- |
 | `modern` | Cutline: leaning plates and a slanted cut across the picture, one very bold condensed face. Black and white, or any of 12 colour sets, or the user's own colours (`palette`). The default. |
-| `comic` | Classic print comic: flat primary colours, Ben-Day dots, thick ink, bursts, balloons and caption boxes. |
 
 What each theme contains (the Library page calls the pieces in `overlays/` Overlays). The 11 Effects (set pieces) are shared by every theme and not counted here. `contentskills_list_themes` gives the live counts per category:
 
 | Theme | Overlays | Text animations | Filters | Transitions | Fonts | D3 | Three.js | Lottie | Total |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
 | `modern` | 18 | 28 | 8 | 8 | 12 | 10 | 24 | 12 | 120 |
-| `comic` | 16 | 19 | 26 | 15 | 13 | 12 | 8 | 13 | 122 |
 
 - **Text animations** (category `text`) are the same 19 pieces in every theme that has them (11 full-frame title cards, 8
   footage overlays), drawn in that theme's style, so a storyboard can switch themes and keep its text.

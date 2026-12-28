@@ -7,7 +7,7 @@ download it, or publish it to 15 social networks with [PosteAhora](https://poste
 <p>
 <img src="docs/readme/themes/nordic.jpg" width="130" alt="nordic">
 <img src="docs/readme/themes/cutout.jpg" width="130" alt="cutout">
-<img src="docs/readme/themes/comic.jpg" width="130" alt="comic">
+<img src="docs/readme/themes/inked.jpg" width="130" alt="inked">
 <img src="docs/readme/themes/press.jpg" width="130" alt="press">
 <img src="docs/readme/themes/lesson.jpg" width="130" alt="lesson">
 <img src="docs/readme/themes/signal.jpg" width="130" alt="signal">
@@ -170,7 +170,6 @@ The full guide, with more prompts, is [docs/GUIDE.md](docs/GUIDE.md). The storyb
 | <img src="docs/readme/themes/midnight.jpg" width="110" alt="midnight"> | `midnight` | Stories for the dark, in three looks: fog, found footage, a wall of clues. For scary stories, true crime, investigations, book and film reviews. 24 text scenes, 35 overlays, 23 charts, 7 scenes in 3D, 17 scenes with your video, 18 transitions, 12 filters, 15 caption styles, 12 colour sets. |
 | <img src="docs/readme/themes/nordic.jpg" width="110" alt="nordic"> | `nordic` | Quiet and light, thin letters, two looks: one hairline that does everything, or the video as a window on a white wall whose edge the words cross. Frosted glass as a filter. 21 text scenes, 23 overlays, 23 charts, 22 scenes in 3D, 37 scenes with your video, 24 transitions, 18 filters, 12 caption styles, 12 colour sets. |
 | <img src="docs/readme/themes/posteahora-launch.jpg" width="110" alt="posteahora-launch"> | `posteahora-launch` | One theme in four looks: speech bubbles, a bolt, a large interface, cut paper. Scenes that show a video being made from a chat with an AI app, 16 caption styles, 11 colour sets, or your own colours. |
-| <img src="docs/readme/themes/comic.jpg" width="110" alt="comic"> | `comic` | Print comic: flat primary colours, halftone dots, thick ink, bursts and speech balloons. |
 
 `blank` is a plain starting point for a theme of your own: press **New theme** on the **Library** page, or ask your
 agent ("make me a theme from minimal with my colours and the Sora font").

@@ -20,7 +20,7 @@ A video is a **project** (`contentskills_create_project`), separate from the bra
 | `modern` | Fast charcoal opener, bold type, high-energy default | `dark-neon` / `bold-creator` |
 | `gloss` | A deep field with gold, a fashion cover, cards of smoked glass | `dark-neon` |
 | `signal` | Light on a dark screen: an interface, a terminal, a neon coast | `dark-neon` |
-| `comic` | Print comic: primary colors, halftone dots, thick ink borders | `bold-creator` |
+| `inked` | Comic: the shot itself becomes the drawing, thick ink, print dots | `bold-creator` |
 | `days` | Warm natural tones, relaxed creator storytelling | `editorial-paper` |
 | `archive` | Documentary storytelling with warm vintage texture | `editorial-paper` |
 | `midnight` | Stories for the dark: fog, found footage, a wall of clues | `dark-neon` |
