@@ -256,11 +256,12 @@ giving `cut` a `words.json` of your own; it always transcribes the take. Correct
 }
 ```
 
-**Colours (`"palette"`).** A theme that lists colour sets (`palettes` in its `theme.json`; today `modern`, `nordic`, `game`, `inked`, `manga` and `posteahora-launch`) is drawn in the one
+**Colours (`"palette"`).** A theme that lists colour sets (`palettes` in its `theme.json`; today `modern`, `nordic`, `game`, `inked`, `manga`,
+`magazine`, `notes`, `report`, `planner`, `label`, `cover`, `signs` and `posteahora-launch`) is drawn in the one
 the storyboard names: `"palette": "blue-lemon"`, or four colours of the user's own, each as `#RRGGBB`:
 `"palette": {"name": "My brand", "main": "#824CFF", "dark": "#110D1C", "light": "#F6F2FF", "second": "#F6F2FF"}`. `main` is for titles
 and big blocks, `dark` and `light` for backgrounds and the text on each other, `second` for names and small details. Left out, the
-theme's first set is worn (`modern`: black and white; `nordic`: snow and graphite; `game`: a clear day; `inked` and `manga`: the first of their lists; `posteahora-launch`: violet and lime). The pieces, the live preview, the stills and the theme's transitions all follow it;
+theme's first set is worn (`modern`: black and white; `nordic`: snow and graphite; `game`: a clear day; `inked`, `manga` and the seven restrained themes: the first of their lists; `posteahora-launch`: violet and lime). The pieces, the live preview, the stills and the theme's transitions all follow it;
 so do the theme's own caption styles, while the shared ones keep their own colours. The user picks these on the video's own screen ("Colours of this video"), so
 do not change `palette` unless they ask: a storyboard saved without it keeps the colours they chose. On any other theme `palette` is a problem the check names.
 
@@ -556,6 +557,9 @@ In `nordic` twelve belong to the look `line` (a hairline opens, wipes or parts t
 picture becomes a window, moves on or turns); each is for two different pictures. `open_on_line` finds the chin itself.
 In `game` each of the five looks has four or five of its own (`iris`, `squares`, `tube_off`, `stripes`, `slant_cut`…), and one made for another look is refused.
 In `inked` each of the three looks has six of its own; `manga` has one look and twelve, `black_beat` and `cry_open` for the strongest cut of a video.
+The seven restrained themes (`magazine`, `notes`, `report`, `planner`, `label`, `cover`, `signs`) have one look and twelve each, most of them quiet: one opens a new part
+(`page_turned`, `marker_strokes`, `columns_rise`, `next_card`, `peeled`, `circle_opens`, `arrow_right`) and one serves every day (`thin_line`, `pen_line`,
+`bright_line`, `next_day`, `one_line`, `hairline`, `lane`).
 
 They are GLSL shaders run on the GPU by the pipeline's shader engine (moderngl, offscreen):
 pixel transitions are one fragment shader; 3D mesh transitions cut the frame into tiles that a vertex
@@ -808,7 +812,11 @@ What each theme contains (overlays live in `panels/` in neon-coast, `hud/` in fu
   picture into the drawing or bring it back (`world_drawn`, `person_drawn`, `all_drawn`, `pencil_first`, `cut_out`, `rush_past`, `world_in_inks`, `world_in_dots`, `ink_night`).
 - **Filters of `manga`**: `grade_clean`, `grey_world` and `page_world` for a whole video, the person in colour in each; the others are moments. In both themes
   they add nothing themselves. What draws a frame is in `library/_shared/drawn.py`.
-- **What a piece of `nordic`, `game`, `inked` or `manga` needs**: `images` in its catalog entry is the least number of the user's own pictures it shows (props `images`, by their
+- **Filters of the seven restrained themes**: three grades for a whole video, and moments that quieten the room, put a wall behind the speaker or glass over a part
+  of the picture; they add nothing themselves. The grades: `magazine` `grade_clean`, `paper_room`, `evening_room`; `notes` `grade_clean`, `daylight`, `warm_desk`;
+  `report` `grade_clean`, `calm_office`, `late_office`; `planner` `grade_clean`, `light_room`, `soft_day`; `label` `grade_clean`, `warm_kitchen`, `green_shade`;
+  `cover` `grade_clean`, `mist`, `dusk`; `signs` `grade_clean`, `clear_day`, `night_road`. What draws a frame is in `library/_shared/calm_effects.py` and `glass.py`.
+- **What a piece of `nordic`, `game`, `inked`, `manga` or a restrained theme needs**: `images` in its catalog entry is the least number of the user's own pictures it shows (props `images`, by their
   address, `/projects/<name>/img/…`); with fewer, the check refuses it instead of showing samples.
 - **Lighting** (group "Lighting" in most themes' filters): 9 relighting setups for footage of a person,
   spotlight, flashlight, silhouette, projector, neon, golden_hour, under_light, low_key and rim (`light_<name>`). Each frame finds the face (YuNet) and

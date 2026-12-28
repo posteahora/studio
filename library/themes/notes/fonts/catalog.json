@@ -1,0 +1,231 @@
+{
+  "id": "fonts",
+  "title": "Fonts",
+  "summary": "19 faces in twelve pairs, made for this theme. All bundled locally with open licences.",
+  "usage": "Leave \"style\" out and the theme wears Literata with Shantell Sans. Another pair for a whole video: \"style\": {\"fonts\": {\"display\": \"Lora\", \"text\": \"Caveat\"}}; its letters are fitted to the same places. Each names its partner in its note.",
+  "groups": [
+    "Headings",
+    "Small words"
+  ],
+  "items": [
+    {
+      "id": "literata",
+      "family": "Literata",
+      "file": "files/Literata-Variable.ttf",
+      "group": "Headings",
+      "weights": [
+        100,
+        900
+      ],
+      "note": "A textbook and an even hand. Has Russian letters. Pairs with Shantell Sans.",
+      "license": "OFL-1.1"
+    },
+    {
+      "id": "shantell-sans",
+      "family": "Shantell Sans",
+      "file": "files/ShantellSans-Variable.ttf",
+      "group": "Small words",
+      "weights": [
+        100,
+        900
+      ],
+      "note": "Small words beside Literata. Has Russian letters.",
+      "license": "OFL-1.1"
+    },
+    {
+      "id": "lora",
+      "family": "Lora",
+      "file": "files/Lora-Variable.ttf",
+      "group": "Headings",
+      "weights": [
+        100,
+        900
+      ],
+      "note": "Softer, the hand is quick: psychology, diaries. Has Russian letters. Pairs with Caveat.",
+      "license": "OFL-1.1"
+    },
+    {
+      "id": "caveat",
+      "family": "Caveat",
+      "file": "files/Caveat-Variable.ttf",
+      "group": "Small words",
+      "weights": [
+        100,
+        900
+      ],
+      "note": "Small words beside Lora. Has Russian letters.",
+      "license": "OFL-1.1"
+    },
+    {
+      "id": "source-serif-4",
+      "family": "Source Serif 4",
+      "file": "files/SourceSerif4-Variable.ttf",
+      "group": "Headings",
+      "weights": [
+        100,
+        900
+      ],
+      "note": "Thin letters and a ballpoint pen: languages, books. Has Russian letters. Pairs with Kalam.",
+      "license": "OFL-1.1"
+    },
+    {
+      "id": "kalam",
+      "family": "Kalam",
+      "file": "files/Kalam-Regular.ttf",
+      "group": "Small words",
+      "weights": [
+        400
+      ],
+      "note": "Small words beside Source Serif 4.",
+      "license": "OFL-1.1"
+    },
+    {
+      "id": "merriweather",
+      "family": "Merriweather",
+      "file": "files/Merriweather-Variable.ttf",
+      "group": "Headings",
+      "weights": [
+        100,
+        900
+      ],
+      "note": "Wide, for small print: school subjects. Has Russian letters. Pairs with Patrick Hand.",
+      "license": "OFL-1.1"
+    },
+    {
+      "id": "patrick-hand",
+      "family": "Patrick Hand",
+      "file": "files/PatrickHand-Regular.ttf",
+      "group": "Small words",
+      "weights": [
+        400
+      ],
+      "note": "Small words beside Merriweather.",
+      "license": "OFL-1.1"
+    },
+    {
+      "id": "pt-serif",
+      "family": "PT Serif",
+      "file": "files/PTSerif-Regular.ttf",
+      "group": "Headings",
+      "weights": [
+        400
+      ],
+      "note": "A school notebook: children and parents. Has Russian letters. Pairs with Pangolin.",
+      "license": "OFL-1.1"
+    },
+    {
+      "id": "pangolin",
+      "family": "Pangolin",
+      "file": "files/Pangolin-Regular.ttf",
+      "group": "Small words",
+      "weights": [
+        400
+      ],
+      "note": "Small words beside PT Serif. Has Russian letters.",
+      "license": "OFL-1.1"
+    },
+    {
+      "id": "bitter",
+      "family": "Bitter",
+      "file": "files/Bitter-Variable.ttf",
+      "group": "Headings",
+      "weights": [
+        100,
+        900
+      ],
+      "note": "Square serifs, clear: science. Has Russian letters. Pairs with Shantell Sans.",
+      "license": "OFL-1.1"
+    },
+    {
+      "id": "zilla-slab",
+      "family": "Zilla Slab",
+      "file": "files/ZillaSlab-Medium.ttf",
+      "group": "Headings",
+      "weights": [
+        500
+      ],
+      "note": "A typewriter without the age: writing, journalism. Pairs with Kalam.",
+      "license": "OFL-1.1"
+    },
+    {
+      "id": "kalam-300",
+      "family": "Kalam",
+      "file": "files/Kalam-Light.ttf",
+      "group": "Small words",
+      "weights": [
+        300
+      ],
+      "note": "Small words beside Zilla Slab.",
+      "license": "OFL-1.1"
+    },
+    {
+      "id": "roboto-slab",
+      "family": "Roboto Slab",
+      "file": "files/RobotoSlab-Variable.ttf",
+      "group": "Headings",
+      "weights": [
+        100,
+        900
+      ],
+      "note": "Even and thin: software, tables. Has Russian letters. Pairs with Caveat.",
+      "license": "Apache-2.0"
+    },
+    {
+      "id": "ibm-plex-serif",
+      "family": "IBM Plex Serif",
+      "file": "files/IBMPlexSerif-Regular.ttf",
+      "group": "Headings",
+      "weights": [
+        400
+      ],
+      "note": "An engineering textbook with live remarks. Has Russian letters. Pairs with Handlee.",
+      "license": "OFL-1.1"
+    },
+    {
+      "id": "handlee",
+      "family": "Handlee",
+      "file": "files/Handlee-Regular.ttf",
+      "group": "Small words",
+      "weights": [
+        400
+      ],
+      "note": "Small words beside IBM Plex Serif.",
+      "license": "OFL-1.1"
+    },
+    {
+      "id": "spectral",
+      "family": "Spectral",
+      "file": "files/Spectral-Regular.ttf",
+      "group": "Headings",
+      "weights": [
+        400
+      ],
+      "note": "The lightest of the book faces: history, philosophy. Has Russian letters. Pairs with Caveat.",
+      "license": "OFL-1.1"
+    },
+    {
+      "id": "piazzolla",
+      "family": "Piazzolla",
+      "file": "files/Piazzolla-Variable.ttf",
+      "group": "Headings",
+      "weights": [
+        100,
+        900
+      ],
+      "note": "Dense, takes little room. Has Russian letters. Pairs with Patrick Hand.",
+      "license": "OFL-1.1"
+    },
+    {
+      "id": "alegreya",
+      "family": "Alegreya",
+      "file": "files/Alegreya-Variable.ttf",
+      "group": "Headings",
+      "weights": [
+        100,
+        900
+      ],
+      "note": "A book face with the move of a brush: reading, art. Has Russian letters. Pairs with Handlee.",
+      "license": "OFL-1.1"
+    }
+  ]
+}

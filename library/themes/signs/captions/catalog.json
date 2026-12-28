@@ -1,0 +1,119 @@
+{
+  "id": "captions",
+  "title": "Captions",
+  "summary": "Twelve caption styles: one sign, an arrow, boards, a route. Two rows at most, and one word never takes the whole width.",
+  "usage": "In a storyboard: {\"captions\": \"sign\"}. One style for the body of the video and at most one other for a single strong line, on the \"captionTrack\": those under \"One strong line\" are for that. Styles: library/themes/signs/captions/styles.js.",
+  "groups": [
+    "Every day",
+    "Quiet",
+    "One strong line"
+  ],
+  "items": [
+    {
+      "id": "sign",
+      "name": "Yellow sign",
+      "group": "Every day",
+      "piece": "captions/sign",
+      "font": "Overpass",
+      "description": "Black words on a yellow sign. The everyday style of the theme.",
+      "backed": true
+    },
+    {
+      "id": "arrow-sign",
+      "name": "Sign with an arrow",
+      "group": "Every day",
+      "piece": "captions/arrow-sign",
+      "font": "Overpass",
+      "description": "A black square with an arrow, a yellow sign beside it. For advice: do this, go there.",
+      "backed": true
+    },
+    {
+      "id": "night-sign",
+      "name": "Black sign",
+      "group": "One strong line",
+      "piece": "captions/night-sign",
+      "font": "Overpass",
+      "description": "White words on a black sign, the word being said in yellow. For facts and arguments.",
+      "backed": true
+    },
+    {
+      "id": "route",
+      "name": "Route",
+      "group": "Every day",
+      "piece": "captions/route",
+      "font": "Overpass",
+      "description": "A line of stops under the words: a stop for every word, passed as it is said. For steps and plans.",
+      "backed": true
+    },
+    {
+      "id": "boards",
+      "name": "Two boards",
+      "group": "Every day",
+      "piece": "captions/boards",
+      "font": "Overpass",
+      "description": "Each row on a board of its own, yellow and black. For choices, before and after.",
+      "backed": true
+    },
+    {
+      "id": "lit-word",
+      "name": "Lit word",
+      "group": "One strong line",
+      "piece": "captions/lit-word",
+      "font": "Overpass",
+      "description": "A white sign, the word being said on yellow. For explaining and lists.",
+      "backed": true
+    },
+    {
+      "id": "open-bold",
+      "name": "Words on the picture",
+      "group": "Every day",
+      "piece": "captions/open-bold",
+      "font": "Overpass",
+      "description": "White letters on the picture itself, the word being said in yellow. For a plain background."
+    },
+    {
+      "id": "exit",
+      "name": "Main word",
+      "group": "One strong line",
+      "piece": "captions/exit",
+      "font": "Overpass",
+      "description": "The main word large on yellow, the others small on black over it. For the main thing, a price, a number.",
+      "backed": true
+    },
+    {
+      "id": "white-sign",
+      "name": "White sign",
+      "group": "Quiet",
+      "piece": "captions/white-sign",
+      "font": "Overpass",
+      "description": "Black words on a white sign with a yellow edge. For names, places, terms.",
+      "backed": true
+    },
+    {
+      "id": "underway",
+      "name": "Under way",
+      "group": "Quiet",
+      "piece": "captions/underway",
+      "font": "Overpass",
+      "description": "White letters with a yellow line under what has been said. For a calm explanation."
+    },
+    {
+      "id": "one-sign",
+      "name": "One word",
+      "group": "One strong line",
+      "piece": "captions/one-sign",
+      "font": "Overpass",
+      "description": "One word at a time on a yellow sign. For hooks and quick lists.",
+      "backed": true
+    },
+    {
+      "id": "small-sign",
+      "name": "Small sign",
+      "group": "Quiet",
+      "piece": "captions/small-sign",
+      "font": "Overpass",
+      "description": "Small words on a black strip. The quietest one, for long explanations.",
+      "backed": true
+    }
+  ]
+}

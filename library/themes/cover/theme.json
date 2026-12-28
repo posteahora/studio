@@ -1,0 +1,172 @@
+{
+  "id": "cover",
+  "title": "Cover",
+  "summary": "A quiet field, thin letters and one circle on a screen, which holds the picture, the speaker or the figure. Twelve colour sets. For psychology, therapy, coaching, meditation, books.",
+  "preview": [
+    "moments/cover-page@1.7",
+    "text/number",
+    "effects/clear_circle",
+    "transitions/circle_opens",
+    "moments/quote@1.4",
+    "d3/ring",
+    "effects/quiet_wall + overlays/thinking",
+    "moments/word-behind@1.2"
+  ],
+  "categories": [
+    "text",
+    "moments",
+    "overlays",
+    "d3",
+    "three",
+    "transitions",
+    "effects",
+    "fonts",
+    "captions"
+  ],
+  "pieceFonts": [
+    "400 20px Jost",
+    "300 20px \"Josefin Sans\"",
+    "400 20px \"Josefin Sans\"",
+    "300 20px Poppins",
+    "400 20px Poppins",
+    "300 20px Montserrat",
+    "400 20px \"Montserrat\"",
+    "300 20px Urbanist",
+    "400 20px \"Urbanist\"",
+    "300 20px Raleway",
+    "400 20px \"Raleway\"",
+    "400 20px \"Tenor Sans\"",
+    "400 20px Questrial",
+    "400 20px \"Didact Gothic\"",
+    "300 20px Outfit",
+    "300 20px \"Red Hat Display\"",
+    "400 20px \"Red Hat Display\"",
+    "400 20px Afacad"
+  ],
+  "look": {
+    "surface": "#D8E0E1",
+    "ink": "#2A3944",
+    "dim": "#5D6E78",
+    "line": "#2A3944",
+    "accent": "#DDAE62",
+    "accent2": "#5D6E78",
+    "head": "Jost",
+    "headWeight": 400,
+    "body": "Jost",
+    "mono": "Jost",
+    "card": "outline",
+    "radius": 0
+  },
+  "colors": {
+    "paper": "#d8e0e1",
+    "card": "#ffffff",
+    "ink": "#2a3944",
+    "dim": "#5d6e78",
+    "line": "#2a3944",
+    "blue": "#ddae62"
+  },
+  "frame": {
+    "background": "#D8E0E1",
+    "headingFont": "Jost",
+    "headingColor": "#2A3944",
+    "ground": "light"
+  },
+  "palettes": [
+    {
+      "id": "grey-blue-and-ochre",
+      "title": "Grey blue and ochre",
+      "main": "#DDAE62",
+      "dark": "#2A3944",
+      "light": "#D8E0E1",
+      "second": "#5D6E78"
+    },
+    {
+      "id": "sand-and-clay",
+      "title": "Sand and clay",
+      "main": "#C98562",
+      "dark": "#3A2C25",
+      "light": "#E9E1D5",
+      "second": "#6F5E55"
+    },
+    {
+      "id": "sage",
+      "title": "Sage",
+      "main": "#8FA97F",
+      "dark": "#2C3A30",
+      "light": "#DCE3D6",
+      "second": "#586658"
+    },
+    {
+      "id": "lilac",
+      "title": "Lilac",
+      "main": "#A99AD0",
+      "dark": "#302C44",
+      "light": "#E2E0EA",
+      "second": "#625E78"
+    },
+    {
+      "id": "dawn",
+      "title": "Dawn",
+      "main": "#E3A196",
+      "dark": "#41303A",
+      "light": "#EFE2E0",
+      "second": "#725E65"
+    },
+    {
+      "id": "grey-and-white",
+      "title": "Grey and white",
+      "main": "#FFFFFF",
+      "dark": "#232628",
+      "light": "#DADBDC",
+      "second": "#5A5F62"
+    },
+    {
+      "id": "deep-water",
+      "title": "Deep water",
+      "main": "#3E93A6",
+      "dark": "#12333F",
+      "light": "#CFE0E4",
+      "second": "#486670"
+    },
+    {
+      "id": "lemon-light",
+      "title": "Lemon light",
+      "main": "#E8D35A",
+      "dark": "#33352E",
+      "light": "#E6E7E0",
+      "second": "#66685E"
+    },
+    {
+      "id": "olive",
+      "title": "Olive",
+      "main": "#9A9B4C",
+      "dark": "#34361F",
+      "light": "#E4E4D4",
+      "second": "#65664C"
+    },
+    {
+      "id": "mist-and-plum",
+      "title": "Mist and plum",
+      "main": "#8E5A80",
+      "dark": "#3A2536",
+      "light": "#E3DEE2",
+      "second": "#6F5E69"
+    },
+    {
+      "id": "sky-and-peach",
+      "title": "Sky and peach",
+      "main": "#F0B48C",
+      "dark": "#22384C",
+      "light": "#D3E1EC",
+      "second": "#4B627A"
+    },
+    {
+      "id": "night",
+      "title": "Night",
+      "main": "#E0B46E",
+      "dark": "#222C38",
+      "light": "#EDEAE2",
+      "second": "#A7B0B8"
+    }
+  ]
+}

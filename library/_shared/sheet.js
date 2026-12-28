@@ -46,12 +46,13 @@ export function widthOf(words, size, font, weight, ls = 0) {
   if (w === undefined) { ruler ??= document.createElement('canvas').getContext('2d'); ruler.font = `${weight} 100px "${font}"`; w = ruler.measureText(words).width / 100; if (measured.size > 2000) measured.clear(); measured.set(key, w); }
   return (w + ls * words.length) * size;
 }/** The faces of a theme's looks, {look: [[family, weight, spacing], [family, weight, spacing]]}: the first for titles and figures, the second for
- *  the rest. A video that names faces of its own ("style") gets those, set so that they fill the same places. `own` is the pair named in theme.json. */
-export const facesFrom = (table, own, sample = 'Tres errores 38') => (look, asked) => {
+ *  the rest. A video that names faces of its own ("style") gets those, set so that they fill the same places. `own` is the pair named in theme.json.
+ *  `weights` says how heavy another face is set, {family: weight} or {family: [first, second]}; without it, 800 and 700. */
+export const facesFrom = (table, own, weights = {}, sample = 'Tres errores 38') => (look, asked) => {
   const pair = table[look] ?? Object.values(table)[0], name = s => String(s).replace(/["\\]/g, '');
   return ['head', 'body'].map((key, i) => {
     const [font, weight, ls = 0] = pair[i], want = name(asked?.[key] ?? own[i]); if (want === own[i]) return {font, weight, ls, scale: 1};
-    const w = i ? 700 : 800, scale = clamp(widthOf(sample, 1, font, weight, ls) / widthOf(sample, 1, want, w), .8, 1.7); return {font: want, weight: w, ls: 0, scale};
+    const w = [weights[want]].flat()[i] ?? [weights[want]].flat()[0] ?? (i ? 700 : 800), scale = clamp(widthOf(sample, 1, font, weight, ls) / widthOf(sample, 1, want, w), .8, 1.7); return {font: want, weight: w, ls: 0, scale};
   });
 };
 

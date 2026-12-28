@@ -1,0 +1,126 @@
+{
+  "id": "transitions",
+  "title": "Transitions",
+  "summary": "Twelve transitions of the theme's own. Each is made for one pair of pictures (the speaker, a screen of words or figures, a picture).",
+  "usage": "A plain cut is the default; a transition stands where the thought changes, two or three in 30 seconds. Choose by what is on each side of the cut (the groups). In a footage storyboard, at the cut where a full-screen cutaway starts or ends, or at a jump cut: \"transitions\": [{\"name\": \"page_turned\", \"at\": 7.8, \"seconds\": 0.7}]. On a shot (the transition INTO it from the shot before): {\"transition\": {\"name\": \"page_margin\", \"seconds\": 0.7}}. Keep each near the length it names. Shaders: transitions/theme_transitions.py.",
+  "groups": [
+    "Speaker to picture",
+    "Speaker to screen",
+    "Screen to screen",
+    "Screen to picture",
+    "Screen to speaker",
+    "Picture to screen",
+    "Picture to picture",
+    "Picture to speaker"
+  ],
+  "items": [
+    {
+      "id": "page_turned",
+      "name": "Page turned",
+      "group": "Speaker to picture",
+      "src": "clips/page_turned.mp4",
+      "portrait": true,
+      "seconds": 0.8,
+      "description": "The picture is a page and is turned over the left edge, as in a magazine; the next one lies under it. For a new part of the story."
+    },
+    {
+      "id": "strip_opens",
+      "name": "The strip opens",
+      "group": "Speaker to picture",
+      "src": "clips/strip_opens.mp4",
+      "portrait": true,
+      "seconds": 0.7,
+      "description": "The light strip under the face runs across and opens up and down into the next picture. After a line that was written on the strip."
+    },
+    {
+      "id": "photo_frame",
+      "name": "Photo in the middle",
+      "group": "Speaker to picture",
+      "src": "clips/photo_frame.mp4",
+      "portrait": true,
+      "seconds": 0.8,
+      "description": "A photograph with a thin light edge opens over the picture and grows out of it. For a detail or an example."
+    },
+    {
+      "id": "yellow_field",
+      "name": "Yellow field",
+      "group": "Speaker to screen",
+      "src": "clips/yellow_field.mp4",
+      "portrait": true,
+      "seconds": 0.7,
+      "description": "A field of the colour rises over the picture, holds for a breath and goes on up. For a turn, a price, a new chapter."
+    },
+    {
+      "id": "contents",
+      "name": "Contents",
+      "group": "Speaker to screen",
+      "src": "clips/contents.mp4",
+      "portrait": true,
+      "seconds": 0.8,
+      "description": "The rows of a contents page run in from the left and become the next picture. Before a list or a plan."
+    },
+    {
+      "id": "three_columns",
+      "name": "Three columns",
+      "group": "Screen to screen",
+      "src": "clips/three_columns.mp4",
+      "portrait": true,
+      "seconds": 0.8,
+      "description": "Three columns of a page rise one after another and turn into the next picture. For a list, three points."
+    },
+    {
+      "id": "photo_grows",
+      "name": "Photo grows",
+      "group": "Screen to picture",
+      "src": "clips/photo_grows.mp4",
+      "portrait": true,
+      "seconds": 0.8,
+      "description": "The page comes, the photograph opens on it at its usual place and grows to every edge. From words to a picture."
+    },
+    {
+      "id": "navy_shutter",
+      "name": "Dark cover",
+      "group": "Screen to speaker",
+      "src": "clips/navy_shutter.mp4",
+      "portrait": true,
+      "seconds": 0.7,
+      "description": "A dark cover with a bright edge passes from the left. For a serious turn: a mistake, a doubt."
+    },
+    {
+      "id": "page_margin",
+      "name": "Page margin",
+      "group": "Picture to picture",
+      "src": "clips/page_margin.mp4",
+      "portrait": true,
+      "seconds": 0.7,
+      "description": "Two pictures pass with a white margin between them, as on a spread. For two things of equal weight."
+    },
+    {
+      "id": "on_the_page",
+      "name": "On the page",
+      "group": "Picture to picture",
+      "src": "clips/on_the_page.mp4",
+      "portrait": true,
+      "seconds": 0.9,
+      "description": "The picture steps back to a photograph on a light page, the next one takes its place and comes up. For places, dishes, works."
+    },
+    {
+      "id": "thin_line",
+      "name": "Thin line",
+      "group": "Picture to speaker",
+      "src": "clips/thin_line.mp4",
+      "portrait": true,
+      "seconds": 0.6,
+      "description": "A thin line in the colour crosses the frame and leaves the next picture behind it. The quietest one, for every day."
+    },
+    {
+      "id": "sheet_lifted",
+      "name": "Sheet lifted",
+      "group": "Picture to speaker",
+      "src": "clips/sheet_lifted.mp4",
+      "portrait": true,
+      "seconds": 0.8,
+      "description": "The picture turns out to be a sheet lying on the next one, and it is lifted off. For what is behind the scenes."
+    }
+  ]
+}

@@ -31,7 +31,7 @@ below y 288, and the whole head with the shoulders in every window: never crop a
 
 **Screens, overlays and other graphics.** Read `steps/3b-graphics.md` before you add any.
 
-**Grade.** If the theme has grades for a whole video (`modern`: `grade_clean`, `grade_warm`, `grade_deep`; `posteahora-launch`: `grade_clean`, `grade_warm`, `grade_evening`; `nordic`: `grade_clean`, `quiet_room`, `linen`, `north_morning`; `game`: `grade_clean`, `day_level`, `night_level`; `inked`: `grade_clean`, `old_paper`; `manga`: `grade_clean`, `grey_world`), set one: `"footage": {"look": {"name": "grade_clean", "amount": 1}}`. It puts the light and the camera's colour right.
+**Grade.** If the theme has grades for a whole video (`modern`: `grade_clean`, `grade_warm`, `grade_deep`; `posteahora-launch`: `grade_clean`, `grade_warm`, `grade_evening`; `nordic`: `grade_clean`, `quiet_room`, `linen`, `north_morning`; `game`: `grade_clean`, `day_level`, `night_level`; `inked`: `grade_clean`, `old_paper`; `manga`: `grade_clean`, `grey_world`; `magazine`: `grade_clean`, `paper_room`; `notes`: `grade_clean`, `daylight`; `report`: `grade_clean`, `calm_office`; `planner`: `grade_clean`, `light_room`; `label`: `grade_clean`, `warm_kitchen`; `cover`: `grade_clean`, `mist`; `signs`: `grade_clean`, `clear_day`), set one: `"footage": {"look": {"name": "grade_clean", "amount": 1}}`. It puts the light and the camera's colour right.
 
 **Effects and transitions.** None by default. Choose a transition by the two pictures it joins (the groups in the theme's catalog), and hide the captions from its first frame. One is right when the words call for it (a flashback, a before and after),
 in the theme's colours, and it is a move like any other. Sounds are placed by themselves.

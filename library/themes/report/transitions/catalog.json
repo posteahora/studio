@@ -1,0 +1,126 @@
+{
+  "id": "transitions",
+  "title": "Transitions",
+  "summary": "Twelve transitions of the theme's own. Each is made for one pair of pictures (the speaker, a screen of words or figures, a picture).",
+  "usage": "A plain cut is the default; a transition stands where the thought changes, two or three in 30 seconds. Choose by what is on each side of the cut (the groups). In a footage storyboard, at the cut where a full-screen cutaway starts or ends, or at a jump cut: \"transitions\": [{\"name\": \"columns_rise\", \"at\": 7.8, \"seconds\": 0.7}]. On a shot (the transition INTO it from the shot before): {\"transition\": {\"name\": \"dark_plate\", \"seconds\": 0.7}}. Keep each near the length it names. Shaders: transitions/theme_transitions.py.",
+  "groups": [
+    "Speaker to picture",
+    "Speaker to screen",
+    "Screen to screen",
+    "Screen to picture",
+    "Screen to speaker",
+    "Picture to screen",
+    "Picture to picture",
+    "Picture to speaker"
+  ],
+  "items": [
+    {
+      "id": "chart_line",
+      "name": "Line of the chart",
+      "group": "Speaker to picture",
+      "src": "clips/chart_line.mp4",
+      "portrait": true,
+      "seconds": 0.9,
+      "description": "The line of a chart is drawn over the picture and rises off it; the next one is under the line. For what grew or fell."
+    },
+    {
+      "id": "columns_rise",
+      "name": "Columns rise",
+      "group": "Speaker to screen",
+      "src": "clips/columns_rise.mp4",
+      "portrait": true,
+      "seconds": 0.9,
+      "description": "The columns of a chart rise one after another and become the next picture. For growth, results, a turn to figures."
+    },
+    {
+      "id": "table_rows",
+      "name": "Rows of the table",
+      "group": "Speaker to screen",
+      "src": "clips/table_rows.mp4",
+      "portrait": true,
+      "seconds": 0.8,
+      "description": "The rows of a table run in one after another and become the next picture. Before a list or a comparison."
+    },
+    {
+      "id": "share_of_all",
+      "name": "Share of the whole",
+      "group": "Screen to screen",
+      "src": "clips/share_of_all.mp4",
+      "portrait": true,
+      "seconds": 0.9,
+      "description": "A hand goes round once, the colour behind it and then the next picture. For shares, time, a full circle."
+    },
+    {
+      "id": "receipt",
+      "name": "Receipt",
+      "group": "Screen to screen",
+      "src": "clips/receipt.mp4",
+      "portrait": true,
+      "seconds": 0.7,
+      "description": "The picture goes up like a slip out of a till, the next one after it. For prices, lists, one thing after another."
+    },
+    {
+      "id": "under_the_title",
+      "name": "Under the title",
+      "group": "Screen to picture",
+      "src": "clips/under_the_title.mp4",
+      "portrait": true,
+      "seconds": 0.8,
+      "description": "The page comes, the picture opens in its lower part and grows to every edge. From words to a picture."
+    },
+    {
+      "id": "dark_plate",
+      "name": "Dark plate",
+      "group": "Screen to speaker",
+      "src": "clips/dark_plate.mp4",
+      "portrait": true,
+      "seconds": 0.7,
+      "description": "A dark plate with a bright edge rises over the picture and goes on up. For a new chapter, a serious turn."
+    },
+    {
+      "id": "bright_line",
+      "name": "Bright line",
+      "group": "Screen to speaker",
+      "src": "clips/bright_line.mp4",
+      "portrait": true,
+      "seconds": 0.6,
+      "description": "A bright line comes down the frame and leaves the next picture behind it. The quietest one, for every day."
+    },
+    {
+      "id": "bright_field",
+      "name": "Bright field",
+      "group": "Screen to speaker",
+      "src": "clips/bright_field.mp4",
+      "portrait": true,
+      "seconds": 0.7,
+      "description": "A field of the colour passes from the left. For the main figure and the call to act."
+    },
+    {
+      "id": "cells",
+      "name": "Cells",
+      "group": "Picture to screen",
+      "src": "clips/cells.mp4",
+      "portrait": true,
+      "seconds": 0.9,
+      "description": "The cells of a table fill from below and turn into the next picture. For plans, savings, many small steps."
+    },
+    {
+      "id": "sheet_of_report",
+      "name": "Sheet of the report",
+      "group": "Picture to picture",
+      "src": "clips/sheet_of_report.mp4",
+      "portrait": true,
+      "seconds": 0.9,
+      "description": "The picture steps back to a window on a pale page, the next one takes its place. For cases, examples, before and after."
+    },
+    {
+      "id": "two_halves",
+      "name": "Two halves",
+      "group": "Picture to speaker",
+      "src": "clips/two_halves.mp4",
+      "portrait": true,
+      "seconds": 0.8,
+      "description": "Two halves, dark and bright, close over the picture and open on the next one. For plus and minus, this or that."
+    }
+  ]
+}
