@@ -121,7 +121,7 @@ things, all needed (`packages/preview/src/passes.ts`):
 (`packages/shared/src/local-host.ts`, the `localOnly` host check on the API and preview), and the MCP server
 additionally checks the request's `Origin`. The web app refuses to serve its scripts to any host name but
 this computer's (`packages/web/next.config.ts`), so a page elsewhere that points a name at `127.0.0.1`
-cannot be served them. The local token file is written owner-only. "Fix with Claude Code"
+cannot be served them. The local token file is written owner-only. "Do it with Claude Code"
 (`packages/local/src/agent-run.ts`) runs with the person's token, no shell or file tools, a strict MCP
 config and a tool allowlist, under a time cap.
 
@@ -129,7 +129,7 @@ config and a tool allowlist, under a time cap.
 
 - **On a person's own computer, their agent can run code on their machine by design.** It can save a Python
   effect to a theme and render a job, and a storyboard it reads can carry instructions. This is the same
-  trust a person already gives an agent they run locally. It is not available to the limited "Fix with
+  trust a person already gives an agent they run locally. It is not available to the limited "Do it with
   Claude Code" run.
 - **Running code users' agents wrote is only as safe as where it runs.** On a hosted service, pieces and
   shaders need `ALLOW_CUSTOM_CODE`, and Python effects need `ALLOW_THEME_PYTHON` *and* a container per job

@@ -102,7 +102,7 @@ export function HandDialog() {
             </CopyButton>
             {runHere ? (
               <Button leftSection={<Icon.Sparkles size={16} />} loading={run.isPending} disabled={!text.trim()} onClick={() => (signedOut ? void available.refetch().then((next) => next.data?.signedIn && run.mutate()) : run.mutate())}>
-                {t('Fix with Claude Code')}
+                {t('Do it with Claude Code')}
               </Button>
             ) : (
               app && (

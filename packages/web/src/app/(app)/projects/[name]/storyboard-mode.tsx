@@ -5,6 +5,7 @@ import { ActionIcon, Alert, Anchor, Button, Card, Group, List, ScrollArea, Stack
 import { notifications } from '@/ui';
 import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query';
 import { useEffect, useRef, useState, type FormEvent, type ReactNode } from 'react';
+import { agentRunQuery } from '@/lib/agent-run';
 import { api, unwrap } from '@/lib/api';
 import { Icon, V2Icon } from '@/components/icons';
 import { SayToClaude } from '@/components/say-to-claude';
@@ -238,6 +239,7 @@ export function StoryboardMode({ project, panel }: { project: Project; /** Besid
     onError: (error) => notifications.show({ color: 'red', message: error.message }),
   });
 
+  const writing = useQuery(agentRunQuery(project.name)).data?.status === 'running';
   const { problems } = project.check;
   const valid = problems.length === 0;
   const made = project.madeAt !== null;
@@ -442,6 +444,19 @@ export function StoryboardMode({ project, panel }: { project: Project; /** Besid
     );
   }
 
+  // Nothing is written yet: what an empty storyboard lacks is no news to a person who has just started.
+  if (scenes.length === 0) {
+    return (
+      <div className="cs-empty">
+        <span>
+          <Icon.Wand size={26} />
+        </span>
+        <h2>{writing ? t('Your first version is on its way') : t('This storyboard is empty')}</h2>
+        <p>{writing ? t('Claude is cutting your clip and putting it together. It will appear here, and you look it over before the video is made.') : t('Ask Claude to write it. It will appear here as it saves.')}</p>
+      </div>
+    );
+  }
+
   return (
     <>
       {!valid && (
@@ -502,7 +517,7 @@ export function StoryboardMode({ project, panel }: { project: Project; /** Besid
                   ) : (
                     <Stack align="center" justify="center" h="100%" p="lg" gap="xs" style={{ position: 'absolute', inset: 0 }}>
                       <Text c="var(--cs-on-stage)" size="sm" ta="center">
-                        {stills.isError ? t('The pictures could not be loaded.') : scenes.length === 0 ? t('No scenes yet.') : t('This scene has not been drawn yet. Press “Draw the frames”.')}
+                        {stills.isError ? t('The pictures could not be loaded.') : t('This scene has not been drawn yet. Press “Draw the frames”.')}
                       </Text>
                       {stills.isError && (
                         <Button size="compact-sm" variant="default" onClick={() => void stills.refetch()}>
@@ -522,7 +537,7 @@ export function StoryboardMode({ project, panel }: { project: Project; /** Besid
               ) : (
                 <Stack align="center" justify="center" h="100%" p="lg" gap="xs" style={{ position: 'absolute', inset: 0 }}>
                   <Text c="var(--cs-on-stage)" size="sm" ta="center">
-                    {stills.isError ? t('The pictures could not be loaded.') : scenes.length === 0 ? t('No scenes yet.') : t('This scene has not been drawn yet. Press “Draw the frames”.')}
+                    {stills.isError ? t('The pictures could not be loaded.') : t('This scene has not been drawn yet. Press “Draw the frames”.')}
                   </Text>
                   {stills.isError && (
                     <Button size="compact-sm" variant="default" onClick={() => void stills.refetch()}>
@@ -546,15 +561,6 @@ export function StoryboardMode({ project, panel }: { project: Project; /** Besid
         </Stack>
 
         <Stack gap="sm" style={{ flex: 1 }} miw="min(320px, 100%)">
-          {scenes.length === 0 ? (
-            <Card>
-              <Text fw={600}>{t('This storyboard is empty')}</Text>
-              <Text size="sm" c="dimmed">
-                {t('Ask Claude to write it. It will appear here as it saves.')}
-              </Text>
-            </Card>
-          ) : (
-            <>
             <Group justify="space-between" align="flex-start" wrap="wrap">
               <div style={{ flex: '1 1 240px' }}>
                 <Title order={4}>
@@ -726,8 +732,6 @@ export function StoryboardMode({ project, panel }: { project: Project; /** Besid
               );
             })
             )}
-            </>
-          )}
         </Stack>
       </Group>
 

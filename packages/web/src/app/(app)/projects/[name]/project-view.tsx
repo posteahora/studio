@@ -226,11 +226,11 @@ export function ProjectView({ name }: { name: string }) {
               <ApprovalBadge approval={data.approval} valid={valid} made={made} />
             )}
             <Text size="sm" c="dimmed" truncate>
-              {data.kind === 'footage' ? t('Talking head') : t('Faceless')}
-              {data.duration ? ` · ${Math.round(data.duration)} s` : ''}
+              {/* With no scenes written there is no telling which kind it will be. */}
+              {data.duration ? `${data.kind === 'footage' ? t('Talking head') : t('Faceless')} · ${Math.round(data.duration)} s` : ''}
               {data.theme && (
                 <>
-                  {' · '}
+                  {data.duration ? ' · ' : ''}
                   <Anchor component={Link} href={themeHref(data.theme)} c="dimmed">
                     {data.theme}
                   </Anchor>

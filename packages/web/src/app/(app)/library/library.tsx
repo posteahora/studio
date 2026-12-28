@@ -15,7 +15,7 @@ import { useT } from '@/lib/i18n';
 import { canHover, useInView } from '@/lib/pointer-play';
 
 /** The clip of a style at work, over its cover: fetched only when it is wanted, and seen only once it is playing. */
-function CoverClip({ src }: { src: string }) {
+export function CoverClip({ src }: { src: string }) {
   const [playing, setPlaying] = useState(false);
   return <video src={src} muted loop autoPlay playsInline aria-hidden="true" className="cs-cover-clip" data-playing={playing ? '' : undefined} onPlaying={() => setPlaying(true)} />;
 }
