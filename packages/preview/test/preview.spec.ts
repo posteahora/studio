@@ -8,7 +8,7 @@ import { mkdirSync, mkdtempSync, rmSync, writeFileSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import { afterAll, beforeAll, describe, expect, it } from 'vitest';
-import { makePasses } from '../src/passes';
+import { makePasses, reachOf, withPasses } from '../src/passes';
 import { buildPreviewServer } from '../src/server';
 
 const SECRET = 'preview-secret-for-tests-only-0123456789';
@@ -158,6 +158,27 @@ describe('the preview on the web app’s own address', () => {
     }
   });
 
+  it('lets a page reach other sites, unless its storyboard brings markup', async () => {
+    const before = await db.selectFrom('projects').select('storyboard').where('id', '=', projectId).executeTakeFirstOrThrow();
+    const pass = new URL(String((await start(mine())).headers.location), ADDRESS).searchParams.get('project')!;
+    const rules = async () => {
+      const page = await ask(`/embed/storyboard-player.html?project=${pass}`);
+      expect(page.headers['cache-control']).toBe('no-store');
+      return String(page.headers['content-security-policy']);
+    };
+    expect(await rules()).toContain('img-src data: blob: https: http:;');
+    await db.updateTable('projects').set({ storyboard: JSON.stringify({ title: '<i class="x">Hi</i>' }) }).where('id', '=', projectId).execute();
+    try {
+      expect(await rules()).toContain(`img-src data: blob: ${ADDRESS};`);
+      expect(await rules()).not.toMatch(/ https?:(?!\/\/)/);
+      expect(await rules()).toContain(`frame-src ${ADDRESS}/pipeline/draft/;`);
+      expect(String((await ask(`/library/_shared/stage.html?theme=demo&props=${encodeURIComponent(`{"a":"/projects/${pass}/a.png"}`)}`)).headers['content-security-policy'])).toContain(`img-src data: blob: ${ADDRESS};`);
+      expect(String((await ask('/embed/storyboard-player.html?project=nobody')).headers['content-security-policy'])).toContain(`img-src data: blob: ${ADDRESS};`);
+    } finally {
+      await db.updateTable('projects').set({ storyboard: JSON.stringify(before.storyboard) }).where('id', '=', projectId).execute();
+    }
+  });
+
   it('opens a library page on the person’s own theme by its pass', async () => {
     const open = async (userId: string) => ask(`/library-start?token=${signToken({ userId, library: true }, SECRET, 3600)}&to=${encodeURIComponent('/library/_shared/stage.html?theme=my-brand&piece=text%2Fmine')}`);
     const target = new URL(String((await open(USER)).headers.location), ADDRESS);
@@ -168,6 +189,39 @@ describe('the preview on the web app’s own address', () => {
 });
 
 describe('passes', () => {
+  it('stand in no text of a storyboard that leaves something open, and a storyboard with markup keeps its page to itself', () => {
+    const [free, own, open] = [{ ownOnly: false, unfinished: false }, { ownOnly: true, unfinished: false }, { ownOnly: true, unfinished: true }];
+    for (const text of ['/projects/video/a.png', 'https://other.example/a.png?w=2', 'Don’t miss it (https://other.example), 5 < 6 & "more"', 'One <b>word</b>', 'I <3 this -> it', 'for (let i = 0; i<n; i++) List<String>', 'Use http: or https: //note', 'C:\\Users']) expect([text, reachOf({ shots: [{ text }] })]).toEqual([text, free]);
+    for (const text of ['x"><style\nx>@import /*', '<style>a{background:url(//other.example/a)}</style>', '<img src="/projects/video/a.png">', 'red;background:url(https://other.example/a)', '&lt;img src="a.png"&gt;']) expect([text, reachOf({ text })]).toEqual([text, own]);
+    for (const text of [`<iframe src="https://other.example" name='`, '<img src=', 'red" style="background:url(/', 'x" srcset="/', 'x" srcset="//other.example/a" y="']) expect([text, reachOf([text])]).toEqual([text, open]);
+    const names = { project: { name: 'video', pass: 'PASS' }, themes: new Map([['my-brand', 'OWN']]), themeOnly: true };
+    expect(withPasses({ theme: 'my-brand', src: '/projects/video/a.png' }, names)).toEqual({ theme: 'OWN', src: '/projects/video/a.png' });
+  });
+
+  it('stand only in a text that names no other site', () => {
+    const names = { project: { name: 'video', pass: 'PASS' }, themes: new Map([['my-brand', 'OWN']]) };
+    const told = (text: string) => withPasses({ text }, names) as { text: string };
+    for (const text of [
+      'https://other.example/a.png?/projects/video/a.png',
+      '//other.example/projects/video/a.png',
+      'HTTPS:other.example/projects/video/a.png',
+      'ht\ntps:other.example/projects/video/a.png',
+      '/\t/other.example/projects/video/a.png',
+      '/\\other.example/projects/video/a.png',
+      '<img src="/projects/video/a.png"><img src="https&colon;other.example/?projects/video/a.png">',
+      '<img src="&#104;ttps&#58;other.example/?projects/video/a.png">',
+      '//\uFEFFother.example/projects/video/a.png',
+      '\t/other.example/projects/video/a.png',
+      '<iframe srcdoc="<img src=&amp;#47;&amp;#47;other.example/projects/video/a.png>"></iframe>',
+      '<img src="&#x68ttps&#x3a;other.example/?projects/video/a.png">',
+      '<i style="background:url(\\2f\\2f other.example/projects/video/a.png)">',
+      'https://other.example/library/themes/my-brand/a.png',
+    ]) expect(told(text).text).toBe(text);
+    expect(told('<svg xmlns="http://www.w3.org/2000/svg"><image href="/projects/video/a.png"/></svg>').text).toBe('<svg xmlns="http://www.w3.org/2000/svg"><image href="/projects/PASS/a.png"/></svg>');
+    expect(told('<b>It&#39;s here</b><img src="projects/video/a.png">').text).toBe('<b>It&#39;s here</b><img src="projects/PASS/a.png">');
+    expect(told('/library/themes/my-brand/a.png').text).toBe('/library/themes/OWN/a.png');
+  });
+
   it('last an hour', () => {
     let now = 0;
     const passes = makePasses(() => now);

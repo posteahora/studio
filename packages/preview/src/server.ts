@@ -6,7 +6,7 @@ import Fastify, { type FastifyInstance, type FastifyReply, type FastifyRequest }
 import { createHash } from 'node:crypto';
 import { createReadStream, existsSync, readFileSync, statSync } from 'node:fs';
 import { extname, join, normalize, sep } from 'node:path';
-import { makePasses, sandboxPolicy, SANDBOX_SCRIPT, withPasses } from './passes';
+import { carriesPass, makePasses, reachOf, sandboxPolicy, SANDBOX_SCRIPT, withPasses } from './passes';
 
 /**
  * The live preview: the open-source draft player, served on an origin of its
@@ -131,7 +131,7 @@ export function buildPreviewServer(options: PreviewOptions): FastifyInstance {
 
   const { oneAddress } = options;
   const passes = makePasses();
-  const policy = (hashes: string[] = []) => (oneAddress ? sandboxPolicy(hashes, oneAddress) : pagePolicy(hashes, options.webOrigins));
+  const policy = (hashes: string[] = [], ownOnly = false) => (oneAddress ? sandboxPolicy(hashes, oneAddress, ownOnly) : pagePolicy(hashes, options.webOrigins));
   app.addHook('onSend', async (_request, reply) => {
     // A page sets its own, with the hashes of its inline scripts; anything else gets the policy with none.
     if (!reply.hasHeader('content-security-policy')) reply.header('content-security-policy', policy());
@@ -173,10 +173,31 @@ export function buildPreviewServer(options: PreviewOptions): FastifyInstance {
     }
   };
 
+  /** The passes whose page was last sent free to reach other sites: a storyboard that asks for less by the time it is read gets no pass in its texts there. */
+  const sentFree = new Set<string>();
+  /** On the web app's address: whether the storyboard the page opens on asks for a page that reaches no other site. A project that is not known gets the closed page too. */
+  const ownOnly = async (request: FastifyRequest): Promise<boolean> => {
+    const named = (request.query as { project?: unknown }).project;
+    const pass: unknown = Array.isArray(named) ? named[0] : named;
+    if (!oneAddress || (pass === undefined && !request.url.startsWith('/pipeline/') && !carriesPass(request.url))) return false;
+    const session = passes.projects.read(pass);
+    if (!session || typeof pass !== 'string') return true;
+    const row = await db.selectFrom('projects').select('storyboard').where('id', '=', session.projectId).where('owner_id', '=', session.userId).executeTakeFirst();
+    const closed = reachOf(row?.storyboard).ownOnly;
+    if (closed) sentFree.delete(pass);
+    else {
+      if (sentFree.size >= 5000) sentFree.clear();
+      sentFree.add(pass);
+    }
+    return closed;
+  };
+
   /** One of this service's pages, allowed to run its own inline scripts and nothing else. */
-  const page = (reply: FastifyReply, text: string) => {
+  const page = async (reply: FastifyReply, text: string) => {
     const html = oneAddress ? text.replace(/<head>|<meta charset="utf-8">/i, (tag) => `${tag}\n${SANDBOX_SCRIPT}`) : text;
-    return reply.type(TYPES['.html']!).header('content-security-policy', policy(inlineHashes(html))).send(html);
+    // What the page may reach depends on the storyboard it opens on, so the browser keeps no copy.
+    if (oneAddress) reply.header('cache-control', 'no-store');
+    return reply.type(TYPES['.html']!).header('content-security-policy', policy(inlineHashes(html), await ownOnly(reply.request))).send(html);
   };
 
   function send(request: FastifyRequest, reply: FastifyReply, file: string) {
@@ -338,7 +359,8 @@ export function buildPreviewServer(options: PreviewOptions): FastifyInstance {
     if (path === 'storyboard.json') {
       const row = await db.selectFrom('projects').select('storyboard').where('id', '=', session.projectId).where('owner_id', '=', session.userId).executeTakeFirst();
       if (!row) return notFound(reply);
-      const names = oneAddress ? { project: { name: session.project, pass: params.project }, themes: await themePasses(session.userId) } : null;
+      const reach = oneAddress ? reachOf(row.storyboard) : null;
+      const names = reach ? { project: { name: session.project, pass: params.project }, themes: await themePasses(session.userId), themeOnly: reach.unfinished || (reach.ownOnly && sentFree.has(params.project)) } : null;
       return reply.header('cache-control', 'no-store').send(names ? withPasses(row.storyboard, names) : row.storyboard);
     }
     const file = await db.selectFrom('files').select('storage_key').where('project_id', '=', session.projectId).where('path', '=', path).where('status', '=', 'ready').executeTakeFirst();
