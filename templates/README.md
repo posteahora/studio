@@ -41,4 +41,4 @@ Two kinds:
 - **storyboard**: `build` writes `projects/<project>/storyboard.json` (plus footage via `pipeline/footage.mjs`) and `npm run make` renders it. Everything the pipeline has works: themes, layouts, captions, sounds, the quality check. Prefer this kind.
 - **direct**: `build` renders `projects/<project>/out/cut.mp4` itself, for outputs the 9:16 pipeline cannot make (a landscape comparison, say).
 
-UI a template needs goes into a UI kit in `library/ui/<name>/` as pieces (the effects showcase draws the Claude app with `library/ui/claude/`, named `"theme": "ui/claude"` in a storyboard), never into the template folder, so other storyboards can use it too. A UI kit has the same folder layout as a theme but is not a style.
+UI a template needs comes from App screens (`library/ui/apps/`) when a screen there fits; otherwise it goes into a UI kit in `library/ui/<name>/` as pieces (the effects showcase draws the Claude app with `library/ui/claude/`, named `"theme": "ui/claude"` in a storyboard), never into the template folder, so other storyboards can use it too. A UI kit has the same folder layout as a theme but is not a style.

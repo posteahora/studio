@@ -180,8 +180,8 @@ effects and 16 layout changes.
      lights when they say "sirens" (`three/cop-chase` with `cop_lights`), a city of screens switching on for "posted to
      nine platforms" (`three/screen-city`).
    - **Out:** a hard cut back to plain footage, with the real thing on screen: the Claude Code terminal
-     (`"theme": "ui/claude"`), a recording of this video's own storyboard page (`ui/reel-kit`, `overlays/screen-scroll`),
-     the Instagram comment-to-DM card (`ui/instagram`).
+     (`"theme": "ui/claude"`), a page in a browser and the direct messages that answer
+     by themselves (`ui/apps`, `moments/browser` and `moments/direct`).
    - The video opens on `neon_poster`: a game-cover poster of the speaker with the hook in bold type, which snaps live.
    - `layouts` change the framing at every sentence, so no two neighbours look the same; `captions` (`panel-pop`) run
      throughout, and `captionTrack` moves them where a graphic needs the room.
@@ -880,7 +880,16 @@ of its base theme. `ui/claude` is the Claude mobile app (Code tab, dark): its dr
 Tight, top bar with the Chat | Code toggle, iOS keyboard with key pop-ups, icons, the spark, and its
 `overlays` category holds the screens: `composer`, `chat`, `stamp`, `greeting`, `endcard` (see
 `contentskills_list_library_items {slug: "ui/claude", category: "overlays"}`). Use one with
-`{"piece": "overlays/composer", "theme": "ui/claude", "props": {...}}`. `ui/chatgpt` is the ChatGPT mobile app (light):
-its kit has its colours, the phone screen, the top bar with the Chat | Work toggle, the reply bar, the iOS keyboard and the
-icons, and `overlays` holds `composer` (a picture attached, a message or slash command typed) and `chat` (your message,
-then a picture being made or an answer streaming in). Its `accent` prop is the app's accent colour.
+`{"piece": "overlays/composer", "theme": "ui/claude", "props": {...}}`.
+
+`ui/apps`, **App screens**, is every other app, in one style: 26 windows over the speaker, with the head and shoulders
+always in the picture and the room out of focus behind. Claude and AI (`claude-ask`, `claude-work`, `claude-code`,
+`claude-done`, `chat-ask`, `chat-picture`), a blog (`comments`, `direct`, `insights`, `profile`, `video-page`, `networks`,
+`notices`), work (`search`, `mail`, `calendar`, `notes`, `table`, `browser`, `app-store`), a shop and its clients
+(`checkout`, `booking`, `map-place`, `balance`, `three-tiers`, `switch-over`). They are scenes (`moments/…`), drawn from
+the shot itself: put one in `overlays` with `"theme": "ui/apps"`, `"cutaway": true`, `start`, `end` and the props its
+catalog entry names, and hide the captions while it is up. The words, names and prices are always the video's own, never the samples. They copy no
+company's screen: the name of the app is written on the window.
+
+The kits `ui/chatgpt`, `ui/instagram`, `ui/reel-kit`, `ui/watchlist`, `ui/bad-good-great` and `ui/reaction-demo` are
+retired: videos and templates that name them still draw, new videos use `ui/apps`.

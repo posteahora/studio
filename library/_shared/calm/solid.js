@@ -11,7 +11,7 @@ import {PI} from './hand.js';
 export {UNIT} from '/library/_shared/solids.js';
 
 export function calmSolids(brush, {looks = ['only'], ...more} = {}) {
-  const made = solids({looks, brush, toys, settings: k => ({edge: 0, light: {sun: 1.7, air: 2.1}, world: t => k.ground(t), toys: k.TOYS ?? [k.Q, k.K, k.B, k.W], ...more})});
+  const made = solids({looks, brush, toys, settings: k => ({edge: 0, lamp: {sun: 1.7, air: 2.1}, world: t => k.ground(t), toys: k.TOYS ?? [k.Q, k.K, k.B, k.W], ...more})});
   return ({defaults, scene, options}) => made(defaults, scene, options);
 }
 

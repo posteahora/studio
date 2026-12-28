@@ -9,7 +9,7 @@
 // moving. At rest the camera sees 10.8 x 19.2 units at z = 0; UNIT (33.3) steps of the sheet are one.
 //
 // k is the brush: its colours, k.look, k.count (how many pictures there are) and what `settings(k)` adds: k.world(t), the far ground, and
-// optionally k.edge (how thick the dark edge of a thing is, 0 for none) and k.light ({sun, air}).
+// optionally k.edge (how thick the dark edge of a thing is, 0 for none) and k.lamp ({sun, air}).
 // around   stands round the person: things in s.front are before them, the rest behind (storyboard: "behind": "around")
 import {media} from '/library/_shared/common/moments/pieces/_kit.js';
 import {makeSolid} from '/library/_shared/common/moments/pieces/_solid.js';
@@ -47,7 +47,7 @@ export function solids({looks = [], brush, settings, toys = () => ({})}) {
 
 function things(k, held, toys) {
   const s = makeSolid({C: {dark: k.N}}), {T, scene} = s, lit = m => m?.isMaterial ? m : s.material(m), plain = m => new T.MeshBasicMaterial(m?.isTexture ? {map: m} : {color: m}), moving = i => held[i % Math.max(1, held.length)]?.picture.tagName === 'VIDEO';
-  const light = scene.children.find(o => o.isDirectionalLight); light.position.set(-9, 20, 18); light.intensity = k.light?.sun ?? 2.1; scene.children.find(o => o.isAmbientLight).intensity = k.light?.air ?? 1.7; Object.assign(light.shadow.camera, {left: -26, right: 26, top: 26, bottom: -26, far: 110}); light.shadow.radius = 3; scene.add(light.target);
+  const light = scene.children.find(o => o.isDirectionalLight); light.position.set(-9, 20, 18); light.intensity = k.lamp?.sun ?? 2.1; scene.children.find(o => o.isAmbientLight).intensity = k.lamp?.air ?? 1.7; Object.assign(light.shadow.camera, {left: -26, right: 26, top: 26, bottom: -26, far: 110}); light.shadow.radius = 3; scene.add(light.target);
   const hull = new T.MeshBasicMaterial({color: k.N, side: T.BackSide}), E = k.edge ?? .11;
   const own = {
     light, T,

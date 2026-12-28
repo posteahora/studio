@@ -1,0 +1,44 @@
+{
+  "id": "ui/apps",
+  "title": "App screens",
+  "summary": "Screens of apps, all drawn by one hand: Claude, a chat with AI, comments, messages, a shop, a map, a calendar, an account. The window hangs before your room, which goes out of focus, and you stand in front of it. No logos and nothing from anyone's account: every name, figure and picture is yours.",
+  "categories": [
+    "moments"
+  ],
+  "pieceFonts": [
+    "500 20px \"Geist\"",
+    "600 20px \"Geist\"",
+    "700 20px \"Geist\"",
+    "500 20px \"Geist Mono\"",
+    "700 20px \"Geist Mono\"",
+    "400 20px \"Source Serif 4\""
+  ],
+  "colors": {
+    "bg": "#FFFFFF",
+    "panel": "#F3F3F1",
+    "ink": "#17181A",
+    "soft": "#6C6F74",
+    "night": "#1D1C1A",
+    "accent": "#D97757"
+  },
+  "look": {
+    "surface": "#17181A",
+    "ink": "#FFFFFF",
+    "dim": "#6C6F74",
+    "line": "#E5E5E2",
+    "accent": "#D97757",
+    "accent2": "#6A3DE8",
+    "head": "Geist",
+    "headWeight": 700,
+    "body": "Geist",
+    "mono": "Geist Mono",
+    "card": "flat",
+    "radius": 56,
+    "lean": 0
+  },
+  "frame": {
+    "background": "#FFFFFF",
+    "headingFont": "Geist",
+    "headingColor": "#17181A"
+  }
+}

@@ -121,6 +121,11 @@ before choosing a theme or writing a storyboard. Reading its script or notes is 
   hosted service: restyling the app by editing the kit's `ui.js` (colours, top bar, keyboard, icons); the kit is built
   in, so change only what each piece's props take (`contentskills_list_library_items` `{"slug": "ui/claude",
   "category": "overlays"}`).
+- **Every other app** is in `ui/apps`, App screens (`moments/…`, `"theme": "ui/apps"`): direct messages, comments, a video's
+  numbers, a profile, a search, mail, a calendar, notes, a table, a page in a browser, a store page, an order, a booking, a
+  map, an account, three things from bad to great, two plans side by side, and Claude taking, doing and handing over a job.
+  Use one when the words name that very thing ("write me in direct", "it costs", "book a visit"), with the video's own words,
+  names and numbers in it, never the samples; one or two in a short video, and the captions hidden while it is up.
 
 ## 3. The storyboard standard (videos without footage)
 

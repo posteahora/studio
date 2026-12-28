@@ -17,7 +17,7 @@ export const solidInManga = mount => (el, props, worn) => mount(el, props, {...w
 function settings(k) {
   const {is, C, A, W, K, Y, P, D, R, rays, blend, focus, black} = k;
   return {
-    edge: .13, light: {sun: 1.5, air: 2.2},
+    edge: .13, lamp: {sun: 1.5, air: 2.2},
     world: t => is(() => rays(180, 300, C, blend(C, W, .3), t), () => R(0, 0, 360, 640, D) + rays(180, 300, D, blend(D, C, .35), t), () => R(0, 0, 360, 640, A) + k.fan(180, 300, 16, blend(A, Y, .5), t * .05), () => R(0, 0, 360, 640, W) + focus(180, 300, 180, 220, 70, K, t, .014))(),
     toys: is([Y, P, W, D], [Y, A, C, P], [Y, P, C, W], [P, W, K, W]), floor: is(D, C, C, W),
     head: (words, t, a = .05) => words ? k.heading(t, words, a) : '',

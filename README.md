@@ -203,15 +203,10 @@ agent ("make me a theme from minimal with my colours and the Sora font").
 | <img src="docs/readme/effects/agent-rain.jpg" width="110" alt="agent-rain"> | `agent-rain` | Little Claude agents tumble down over the picture. |
 | <img src="docs/readme/effects/stamp.jpg" width="110" alt="stamp"> | `stamp` | A small "Edited by Claude" pill on a full-screen result. |
 | <img src="docs/readme/effects/endcard.jpg" width="110" alt="endcard"> | `endcard` | Claude answers the comment keyword and a card of results resolves from pixels. |
-| <img src="docs/readme/effects/comment-dm.jpg" width="110" alt="comment-dm"> | `comment-dm` | Instagram: a viewer comments your keyword, then your auto-DM arrives. |
-| <img src="docs/readme/effects/dm-send.jpg" width="110" alt="dm-send"> | `dm-send` | Instagram: a message thread where your outgoing messages pop in one after another. |
-| <img src="docs/readme/effects/feed-scroll.jpg" width="110" alt="feed-scroll"> | `feed-scroll` | Instagram: a phone card swipes up through your reels, each with its view count. |
-| <img src="docs/readme/effects/insights-zoom.jpg" width="110" alt="insights-zoom"> | `insights-zoom` | Instagram: a reel-insights card with numbers counting up and a highlighted stat. |
-| <img src="docs/readme/effects/platform-orbit.jpg" width="110" alt="platform-orbit"> | `platform-orbit` | Nine platform badges spin in a tilted ring around your head. |
-| <img src="docs/readme/effects/strike-checklist.jpg" width="110" alt="strike-checklist"> | `strike-checklist` | Big uppercase items above your head, each crossed out in red on its cue. |
-| <img src="docs/readme/effects/app-strike.jpg" width="110" alt="app-strike"> | `app-strike` | Editing-app tiles pop in and get red crosses. |
-| <img src="docs/readme/effects/screen-scroll.jpg" width="110" alt="screen-scroll"> | `screen-scroll` | A browser window scrolls down a tall screenshot with a cursor, like a screen recording. |
-| <img src="docs/readme/effects/proof-deck.jpg" width="110" alt="proof-deck"> | `proof-deck` | Stills from the finished edit are dealt like tilted cards behind you. |
+| <img src="docs/readme/effects/app-claude-done.jpg" width="110" alt="claude-work"> | `claude-work`, `claude-code`, `claude-done` | App screens: Claude takes the job, works through its steps and hands the finished video over. |
+| <img src="docs/readme/effects/app-direct.jpg" width="110" alt="direct"> | `direct`, `comments`, `networks` | App screens: a viewer writes your word, the answer comes by itself, the video goes out to every network. |
+| <img src="docs/readme/effects/app-profile.jpg" width="110" alt="profile"> | `profile`, `insights`, `video-page` | App screens: your page fills up, the numbers of one video climb, the long one waits for its click. |
+| <img src="docs/readme/effects/app-checkout.jpg" width="110" alt="checkout"> | `checkout`, `booking`, `map-place` and 13 more | App screens: an order is paid, an hour is booked, the way to your place is drawn; a chat, mail, notes, a table, a store page. |
 | <img src="docs/readme/effects/price-card.jpg" width="110" alt="price-card"> | `price-card`, `poll`, `hall` and 21 more | Twenty-four scenes around your own shot: it becomes the picture on a price card, a pin on a route, the last work in a hall, or you stand before a poll, a list, a growing line. Works in every theme. |
 | <img src="docs/readme/effects/backdrop.jpg" width="110" alt="backdrop"> | `backdrop` | An accent-colour background with soft top-light and a drifting grid. |
 

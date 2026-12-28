@@ -1,0 +1,258 @@
+{
+ "id": "moments",
+ "title": "Screens",
+ "summary": "One app on the screen for 2.5 to 8 seconds, with the speaker in front of it or inside it. Every word, name, figure and picture is a prop: fill them from the video, never leave a sample.",
+ "usage": "\"overlays\": [{\"piece\": \"moments/direct\", \"theme\": \"ui/apps\", \"start\": 4, \"end\": 8.5, \"cutaway\": true, \"props\": {\"name\": \"marta.studio\", \"text\": \"GUIDE\", \"title\": \"Here you are!\"}}], \"captionTrack\": [{\"start\": 4, \"end\": 8.5, \"hide\": true}]. \"tone\": \"night\" or \"day\" in props turns a window dark or light.",
+ "groups": [
+  "Claude and AI",
+  "Your blog",
+  "Work",
+  "Shop and clients"
+ ],
+ "items": [
+  {
+   "id": "claude-ask",
+   "name": "Ask Claude",
+   "group": "Claude and AI",
+   "piece": "moments/claude-ask",
+   "description": "Claude's window: the greeting, a request typed letter by letter, the button, and the spark goes to work. For \"I just ask\", a prompt worth copying. Props: title (the greeting), text (the request, up to 80 letters), note (what Claude says while it works).",
+   "seconds": 4.5,
+   "cutaway": true
+  },
+  {
+   "id": "claude-work",
+   "name": "Claude at work",
+   "group": "Claude and AI",
+   "piece": "moments/claude-work",
+   "description": "Claude at work: the steps of the job come up one by one, turn while they run and get a tick. For \"what it does for me\", a process. Props: title, items (3 or 4 steps), times (the second each one is done).",
+   "seconds": 4.5,
+   "cutaway": true
+  },
+  {
+   "id": "claude-code",
+   "name": "Claude Code",
+   "group": "Claude and AI",
+   "piece": "moments/claude-code",
+   "description": "Claude Code in a terminal: a request is typed, and the lines of the answer run out under it. For tools, automation, \"in one command\". Props: title (the folder), text (the request), items (2 to 4 lines of the answer).",
+   "seconds": 4.5,
+   "cutaway": true
+  },
+  {
+   "id": "claude-done",
+   "name": "Claude hands it over",
+   "group": "Claude and AI",
+   "piece": "moments/claude-done",
+   "description": "Claude hands over the work: an answer and the finished video in it, playing. For \"and here it is\", the result after a request. Props: text (the request), title (the answer), name (the file), note (its length or size).",
+   "seconds": 4.5,
+   "cutaway": true
+  },
+  {
+   "id": "chat-ask",
+   "name": "Question to a chat",
+   "group": "Claude and AI",
+   "piece": "moments/chat-ask",
+   "description": "A chat with an assistant: a question goes up and the answer is written out in points. For advice from AI, a prompt and what it gives. Props: name (the assistant), text (the question), title (the first line of the answer), items (2 or 3 points).",
+   "seconds": 4.5,
+   "cutaway": true
+  },
+  {
+   "id": "chat-picture",
+   "name": "Picture by a chat",
+   "group": "Claude and AI",
+   "piece": "moments/chat-picture",
+   "description": "An assistant draws a picture: a request, a field of dots that gathers, and the picture comes out of it. For pictures by AI, covers, product shots. Props: name, text (the request), src (the picture; without it the speaker's own shot).",
+   "seconds": 4.5,
+   "cutaway": true
+  },
+  {
+   "id": "comments",
+   "name": "Comments",
+   "group": "Your blog",
+   "piece": "moments/comments",
+   "description": "The comments of a post come up one by one, and the last one is the word you ask for. For \"write a word below\", the talk under a video. Props: items (2 or 3 of {name, text}; the last one is lit up), value (how many comments), times (the second of each).",
+   "seconds": 4.5,
+   "cutaway": true
+  },
+  {
+   "id": "direct",
+   "name": "Word and the answer",
+   "group": "Your blog",
+   "piece": "moments/direct",
+   "description": "Direct messages: a client writes the word, and the answer with the link comes back by itself. For automatic replies, sales in messages, a gift for a word. Props: name (the client), text (their word), title (your answer), note (what is behind the link), src.",
+   "seconds": 4.5,
+   "cutaway": true
+  },
+  {
+   "id": "insights",
+   "name": "Numbers of a video",
+   "group": "Your blog",
+   "piece": "moments/insights",
+   "description": "The numbers of one video: the shot stands small at the left, its views count up and the curve climbs. For results, cases, \"this one took off\". Props: value (views), title (over the figure), items (3 of {label, value}).",
+   "seconds": 4.5,
+   "cutaway": true
+  },
+  {
+   "id": "profile",
+   "name": "Page of a blog",
+   "group": "Your blog",
+   "piece": "moments/profile",
+   "description": "The page of a blog: the shot is its round picture, the followers count up, the videos fall into their places, and \"Follow\" is pressed. For asking to follow, growth of a blog. Props: name, title (one line about it), value (followers), label (\"followers\"), text (the button), items (up to 6 pictures).",
+   "seconds": 4.5,
+   "cutaway": true
+  },
+  {
+   "id": "video-page",
+   "name": "Video on a site",
+   "group": "Your blog",
+   "piece": "moments/video-page",
+   "description": "A video on a video site: the shot is the picture with its length, the title under it, and the views go up. For \"watch the long one\", recommending a video. Props: title, name (the channel), value (views), label (\"views\"), note (the length).",
+   "seconds": 4.5,
+   "cutaway": true
+  },
+  {
+   "id": "networks",
+   "name": "Out to every network",
+   "group": "Your blog",
+   "piece": "moments/networks",
+   "description": "One video goes out to every network: they stand in a grid and are ticked off one after another. For publishing, \"one video, five places\". Props: title, items (up to 6 names of networks), text (what it says at the end).",
+   "seconds": 4.5,
+   "cutaway": true
+  },
+  {
+   "id": "notices",
+   "name": "Notices",
+   "group": "Your blog",
+   "piece": "moments/notices",
+   "description": "Notices drop onto the lock screen one after another: orders, payments, new followers. For \"sales while I sleep\", a day of work, a launch. Props: items (3 or 4 of {title, text, icon}: icon is one of bag, card, user, mail, calendar, heart, bell, star), note (the hour), times.",
+   "seconds": 4.5,
+   "cutaway": true
+  },
+  {
+   "id": "search",
+   "name": "Search",
+   "group": "Work",
+   "piece": "moments/search",
+   "description": "A search is typed, and the answers drop out under it, yours lit up first. For questions people ask, being found, a topic's demand. Props: text (the question), items (3 answers; the first is yours).",
+   "seconds": 4.5,
+   "cutaway": true
+  },
+  {
+   "id": "mail",
+   "name": "Mail",
+   "group": "Work",
+   "piece": "moments/mail",
+   "description": "The mail: old letters lie grey, and the one that matters comes on top and is lit up. For a client's letter, an answer you waited for, a newsletter. Props: items (3 of {name, text}; the first is the new one), note (how many are unread).",
+   "seconds": 4.5,
+   "cutaway": true
+  },
+  {
+   "id": "calendar",
+   "name": "Month fills up",
+   "group": "Work",
+   "piece": "moments/calendar",
+   "description": "A month fills up: the days are taken one after another, and the last free one is ringed. For bookings, a plan, \"three places left\". Props: title (the month), days (how many it has), first (its first weekday, 1 is Monday), taken (the days that are full), value (the day that is ringed), note.",
+   "seconds": 4.5,
+   "cutaway": true
+  },
+  {
+   "id": "notes",
+   "name": "Note",
+   "group": "Work",
+   "piece": "moments/notes",
+   "description": "A note is written line by line, and what matters gets a stroke of marker. For a plan, ideas, things to remember. Props: title, items (up to 4 lines), mark (which line gets the marker, from 1), times (the second of each line).",
+   "seconds": 4.5,
+   "cutaway": true
+  },
+  {
+   "id": "table",
+   "name": "Table and total",
+   "group": "Work",
+   "piece": "moments/table",
+   "description": "A table is filled in cell by cell and the total counts up at its foot. For a budget, prices, an honest sum. Props: title, items (3 or 4 of {label, value}), unit (\"$\" goes in front, anything else behind), label (the word before the total), thousands.",
+   "seconds": 4.5,
+   "cutaway": true
+  },
+  {
+   "id": "browser",
+   "name": "Page in a browser",
+   "group": "Work",
+   "piece": "moments/browser",
+   "description": "A page in a browser is scrolled and the pointer presses what matters. For your site, a landing page, somebody's page you talk about. Props: title (the address), src (a tall picture of the page; without it a sample one is drawn), text (the button of the sample).",
+   "seconds": 5,
+   "cutaway": true
+  },
+  {
+   "id": "app-store",
+   "name": "App in a store",
+   "group": "Work",
+   "piece": "moments/app-store",
+   "description": "The page of an app in a store: its icon, the stars, its screens, and \"Get\" is pressed and loads. For promoting an app, \"download it here\". Props: name, title (one line), value (the rating), note (how many), text (the button), items (3 pictures of its screens), src (the icon).",
+   "seconds": 4.5,
+   "cutaway": true
+  },
+  {
+   "id": "checkout",
+   "name": "Order paid",
+   "group": "Shop and clients",
+   "piece": "moments/checkout",
+   "description": "An order: the thing, its price, the total, and \"Pay\" is pressed and turns into a tick. For a shop, a product, a course. Props: title (the thing), note (one line), price, text (the button), after (what it says when paid), src.",
+   "seconds": 4.5,
+   "cutaway": true
+  },
+  {
+   "id": "booking",
+   "name": "Hour is booked",
+   "group": "Shop and clients",
+   "piece": "moments/booking",
+   "description": "Hours to choose from: the taken ones go grey, one is pressed, and the visit is booked. For services: a barber, a doctor, a lesson. Props: title (what for), items (up to 6 hours), taken (how many of the first are full), value (the number of the one chosen, from 1), text (what it says then).",
+   "seconds": 4.5,
+   "cutaway": true
+  },
+  {
+   "id": "map-place",
+   "name": "Place on a map",
+   "group": "Shop and clients",
+   "piece": "moments/map-place",
+   "description": "A map: the way is drawn along the streets and the pin falls on your place. For a cafe, a shop, a flat, a meeting. Props: title (the place), note (the street), label (how far), value (its rating).",
+   "seconds": 4.5,
+   "cutaway": true
+  },
+  {
+   "id": "balance",
+   "name": "Account",
+   "group": "Shop and clients",
+   "piece": "moments/balance",
+   "description": "An account: the sum counts up and the payments come in under it. For income, savings, \"first month in numbers\". Props: title (over the sum), value, unit (\"$\" goes in front), items (2 of {title, value}), thousands.",
+   "seconds": 4.5,
+   "cutaway": true
+  },
+  {
+   "id": "three-tiers",
+   "name": "Bad, good, great",
+   "group": "Shop and clients",
+   "piece": "moments/three-tiers",
+   "description": "Three things in a row, from bad to great: each is hidden until it is named, and the best one is raised and lit. For comparing services, tools, places. Props: title, items (3 of {title, src, label}), times (the second each one is shown).",
+   "seconds": 4.5,
+   "cutaway": true
+  },
+  {
+   "id": "switch-over",
+   "name": "One plan for another",
+   "group": "Shop and clients",
+   "piece": "moments/switch-over",
+   "description": "Two plans side by side: the dear one is crossed out, and the choice slides over to yours. For \"instead of\", a free tool, a better offer. Props: title, items (2 of {title, value, note}).",
+   "seconds": 4.5,
+   "cutaway": true
+  }
+ ],
+ "preview": [
+  "ui/apps moments/claude-work@1.2",
+  "ui/apps moments/direct@1.2",
+  "ui/apps moments/insights@1.2",
+  "ui/apps moments/checkout@1.4",
+  "ui/apps moments/claude-done@1.3",
+  "ui/apps moments/three-tiers@1.5",
+  "ui/apps moments/profile@1.4",
+  "ui/apps moments/booking@1.5"
+ ]
+}

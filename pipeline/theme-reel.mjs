@@ -2,7 +2,7 @@
 // A theme at work in a few seconds: the speaker with its graphics on, then its screens, effects, transitions and captions
 // one after another, with no sound. The Styles page plays it while the pointer is on the theme's card, and shows its first
 // picture, the speaker in the theme, until then.
-//   npm run theme:reel -- <name ...|all|shared> [--missing]
+//   npm run theme:reel -- <name ...|all|shared|ui/apps|ui/claude> [--missing]
 // Writes library/themes/<name>/reel.mp4 and docs/readme/themes/<name>.jpg. `--missing` leaves alone the themes that have a reel.
 //
 // What is shown is picked from the theme's own catalogs (`pickBeats`). A theme that wants to choose says so in theme.json:
@@ -11,16 +11,18 @@
 // b and c over the effect a. "moments/feed@2" starts that scene two seconds in, where the picture worth showing is;
 // "moments/cover-page:castle@1.7" draws it in that look of the theme (theme.json "variants"), without one it is the first.
 // `shared` is the card "For every style": the scenes every theme has, each in another theme's clothes, listed in "preview" of
-// library/_shared/common/moments/catalog.json as "<theme> moments/feed@2". Its reel is library/_shared/reel.mp4.
+// library/_shared/common/moments/catalog.json as "<theme> moments/feed@2"; `ui/apps` is the app screens, listed the same way in
+// theirs. `ui/claude` too. Their reels are library/_shared/reel.mp4 and library/ui/<name>/reel.mp4.
 // A piece is drawn by the library's stage page (library/_shared/stage.html), a see-through one over the sample clip; an
 // effect is run over that clip (pipeline/theme_reel.py); a transition is taken from its own preview clip.
 import {spawnSync} from 'node:child_process';
 import {existsSync, mkdirSync, mkdtempSync, readFileSync, rmSync, writeFileSync} from 'node:fs';
 import {tmpdir} from 'node:os';
-import {join, resolve} from 'node:path';
+import {basename, join, resolve} from 'node:path';
 import {pathToFileURL} from 'node:url';
 import {openDraft} from './browser.mjs';
 import {qualityName, readQuality, statusOf} from './quality.mjs';
+import {themePath} from '../library/_shared/themes.js';
 import {effectsPython, root} from './tools.mjs';
 
 const FPS = 24, SECONDS = 1.5, FRAMES = Math.round(FPS * SECONDS), WIDTH = 540, HEIGHT = 960;
@@ -40,6 +42,9 @@ const catalogOf = (file, category) => {
 };
 /** The kinds of thing that every theme also has from the shared library. */
 const SHARED = {captions: '_shared/captions', moments: '_shared/common/moments'};
+/** What has a card of its own and is no theme: where its reel lies, and the scenes it shows. */
+const NOT_THEMES = {shared: {folder: '_shared', scenes: SHARED.moments}, 'ui/apps': {folder: 'ui/apps', scenes: 'ui/apps/moments'},
+  'ui/claude': {folder: 'ui/claude', scenes: 'ui/claude/overlays'}};
 /** A theme's items of one kind, its own first, then the shared ones of that kind. */
 const itemsOf = (library, theme, category) => {
   const own = catalogOf(join(library, 'themes', theme, category, 'catalog.json'), category);
@@ -81,12 +86,12 @@ export function pickBeats(library, theme) {
   return beats.filter(beat => beat.length);
 }
 
-/** What the reel of the shared things shows: its scenes, each worn by the theme named before it. */
-export function sharedBeats(library) {
-  const file = join(library, SHARED.moments, 'catalog.json'), items = catalogOf(file, 'moments');
+/** What the reel of the shared things (or the app screens) shows: its scenes, each worn by the theme named before it. */
+export function sharedBeats(library, name = 'shared') {
+  const file = join(library, NOT_THEMES[name].scenes, 'catalog.json'), items = catalogOf(file, basename(NOT_THEMES[name].scenes));
   return (readJson(file).preview ?? []).map(beat => {
     const [theme, said = ''] = beat.split(' '), [ref, from] = said.split('@'), item = items.find(entry => entry.ref === ref);
-    if (!item || !existsSync(join(library, 'themes', theme, 'theme.json'))) throw Error(`shared: "preview" names "${beat}": write "<theme> moments/<id>@<seconds>".`);
+    if (!item || !existsSync(join(library, themePath(theme), 'theme.json'))) throw Error(`${name}: "preview" names "${beat}": write "<theme> <category>/<id>@<seconds>".`);
     return [{...item, theme, ...(from ? {from: Number(from)} : {})}];
   });
 }
@@ -166,7 +171,7 @@ async function drawBeat(theme, beat, folder, start) {
 const firstPiece = theme => ['text', 'scenes', 'overlays'].flatMap(category => itemsOf(join(root, 'library'), theme, category)).find(item => item.piece)?.piece;
 
 export async function makeReel(theme, out, cover) {
-  const beats = theme === 'shared' ? sharedBeats(join(root, 'library')) : pickBeats(join(root, 'library'), theme);
+  const beats = NOT_THEMES[theme] ? sharedBeats(join(root, 'library'), theme) : pickBeats(join(root, 'library'), theme);
   if (beats.length < 3) throw Error(`${theme} has only ${beats.length} things to show. Add pieces, effects or transitions first.`);
   const work = mkdtempSync(join(tmpdir(), 'theme-reel-'));
   try {
@@ -191,15 +196,15 @@ export async function makeReel(theme, out, cover) {
 if (process.argv[1] && import.meta.url === pathToFileURL(resolve(process.argv[1])).href) {
   const args = process.argv.slice(2), into = args.includes('--into') ? args[args.indexOf('--into') + 1] : root;
   const all = readJson(join(root, 'library/themes/index.json')), named = args.filter((arg, index) => !arg.startsWith('--') && args[index - 1] !== '--into');
-  const unknown = named.filter(name => name !== 'all' && name !== 'shared' && !all.includes(name));
+  const unknown = named.filter(name => name !== 'all' && !NOT_THEMES[name] && !all.includes(name));
   if (!named.length || unknown.length) { console.error(unknown.length ? `There is no theme "${unknown[0]}". The themes are: ${all.join(', ')}.` : 'Name the theme:  npm run theme:reel -- <name ...|all> [--missing]'); process.exit(1); }
-  for (const theme of named.includes('all') ? [...all, 'shared'] : named) {
-    const out = join(into, 'library', theme === 'shared' ? '_shared' : join('themes', theme), 'reel.mp4');
+  for (const theme of named.includes('all') ? [...all, ...Object.keys(NOT_THEMES)] : named) {
+    const out = join(into, 'library', NOT_THEMES[theme]?.folder ?? join('themes', theme), 'reel.mp4');
     if (args.includes('--missing') && existsSync(out)) continue;
     // A starter is not a look of its own, and a retired theme is not on the page.
-    const {starter, retired} = theme === 'shared' ? {} : readJson(join(root, 'library/themes', theme, 'theme.json'));
+    const {starter, retired} = NOT_THEMES[theme] ? {} : readJson(join(root, 'library/themes', theme, 'theme.json'));
     if (starter || retired) continue;
-    try { console.log(`${theme}: ${(await makeReel(theme, out, join(into, 'docs/readme/themes', `${theme}.jpg`))).join(', ')}`); }
+    try { console.log(`${theme}: ${(await makeReel(theme, out, join(into, 'docs/readme/themes', `${theme.replace('/', '-')}.jpg`))).join(', ')}`); }
     catch (error) { console.error(`FAIL ${error.message}`); process.exitCode = 1; }
   }
 }

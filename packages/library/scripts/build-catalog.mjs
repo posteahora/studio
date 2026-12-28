@@ -141,12 +141,14 @@ function readCollection(path, slug, kind) {
     // Whether the theme's own pieces draw from theme.json. Many kits carry their palette in code;
     // a custom theme over one of those changes shared pieces, fonts and frame, not the theme's own pieces.
     // A picture of the theme at work (the README's own), uploaded with the library's preview files.
-    thumb: existsSync(join(sourceDir, 'docs/readme/themes', `${slug}.jpg`)) ? `_thumbs/${slug}.jpg` : null,
+    thumb: existsSync(join(sourceDir, 'docs/readme/themes', `${slug.replace('/', '-')}.jpg`)) ? `_thumbs/${slug.replace('/', '-')}.jpg` : null,
     clip: existsSync(join(dir, 'reel.mp4')) ? posix.join(path, 'reel.mp4') : null,
     recolorable: ['kit.js', 'hud.js'].some((file) => existsSync(join(dir, file)) && /theme\.json/.test(readFileSync(join(dir, file), 'utf8'))),
     manifest: rest,
     rules: existsSync(rulesFile) ? readFileSync(rulesFile, 'utf8') : null,
+    // A kit's fonts are for its own windows, nothing to choose from.
     categories: subdirs(dir)
+      .filter((name) => !(kind === 'kit' && name === 'fonts'))
       .map((name) => readCategory(posix.join(path, name), name))
       .filter(Boolean),
   };

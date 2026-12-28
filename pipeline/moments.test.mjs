@@ -54,6 +54,8 @@ test('a scene can hold several frames: some on their words, some always the same
 });
 
 test('every scene in the catalog has its file, and every file is in the catalog', () => {
-  const dir = join(root, 'library/_shared/common/moments'), ids = JSON.parse(readFileSync(join(dir, 'catalog.json'), 'utf8')).items.map(i => i.id).sort();
-  assert.deepEqual(readdirSync(join(dir, 'pieces')).filter(f => !f.startsWith('_')).map(f => f.replace('.js', '')).sort(), ids);
+  for (const name of ['library/_shared/common/moments', 'library/ui/apps/moments']) {
+    const dir = join(root, name), ids = JSON.parse(readFileSync(join(dir, 'catalog.json'), 'utf8')).items.map(i => i.id).sort();
+    assert.deepEqual(readdirSync(join(dir, 'pieces')).filter(f => !f.startsWith('_')).map(f => f.replace('.js', '')).sort(), ids);
+  }
 });

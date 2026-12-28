@@ -535,8 +535,8 @@ so it draws with the child's kit. Its catalogs still list every piece. The user'
 a kit or caption styles of its own with `contentskills_save_theme_kit`, a Lottie animation with `contentskills_save_lottie`).
 
 **Where a new piece goes (one question each, in order):**
-1. A real product the viewer recognises (Claude Code, Instagram DMs, iMessage, a YouTube screen)? → a UI kit, `ui/<app>`.
-   It looks exactly like the real app in every theme (named with `"theme": "ui/<app>"`). Never a made-up "some app" mockup.
+1. A screen of an app (messages, comments, a search, an order, a booking, a map)? → `ui/apps` (App screens), named with
+   `"theme": "ui/apps"`: one style for every app, the app's name on the window. The Claude app itself is `ui/claude`.
 2. The theme's signature look (the neon poster, a minimal card)? → that theme. Other videos borrow it by name.
 3. Anything else (stat card, arrows and circles, diagrams, charts, tier lists, 3D explainers)? → the `shared` collection's common pieces.
    Drawn once with the shared kit and the theme's `look`, so it wears every theme. Never hard-code a colour or font.

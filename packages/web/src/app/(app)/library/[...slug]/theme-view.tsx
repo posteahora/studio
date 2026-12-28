@@ -535,9 +535,12 @@ export function ThemeView({ slug }: { slug: string }) {
                   </Button>
                 </>
               )}
-              <Button className="cs-create" leftSection={<Icon.Plus size={16} />} onClick={create.open}>
-                {t('New video in this style')}
-              </Button>
+              {/* App screens and the shared things go into a video of any style; they are not a style themselves. */}
+              {data.kind === 'theme' && (
+                <Button className="cs-create" leftSection={<Icon.Plus size={16} />} onClick={create.open}>
+                  {t('New video in this style')}
+                </Button>
+              )}
             </Group>
             <NewVideoDialog opened={creating} onClose={create.close} style={data.slug} />
           </div>

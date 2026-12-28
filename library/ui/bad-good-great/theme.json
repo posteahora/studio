@@ -1,5 +1,6 @@
 {
   "id": "ui/bad-good-great",
+  "retired": true,
   "title": "Bad, good, great",
   "summary": "The pieces of a \"bad, good, great\" ranking on talking-head footage: three labelled white tiles above the speaker's head (red BAD, amber GOOD raised, green GREAT), each blurred until the speaker points at it and names it, and a white pill on the chest with the question being answered (\"For Writing?\"). Drawn in code; each tile's name and picture are props. Built by the `pointer-bad-good-great` template; any footage storyboard borrows a piece with \"theme\": \"ui/bad-good-great\".",
   "categories": [
