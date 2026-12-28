@@ -5,6 +5,7 @@
 // buttons, so every publication, and every change of its time, is asked once more in a window of the computer
 // (computer.ts). That window names the project, the accounts and the time as they are known here, and shows every word that
 // goes out (publish-words.ts). The file the person was shown is the file that is sent: one made again meanwhile is refused.
+import { postLength } from '@contentskills/api-schema';
 import type { Db } from '@contentskills/db';
 import { randomUUID } from 'node:crypto';
 import { existsSync, openAsBlob, readFileSync, renameSync, statSync, writeFileSync } from 'node:fs';
@@ -12,12 +13,16 @@ import type { Answer, Ask, Question } from './computer';
 import { PosteAhoraError, type PosteAhora } from './posteahora';
 import { honest, visible, windowWords, type Language } from './publish-words';
 
-/** The networks that take a video and a text and ask nothing the studio does not ask, and the longest text each takes. */
+/**
+ * The networks that take a video and a text and ask nothing the studio does not ask, and the longest text each
+ * takes, as PosteAhora's own list has it (https://posteahora.com/docs/platform/networks, read on 2026-12-28). How each network
+ * counts is in postLength. X takes more from paid accounts, which PosteAhora does not tell here.
+ */
 export const NETWORKS: Record<string, { name: string; text: number }> = {
   instagram: { name: 'Instagram', text: 2200 },
   tiktok: { name: 'TikTok', text: 2200 },
   youtube: { name: 'YouTube', text: 5000 },
-  facebook: { name: 'Facebook', text: 5000 },
+  facebook: { name: 'Facebook', text: 63_206 },
   linkedin: { name: 'LinkedIn', text: 3000 },
   threads: { name: 'Threads', text: 500 },
   twitter: { name: 'X', text: 280 },
@@ -383,7 +388,7 @@ export function makePublishService(deps: {
       if (chosen.length !== new Set(input.accounts).size) return { t: 'invalid', message: 'One of these accounts is no longer in PosteAhora. Choose again.' };
       for (const account of chosen) {
         if (account.signInAgain) return { t: 'invalid', message: `Your ${account.name} needs you to sign in again.` };
-        const extra = [...(texts[account.platform] ?? input.text)].length - account.longest;
+        const extra = postLength(account.platform, texts[account.platform] ?? input.text) - account.longest;
         if (extra > 0) return { t: 'invalid', message: `${account.name} takes a shorter text. Cut ${extra} letters.` };
       }
       const title = chosen.some((account) => account.platform === 'youtube') ? plain(input.title?.trim() || nameOf(project), LONGEST_TITLE) : null;

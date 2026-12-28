@@ -14,7 +14,7 @@ import {
   canPublishHere, connectionQuery, connectPosteAhora, disconnectPosteAhora, networksQuery, publicationQuery, publishKeys, startPublishing,
   type Account, type Networks,
 } from '@/lib/publish';
-import { momentOf, tomorrowEvening, tooLong } from '@/lib/publish-fields';
+import { momentOf, shortened, tomorrowEvening, tooLong } from '@/lib/publish-fields';
 import { projectKeys, projectQuery } from '@/lib/queries/projects';
 import { downloadVideo } from '../../projects/projects';
 import { publishVideo } from '../../projects/[name]/agent-request';
@@ -425,7 +425,7 @@ function Steps({ project, found, menu, back, only, draft, onAdd, onStarted }: { 
           <Text c="red" fw={600} size="sm" role="alert">
             {t('{network} takes a shorter text. Cut {n} letter, or write a separate one for {network}. | {network} takes a shorter text. Cut {n} letters, or write a separate one for {network}.', { network: long.name, n: over(long) })}
           </Text>
-          <Button variant="default" style={{ alignSelf: 'flex-start' }} leftSection={<Icon.Font size={17} />} onClick={() => setTexts({ ...texts, [long.platform]: [...text].slice(0, long.longest).join('') })}>
+          <Button variant="default" style={{ alignSelf: 'flex-start' }} leftSection={<Icon.Font size={17} />} onClick={() => setTexts({ ...texts, [long.platform]: shortened(text, long) })}>
             {t('Separate text for {network}', { network: long.name })}
           </Button>
         </>

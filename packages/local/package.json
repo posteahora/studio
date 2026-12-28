@@ -10,6 +10,7 @@
   },
   "dependencies": {
     "@contentskills/api": "*",
+    "@contentskills/api-schema": "*",
     "@contentskills/db": "*",
     "@contentskills/mcp-server": "*",
     "@contentskills/preview": "*",

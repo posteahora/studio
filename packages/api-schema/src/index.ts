@@ -17,6 +17,7 @@ export const ApiSpec = { system, me, apiKeys, library, projects, files, jobs, ma
 export type ApiSpec = typeof ApiSpec;
 
 export { ErrorResponse } from './common';
+export { postLength } from './post-length';
 export { LibraryItem, Template, ThemeDetail, ThemeFile, ThemeManifest, ThemeSummary } from './modules/library';
 export { ApiKey } from './modules/api-keys';
 export { ProjectFile, UploadTarget } from './modules/files';

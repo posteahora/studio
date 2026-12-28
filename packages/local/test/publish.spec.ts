@@ -337,6 +337,7 @@ describe('publishing', () => {
   it('stops what cannot go out before asking', async () => {
     const refused = async (body: object, url = '/local/publish/clip') => (await call('POST', url, { ...POST, ...body })).body.message;
     expect(await refused({ accounts: ['yt1'], text: 'a'.repeat(5003) })).toBe('YouTube takes a shorter text. Cut 3 letters.');
+    expect(await refused({ accounts: ['tt1'], text: '🎬'.repeat(1101) })).toBe('TikTok takes a shorter text. Cut 2 letters.');
     expect(await refused({ at: '2020-01-01T10:00Z' })).toBe('Pick a time that has not passed yet.');
     expect(await refused({ accounts: ['pin1'] })).toContain('no longer in PosteAhora');
     expect(await refused({}, '/local/publish/not-made')).toBe('This video has not been made yet.');

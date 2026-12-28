@@ -1,7 +1,21 @@
 // What the fields of the publishing screens mean, apart from anything that talks to a server.
 
+import { postLength } from '@contentskills/api-schema';
+
 /** By how many letters a text is too long for a network, or 0. */
-export const tooLong = (text: string, account: { longest: number }) => Math.max(0, [...text].length - account.longest);
+export const tooLong = (text: string, account: { platform: string; longest: number }) => Math.max(0, postLength(account.platform, text) - account.longest);
+
+/** As much of the start of a text as a network takes. */
+export function shortened(text: string, account: { platform: string; longest: number }): string {
+  const letters = [...text];
+  let [fits, over] = [0, letters.length + 1];
+  while (over - fits > 1) {
+    const middle = (fits + over) >> 1;
+    if (tooLong(letters.slice(0, middle).join(''), account) === 0) fits = middle;
+    else over = middle;
+  }
+  return letters.slice(0, fits).join('');
+}
 
 /** The moment a day and a time of this computer name, or null when they name none. */
 export function momentOf(day: string, time: string): Date | null {
