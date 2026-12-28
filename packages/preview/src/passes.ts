@@ -57,6 +57,9 @@ export function makePasses(now: () => number = Date.now) {
 }
 export type Passes = ReturnType<typeof makePasses>;
 
+/** The text with `pass` for `name` wherever it stands as a folder: "/projects/<name>/a.png", or "projects/<name>/a.png", which a piece asks for from the root too. */
+const inFolder = (text: string, folder: string, name: string, pass: string) => text.replace(new RegExp(`(?<![A-Za-z0-9._-])${folder}/${name}/`, 'g'), `${folder}/${pass}/`);
+
 /**
  * A storyboard as a sandboxed page is given it: wherever it names the project's folder or one of the person's own
  * themes, the pass stands there, so every address the player makes from it can be answered.
@@ -65,8 +68,8 @@ export function withPasses(value: unknown, names: { project?: { name: string; pa
   if (typeof value === 'string') {
     if (key === 'theme') return names.themes.get(value) ?? value;
     let text = value;
-    if (names.project) text = text.replaceAll(`/projects/${names.project.name}/`, `/projects/${names.project.pass}/`);
-    for (const [slug, pass] of names.themes) text = text.replaceAll(`/library/themes/${slug}/`, `/library/themes/${pass}/`);
+    if (names.project) text = inFolder(text, 'projects', names.project.name, names.project.pass);
+    for (const [slug, pass] of names.themes) text = inFolder(text, 'library/themes', slug, pass);
     return text;
   }
   if (Array.isArray(value)) return value.map((entry) => withPasses(entry, names));

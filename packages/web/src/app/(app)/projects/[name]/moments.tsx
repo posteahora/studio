@@ -154,7 +154,7 @@ export function Moments({
               <span aria-hidden>Aa</span>
               <small>
                 <strong>{t('Captions')}</strong>
-                {captions.name ?? (captions.current ? null : t('Not chosen yet'))}
+                {captions.name ?? (captions.current ? null : t('Not chosen'))}
               </small>
             </button>
             {scenes.map((entry, index) => {

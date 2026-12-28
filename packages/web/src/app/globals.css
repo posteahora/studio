@@ -3946,6 +3946,7 @@ button.cs-item-card:focus-visible {
 }
 .ui-shell:has(.cs-panel) > .ui-shell-main {
   padding: 0;
+  transition: none;
 }
 .cs-panel {
   container-type: inline-size;
