@@ -71,6 +71,8 @@ export const LibraryItem = Type.Object({
   ref: Nullable(Type.String()),
   /** A preview to watch or listen to, when the library's files are hosted. */
   previewUrl: Nullable(Type.String()),
+  /** A small still of an item that is drawn live, to show until it is played; null when there is none. */
+  coverUrl: Nullable(Type.String()),
   extra: Type.Optional(Type.Record(Type.String(), Type.Unknown())),
 });
 export type LibraryItem = Static<typeof LibraryItem>;

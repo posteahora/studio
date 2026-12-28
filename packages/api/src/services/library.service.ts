@@ -167,6 +167,17 @@ export function makeLibraryService(deps: {
     return { ...collection, categories: categories.filter((category) => category.items.length > 0 || category.retired.length === 0) };
   };
 
+  /**
+   * The still of a card. A theme of the user's own has other colours than the theme it extends, so its cards draw
+   * themselves; the shared captions look the same in every theme and have one still.
+   */
+  const covers = new Map(catalog.all().map(({ slug, covers: ids }) => [slug, new Set(ids)]));
+  const coverOf = ({ collection, own }: { collection: Collection; own: CustomTheme | null }, category: string, item: { id: string; ref: string | null; extra?: Record<string, unknown> }): string | null => {
+    const id = category === 'captions' ? `captions/${item.id}` : item.ref;
+    const from = category === 'captions' && item.extra?.shared === true ? 'shared' : own ? null : collection.slug;
+    return assetsUrl && id && from && covers.get(from)?.has(id) ? hosted(`_covers/${from}/${id}.webp`, assetsUrl) : null;
+  };
+
   const find = async (userId: string, slug: string): Promise<{ collection: Collection; own: CustomTheme | null } | null> => {
     const builtin = catalog.get(slug);
     if (builtin) return { collection: asShown(builtin), own: null };
@@ -209,6 +220,7 @@ export function makeLibraryService(deps: {
         .map(({ asset, ...item }) => ({
           ...item,
           previewUrl: asset && assetsUrl ? hosted(asset, assetsUrl) : null,
+          coverUrl: asset ? null : coverOf(found!, categoryId, item),
         }));
       return { category: categorySummary(category), items };
     },

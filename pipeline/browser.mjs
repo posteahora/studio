@@ -9,8 +9,9 @@ import {guardBrowser, guardPage} from './net-guard.mjs';
 import {browserBinary} from './tools.mjs';
 
 /**
- * @returns {evaluate(js), screenshot() -> Buffer (JPEG, or PNG with alpha when `transparent`), close()}
+ * @returns {evaluate(js), screenshot(as?) -> Buffer (JPEG, or PNG with alpha when `transparent`; `as` {format, quality} asks for another), go(path, ready), close()}
  * The page is the draft player in render mode: window.draft.seek(t) and window.draft.view(shot, n).
+ * go(path, ready) takes the same browser to another page of this server, and waits until the expression `ready` is true there.
  * `path` opens another page of this server instead (the piece stage), which also says when it is ready in window.__ready.
  */
 export async function openDraft(project, {width, height, scale = 1, cut = 'all', transparent = false, captions = undefined, path = undefined}) {
@@ -75,7 +76,14 @@ export async function openDraft(project, {width, height, scale = 1, cut = 'all',
       if (tries > 150) throw Error('The draft did not finish loading within 30s.');
       await new Promise(r => setTimeout(r, 200));
     }
-    const screenshot = async () => Buffer.from((await page('Page.captureScreenshot', transparent ? {format: 'png'} : {format: 'jpeg', quality: 92})).data, 'base64');
-    return {evaluate, screenshot, close: async () => { socket.close(); await close(); }};
+    const screenshot = async (as = transparent ? {format: 'png'} : {format: 'jpeg', quality: 92}) => Buffer.from((await page('Page.captureScreenshot', as)).data, 'base64');
+    const go = async (to, ready) => {
+      await page('Page.navigate', {url: `http://127.0.0.1:${port}${to}`});
+      for (const until = Date.now() + 30_000; !(await evaluate(ready));) {
+        if (Date.now() > until) throw Error('The page did not finish loading within 30 s.');
+        await new Promise(r => setTimeout(r, 25));
+      }
+    };
+    return {evaluate, screenshot, go, close: async () => { socket.close(); await close(); }};
   } catch (error) { await close(); throw error; }
 }

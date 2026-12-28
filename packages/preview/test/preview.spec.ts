@@ -248,6 +248,16 @@ describe('the preview origin', () => {
     expect((await get(`/library-start?token=${signToken({ userId: USER, library: true }, SECRET, 3600)}&to=${encodeURIComponent('//example.com/library/_shared/stage.html?x=1')}`)).statusCode).toBe(400);
   });
 
+  it('serves the stills of the library cards, and nothing else through their address', async () => {
+    const still = await get('/library/_covers/shared/overlays/stat-card.webp');
+    expect(still.statusCode).toBe(200);
+    expect(still.headers['content-type']).toBe('image/webp');
+    expect((await get('/library/_covers/shared/overlays/nothing-here.webp')).statusCode).toBe(404);
+    for (const path of ['../package.json', '..%2Fpackage.json', 'shared/overlays/..%2F..%2F..%2Fpackage.json', 'shared/overlays/stat-card.js']) {
+      expect((await get(`/library/_covers/${path}`)).statusCode, path).toBe(404);
+    }
+  });
+
   it('marks a candidate as the player’s buttons do, saving a new revision', async () => {
     const mark = (index: number, body: object, headers: Record<string, string> = signedIn()) =>
       app.inject({ method: 'POST', url: `/api/projects/video/shots/one/candidates/${index}`, headers, payload: JSON.stringify(body) });
