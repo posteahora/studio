@@ -1,0 +1,181 @@
+{
+  "id": "midnight",
+  "title": "Horror",
+  "summary": "Stories for the dark. Three looks: a film poster in the fog, footage from an old camcorder, a wall of clues with a thread. Twelve colour sets. For scary stories, true crime, mysteries, investigations, book and film reviews, Halloween.",
+  "preview": [
+    "moments/cover-page:fog@1.7",
+    "text/statement:footage@1.6",
+    "effects/nothing_behind + overlays/place:fog",
+    "transitions/fog_comes",
+    "moments/hero-card:clues@1.6",
+    "d3/plan:clues@1.4",
+    "moments/cover-page:footage@1.7",
+    "three/open-book:clues@1.4"
+  ],
+  "categories": [
+    "text",
+    "moments",
+    "overlays",
+    "d3",
+    "three",
+    "transitions",
+    "effects",
+    "fonts",
+    "captions"
+  ],
+  "pieceFonts": [
+    "500 20px Antonio",
+    "500 20px \"EB Garamond\"",
+    "400 20px \"VT323\"",
+    "400 20px \"Covered By Your Grace\"",
+    "700 20px \"Courier Prime\"",
+    "500 20px Oswald",
+    "400 20px Oswald",
+    "400 20px \"Old Standard TT\"",
+    "400 20px \"PT Serif\"",
+    "400 20px \"Special Elite\""
+  ],
+  "look": {
+    "surface": "#0D1217",
+    "ink": "#DDE3E6",
+    "dim": "#5A6070",
+    "line": "#DDE3E6",
+    "accent": "#A5532B",
+    "accent2": "#D9B36C",
+    "head": "Antonio",
+    "headWeight": 500,
+    "body": "EB Garamond",
+    "mono": "EB Garamond",
+    "card": "flat",
+    "radius": 12
+  },
+  "colors": {
+    "paper": "#0d1217",
+    "card": "#ffffff",
+    "ink": "#dde3e6",
+    "dim": "#5a6070",
+    "line": "#dde3e6",
+    "blue": "#a5532b"
+  },
+  "frame": {
+    "background": "#0D1217",
+    "headingFont": "Antonio",
+    "headingColor": "#DDE3E6",
+    "ground": "dark"
+  },
+  "palettes": [
+    {
+      "id": "moon-and-rust",
+      "title": "Moon and rust",
+      "main": "#A5532B",
+      "dark": "#0D1217",
+      "light": "#DDE3E6",
+      "second": "#D9B36C"
+    },
+    {
+      "id": "swamp",
+      "title": "Swamp",
+      "main": "#5C7A2E",
+      "dark": "#0D130E",
+      "light": "#DFE6DA",
+      "second": "#C9D27A"
+    },
+    {
+      "id": "old-blood-orange",
+      "title": "Old blood orange",
+      "main": "#B34A1F",
+      "dark": "#120E0C",
+      "light": "#E8E0D8",
+      "second": "#E3A35C"
+    },
+    {
+      "id": "cold-blue",
+      "title": "Cold blue",
+      "main": "#3D6C93",
+      "dark": "#0A1018",
+      "light": "#DCE5EC",
+      "second": "#A9C8DC"
+    },
+    {
+      "id": "lavender-dusk",
+      "title": "Lavender dusk",
+      "main": "#6B5B95",
+      "dark": "#100E17",
+      "light": "#E3E0EA",
+      "second": "#D6B8D9"
+    },
+    {
+      "id": "lantern",
+      "title": "Lantern",
+      "main": "#A8741A",
+      "dark": "#110F0A",
+      "light": "#EAE4D5",
+      "second": "#F0C45E"
+    },
+    {
+      "id": "sea-fog",
+      "title": "Sea fog",
+      "main": "#2F7A7A",
+      "dark": "#0A1314",
+      "light": "#DCE8E6",
+      "second": "#B9D6C8"
+    },
+    {
+      "id": "ash",
+      "title": "Ash",
+      "main": "#6E6E6A",
+      "dark": "#111212",
+      "light": "#E4E4E0",
+      "second": "#C9BFA8"
+    },
+    {
+      "id": "pumpkin",
+      "title": "Pumpkin",
+      "main": "#C0600F",
+      "dark": "#130F0B",
+      "light": "#EDE4D7",
+      "second": "#F2A93C"
+    },
+    {
+      "id": "bruise",
+      "title": "Bruise",
+      "main": "#7A4470",
+      "dark": "#120D13",
+      "light": "#E7DFE5",
+      "second": "#D8A8B4"
+    },
+    {
+      "id": "moss",
+      "title": "Moss",
+      "main": "#6B7238",
+      "dark": "#10120B",
+      "light": "#E5E6D9",
+      "second": "#D8C27A"
+    },
+    {
+      "id": "winter-night",
+      "title": "Winter night",
+      "main": "#4E6A8A",
+      "dark": "#0B0F15",
+      "light": "#E0E6ED",
+      "second": "#E6D3A8"
+    }
+  ],
+  "variants": [
+    {
+      "id": "fog",
+      "title": "Fog",
+      "description": "A forest in the fog, a pale moon behind the speaker, narrow letters set wide apart. For scary stories, legends, book and film reviews."
+    },
+    {
+      "id": "footage",
+      "title": "Found footage",
+      "description": "The finder of an old camcorder: corners, a running time, letters of a display. For true events, places, jokes about fear."
+    },
+    {
+      "id": "clues",
+      "title": "Wall of clues",
+      "description": "Pictures and notes pinned to a dark wall under a lamp, a thread between them. For investigations, true crime, theories."
+    }
+  ]
+}

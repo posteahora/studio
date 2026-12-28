@@ -1,0 +1,47 @@
+{
+  "id": "fonts",
+  "title": "Fonts",
+  "summary": "Geist for every app, Geist Mono for the terminal, Source Serif 4 for what Claude says.",
+  "groups": [
+    "UI",
+    "Terminal"
+  ],
+  "items": [
+    {
+      "id": "geist",
+      "family": "Geist",
+      "file": "files/Geist-Variable.ttf",
+      "group": "UI",
+      "weights": [
+        400,
+        700
+      ],
+      "note": "The letters of every window.",
+      "license": "OFL-1.1"
+    },
+    {
+      "id": "source-serif-4",
+      "family": "Source Serif 4",
+      "file": "files/SourceSerif4-Variable.ttf",
+      "group": "UI",
+      "weights": [
+        400,
+        600
+      ],
+      "note": "Claude's own words.",
+      "license": "OFL-1.1"
+    },
+    {
+      "id": "geist-mono",
+      "family": "Geist Mono",
+      "file": "files/GeistMono-Variable.ttf",
+      "group": "Terminal",
+      "weights": [
+        400,
+        700
+      ],
+      "note": "Claude Code in the terminal.",
+      "license": "OFL-1.1"
+    }
+  ]
+}

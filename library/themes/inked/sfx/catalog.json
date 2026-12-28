@@ -1,0 +1,191 @@
+{
+ "id": "sfx",
+ "title": "Sounds",
+ "summary": "This theme's own sounds: page flick, ink slam, finger snap, bright string. Made in code, with no recordings, so any video may use them.",
+ "usage": "They answer to the same names as the shared sounds and play in their place in a video in this theme: \"sound\": \"whoosh\" on an overlay, effect, transition or layout, or \"sounds\": [{\"name\": \"whoosh\", \"at\": 3.8, \"gain\": -14}]. A name not listed here plays the shared sound.",
+ "groups": [
+  "Moves",
+  "Hits",
+  "Interface",
+  "Rewards",
+  "Colour"
+ ],
+ "items": [
+  {
+   "id": "whoosh",
+   "name": "Page flick",
+   "group": "Moves",
+   "file": "whoosh.wav",
+   "seconds": 0.36,
+   "description": "A cut or a transition."
+  },
+  {
+   "id": "whoosh_fast",
+   "name": "Page flick, quick",
+   "group": "Moves",
+   "file": "whoosh_fast.wav",
+   "seconds": 0.2,
+   "description": "A whip or a punch-in."
+  },
+  {
+   "id": "whoosh_low",
+   "name": "Page flick, long and low",
+   "group": "Moves",
+   "file": "whoosh_low.wav",
+   "seconds": 0.5,
+   "description": "A card or a panel sliding in, the picture changing place."
+  },
+  {
+   "id": "swish",
+   "name": "Page flick, small",
+   "group": "Moves",
+   "file": "swish.wav",
+   "seconds": 0.16,
+   "description": "A small thing arriving: a word, a tab, a line."
+  },
+  {
+   "id": "riser",
+   "name": "Page flick, rising",
+   "group": "Moves",
+   "file": "riser.wav",
+   "seconds": 0.8,
+   "description": "Climbs for most of a second: end it on a cut or a hit."
+  },
+  {
+   "id": "pop",
+   "name": "Bright string, a pop",
+   "group": "Interface",
+   "file": "pop.wav",
+   "seconds": 0.14,
+   "description": "A graphic popping in."
+  },
+  {
+   "id": "pop_hi",
+   "name": "Bright string, a higher pop",
+   "group": "Interface",
+   "file": "pop_hi.wav",
+   "seconds": 0.12,
+   "description": "A second, smaller graphic."
+  },
+  {
+   "id": "click",
+   "name": "Finger snap, one click",
+   "group": "Interface",
+   "file": "click.wav",
+   "seconds": 0.036,
+   "description": "A press or a choice."
+  },
+  {
+   "id": "tick",
+   "name": "Finger snap, soft",
+   "group": "Interface",
+   "file": "tick.wav",
+   "seconds": 0.045,
+   "description": "A counter or a list moving on."
+  },
+  {
+   "id": "key_run",
+   "name": "Finger snap, a run",
+   "group": "Interface",
+   "file": "key_run.wav",
+   "seconds": 0.768,
+   "description": "Typing, a prompt, a chat."
+  },
+  {
+   "id": "thump",
+   "name": "Ink slam, small",
+   "group": "Hits",
+   "file": "thump.wav",
+   "seconds": 0.3,
+   "description": "A heavy thing set down."
+  },
+  {
+   "id": "impact",
+   "name": "Ink slam",
+   "group": "Hits",
+   "file": "impact.wav",
+   "seconds": 0.42,
+   "description": "A flash, a shake, the word that matters."
+  },
+  {
+   "id": "stamp",
+   "name": "Ink slam, short and dry",
+   "group": "Hits",
+   "file": "stamp.wav",
+   "seconds": 0.24,
+   "description": "A verdict, a slammed word."
+  },
+  {
+   "id": "sub_drop",
+   "name": "Ink slam, with a drop under it",
+   "group": "Hits",
+   "file": "sub_drop.wav",
+   "seconds": 0.5,
+   "description": "The floor falling away before a reveal."
+  },
+  {
+   "id": "ding",
+   "name": "Bright string, one clear note",
+   "group": "Rewards",
+   "file": "ding.wav",
+   "seconds": 0.75,
+   "description": "Done, approved, right."
+  },
+  {
+   "id": "notif",
+   "name": "Bright string, two notes",
+   "group": "Interface",
+   "file": "notif.wav",
+   "seconds": 0.5,
+   "description": "A message or a comment."
+  },
+  {
+   "id": "blip_up",
+   "name": "Bright string, a step up",
+   "group": "Interface",
+   "file": "blip_up.wav",
+   "seconds": 0.32,
+   "description": "Something switched on or added."
+  },
+  {
+   "id": "coin",
+   "name": "Bright string, a quick reward",
+   "group": "Rewards",
+   "file": "coin.wav",
+   "seconds": 0.5,
+   "description": "Money, a price, a point won."
+  },
+  {
+   "id": "win",
+   "name": "Bright string, a small fanfare",
+   "group": "Rewards",
+   "file": "win.wav",
+   "seconds": 0.82,
+   "description": "The result, the goal reached."
+  },
+  {
+   "id": "reject",
+   "name": "Bright string, falling",
+   "group": "Colour",
+   "file": "reject.wav",
+   "seconds": 0.46,
+   "description": "Wrong, a mistake, a no."
+  },
+  {
+   "id": "shutter",
+   "name": "Finger snap, twice",
+   "group": "Interface",
+   "file": "shutter.wav",
+   "seconds": 0.102,
+   "description": "A photo or a screenshot taken."
+  },
+  {
+   "id": "glitch",
+   "name": "Page flick, broken up",
+   "group": "Colour",
+   "file": "glitch.wav",
+   "seconds": 0.332,
+   "description": "A fault, a tear in the picture."
+  }
+ ]
+}

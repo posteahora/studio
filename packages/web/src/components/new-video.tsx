@@ -40,7 +40,7 @@ export function NewVideoDialog({ opened, onClose, style = null }: { opened: bool
   const [seconds, setSeconds] = useState<string>('30');
   const [language, setLanguage] = useState<(typeof LANGUAGES)[number]>(SPOKEN[t.locale]);
   const [theme, setTheme] = useState<string | null>(style);
-  const looks = (themes.data ?? []).filter((entry) => entry.kind === 'theme' || entry.source === 'custom').map((entry) => ({ value: entry.slug, label: entry.title }));
+  const looks = (themes.data ?? []).filter((entry) => (entry.kind === 'theme' && entry.slug !== 'blank') || entry.source === 'custom').map((entry) => ({ value: entry.slug, label: entry.title }));
   return (
     <Modal opened={opened} onClose={onClose} title={t('New video')} size={500}>
       <form

@@ -1,0 +1,114 @@
+{
+  "id": "fonts",
+  "title": "Fonts",
+  "summary": "9 faces: those of the three looks and pairs to change them for. All bundled locally with open licences.",
+  "usage": "Leave \"style\" out and each look wears its own faces. Another pair for a whole video: \"style\": {\"fonts\": {\"display\": \"Oswald\", \"text\": \"Old Standard TT\"}}; its letters are fitted to the same places. Each names its partner in its note.",
+  "groups": [
+    "Headings",
+    "Small words"
+  ],
+  "items": [
+    {
+      "id": "antonio",
+      "family": "Antonio",
+      "file": "files/Antonio-Variable.ttf",
+      "group": "Headings",
+      "weights": [
+        100,
+        900
+      ],
+      "note": "The headings of the look Fog, set wide apart. Pairs with EB Garamond.",
+      "license": "OFL-1.1"
+    },
+    {
+      "id": "eb-garamond",
+      "family": "EB Garamond",
+      "file": "files/EBGaramond-Variable.ttf",
+      "group": "Small words",
+      "weights": [
+        100,
+        900
+      ],
+      "note": "Small words of the look Fog. Has Russian letters.",
+      "license": "OFL-1.1"
+    },
+    {
+      "id": "vt323",
+      "family": "VT323",
+      "file": "files/VT323-Regular.ttf",
+      "group": "Headings",
+      "weights": [
+        400
+      ],
+      "note": "Both the headings and the small words of the look Found footage. Has Russian letters.",
+      "license": "OFL-1.1"
+    },
+    {
+      "id": "covered-by-your-grace",
+      "family": "Covered By Your Grace",
+      "file": "files/CoveredByYourGrace-Regular.ttf",
+      "group": "Headings",
+      "weights": [
+        400
+      ],
+      "note": "The headings of the look Wall of clues, by a marker. Pairs with Courier Prime.",
+      "license": "OFL-1.1"
+    },
+    {
+      "id": "courier-prime",
+      "family": "Courier Prime",
+      "file": "files/CourierPrime-Regular.ttf",
+      "group": "Small words",
+      "weights": [
+        700
+      ],
+      "note": "Small words of the look Wall of clues, typed.",
+      "license": "OFL-1.1"
+    },
+    {
+      "id": "oswald",
+      "family": "Oswald",
+      "file": "files/Oswald-Variable.ttf",
+      "group": "Headings",
+      "weights": [
+        100,
+        900
+      ],
+      "note": "Narrow and firm, one family for everything. Has Russian letters.",
+      "license": "OFL-1.1"
+    },
+    {
+      "id": "old-standard-tt",
+      "family": "Old Standard TT",
+      "file": "files/OldStandardTT-Regular.ttf",
+      "group": "Headings",
+      "weights": [
+        400
+      ],
+      "note": "An old book. Pairs with PT Serif. Has Russian letters.",
+      "license": "OFL-1.1"
+    },
+    {
+      "id": "pt-serif",
+      "family": "PT Serif",
+      "file": "files/PTSerif-Regular.ttf",
+      "group": "Small words",
+      "weights": [
+        400
+      ],
+      "note": "Small words beside Old Standard TT. Has Russian letters.",
+      "license": "OFL-1.1"
+    },
+    {
+      "id": "special-elite",
+      "family": "Special Elite",
+      "file": "files/SpecialElite-Regular.ttf",
+      "group": "Headings",
+      "weights": [
+        400
+      ],
+      "note": "An old typewriter, one family for everything.",
+      "license": "Apache-2.0"
+    }
+  ]
+}

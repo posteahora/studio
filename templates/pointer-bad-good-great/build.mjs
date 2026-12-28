@@ -1,16 +1,12 @@
-// Pointer, bad, good, great: a talking-head ranking. For each question ("For Writing?") three tiles sit above the
-// speaker's head under BAD, GOOD and GREAT, all blurred. The speaker points at each in turn and names it, and that tile
-// comes into focus on the word. The question stays on a pill over the chest. Then the next question, same place.
+// Pointer, bad, good, great: a talking-head ranking. For each question ("For Writing?") a window hangs above the speaker's
+// head with three things in a row, bad, good and great, all blurred. The speaker points at each in turn and names it, and it
+// comes into focus on the word. Then the next question, in the same window.
 // The rules it follows are in README.md, "The rules".
 import {copyFileSync, existsSync, mkdirSync, readFileSync, writeFileSync} from 'node:fs';
 import {extname, join} from 'node:path';
-import {safeZone} from '../../library/_shared/placement.js';
+import {chinUnder, hideUnder, screen} from '../_apps.mjs';
 
-const KIT = 'ui/bad-good-great';
-const ROW = {y: 330, tile: 280, lift: 56, label: 62};                                  // library/ui/bad-good-great/ui.js
-const rowBottom = row => row.y + row.label * .62 + row.tile;
-const PILL = {size: 66, air: 56, rest: 130};                                  // the question's type size; the least clear space between the chin and the pill; and the space it gets when there is room (on the chest, not under the chin)
-const {top: SAFE_TOP, bottom: SAFE_BOTTOM} = safeZone({footage: true});         // the app's top bar ends and its own caption starts here
+const HEIGHT = 620;             // library/ui/apps/moments/pieces/three-tiers.js
 const LEAD = .07;                // a tile sharpens two frames before its name is spoken
 const bare = s => String(s ?? '').toLowerCase().replace(/[^a-z0-9]/g, '');
 const r3 = x => Math.round(x * 1000) / 1000;
@@ -64,66 +60,33 @@ export default async function build(ctx) {
   mkdirSync(assets, {recursive: true});
   const copyIn = (path, name) => { if (!path) return undefined; const file = name + (extname(path) || '.png').toLowerCase(); copyFileSync(ctx.resolve(path), join(assets, file)); return url(file); };
 
-  // The head has to start below the row. Footage shot for it (phone further back, the top of the hair a third of the
-  // way down) plays as it is. A head that sits too high is lowered: the whole picture moves down until the hair clears
-  // the tiles (the strip this opens at the very top shows the blurred backdrop, behind the labels).
-  const row = {...ROW, ...spec.row}, overlays = [], layouts = [];
-  const headTop = (faces.bounds.y - faces.bounds.h * .12) * 1920, headroom = spec.headroom ?? 10;      // .12: the forehead and hair above the tracked face
-  const dropFor = tile => Math.min(260, Math.max(0, Math.ceil(rowBottom({...row, tile}) + headroom - headTop)));
-  // Where the chin is: the bottom of the tracked face, at its lowest outside the odd frame (an open mouth, a nod).
-  const bottoms = (faces.track ?? []).map(box => (box[2] + box[4]) * 1920).sort((a, b) => a - b);
-  const chinShot = bottoms.length ? bottoms[Math.floor(.95 * (bottoms.length - 1))] : (faces.bounds.y + faces.bounds.h) * 1920;
-  // The pill has to fit between the chin and the app's own caption, with air above it. Its words may not pass
-  // SAFE_BOTTOM, so the only way to make room under a big head is to take less: smaller tiles (the picture is lowered
-  // less, so the chin comes up) and a smaller pill. A size given in the spec ("row.tile", "topicY") is left alone.
-  const lowest = size => Math.floor(SAFE_BOTTOM - 2 - size * .6), air = (tile, size) => lowest(size) - size * .75 - (chinShot + dropFor(tile));
-  let pill = spec.topicSize ?? PILL.size;
-  // First the row: before the picture is lowered at all (the strip that opens at the top reads as a grey bar), the row
-  // goes up as far as the app's top bar allows (the middle column is raised less, so the side columns can rise) and the
-  // tiles get smaller. Only what is still missing after that is taken by lowering the picture.
-  if (spec.row?.y === undefined && spec.row?.tile === undefined && spec.row?.lift === undefined) {
-    while (dropFor(row.tile) && row.lift > 30) { row.lift -= 2; row.y = Math.min(row.y, SAFE_TOP + row.label / 2 + row.lift); }
-    while (dropFor(row.tile) && row.tile > 208) row.tile -= 4;
-  }
-  if (spec.row?.tile === undefined && spec.topicY === undefined && spec.topicSize === undefined) {
-    while (air(row.tile, pill) < PILL.air && ((row.tile > 232 && dropFor(row.tile)) || pill > 52)) {
-      if (row.tile > 232 && dropFor(row.tile)) row.tile -= 4;
-      if (pill > 52) pill -= 1;
-    }
-  }
-  const drop = dropFor(row.tile), need = rowBottom(row) + headroom;
-  if (drop) {
-    layouts.push({at: 0, x: 0, y: drop, width: 1080, height: 1920, radius: 0, shadow: 0, ramp: 0, backdrop: 'blur'});
-    console.warn(`The speaker's head starts at y ${Math.round(headTop)}, under the tiles (they end at y ${Math.round(rowBottom(row))}). The picture is lowered by ${drop} px${need - headTop > 260 ? ', which is as far as it goes: the tiles still touch the hair' : ''}. For the look without it, record with the phone further back: the top of your hair a third of the way down the frame.`);
-  }
-  // The pill goes on the chest: under the chin, and above the app's own caption (its words end by y 1470).
-  const chin = chinShot + drop, topicY = spec.topicY ?? Math.round(Math.min(lowest(pill), Math.max(1100, chin + PILL.rest + pill * .75)));
-  const left = topicY - pill * .75 - chin;
-  if (left < 24) console.warn(`The speaker's chin reaches y ${Math.round(chin)} and the question's pill starts at y ${Math.round(topicY - pill * .75)}: ${left < 0 ? 'the pill sits on the face' : 'it is tight under the chin'}. Record with the phone further back (chin above y 1250), or place the pill yourself with "topicY" and "topicSize".`);
+  // The window hangs above the head: the picture sinks until the hair is under it. A face that fills the frame sinks far.
+  const chin = chinUnder(faces, HEIGHT);
+  if (chin > 1500) console.warn(`Under the window the speaker's chin stands at y ${chin}, where the app writes its own caption. Record with the phone further back: the top of your hair a third of the way down the frame.`);
 
-  // 4. The storyboard: one row and one pill per round, swapped in the same place with a hard cut.
-  rounds.forEach((round, i) => {
-    const start = starts[i], end = ends[i];
-    overlays.push({piece: 'overlays/tier-row', theme: KIT, start, end, props: {
-      items: round.tiers.map((tier, k) => ({name: tier.name ?? '', picture: copyIn(tier.picture, `${String(i + 1).padStart(2, '0')}-${k + 1}`)})),
-      reveal: timed[i].reveal.map(t => r3(Math.max(0, t - LEAD - start))),
-      ...(spec.labels ? {labels: spec.labels} : {}), ...(spec.colors ? {colors: spec.colors} : {}), y: row.y, tile: row.tile, lift: row.lift}});
-    if (round.topic) overlays.push({piece: 'overlays/topic-pill', theme: KIT, start, end, props: {text: round.topic, y: topicY, size: pill}});
-  });
-  const outroAt = ends.at(-1);
-  if (cta?.lines?.length && outroAt < duration - .1) overlays.push({piece: 'overlays/tabs', theme: 'ui/watchlist', start: outroAt, end: duration, props: {lines: cta.lines}});
+  // 4. The storyboard: one window for all rounds; its things change on a hard cut.
+  const outroAt = ends.at(-1), asks = Boolean(cta?.lines?.length) && outroAt < duration - .1, labels = spec.labels ?? ['Bad', 'Good', 'Great'];
+  const overlays = rounds.map((round, i) => screen('three-tiers', starts[i], ends[i], {
+    title: round.topic ?? '',
+    items: round.tiers.map((tier, k) => ({title: tier.name ?? '', label: labels[k], ...(tier.picture ? {src: copyIn(tier.picture, `${String(i + 1).padStart(2, '0')}-${k + 1}`), logo: tier.logo !== false} : {})})),
+    times: timed[i].reveal.map(t => r3(Math.max(0, t - LEAD - starts[i]))),
+  }, [i > 0 || starts[0] < .1, i + 1 < rounds.length]));
+  if (asks) overlays.push({piece: 'overlays/label-tabs', start: outroAt, end: duration, sound: null, props: {lines: cta.lines}});
 
   const existing = existsSync(join(dir, 'storyboard.json')) ? JSON.parse(readFileSync(join(dir, 'storyboard.json'), 'utf8')) : {};
   const storyboard = {
     title: spec.name ?? project, theme: spec.theme ?? 'modern',
     captions: spec.captions ?? existing.captions,
-    captionTrack: [{start: 0, end: duration, hide: true}],      // the pill and the tiles carry the words; no "plan": the template is the plan
+    captionTrack: asks ? [...hideUnder(overlays), {start: outroAt, end: duration, hide: true}] : hideUnder(overlays),      // the window carries the words; no "plan": the template is the plan
     footage: {...existing.footage, file: 'footage.mp4', duration},
-    ...(layouts.length ? {layouts} : {}),
     zooms: [], effects: [], transitions: [],
     overlays,
+    sections: [
+      ...rounds.map((round, i) => ({id: `round-${i + 1}`, title: round.topic || `Round ${i + 1}`, start: starts[i], end: ends[i], job: i ? 'pair' : 'hook'})),
+      ...(outroAt < duration - .1 ? [{id: 'ask', title: 'The closing ask', start: outroAt, end: duration, job: 'ask'}] : []),
+    ],
     template: {id: 'pointer-bad-good-great', rounds: rounds.length},
   };
   writeFileSync(join(dir, 'storyboard.json'), JSON.stringify(storyboard, null, 2) + '\n');
-  console.log(`${rounds.length} rounds at ${starts.join(', ')}s, tiles named at ${timed.map(t => t.reveal.map(x => x.toFixed(1)).join('/')).join(', ')}s, closing ask at ${outroAt}s of ${duration}s.${drop ? ` Picture lowered by ${drop} px.` : ''}`);
+  console.log(`${rounds.length} rounds at ${starts.join(', ')}s, tiles named at ${timed.map(t => t.reveal.map(x => x.toFixed(1)).join('/')).join(', ')}s, closing ask at ${outroAt}s of ${duration}s.`);
 }

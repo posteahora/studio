@@ -1,0 +1,116 @@
+{
+  "id": "captions",
+  "title": "Captions",
+  "summary": "Twelve caption styles: strips, columns and a pull quote. Two rows at most, and one word never takes the whole width.",
+  "usage": "In a storyboard: {\"captions\": \"strip\"}. One style for the body of the video and at most one other for a single strong line, on the \"captionTrack\": those under \"One strong line\" are for that. Styles: library/themes/magazine/captions/styles.js.",
+  "groups": [
+    "Every day",
+    "Quiet",
+    "One strong line"
+  ],
+  "items": [
+    {
+      "id": "strip",
+      "name": "Page strip",
+      "group": "Every day",
+      "piece": "captions/strip",
+      "font": "Newsreader",
+      "description": "A light strip from edge to edge under the face, the second row in italics. The everyday style of the theme.",
+      "backed": true
+    },
+    {
+      "id": "line-under",
+      "name": "Line under the word",
+      "group": "Quiet",
+      "piece": "captions/line-under",
+      "font": "Newsreader",
+      "description": "A light plate; a yellow line draws itself under the word being said. For explaining and teaching.",
+      "backed": true
+    },
+    {
+      "id": "open-serif",
+      "name": "Serif on the picture",
+      "group": "Every day",
+      "piece": "captions/open-serif",
+      "font": "Newsreader",
+      "description": "White letters on the picture itself, the word being said in the colour. The quietest one, for a plain background."
+    },
+    {
+      "id": "italic-key",
+      "name": "Italic for the main word",
+      "group": "Every day",
+      "piece": "captions/italic-key",
+      "font": "Newsreader Italic",
+      "description": "The main word large in white italics, the others small over it. For a promise, a dish, a name."
+    },
+    {
+      "id": "margin",
+      "name": "Margin line",
+      "group": "Quiet",
+      "piece": "captions/margin",
+      "font": "Newsreader",
+      "description": "White lines set to the left of a yellow rule that grows with the voice. For quotes and thoughts."
+    },
+    {
+      "id": "yellow-page",
+      "name": "Yellow page",
+      "group": "One strong line",
+      "piece": "captions/yellow-page",
+      "font": "Newsreader",
+      "description": "Dark words on a field of the colour. For the start, the price, the call to act.",
+      "backed": true
+    },
+    {
+      "id": "navy",
+      "name": "Dark strips",
+      "group": "One strong line",
+      "piece": "captions/navy",
+      "font": "Newsreader",
+      "description": "Each row on a dark strip that opens from the left. For facts over a light picture.",
+      "backed": true
+    },
+    {
+      "id": "column",
+      "name": "Marked word",
+      "group": "Quiet",
+      "piece": "captions/column",
+      "font": "Newsreader",
+      "description": "A light plate, the word being said on a yellow field of its own. For lists and steps.",
+      "backed": true
+    },
+    {
+      "id": "one-word",
+      "name": "One word",
+      "group": "One strong line",
+      "piece": "captions/one-word",
+      "font": "Newsreader Italic",
+      "description": "One italic word at a time, in one place. For slow, weighty lines and a hook; not for a whole video."
+    },
+    {
+      "id": "two-rules",
+      "name": "Between two lines",
+      "group": "One strong line",
+      "piece": "captions/two-rules",
+      "font": "Newsreader",
+      "description": "Small letters between two thin lines on a light plate, like a caption under a photograph.",
+      "backed": true
+    },
+    {
+      "id": "reading",
+      "name": "Read along",
+      "group": "Quiet",
+      "piece": "captions/reading",
+      "font": "Newsreader Italic",
+      "description": "White italics that go from pale to full as they are said. For stories and calm voices."
+    },
+    {
+      "id": "pull-quote",
+      "name": "Pulled quote",
+      "group": "One strong line",
+      "piece": "captions/pull-quote",
+      "font": "Newsreader",
+      "description": "A yellow quotation mark over the words on a light plate. For what a client said, a rule, a strong thought.",
+      "backed": true
+    }
+  ]
+}

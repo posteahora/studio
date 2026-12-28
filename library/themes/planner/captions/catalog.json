@@ -1,0 +1,120 @@
+{
+  "id": "captions",
+  "title": "Captions",
+  "summary": "Twelve caption styles: cards with tabs, ticks, soft marks. Two rows at most, and one word never takes the whole width.",
+  "usage": "In a storyboard: {\"captions\": \"tab-card\"}. One style for the body of the video and at most one other for a single strong line, on the \"captionTrack\": those under \"One strong line\" are for that. Styles: library/themes/planner/captions/styles.js.",
+  "groups": [
+    "Every day",
+    "Quiet",
+    "One strong line"
+  ],
+  "items": [
+    {
+      "id": "tab-card",
+      "name": "Card with a tab",
+      "group": "Every day",
+      "piece": "captions/tab-card",
+      "font": "Onest",
+      "description": "A white index card with a tab. The everyday style of the theme.",
+      "backed": true
+    },
+    {
+      "id": "ticked",
+      "name": "Ticked box",
+      "group": "Quiet",
+      "piece": "captions/ticked",
+      "font": "Onest",
+      "description": "A box beside the words is ticked when the phrase is said. For lists, steps, promises kept.",
+      "backed": true
+    },
+    {
+      "id": "blocks",
+      "name": "Blocks of time",
+      "group": "Every day",
+      "piece": "captions/blocks",
+      "font": "Onest",
+      "description": "Every word is a block of its own colour, as in a calendar. For plans, lists, names.",
+      "backed": true
+    },
+    {
+      "id": "soft-mark",
+      "name": "Soft mark",
+      "group": "Quiet",
+      "piece": "captions/soft-mark",
+      "font": "Onest",
+      "description": "A white card, a yellow mark behind the word being said. For explaining.",
+      "backed": true
+    },
+    {
+      "id": "dark-card",
+      "name": "Dark card",
+      "group": "One strong line",
+      "piece": "captions/dark-card",
+      "font": "Onest",
+      "description": "White words on a dark card, the word being said in yellow. For the main thought.",
+      "backed": true
+    },
+    {
+      "id": "two-cards",
+      "name": "Two cards",
+      "group": "Every day",
+      "piece": "captions/two-cards",
+      "font": "Onest",
+      "description": "Each row on a card of its own, blue and yellow. For choices and pairs.",
+      "backed": true
+    },
+    {
+      "id": "open-round",
+      "name": "Words on the picture",
+      "group": "Every day",
+      "piece": "captions/open-round",
+      "font": "Onest",
+      "description": "White letters on the picture itself, the word being said in yellow. For a plain background."
+    },
+    {
+      "id": "main-task",
+      "name": "Main task",
+      "group": "One strong line",
+      "piece": "captions/main-task",
+      "font": "Onest",
+      "description": "The main word large on a yellow card, the others small on a white one. For the one thing to do.",
+      "backed": true
+    },
+    {
+      "id": "steps",
+      "name": "Steps of the day",
+      "group": "Every day",
+      "piece": "captions/steps",
+      "font": "Onest",
+      "description": "A white card with a row of steps that fill with the voice. For routines and progress.",
+      "backed": true
+    },
+    {
+      "id": "note-yellow",
+      "name": "Yellow card",
+      "group": "One strong line",
+      "piece": "captions/note-yellow",
+      "font": "Onest",
+      "description": "Dark words on a yellow card. For tips and the call to act.",
+      "backed": true
+    },
+    {
+      "id": "one-card",
+      "name": "One word",
+      "group": "One strong line",
+      "piece": "captions/one-card",
+      "font": "Onest",
+      "description": "One word at a time on a white card. For hooks and short lists.",
+      "backed": true
+    },
+    {
+      "id": "quiet-pill",
+      "name": "Quiet pill",
+      "group": "Quiet",
+      "piece": "captions/quiet-pill",
+      "font": "Onest",
+      "description": "Small words on a pale pill. The quietest one, for long explanations.",
+      "backed": true
+    }
+  ]
+}

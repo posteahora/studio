@@ -1,0 +1,126 @@
+{
+  "id": "transitions",
+  "title": "Transitions",
+  "summary": "Twelve transitions of the theme's own. Each is made for one pair of pictures (the speaker, a screen of words or figures, a picture).",
+  "usage": "A plain cut is the default; a transition stands where the thought changes, two or three in 30 seconds. Choose by what is on each side of the cut (the groups). In a footage storyboard, at the cut where a full-screen cutaway starts or ends, or at a jump cut: \"transitions\": [{\"name\": \"peeled\", \"at\": 7.8, \"seconds\": 0.7}]. On a shot (the transition INTO it from the shot before): {\"transition\": {\"name\": \"shelves\", \"seconds\": 0.7}}. Keep each near the length it names. Shaders: transitions/theme_transitions.py.",
+  "groups": [
+    "Speaker to picture",
+    "Speaker to screen",
+    "Screen to screen",
+    "Screen to picture",
+    "Screen to speaker",
+    "Picture to screen",
+    "Picture to picture",
+    "Picture to speaker"
+  ],
+  "items": [
+    {
+      "id": "peeled",
+      "name": "Peeled off",
+      "group": "Speaker to picture",
+      "src": "clips/peeled.mp4",
+      "portrait": true,
+      "seconds": 0.9,
+      "description": "The picture is a label and is peeled off from its corner; the next one is under it. The signature of the theme."
+    },
+    {
+      "id": "thin_frame",
+      "name": "Thin frame",
+      "group": "Speaker to picture",
+      "src": "clips/thin_frame.mp4",
+      "portrait": true,
+      "seconds": 0.8,
+      "description": "A label with one thin line opens over the picture and grows to every edge. For a dish, a thing, a name."
+    },
+    {
+      "id": "stuck_on",
+      "name": "Stuck on",
+      "group": "Speaker to picture",
+      "src": "clips/stuck_on.mp4",
+      "portrait": true,
+      "seconds": 0.7,
+      "description": "A label is stuck on under the face and opens up and down into the next picture. After a line written on a label."
+    },
+    {
+      "id": "shelves",
+      "name": "Shelves",
+      "group": "Speaker to screen",
+      "src": "clips/shelves.mp4",
+      "portrait": true,
+      "seconds": 0.8,
+      "description": "Four shelves fill one after another and become the next picture. For ingredients, goods, steps."
+    },
+    {
+      "id": "green_label",
+      "name": "Coloured label",
+      "group": "Screen to screen",
+      "src": "clips/green_label.mp4",
+      "portrait": true,
+      "seconds": 0.7,
+      "description": "A label in the colour is drawn over the picture and goes on up. For a new chapter."
+    },
+    {
+      "id": "wrapped",
+      "name": "Wrapped",
+      "group": "Screen to picture",
+      "src": "clips/wrapped.mp4",
+      "portrait": true,
+      "seconds": 0.8,
+      "description": "Paper closes over the picture from both sides and opens on the next one. For: and here is what came out."
+    },
+    {
+      "id": "yellow_label",
+      "name": "Yellow label",
+      "group": "Screen to speaker",
+      "src": "clips/yellow_label.mp4",
+      "portrait": true,
+      "seconds": 0.7,
+      "description": "A yellow label passes from the left. For a price and the call to act."
+    },
+    {
+      "id": "one_line",
+      "name": "One line",
+      "group": "Screen to speaker",
+      "src": "clips/one_line.mp4",
+      "portrait": true,
+      "seconds": 0.6,
+      "description": "One thin line crosses the frame and leaves the next picture behind it. The quietest one, for every day."
+    },
+    {
+      "id": "window_of_shop",
+      "name": "Shop window",
+      "group": "Picture to screen",
+      "src": "clips/window_of_shop.mp4",
+      "portrait": true,
+      "seconds": 0.8,
+      "description": "The blinds of a shop window go up, sides first, and the next picture is behind them. For an opening, a start."
+    },
+    {
+      "id": "along_the_shelf",
+      "name": "Along the shelf",
+      "group": "Picture to picture",
+      "src": "clips/along_the_shelf.mp4",
+      "portrait": true,
+      "seconds": 0.7,
+      "description": "We move along the shelf from this picture to the next. For things of one row."
+    },
+    {
+      "id": "on_the_wall",
+      "name": "On the counter",
+      "group": "Picture to picture",
+      "src": "clips/on_the_wall.mp4",
+      "portrait": true,
+      "seconds": 0.9,
+      "description": "The picture steps back to a card on a warm ground, the next one takes its place. For goods, dishes, choices."
+    },
+    {
+      "id": "box_opened",
+      "name": "Box opened",
+      "group": "Picture to speaker",
+      "src": "clips/box_opened.mp4",
+      "portrait": true,
+      "seconds": 0.9,
+      "description": "Frames of the colours open one inside another, and the next picture opens last. For a surprise, a result."
+    }
+  ]
+}

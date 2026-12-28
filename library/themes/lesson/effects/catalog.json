@@ -1,0 +1,110 @@
+{
+  "id": "effects",
+  "title": "Filters",
+  "summary": "Twelve filters: four grades for a whole video, and the rest for a phrase or a moment. In a grade the face keeps its live, natural light and colour. A filter adds no things of its own.",
+  "usage": "Every video takes one grade as its look: \"footage\": {\"look\": {\"name\": \"classroom\", \"amount\": 1}}; \"after_school\" is for warm rooms and children. A moment has a reason in the words, one or two in a video, never two at once: {\"name\": \"board_behind\", \"at\": 2.4, \"seconds\": 2.6, \"where\": \"all\", \"amount\": 1}. They come, hold and go within their seconds: give them 2 to 4. They take their colours from the set the video wears. Any look of the theme takes any of them.",
+  "groups": [
+    "Whole video",
+    "One phrase",
+    "A moment",
+    "Frosted glass"
+  ],
+  "items": [
+    {
+      "id": "grade_clean",
+      "name": "Clean light",
+      "group": "Whole video",
+      "src": "clips/grade_clean.mp4",
+      "portrait": true,
+      "description": "The clip put right and nothing more: its cast taken out, the face brought up, a little depth."
+    },
+    {
+      "id": "classroom",
+      "name": "Bright classroom",
+      "group": "Whole video",
+      "src": "clips/classroom.mp4",
+      "portrait": true,
+      "description": "The room goes light and quiet, as a classroom by day; the face keeps its natural light and colour."
+    },
+    {
+      "id": "workshop",
+      "name": "Workshop",
+      "group": "Whole video",
+      "src": "clips/workshop.mp4",
+      "portrait": true,
+      "description": "The room takes the cool, even light of a workshop; the face stays natural."
+    },
+    {
+      "id": "after_school",
+      "name": "After the lessons",
+      "group": "Whole video",
+      "src": "clips/after_school.mp4",
+      "portrait": true,
+      "description": "Warm light from a window at one side; the face stays natural."
+    },
+    {
+      "id": "board_behind",
+      "name": "Board behind",
+      "group": "One phrase",
+      "src": "clips/board_behind.mp4",
+      "portrait": true,
+      "description": "The room becomes a school board behind the person. The signature of the theme."
+    },
+    {
+      "id": "white_board",
+      "name": "White board behind",
+      "group": "One phrase",
+      "src": "clips/white_board.mp4",
+      "portrait": true,
+      "description": "The room becomes a clean white board; everything looks at the person."
+    },
+    {
+      "id": "blue_wall",
+      "name": "Blue wall behind",
+      "group": "One phrase",
+      "src": "clips/blue_wall.mp4",
+      "portrait": true,
+      "description": "The room becomes the blue of a drawing. For how a thing works."
+    },
+    {
+      "id": "one_ink",
+      "name": "Drawing in one ink",
+      "group": "One phrase",
+      "src": "clips/one_ink.mp4",
+      "portrait": true,
+      "description": "The picture becomes a drawing in one ink on light paper, and comes back. For a rule, a chapter."
+    },
+    {
+      "id": "soft_behind",
+      "name": "Soft behind",
+      "group": "One phrase",
+      "src": "clips/soft_behind.mp4",
+      "portrait": true,
+      "description": "The room goes out of focus, as behind a portrait lens; the person stays sharp."
+    },
+    {
+      "id": "drawn_window",
+      "name": "Window in a drawing",
+      "group": "A moment",
+      "src": "clips/drawn_window.mp4",
+      "portrait": true,
+      "description": "A window round the speaker stays live, and round it is a drawing in one ink."
+    },
+    {
+      "id": "from_drawing",
+      "name": "From a drawing to life",
+      "group": "A moment",
+      "src": "clips/from_drawing.mp4",
+      "portrait": true,
+      "description": "A bright line crosses a drawing, and the live colour comes after it. For: and this is how it looks."
+    },
+    {
+      "id": "glass_right",
+      "name": "Glass on the right",
+      "group": "Frosted glass",
+      "src": "clips/glass_right.mp4",
+      "portrait": true,
+      "description": "Frosted glass slides in from the right to the middle, and the person makes room for it. Words, a table or a list stand on the glass."
+    }
+  ]
+}

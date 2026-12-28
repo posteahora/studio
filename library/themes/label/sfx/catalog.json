@@ -1,0 +1,191 @@
+{
+ "id": "sfx",
+ "title": "Sounds",
+ "summary": "This theme's own sounds: wrapping paper, jar on the counter, tap on a jar, shop bell. Made in code, with no recordings, so any video may use them.",
+ "usage": "They answer to the same names as the shared sounds and play in their place in a video in this theme: \"sound\": \"whoosh\" on an overlay, effect, transition or layout, or \"sounds\": [{\"name\": \"whoosh\", \"at\": 3.8, \"gain\": -14}]. A name not listed here plays the shared sound.",
+ "groups": [
+  "Moves",
+  "Hits",
+  "Interface",
+  "Rewards",
+  "Colour"
+ ],
+ "items": [
+  {
+   "id": "whoosh",
+   "name": "Wrapping paper",
+   "group": "Moves",
+   "file": "whoosh.wav",
+   "seconds": 0.5,
+   "description": "A cut or a transition."
+  },
+  {
+   "id": "whoosh_fast",
+   "name": "Wrapping paper, quick",
+   "group": "Moves",
+   "file": "whoosh_fast.wav",
+   "seconds": 0.32,
+   "description": "A whip or a punch-in."
+  },
+  {
+   "id": "whoosh_low",
+   "name": "Wrapping paper, long and low",
+   "group": "Moves",
+   "file": "whoosh_low.wav",
+   "seconds": 0.64,
+   "description": "A card or a panel sliding in, the picture changing place."
+  },
+  {
+   "id": "swish",
+   "name": "Wrapping paper, small",
+   "group": "Moves",
+   "file": "swish.wav",
+   "seconds": 0.26,
+   "description": "A small thing arriving: a word, a tab, a line."
+  },
+  {
+   "id": "riser",
+   "name": "Wrapping paper, rising",
+   "group": "Moves",
+   "file": "riser.wav",
+   "seconds": 0.8,
+   "description": "Climbs for most of a second: end it on a cut or a hit."
+  },
+  {
+   "id": "pop",
+   "name": "Shop bell, a pop",
+   "group": "Interface",
+   "file": "pop.wav",
+   "seconds": 0.3,
+   "description": "A graphic popping in."
+  },
+  {
+   "id": "pop_hi",
+   "name": "Shop bell, a higher pop",
+   "group": "Interface",
+   "file": "pop_hi.wav",
+   "seconds": 0.26,
+   "description": "A second, smaller graphic."
+  },
+  {
+   "id": "click",
+   "name": "Tap on a jar, one click",
+   "group": "Interface",
+   "file": "click.wav",
+   "seconds": 0.045,
+   "description": "A press or a choice."
+  },
+  {
+   "id": "tick",
+   "name": "Tap on a jar, soft",
+   "group": "Interface",
+   "file": "tick.wav",
+   "seconds": 0.05,
+   "description": "A counter or a list moving on."
+  },
+  {
+   "id": "key_run",
+   "name": "Tap on a jar, a run",
+   "group": "Interface",
+   "file": "key_run.wav",
+   "seconds": 0.8,
+   "description": "Typing, a prompt, a chat."
+  },
+  {
+   "id": "thump",
+   "name": "Jar on the counter, small",
+   "group": "Hits",
+   "file": "thump.wav",
+   "seconds": 0.342,
+   "description": "A heavy thing set down."
+  },
+  {
+   "id": "impact",
+   "name": "Jar on the counter",
+   "group": "Hits",
+   "file": "impact.wav",
+   "seconds": 0.432,
+   "description": "A flash, a shake, the word that matters."
+  },
+  {
+   "id": "stamp",
+   "name": "Jar on the counter, short and dry",
+   "group": "Hits",
+   "file": "stamp.wav",
+   "seconds": 0.334,
+   "description": "A verdict, a slammed word."
+  },
+  {
+   "id": "sub_drop",
+   "name": "Jar on the counter, with a drop under it",
+   "group": "Hits",
+   "file": "sub_drop.wav",
+   "seconds": 0.552,
+   "description": "The floor falling away before a reveal."
+  },
+  {
+   "id": "ding",
+   "name": "Shop bell, one clear note",
+   "group": "Rewards",
+   "file": "ding.wav",
+   "seconds": 0.921,
+   "description": "Done, approved, right."
+  },
+  {
+   "id": "notif",
+   "name": "Shop bell, two notes",
+   "group": "Interface",
+   "file": "notif.wav",
+   "seconds": 0.692,
+   "description": "A message or a comment."
+  },
+  {
+   "id": "blip_up",
+   "name": "Shop bell, a step up",
+   "group": "Interface",
+   "file": "blip_up.wav",
+   "seconds": 0.5,
+   "description": "Something switched on or added."
+  },
+  {
+   "id": "coin",
+   "name": "Shop bell, a quick reward",
+   "group": "Rewards",
+   "file": "coin.wav",
+   "seconds": 0.709,
+   "description": "Money, a price, a point won."
+  },
+  {
+   "id": "win",
+   "name": "Shop bell, a small fanfare",
+   "group": "Rewards",
+   "file": "win.wav",
+   "seconds": 0.961,
+   "description": "The result, the goal reached."
+  },
+  {
+   "id": "reject",
+   "name": "Shop bell, falling",
+   "group": "Colour",
+   "file": "reject.wav",
+   "seconds": 0.6,
+   "description": "Wrong, a mistake, a no."
+  },
+  {
+   "id": "shutter",
+   "name": "Tap on a jar, twice",
+   "group": "Interface",
+   "file": "shutter.wav",
+   "seconds": 0.13,
+   "description": "A photo or a screenshot taken."
+  },
+  {
+   "id": "glitch",
+   "name": "Wrapping paper, broken up",
+   "group": "Colour",
+   "file": "glitch.wav",
+   "seconds": 0.333,
+   "description": "A fault, a tear in the picture."
+  }
+ ]
+}

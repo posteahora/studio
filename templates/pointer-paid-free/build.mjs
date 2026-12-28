@@ -1,13 +1,12 @@
-// Pointer, paid or free: a talking-head comparison. For each pair two tiles sit above the speaker's head: the paid tool
-// with its price under PAID on the left, the free one with "$0" under FREE on the right, both blurred. The speaker
-// points at each in turn ("this costs 20 … but this is free") and that tile comes into focus on the word. Then the next
-// pair, same place. The rules it follows are in README.md, "The rules".
+// Pointer, paid or free: a talking-head comparison. For each pair a window hangs above the speaker's head: the paid thing
+// with its price on the left, the free one on the right, both blurred. The speaker points at each in turn ("this costs 20 …
+// but this is free"), it comes into focus on the word, and the paid price is crossed out. Then the next pair, in the same
+// window. The rules it follows are in README.md, "The rules".
 import {copyFileSync, existsSync, mkdirSync, readFileSync, writeFileSync} from 'node:fs';
 import {extname, join} from 'node:path';
+import {chinUnder, hideUnder, screen} from '../_apps.mjs';
 
-const KIT = 'ui/bad-good-great';
-const PAIR = {y: 280, tile: 310, label: 62};                                  // library/ui/bad-good-great/ui.js
-const rowBottom = row => row.y + row.label * .62 + row.tile;
+const HEIGHT = 620;             // library/ui/apps/moments/pieces/two-prices.js
 const LEAD = .07;                // a tile sharpens two frames before its word is spoken
 const HOLD = .45;                // the longest a new pair waits, blurred, before the speaker points at the paid one
 const POINTING = /^(this|that|these|those|here)$/;
@@ -74,44 +73,34 @@ export default async function build(ctx) {
   const assets = join(dir, 'assets', 'pairs'), url = name => `/projects/${project}/assets/pairs/${name}`;
   mkdirSync(assets, {recursive: true});
   const copyIn = (path, name) => { const file = name + (extname(path) || '.png').toLowerCase(); copyFileSync(ctx.resolve(path), join(assets, file)); return url(file); };
-  const item = (tool, name, price) => {
-    const paths = (tool.pictures?.length ? tool.pictures : [tool.picture]).filter(Boolean).slice(0, 2), urls = paths.map((path, k) => copyIn(path, k ? `${name}-${k + 1}` : name));
-    return {name: tool.name ?? '', price, ...(urls.length === 2 ? {pictures: urls} : urls.length ? {picture: urls[0]} : {})};
+  const labels = spec.labels ?? ['Paid', 'Free'];
+  const item = (tool, name, price, label) => {
+    const urls = (tool.pictures?.length ? tool.pictures : [tool.picture]).filter(Boolean).slice(0, 2).map((path, k) => copyIn(path, k ? `${name}-${k + 1}` : name));
+    return {title: tool.name ?? '', value: price, label, ...(urls.length === 2 ? {pictures: urls} : urls.length ? {src: urls[0]} : {}), logo: tool.logo !== false};
   };
 
-  // The head has to start below the tiles. Footage shot for it (phone further back, the top of the hair a third of the
-  // way down) plays as it is. A head that sits too high is lowered: the whole picture moves down until the hair clears
-  // the tiles (the strip this opens at the very top shows the blurred backdrop, behind the labels).
-  const row = {...PAIR, ...spec.row}, overlays = [], layouts = [];
-  const headTop = (faces.bounds.y - faces.bounds.h * .12) * 1920, need = rowBottom(row) + 10;      // .12: the forehead and hair above the tracked face
-  const drop = Math.min(260, Math.max(0, Math.ceil(need - headTop)));
-  if (drop) {
-    layouts.push({at: 0, x: 0, y: drop, width: 1080, height: 1920, radius: 0, shadow: 0, ramp: 0, backdrop: 'blur'});
-    console.warn(`The speaker's head starts at y ${Math.round(headTop)}, under the tiles (they end at y ${Math.round(rowBottom(row))}). The picture is lowered by ${drop} px${need - headTop > 260 ? ', which is as far as it goes: the tiles still touch the hair' : ''}. For the look without it, record with the phone further back: the top of your hair a third of the way down the frame.`);
-  }
-  // An optional pill per round ("For Coding?") goes on the chest: under the chin, and above the app's own caption.
-  const chin = (faces.bounds.y + faces.bounds.h) * 1920 + drop, topicY = spec.topicY ?? Math.round(Math.min(1400, Math.max(1100, chin + 110)));
-  if (rounds.some(round => round.topic) && !spec.topicY && chin + 60 > 1400) console.warn(`The speaker's chin reaches y ${Math.round(chin)}: there is no room under it for the pill, so it sits on the face. Record with the phone further back (chin above y 1250), place the pill yourself with "topicY", or leave "topic" out.`);
+  // The window hangs above the head: the picture sinks until the hair is under it. A face that fills the frame sinks far.
+  const chin = chinUnder(faces, HEIGHT);
+  if (chin > 1500) console.warn(`Under the window the speaker's chin stands at y ${chin}, where the app writes its own caption. Record with the phone further back: the top of your hair a third of the way down the frame.`);
 
-  // 4. The storyboard: one pair per round, swapped in the same place with a hard cut.
-  rounds.forEach((round, i) => {
-    const start = starts[i], end = ends[i], n = String(i + 1).padStart(2, '0');
-    overlays.push({piece: 'overlays/price-pair', theme: KIT, start, end, props: {
-      items: [item(round.paid, `${n}-paid`, String(round.paid.price).trim()), item(round.free, `${n}-free`, String(round.free.price ?? '$0').trim())],
-      reveal: timed[i].reveal.map(t => r3(Math.max(0, t - LEAD - start))),
-      ...(spec.labels ? {labels: spec.labels} : {}), ...(spec.colors ? {colors: spec.colors} : {}), y: row.y, tile: row.tile}});
-    if (round.topic) overlays.push({piece: 'overlays/topic-pill', theme: KIT, start, end, props: {text: round.topic, y: topicY}});
+  // 4. The storyboard: one window for all pairs; its things change on a hard cut.
+  const outroAt = ends.at(-1), asks = Boolean(cta?.lines?.length) && outroAt < duration - .1;
+  const overlays = rounds.map((round, i) => {
+    const n = String(i + 1).padStart(2, '0');
+    return screen('two-prices', starts[i], ends[i], {
+      title: round.topic ?? spec.topic ?? 'Paid or free',
+      items: [item(round.paid, `${n}-paid`, String(round.paid.price).trim(), labels[0]), item(round.free, `${n}-free`, String(round.free.price ?? '$0').trim(), labels[1])],
+      times: timed[i].reveal.map(t => r3(Math.max(0, t - LEAD - starts[i]))),
+    }, [i > 0 || starts[0] < .1, i + 1 < rounds.length]);
   });
-  const outroAt = ends.at(-1);
-  if (cta?.lines?.length && outroAt < duration - .1) overlays.push({piece: 'overlays/tabs', theme: 'ui/watchlist', start: outroAt, end: duration, props: {lines: cta.lines}});
+  if (asks) overlays.push({piece: 'overlays/label-tabs', start: outroAt, end: duration, sound: null, props: {lines: cta.lines}});
 
   const existing = existsSync(join(dir, 'storyboard.json')) ? JSON.parse(readFileSync(join(dir, 'storyboard.json'), 'utf8')) : {};
   const storyboard = {
     title: spec.name ?? project, theme: spec.theme ?? 'modern',
     captions: spec.captions ?? existing.captions,
-    captionTrack: [{start: 0, end: duration, hide: true}],      // the tiles carry the names and the prices; no "plan": the template is the plan
+    captionTrack: asks ? [...hideUnder(overlays), {start: outroAt, end: duration, hide: true}] : hideUnder(overlays),      // the window carries the names and the prices; no "plan": the template is the plan
     footage: {...existing.footage, file: 'footage.mp4', duration},
-    ...(layouts.length ? {layouts} : {}),
     zooms: [], effects: [], transitions: [],
     overlays,
     // one scene per pair, and one for the closing ask: what the storyboard page shows a frame and a card for
@@ -122,5 +111,5 @@ export default async function build(ctx) {
     template: {id: 'pointer-paid-free', rounds: rounds.length},
   };
   writeFileSync(join(dir, 'storyboard.json'), JSON.stringify(storyboard, null, 2) + '\n');
-  console.log(`${rounds.length} pairs at ${starts.join(', ')}s, tiles pointed at ${timed.map(t => t.reveal.map(x => x.toFixed(1)).join('/')).join(', ')}s, closing ask at ${outroAt}s of ${duration}s.${drop ? ` Picture lowered by ${drop} px.` : ''}`);
+  console.log(`${rounds.length} pairs at ${starts.join(', ')}s, tiles pointed at ${timed.map(t => t.reveal.map(x => x.toFixed(1)).join('/')).join(', ')}s, closing ask at ${outroAt}s of ${duration}s.`);
 }

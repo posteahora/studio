@@ -1,0 +1,87 @@
+{
+  "id": "three",
+  "title": "3D scenes",
+  "summary": "Seven scenes with plain solid things: a book that opens, a phone, a cube, cards, a podium, a pile. The user's own pictures and words stand on them.",
+  "usage": "{\"piece\": \"three/open-book\", \"start\": 6, \"end\": 9.8, \"cutaway\": true, \"props\": {\"images\": [\"/projects/<name>/img/1.jpg\", \"/projects/<name>/img/2.jpg\", \"/projects/<name>/img/3.jpg\"], \"title\": \"Tu primer mes\", \"note\": \"y lo que salió\", \"times\": [1.1]}}. The one under \"Round the speaker\" is laid over the shot with \"behind\": \"around\". At most one in a video: it is a small event. Give a piece 3 to 4.5 seconds, and hide the captions for those seconds when it brings words of its own (captionTrack \"hide\"). times: when each thing is said, in seconds into the piece. Write every prop, in the language of the video: the words in the defaults are samples. Every piece here is drawn in all three looks of the theme; the look is chosen once for a video (\"variant\": \"zine\", \"tape\", \"street\"). images: the user's own pictures, and the check says how many. When none fits, take the nearest and change it, or draw one with library/themes/grit/solid.js.",
+  "groups": [
+    "Full screens",
+    "Round the speaker"
+  ],
+  "items": [
+    {
+      "id": "open-book",
+      "name": "The book opens",
+      "group": "Full screens",
+      "piece": "three/open-book",
+      "images": 3,
+      "description": "A book comes in, opens, and the user's pictures are its pages. A full screen. Props: images (three: the cover and two pages), title (on the cover), note. times: the book opens.",
+      "seconds": 4.2,
+      "tall": true,
+      "cutaway": true
+    },
+    {
+      "id": "flip-cards",
+      "name": "Cards turn over",
+      "group": "Full screens",
+      "piece": "three/flip-cards",
+      "description": "Cards lie with their backs up and turn over one after the other: what you get. A full screen. Props: images, title, names (three, one or two words each). times: each card.",
+      "seconds": 4,
+      "tall": true,
+      "cutaway": true
+    },
+    {
+      "id": "pile",
+      "name": "A pile of issues",
+      "group": "Full screens",
+      "piece": "three/pile",
+      "images": 1,
+      "description": "A pile of issues grows, one for each thing done, with the figure over it. A full screen. Props: images (the covers), value, label. times: the figure.",
+      "seconds": 3.8,
+      "tall": true,
+      "cutaway": true
+    },
+    {
+      "id": "phone",
+      "name": "A phone",
+      "group": "Full screens",
+      "piece": "three/phone",
+      "images": 1,
+      "description": "A thick phone turns to the viewer with the user's picture or reel on it, and signs stand round it. A full screen. Props: images (one), title, note, signs (up to three). times: the signs.",
+      "seconds": 4,
+      "tall": true,
+      "cutaway": true
+    },
+    {
+      "id": "podium",
+      "name": "Podium",
+      "group": "Full screens",
+      "piece": "three/podium",
+      "images": 3,
+      "description": "First, second and third place with the user's pictures on them. A full screen. Props: images (three), title, names (three, best first). times: third, second, first.",
+      "seconds": 4.2,
+      "tall": true,
+      "cutaway": true
+    },
+    {
+      "id": "cube",
+      "name": "Cube",
+      "group": "Full screens",
+      "piece": "three/cube",
+      "images": 3,
+      "description": "A cube turns a new side with every point: a picture of the user's and its name. A full screen. Props: images (three or four), title, names (three or four). times: each side.",
+      "seconds": 4.4,
+      "tall": true,
+      "cutaway": true
+    },
+    {
+      "id": "orbit-cards",
+      "name": "Pictures round you",
+      "group": "Round the speaker",
+      "piece": "three/orbit-cards",
+      "images": 3,
+      "description": "The user's pictures go round the speaker at the height of the chest: behind the back and before it, never before the face. Laid over the shot with \"behind\": \"around\". Props: images (three to six), note. times: the note.",
+      "seconds": 4,
+      "tall": true
+    }
+  ]
+}

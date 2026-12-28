@@ -1,0 +1,178 @@
+{
+  "id": "label",
+  "title": "Label",
+  "summary": "The label on a good jar: a straight box with one thin line inside, narrow capitals in the middle, a sturdy serif. Twelve colour sets. For recipes, bakeries, coffee, handmade things, small brands.",
+  "preview": [
+    "moments/cover-page@1.7",
+    "text/number",
+    "effects/green_wall + overlays/product",
+    "transitions/peeled",
+    "moments/quote@1.4",
+    "d3/layers",
+    "text/recipe",
+    "three/cube@1.2"
+  ],
+  "categories": [
+    "text",
+    "moments",
+    "overlays",
+    "d3",
+    "three",
+    "transitions",
+    "effects",
+    "fonts",
+    "captions"
+  ],
+  "pieceFonts": [
+    "600 20px \"Barlow Condensed\"",
+    "400 20px \"Young Serif\"",
+    "400 20px Oswald",
+    "500 20px Lora",
+    "400 20px \"League Gothic\"",
+    "400 20px \"Libre Caslon Text\"",
+    "300 20px Antonio",
+    "600 20px \"Cormorant Garamond\"",
+    "500 20px \"Sofia Sans Extra Condensed\"",
+    "400 20px Literata",
+    "400 20px \"Bebas Neue\"",
+    "400 20px \"Old Standard TT\"",
+    "500 20px \"Fira Sans Extra Condensed\"",
+    "400 20px Bitter",
+    "500 20px \"Saira Extra Condensed\"",
+    "500 20px \"Zilla Slab\"",
+    "600 20px \"Big Shoulders\"",
+    "400 20px \"DM Serif Text\"",
+    "400 20px \"Yanone Kaffeesatz\"",
+    "500 20px Alegreya",
+    "500 20px \"Roboto Condensed\"",
+    "400 20px \"Roboto Slab\"",
+    "400 20px \"Pathway Gothic One\"",
+    "500 20px \"Playfair Display\""
+  ],
+  "look": {
+    "surface": "#FBFBF7",
+    "ink": "#14302A",
+    "dim": "#5A6070",
+    "line": "#14302A",
+    "accent": "#1D5644",
+    "accent2": "#F2D98A",
+    "head": "Barlow Condensed",
+    "headWeight": 600,
+    "body": "Young Serif",
+    "mono": "Young Serif",
+    "card": "outline",
+    "radius": 0
+  },
+  "colors": {
+    "paper": "#fbfbf7",
+    "card": "#ffffff",
+    "ink": "#14302a",
+    "dim": "#5a6070",
+    "line": "#14302a",
+    "blue": "#1d5644"
+  },
+  "frame": {
+    "background": "#FBFBF7",
+    "headingFont": "Barlow Condensed",
+    "headingColor": "#14302A",
+    "ground": "light"
+  },
+  "palettes": [
+    {
+      "id": "bottle-green-and-cream",
+      "title": "Bottle green and cream",
+      "main": "#1D5644",
+      "dark": "#14302A",
+      "light": "#FBFBF7",
+      "second": "#F2D98A"
+    },
+    {
+      "id": "blue-tin",
+      "title": "Blue tin",
+      "main": "#1F3F73",
+      "dark": "#16233D",
+      "light": "#FBFBF8",
+      "second": "#F2DFA6"
+    },
+    {
+      "id": "chocolate",
+      "title": "Chocolate",
+      "main": "#4A2A1C",
+      "dark": "#2B1810",
+      "light": "#FCF9F4",
+      "second": "#F0CFA0"
+    },
+    {
+      "id": "black-and-cream",
+      "title": "Black and cream",
+      "main": "#1E1E1E",
+      "dark": "#161616",
+      "light": "#FDFCF8",
+      "second": "#EDE3CC"
+    },
+    {
+      "id": "aubergine-and-mustard",
+      "title": "Aubergine and mustard",
+      "main": "#4B2446",
+      "dark": "#2C162A",
+      "light": "#FCFAF8",
+      "second": "#EBC45E"
+    },
+    {
+      "id": "olive",
+      "title": "Olive",
+      "main": "#4E5524",
+      "dark": "#2A2E14",
+      "light": "#FBFBF4",
+      "second": "#EFE3A6"
+    },
+    {
+      "id": "turquoise-and-apricot",
+      "title": "Turquoise and apricot",
+      "main": "#0F5E66",
+      "dark": "#0D3237",
+      "light": "#FBFCFA",
+      "second": "#F8CFA4"
+    },
+    {
+      "id": "berry",
+      "title": "Berry",
+      "main": "#7A3350",
+      "dark": "#3B1828",
+      "light": "#FDFAF9",
+      "second": "#F6D3CB"
+    },
+    {
+      "id": "caramel",
+      "title": "Caramel",
+      "main": "#8A4F1D",
+      "dark": "#3A220E",
+      "light": "#FDFAF4",
+      "second": "#F6DFA9"
+    },
+    {
+      "id": "sky-and-lemon",
+      "title": "Sky and lemon",
+      "main": "#2A5F8F",
+      "dark": "#14304A",
+      "light": "#FBFCFC",
+      "second": "#F7E886"
+    },
+    {
+      "id": "graphite-and-sage",
+      "title": "Graphite and sage",
+      "main": "#36423F",
+      "dark": "#1E2624",
+      "light": "#FAFBF8",
+      "second": "#D5E0BE"
+    },
+    {
+      "id": "indigo-and-peach",
+      "title": "Indigo and peach",
+      "main": "#33346E",
+      "dark": "#1D1D42",
+      "light": "#FBFAFC",
+      "second": "#F9D2B0"
+    }
+  ]
+}

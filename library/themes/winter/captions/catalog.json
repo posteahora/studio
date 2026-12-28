@@ -1,0 +1,160 @@
+{
+  "id": "captions",
+  "title": "Captions",
+  "summary": "Fifteen caption styles, five for each look: patches sewn with a thread, a garland, a ribbon, cards cut from paper. Two rows at most, and one word never takes the whole width.",
+  "usage": "In a storyboard: {\"variant\": \"evening\", \"captions\": \"garland\"}. A style belongs to one look (\"variant\"): keep to those of the look the video wears. One style for the body of the video and at most one other for a single strong line, on the \"captionTrack\". Styles: library/themes/winter/captions/styles.js.",
+  "groups": [
+    "Knitted",
+    "Evening by the tree",
+    "Paper winter"
+  ],
+  "items": [
+    {
+      "id": "sewn-patch",
+      "name": "Patch",
+      "group": "Knitted",
+      "piece": "captions/sewn-patch",
+      "font": "Jersey 10",
+      "description": "Dark letters on a cream patch sewn on with a yellow thread. The everyday style of the look Knitted.",
+      "backed": true,
+      "variant": "knitted"
+    },
+    {
+      "id": "scarf",
+      "name": "Scarf",
+      "group": "Knitted",
+      "piece": "captions/scarf",
+      "font": "Jersey 10",
+      "description": "A knitted band from edge to edge with a row of zigzags, light letters on it. For a story told in rows.",
+      "backed": true,
+      "variant": "knitted"
+    },
+    {
+      "id": "two-patches",
+      "name": "Two patches",
+      "group": "Knitted",
+      "piece": "captions/two-patches",
+      "font": "Jersey 10",
+      "description": "Each row on wool of its own, green and yellow. For lists, gifts, this and that.",
+      "backed": true,
+      "variant": "knitted"
+    },
+    {
+      "id": "stitched-word",
+      "name": "Stitched word",
+      "group": "Knitted",
+      "piece": "captions/stitched-word",
+      "font": "Fredoka",
+      "description": "Round letters on a cream patch, the word being said on yellow. For explaining and lessons.",
+      "backed": true,
+      "variant": "knitted"
+    },
+    {
+      "id": "knit-key",
+      "name": "Main word on a patch",
+      "group": "Knitted",
+      "piece": "captions/knit-key",
+      "font": "Jersey 10",
+      "description": "The main word large on a sewn patch, the others small over it. For a price, a gift, the point.",
+      "backed": true,
+      "variant": "knitted"
+    },
+    {
+      "id": "garland",
+      "name": "Garland",
+      "group": "Evening by the tree",
+      "piece": "captions/garland",
+      "font": "Cormorant",
+      "description": "White letters under a garland; a bulb lights with every word. The everyday style of the look Evening by the tree.",
+      "variant": "evening"
+    },
+    {
+      "id": "fir-plate",
+      "name": "Fir plate",
+      "group": "Evening by the tree",
+      "piece": "captions/fir-plate",
+      "font": "Cormorant",
+      "description": "Light letters on dark fir green with a thin gold line. For any picture.",
+      "backed": true,
+      "variant": "evening"
+    },
+    {
+      "id": "gold-ribbon",
+      "name": "Gold ribbon",
+      "group": "Evening by the tree",
+      "piece": "captions/gold-ribbon",
+      "font": "Cormorant",
+      "description": "Dark letters on a ribbon of gold with cut ends. For greetings, gifts, the main thought.",
+      "backed": true,
+      "variant": "evening"
+    },
+    {
+      "id": "gold-key",
+      "name": "Main word in gold",
+      "group": "Evening by the tree",
+      "piece": "captions/gold-key",
+      "font": "Cormorant",
+      "description": "The main word large and thin in gold, the others small and slanted over it. For a dish, a wish, a name.",
+      "variant": "evening"
+    },
+    {
+      "id": "whispered",
+      "name": "Whisper by the tree",
+      "group": "Evening by the tree",
+      "piece": "captions/whispered",
+      "font": "Cormorant Italic",
+      "description": "Slanted letters on a dark plate. The quietest one, for recipes and stories.",
+      "backed": true,
+      "variant": "evening"
+    },
+    {
+      "id": "snow-card",
+      "name": "Snow card",
+      "group": "Paper winter",
+      "piece": "captions/snow-card",
+      "font": "Fredoka",
+      "description": "Dark letters on a white card with a drift of snow along its top. The everyday style of the look Paper winter.",
+      "backed": true,
+      "variant": "paper"
+    },
+    {
+      "id": "gift-tag",
+      "name": "Gift tag",
+      "group": "Paper winter",
+      "piece": "captions/gift-tag",
+      "font": "Fredoka",
+      "description": "A tag of a present with a hole and a thread at its left. For names, prices, gifts.",
+      "backed": true,
+      "variant": "paper"
+    },
+    {
+      "id": "paper-strips",
+      "name": "Paper strips",
+      "group": "Paper winter",
+      "piece": "captions/paper-strips",
+      "font": "Fredoka",
+      "description": "Each row on a strip of coloured paper. For lists, steps, crafts.",
+      "backed": true,
+      "variant": "paper"
+    },
+    {
+      "id": "open-snow",
+      "name": "Letters cut from paper",
+      "group": "Paper winter",
+      "piece": "captions/open-snow",
+      "font": "Fredoka",
+      "description": "White letters cut from paper on the picture itself, the word being said in the warm colour. For a plain background.",
+      "variant": "paper"
+    },
+    {
+      "id": "one-tag",
+      "name": "One word",
+      "group": "Paper winter",
+      "piece": "captions/one-tag",
+      "font": "Fredoka",
+      "description": "One word at a time on a white card. For hooks and quick lists.",
+      "backed": true,
+      "variant": "paper"
+    }
+  ]
+}

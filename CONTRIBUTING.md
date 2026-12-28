@@ -166,6 +166,7 @@ npm start                                       # see it on the Library page and
 `theme:reel` picks what to show from the theme's own catalogs: the speaker in the theme first (that frame is the cover), then
 its screens, transitions, effects, captions and 3D. Look at the clip; to choose yourself, list four to ten beats in
 `theme.json`, such as `"preview": ["effects/warm + overlays/score", "text/level", "transitions/iris"]`, and run it again.
+A theme with looks names one after a colon: `"text/level:arcade"`.
 The cover has to tell this theme from the others in a small card, so start with a scene (`moments/magazine-cover@1.6`, from 1.6 s in) or an
 effect with one or two graphics over it.
 

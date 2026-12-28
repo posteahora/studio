@@ -1,0 +1,198 @@
+{
+  "id": "transitions",
+  "title": "Transitions",
+  "summary": "Eighteen transitions of the theme's own, six for each look. Each is made for one pair of pictures (the speaker, a screen of words or figures, a picture).",
+  "usage": "A plain cut is the default; a transition stands where the thought changes, two or three in 30 seconds. Choose by what is on each side of the cut (the groups) and by the look the video wears (\"variant\"): one made for another look is refused. In a footage storyboard, at the cut where a full-screen cutaway starts or ends, or at a jump cut: \"transitions\": [{\"name\": \"slab\", \"at\": 7.8, \"seconds\": 0.7}]. On a shot (the transition INTO it from the shot before): {\"transition\": {\"name\": \"over_gutter\", \"seconds\": 0.7}}. Keep each near the length it names. Shaders: transitions/theme_transitions.py.",
+  "groups": [
+    "Speaker to picture",
+    "Speaker to screen",
+    "Screen to screen",
+    "Screen to picture",
+    "Screen to speaker",
+    "Picture to screen",
+    "Picture to picture",
+    "Picture to speaker"
+  ],
+  "items": [
+    {
+      "id": "burst_open",
+      "name": "Burst",
+      "group": "Speaker to picture",
+      "variant": "cover",
+      "src": "clips/burst_open.mp4",
+      "portrait": true,
+      "seconds": 0.8,
+      "description": "A jagged burst opens from the middle, a yellow band first, the next picture in it. For a result or a surprise."
+    },
+    {
+      "id": "turn_page",
+      "name": "Turn the page",
+      "group": "Speaker to picture",
+      "variant": "novel",
+      "src": "clips/turn_page.mp4",
+      "portrait": true,
+      "seconds": 1.0,
+      "description": "The page is turned from the corner, its back is blank paper. For the next part of a story."
+    },
+    {
+      "id": "through_drawing",
+      "name": "Through the drawing",
+      "group": "Speaker to picture",
+      "variant": "half",
+      "src": "clips/through_drawing.mp4",
+      "portrait": true,
+      "seconds": 1.1,
+      "description": "The filmed picture turns into its drawing, the drawing becomes the next one, and that comes to life. The idea of the look."
+    },
+    {
+      "id": "rays",
+      "name": "Rays",
+      "group": "Speaker to screen",
+      "variant": "cover",
+      "src": "clips/rays.mp4",
+      "portrait": true,
+      "seconds": 0.9,
+      "description": "Rays of the main colour close over the picture, turn a little and part on the next one. For a new part."
+    },
+    {
+      "id": "new_issue",
+      "name": "The next issue",
+      "group": "Speaker to screen",
+      "variant": "cover",
+      "src": "clips/new_issue.mp4",
+      "portrait": true,
+      "seconds": 0.9,
+      "description": "The next picture drops onto the old one like a fresh issue, bounces and fills the frame. For \"here it is\"."
+    },
+    {
+      "id": "page_laid",
+      "name": "A page laid on top",
+      "group": "Speaker to screen",
+      "variant": "novel",
+      "src": "clips/page_laid.mp4",
+      "portrait": true,
+      "seconds": 0.9,
+      "description": "The next page is laid on the old one from the side and pulled up to the eye. For a document, an example."
+    },
+    {
+      "id": "marker",
+      "name": "Marker",
+      "group": "Speaker to screen",
+      "variant": "half",
+      "src": "clips/marker.mp4",
+      "portrait": true,
+      "seconds": 0.9,
+      "description": "A broad marker goes over the picture in strokes to and fro, the next one is under its colour."
+    },
+    {
+      "id": "slant_push",
+      "name": "Slanted push",
+      "group": "Screen to screen",
+      "variant": "cover",
+      "src": "clips/slant_push.mp4",
+      "portrait": true,
+      "seconds": 0.8,
+      "description": "The picture leaves upwards and the next one follows it, with a slanted gutter between them."
+    },
+    {
+      "id": "ink_spill",
+      "name": "Spilt ink",
+      "group": "Screen to picture",
+      "variant": "novel",
+      "src": "clips/ink_spill.mp4",
+      "portrait": true,
+      "seconds": 1.0,
+      "description": "Ink runs down over the picture and drains away from the next one. For a dark turn."
+    },
+    {
+      "id": "hatching",
+      "name": "Hatching",
+      "group": "Screen to picture",
+      "variant": "half",
+      "src": "clips/hatching.mp4",
+      "portrait": true,
+      "seconds": 0.9,
+      "description": "Slanted strokes of ink thicken until they meet, and thin out over the next picture."
+    },
+    {
+      "id": "slab",
+      "name": "Slab",
+      "group": "Screen to speaker",
+      "variant": "cover",
+      "src": "clips/slab.mp4",
+      "portrait": true,
+      "seconds": 0.7,
+      "description": "A broad slab of two colours slams across on a slant, the next picture is behind it. The everyday one of the look."
+    },
+    {
+      "id": "pen_loop",
+      "name": "Loop of the pen",
+      "group": "Screen to speaker",
+      "variant": "half",
+      "src": "clips/pen_loop.mp4",
+      "portrait": true,
+      "seconds": 0.9,
+      "description": "A thick loop goes round the middle of the picture, and what is inside it is the next one."
+    },
+    {
+      "id": "box_opens",
+      "name": "The narrator's box",
+      "group": "Picture to screen",
+      "variant": "novel",
+      "src": "clips/box_opens.mp4",
+      "portrait": true,
+      "seconds": 0.9,
+      "description": "A narrator's box grows from the middle to the edges with the next picture in it. For \"meanwhile\", \"a year later\"."
+    },
+    {
+      "id": "torn_away",
+      "name": "Torn away",
+      "group": "Picture to screen",
+      "variant": "half",
+      "src": "clips/torn_away.mp4",
+      "portrait": true,
+      "seconds": 0.8,
+      "description": "The picture is torn away with a ragged edge of white paper, the next one behind it. For \"forget that\"."
+    },
+    {
+      "id": "dots_grow",
+      "name": "Growing dots",
+      "group": "Picture to picture",
+      "variant": "cover",
+      "src": "clips/dots_grow.mp4",
+      "portrait": true,
+      "seconds": 0.9,
+      "description": "Printed dots grow from a corner until all is one colour, and shrink away on the next picture."
+    },
+    {
+      "id": "over_gutter",
+      "name": "Over the gutter",
+      "group": "Picture to picture",
+      "variant": "novel",
+      "src": "clips/over_gutter.mp4",
+      "portrait": true,
+      "seconds": 0.8,
+      "description": "The eye goes over the gutter to the panel on the right. The everyday one of the look."
+    },
+    {
+      "id": "bolt",
+      "name": "Bolt",
+      "group": "Picture to picture",
+      "variant": "half",
+      "src": "clips/bolt.mp4",
+      "portrait": true,
+      "seconds": 0.7,
+      "description": "A thick flash of lightning falls across the picture and widens into the next one. For a sudden idea."
+    },
+    {
+      "id": "across_page",
+      "name": "Across the page",
+      "group": "Picture to speaker",
+      "variant": "novel",
+      "src": "clips/across_page.mp4",
+      "portrait": true,
+      "seconds": 1.3,
+      "description": "We step back, see the page with both panels, and step into the next one. Once in a video, for a jump in time or place."
+    }
+  ]
+}

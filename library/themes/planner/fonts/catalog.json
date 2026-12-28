@@ -1,0 +1,155 @@
+{
+  "id": "fonts",
+  "title": "Fonts",
+  "summary": "12 faces in twelve pairs, made for this theme. All bundled locally with open licences.",
+  "usage": "Leave \"style\" out and the theme wears Onest. Another pair for a whole video: \"style\": {\"fonts\": {\"display\": \"Figtree\", \"text\": \"Figtree\"}}; its letters are fitted to the same places. Each names its partner in its note.",
+  "groups": [
+    "Headings"
+  ],
+  "items": [
+    {
+      "id": "onest",
+      "family": "Onest",
+      "file": "files/Onest-Variable.ttf",
+      "group": "Headings",
+      "weights": [
+        100,
+        900
+      ],
+      "note": "Clean and friendly. Has Russian letters. One family for everything.",
+      "license": "OFL-1.1"
+    },
+    {
+      "id": "figtree",
+      "family": "Figtree",
+      "file": "files/Figtree-Variable.ttf",
+      "group": "Headings",
+      "weights": [
+        100,
+        900
+      ],
+      "note": "Plainer and narrower, fits almost anything. One family for everything.",
+      "license": "OFL-1.1"
+    },
+    {
+      "id": "nunito",
+      "family": "Nunito",
+      "file": "files/Nunito-Variable.ttf",
+      "group": "Headings",
+      "weights": [
+        100,
+        900
+      ],
+      "note": "Rounded ends: home, children. Has Russian letters. One family for everything.",
+      "license": "OFL-1.1"
+    },
+    {
+      "id": "outfit",
+      "family": "Outfit",
+      "file": "files/Outfit-Variable.ttf",
+      "group": "Headings",
+      "weights": [
+        100,
+        900
+      ],
+      "note": "Even circles, light: habits, sport. One family for everything.",
+      "license": "OFL-1.1"
+    },
+    {
+      "id": "plus-jakarta-sans",
+      "family": "Plus Jakarta Sans",
+      "file": "files/PlusJakartaSans-Variable.ttf",
+      "group": "Headings",
+      "weights": [
+        100,
+        900
+      ],
+      "note": "Modern and wide: work, teams. One family for everything.",
+      "license": "OFL-1.1"
+    },
+    {
+      "id": "rubik",
+      "family": "Rubik",
+      "file": "files/Rubik-Variable.ttf",
+      "group": "Headings",
+      "weights": [
+        100,
+        900
+      ],
+      "note": "Soft corners: lists and numbers. Has Russian letters. One family for everything.",
+      "license": "OFL-1.1"
+    },
+    {
+      "id": "quicksand",
+      "family": "Quicksand",
+      "file": "files/Quicksand-Variable.ttf",
+      "group": "Headings",
+      "weights": [
+        100,
+        900
+      ],
+      "note": "The roundest of the thin ones: crafts. One family for everything.",
+      "license": "OFL-1.1"
+    },
+    {
+      "id": "albert-sans",
+      "family": "Albert Sans",
+      "file": "files/AlbertSans-Variable.ttf",
+      "group": "Headings",
+      "weights": [
+        100,
+        900
+      ],
+      "note": "Scandinavian and quiet. One family for everything.",
+      "license": "OFL-1.1"
+    },
+    {
+      "id": "lexend",
+      "family": "Lexend",
+      "file": "files/Lexend-Variable.ttf",
+      "group": "Headings",
+      "weights": [
+        100,
+        900
+      ],
+      "note": "Made for quick reading: teaching. One family for everything.",
+      "license": "OFL-1.1"
+    },
+    {
+      "id": "urbanist",
+      "family": "Urbanist",
+      "file": "files/Urbanist-Variable.ttf",
+      "group": "Headings",
+      "weights": [
+        100,
+        900
+      ],
+      "note": "Thin and urban: lifestyle, travel. One family for everything.",
+      "license": "OFL-1.1"
+    },
+    {
+      "id": "wix-madefor-display",
+      "family": "Wix Madefor Display",
+      "file": "files/WixMadeforDisplay-Variable.ttf",
+      "group": "Headings",
+      "weights": [
+        100,
+        900
+      ],
+      "note": "Businesslike but not dry. Has Russian letters. One family for everything.",
+      "license": "OFL-1.1"
+    },
+    {
+      "id": "comfortaa",
+      "family": "Comfortaa",
+      "file": "files/Comfortaa-Variable.ttf",
+      "group": "Headings",
+      "weights": [
+        100,
+        900
+      ],
+      "note": "Almost a toy: parents, handmade. Has Russian letters. One family for everything.",
+      "license": "OFL-1.1"
+    }
+  ]
+}

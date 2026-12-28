@@ -1,0 +1,198 @@
+{
+  "id": "transitions",
+  "title": "Transitions",
+  "summary": "Eighteen transitions of the theme's own, six for each look. Each is made for one pair of pictures (the speaker, a screen of words or figures, a picture).",
+  "usage": "A plain cut is the default; a transition stands where the thought changes, two or three in 30 seconds. Choose by what is on each side of the cut (the groups) and by the look the video wears (\"variant\"): one made for another look is refused. In a footage storyboard, at the cut where a full-screen cutaway starts or ends, or at a jump cut: \"transitions\": [{\"name\": \"copier_light\", \"at\": 7.8, \"seconds\": 0.9}]. On a shot (the transition INTO it from the shot before): {\"transition\": {\"name\": \"taped_over\", \"seconds\": 1.0}}. Keep each near the length it names. Shaders: transitions/theme_transitions.py.",
+  "groups": [
+    "Speaker to picture",
+    "Speaker to screen",
+    "Screen to screen",
+    "Screen to picture",
+    "Screen to speaker",
+    "Picture to screen",
+    "Picture to picture",
+    "Picture to speaker"
+  ],
+  "items": [
+    {
+      "id": "copier_light",
+      "name": "Light of a copier",
+      "group": "Speaker to picture",
+      "variant": "zine",
+      "src": "clips/copier_light.mp4",
+      "portrait": true,
+      "seconds": 0.9,
+      "description": "A bar of light passes over the glass of a copier, and behind it is the next picture. The signature of the look Photocopy."
+    },
+    {
+      "id": "taped_over",
+      "name": "Taped over",
+      "group": "Speaker to picture",
+      "variant": "tape",
+      "src": "clips/taped_over.mp4",
+      "portrait": true,
+      "seconds": 1.0,
+      "description": "Strips of tape are pulled over the picture from both sides and then pulled off the next one. The signature of the look Tape and marker."
+    },
+    {
+      "id": "poster_layers",
+      "name": "Layers of posters",
+      "group": "Speaker to picture",
+      "variant": "street",
+      "src": "clips/poster_layers.mp4",
+      "portrait": true,
+      "seconds": 1.0,
+      "description": "Torn posters come one over another, each with its rough edge; the last one is the next picture. The signature of the look Torn posters."
+    },
+    {
+      "id": "blacked_out",
+      "name": "Blacked out",
+      "group": "Speaker to screen",
+      "variant": "zine",
+      "src": "clips/blacked_out.mp4",
+      "portrait": true,
+      "seconds": 0.9,
+      "description": "Black lines cover the picture row by row and open on the next one. For a list, a turn, a secret."
+    },
+    {
+      "id": "marker_strokes",
+      "name": "Strokes of a marker",
+      "group": "Speaker to screen",
+      "variant": "tape",
+      "src": "clips/marker_strokes.mp4",
+      "portrait": true,
+      "seconds": 1.0,
+      "description": "A marker goes over the picture line by line, and the next one comes out behind it. For a list, a plan."
+    },
+    {
+      "id": "pasted_up",
+      "name": "Pasted up",
+      "group": "Speaker to screen",
+      "variant": "street",
+      "src": "clips/pasted_up.mp4",
+      "portrait": true,
+      "seconds": 0.9,
+      "description": "A sheet in the colour is pasted over, and the next picture over it. For a new part."
+    },
+    {
+      "id": "black_bars",
+      "name": "Black bars",
+      "group": "Screen to screen",
+      "variant": "zine",
+      "src": "clips/black_bars.mp4",
+      "portrait": true,
+      "seconds": 0.8,
+      "description": "Bars run in one after another and become the next picture. For figures and points in a row."
+    },
+    {
+      "id": "spray_dots",
+      "name": "Bright dots",
+      "group": "Screen to screen",
+      "variant": "street",
+      "src": "clips/spray_dots.mp4",
+      "portrait": true,
+      "seconds": 0.9,
+      "description": "Dots in the colour swell from below and turn into the next picture. For an event, a launch."
+    },
+    {
+      "id": "tape_window",
+      "name": "Taped to the wall",
+      "group": "Screen to picture",
+      "variant": "tape",
+      "src": "clips/tape_window.mp4",
+      "portrait": true,
+      "seconds": 0.9,
+      "description": "A black wall comes, a picture opens on it in a bright edge and grows over the frame. From words to a picture."
+    },
+    {
+      "id": "lights_off",
+      "name": "Lights off",
+      "group": "Screen to speaker",
+      "variant": "tape",
+      "src": "clips/lights_off.mp4",
+      "portrait": true,
+      "seconds": 0.8,
+      "description": "The picture goes into black, and the next one comes out of it. For a pause, a serious turn."
+    },
+    {
+      "id": "shutter",
+      "name": "Shutter",
+      "group": "Screen to speaker",
+      "variant": "street",
+      "src": "clips/shutter.mp4",
+      "portrait": true,
+      "seconds": 0.7,
+      "description": "A black shutter with a bright edge comes down over the picture and goes on. For a new part, another day."
+    },
+    {
+      "id": "coarse_dots",
+      "name": "Coarse dots",
+      "group": "Picture to screen",
+      "variant": "zine",
+      "src": "clips/coarse_dots.mp4",
+      "portrait": true,
+      "seconds": 0.9,
+      "description": "Black dots of a bad copy swell until they are one ground, and the next picture swells out of them. For the main thought."
+    },
+    {
+      "id": "corner_torn",
+      "name": "Corner of a poster",
+      "group": "Picture to screen",
+      "variant": "street",
+      "src": "clips/corner_torn.mp4",
+      "portrait": true,
+      "seconds": 0.9,
+      "description": "A poster is peeled off from its corner; the next picture is under it. For: and here is what is behind it."
+    },
+    {
+      "id": "torn_copy",
+      "name": "Torn copy",
+      "group": "Picture to picture",
+      "variant": "zine",
+      "src": "clips/torn_copy.mp4",
+      "portrait": true,
+      "seconds": 0.8,
+      "description": "The next picture comes up as a torn sheet with a rough white edge. For a break with what was said before."
+    },
+    {
+      "id": "forward_tape",
+      "name": "Forward",
+      "group": "Picture to picture",
+      "variant": "tape",
+      "src": "clips/forward_tape.mp4",
+      "portrait": true,
+      "seconds": 0.7,
+      "description": "The point of an arrow in tape and black runs over the frame, the next picture behind it. For speed, sport, a sudden turn."
+    },
+    {
+      "id": "torn_off",
+      "name": "Torn off the wall",
+      "group": "Picture to picture",
+      "variant": "street",
+      "src": "clips/torn_off.mp4",
+      "portrait": true,
+      "seconds": 0.8,
+      "description": "The picture is taken off the wall on a slant, and the next one is under it. For what was hidden, before and after."
+    },
+    {
+      "id": "next_copy",
+      "name": "Next copy",
+      "group": "Picture to speaker",
+      "variant": "zine",
+      "src": "clips/next_copy.mp4",
+      "portrait": true,
+      "seconds": 0.6,
+      "description": "The next sheet pushes this one out. The quietest one, for every day."
+    },
+    {
+      "id": "one_tape",
+      "name": "One strip",
+      "group": "Picture to speaker",
+      "variant": "tape",
+      "src": "clips/one_tape.mp4",
+      "portrait": true,
+      "seconds": 0.6,
+      "description": "One strip of tape crosses the frame on a slant and leaves the next picture behind it. The quietest one, for every day."
+    }
+  ]
+}

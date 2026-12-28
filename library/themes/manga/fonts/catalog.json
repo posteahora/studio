@@ -1,0 +1,90 @@
+{
+  "id": "fonts",
+  "title": "Fonts",
+  "summary": "Four faces for titles and three for small words, all bundled locally with open licences. The large Japanese files are cut down to Latin, Greek and Russian letters.",
+  "usage": "Leave \"style\" out for Dela Gothic One with M PLUS Rounded 1c. Another pair for a whole video: \"style\": {\"fonts\": {\"display\": \"Reggae One\", \"text\": \"Comic Neue\"}}. Each names its partner in its note.",
+  "groups": [
+    "Manga",
+    "Small words"
+  ],
+  "items": [
+    {
+      "id": "dela-gothic-one",
+      "family": "Dela Gothic One",
+      "file": "files/DelaGothicOne-Regular.ttf",
+      "group": "Manga",
+      "weights": [
+        400
+      ],
+      "note": "The theme's own face: black, dense, decided. Has Russian letters. Pairs with M PLUS Rounded 1c.",
+      "license": "OFL-1.1"
+    },
+    {
+      "id": "reggae-one",
+      "family": "Reggae One",
+      "file": "files/ReggaeOne-Regular.ttf",
+      "group": "Manga",
+      "weights": [
+        400
+      ],
+      "note": "Sharp strokes: adventure. Pairs with Comic Neue.",
+      "license": "OFL-1.1"
+    },
+    {
+      "id": "potta-one",
+      "family": "Potta One",
+      "file": "files/PottaOne-Regular.ttf",
+      "group": "Manga",
+      "weights": [
+        400
+      ],
+      "note": "Brush and ink, the movement of a hand. Pairs with Shantell Sans.",
+      "license": "OFL-1.1"
+    },
+    {
+      "id": "mochiy-pop-one",
+      "family": "Mochiy Pop One",
+      "file": "files/MochiyPopOne-Regular.ttf",
+      "group": "Manga",
+      "weights": [
+        400
+      ],
+      "note": "Everyday life: soft and merry. Pairs with M PLUS Rounded 1c.",
+      "license": "OFL-1.1"
+    },
+    {
+      "id": "m-plus-rounded-1c",
+      "family": "M PLUS Rounded 1c",
+      "file": "files/MPLUSRounded1c-ExtraBold.ttf",
+      "group": "Small words",
+      "weights": [
+        800
+      ],
+      "note": "The small face of the theme. Has Russian letters.",
+      "license": "OFL-1.1"
+    },
+    {
+      "id": "comic-neue",
+      "family": "Comic Neue",
+      "file": "files/ComicNeue-Bold.ttf",
+      "group": "Small words",
+      "weights": [
+        700
+      ],
+      "note": "The small face of every look: a tidy hand for balloons and boxes.",
+      "license": "OFL-1.1"
+    },
+    {
+      "id": "shantell-sans",
+      "family": "Shantell Sans",
+      "file": "files/ShantellSans-Variable.ttf",
+      "group": "Small words",
+      "weights": [
+        700,
+        800
+      ],
+      "note": "A live hand with a marker, one face for everything, or the small partner of a heavy one. Has Russian letters.",
+      "license": "OFL-1.1"
+    }
+  ]
+}
