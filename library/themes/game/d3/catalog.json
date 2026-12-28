@@ -1,7 +1,7 @@
 {
   "id": "d3",
   "title": "Diagrams",
-  "summary": "Twelve diagrams, each with one thought: growth, a share, a comparison, a funnel, a plan. Lengths, areas and counts are true to the figures, counted from zero.",
+  "summary": "Twenty-four diagrams, each with one thought: growth, a share, a comparison, a funnel, a plan, a goal, a loss, a round. Lengths, areas and counts are true to the figures, counted from zero.",
   "usage": "{\"piece\": \"d3/towers\", \"start\": 6, \"end\": 10, \"cutaway\": true, \"props\": {\"title\": \"De dónde vienen\", \"items\": [{\"label\": \"Reels\", \"value\": 48}, {\"label\": \"Amigos\", \"value\": 31}], \"unit\": \"%\", \"best\": 1, \"times\": [0.5, 1.2]}}. Only figures the speaker says or the user gives. One in 30 seconds is enough. Give a piece 3 to 4.5 seconds, and hide the captions for those seconds when it brings words of its own (captionTrack \"hide\"). times: when each thing is said, in seconds into the piece. Write every prop, in the language of the video: the words in the defaults are samples. Every piece is drawn in all five looks and wears the one the video wears (\"variant\" in the storyboard), so it is never chosen by look. images: the user's own pictures, and the check says how many. When none fits, take the nearest and change it, or draw one with library/themes/game/kit.js and parts.js.",
   "groups": [
     "Growth and time",
@@ -126,6 +126,126 @@
       "piece": "d3/bill",
       "description": "What a thing is made of in money: lines that add up to the whole. The whole is worked out from the lines. Props: title, items [{label, value}] (two to five), unit (\"$\" before, \"€\" after), total (the word for the whole). times: when each line is said, then the whole.",
       "seconds": 4.6,
+      "tall": true,
+      "cutaway": true
+    },
+    {
+      "id": "jar",
+      "name": "The jar",
+      "group": "Parts of a whole",
+      "piece": "d3/jar",
+      "description": "One share of a whole as a jar that fills to it: places taken, a goal, stock. Props: value (a percent, 0 to 100), label (a short line), note (may be left out). times: when the figure is said.",
+      "seconds": 3.8,
+      "tall": true,
+      "cutaway": true
+    },
+    {
+      "id": "calendar",
+      "name": "Days in a row",
+      "group": "Growth and time",
+      "piece": "d3/calendar",
+      "description": "Days in a row on the page of a month: how many of them are done. Props: title, value (days done), of (days of the month, 28 to 31), label (what was done; stands beside the figure). times: when the count starts.",
+      "seconds": 4,
+      "tall": true,
+      "cutaway": true
+    },
+    {
+      "id": "dial",
+      "name": "The needle",
+      "group": "Comparison",
+      "piece": "d3/dial",
+      "description": "Where a thing stands between two ends: a needle that swings to its zone (cheap, fair, dear). Props: title, value (0 to 100, the place of the needle), items (two to five zones, from the left), note (may be left out). times: when the zone is said.",
+      "seconds": 3.8,
+      "tall": true,
+      "cutaway": true
+    },
+    {
+      "id": "layers",
+      "name": "What a price is made of",
+      "group": "Parts of a whole",
+      "piece": "d3/layers",
+      "description": "What a price or a sum is made of: layers of one tower, each as tall as its part. Props: title, items [{label, value}] (two to five, from the bottom up), unit (\"$\" stands before the figure, other units after it). times: when each layer is said.",
+      "seconds": 4.4,
+      "tall": true,
+      "cutaway": true
+    },
+    {
+      "id": "plans",
+      "name": "Which plan",
+      "group": "Comparison",
+      "piece": "d3/plans",
+      "description": "Two to four packages side by side: what each costs and how much is in it, counted in rewards. Props: title, items [{label, value, price}] (value: how many of `of` it gives; price as it is written), of (3 to 6), best (the number of the one to take, from 1). times: when each is said.",
+      "seconds": 4.4,
+      "tall": true,
+      "cutaway": true
+    },
+    {
+      "id": "times-more",
+      "name": "Times more",
+      "group": "Comparison",
+      "piece": "d3/times-more",
+      "description": "How many times more: one block against as many of the same as the figure says. Props: title, value (how many times, up to 12), items [{label}] (two: the one and the many). times: when the many are said.",
+      "seconds": 3.8,
+      "tall": true,
+      "cutaway": true
+    },
+    {
+      "id": "map-of-ideas",
+      "name": "Map of ideas",
+      "group": "Comparison",
+      "piece": "d3/map-of-ideas",
+      "description": "A map with four corners: where each idea stands between two pairs of ends, the best corner lit. Props: title, ends [left, right, bottom, top], items [{label, x, y}] (two to five; x and y from 0 to 10). times: when each idea is said.",
+      "seconds": 4.4,
+      "tall": true,
+      "cutaway": true
+    },
+    {
+      "id": "skills",
+      "name": "Skills",
+      "group": "Comparison",
+      "piece": "d3/skills",
+      "description": "Several marks of one thing, as the skills of a hero: a gauge for each. Props: title, items [{label, value}] (two to five), of (the full mark: 100, 10 or 5). times: when each is said.",
+      "seconds": 4.2,
+      "tall": true,
+      "cutaway": true
+    },
+    {
+      "id": "savings",
+      "name": "Savings and the goal",
+      "group": "Growth and time",
+      "piece": "d3/savings",
+      "description": "Coins put aside step by step until they reach the goal. Props: title, items [{label, value}] (three to six: what has been gathered by then), goal (the figure of the goal), unit (\"$\" stands before the figure). times: when the first and the last are said.",
+      "seconds": 4.2,
+      "tall": true,
+      "cutaway": true
+    },
+    {
+      "id": "who-stays",
+      "name": "Who stays",
+      "group": "Growth and time",
+      "piece": "d3/who-stays",
+      "description": "How many are still there as time goes: steps that fall, the lost part left as a shadow and the greatest loss marked. Props: title, items [{label, value}] (three to six, falling), unit. times: when the count starts, when the greatest loss is said.",
+      "seconds": 4.2,
+      "tall": true,
+      "cutaway": true
+    },
+    {
+      "id": "timetable",
+      "name": "Work over weeks",
+      "group": "Growth and time",
+      "piece": "d3/timetable",
+      "description": "Who does what and when: tasks as bars over weeks or days, with a line that walks through them. Props: title, items [{label, from, to}] (two to five; numbers of the columns, from 1), columns (their names, three to seven). times: when each task is said.",
+      "seconds": 4.4,
+      "tall": true,
+      "cutaway": true
+    },
+    {
+      "id": "loop",
+      "name": "The round",
+      "group": "Growth and time",
+      "piece": "d3/loop",
+      "description": "A round of three or four steps that feeds itself: a coin runs along it again and again. Props: title, items (three or four short names), label (what the round gives, in its middle; may be left out). times: when each step is said.",
+      "seconds": 4.4,
       "tall": true,
       "cutaway": true
     }

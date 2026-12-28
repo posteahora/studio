@@ -1,0 +1,12 @@
+// How many times more: one block against as many of the same as the figure says. A full screen.
+// Props: title, value (how many times, up to 12), items [{label}] (two: the one and the many). times: when the many are said.
+import {shared} from '../../parts.js';
+
+export const meta = {duration: 3.8, live: true, opens: true, says: true};
+export const defaults = {title: 'A face in the first second', value: 6, items: [{label: 'without'}, {label: 'with a face'}]};
+
+export const mount = shared(defaults, {beats: [1], draw(k, {title, value, items}, t) {
+  const {scene, over, heading, R, F, D, N, W, S, Y, X, note, fs, low, look, part, range, drop, block, orb, lit, shaded, is, clip, pop, count, confetti, T} = k, v = Math.max(1, Math.min(12, Number(value) || 1)), n = Math.ceil(v - .001), cols = n > 6 ? 3 : 2, rows = Math.ceil(n / cols), foot = 448, top = low(title) + 84, u = Math.min(58, (foot - top) / rows, 172 / cols), x0 = 240 - cols * u / 2, each = Math.min(.2, 1.3 / n), end = 1 + n * each + .3;
+  const cell = (x, y, c, part = 1) => { const e = 3, s = u - 2 * e, body = is(() => block(x + e, y + e, s, s, c), () => block(x + e, y + e, s, s, c), () => R(x + e, y + e, s, s, c) + R(x + e, y + e, s, 5, lit(c)), () => R(x + 1, y + 1, u - 2, u - 1, N, 13) + R(x + 5, y + 5, u - 10, u - 10, shaded(c), 9) + R(x + 5, y + 5, u - 10, u - 15, c, 9) + R(x + 10, y + 8, u - 20, 8, lit(c), 4, .8), () => R(x + 1, y + 1, u - 2, u - 2, N) + R(x + 4, y + 4, u - 8, u - 8, c) + R(x + 4, y + 4, 6, u - 8, lit(c)))(); return part >= 1 ? body : clip(x - 4, y - 4, (u + 8) * part, u + 8, body); };
+  return scene(t, {calm: true}) + heading(t, title) + (look === 'platformer' ? '' : D([[28, foot + 5], [332, foot + 5]], N, 7)) + drop(t, .4, cell(78 - u / 2, foot - u, S)) + range(n).map(i => { const row = Math.floor(i / cols); return drop(t, 1 + i * each, cell(x0 + (i % cols) * u, foot - (row + 1) * u, Y, i === n - 1 ? v - (n - 1) : 1), {far: 360, d: .36}); }).join('') + note(78, foot + is(38, 32, 32, 36, 34), items[0]?.label ?? '', 20, W, {a: 'middle', fit: 124}) + note(240, foot + is(38, 32, 32, 36, 34), items[1]?.label ?? '', 20, W, {a: 'middle', fit: 176}) + pop(t, end, 240, foot - rows * u - 34, X(240, foot - rows * u - 18, `×${String(value)}`, fs(54), look === 'arcade' ? k.H : W, {a: 'middle', fit: 150, e: 7})) + confetti(t, end, 240, foot - rows * u - 20, 20) + over();
+}}, {exact: ['items']});
