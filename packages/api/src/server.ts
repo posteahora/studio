@@ -136,6 +136,8 @@ export async function buildServer(deps: ServerDeps, options: ServerOptions): Pro
     keyGenerator: (request) => (request.user ? `user:${request.user.userId}` : `address:${normalizeIP(request.ip)}`),
   });
   app.decorate('countRequest', app.rateLimit());
+  // One waiting agent asks 30 times a minute: room for two, whatever else their user is doing.
+  app.decorate('countPoll', app.createRateLimit({ max: 70, timeWindow: '1 minute', keyGenerator: (request: FastifyRequest) => `waiting:${request.user?.userId}` }));
   // An address that keeps guessing API keys is turned away before the next one is looked up (plugins/auth.ts). Ten times
   // the limit, and only wrong keys count, because that address may be the MCP server's, with everyone else behind it.
   app.decorate(

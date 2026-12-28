@@ -47,6 +47,8 @@ API key into a user and marks how they arrived (a person's session, an OAuth cli
 **Actions only a person may take are `auth: 'session'`** — approving, finishing and reopening a project,
 and every API-key and stored-secret route. An API key or an OAuth client calling one gets 403. There is no
 approve tool on the MCP server, and there must never be one: approval is the human's, given in the web app.
+Telling a waiting agent what was pressed on the page (`projects.press`) is one of them too: an agent can wait for the
+person (`contentskills_wait_for_user`), and cannot press for them. Being told of a press approves nothing by itself.
 
 **Every query is scoped to the owner.** The database client connects as a privileged role and bypasses
 row-level security (`packages/db/src/client.ts`), so each service scopes every read and write by `owner_id`
@@ -102,11 +104,24 @@ hash, nothing a storyboard or link adds), `frame-ancestors` limited to the web a
 `no-referrer`. It is a separate origin on purpose: it runs theme and piece code, which must never share an
 origin with anything holding a session. The token is kept out of its logs.
 
+On a person's own computer (`npm start`) the preview shares the web app's address instead, because the Claude
+app's browser reaches one address only (`packages/local/src/one-address.ts`). Isolation then rests on four
+things, all needed (`packages/preview/src/passes.ts`):
+
+- Every answer carries `sandbox allow-scripts` and the frames say the same, so a page has no origin: no reach
+  into the app, no storage, no cookies. Never add `allow-same-origin` to either.
+- Its policy names the preview's own folders, never `'self'` or the bare address: the web app's scripts are at
+  the same address and carry this install's token.
+- What is private is named by a pass, 160 random bits that last an hour and stand in the address where the
+  project's or the theme's name would. Cookies are not read. Anything new that is private needs a pass too.
+- `/_next` is refused to any request the browser marks as coming from another site, a sandboxed page included.
+  Stored files are answered with a sandbox of their own, so an uploaded file never runs as the app.
+
 **The one-computer install** listens on `127.0.0.1`, answers only requests that name this computer
 (`packages/shared/src/local-host.ts`, the `localOnly` host check on the API and preview), and the MCP server
 additionally checks the request's `Origin`. The web app refuses to serve its scripts to any host name but
 this computer's (`packages/web/next.config.ts`), so a page elsewhere that points a name at `127.0.0.1`
-cannot be served them. The local token file is written owner-only. "Fix with Claude Code"
+cannot be served them. The local token file is written owner-only. "Do it with Claude Code"
 (`packages/local/src/agent-run.ts`) runs with the person's token, no shell or file tools, a strict MCP
 config and a tool allowlist, under a time cap.
 
@@ -114,7 +129,7 @@ config and a tool allowlist, under a time cap.
 
 - **On a person's own computer, their agent can run code on their machine by design.** It can save a Python
   effect to a theme and render a job, and a storyboard it reads can carry instructions. This is the same
-  trust a person already gives an agent they run locally. It is not available to the limited "Fix with
+  trust a person already gives an agent they run locally. It is not available to the limited "Do it with
   Claude Code" run.
 - **Running code users' agents wrote is only as safe as where it runs.** On a hosted service, pieces and
   shaders need `ALLOW_CUSTOM_CODE`, and Python effects need `ALLOW_THEME_PYTHON` *and* a container per job

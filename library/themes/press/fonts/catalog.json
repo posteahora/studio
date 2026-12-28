@@ -17,7 +17,12 @@
         400
       ],
       "note": "The headings of the look Front page. Pairs with Source Serif 4.",
-      "license": "OFL-1.1"
+      "license": "OFL-1.1",
+      "label": "Bold headline",
+      "with": "Source Serif 4",
+      "variants": [
+        "front"
+      ]
     },
     {
       "id": "source-serif-4",
@@ -40,7 +45,12 @@
         400
       ],
       "note": "The headings of the look Printed dots. Pairs with Archivo.",
-      "license": "OFL-1.1"
+      "license": "OFL-1.1",
+      "label": "Tall and dense",
+      "with": "Archivo",
+      "variants": [
+        "dots"
+      ]
     },
     {
       "id": "archivo",
@@ -64,7 +74,12 @@
         900
       ],
       "note": "The headings of the look Cuttings. Pairs with Source Serif 4.",
-      "license": "OFL-1.1"
+      "license": "OFL-1.1",
+      "label": "Old book",
+      "with": "Source Serif 4",
+      "variants": [
+        "cuttings"
+      ]
     },
     {
       "id": "caveat",
@@ -88,7 +103,9 @@
         900
       ],
       "note": "Bold and thin strokes. Pairs with PT Serif. Has Russian letters.",
-      "license": "OFL-1.1"
+      "license": "OFL-1.1",
+      "label": "Bold and thin",
+      "with": "PT Serif"
     },
     {
       "id": "pt-serif",
@@ -111,7 +128,9 @@
         900
       ],
       "note": "Narrow and firm, one family for everything. Has Russian letters.",
-      "license": "OFL-1.1"
+      "license": "OFL-1.1",
+      "label": "Narrow and firm",
+      "with": "Oswald"
     }
   ]
 }

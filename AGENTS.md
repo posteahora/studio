@@ -49,11 +49,14 @@ It runs on their own computer, in one window: no Docker, no account, nothing to 
    a role or skip this step. If they give values, change those fields in `settings.me`, then pass `me`, `audio`,
    `captions` and `voice` from `settings` as `own` to `contentskills_update_settings`, so their other preferences are
    kept. Leave `style` out: it is not a setting, and the save is refused with it.
-7. **Tell the user**: "It is ready. Open http://localhost:3000 to see your videos. Ask me for a video whenever you
+7. **In the Claude app, open it beside the chat**: if you have the Browser pane's tools, open `http://localhost:3000` there
+   (`.claude/launch.json`: "studio-already-running", or "studio" to start it too). They then choose in the pane and write
+   to you in the chat, without changing windows. Never press "Make the video" or "Approve" there for them.
+8. **Tell the user**: "It is ready. Open http://localhost:3000 to see your videos. Ask me for a video whenever you
    like: 'make a 30-second video about …', or give me a clip of you talking."
 
 **"Open my studio" / "open my dashboard"**: if `http://localhost:3000` does not answer, run `npm start` in the
-background again, then give them the address. Their videos, uploads and settings are kept in `.data/` between runs.
+background again, then open it beside the chat (step 7) or give them the address. Their videos, uploads and settings are kept in `.data/` between runs.
 
 If setup stops, it says what is missing in plain words: fix that and run it again. If a port is taken, `npm start` says
 which. Never delete `.data/` or `.pipeline/` to "start clean" without asking: the user's videos live in `.data/`.

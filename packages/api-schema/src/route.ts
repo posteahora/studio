@@ -17,6 +17,8 @@ export interface RouteSpec {
    */
   auth: 'public' | 'user' | 'session';
   summary: string;
+  /** Asked again every few seconds by an agent that waits: counted apart, so waiting never uses up the person's own requests. */
+  polled?: boolean;
   tags: readonly string[];
   params?: TSchema;
   querystring?: TSchema;

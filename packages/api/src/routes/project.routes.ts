@@ -56,6 +56,18 @@ export function projectRoutes(
     unwrap(await projects.revokeApproval(user.userId, params.name)),
   );
 
+  route(app, ApiSpec.projects.press, async ({ user, params, body }) => {
+    const heard = await projects.press(user.userId, params.name, body.what);
+    if (heard === null) throw notFound('That project');
+    return { heard };
+  });
+
+  route(app, ApiSpec.projects.waitForPress, async ({ user, params }) => {
+    const answer = await projects.waitForPress(user.userId, params.name);
+    if (!answer) throw notFound('That project');
+    return answer;
+  });
+
   route(app, ApiSpec.projects.preview, async ({ user, params }) => {
     const { preview } = options;
     if (!preview) throw new ClientError(404, 'preview_unavailable', 'The live preview is not set up on this service. Draw stills instead.');

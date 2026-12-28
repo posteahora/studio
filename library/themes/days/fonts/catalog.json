@@ -18,7 +18,12 @@
         900
       ],
       "note": "The headings of the look Instant photographs, by hand. Pairs with Karla. Has Russian letters.",
-      "license": "OFL-1.1"
+      "license": "OFL-1.1",
+      "label": "Handwritten",
+      "with": "Karla",
+      "variants": [
+        "prints"
+      ]
     },
     {
       "id": "karla",
@@ -42,7 +47,12 @@
         900
       ],
       "note": "The headings of the look Film strip. Pairs with JetBrains Mono.",
-      "license": "OFL-1.1"
+      "license": "OFL-1.1",
+      "label": "Friendly",
+      "with": "JetBrains Mono",
+      "variants": [
+        "film"
+      ]
     },
     {
       "id": "jetbrains-mono",
@@ -65,7 +75,12 @@
         400
       ],
       "note": "The headings of the look Sunlit wall. Pairs with Instrument Sans.",
-      "license": "OFL-1.1"
+      "license": "OFL-1.1",
+      "label": "Narrow and elegant",
+      "with": "Instrument Sans",
+      "variants": [
+        "sunlit"
+      ]
     },
     {
       "id": "instrument-serif-italic",
@@ -100,7 +115,9 @@
         900
       ],
       "note": "Tall and fine. Pairs with Jost. Has Russian letters.",
-      "license": "OFL-1.1"
+      "license": "OFL-1.1",
+      "label": "Tall and fine",
+      "with": "Jost"
     },
     {
       "id": "jost",
@@ -124,7 +141,9 @@
         900
       ],
       "note": "Round and soft, one family for everything. Has Russian letters.",
-      "license": "OFL-1.1"
+      "license": "OFL-1.1",
+      "label": "Round",
+      "with": "Comfortaa"
     }
   ]
 }

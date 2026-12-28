@@ -18,7 +18,12 @@
         900
       ],
       "note": "The headings of the look Fog, set wide apart. Pairs with EB Garamond.",
-      "license": "OFL-1.1"
+      "license": "OFL-1.1",
+      "label": "Tall and thin",
+      "with": "EB Garamond",
+      "variants": [
+        "fog"
+      ]
     },
     {
       "id": "eb-garamond",
@@ -41,7 +46,12 @@
         400
       ],
       "note": "Both the headings and the small words of the look Found footage. Has Russian letters.",
-      "license": "OFL-1.1"
+      "license": "OFL-1.1",
+      "label": "Video tape",
+      "with": "VT323",
+      "variants": [
+        "footage"
+      ]
     },
     {
       "id": "covered-by-your-grace",
@@ -52,7 +62,12 @@
         400
       ],
       "note": "The headings of the look Wall of clues, by a marker. Pairs with Courier Prime.",
-      "license": "OFL-1.1"
+      "license": "OFL-1.1",
+      "label": "Quick marker",
+      "with": "Courier Prime",
+      "variants": [
+        "clues"
+      ]
     },
     {
       "id": "courier-prime",
@@ -75,7 +90,9 @@
         900
       ],
       "note": "Narrow and firm, one family for everything. Has Russian letters.",
-      "license": "OFL-1.1"
+      "license": "OFL-1.1",
+      "label": "Narrow and firm",
+      "with": "Oswald"
     },
     {
       "id": "old-standard-tt",
@@ -86,7 +103,9 @@
         400
       ],
       "note": "An old book. Pairs with PT Serif. Has Russian letters.",
-      "license": "OFL-1.1"
+      "license": "OFL-1.1",
+      "label": "Old book",
+      "with": "PT Serif"
     },
     {
       "id": "pt-serif",
@@ -108,7 +127,9 @@
         400
       ],
       "note": "An old typewriter, one family for everything.",
-      "license": "Apache-2.0"
+      "license": "Apache-2.0",
+      "label": "Old typewriter",
+      "with": "Special Elite"
     }
   ]
 }

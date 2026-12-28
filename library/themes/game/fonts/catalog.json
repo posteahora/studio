@@ -18,7 +18,13 @@
         400
       ],
       "note": "The theme's own face for the platformer and the arcade: the classic eight-bit letter. Wide, so for short words; the theme draws the accents of its capitals itself.",
-      "license": "OFL-1.1"
+      "license": "OFL-1.1",
+      "label": "Pixel",
+      "with": "Jersey 10",
+      "variants": [
+        "platformer",
+        "arcade"
+      ]
     },
     {
       "id": "jersey-10",
@@ -29,7 +35,12 @@
         400
       ],
       "note": "The pixel face that reads best, narrow and tall: the voice of the quest look, and small words beside any other pixel face.",
-      "license": "OFL-1.1"
+      "license": "OFL-1.1",
+      "label": "Clean pixel",
+      "with": "Jersey 10",
+      "variants": [
+        "quest"
+      ]
     },
     {
       "id": "silkscreen",
@@ -40,7 +51,12 @@
         700
       ],
       "note": "Narrower and cleaner than Press Start 2P, so words can stand larger. With Jersey 10.",
-      "license": "OFL-1.1"
+      "license": "OFL-1.1",
+      "label": "Small pixel",
+      "with": "Jersey 10",
+      "variants": [
+        "platformer"
+      ]
     },
     {
       "id": "silkscreen-regular",
@@ -62,7 +78,13 @@
         400
       ],
       "note": "Scoreboards and price tags: a tiny pixel blown up to the whole screen. With Jersey 10.",
-      "license": "OFL-1.1"
+      "license": "OFL-1.1",
+      "label": "Tiny pixel",
+      "with": "Jersey 10",
+      "variants": [
+        "platformer",
+        "arcade"
+      ]
     },
     {
       "id": "handjet",
@@ -74,7 +96,13 @@
         900
       ],
       "note": "Letters made of dots, in every weight, with Cyrillic. Gadgets, news.",
-      "license": "OFL-1.1"
+      "license": "OFL-1.1",
+      "label": "Dots",
+      "with": "Handjet",
+      "variants": [
+        "quest",
+        "arcade"
+      ]
     },
     {
       "id": "jacquard-12",
@@ -85,7 +113,12 @@
         400
       ],
       "note": "Pixel blackletter: castles, quests, tales. For the quest look. A title of one to three words in small letters: whole words in capitals are hard to read. With Jersey 10.",
-      "license": "OFL-1.1"
+      "license": "OFL-1.1",
+      "label": "Old book",
+      "with": "Jersey 10",
+      "variants": [
+        "quest"
+      ]
     },
     {
       "id": "vt323",
@@ -96,7 +129,12 @@
         400
       ],
       "note": "The screen of an old computer. Code, neural networks, lessons.",
-      "license": "OFL-1.1"
+      "license": "OFL-1.1",
+      "label": "Old computer",
+      "with": "VT323",
+      "variants": [
+        "arcade"
+      ]
     },
     {
       "id": "bungee",
@@ -107,7 +145,12 @@
         400
       ],
       "note": "The sign over an arcade: loud and without pixels. With Rubik.",
-      "license": "OFL-1.1"
+      "license": "OFL-1.1",
+      "label": "Arcade sign",
+      "with": "Rubik",
+      "variants": [
+        "mobile"
+      ]
     },
     {
       "id": "russo-one",
@@ -118,7 +161,12 @@
         400
       ],
       "note": "Racing and tournaments: wide, with cut corners, with Cyrillic. With Oxanium.",
-      "license": "OFL-1.1"
+      "license": "OFL-1.1",
+      "label": "Racing",
+      "with": "Oxanium",
+      "variants": [
+        "world"
+      ]
     },
     {
       "id": "lilita-one",
@@ -129,7 +177,12 @@
         400
       ],
       "note": "The \"Play\" button of a mobile game. Family, food, apps. With Nunito.",
-      "license": "OFL-1.1"
+      "license": "OFL-1.1",
+      "label": "Play button",
+      "with": "Nunito",
+      "variants": [
+        "mobile"
+      ]
     },
     {
       "id": "titan-one",
@@ -140,7 +193,12 @@
         400
       ],
       "note": "The roundest of them. Children and sweets. With Nunito.",
-      "license": "OFL-1.1"
+      "license": "OFL-1.1",
+      "label": "Chubby",
+      "with": "Nunito",
+      "variants": [
+        "mobile"
+      ]
     },
     {
       "id": "rubik",
@@ -152,7 +210,12 @@
         900
       ],
       "note": "Rounded corners, one face for everything, with Cyrillic: the mobile look's own, headings at 900.",
-      "license": "OFL-1.1"
+      "license": "OFL-1.1",
+      "label": "Round corners",
+      "with": "Rubik",
+      "variants": [
+        "mobile"
+      ]
     },
     {
       "id": "baloo-2",
@@ -164,7 +227,12 @@
         800
       ],
       "note": "Soft and dense, with good figures. One face for everything.",
-      "license": "OFL-1.1"
+      "license": "OFL-1.1",
+      "label": "Soft",
+      "with": "Baloo 2",
+      "variants": [
+        "mobile"
+      ]
     },
     {
       "id": "saira-condensed",
@@ -175,7 +243,12 @@
         800
       ],
       "note": "Tall and narrow: the headings of the open world. Travel, property, cars. With Chakra Petch.",
-      "license": "OFL-1.1"
+      "license": "OFL-1.1",
+      "label": "Tall and narrow",
+      "with": "Chakra Petch",
+      "variants": [
+        "world"
+      ]
     },
     {
       "id": "chakra-petch",
@@ -198,7 +271,12 @@
         900
       ],
       "note": "An instrument panel, with Cyrillic: space, gadgets, sport.",
-      "license": "OFL-1.1"
+      "license": "OFL-1.1",
+      "label": "Cut corners",
+      "with": "Tektur",
+      "variants": [
+        "world"
+      ]
     },
     {
       "id": "oxanium",

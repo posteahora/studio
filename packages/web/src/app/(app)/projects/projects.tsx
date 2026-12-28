@@ -1,26 +1,31 @@
 'use client';
 
 import { ActionIcon, Button, Card, Group, SimpleGrid, Skeleton, Stack, Text, Title, Tooltip } from '@/ui';
-import { useDisclosure } from '@/ui';
 import { notifications } from '@/ui';
 import { useQuery } from '@tanstack/react-query';
 import type { ProjectSummary } from '@contentskills/api-schema';
 import Link from 'next/link';
-import { useState } from 'react';
-import { Icon } from '@/components/icons';
-import { NewVideoDialog } from '@/components/new-video';
+import { useEffect, useState } from 'react';
+import { Icon, V2Icon } from '@/components/icons';
 import { LoadError } from '@/components/query-state';
+import { SayToClaude } from '@/components/say-to-claude';
+import { StudioStopped } from '@/components/studio-stopped';
 import { Segment } from '@/components/segment';
-import { api, unwrap } from '@/lib/api';
+import { api, ApiError, unwrap } from '@/lib/api';
 import { when } from '@/lib/clock';
+import { useInClaude } from '@/lib/in-claude';
 import { finishedVideo } from '@/lib/finished-video';
+import { themesQuery } from '@/lib/queries/library';
 import { projectsQuery } from '@/lib/queries/projects';
 import { saveLink } from '@/lib/save-link';
 import { ago, videoState, type VideoState } from '@/lib/video-state';
+import { isBegun, loadDraft, type Draft } from '../new/start-plan';
 import { publishVideo } from './[name]/agent-request';
 import { useT, type Translate } from '@/lib/i18n';
 
 const TONE: Record<VideoState, string> = { working: 'run', failed: 'fail', ask: 'todo', done: 'ok', idle: 'plain' };
+/** Three styles that show at a glance how different a video can look. */
+const LOOKS = ['game', 'inked', 'signs'];
 type Filter = 'all' | 'progress' | 'final' | 'archived';
 
 /** Saves the finished file from a card: its link is made when asked for, since it works for an hour. */
@@ -95,13 +100,37 @@ function VideoCard({ project }: { project: ProjectSummary }) {
 export function Projects() {
   const t = useT();
   const projects = useQuery({ ...projectsQuery, refetchInterval: 8000 });
-  const [creating, create] = useDisclosure(false);
   const [filter, setFilter] = useState<Filter>('all');
+  const inClaude = useInClaude();
+  // A video begun in the guided start and left halfway: its recording's project is shown as "Continue", not as a video.
+  const [begun, setBegun] = useState<Draft | null>(null);
+  useEffect(() => {
+    const draft = loadDraft();
+    setBegun(draft.theme || draft.take ? draft : null);
+  }, []);
   // What is put away shows only under "Archived".
-  const live = (projects.data ?? []).filter((project) => !project.archivedAt);
+  const live = (projects.data ?? []).filter((project) => !project.archivedAt && !isBegun(project, begun));
   const archived = (projects.data ?? []).filter((project) => project.archivedAt);
+  const themes = useQuery({ ...themesQuery, enabled: projects.isSuccess && live.length + archived.length === 0 });
   const final = live.filter((project) => project.finishedAt);
   const shown = filter === 'archived' ? archived : filter === 'final' ? final : filter === 'progress' ? live.filter((project) => !project.finishedAt) : live;
+  if (inClaude && projects.isError && projects.error instanceof ApiError && projects.error.status === 0) return <StudioStopped onRetry={() => void projects.refetch()} />;
+  // Beside the chat the first video starts in the chat: the page says so and waits for it.
+  if (inClaude && projects.data?.length === 0) {
+    return (
+      <div className="cs-panel cs-panel-card">
+        <Stack gap="md" align="flex-start">
+          <Title order={1}>{t('Tell Claude what your video is about')}</Title>
+          <Text>{t('Write it in the chat, or add a clip of you talking there. Your storyboard will appear here.')}</Text>
+          <Text size="sm" c="dimmed">
+            {t('Tap one to copy it:')}
+          </Text>
+          <SayToClaude words={t('Make a video from my clip')} />
+          <SayToClaude words={t('Make a video about my bakery')} />
+        </Stack>
+      </div>
+    );
+  }
   const grid = { base: 2, sm: 3, md: 4, lg: 5, xl: 6 };
 
   return (
@@ -111,10 +140,24 @@ export function Projects() {
           <Title order={1}>{t('My videos')}</Title>
           <p>{t('Claude writes the storyboard, you approve it here.')}</p>
         </div>
-        <Button className="cs-create" leftSection={<Icon.Plus size={16} />} onClick={create.open}>
-          {t('New video')}
-        </Button>
+        {/* With no video yet the page itself is the start: one button, not two. */}
+        {live.length + archived.length > 0 && (
+          <Button component={Link} href="/new" className="cs-create" leftSection={<Icon.Plus size={16} />}>
+            {t('New video')}
+          </Button>
+        )}
       </header>
+      {begun && live.length + archived.length > 0 && (
+        <section className="cs-continue">
+          <div>
+            <h2>{t('Continue your video')}</h2>
+            <Text c="dimmed">{t('Everything you chose is saved. Go on from where you stopped.')}</Text>
+          </div>
+          <Button component={Link} href="/new" variant="default" rightSection={<V2Icon.ArrowRight size={18} />}>
+            {t('Continue')}
+          </Button>
+        </section>
+      )}
       {projects.isPending ? (
         <SimpleGrid cols={grid}>
           {Array.from({ length: 6 }, (_, index) => (
@@ -123,25 +166,33 @@ export function Projects() {
         </SimpleGrid>
       ) : projects.isError ? (
         <LoadError title={t('Could not load your videos')} error={projects.error} onRetry={() => projects.refetch()} />
-      ) : projects.data.length === 0 ? (
+      ) : live.length + archived.length === 0 ? (
         <>
           <div className="cs-empty">
             <span>
               <Icon.Videos size={26} />
             </span>
-            <h2>{t('Make your first video')}</h2>
-            <p>{t('Give it a topic. Claude writes the script and draws every shot, and nothing is made until you say it looks right.')}</p>
+            <h2>{begun ? t('Continue your video') : t('Make your first video')}</h2>
+            <p>{begun ? t('Everything you chose is saved. Go on from where you stopped.') : t('We ask a few short questions, you tap what you like.')}</p>
+            <div className="cs-empty-looks">
+              {(themes.data ?? [])
+                .filter((theme) => theme.previewUrl && LOOKS.includes(theme.slug))
+                .map((theme) => (
+                  // eslint-disable-next-line @next/next/no-img-element
+                  <img key={theme.slug} src={theme.previewUrl!} alt="" className="cs-cover" />
+                ))}
+            </div>
             <Group gap="sm" mt="md" justify="center">
-              <Button className="cs-create" leftSection={<Icon.Plus size={16} />} onClick={create.open}>
-                {t('New video')}
+              <Button component={Link} href="/new" className="cs-create" size="md" rightSection={<V2Icon.ArrowRight size={18} />}>
+                {begun ? t('Continue') : t('Start#video')}
               </Button>
             </Group>
           </div>
           <ol className="cs-flow">
             {[
-              [t('Topic'), t('You say what the video is about and how long it runs.')],
-              [t('Storyboard'), t('Claude splits it into shots. Leave a note on any of them.')],
-              [t('Video'), t('Approve it and it is made on this computer, with voice, music and sounds.')],
+              [t('Your choices'), t('You tap a style, add a clip of you talking, and pick the letters and captions.')],
+              [t('First version'), t('Claude cuts your clip and puts everything together.')],
+              [t('Your changes'), t('You go through it moment by moment and change what you like.')],
               [t('Publish'), t('Download the file or send it to your networks with PosteAhora.')],
             ].map(([name, line]) => (
               <li key={name}>
@@ -184,7 +235,6 @@ export function Projects() {
           )}
         </>
       )}
-      <NewVideoDialog opened={creating} onClose={create.close} />
     </Stack>
   );
 }

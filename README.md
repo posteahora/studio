@@ -84,7 +84,7 @@ Claude Code is ready to work from the studio, and the line that connects a chat 
 ### Work from the studio, not the chat
 
 With [Claude Code](https://claude.com/claude-code) installed and signed in once (`claude auth login` in a terminal),
-you leave notes in the studio and press **Fix with Claude Code**. The studio runs your own Claude Code on this
+you leave notes in the studio and press **Do it with Claude Code**. The studio runs your own Claude Code on this
 computer, on your own Claude plan, and shows each step on the video's page while it works. No key or token is kept in
 the studio. That run gets the studio's tools only: no shell and no files. It cannot approve, delete or post anything.
 
@@ -94,7 +94,7 @@ For ChatGPT, Codex or another agent, the same dialog has **Copy for another agen
 
 1. Ask your agent for a video: "make a 30-second video about …", or give it a clip of yourself talking.
 2. It writes a storyboard and sends you a link. Watch the live preview, leave notes on anything you want changed.
-3. Press **Send notes to Claude**, then **Fix with Claude Code**, and watch it work on the page.
+3. Press **Send notes to Claude**, then **Do it with Claude Code**, and watch it work on the page.
 4. Press **Approve and make the video**. Only you can; your agent cannot approve for you.
 5. Watch the video on the same page, leave notes, and fix them the same way: only the parts you asked about change.
 

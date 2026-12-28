@@ -7,7 +7,7 @@ import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query';
 import { useEffect, useMemo, useRef, useState } from 'react';
 import { Icon, V2Icon } from '@/components/icons';
 import { api, unwrap } from '@/lib/api';
-import { handToAgent, ideasRequest, storyboardNotesRequest } from './agent-request';
+import { handToAgent, ideasRequest } from './agent-request';
 import { noteWords, SENT_CHOICE } from './note-words';
 import { marksQuery } from './notes';
 import type { useJobs } from './use-jobs';
@@ -58,7 +58,7 @@ const NUMBERS: TextKey[] = ['No', 'One', 'Two', 'Three', 'Four', 'Five', 'Six', 
  * The ready choices of a talking-head storyboard: the ideas Claude wrote for each scene, the pictures of them drawn on
  * the user's own video, and what the user has picked. The picks are sent as one note a scene, all at once.
  */
-export function useChoices(project: Project, scenes: ChoiceScene[], jobs: ReturnType<typeof useJobs>, enabled: boolean, scenesDrawn: boolean) {
+export function useChoices(project: Project, scenes: ChoiceScene[], jobs: ReturnType<typeof useJobs>, enabled: boolean, scenesDrawn: boolean, sent: () => Promise<void>) {
   const t = useT();
   const queryClient = useQueryClient();
   const marks = useQuery(marksQuery(project.name));
@@ -173,7 +173,7 @@ export function useChoices(project: Project, scenes: ChoiceScene[], jobs: Return
         forget(scene.id);
       }
     },
-    onSuccess: () => handToAgent(storyboardNotesRequest(project.name), t('Redraw with my choices'), undefined, project.name),
+    onSuccess: sent,
     onSettled: refreshNotes,
     onError: showError,
   });
@@ -203,6 +203,7 @@ export function useChoices(project: Project, scenes: ChoiceScene[], jobs: Return
     colourOf: (sceneId: string) => drafts[sceneId]?.hex ?? (drafts[sceneId]?.pick ? undefined : sentParts(openPick(sceneId)?.note ?? '').hex),
     chosenOf,
     changed: changed.length,
+    isChange,
     send,
     keep,
     marks,
@@ -363,7 +364,8 @@ export function SceneChoices({
   );
 }
 
-function Choose({ project, scene, choices, still: now, clip, onTouch }: { project: Project; scene: ChoiceScene; choices: Choices; still: string | null; clip: string | null; onTouch: () => void }) {
+/** One scene's pictures to choose from and the user's own words. `panel`: beside the chat, without what the pictures already say. */
+export function Choose({ project, scene, choices, still: now, clip, onTouch, panel }: { project: Project; scene: ChoiceScene; choices: Choices; still: string | null; clip: string | null; onTouch: () => void; panel?: boolean }) {
   const t = useT();
   const [confirming, setConfirming] = useState<string | null>(null);
   const queryClient = useQueryClient();
@@ -424,7 +426,7 @@ function Choose({ project, scene, choices, still: now, clip, onTouch }: { projec
   const colour = choices.colourOf(scene.id) ?? colours[0]?.hex;
 
   return (
-    <div className="cs-choose-in" data-few={alone || redrawn || choices.failed || undefined}>
+    <div className="cs-choose-in" data-few={alone || redrawn || choices.failed || undefined} data-panel={panel || undefined}>
       <div className="cs-choices" role="group" aria-label={t('How this moment could look')}>
         {redrawn && before ? (
           <>
@@ -464,7 +466,7 @@ function Choose({ project, scene, choices, still: now, clip, onTouch }: { projec
               </>
             )}
           </Group>
-        ) : (
+        ) : panel ? null : (
           <div>
             <Text fw={700}>{chosen ? chosen.title : alone && !choices.none ? t('This moment works as it is') : t('As it is now')}</Text>
             <Text size="sm" c="dimmed" className="cs-pretty">
@@ -539,12 +541,12 @@ function Choose({ project, scene, choices, still: now, clip, onTouch }: { projec
         ))}
         <TextInput
           aria-label={t('Your own words about frame “{title}”', { title: scene.title ?? scene.id })}
-          placeholder={choices.failed && ideas.length > 0 ? t('Or say it in your own words') : chosen ? t('For example: smaller letters') : t('Something else? Say it here')}
+          placeholder={panel || (choices.failed && ideas.length > 0) ? t('Or say it in your own words') : chosen ? t('For example: smaller letters') : t('Something else? Say it here')}
           maxLength={1500}
           value={draft.comment ?? ''}
           onChange={(event) => choices.edit(scene.id, { comment: event.currentTarget.value })}
         />
-        {!choices.none && (
+        {!choices.none && !panel && (
           <Button
             size="compact-sm"
             variant="subtle"

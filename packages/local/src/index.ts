@@ -9,10 +9,13 @@
 //   the queue       in memory, in two lines: long jobs (making a video) one at a time, and short ones (the storyboard's
 //                   pictures) one at a time beside them, each line in a run folder of its own
 //   sign-in         none. This computer's one user is whoever opens the web app; their agent connects without a key.
+//   the addresses   one: the browser finds the pages, the API, the files and the preview at the web address
+//                   (one-address.ts), so the studio also opens inside the Claude app, beside the chat.
 // Everything listens on this computer only (127.0.0.1).
 import { makeDeps } from '@contentskills/api/deps';
 import { buildServer } from '@contentskills/api/server';
 import { agentRunRoutes, claudeStatus } from './agent-run';
+import { API_PREFIX, buildOneAddress } from './one-address';
 import { openLocalDatabase } from '@contentskills/db/local';
 import { buildMcpHttpServer } from '@contentskills/mcp-server/server';
 import { tools } from '@contentskills/mcp-server/tools';
@@ -29,6 +32,7 @@ import { spawn } from 'node:child_process';
 import { randomBytes, randomUUID } from 'node:crypto';
 import { createReadStream, createWriteStream, existsSync, lstatSync, mkdirSync, readdirSync, readFileSync, statSync, symlinkSync, writeFileSync } from 'node:fs';
 import { mkdir, rename } from 'node:fs/promises';
+import { createServer, type Server } from 'node:http';
 import { dirname, extname, join, resolve } from 'node:path';
 import { pipeline } from 'node:stream/promises';
 import { pathToFileURL } from 'node:url';
@@ -39,7 +43,7 @@ const dataDir = resolve(process.env.CONTENTSKILLS_DATA ?? join(root, '.data'));
 const pipelineDir = resolve(process.env.PIPELINE_DIR ?? join(root, '.pipeline'));
 const HOST = '127.0.0.1';
 const port = (name: string, fallback: number) => Number(process.env[name] ?? fallback);
-const PORTS = { web: port('WEB_PORT', 3000), api: port('API_PORT', 3301), mcp: port('MCP_PORT', 3302), preview: port('PREVIEW_PORT', 3303) };
+const PORTS = { web: port('WEB_PORT', 3000), api: port('API_PORT', 3301), mcp: port('MCP_PORT', 3302), pages: port('PAGES_PORT', 3303) };
 const url = (name: keyof typeof PORTS) => `http://localhost:${PORTS[name]}`;
 const log = pino({ level: process.env.LOG_LEVEL ?? 'warn', transport: { target: 'pino-pretty' } });
 const say = (text: string) => console.log(text);
@@ -103,7 +107,7 @@ say('Starting PosteAhora Studio on this computer…');
 const database = await openLocalDatabase(join(dataDir, 'db'));
 const { db } = database;
 if (database.applied.length > 0) say(`  database brought up to date (${database.applied.length} change${database.applied.length === 1 ? '' : 's'})`);
-const storage = createFileStorage({ dir: join(dataDir, 'storage'), baseUrl: `${url('api')}/local-storage`, secret: identity.storageSecret });
+const storage = createFileStorage({ dir: join(dataDir, 'storage'), baseUrl: `${url('web')}${API_PREFIX}/local-storage`, secret: identity.storageSecret });
 
 // --- The render worker: jobs run here as the queue hands them over, long ones in one line and short ones in another
 const egress = await startEgressProxy();
@@ -148,13 +152,13 @@ const api = await buildServer(
     storage,
     queue,
     // The library's preview clips and pictures come straight from the pipeline's folder, through the preview service.
-    libraryAssetsUrl: `${url('preview')}/library`,
+    libraryAssetsUrl: `${url('web')}/library`,
     allowCustomCode: true,
     // This is the user's own computer: their theme's Python runs as the open-source pipeline always ran it.
     allowThemePython: true,
     secretsKey: identity.secretsKey,
   }),
-  { webOrigins: [url('web')], logLevel: log.level, isDev: true, preview: { url: url('preview'), secret: identity.previewSecret }, trustProxy: false, localOnly: true },
+  { webOrigins: [url('web')], logLevel: log.level, isDev: true, preview: { url: url('web'), secret: identity.previewSecret }, trustProxy: false, localOnly: true },
 );
 const TYPES: Record<string, string> = {
   '.mp4': 'video/mp4', '.mov': 'video/quicktime', '.webm': 'video/webm', '.m4v': 'video/mp4', '.wav': 'audio/wav', '.mp3': 'audio/mpeg', '.m4a': 'audio/mp4',
@@ -195,7 +199,7 @@ api.post('/local/themes/:slug/export', { onRequest: api.countRequest }, async (r
   return { folder: `library/themes/${slug}`, parent: row.extends };
 });
 
-// "Fix with Claude Code" on the project page: the person's own Claude Code, run headless with the studio's tools only.
+// "Do it with Claude Code" on the project page: the person's own Claude Code, run headless with the studio's tools only.
 agentRunRoutes(api, { root, mcpUrl: `${url('mcp')}/mcp`, isUser: (token) => token === identity.userToken, log });
 
 await api.register(async (files) => {
@@ -232,6 +236,9 @@ await api.register(async (files) => {
       .header('cache-control', 'private, max-age=3600')
       .header('cross-origin-resource-policy', 'cross-origin')
       .header('access-control-allow-origin', '*')
+      // It shares the web app's address: opened on its own, a file never runs anything there, whatever is in it.
+      .header('content-security-policy', "sandbox; default-src 'none'; img-src 'self'; media-src 'self'; style-src 'unsafe-inline'")
+      .header('x-content-type-options', 'nosniff')
       .type(TYPES[extname(file).toLowerCase()] ?? 'application/octet-stream');
     // `download=<name>` on a link saves the file instead of opening it, as hosted object storage does: a page cannot
     // ask for that itself when the file is on another address.
@@ -253,7 +260,7 @@ await api.register(async (files) => {
 });
 
 // --- The preview service and the agent server
-const preview = buildPreviewServer({ db, storage, pipelineDir, secret: identity.previewSecret, webOrigins: [url('web')], localFile: (key) => storage.fileOf(key), localOnly: true, logLevel: log.level, isDev: true });
+const preview = buildPreviewServer({ db, storage, pipelineDir, secret: identity.previewSecret, webOrigins: [url('web')], oneAddress: url('web'), localFile: (key) => storage.fileOf(key), localOnly: true, logLevel: log.level, isDev: true });
 const mcp = buildMcpHttpServer({
   verifier,
   tools,
@@ -279,21 +286,31 @@ const listen = async (app: { listen(options: { port: number; host: string }): Pr
   }
 };
 await listen(api, 'api');
-await listen(preview, 'preview');
 await listen(mcp, 'mcp');
+await preview.ready();
+// New at every start: the web app's own port answers only what comes through this address.
+const frontKey = randomBytes(24).toString('hex');
+const front = buildOneAddress({ api: (request, response) => api.routing(request, response), preview: (request, response) => preview.routing(request, response), pagesPort: PORTS.pages, host: HOST, frontKey });
+const onPort = (server: Server, number: number, host: string) => new Promise<string>((ok, no) => server.once('error', no).listen(number, host, () => ok(host)));
+await listen({ listen: ({ port: number, host }) => onPort(front, number, host) }, 'web');
+// The web app itself listens behind it. Tried first: one left over from before would answer in this one's place.
+const probe = createServer();
+await listen({ listen: ({ port: number, host }) => onPort(probe, number, host) }, 'pages');
+await new Promise((done) => probe.close(done));
 
 // --- The web app, told there is nobody to sign in
-const web = spawn(process.platform === 'win32' ? 'npx.cmd' : 'npx', ['next', process.env.NODE_ENV === 'production' ? 'start' : 'dev', '--port', String(PORTS.web), '--hostname', HOST], {
+const web = spawn(process.platform === 'win32' ? 'npx.cmd' : 'npx', ['next', process.env.NODE_ENV === 'production' ? 'start' : 'dev', '--port', String(PORTS.pages), '--hostname', HOST], {
   cwd: join(root, 'packages/web'),
   stdio: ['ignore', 'pipe', 'pipe'],
   shell: process.platform === 'win32',
   env: {
     ...process.env,
-    NEXT_PUBLIC_API_URL: url('api'),
-    NEXT_PUBLIC_PREVIEW_URL: url('preview'),
+    NEXT_PUBLIC_API_URL: `${url('web')}${API_PREFIX}`,
+    NEXT_PUBLIC_PREVIEW_URL: url('web'),
     MCP_URL: url('mcp'),
     // Where a request that names another host is sent (next.config.ts): the pages are this computer's only.
     WEB_URL: url('web'),
+    STUDIO_FRONT_KEY: frontKey,
     NEXT_PUBLIC_LOCAL_TOKEN: identity.userToken,
     // Where "Open in Claude" starts a chat: this folder carries the connection (.mcp.json).
     NEXT_PUBLIC_STUDIO_DIR: root,
@@ -311,7 +328,7 @@ PosteAhora Studio is running.
   Open            ${url('web')}
   Fix in studio   ${
         status === 'ready'
-          ? 'Claude Code is signed in: notes are fixed from the page ("Fix with Claude Code").'
+          ? 'Claude Code is signed in: notes are fixed from the page ("Do it with Claude Code").'
           : status === 'signed-out'
             ? 'Claude Code is signed out. Run "claude auth login" once to fix notes from the page.'
             : 'Install Claude Code (https://claude.com/claude-code) to fix notes from the page.'
@@ -336,6 +353,8 @@ for (const signal of ['SIGINT', 'SIGTERM'] as const) {
     stopping = true;
     say('\nStopping…');
     web.kill();
+    front.close();
+    front.closeAllConnections();
     void Promise.allSettled([api.close(), preview.close(), mcp.close(), egress.close()])
       .then(() => database.close())
       .finally(() => process.exit(0));

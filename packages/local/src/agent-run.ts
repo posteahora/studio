@@ -1,4 +1,4 @@
-// "Fix with Claude Code": on the user's own computer the studio can hand a request to the Claude Code they have
+// "Do it with Claude Code": on the user's own computer the studio can hand a request to the Claude Code they have
 // installed, run it headless (`claude -p`) and show what it does on the page. No key or token lives in the studio:
 // Claude Code signs in with the user's own Claude plan, as it does in their terminal.
 //

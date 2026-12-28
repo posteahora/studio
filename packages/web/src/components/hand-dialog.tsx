@@ -6,6 +6,7 @@ import { useEffect, useState } from 'react';
 import { agentAvailableQuery, agentKeys, startAgentRun } from '@/lib/agent-run';
 import { claudeAppLink, claudeCliLink, inLanguage, onHandover, type Handover } from '@/lib/hand-to-agent';
 import { Icon } from './icons';
+import { useInClaude } from '@/lib/in-claude';
 import { Rich, useT } from '@/lib/i18n';
 
 /**
@@ -20,6 +21,7 @@ export function HandDialog() {
   const [opened, setOpened] = useState(false);
   const [text, setText] = useState('');
   const project = handover?.project;
+  const inClaude = useInClaude();
   const run = useMutation({
     mutationFn: () => startAgentRun(project ?? '', text),
     onSuccess: (started) => {
@@ -46,6 +48,23 @@ export function HandDialog() {
   const close = () => {
     if (!run.isPending) setOpened(false);
   };
+  // Beside the chat the request goes into that chat, and its words are for Claude: the user only carries it over.
+  if (inClaude) {
+    return (
+      <Modal opened={opened} onClose={close} title={handover?.what ?? ''} size={420}>
+        <Stack gap="md" align="flex-start">
+          <Text>{t('Copy the request, then paste it into the chat with Claude and send it.')}</Text>
+          <CopyButton value={text} timeout={8000}>
+            {({ copied, copy }) => (
+              <Button size="md" leftSection={copied ? <Icon.Tick size={17} /> : <Icon.Copy size={17} />} onClick={copy}>
+                {copied ? t('Copied. Now paste it into the chat') : t('Copy for Claude')}
+              </Button>
+            )}
+          </CopyButton>
+        </Stack>
+      </Modal>
+    );
+  }
   return (
     <Modal opened={opened} onClose={close} title={handover?.what ?? ''} size={500}>
       <Stack gap="md">
@@ -83,7 +102,7 @@ export function HandDialog() {
             </CopyButton>
             {runHere ? (
               <Button leftSection={<Icon.Sparkles size={16} />} loading={run.isPending} disabled={!text.trim()} onClick={() => (signedOut ? void available.refetch().then((next) => next.data?.signedIn && run.mutate()) : run.mutate())}>
-                {t('Fix with Claude Code')}
+                {t('Do it with Claude Code')}
               </Button>
             ) : (
               app && (

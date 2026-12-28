@@ -48,6 +48,10 @@ export interface ProjectsTable {
   made_at: ColumnType<Date | null, Date | string | null | undefined, Date | string | null>;
   finished_at: ColumnType<Date | null, Date | string | null | undefined, Date | string | null>;
   archived_at: ColumnType<Date | null, Date | string | null | undefined, Date | string | null>;
+  /** An agent is waiting for the user to press something on the project page, until then; and what they pressed, until it is told. */
+  agent_waiting_until: ColumnType<Date | null, Date | string | null | undefined, Date | string | null>;
+  pressed: 'changes' | 'video' | null;
+  pressed_at: ColumnType<Date | null, Date | string | null | undefined, Date | string | null>;
   created_at: Timestamp;
   updated_at: Timestamp;
 }

@@ -53,6 +53,25 @@ describe('built-in catalog', () => {
     }
   });
 
+  it('gives every look letters to choose from, each with its partner, and a piece to show them on', () => {
+    for (const collection of catalog.all().filter((entry) => entry.kind === 'theme' && entry.manifest.starter !== true)) {
+      const everywhere = [...collection.categories, ...catalog.get('shared')!.categories].flatMap((category) => category.items.map((item) => item.ref));
+      const looks = (collection.manifest.variants ?? []) as { id: string; specimen?: string }[];
+      const fonts = collection.categories.find((category) => category.id === 'fonts')?.items ?? [];
+      const letters = fonts.filter((item) => item.extra?.with);
+      for (const item of letters) {
+        expect(fonts.some((font) => font.name === item.extra!.with), `${collection.slug}: ${item.name} goes with ${String(item.extra!.with)}`).toBe(true);
+        for (const look of (item.extra!.variants ?? []) as string[]) expect(looks.some(({ id }) => id === look), `${collection.slug}: the look ${look} of ${item.name}`).toBe(true);
+      }
+      for (const { id, specimen } of looks.length ? looks : [{ id: 'its only look', specimen: undefined }]) {
+        const offered = letters.filter((item) => !item.extra!.variants || (item.extra!.variants as string[]).includes(id)).map((item) => item.extra!.label);
+        expect(offered.length, `${collection.slug}, ${id}`).toBeGreaterThan(1);
+        expect(new Set(offered).size, `${collection.slug}, ${id}: two letters with one label`).toBe(offered.length);
+        expect(everywhere, `${collection.slug}, ${id}: "specimen"`).toContain(specimen ?? collection.manifest.specimen);
+      }
+    }
+  });
+
   it('gives every card that draws itself a small still, and keeps none for a card that is gone (npm run theme:covers)', () => {
     const wanted = new Map<string, string[]>(builtinCatalog.collections.map(({ slug }) => [slug, []]));
     for (const { slug, id } of coverItems(builtinCatalog)) wanted.get(slug)!.push(id);

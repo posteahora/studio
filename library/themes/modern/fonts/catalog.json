@@ -22,7 +22,9 @@
         900
       ],
       "note": "The main heading face of the theme, at 900. Narrow, so long words stay large. Small text: Sofia Sans. Has Cyrillic.",
-      "license": "OFL-1.1"
+      "license": "OFL-1.1",
+      "label": "Narrow and strong",
+      "with": "Sofia Sans"
     },
     {
       "id": "big-shoulders-display",
@@ -34,7 +36,9 @@
         900
       ],
       "note": "Tall with straight sides, like a shop sign, at 900. Small text: Instrument Sans.",
-      "license": "OFL-1.1"
+      "license": "OFL-1.1",
+      "label": "Tall and square",
+      "with": "Instrument Sans"
     },
     {
       "id": "saira-extra-condensed",
@@ -45,7 +49,9 @@
         900
       ],
       "note": "Narrow, square and technical. Small text: Saira.",
-      "license": "OFL-1.1"
+      "license": "OFL-1.1",
+      "label": "Workshop",
+      "with": "Saira"
     },
     {
       "id": "barlow-condensed-italic",
@@ -56,7 +62,9 @@
         800
       ],
       "note": "Sporty: the letters lean the way the plates are cut. Small text: Barlow.",
-      "license": "OFL-1.1"
+      "license": "OFL-1.1",
+      "label": "Sporty",
+      "with": "Barlow"
     },
     {
       "id": "kanit-italic",
@@ -67,7 +75,9 @@
         800
       ],
       "note": "Dense and bold, with slanted stroke ends. Small text: Kanit.",
-      "license": "OFL-1.1"
+      "license": "OFL-1.1",
+      "label": "Bold slant",
+      "with": "Kanit"
     },
     {
       "id": "exo-2-italic",
@@ -79,7 +89,9 @@
         900
       ],
       "note": "Fast, softer than the other slanted faces, at 900. Small text: Exo 2. Has Cyrillic.",
-      "license": "OFL-1.1"
+      "license": "OFL-1.1",
+      "label": "Fast",
+      "with": "Exo 2"
     },
     {
       "id": "archivo-expanded",
@@ -91,7 +103,9 @@
         900
       ],
       "note": "Heavy and sure of itself, for short words, at 900. Archivo fixed at its widest setting. Small text: Instrument Sans.",
-      "license": "OFL-1.1"
+      "license": "OFL-1.1",
+      "label": "Wide and heavy",
+      "with": "Instrument Sans"
     },
     {
       "id": "unbounded",
@@ -103,7 +117,9 @@
         900
       ],
       "note": "Round and modern, the widest face here, for one short word at 800. Small text: Onest. Has Cyrillic.",
-      "license": "OFL-1.1"
+      "license": "OFL-1.1",
+      "label": "Round and wide",
+      "with": "Onest"
     },
     {
       "id": "dela-gothic-one",
@@ -114,7 +130,9 @@
         400
       ],
       "note": "A poster face with unusual strokes. Small text: Golos Text. Latin and Cyrillic only: the Japanese letters were removed to keep the file small.",
-      "license": "OFL-1.1"
+      "license": "OFL-1.1",
+      "label": "Brush poster",
+      "with": "Golos Text"
     },
     {
       "id": "tektur",
@@ -126,7 +144,9 @@
         900
       ],
       "note": "The corners of its letters are already cut, at 900. Small text: Golos Text. Has Cyrillic.",
-      "license": "OFL-1.1"
+      "license": "OFL-1.1",
+      "label": "Cut corners",
+      "with": "Golos Text"
     },
     {
       "id": "chakra-petch",
@@ -137,7 +157,9 @@
         700
       ],
       "note": "Thinner and stricter, for technology. It also sets the small text of its pair.",
-      "license": "OFL-1.1"
+      "license": "OFL-1.1",
+      "label": "Technical",
+      "with": "Chakra Petch"
     },
     {
       "id": "russo-one",
@@ -148,7 +170,9 @@
         400
       ],
       "note": "Sturdy and square, close to games. Small text: Golos Text. Has Cyrillic.",
-      "license": "OFL-1.1"
+      "license": "OFL-1.1",
+      "label": "Racing",
+      "with": "Golos Text"
     },
     {
       "id": "sofia-sans",
