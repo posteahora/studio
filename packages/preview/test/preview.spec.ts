@@ -143,14 +143,14 @@ describe('the preview on the web app’s own address', () => {
 
   it('names the person’s own theme by a pass wherever a storyboard or a piece names it', async () => {
     const before = await db.selectFrom('projects').select('storyboard').where('id', '=', projectId).executeTakeFirstOrThrow();
-    const shot = { id: 'one', title: 'my-brand', candidates: [{ visual: { piece: 'text/mine', theme: 'my-brand', props: { src: '/projects/video/assets/a.jpg', art: '/library/themes/my-brand/art/b.svg' } } }] };
+    const shot = { id: 'one', title: 'my-brand', candidates: [{ visual: { piece: 'text/mine', theme: 'my-brand', props: { src: '/projects/video/assets/a.jpg', logo: 'projects/video/assets/logo.png', html: '<img src="projects/video/assets/logo.png">', others: 'my-projects/video/a.png projects/video-2/a.png', art: '/library/themes/my-brand/art/b.svg', mark: 'library/themes/my-brand/art/b.svg' } } }] };
     await db.updateTable('projects').set({ storyboard: JSON.stringify({ title: 'Hi', theme: 'my-brand', shots: [shot] }) }).where('id', '=', projectId).execute();
     try {
       const pass = new URL(String((await start(mine())).headers.location), ADDRESS).searchParams.get('project')!;
       const told = (await ask(`/projects/${pass}/storyboard.json`)).json();
       expect(told.theme).toMatch(/^own-[a-z2-7]{32}$/);
       expect(told.shots[0].title).toBe('my-brand');
-      expect(told.shots[0].candidates[0].visual).toEqual({ piece: 'text/mine', theme: told.theme, props: { src: `/projects/${pass}/assets/a.jpg`, art: `/library/themes/${told.theme}/art/b.svg` } });
+      expect(told.shots[0].candidates[0].visual).toEqual({ piece: 'text/mine', theme: told.theme, props: { src: `/projects/${pass}/assets/a.jpg`, logo: `projects/${pass}/assets/logo.png`, html: `<img src="projects/${pass}/assets/logo.png">`, others: 'my-projects/video/a.png projects/video-2/a.png', art: `/library/themes/${told.theme}/art/b.svg`, mark: `library/themes/${told.theme}/art/b.svg` } });
       expect((await ask(`/library/themes/${told.theme}/theme.json`)).json()).toMatchObject({ title: 'Mine', colors: { ink: '#00ff00' } });
       expect((await ask('/library/themes/my-brand/theme.json')).statusCode).toBe(404);
     } finally {

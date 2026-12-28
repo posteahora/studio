@@ -9,7 +9,7 @@ export const pt: Record<keyof typeof es, string> = {
   Opening: 'Abrindo',
   'Tap a style to see it on your video': 'Toque em um estilo para ver no seu vídeo',
   Captions: 'Legendas',
-  'Not chosen yet': 'Não escolhidas',
+  'Not chosen': 'Não escolhidas',
   'Captions, the whole video': 'Legendas, o vídeo todo',
   'How should your words look?': 'Como você quer ver suas palavras?',
   'All {n}': 'Ver os {n}',
