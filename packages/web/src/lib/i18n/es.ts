@@ -7,7 +7,7 @@ export const es = {
   Opening: 'Abriendo',
   'Tap a style to see it on your video': 'Toca un estilo para verlo en tu video',
   Captions: 'Subtítulos',
-  'Not chosen yet': 'Sin elegir',
+  'Not chosen': 'Sin elegir',
   'Captions, the whole video': 'Subtítulos, todo el video',
   'How should your words look?': '¿Cómo quieres que se vean tus palabras?',
   'All {n}': 'Ver los {n}',
