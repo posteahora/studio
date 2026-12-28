@@ -18,7 +18,12 @@
         900
       ],
       "note": "The face of the look Panel, for everything.",
-      "license": "OFL-1.1"
+      "license": "OFL-1.1",
+      "label": "App",
+      "with": "Geist",
+      "variants": [
+        "panel"
+      ]
     },
     {
       "id": "urbanist",
@@ -30,7 +35,12 @@
         900
       ],
       "note": "The face of the look Night light, for everything.",
-      "license": "OFL-1.1"
+      "license": "OFL-1.1",
+      "label": "Thin and modern",
+      "with": "Urbanist",
+      "variants": [
+        "nightlight"
+      ]
     },
     {
       "id": "albert-sans",
@@ -42,7 +52,12 @@
         900
       ],
       "note": "The face of the look Showroom, for everything.",
-      "license": "OFL-1.1"
+      "license": "OFL-1.1",
+      "label": "Calm",
+      "with": "Albert Sans",
+      "variants": [
+        "showroom"
+      ]
     },
     {
       "id": "outfit",
@@ -54,7 +69,9 @@
         900
       ],
       "note": "Round and thin. Pairs with Figtree.",
-      "license": "OFL-1.1"
+      "license": "OFL-1.1",
+      "label": "Round and clean",
+      "with": "Figtree"
     },
     {
       "id": "figtree",
@@ -78,7 +95,9 @@
         900
       ],
       "note": "Thin and geometric. Pairs with Work Sans. Has Russian letters.",
-      "license": "OFL-1.1"
+      "license": "OFL-1.1",
+      "label": "Geometric",
+      "with": "Work Sans"
     },
     {
       "id": "work-sans",
@@ -102,7 +121,9 @@
         900
       ],
       "note": "Plain and open, one family for everything. Has Russian letters.",
-      "license": "OFL-1.1"
+      "license": "OFL-1.1",
+      "label": "Open",
+      "with": "Onest"
     },
     {
       "id": "red-hat-display",
@@ -114,7 +135,9 @@
         900
       ],
       "note": "Wide and clear. Pairs with DM Sans.",
-      "license": "OFL-1.1"
+      "license": "OFL-1.1",
+      "label": "Wide and clear",
+      "with": "DM Sans"
     },
     {
       "id": "dm-sans",

@@ -19,7 +19,9 @@
         900
       ],
       "note": "The main face of the theme: headings at 300, giant figures at 200, small words at 400. Even and calm, fits every topic.",
-      "license": "OFL-1.1"
+      "license": "OFL-1.1",
+      "label": "Calm",
+      "with": "Albert Sans"
     },
     {
       "id": "hanken-grotesk",
@@ -31,7 +33,9 @@
         900
       ],
       "note": "A little softer and warmer: home, family, care. Small text: Hanken Grotesk.",
-      "license": "OFL-1.1"
+      "license": "OFL-1.1",
+      "label": "Warm",
+      "with": "Hanken Grotesk"
     },
     {
       "id": "jost",
@@ -43,7 +47,9 @@
         900
       ],
       "note": "Pure geometry with a round o: architecture, interiors. Small text: Jost.",
-      "license": "OFL-1.1"
+      "license": "OFL-1.1",
+      "label": "Geometric",
+      "with": "Jost"
     },
     {
       "id": "quicksand",
@@ -55,7 +61,9 @@
         700
       ],
       "note": "Rounded ends, the softest one: children, sweets, pets. Small text: Quicksand at 500.",
-      "license": "OFL-1.1"
+      "license": "OFL-1.1",
+      "label": "Very round",
+      "with": "Quicksand"
     },
     {
       "id": "work-sans",
@@ -67,7 +75,9 @@
         900
       ],
       "note": "Wide, with air inside the letters: galleries, photography, travel. Small text: Work Sans.",
-      "license": "OFL-1.1"
+      "license": "OFL-1.1",
+      "label": "Airy",
+      "with": "Work Sans"
     },
     {
       "id": "josefin-sans",
@@ -79,7 +89,9 @@
         700
       ],
       "note": "The nineteen-twenties, with low small letters: a boutique, a café, a hotel. Small text: Josefin Sans.",
-      "license": "OFL-1.1"
+      "license": "OFL-1.1",
+      "label": "Twenties",
+      "with": "Josefin Sans"
     },
     {
       "id": "barlow-semi-condensed",
@@ -90,7 +102,9 @@
         300
       ],
       "note": "Narrow, so a row holds more words: news, advice, money. Small text: Barlow Semi Condensed.",
-      "license": "OFL-1.1"
+      "license": "OFL-1.1",
+      "label": "Narrow",
+      "with": "Barlow Semi Condensed"
     },
     {
       "id": "geist",
@@ -102,7 +116,9 @@
         900
       ],
       "note": "Exact and technical, at 200: code, gadgets, AI tools. Small text: Geist Mono.",
-      "license": "OFL-1.1"
+      "license": "OFL-1.1",
+      "label": "App",
+      "with": "Geist Mono"
     },
     {
       "id": "newsreader",
@@ -114,7 +130,9 @@
         800
       ],
       "note": "A light newspaper serif: books, stories, psychology. Small text: Albert Sans.",
-      "license": "OFL-1.1"
+      "license": "OFL-1.1",
+      "label": "Newspaper",
+      "with": "Albert Sans"
     },
     {
       "id": "cormorant",
@@ -126,7 +144,9 @@
         700
       ],
       "note": "Thin and sharp: beauty, jewellery, weddings. Small text: Hanken Grotesk.",
-      "license": "OFL-1.1"
+      "license": "OFL-1.1",
+      "label": "Thin and sharp",
+      "with": "Hanken Grotesk"
     },
     {
       "id": "italiana",
@@ -137,7 +157,9 @@
         400
       ],
       "note": "The sign over a tailor's: hairlines and wide capitals. Fashion, perfume; a few large words only. Small text: Jost.",
-      "license": "OFL-1.1"
+      "license": "OFL-1.1",
+      "label": "Tailor's sign",
+      "with": "Jost"
     },
     {
       "id": "geist-mono",

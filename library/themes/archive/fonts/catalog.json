@@ -18,7 +18,12 @@
         900
       ],
       "note": "The headings of the look Documentary. Pairs with Source Serif 4. Has Russian letters.",
-      "license": "OFL-1.1"
+      "license": "OFL-1.1",
+      "label": "Narrow and firm",
+      "with": "Source Serif 4",
+      "variants": [
+        "chapter"
+      ]
     },
     {
       "id": "source-serif-4",
@@ -41,7 +46,12 @@
         400
       ],
       "note": "The headings of the look The file, from an old typewriter. Pairs with Courier Prime.",
-      "license": "Apache-2.0"
+      "license": "Apache-2.0",
+      "label": "Old typewriter",
+      "with": "Courier Prime",
+      "variants": [
+        "file"
+      ]
     },
     {
       "id": "courier-prime",
@@ -64,7 +74,12 @@
         900
       ],
       "note": "The headings of the look Old map. Pairs with Alegreya.",
-      "license": "OFL-1.1"
+      "license": "OFL-1.1",
+      "label": "Carved in stone",
+      "with": "Alegreya",
+      "variants": [
+        "map"
+      ]
     },
     {
       "id": "alegreya",
@@ -87,7 +102,9 @@
         400
       ],
       "note": "A plain typewriter. Pairs with PT Serif. Has Russian letters.",
-      "license": "OFL-1.1"
+      "license": "OFL-1.1",
+      "label": "Typewriter",
+      "with": "PT Serif"
     },
     {
       "id": "pt-serif",
@@ -110,7 +127,9 @@
         900
       ],
       "note": "Bold and thin strokes, one family for everything. Has Russian letters.",
-      "license": "OFL-1.1"
+      "license": "OFL-1.1",
+      "label": "Bold and thin",
+      "with": "Playfair Display"
     }
   ]
 }

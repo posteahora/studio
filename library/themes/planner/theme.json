@@ -1,6 +1,7 @@
 {
   "id": "planner",
   "title": "Planner",
+  "specimen": "moments/cover-page",
   "summary": "Index cards with tabs in soft colours, boxes to tick. Twelve colour sets. For productivity, habits, planning, family, study, small teams.",
   "preview": [
     "moments/cover-page@1.7",

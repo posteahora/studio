@@ -18,7 +18,7 @@ const TONE: Record<AgentRun['status'], string> = { running: 'run', done: 'ok', f
 const PILL: Record<AgentRun['status'], TextKey> = { running: 'Working#now', done: 'Done', failed: 'Failed', stopped: 'Stopped' };
 
 /**
- * What the user's own Claude Code is doing on this video ("Fix with Claude Code" in the request dialog): each step as
+ * What the user's own Claude Code is doing on this video ("Do it with Claude Code" in the request dialog): each step as
  * it happens, a Stop button, and Claude's answer when it is done. The storyboard and the notes on the page follow along.
  */
 export function AgentRunPanel({ name }: { name: string }) {

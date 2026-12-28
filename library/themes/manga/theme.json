@@ -1,6 +1,7 @@
 {
   "id": "manga",
   "title": "Manga",
+  "specimen": "moments/cover-page",
   "summary": "A black and white page with one colour: ink, screens of dots, slanted panels, lines of speed. The world goes black and white, the person stays in colour. Twelve colour sets, black with pink first. For lessons, sport, advice, mistakes explained, opinions.",
   "preview": [
     "effects/world_to_page + overlays/sound-word",
