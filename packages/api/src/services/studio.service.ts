@@ -175,7 +175,7 @@ export function makeStudioService(deps: { db: Db; storage: ObjectStorage; catalo
 
     // --- Video styles: the library's themes, each with the brand's own adjustments (style/videos/<theme>/), and
     // styles of the brand's own (style/videos/<anything else>/), such as one cloned from a reference reel.
-    const builtin = catalog.all().filter((collection) => collection.kind === 'theme');
+    const builtin = catalog.all().filter((collection) => collection.kind === 'theme' && collection.manifest.starter !== true);
     const themeIds = new Set(builtin.map((theme) => theme.slug));
     const overrides = new Map<string, VideoStyle>();
     const customVideos: VideoStyle[] = [];

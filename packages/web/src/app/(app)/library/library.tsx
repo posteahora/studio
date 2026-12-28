@@ -97,7 +97,9 @@ export function Library() {
 
   const of = (filter: (theme: ThemeSummary) => boolean) => themes.data.filter(filter);
   const own = of((theme) => theme.source === 'custom');
-  const builtin = of((theme) => theme.source === 'builtin' && theme.kind === 'theme');
+  const bases = of((theme) => theme.source === 'builtin' && theme.kind === 'theme');
+  // The empty theme is only a place to start your own from: it has nothing to show and nothing to make a video with.
+  const builtin = bases.filter((theme) => theme.slug !== 'blank');
 
   return (
     <Stack gap="xl">
@@ -117,7 +119,7 @@ export function Library() {
       <Section title={t('App screens')} hint={t('Interfaces to show in a video, in any style.')} themes={of((theme) => theme.kind === 'kit')} />
       <Section title={t('For every style')} hint={t('Effects, transitions, sounds and voices that work everywhere.')} themes={of((theme) => theme.kind === 'shared')} />
 
-      <ThemeFormModal opened={creating} onClose={close} bases={builtin} />
+      <ThemeFormModal opened={creating} onClose={close} bases={bases} />
     </Stack>
   );
 }

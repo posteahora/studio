@@ -772,8 +772,6 @@ names its theme (`"theme": "neon-coast"`).
 | `historical` | Documentary: navy field, torn paper, crimson bars, condensed white capitals, maps and timelines, old-film wear. |
 | `grunge` | Soot black with worn white type, orange and lime accents, torn paper, tape, stamps, marker scribbles, stop-motion boil. |
 | `horror` | Near-black slate, bone-white condensed capitals with one rose-red letter, grain, flicker, camcorder and case-file graphics. Mood only. |
-| `lines-of-light` | Thin lines of light on near-black and deep teal haze: every line has a white core with a red and a blue echo; timelines, waveforms and wireframes drawn in light. |
-| `psychedelic` | UV blacklight poster art: AI-painted grounds (space sky with a ringed planet, moonlit mushroom forest, jellyfish, sparkles) animated by code; Poppins Bold lettering with a dark navy body, thin cyan rim and magenta glow; highlighter yellow on the one emphasised word. Extends `fashion`; also ships Borumi compositions. |
 | `chalkboard` | A maths classroom blackboard: deep green slate with eraser smudges and chalk dust; fat chalk-marker capitals and Caveat handwriting in white chalk, yellow for emphasis, sky and pink for a second and third thing; printouts taped to the board and marked up in chalk; equations and graphs that draw themselves. Extends `fashion`. |
 
 What each theme contains (overlays live in `panels/` in neon-coast, `hud/` in futuristic, `overlays/` elsewhere; the Library page calls them all Overlays). The 11 Effects (set pieces) are shared by every theme and not counted here. `contentskills_list_themes` gives the live counts per category:
@@ -791,8 +789,6 @@ What each theme contains (overlays live in `panels/` in neon-coast, `hud/` in fu
 | `historical` | 15 | 19 | 31 | 13 | 17 | 12 | 7 | 12 | 126 |
 | `grunge` | 14 | 19 | 30 | 14 | 16 | 12 | 7 | 16 | 128 |
 | `horror` | 16 | 19 | 27 | 15 | 16 | 12 | 7 | 15 | 127 |
-| `lines-of-light` | 14 | 19 | 27 | 12 | 15 | 12 | 7 | 12 | 118 |
-| `psychedelic` | 33 | 19 | 34 | 18 | 14 | 16 | 7 | 12 | 153 |
 | `chalkboard` | 35 | 19 | 37 | 20 | 11 | 16 | 7 | 12 | 157 |
 
 - **Text animations** (category `text`) are the same 19 pieces in every theme that has them (11 full-frame title cards, 8

@@ -24,11 +24,9 @@ A video is a **project** (`contentskills_create_project`), separate from the bra
 | `neon-coast` | Neon coast at dusk: tilted panels with cut corners, layered sunset lettering, neon | `bold-creator` |
 | `fashion` | Footage carries everything, one short crisp white word at a time | `editorial-paper` |
 | `lifestyle` | Warm natural tones, relaxed creator storytelling | `editorial-paper` |
-| `lines-of-light` | Dark cinematic glow streaks and light leaks | `dark-neon` |
 | `historical` | Documentary storytelling with warm vintage texture | `editorial-paper` |
 | `horror` | High-tension dark thriller cuts and dramatic grade | `dark-neon` |
 | `grunge` | Raw textured paper grain, torn-edge accents, contrarian hot takes | `bold-creator` |
-| `psychedelic` | UV blacklight poster look, neon cyan rimmed type, magenta glow | `dark-neon` / `bold-creator` |
 
 The themes the service really has are those `contentskills_list_themes` returns; the Video styles tab lists exactly those, each with a **See it in the library** link to its page (`/library/<theme>`).
 
