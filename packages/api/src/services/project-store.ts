@@ -15,6 +15,7 @@ export interface ProjectRecord {
   madeAt: string | null;
   finishedAt: string | null;
   archivedAt: string | null;
+  postText: string | null;
   createdAt: string;
   updatedAt: string;
 }
@@ -57,8 +58,8 @@ export interface ProjectStore {
   listRevisions(projectId: string): Promise<Omit<RevisionRecord, 'storyboard' | 'plan'>[]>;
   getRevision(projectId: string, revision: number): Promise<RevisionRecord | null>;
   delete(ownerId: string, name: string): Promise<boolean>;
-  /** Renames and/or archives a project. Null when it does not exist; 'name_taken' when the new name is in use. */
-  update(ownerId: string, name: string, change: { name?: string; archived?: boolean }): Promise<ProjectRecord | null | 'name_taken'>;
+  /** Renames and/or archives a project, or writes the text under its video. Null when it does not exist; 'name_taken' when the new name is in use. */
+  update(ownerId: string, name: string, change: { name?: string; archived?: boolean; postText?: string | null }): Promise<ProjectRecord | null | 'name_taken'>;
 }
 
 /** How long an agent counts as waiting after it last asked. It asks every two seconds (mcp-server/src/tools/project.tools.ts). */
@@ -75,6 +76,7 @@ const toRecord = (row: Selectable<ProjectsTable>): ProjectRecord => ({
   madeAt: row.made_at ? iso(row.made_at) : null,
   finishedAt: row.finished_at ? iso(row.finished_at) : null,
   archivedAt: row.archived_at ? iso(row.archived_at) : null,
+  postText: row.post_text,
   createdAt: iso(row.created_at),
   updatedAt: iso(row.updated_at),
 });
@@ -244,7 +246,7 @@ export function makeProjectStore(db: Db): ProjectStore {
       try {
         const row = await db
           .updateTable('projects')
-          .set({ ...(change.name === undefined ? {} : { name: change.name }), ...(change.archived === undefined ? {} : { archived_at: change.archived ? new Date() : null }) })
+          .set({ ...(change.name === undefined ? {} : { name: change.name }), ...(change.archived === undefined ? {} : { archived_at: change.archived ? new Date() : null }), ...(change.postText === undefined ? {} : { post_text: change.postText?.trim() ? change.postText : null }) })
           .where('owner_id', '=', ownerId)
           .where('name', '=', name)
           .returningAll()

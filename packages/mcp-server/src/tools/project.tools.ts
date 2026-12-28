@@ -82,7 +82,7 @@ const getProject = defineTool({
   readOnly: true,
   run: async (input, context) => {
     const project = unwrap(await context.api.projects.get({ params: { name: input.name } }));
-    return { ...report(project, context), storyboard: project.storyboard, plan: project.plan };
+    return { ...report(project, context), storyboard: project.storyboard, plan: project.plan, postText: project.postText };
   },
 });
 
@@ -118,13 +118,14 @@ const deleteProject = defineTool({
 
 const updateProject = defineTool({
   name: 'contentskills_update_project',
-  title: 'Rename or archive a project',
-  description: 'Renames a project, or puts it away (archived: true) so it leaves the user’s list of videos without being deleted, or brings it back (archived: false). Only when the user asked.',
-  input: Type.Object({ name, newName: Type.Optional(Type.String({ description: 'The new name: lowercase letters, digits and hyphens.' })), archived: Type.Optional(Type.Boolean()) }, { additionalProperties: false }),
+  title: 'Rename or archive a project, or write its post text',
+  description: 'Renames a project, or puts it away (archived: true) so it leaves the user’s list of videos without being deleted, or brings it back (archived: false). Only when the user asked. ' +
+    '"postText" is what people read under the video when it is published. Write one from the user’s own words once their video is made, in the language they speak in it: the user reads it, changes it and publishes it themselves on the project page. Send null to clear it.',
+  input: Type.Object({ name, newName: Type.Optional(Type.String({ description: 'The new name: lowercase letters, digits and hyphens.' })), archived: Type.Optional(Type.Boolean()), postText: Type.Optional(Type.Union([Type.String({ maxLength: 5000 }), Type.Null()])) }, { additionalProperties: false }),
   readOnly: false,
   run: async (input, { api }) => {
-    const project = unwrap(await api.projects.update({ params: { name: input.name }, body: { ...(input.newName ? { name: input.newName } : {}), ...(input.archived === undefined ? {} : { archived: input.archived }) } }));
-    return { name: project.name, archived: Boolean(project.archivedAt) };
+    const project = unwrap(await api.projects.update({ params: { name: input.name }, body: { ...(input.newName ? { name: input.newName } : {}), ...(input.archived === undefined ? {} : { archived: input.archived }), ...(input.postText === undefined ? {} : { postText: input.postText }) } }));
+    return { name: project.name, archived: Boolean(project.archivedAt), postText: project.postText };
   },
 });
 

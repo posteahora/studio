@@ -10,3 +10,4 @@ import { whoami } from './whoami.tool';
 
 /** Every tool the server offers. Add new tools here. */
 export const tools = [whoami, ...libraryTools, ...brandTools, ...projectTools, ...renderTools, ...mediaTools, ...reviewTools, ...skillTools] as Tool[];
+export { isPosteAhoraUpload } from './media.tools';

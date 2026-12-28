@@ -72,6 +72,8 @@ export const Project = Type.Object({
   ...ProjectSummary.properties,
   storyboard: Storyboard,
   plan: Nullable(Plan),
+  /** What people read under the video when it is published; null until somebody writes it. */
+  postText: Nullable(Type.String()),
   check: CheckResult,
   /** The video's length in seconds, when the storyboard is valid. */
   duration: Nullable(Type.Number()),
@@ -251,10 +253,10 @@ export const projects = {
     method: 'PATCH',
     path: '/v1/projects/:name',
     auth: 'user',
-    summary: 'Rename a project, or put it away (archive) or bring it back',
+    summary: 'Rename a project, put it away (archive) or bring it back, or write the text that goes under its video',
     tags: ['projects'],
     params: Params,
-    body: Type.Object({ name: Type.Optional(ProjectName), archived: Type.Optional(Type.Boolean()) }, { additionalProperties: false, minProperties: 1 }),
+    body: Type.Object({ name: Type.Optional(ProjectName), archived: Type.Optional(Type.Boolean()), postText: Type.Optional(Nullable(Type.String({ maxLength: 5000 }))) }, { additionalProperties: false, minProperties: 1 }),
     response: Project,
   }),
   duplicate: defineRoute({
