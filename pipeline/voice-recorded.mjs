@@ -16,7 +16,7 @@ import {createHash} from 'node:crypto';
 import {closeSync, existsSync, mkdirSync, openSync, readFileSync, readSync, rmSync, statSync, writeFileSync} from 'node:fs';
 import {basename, extname, join, relative, resolve, sep} from 'node:path';
 import {root, checkVoiceFiles, readStoryboard} from './check.mjs';
-import {levelVoice, measureLoudness, transcribe} from './cut.mjs';
+import {inLanguage, levelVoice, measureLoudness, transcribe} from './cut.mjs';
 import {houseLufs} from './settings.mjs';
 import {checkMedia} from './inputs.mjs';
 
@@ -412,7 +412,7 @@ function hearAgain(reading, heard, seconds, sound, wordsFile, dir, flags) {
     if (!again.has(stretch)) {
       again.set(stretch, null);
       if (spawnSync('ffmpeg', ['-v', 'error', '-y', '-ss', String(from), '-to', String(to), '-i', sound, '-ac', '1', '-ar', '16000', span]).status === 0) try {
-        transcribe(span, out, {flags, quiet: true});
+        transcribe(span, out, {flags: [...flags, ...inLanguage(data.language)], quiet: true});
         again.set(stretch, JSON.parse(readFileSync(out, 'utf8')).words.map(w => ({...w, start: +(w.start + from).toFixed(3), end: +(w.end + from).toFixed(3)})));
       } catch { /* not heard: the line stays not found */ }
     }

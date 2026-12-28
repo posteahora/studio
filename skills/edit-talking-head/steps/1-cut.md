@@ -6,9 +6,9 @@ The goal is a take with no dead air and no mistakes that still sounds like a per
    `"path": "raw/<file>"`, PUT the bytes, `contentskills_complete_upload`.
 2. **List before cutting.** `contentskills_start_job` `{"name", "kind": "cut", "raw": "raw/<file>", "list": true}`. Read
    the numbered transcript in the job's `log`, and look for what the detector misses: false starts, a sentence begun
-   again in other words, a thought that goes nowhere. The transcriber here is an
-   English model: if the speaker uses another language and the transcript is not what they said, stop and tell the user.
-   Every later step stands on these words.
+   again in other words, a thought that goes nowhere. The log says which
+   language was heard (Spanish, Portuguese and English are tested): if it is not the one spoken, or the words make no
+   sense, stop and tell the user. Every later step stands on these words.
 3. **Cut.** The same job without `"list"`, with your decisions: `"drop": "12-15,40"` and `"keep"` (word numbers),
    `"sounds": "12.3-12.9"` (seconds, for a cough or a click the log reports). Of two takes of one line keep the later
    one, unless the earlier is clearly better said.

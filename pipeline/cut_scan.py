@@ -11,16 +11,17 @@ one (what is left). Writes {speechDb, sounds, pauses, repeats, longWords}:
   longWords  words given more than 0.9 s: a pause or a lost false start may hide inside
 Times are seconds in the media given; `after` is the number of the last word that ends before the finding.
 """
-import json, re, subprocess, sys
+import json, subprocess, sys
 from pathlib import Path
 import numpy as np
+from speech_words import plain
 
 media, words_file, report_file = [a for i, a in enumerate(sys.argv[1:], 1) if not a.startswith('--') and sys.argv[i - 1] != '--pause'][:3]
 PAUSE = float(sys.argv[sys.argv.index('--pause') + 1]) if '--pause' in sys.argv else .3
 BURST, CLEAR, LONG = .2, .1, .9          # a burst is this short at most, with this much quiet either side; a long word
 
-words = json.loads(Path(words_file).read_text())['words']
-norm = [re.sub(r"[^a-z0-9']", '', w['text'].lower()) for w in words]
+words = json.loads(Path(words_file).read_text(encoding='utf-8'))['words']
+norm = [plain(w['text']) for w in words]
 
 RATE, HOP = 16000, 160
 pcm = np.frombuffer(subprocess.run(['ffmpeg', '-v', 'error', '-i', media, '-vn', '-ac', '1', '-ar', str(RATE), '-af', 'aresample=async=1:first_pts=0,highpass=f=100', '-f', 's16le', '-'], capture_output=True, check=True).stdout, dtype=np.int16).astype(np.float32) / 32768

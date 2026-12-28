@@ -208,7 +208,9 @@ contentskills_start_job {name, kind: "make"}      # -> out/cut.mp4, with the cli
 
 `footage` works on the cut take (`edit/clean.mp4` with `edit/words.json`, from a `cut` job). For a clip that is
 already edited, or too short to cut, pass `"uncut": true` and `"video": "raw/<file>"` (an uploaded clip under `raw/`,
-`assets/` or `voice/`): it is transcribed on the service with faster-whisper (`small.en`, word timings).
+`assets/` or `voice/`): it is transcribed on the service with faster-whisper (the `turbo` model, word timings), which
+recognises the language by itself: Spanish, Portuguese and English are the ones it is tested with. The transcript says
+which it heard (`"language"`).
 Job kind `transcribe` with `"file"` does only that: it writes `transcript-<file name>.json` in the project, or with
 `"replaceWords": true` the project's own `words.json`. The format is
 `{"words": [{"text", "start", "end"}]}`, seconds. Read and correct the project's word timings with
@@ -232,7 +234,7 @@ giving `cut` a `words.json` of your own; it always transcribes the take. Correct
 `contentskills_save_words`.
 
 - **Picture:** dead air at both ends and every pause longer than `gap` (0.3 s) becomes a jump cut.
-  Filler words (um, uh; "like" / "you know" only when set off by commas), stutters and repeated takes
+  Filler words of the language spoken (um, uh; eh; hum, ahn; "like", "este", "tipo" only when set off by commas), stutters and repeated takes
   (the last take of a restarted phrase is kept) are dropped; `drop` / `keep` with word numbers are
   the editor's own decisions. In and out points follow the sound itself rather than the recogniser's
   word times, with 0.07 s / 0.1 s of padding, on whole frames, and an 8 ms audio fade either side.
@@ -715,7 +717,7 @@ Under the hood:
 Nothing is installed on the user's machine and nothing runs there. The agent connects to the PosteAhora Studio MCP server
 (the "Connect and settings" page, `/settings`, shows the line for the user's setup; the first tool call signs them in,
 or they create an API key on that page) and calls the tools. Narration, transcription, effects and video output run on
-the service's render workers, which have the pipeline's tools: the Kokoro voice model, the Whisper `small.en` speech
+the service's render workers, which have the pipeline's tools: the Kokoro voice model, the Whisper `turbo` speech
 model and a headless Chrome.
 
 ## Server and editor
