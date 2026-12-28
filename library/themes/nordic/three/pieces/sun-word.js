@@ -8,10 +8,10 @@ export const defaults = {word: 'Light', title: 'From nine to nine', from: 9, to:
 export const mount = solid(defaults, {
   beats: [.1],
   build(k, p, s) {
-    s.add(s.put(s.letters(p.word, 7, .9, 9.2), -.1, -2.2, -1), s.rod([-9, -2.2, -1], [9, -2.2, -1], .04)); s.floor(-2.24, .34);
+    s.add(s.put(s.letters(p.word, 6, .9, 7.6), -.9, -2.2, -1), s.rod([-9, -2.2, -1], [9, -2.2, -1], .04)); s.floor(-2.24, .34);
     return (t, now) => {
       const q = glide(part(t, .1, 3)), a = mix(-1.15, 1.1, q), hour = Math.round(mix(p.from, p.to, q)) % 24; s.light.position.set(Math.sin(a) * 22, 7 + 7 * Math.cos(a), -15); s.light.target.position.set(0, -2, 0); s.camera.position.set(0, 5.5, 25.5); s.camera.lookAt(0, -.7, 0);
-      return {front: k.ups(24, 110, p.title, k.K, now, .4, 'start', {fit: 232}) + k.S(336, 110, `${String(hour).padStart(2, '0')}:00`, k.K, 'end', part(now, .4, .3))};
+      return {front: k.ups(24, 110, p.title, k.K, now, .4, 'start', {fit: 200}) + k.S(284, 110, `${String(hour).padStart(2, '0')}:00`, k.K, 'end', part(now, .4, .3))};
     };
   },
 });

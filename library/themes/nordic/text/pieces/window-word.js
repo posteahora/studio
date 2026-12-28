@@ -7,8 +7,8 @@ export const defaults = {first: 'You sell', was: 'coffee', now: 'a pause', image
 
 export const mount = piece(defaults, {
   draw({paper, T, K, W, clip, ph, come, ease, mix}, {first, was, now}, t) {
-    const x = mix(360, 104, ease(t, 1.05, 1.1)), up = a => 72 * (1 - come(t, a, .6)), row = c => clip(0, 264, 360, 62, T(24, 310 + up(.2), first, LARGE, c, {fit: 312}));
-    return paper() + row(K) + clip(0, 326, x, 64, T(104, 366 + up(.4), was, LARGE, K, {fit: 236})) + clip(x, 84, 360 - x, 392, ph(0, 104, 84, 256, 392, 1, .4) + row(W) + clip(0, 326, 360, 64, T(104, 366 + up(1.95), now, LARGE, W, {fit: 236})));
+    const x = mix(360, 104, ease(t, 1.05, 1.1)), up = a => 72 * (1 - come(t, a, .6)), row = c => clip(0, 264, 360, 62, T(24, 310 + up(.2), first, LARGE, c, {fit: 260}));
+    return paper() + row(K) + clip(0, 326, x, 64, T(104, 366 + up(.4), was, LARGE, K, {fit: 180})) + clip(x, 84, 360 - x, 392, ph(0, 104, 84, 256, 392, 1, .4) + row(W) + clip(0, 326, 360, 64, T(104, 366 + up(1.95), now, LARGE, W, {fit: 180})));
   },
   beats: [.4, 1.95],
 });

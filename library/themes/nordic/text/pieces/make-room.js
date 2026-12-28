@@ -7,10 +7,10 @@ export const defaults = {say: 'Leave some', word: 'space'};
 
 export const mount = piece(defaults, {
   draw({shade, ups, clip, T, R, wide, fitted, come, ease, mix}, {say, word}, t) {
-    const letters = [...word], o = {ls: 0}, z = fitted(word, LARGE, 300, o), all = letters.reduce((sum, c) => sum + wide(c, z, o), 0), open = ease(t, 1.1, 1.2), gap = (312 - all) / Math.max(1, letters.length - 1) * open; let x = 24;
+    const letters = [...word], o = {ls: 0}, z = fitted(word, LARGE, 250, o), all = letters.reduce((sum, c) => sum + wide(c, z, o), 0), open = ease(t, 1.1, 1.2), gap = (260 - all) / Math.max(1, letters.length - 1) * open; let x = 24;
     return shade() + ups(24, 392, say, WHITE, t, .3)
       + clip(0, 394, 360, 64, letters.map((c, i) => { const at = x; x += wide(c, z, o) + gap; return T(at, 446 + 64 * (1 - come(t, .6 + i * .03, .5)), c, z, WHITE, {ls: 0, fit: 0}); }).join(''))
-      + R(24, 466, mix(all, 312, open) * ease(t, .5, .6), HAIR, WHITE);
+      + R(24, 466, mix(all, 260, open) * ease(t, .5, .6), HAIR, WHITE);
   },
   beats: [.6],
 }, {over: true});

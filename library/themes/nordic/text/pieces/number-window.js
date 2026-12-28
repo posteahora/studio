@@ -18,7 +18,7 @@ function wayIn(value, font, size) {
 export const mount = piece(defaults, {
   draw(k, {value, say, big, note}, t) {
     const {paper, S, T, K, clip, ph, mark, paint, up, ups, wide, fitted, come, ease, part, mix} = k, heavy = ease(t, .95, .9), zoom = ease(t, 2.1, .95), w = Math.round(mix(200, 900, heavy) / 20) * 20, o = {w: 900, ls: -.05};
-    const size = fitted(value, 250, 330, o), font = k.head, x = 180 - wide(value, size, o) / 2 + 3, y = 400 + 210 * (1 - come(t, .1, .7)), show = part(t, .95, .5);
+    const size = fitted(value, 250, 224, o), font = k.head, x = 24 + Math.max(0, 224 - wide(value, size, o)) / 2, y = 400 + 210 * (1 - come(t, .1, .7)), show = part(t, .95, .5);
     if (zoom >= 1) return ph(0, 0, 0, 360, 640, 1, .5) + up(24, 432, big, LARGE, WHITE, t, 3.05) + ups(24, 468, note, WHITE, t, 3.15);
     const digits = colour => T(x, y, value, size, colour, {w, ls: -.05, fit: 0}), picture = ph(0, 0, 0, 360, 640, 1, .5);
     // the picture in the shape of the digits is put together on a sheet of its own

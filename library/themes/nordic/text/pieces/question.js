@@ -7,8 +7,8 @@ export const defaults = {ask: 'And the wall?', answer: 'It stays.'};
 
 export const mount = piece(defaults, {
   draw({shade, line, clip, T, come, ease}, {ask, answer}, t) {
-    return shade() + clip(0, 358, 360, 74, T(24, 418 - 72 * (1 - come(t, .45, .6)) + 74 * ease(t, 1.75, .5), ask, LARGE, WHITE, {fit: 312})) + line(432, ease(t, .1, .7), WHITE)
-      + clip(0, 434, 360, 76, T(24, 486 - 76 * (1 - come(t, 2.15, .6)), answer, LARGE, WHITE, {fit: 312}));
+    return shade() + clip(0, 358, 360, 74, T(24, 418 - 72 * (1 - come(t, .45, .6)) + 74 * ease(t, 1.75, .5), ask, LARGE, WHITE, {fit: 260})) + line(432, ease(t, .1, .7), WHITE)
+      + clip(0, 434, 360, 76, T(24, 486 - 76 * (1 - come(t, 2.15, .6)), answer, LARGE, WHITE, {fit: 260}));
   },
   beats: [.45, 2.15],
 }, {over: true});

@@ -10,7 +10,7 @@ export const mount = piece(defaults, {
     const q = ease(t, .9, 1.5), v = Math.sin(Math.PI * clamp((t - .9) / 1.5)), s = mix(from, to, q), back = v > .05 && q < .97, still = () => at(4 - Math.min(4, Math.floor(q * 5)), () => live());
     const bands = back ? [[70, 16], [168, 9], [300, 22], [402, 8], [520, 18]].map(([y, h], i) => { const row = (y + now * (180 + i * 37)) % 640; return clip(0, row, 360, h, G({x: (i % 2 ? 1 : -1) * 16 * v}, still())) + R(0, row, 360, 1, WHITE, .5 * v); }).join('') : '';
     return (back ? still() + bands : live()) + fade(bye(left), shade() + clip(24, 430, 312, 34, range(120).map(j => { const i = Math.round(s) + j - 60, x = 180 + (i - s) * 9; return x < 20 || x > 340 ? '' : R(x, i % 5 ? 448 : 438, 1.4, i % 5 ? 12 : 22, WHITE, i % 5 ? .6 : 1); }).join('')) + R(180, 424, 2, 44, WHITE)
-      + ups(24, 414, words, WHITE, t, .7, 'start', {fit: 210}) + T(336, 414, `${Math.floor(Math.max(0, s) / 60)}:${String(Math.round(Math.max(0, s)) % 60).padStart(2, '0')}`, 34, WHITE, {a: 'end', fit: 90}));
+      + ups(24, 414, words, WHITE, t, .7, 'start', {fit: 176}) + T(284, 414, `${Math.floor(Math.max(0, s) / 60)}:${String(Math.round(Math.max(0, s)) % 60).padStart(2, '0')}`, 34, WHITE, {a: 'end', fit: 76}));
   },
   beats: [.9],
 }, {shot: true, stands: 4.4, stills: [0, .2, .4, .6, .8]});
