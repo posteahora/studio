@@ -8,7 +8,7 @@ const star = (x, y, r) => `M${Array.from({length: 10}, (_, i) => { const a = -Ma
 export const mount = piece(defaults, {
   draw({shade, F, D, up, ups, clip, ease, part, range, clamp}, {value, note}, t) {
     const amount = clamp(Number(value.replace(',', '.')) || 0, 0, 5);
-    return shade() + range(5).map(i => { const x = 42 + i * 34, way = star(x, 452, 14); return clip(x - 14, 436, 28 * clamp(amount - i), 32, F(way, WHITE, part(t, .95 + i * .1, .25))) + D(way, ease(t, .15 + i * .12, .45), WHITE, 1.4); }).join('') + up(224, 468, value, 62, WHITE, t, .9, {fit: 112}) + ups(28, 490, note, WHITE, t, 1.2);
+    return shade() + range(5).map(i => { const x = 38 + i * 29, way = star(x, 452, 12); return clip(x - 12, 436, 24 * clamp(amount - i), 32, F(way, WHITE, part(t, .95 + i * .1, .25))) + D(way, ease(t, .15 + i * .12, .45), WHITE, 1.4); }).join('') + up(188, 468, value, 62, WHITE, t, .9, {fit: 96}) + ups(28, 490, note, WHITE, t, 1.2);
   },
   beats: [.9],
 }, {over: true});

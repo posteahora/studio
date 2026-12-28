@@ -1,5 +1,6 @@
 // The Nordic theme's drawing kit. Everything it draws comes from two things: a hairline (look "line") and a window with a picture
-// in it (look "window"). One light face, one large size and one small one, one margin of 24, a lot of empty paper.
+// in it (look "window"). One light face, one large size and one small one, one margin of 24 at the left,
+// the words over by RIGHT (the apps draw their buttons there), a lot of empty paper.
 //
 //   export const mount = piece(defaults, {draw, beats}, options);
 //
@@ -26,7 +27,7 @@ import {PHOTOS} from '/library/_shared/samples.js';
 import {waited, wordsOf} from '/library/_shared/timed.js';
 
 export {clamp};
-export const HAIR = 1.5, LARGE = 54, SMALL = 20, STANDS = 4.2, WHITE = '#FFFFFF';
+export const HAIR = 1.5, RIGHT = 284, LARGE = 54, SMALL = 20, STANDS = 4.2, WHITE = '#FFFFFF';
 export const DEFAULT = {main: '#1D2022', dark: '#1D2022', light: '#EFF1F1', second: '#C3CDD1'};
 export const mix = (a, b, q) => a + (b - a) * q;
 /** How far something that starts at second `a` and takes `d` has got at `t`, 0 to 1, evenly. */
@@ -66,7 +67,7 @@ export function brush(C, fonts, pictures, film) {
   const wide = (s, size, {w = big.w, ls = big.ls, font = big.font} = {}) => widthOf(String(s), size, font, w, ls);
   /** The size a line can have in `room`: `size`, or less where it would not fit. */
   const fitted = (s, size, room, o) => { const all = wide(s, size, o); return all > room ? size * Math.max(1, room) / all : size; };
-  const T = (x, y, s, size, colour, {w = big.w, a = 'start', ls = big.ls, o = 1, font = big.font, fit = a === 'start' ? 346 - x : a === 'end' ? x - 14 : 2 * Math.min(x - 14, 346 - x)} = {}) => {
+  const T = (x, y, s, size, colour, {w = big.w, a = 'start', ls = big.ls, o = 1, font = big.font, fit = a === 'start' ? RIGHT - x : a === 'end' ? x - 14 : 2 * Math.min(x - 14, 310 - x)} = {}) => {
     const words = String(s), z = fit ? fitted(words, size, fit, {w, ls, font}) : size; if (o <= 0 || !words) return '';
     return mark(c => saved(c, () => { c.font = `${Math.round(w)} ${z}px "${font}"`; c.letterSpacing = `${ls * z}px`; c.textAlign = {start: 'left', end: 'right', middle: 'center'}[a]; c.fillStyle = colour; c.globalAlpha *= Math.min(1, o); c.fillText(words, a === 'middle' ? x + ls * z / 2 : x, y); }));
   };
@@ -103,7 +104,7 @@ export function brush(C, fonts, pictures, film) {
   /** Words that take each other's place on one line, word i at second at[i]. */
   const swap = (x, y, words, at, size, colour, t, o = {}) => clip(-20, y - size * 1.02, 400, size * 1.32, words.map((s, i) => { const q = come(t, at[i], .5), gone = i < words.length - 1 ? come(t, at[i + 1], .5) : 0; return q <= 0 || gone >= 1 ? '' : T(x, y + size * 1.32 * (1 - q - gone), s, size, colour, o); }).join(''));
   /** A line cut into its words: {z, wide, words: [{s, x, w}]}, z being the size at which all of it fits in `room`. */
-  const row = (words, x, size, room = 346 - x) => {
+  const row = (words, x, size, room = RIGHT - x) => {
     const list = String(words).split(' ').filter(Boolean), gap = .24, all = list.reduce((sum, s) => sum + wide(s, 1), 0) + Math.max(0, list.length - 1) * gap, z = Math.min(size, room / Math.max(.01, all)); let at = x;
     return {z, wide: all * z, words: list.map(s => { const w = wide(s, z), word = {s, x: at, w}; at += w + gap * z; return word; })};
   };

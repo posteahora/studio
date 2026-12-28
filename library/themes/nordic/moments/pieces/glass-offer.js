@@ -8,7 +8,7 @@ export const defaults = {images: [], price: '29 €', note: 'breakfast for two'}
 export const mount = piece(defaults, {
   draw({live, frost, fade, rise, up, ups, K, glide, ease, clamp}, {price, note}, t, {left}) {
     const y = 640 - 250 * Math.min(ease(t, .35, .75), glide(clamp((left - .05) / .6)));
-    return live() + frost(0, y, 360, 641 - y, {edges: 't'}) + fade(clamp((left - .55) / .25), rise(0, 24, 406, 112, 86, t, 1) + up(152, 446, price, 46, K, t, 1.2, {fit: 186}) + ups(152, 478, note, K, t, 1.4, 'start', {fit: 186}));
+    return live() + frost(0, y, 360, 641 - y, {edges: 't'}) + fade(clamp((left - .55) / .25), rise(0, 24, 406, 100, 86, t, 1) + up(140, 446, price, 46, K, t, 1.2, {fit: 144}) + ups(140, 478, note, K, t, 1.4, 'start', {fit: 144}));
   },
   beats: [1.2],
 }, {shot: true, stands: 4.4});

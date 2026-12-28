@@ -8,7 +8,7 @@ export const defaults = {title: 'Orders a month', labels: ['Jan', 'Feb', 'Mar', 
 
 export const mount = piece(defaults, {
   draw({paper, ups, clip, ph, R, T, K, W, pale, small, quiet, ease, part}, {title, labels, values}, t) {
-    const rows = rowsOf(labels, values), n = rows.length, step = 314.4 / n, w = step - 2.4, foot = 462;
+    const rows = rowsOf(labels, values), n = rows.length, step = 262.4 / n, w = step - 2.4, foot = 462;
     return paper() + ups(24, 112, title, K, t, .1) + rows.map((r, i) => {
       const a = .3 + i * 1 / Math.max(1, n - 1), q = ease(t, a, .7), full = 300 * r.share, h = full * q, x = 24 + i * step, last = i === n - 1, label = small(x + w / 2, foot + 24, r.name, last ? K : quiet, 'middle', part(t, a, .3), 17, {fit: w - 2});
       if (!last || full < 60) return R(x, foot - h, w, h, last ? K : pale) + T(x + w / 2, foot - h - 8, r.said, 18, last ? K : quiet, {a: 'middle', w: 400, o: part(t, a + .5, .3), fit: w}) + label;

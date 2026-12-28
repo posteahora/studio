@@ -8,7 +8,7 @@ export const defaults = {title: 'Clients who come back', value: 68, note: 'out o
 export const mount = piece(defaults, {
   draw({paper, cross, ph, S, T, ease, part, clamp}, {title, value, note}, t) {
     const v = clamp(value, 0, 100), q = ease(t, .4, 1.7), high = 640 * v / 100 * q;
-    return paper() + cross(0, 640 - high, 360, high, ph(0, 0, 0, 360, 640, 1, .45), c => S(24, 112, title, c, 'start', part(t, .1, .4)) + T(14, 390, String(Math.round(v * q)), 210, c, {w: 200, ls: -.05, o: part(t, .3, .3), fit: 332}) + S(26, 432, note, c, 'start', part(t, .5, .4)));
+    return paper() + cross(0, 640 - high, 360, high, ph(0, 0, 0, 360, 640, 1, .45), c => S(24, 112, title, c, 'start', part(t, .1, .4)) + T(14, 390, String(Math.round(v * q)), 210, c, {w: 200, ls: -.05, o: part(t, .3, .3), fit: 270}) + S(26, 432, note, c, 'start', part(t, .5, .4)));
   },
   beats: [.4],
 });
