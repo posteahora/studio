@@ -4,13 +4,15 @@ import type { Job, Project } from '@contentskills/api-schema';
 import { ActionIcon, Alert, Anchor, Button, Card, Group, List, ScrollArea, Stack, Text, TextInput, Title } from '@/ui';
 import { notifications } from '@/ui';
 import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query';
-import { useEffect, useRef, useState, type FormEvent } from 'react';
+import { useEffect, useRef, useState, type FormEvent, type ReactNode } from 'react';
 import { api, unwrap } from '@/lib/api';
 import { Icon, V2Icon } from '@/components/icons';
+import { SayToClaude } from '@/components/say-to-claude';
 import { Segment } from '@/components/segment';
 import { env } from '@/lib/env';
 import { projectKeys } from '@/lib/queries/projects';
 import { handToAgent, storyboardNotesRequest } from './agent-request';
+import { Moments } from './moments';
 import { noteWords } from './note-words';
 import { marksQuery } from './notes';
 import { SceneChoices, useChoices } from './scene-choices';
@@ -124,7 +126,7 @@ function SceneNote({ project, scene, start, end }: { project: string; scene: str
  * each, a phone-sized look at the one selected, and one bar at the bottom that
  * always says what happens next.
  */
-export function StoryboardMode({ project }: { project: Project }) {
+export function StoryboardMode({ project, panel }: { project: Project; /** Beside the chat: the header's menu. The page is then the video, one moment at a time (moments.tsx). */ panel?: { menu: ReactNode } }) {
   const t = useT();
   const queryClient = useQueryClient();
   const jobs = useJobs(project.name);
@@ -203,12 +205,30 @@ export function StoryboardMode({ project }: { project: Project }) {
         queryClient.setQueryData(projectKeys.one(project.name), approved);
       }
       await jobs.start.mutateAsync(draft ? { kind: 'make', scale: 0.5 } : { kind: 'make' });
+      // Claude, if it is waiting in the chat, follows the video from here. If it is not, the video is made all the same.
+      await api.projects.press({ params: { name: project.name }, body: { what: 'video' } });
     },
     onError: (error) => {
       notifications.show({ color: 'red', message: error.message });
       void queryClient.invalidateQueries({ queryKey: projectKeys.one(project.name) });
     },
   });
+
+  // Whether Claude, waiting in the chat, was told to look at the notes. It says so on each note soon after; if it does
+  // not, it was not there after all, and the user is asked to tell it.
+  const [heard, setHeard] = useState(false);
+  useEffect(() => {
+    if (!heard) return;
+    const timer = setTimeout(() => setHeard(false), 3 * 60_000);
+    return () => clearTimeout(timer);
+  }, [heard]);
+  const sendNotes = async (what: string) => {
+    const told = await api.projects.press({ params: { name: project.name }, body: { what: 'changes' } });
+    if (told.ok && told.data.heard) {
+      setHeard(true);
+      if (!panel) notifications.show({ message: t('Sent. Claude is on it, in your chat.') });
+    } else if (!panel) await handToAgent(storyboardNotesRequest(project.name), what, undefined, project.name);
+  };
 
   const withdraw = useMutation({
     mutationFn: () => unwrap(api.projects.revokeApproval({ params: { name: project.name } })),
@@ -247,7 +267,7 @@ export function StoryboardMode({ project }: { project: Project }) {
   }, [undrawn, outdated, jobs.loaded, jobs.busy, tried, project.revision, drawKind, startJob]);
   // A talking-head video has ready choices under each scene; a video from a script has a note box on each.
   const footage = project.kind === 'footage';
-  const choices = useChoices(project, scenes, jobs, footage, stills.isSuccess && !undrawn && !outdated);
+  const choices = useChoices(project, scenes, jobs, footage, stills.isSuccess && !undrawn && !outdated, () => sendNotes(t('Redraw with my choices')));
   const { changed } = choices;
   // The phone holds the moment being chosen, as a picture, until the video is played.
   const [covered, setCovered] = useState(true);
@@ -268,13 +288,13 @@ export function StoryboardMode({ project }: { project: Project }) {
     else player.current?.watch(selected.id, selected.start);
   };
   const cover =
-    footage && covered && shown ? (
+    (footage || panel) && covered && shown ? (
       <div className="cs-live-cover">
         {/* eslint-disable-next-line @next/next/no-img-element */}
-        <img src={shown} alt={`${t('Frame {index}', { index: current + 1 })}${idea ? `: ${idea.title}` : ''}`} />
+        <img src={shown} alt={`${t('Frame {index}', { index: current + 1 })}${idea ? `: ${idea.title}` : ''}`} style={footage ? undefined : chosenOption(selected)} />
         {watching && drawnIdea?.loop ? (
           <video src={drawnIdea.loop} muted loop autoPlay playsInline />
-        ) : (
+        ) : panel ? null : (
           <Button size="compact-sm" variant="default" leftSection={<Icon.Play size={16} />} onClick={watch}>
             {t('Watch this moment')}
           </Button>
@@ -299,6 +319,95 @@ export function StoryboardMode({ project }: { project: Project }) {
   const playerShown = valid && scenes.length > 0 && Boolean(env.previewUrl);
   const failed = jobs.latest('make');
   const failure = !jobs.active && failed?.status === 'failed' ? ((failed.error ?? '').split('\n').find((line) => /FAIL|Error|failed/i.test(line)) ?? t('It stopped before finishing.')).trim().slice(0, 220) : null;
+
+  if (panel) {
+    const open = marks.data?.filter((mark) => mark.stage === 'storyboard' && mark.status !== 'done' && mark.kind !== 'keep') ?? [];
+    const working = heard || open.some((mark) => mark.status === 'in-progress');
+    const making = jobs.active && !['frames', 'stills', 'sketch'].includes(jobs.active.kind) ? jobs.active : null;
+    const line = (text: string) => (
+      <Text fw={700} className="cs-pretty" aria-live="polite">
+        {text}
+      </Text>
+    );
+    return (
+      <Moments
+        project={project}
+        menu={panel.menu}
+        scenes={scenes}
+        current={current}
+        onCurrent={choose}
+        choices={choices}
+        stillOf={stillOf}
+        clipOf={clipOf}
+        isBusy={(sceneId) => working && open.some((mark) => mark.section === sceneId)}
+        player={
+          <StoryboardPlayer
+            ref={player}
+            bare
+            project={project}
+            cover={cover}
+            onPlay={() => (watching ? setWatching(false) : watch())}
+            onMove={() => setCovered(false)}
+            onTime={(seconds, sceneId) => {
+              if (cover) return;
+              const at = sceneId ? scenes.findIndex((scene) => scene.id === sceneId) : scenes.findIndex((scene) => seconds >= scene.start - 0.001 && seconds < scene.end);
+              if (at >= 0 && (sceneId || footage)) setCurrent(at);
+            }}
+            fallback={
+              <div className="cs-phone">
+                {/* eslint-disable-next-line @next/next/no-img-element */}
+                {shown && <img src={shown} alt={t('Frame {index}', { index: current + 1 })} style={footage ? undefined : chosenOption(selected)} />}
+              </div>
+            }
+          />
+        }
+        bar={
+          making ? (
+            <Stack gap={8} style={{ flex: 1 }}>
+              {line(jobWords(making, t))}
+              <div className="cs-progress">
+                <i />
+              </div>
+            </Stack>
+          ) : changed > 0 ? (
+            <>
+              {line(t('{n} moment to change | {n} moments to change', { n: changed }))}
+              <Button size="md" leftSection={<Icon.Send size={17} />} disabled={!valid} loading={choices.send.isPending} onClick={() => choices.send.mutate()}>
+                {t('Send to Claude')}
+              </Button>
+            </>
+          ) : working ? (
+            line(t('Claude is redrawing them. It takes a few minutes, and you can keep looking around.'))
+          ) : open.length > 0 ? (
+            <Stack gap={10} align="flex-start">
+              <div>
+                {line(t('Your changes are saved'))}
+                <Text size="sm">{t('One last step: tell Claude to look at them. Tap to copy, then paste it into the chat.')}</Text>
+              </div>
+              <SayToClaude words={t('Look at my changes in Studio')} />
+            </Stack>
+          ) : !valid && scenes.length > 0 ? (
+            <Stack gap={10} align="flex-start">
+              {line(t('Claude has to fix something in the storyboard first.'))}
+              <SayToClaude words={t('Fix the storyboard in Studio')} />
+            </Stack>
+          ) : failure ? (
+            <Stack gap={10} align="flex-start">
+              {line(t('The video could not be made.'))}
+              <SayToClaude words={t('The video in Studio could not be made. Fix it')} />
+            </Stack>
+          ) : scenes.length > 0 ? (
+            <>
+              {line(t('Happy with every moment?'))}
+              <Button size="md" className="cs-create" leftSection={<Icon.Wand size={18} />} disabled={makeBlocked || marks.isError} loading={approveAndMake.isPending} onClick={() => approveAndMake.mutate(false)}>
+                {made ? t('Make it again') : t('Make the video')}
+              </Button>
+            </>
+          ) : null
+        }
+      />
+    );
+  }
 
   return (
     <>
@@ -689,7 +798,7 @@ export function StoryboardMode({ project }: { project: Project }) {
               {t('Redraw with my choices')}
             </Button>
           ) : waiting > 0 && !made ? (
-            <Button size="md" w={{ base: '100%', sm: 'auto' }} leftSection={<Icon.Send size={17} />} onClick={() => void handToAgent(storyboardNotesRequest(project.name), t('Send my notes'), undefined, project.name)}>
+            <Button size="md" w={{ base: '100%', sm: 'auto' }} leftSection={<Icon.Send size={17} />} onClick={() => void sendNotes(t('Send my notes'))}>
               {t('Send notes to Claude')}
             </Button>
           ) : (

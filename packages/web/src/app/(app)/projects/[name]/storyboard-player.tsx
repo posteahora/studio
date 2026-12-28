@@ -39,6 +39,8 @@ export function StoryboardPlayer({
   cover,
   onMove,
   onTime,
+  bare,
+  onPlay,
   ref,
 }: {
   project: Project;
@@ -48,6 +50,10 @@ export function StoryboardPlayer({
   /** The user has played the video or moved in it. */
   onMove?: () => void;
   onTime?: (seconds: number, sceneId: string | null) => void;
+  /** Only the picture, with one round button on it: beside the chat the moments under it are the way around. */
+  bare?: boolean;
+  /** What the round button does while the cover is on. */
+  onPlay?: () => void;
   ref?: Ref<PlayerHandle>;
 }) {
   const t = useT();
@@ -144,8 +150,7 @@ export function StoryboardPlayer({
     );
   }
   const current = project.sections.find((section) => time >= section.start - 0.001 && time < section.end) ?? null;
-  return (
-    <Stack gap="xs">
+  const screen = (
       <div className="cs-phone">
         {link.isPending ? (
           <Skeleton h="100%" />
@@ -161,7 +166,17 @@ export function StoryboardPlayer({
           />
         )}
         {cover}
+        {bare && (
+          <ActionIcon size={46} radius="xl" className="cs-moment-play" aria-label={playing ? t('Pause') : t('Watch this moment')} disabled={!ready} onClick={cover && onPlay ? onPlay : toggle}>
+            {playing ? <Icon.Pause size={20} /> : <Icon.Play size={20} />}
+          </ActionIcon>
+        )}
       </div>
+  );
+  if (bare) return screen;
+  return (
+    <Stack gap="xs">
+      {screen}
       <Group gap="xs" wrap="nowrap">
         <ActionIcon size={40} radius="xl" variant="filled" color="dark" className="cs-play" aria-label={playing ? t('Pause') : t('Play')} disabled={!ready} onClick={toggle}>
           {playing ? <Icon.Pause size={18} /> : <Icon.Play size={18} />}

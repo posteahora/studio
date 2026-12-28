@@ -73,6 +73,31 @@ describe('projects', () => {
     expect(approved).toMatchObject({ ok: true, data: { approval: { state: 'approved', approved: true, approvedRevision: 3 } } });
   });
 
+  it('tells the agent that is waiting what the user pressed, once, and only when the user pressed it', async () => {
+    const agent = await sign(USER_A, { clientId: 'mcp-client' });
+    // Nobody is waiting: the page has to know, and the press is not kept for whoever comes later.
+    h.as(userA);
+    expect(await api.projects.press({ params, body: { what: 'changes' } })).toMatchObject({ ok: true, data: { heard: false } });
+    h.as(agent);
+    expect(await api.projects.waitForPress({ params })).toMatchObject({ ok: true, data: { pressed: null } });
+    expect(await api.projects.press({ params, body: { what: 'video' } })).toMatchObject({ status: 403, error: { code: 'session_required' } });
+
+    h.as(userA);
+    expect(await api.projects.press({ params, body: { what: 'changes' } })).toMatchObject({ ok: true, data: { heard: true } });
+    h.as(agent);
+    expect(await api.projects.waitForPress({ params })).toMatchObject({ data: { pressed: 'changes' } });
+    // Told, and no longer waiting.
+    h.as(userA);
+    expect(await api.projects.press({ params, body: { what: 'changes' } })).toMatchObject({ data: { heard: false } });
+
+    // An agent that has stopped asking is not waiting either.
+    h.as(agent);
+    await api.projects.waitForPress({ params });
+    await h.db.updateTable('projects').set({ agent_waiting_until: new Date(Date.now() - 1000) }).where('name', '=', 'claude-edits').execute();
+    h.as(userA);
+    expect(await api.projects.press({ params, body: { what: 'changes' } })).toMatchObject({ data: { heard: false } });
+  });
+
   it('needs a new approval once the storyboard changes before any video exists', async () => {
     h.as(userA);
     const edited = await api.projects.saveStoryboard({ params, body: { storyboard: { ...storyboard, title: 'A new title' } } });
@@ -163,6 +188,8 @@ describe('projects', () => {
   it('keeps projects private to their owner, and deletes them with their history', async () => {
     h.as(userB);
     expect((await api.projects.get({ params })).status).toBe(404);
+    expect((await api.projects.press({ params, body: { what: 'changes' } })).status).toBe(404);
+    expect((await api.projects.waitForPress({ params })).status).toBe(404);
     expect((await api.projects.saveStoryboard({ params, body: { storyboard: {} } })).status).toBe(404);
     expect((await api.projects.delete({ params })).status).toBe(404);
     const listed = await api.projects.list();

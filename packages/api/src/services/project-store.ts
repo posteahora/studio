@@ -52,12 +52,17 @@ export interface ProjectStore {
   saveStoryboard(ownerId: string, name: string, from: number, next: { storyboard: JsonObject; plan: JsonObject | null; source: string }): Promise<ProjectRecord | null>;
   setApproval(ownerId: string, name: string, approval: { revision: number; at: string } | null): Promise<ProjectRecord | null>;
   setFinished(ownerId: string, name: string, at: string | null): Promise<ProjectRecord | null>;
+  press(ownerId: string, name: string, what: 'changes' | 'video'): Promise<boolean | null>;
+  waitForPress(ownerId: string, name: string): Promise<{ pressed: 'changes' | 'video' | null } | null>;
   listRevisions(projectId: string): Promise<Omit<RevisionRecord, 'storyboard' | 'plan'>[]>;
   getRevision(projectId: string, revision: number): Promise<RevisionRecord | null>;
   delete(ownerId: string, name: string): Promise<boolean>;
   /** Renames and/or archives a project. Null when it does not exist; 'name_taken' when the new name is in use. */
   update(ownerId: string, name: string, change: { name?: string; archived?: boolean }): Promise<ProjectRecord | null | 'name_taken'>;
 }
+
+/** How long an agent counts as waiting after it last asked. It asks every two seconds (mcp-server/src/tools/project.tools.ts). */
+const WAITING_MS = 10_000;
 
 const toRecord = (row: Selectable<ProjectsTable>): ProjectRecord => ({
   id: row.id,
@@ -191,6 +196,28 @@ export function makeProjectStore(db: Db): ProjectStore {
     async setFinished(ownerId, name, at) {
       const row = await db.updateTable('projects').set({ finished_at: at }).where('owner_id', '=', ownerId).where('name', '=', name).returningAll().executeTakeFirst();
       return row ? toRecord(row) : null;
+    },
+    async press(ownerId, name, what) {
+      const row = await db.selectFrom('projects').select(['id', 'agent_waiting_until']).where('owner_id', '=', ownerId).where('name', '=', name).executeTakeFirst();
+      if (!row) return null;
+      // Kept only for an agent that is there to be told: one that comes later would take an old press for a new one.
+      if (!row.agent_waiting_until || row.agent_waiting_until.getTime() < Date.now()) return false;
+      await db.updateTable('projects').set({ pressed: what, pressed_at: new Date() }).where('id', '=', row.id).execute();
+      return true;
+    },
+    async waitForPress(ownerId, name) {
+      return db.transaction().execute(async (trx) => {
+        const row = await trx.selectFrom('projects').select(['id', 'pressed', 'pressed_at']).where('owner_id', '=', ownerId).where('name', '=', name).forUpdate().executeTakeFirst();
+        if (!row) return null;
+        const pressed = row.pressed_at && row.pressed_at.getTime() > Date.now() - 2 * WAITING_MS ? row.pressed : null;
+        // Told once. An agent that has been told is no longer waiting.
+        await trx
+          .updateTable('projects')
+          .set({ pressed: null, pressed_at: null, agent_waiting_until: pressed ? null : new Date(Date.now() + WAITING_MS) })
+          .where('id', '=', row.id)
+          .execute();
+        return { pressed };
+      });
     },
     async listRevisions(projectId) {
       const rows = await db

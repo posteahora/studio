@@ -10,9 +10,12 @@ import { useState } from 'react';
 import { Icon } from '@/components/icons';
 import { NewVideoDialog } from '@/components/new-video';
 import { LoadError } from '@/components/query-state';
+import { SayToClaude } from '@/components/say-to-claude';
+import { StudioStopped } from '@/components/studio-stopped';
 import { Segment } from '@/components/segment';
-import { api, unwrap } from '@/lib/api';
+import { api, ApiError, unwrap } from '@/lib/api';
 import { when } from '@/lib/clock';
+import { useInClaude } from '@/lib/in-claude';
 import { finishedVideo } from '@/lib/finished-video';
 import { projectsQuery } from '@/lib/queries/projects';
 import { saveLink } from '@/lib/save-link';
@@ -97,11 +100,29 @@ export function Projects() {
   const projects = useQuery({ ...projectsQuery, refetchInterval: 8000 });
   const [creating, create] = useDisclosure(false);
   const [filter, setFilter] = useState<Filter>('all');
+  const inClaude = useInClaude();
   // What is put away shows only under "Archived".
   const live = (projects.data ?? []).filter((project) => !project.archivedAt);
   const archived = (projects.data ?? []).filter((project) => project.archivedAt);
   const final = live.filter((project) => project.finishedAt);
   const shown = filter === 'archived' ? archived : filter === 'final' ? final : filter === 'progress' ? live.filter((project) => !project.finishedAt) : live;
+  if (inClaude && projects.isError && projects.error instanceof ApiError && projects.error.status === 0) return <StudioStopped onRetry={() => void projects.refetch()} />;
+  // Beside the chat the first video starts in the chat: the page says so and waits for it.
+  if (inClaude && projects.data?.length === 0) {
+    return (
+      <div className="cs-panel cs-panel-card">
+        <Stack gap="md" align="flex-start">
+          <Title order={1}>{t('Tell Claude what your video is about')}</Title>
+          <Text>{t('Write it in the chat, or add a clip of you talking there. Your storyboard will appear here.')}</Text>
+          <Text size="sm" c="dimmed">
+            {t('Tap one to copy it:')}
+          </Text>
+          <SayToClaude words={t('Make a video from my clip')} />
+          <SayToClaude words={t('Make a video about my bakery')} />
+        </Stack>
+      </div>
+    );
+  }
   const grid = { base: 2, sm: 3, md: 4, lg: 5, xl: 6 };
 
   return (

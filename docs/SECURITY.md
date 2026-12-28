@@ -47,6 +47,8 @@ API key into a user and marks how they arrived (a person's session, an OAuth cli
 **Actions only a person may take are `auth: 'session'`** — approving, finishing and reopening a project,
 and every API-key and stored-secret route. An API key or an OAuth client calling one gets 403. There is no
 approve tool on the MCP server, and there must never be one: approval is the human's, given in the web app.
+Telling a waiting agent what was pressed on the page (`projects.press`) is one of them too: an agent can wait for the
+person (`contentskills_wait_for_user`), and cannot press for them. Being told of a press approves nothing by itself.
 
 **Every query is scoped to the owner.** The database client connects as a privileged role and bypasses
 row-level security (`packages/db/src/client.ts`), so each service scopes every read and write by `owner_id`

@@ -91,6 +91,9 @@ export const ProjectRevision = Type.Object({
 const Params = Type.Object({ name: ProjectName });
 const Source = Type.Optional(Type.Union([Type.Literal('web'), Type.Literal('mcp'), Type.Literal('api')]));
 
+/** `changes`: "Send to Claude", with notes on the storyboard. `video`: they approved it and the video is being made. */
+const Pressed = Type.Union([Type.Literal('changes'), Type.Literal('video')]);
+
 export const projects = {
   list: defineRoute({
     method: 'GET',
@@ -160,6 +163,27 @@ export const projects = {
     tags: ['projects'],
     params: Params,
     response: Project,
+  }),
+  press: defineRoute({
+    method: 'POST',
+    path: '/v1/projects/:name/press',
+    // Only the user presses a button on the page: an agent cannot tell another one, or itself, that they did.
+    auth: 'session',
+    summary: 'Tell the agent waiting on this project that the user is done choosing, or has asked for the video',
+    tags: ['projects'],
+    params: Params,
+    body: Type.Object({ what: Pressed }, { additionalProperties: false }),
+    /** False: no agent is waiting, so the user has to tell theirs in the chat. */
+    response: Type.Object({ heard: Type.Boolean() }),
+  }),
+  waitForPress: defineRoute({
+    method: 'POST',
+    path: '/v1/projects/:name/press/wait',
+    auth: 'user',
+    summary: 'As a waiting agent: what the user has pressed, if anything. Counts as waiting for a few seconds more, so ask again within them',
+    tags: ['projects'],
+    params: Params,
+    response: Type.Object({ pressed: Nullable(Pressed) }),
   }),
   preview: defineRoute({
     method: 'POST',

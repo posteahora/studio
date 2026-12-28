@@ -10,6 +10,14 @@ export interface ToolContext {
   fetch: typeof fetch;
 }
 
+/** The call a tool is answering, for one that takes long. */
+export interface ToolCall {
+  /** Aborted when the client has gone or has stopped the call. */
+  signal: AbortSignal;
+  /** Tells the client the tool is still at work, or null when it did not ask to be told. */
+  alive: (() => Promise<void>) | null;
+}
+
 /** Thrown by a tool to tell the model what went wrong, in words it can act on. */
 export class ToolError extends Error {}
 
@@ -24,7 +32,9 @@ export interface Tool<I extends TObject = TObject> {
   readOnly: boolean;
   /** True when the tool deletes or overwrites something that cannot be brought back. */
   destructive?: boolean;
-  run(input: Static<I>, context: ToolContext): Promise<unknown>;
+  /** True when the tool waits for the user: its answer is a stream, so the client sees it is alive (server.ts). */
+  waits?: boolean;
+  run(input: Static<I>, context: ToolContext, call: ToolCall): Promise<unknown>;
 }
 
 export const defineTool = <I extends TObject>(tool: Tool<I>): Tool<I> => tool;
