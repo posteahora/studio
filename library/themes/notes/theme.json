@@ -1,0 +1,173 @@
+{
+  "id": "notes",
+  "title": "Notes",
+  "summary": "A sheet of squared paper: a textbook face, a pen that circles and underlines, a marker under what matters, pictures held with tape. Twelve colour sets. For teaching, languages, science, psychology, how to learn.",
+  "preview": [
+    "moments/cover-page@1.7",
+    "text/number",
+    "effects/yellow_wall + overlays/tip",
+    "transitions/marker_strokes",
+    "moments/checklist@1.4",
+    "d3/plan",
+    "effects/ink_print + overlays/thinking",
+    "three/pile@1.2"
+  ],
+  "categories": [
+    "text",
+    "moments",
+    "overlays",
+    "d3",
+    "three",
+    "transitions",
+    "effects",
+    "fonts",
+    "captions"
+  ],
+  "pieceFonts": [
+    "500 20px Literata",
+    "400 20px \"Shantell Sans\"",
+    "500 20px Lora",
+    "500 20px Caveat",
+    "400 20px \"Source Serif 4\"",
+    "400 20px Kalam",
+    "400 20px Merriweather",
+    "400 20px \"Patrick Hand\"",
+    "400 20px \"PT Serif\"",
+    "400 20px Pangolin",
+    "400 20px Bitter",
+    "500 20px \"Zilla Slab\"",
+    "300 20px Kalam",
+    "400 20px \"Roboto Slab\"",
+    "400 20px \"IBM Plex Serif\"",
+    "400 20px Handlee",
+    "400 20px Spectral",
+    "500 20px Piazzolla",
+    "500 20px Alegreya"
+  ],
+  "look": {
+    "surface": "#FBFCFE",
+    "ink": "#1E2A44",
+    "dim": "#5A6070",
+    "line": "#1E2A44",
+    "accent": "#2F5BD0",
+    "accent2": "#FFE362",
+    "head": "Literata",
+    "headWeight": 500,
+    "body": "Shantell Sans",
+    "mono": "Shantell Sans",
+    "card": "outline",
+    "radius": 0
+  },
+  "colors": {
+    "paper": "#fbfcfe",
+    "card": "#ffffff",
+    "ink": "#1e2a44",
+    "dim": "#5a6070",
+    "line": "#1e2a44",
+    "blue": "#2f5bd0"
+  },
+  "frame": {
+    "background": "#FBFCFE",
+    "headingFont": "Literata",
+    "headingColor": "#1E2A44",
+    "ground": "light"
+  },
+  "palettes": [
+    {
+      "id": "blue-pen",
+      "title": "Blue pen, yellow marker",
+      "main": "#2F5BD0",
+      "dark": "#1E2A44",
+      "light": "#FBFCFE",
+      "second": "#FFE362"
+    },
+    {
+      "id": "green-pen",
+      "title": "Green pen",
+      "main": "#1F7A4D",
+      "dark": "#1D3326",
+      "light": "#FBFDFB",
+      "second": "#D3F07A"
+    },
+    {
+      "id": "black-pen",
+      "title": "Black pen, peach marker",
+      "main": "#3A3A3A",
+      "dark": "#1A1A1A",
+      "light": "#FFFFFF",
+      "second": "#FFC58A"
+    },
+    {
+      "id": "pink-marker",
+      "title": "Blue pen, pink marker",
+      "main": "#3B4BB0",
+      "dark": "#25253F",
+      "light": "#FCFBFD",
+      "second": "#FFC3D6"
+    },
+    {
+      "id": "kraft-paper",
+      "title": "Kraft paper",
+      "main": "#8A4B1F",
+      "dark": "#3A2A1C",
+      "light": "#F1E7D6",
+      "second": "#FFD37A"
+    },
+    {
+      "id": "sea-pen",
+      "title": "Sea pen, blue marker",
+      "main": "#0F6E84",
+      "dark": "#16313A",
+      "light": "#FBFCFC",
+      "second": "#A9E4F2"
+    },
+    {
+      "id": "plum-pen",
+      "title": "Plum pen",
+      "main": "#8A3B78",
+      "dark": "#3A2033",
+      "light": "#FDFBFC",
+      "second": "#FFE08A"
+    },
+    {
+      "id": "yellow-pad",
+      "title": "Yellow pad",
+      "main": "#2A4FA8",
+      "dark": "#2B2A1C",
+      "light": "#FFF6C9",
+      "second": "#FFC94D"
+    },
+    {
+      "id": "orange-pen",
+      "title": "Orange pen",
+      "main": "#B9520E",
+      "dark": "#20302F",
+      "light": "#FCFCFA",
+      "second": "#C9EBD9"
+    },
+    {
+      "id": "blackboard",
+      "title": "Blackboard",
+      "main": "#F4D57A",
+      "dark": "#21463B",
+      "light": "#F5F2E6",
+      "second": "#45735F"
+    },
+    {
+      "id": "blueprint",
+      "title": "Blueprint",
+      "main": "#9FD0FF",
+      "dark": "#1B3E6F",
+      "light": "#F2F6FB",
+      "second": "#3F6FA8"
+    },
+    {
+      "id": "night",
+      "title": "Night",
+      "main": "#FFB871",
+      "dark": "#1D1F24",
+      "light": "#F0EEE8",
+      "second": "#64512F"
+    }
+  ]
+}

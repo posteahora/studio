@@ -1,0 +1,163 @@
+{
+  "id": "fonts",
+  "title": "Fonts",
+  "summary": "13 faces in twelve pairs, made for this theme. All bundled locally with open licences.",
+  "usage": "Leave \"style\" out and the theme wears Jost. Another pair for a whole video: \"style\": {\"fonts\": {\"display\": \"Josefin Sans\", \"text\": \"Josefin Sans\"}}; its letters are fitted to the same places. Each names its partner in its note.",
+  "groups": [
+    "Headings",
+    "Small words"
+  ],
+  "items": [
+    {
+      "id": "jost",
+      "family": "Jost",
+      "file": "files/Jost-Variable.ttf",
+      "group": "Headings",
+      "weights": [
+        100,
+        900
+      ],
+      "note": "Geometry of the twenties. Has Russian letters. One family for everything.",
+      "license": "OFL-1.1"
+    },
+    {
+      "id": "josefin-sans",
+      "family": "Josefin Sans",
+      "file": "files/JosefinSans-Variable.ttf",
+      "group": "Headings",
+      "weights": [
+        100,
+        900
+      ],
+      "note": "Thinner and more graceful, low small letters. One family for everything.",
+      "license": "OFL-1.1"
+    },
+    {
+      "id": "poppins",
+      "family": "Poppins",
+      "file": "files/Poppins-Light.ttf",
+      "group": "Headings",
+      "weights": [
+        300
+      ],
+      "note": "Even circles, modern. One family for everything.",
+      "license": "OFL-1.1"
+    },
+    {
+      "id": "poppins-400",
+      "family": "Poppins",
+      "file": "files/Poppins-Regular.ttf",
+      "group": "Small words",
+      "weights": [
+        400
+      ],
+      "note": "Small words of Poppins.",
+      "license": "OFL-1.1"
+    },
+    {
+      "id": "montserrat",
+      "family": "Montserrat",
+      "file": "files/Montserrat-Variable.ttf",
+      "group": "Headings",
+      "weights": [
+        100,
+        900
+      ],
+      "note": "Wide and open. Has Russian letters. One family for everything.",
+      "license": "OFL-1.1"
+    },
+    {
+      "id": "urbanist",
+      "family": "Urbanist",
+      "file": "files/Urbanist-Variable.ttf",
+      "group": "Headings",
+      "weights": [
+        100,
+        900
+      ],
+      "note": "Thin, clean round figures. One family for everything.",
+      "license": "OFL-1.1"
+    },
+    {
+      "id": "raleway",
+      "family": "Raleway",
+      "file": "files/Raleway-Variable.ttf",
+      "group": "Headings",
+      "weights": [
+        100,
+        900
+      ],
+      "note": "Light and dressy: beauty, style. Has Russian letters. One family for everything.",
+      "license": "OFL-1.1"
+    },
+    {
+      "id": "tenor-sans",
+      "family": "Tenor Sans",
+      "file": "files/TenorSans-Regular.ttf",
+      "group": "Headings",
+      "weights": [
+        400
+      ],
+      "note": "No serifs but the bend of a book face: therapy, yoga. Has Russian letters. One family for everything.",
+      "license": "OFL-1.1"
+    },
+    {
+      "id": "questrial",
+      "family": "Questrial",
+      "file": "files/Questrial-Regular.ttf",
+      "group": "Headings",
+      "weights": [
+        400
+      ],
+      "note": "Plain and soft. One family for everything.",
+      "license": "OFL-1.1"
+    },
+    {
+      "id": "didact-gothic",
+      "family": "Didact Gothic",
+      "file": "files/DidactGothic-Regular.ttf",
+      "group": "Headings",
+      "weights": [
+        400
+      ],
+      "note": "Letters of a copybook, very clear. Has Russian letters. One family for everything.",
+      "license": "OFL-1.1"
+    },
+    {
+      "id": "outfit",
+      "family": "Outfit",
+      "file": "files/Outfit-Variable.ttf",
+      "group": "Headings",
+      "weights": [
+        100,
+        900
+      ],
+      "note": "Geometry with short tails, compact. One family for everything.",
+      "license": "OFL-1.1"
+    },
+    {
+      "id": "red-hat-display",
+      "family": "Red Hat Display",
+      "file": "files/RedHatDisplay-Variable.ttf",
+      "group": "Headings",
+      "weights": [
+        100,
+        900
+      ],
+      "note": "A little wider, calm. One family for everything.",
+      "license": "OFL-1.1"
+    },
+    {
+      "id": "afacad",
+      "family": "Afacad",
+      "file": "files/Afacad-Variable.ttf",
+      "group": "Headings",
+      "weights": [
+        100,
+        900
+      ],
+      "note": "Warm and quiet, takes little room. One family for everything.",
+      "license": "OFL-1.1"
+    }
+  ]
+}

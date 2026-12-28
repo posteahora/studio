@@ -1,0 +1,198 @@
+{
+  "id": "transitions",
+  "title": "Transitions",
+  "summary": "Eighteen transitions of the theme's own, six for each look. Each is made for one pair of pictures (the speaker, a screen of words or figures, a picture).",
+  "usage": "A plain cut is the default; a transition stands where the thought changes, two or three in 30 seconds. Choose by what is on each side of the cut (the groups) and by the look the video wears (\"variant\"): one made for another look is refused. In a footage storyboard, at the cut where a full-screen cutaway starts or ends, or at a jump cut: \"transitions\": [{\"name\": \"screen_switches\", \"at\": 7.8, \"seconds\": 0.8}]. On a shot (the transition INTO it from the shot before): {\"transition\": {\"name\": \"typed_over\", \"seconds\": 1.0}}. Keep each near the length it names. Shaders: transitions/theme_transitions.py.",
+  "groups": [
+    "Speaker to picture",
+    "Speaker to screen",
+    "Screen to screen",
+    "Screen to picture",
+    "Screen to speaker",
+    "Picture to screen",
+    "Picture to picture",
+    "Picture to speaker"
+  ],
+  "items": [
+    {
+      "id": "screen_switches",
+      "name": "Screen switches",
+      "group": "Speaker to picture",
+      "variant": "bridge",
+      "src": "clips/screen_switches.mp4",
+      "portrait": true,
+      "seconds": 0.8,
+      "description": "Two dark halves with a lit edge close over the picture and open on the next one. The signature of the look Interface."
+    },
+    {
+      "id": "typed_over",
+      "name": "Typed over",
+      "group": "Speaker to picture",
+      "variant": "terminal",
+      "src": "clips/typed_over.mp4",
+      "portrait": true,
+      "seconds": 1.0,
+      "description": "Letter cells of a terminal fill the screen in no order, go dark and open on the next picture. The signature of the look Terminal."
+    },
+    {
+      "id": "sun_sets",
+      "name": "Sun over the sea",
+      "group": "Speaker to picture",
+      "variant": "coast",
+      "src": "clips/sun_sets.mp4",
+      "portrait": true,
+      "seconds": 1.0,
+      "description": "A warm sun rises over the picture until it is all light, and the next one stands in it. The signature of the look Coast at night."
+    },
+    {
+      "id": "next_panel",
+      "name": "Next panel",
+      "group": "Speaker to screen",
+      "variant": "bridge",
+      "src": "clips/next_panel.mp4",
+      "portrait": true,
+      "seconds": 0.9,
+      "description": "The screen steps back to a panel, the next one slides in beside it and comes up. For steps and examples."
+    },
+    {
+      "id": "lines_run",
+      "name": "Lines run",
+      "group": "Speaker to screen",
+      "variant": "terminal",
+      "src": "clips/lines_run.mp4",
+      "portrait": true,
+      "seconds": 0.8,
+      "description": "Dark lines run in one after another, some of them lit, and become the next picture. For a list, a plan."
+    },
+    {
+      "id": "evening_tide",
+      "name": "Evening tide",
+      "group": "Speaker to screen",
+      "variant": "coast",
+      "src": "clips/evening_tide.mp4",
+      "portrait": true,
+      "seconds": 1.0,
+      "description": "Two soft waves rise over the picture, and the next one after them. For a new part, another evening."
+    },
+    {
+      "id": "data_blocks",
+      "name": "Blocks of data",
+      "group": "Screen to screen",
+      "variant": "bridge",
+      "src": "clips/data_blocks.mp4",
+      "portrait": true,
+      "seconds": 0.9,
+      "description": "Dark blocks with a few lit ones fill the frame from the corner and turn into the next picture. For figures and points in a row."
+    },
+    {
+      "id": "locked_on",
+      "name": "Locked on",
+      "group": "Screen to picture",
+      "variant": "bridge",
+      "src": "clips/locked_on.mp4",
+      "portrait": true,
+      "seconds": 0.9,
+      "description": "A dark screen comes, a picture opens on it in a lit line and grows to every edge. From words to a picture."
+    },
+    {
+      "id": "window_opens_up",
+      "name": "Window opens",
+      "group": "Screen to picture",
+      "variant": "terminal",
+      "src": "clips/window_opens_up.mp4",
+      "portrait": true,
+      "seconds": 0.8,
+      "description": "A dark screen comes, a small window opens on it and grows over the frame. From words to a picture."
+    },
+    {
+      "id": "neon_on",
+      "name": "Neon comes on",
+      "group": "Screen to picture",
+      "variant": "coast",
+      "src": "clips/neon_on.mp4",
+      "portrait": true,
+      "seconds": 0.9,
+      "description": "It gets dark, a line of light runs across, and the next picture opens out of it. For a reveal."
+    },
+    {
+      "id": "screen_cleared",
+      "name": "Screen cleared",
+      "group": "Screen to speaker",
+      "variant": "terminal",
+      "src": "clips/screen_cleared.mp4",
+      "portrait": true,
+      "seconds": 0.7,
+      "description": "A dark screen with a lit edge runs up over the picture and goes on. For a new part."
+    },
+    {
+      "id": "neon_rings",
+      "name": "Rings of neon",
+      "group": "Picture to screen",
+      "variant": "coast",
+      "src": "clips/neon_rings.mp4",
+      "portrait": true,
+      "seconds": 0.9,
+      "description": "Dark rings with a lit one between them open one inside another, and the next picture last. For a result, a surprise."
+    },
+    {
+      "id": "scan_light",
+      "name": "Line of a scanner",
+      "group": "Picture to picture",
+      "variant": "bridge",
+      "src": "clips/scan_light.mp4",
+      "portrait": true,
+      "seconds": 0.8,
+      "description": "A lit line passes over the picture, and behind it is the next one. For a closer look, a check."
+    },
+    {
+      "id": "gathers_up",
+      "name": "Gathers from squares",
+      "group": "Picture to picture",
+      "variant": "terminal",
+      "src": "clips/gathers_up.mp4",
+      "portrait": true,
+      "seconds": 0.8,
+      "description": "The picture falls apart into large squares, and the next one gathers out of them. For before and after, an example."
+    },
+    {
+      "id": "coast_lights",
+      "name": "Lights of the coast",
+      "group": "Picture to picture",
+      "variant": "coast",
+      "src": "clips/coast_lights.mp4",
+      "portrait": true,
+      "seconds": 1.0,
+      "description": "It gets dark, soft lights come up all over the frame, and the next picture is seen in them. For an evening, a city, a mood."
+    },
+    {
+      "id": "signal_line",
+      "name": "Line of the signal",
+      "group": "Picture to speaker",
+      "variant": "bridge",
+      "src": "clips/signal_line.mp4",
+      "portrait": true,
+      "seconds": 0.6,
+      "description": "A thin lit line crosses the frame and leaves the next picture behind it. The quietest one, for every day."
+    },
+    {
+      "id": "next_line",
+      "name": "Next line",
+      "group": "Picture to speaker",
+      "variant": "terminal",
+      "src": "clips/next_line.mp4",
+      "portrait": true,
+      "seconds": 0.6,
+      "description": "The next screen pushes this one up, as a new line does. The quietest one, for every day."
+    },
+    {
+      "id": "horizon_line",
+      "name": "Horizon",
+      "group": "Picture to speaker",
+      "variant": "coast",
+      "src": "clips/horizon_line.mp4",
+      "portrait": true,
+      "seconds": 0.6,
+      "description": "A warm line goes up the frame and leaves the next picture behind it. The quietest one, for every day."
+    }
+  ]
+}

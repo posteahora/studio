@@ -1,0 +1,198 @@
+{
+  "id": "transitions",
+  "title": "Transitions",
+  "summary": "Eighteen transitions of the theme's own, six for each look. Each is made for one pair of pictures (the speaker, a screen of words or figures, a picture).",
+  "usage": "A plain cut is the default; a transition stands where the thought changes, two or three in 30 seconds. Choose by what is on each side of the cut (the groups) and by the look the video wears (\"variant\"): one made for another look is refused. In a footage storyboard, at the cut where a full-screen cutaway starts or ends, or at a jump cut: \"transitions\": [{\"name\": \"old_projector\", \"at\": 7.8, \"seconds\": 1.0}]. On a shot (the transition INTO it from the shot before): {\"transition\": {\"name\": \"files_drawn\", \"seconds\": 0.9}}. Keep each near the length it names. Shaders: transitions/theme_transitions.py.",
+  "groups": [
+    "Speaker to picture",
+    "Speaker to screen",
+    "Screen to screen",
+    "Screen to picture",
+    "Screen to speaker",
+    "Picture to screen",
+    "Picture to picture",
+    "Picture to speaker"
+  ],
+  "items": [
+    {
+      "id": "old_projector",
+      "name": "Light of a projector",
+      "group": "Speaker to picture",
+      "variant": "chapter",
+      "src": "clips/old_projector.mp4",
+      "portrait": true,
+      "seconds": 1.0,
+      "description": "It gets dark, a line of warm light runs across, and the next picture opens out of it. The signature of the look Documentary."
+    },
+    {
+      "id": "files_drawn",
+      "name": "Files out of a drawer",
+      "group": "Speaker to picture",
+      "variant": "file",
+      "src": "clips/files_drawn.mp4",
+      "portrait": true,
+      "seconds": 0.9,
+      "description": "Files with tabs come up one after another, and the last one becomes the next screen. The signature of the look The file."
+    },
+    {
+      "id": "map_opens",
+      "name": "Map opens",
+      "group": "Speaker to picture",
+      "variant": "map",
+      "src": "clips/map_opens.mp4",
+      "portrait": true,
+      "seconds": 1.1,
+      "description": "A folded map is opened part by part, and the next picture is on it. The signature of the look Old map."
+    },
+    {
+      "id": "torn_years",
+      "name": "Torn pages",
+      "group": "Speaker to screen",
+      "variant": "chapter",
+      "src": "clips/torn_years.mp4",
+      "portrait": true,
+      "seconds": 1.0,
+      "description": "A torn page and a dark sheet pass one behind another, and the next picture after them. For another time, a new chapter."
+    },
+    {
+      "id": "words_censored",
+      "name": "Censored",
+      "group": "Speaker to screen",
+      "variant": "file",
+      "src": "clips/words_censored.mp4",
+      "portrait": true,
+      "seconds": 0.9,
+      "description": "The lines of a text are blacked out one after another and open on the next picture. For a secret, a turn."
+    },
+    {
+      "id": "coastlines",
+      "name": "Coasts",
+      "group": "Speaker to screen",
+      "variant": "map",
+      "src": "clips/coastlines.mp4",
+      "portrait": true,
+      "seconds": 1.0,
+      "description": "Two coasts pass one behind another, and the next picture after them. For a journey, another land."
+    },
+    {
+      "id": "chapter_doors",
+      "name": "Doors of a chapter",
+      "group": "Screen to screen",
+      "variant": "chapter",
+      "src": "clips/chapter_doors.mp4",
+      "portrait": true,
+      "seconds": 0.9,
+      "description": "Two dark halves with an edge of brass close over the picture and open on the next one. For a new chapter."
+    },
+    {
+      "id": "page_over",
+      "name": "Sheet turned over",
+      "group": "Screen to screen",
+      "variant": "file",
+      "src": "clips/page_over.mp4",
+      "portrait": true,
+      "seconds": 0.8,
+      "description": "A sheet of the file is turned up over its clip. For the next fact."
+    },
+    {
+      "id": "compass_turn",
+      "name": "Hand of a compass",
+      "group": "Screen to screen",
+      "variant": "map",
+      "src": "clips/compass_turn.mp4",
+      "portrait": true,
+      "seconds": 0.9,
+      "description": "A hand goes round once, the colour behind it and then the next picture. For a turn, time, a way."
+    },
+    {
+      "id": "brass_frame",
+      "name": "Brass frame",
+      "group": "Screen to picture",
+      "variant": "chapter",
+      "src": "clips/brass_frame.mp4",
+      "portrait": true,
+      "seconds": 0.9,
+      "description": "A dark ground comes, a picture in a thin frame of brass opens on it and grows over the frame. From words to a picture."
+    },
+    {
+      "id": "print_on_file",
+      "name": "Photograph in the file",
+      "group": "Screen to picture",
+      "variant": "file",
+      "src": "clips/print_on_file.mp4",
+      "portrait": true,
+      "seconds": 0.9,
+      "description": "A photograph is laid on the sheet, straightens and fills the frame. For a proof, a person, a place."
+    },
+    {
+      "id": "spyglass",
+      "name": "Spyglass",
+      "group": "Screen to picture",
+      "variant": "map",
+      "src": "clips/spyglass.mp4",
+      "portrait": true,
+      "seconds": 0.9,
+      "description": "A round glass with an edge of brass opens from the middle. For a detail, a place seen from afar."
+    },
+    {
+      "id": "copy_of_file",
+      "name": "Copy of a page",
+      "group": "Picture to screen",
+      "variant": "file",
+      "src": "clips/copy_of_file.mp4",
+      "portrait": true,
+      "seconds": 0.9,
+      "description": "A bar of light passes over the page, and the next picture is behind it. For a closer look."
+    },
+    {
+      "id": "into_the_past",
+      "name": "Into the past",
+      "group": "Picture to picture",
+      "variant": "chapter",
+      "src": "clips/into_the_past.mp4",
+      "portrait": true,
+      "seconds": 0.9,
+      "description": "The picture goes into deep blue, and the next one comes out of it. For years that have passed."
+    },
+    {
+      "id": "ink_on_map",
+      "name": "Ink on the map",
+      "group": "Picture to picture",
+      "variant": "map",
+      "src": "clips/ink_on_map.mp4",
+      "portrait": true,
+      "seconds": 1.0,
+      "description": "A drop of ink spreads with an uneven edge, and the next picture comes out in it. For a region, a memory."
+    },
+    {
+      "id": "narrow_line",
+      "name": "Line of brass",
+      "group": "Picture to speaker",
+      "variant": "chapter",
+      "src": "clips/narrow_line.mp4",
+      "portrait": true,
+      "seconds": 0.6,
+      "description": "A thin line of brass crosses the frame and leaves the next picture behind it. The quietest one, for every day."
+    },
+    {
+      "id": "next_file",
+      "name": "Next page",
+      "group": "Picture to speaker",
+      "variant": "file",
+      "src": "clips/next_file.mp4",
+      "portrait": true,
+      "seconds": 0.6,
+      "description": "The next page pushes this one out. The quietest one, for every day."
+    },
+    {
+      "id": "route_line",
+      "name": "Route goes on",
+      "group": "Picture to speaker",
+      "variant": "map",
+      "src": "clips/route_line.mp4",
+      "portrait": true,
+      "seconds": 0.6,
+      "description": "A line goes up the frame on a slight slant and leaves the next picture behind it. The quietest one, for every day."
+    }
+  ]
+}

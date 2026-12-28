@@ -5,12 +5,12 @@ storyboard and sends you a link; you watch the live preview, leave notes, and ap
 download it, or publish it to 15 social networks with [PosteAhora](https://posteahora.com).
 
 <p>
-<img src="docs/readme/themes/minimal.jpg" width="130" alt="minimal">
-<img src="docs/readme/themes/collage.jpg" width="130" alt="collage">
-<img src="docs/readme/themes/comic.jpg" width="130" alt="comic">
-<img src="docs/readme/themes/newsprint.jpg" width="130" alt="newsprint">
-<img src="docs/readme/themes/chalkboard.jpg" width="130" alt="chalkboard">
-<img src="docs/readme/themes/futuristic.jpg" width="130" alt="futuristic">
+<img src="docs/readme/themes/nordic.jpg" width="130" alt="nordic">
+<img src="docs/readme/themes/cutout.jpg" width="130" alt="cutout">
+<img src="docs/readme/themes/inked.jpg" width="130" alt="inked">
+<img src="docs/readme/themes/press.jpg" width="130" alt="press">
+<img src="docs/readme/themes/lesson.jpg" width="130" alt="lesson">
+<img src="docs/readme/themes/signal.jpg" width="130" alt="signal">
 </p>
 
 PosteAhora Studio builds on an earlier open-source project released under the MIT License: the first version of the library
@@ -111,7 +111,7 @@ Give your agent a file's path, or drag the video into the chat, when a prompt ne
 | Edit a video | `edit this video: ~/Downloads/take1.mov` |
 | Edit a video in a style you like | `edit this video in the style of ~/Downloads/reel.mp4` (or paste a public reel link) |
 | Add an effect | `add the spatial windows effect behind me` |
-| Pick a whole look | `make it in the neon-coast theme` |
+| Pick a whole look | `make it in the signal theme` |
 | Plan a week of posts and carousels | `plan my week` or `create a carousel style from these screenshots` |
 | Open the web app | `open my studio` |
 | Post to social media | `post this video to Instagram and TikTok` (through [PosteAhora](https://posteahora.com), a paid service of its own) |
@@ -148,26 +148,31 @@ The full guide, with more prompts, is [docs/GUIDE.md](docs/GUIDE.md). The storyb
 | Preview | Theme | Look |
 | --- | --- | --- |
 | <img src="docs/readme/themes/modern.jpg" width="110" alt="modern"> | `modern` | Leaning plates and a slanted cut across the picture, one very bold condensed face. 12 colour sets, or your own colours. |
+| <img src="docs/readme/themes/game.jpg" width="110" alt="game"> | `game` | A video as a game, in five looks: platformer, quest, arcade, mobile game, open world. The person stays as filmed and the world round them plays. 24 text scenes, 34 overlays, 24 charts, 13 scenes in 3D, 20 scenes with your video, 24 transitions, 12 filters, 15 caption styles, 12 colour sets. |
+| <img src="docs/readme/themes/inked.jpg" width="110" alt="inked"> | `inked` | Comic: the shot itself becomes the drawing. Three looks: the cover of an issue, a graphic novel, or a filmed person in a drawn world. 24 text scenes, 37 overlays, 23 charts, 11 scenes in 3D, 19 scenes with your video, 18 transitions, 12 filters, 15 caption styles, 12 colour sets. |
+| <img src="docs/readme/themes/manga.jpg" width="110" alt="manga"> | `manga` | Manga: a black and white page of ink, dots and lines of speed, and the person in colour. 24 text scenes, 37 overlays, 23 charts, 11 scenes in 3D, 19 scenes with your video, 12 transitions, 10 filters, 10 caption styles, 12 colour sets. |
+| <img src="docs/readme/themes/magazine.jpg" width="110" alt="magazine"> | `magazine` | A page of a quiet magazine: an upright serif and its italic, pictures down to the edge, one dash of colour. For food, travel, beauty, books. 24 text scenes, 35 overlays, 23 charts, 7 scenes in 3D, 17 scenes with your video, 12 transitions, 12 filters, 12 caption styles, 12 colour sets. |
+| <img src="docs/readme/themes/notes.jpg" width="110" alt="notes"> | `notes` | A sheet of squared paper: a pen that circles and underlines, a marker, pictures held with tape. For teaching, languages, psychology. 24 text scenes, 35 overlays, 23 charts, 7 scenes in 3D, 17 scenes with your video, 12 transitions, 12 filters, 12 caption styles, 12 colour sets. |
+| <img src="docs/readme/themes/report.jpg" width="110" alt="report"> | `report` | A clear statement: figures in a typewriter face, rules, a dark card with a warm dash. For personal finance, business, property. 24 text scenes, 35 overlays, 23 charts, 7 scenes in 3D, 17 scenes with your video, 12 transitions, 12 filters, 12 caption styles, 12 colour sets. |
+| <img src="docs/readme/themes/planner.jpg" width="110" alt="planner"> | `planner` | Index cards with tabs in soft colours and boxes to tick. For productivity, habits, planning, family. 24 text scenes, 35 overlays, 23 charts, 7 scenes in 3D, 17 scenes with your video, 12 transitions, 12 filters, 12 caption styles, 12 colour sets. |
+| <img src="docs/readme/themes/label.jpg" width="110" alt="label"> | `label` | The label on a good jar: a straight box, one thin line, narrow capitals and a sturdy serif. For recipes, coffee, handmade things. 24 text scenes, 35 overlays, 23 charts, 7 scenes in 3D, 17 scenes with your video, 12 transitions, 12 filters, 12 caption styles, 12 colour sets. |
+| <img src="docs/readme/themes/cover.jpg" width="110" alt="cover"> | `cover` | A quiet field, thin letters and one circle on a screen. For psychology, coaching, meditation, books. 24 text scenes, 35 overlays, 23 charts, 7 scenes in 3D, 17 scenes with your video, 12 transitions, 12 filters, 12 caption styles, 12 colour sets. |
+| <img src="docs/readme/themes/signs.jpg" width="110" alt="signs"> | `signs` | The picture goes to every edge and one sign lies on it, with an arrow where to go. For step by step advice, careers, travel. 24 text scenes, 35 overlays, 23 charts, 7 scenes in 3D, 17 scenes with your video, 12 transitions, 12 filters, 12 caption styles, 12 colour sets. |
+| <img src="docs/readme/themes/drive.jpg" width="110" alt="drive"> | `drive` | The calm screens of a car, in three looks: a map with white cards, a line of light in the dark, a showroom. For services, finance, technology, property. 24 text scenes, 35 overlays, 23 charts, 7 scenes in 3D, 17 scenes with your video, 18 transitions, 12 filters, 15 caption styles, 12 colour sets. |
+| <img src="docs/readme/themes/pocket.jpg" width="110" alt="pocket"> | `pocket` | The screens of a phone, in three looks: frosted glass, a locked screen with notices, lists and bubbles. For apps, habits, psychology, travel. 24 text scenes, 35 overlays, 23 charts, 7 scenes in 3D, 17 scenes with your video, 18 transitions, 13 filters, 15 caption styles, 12 colour sets. |
+| <img src="docs/readme/themes/spell.jpg" width="110" alt="spell"> | `spell` | A school of magic, in three looks: old parchment, a castle at night, a living newspaper. For books, stories, herbs, crafts, travel. 24 text scenes, 35 overlays, 23 charts, 7 scenes in 3D, 17 scenes with your video, 18 transitions, 12 filters, 15 caption styles, 12 colour sets. |
+| <img src="docs/readme/themes/winter.jpg" width="110" alt="winter"> | `winter` | Christmas and the weeks round it, in three looks: knitted, an evening by the tree, a town cut from paper. For gifts, recipes, shops, families. 24 text scenes, 35 overlays, 23 charts, 7 scenes in 3D, 17 scenes with your video, 18 transitions, 12 filters, 15 caption styles, 12 colour sets. |
+| <img src="docs/readme/themes/grit.jpg" width="110" alt="grit"> | `grit` | Rough and by hand, in three looks: a photocopied zine, tape and a marker, torn posters. For strong opinions, music, sport, streetwear. 24 text scenes, 35 overlays, 23 charts, 7 scenes in 3D, 17 scenes with your video, 18 transitions, 12 filters, 15 caption styles, 12 colour sets. |
+| <img src="docs/readme/themes/cutout.jpg" width="110" alt="cutout"> | `cutout` | Cut and glued, in three looks: coloured paper, letters from magazines, torn layers. For children, art, food, travel, small shops. 24 text scenes, 35 overlays, 23 charts, 7 scenes in 3D, 17 scenes with your video, 18 transitions, 12 filters, 15 caption styles, 12 colour sets. |
+| <img src="docs/readme/themes/press.jpg" width="110" alt="press"> | `press` | Fresh from the press, in three looks: a front page, printed dots, cuttings with a marker. For news, reviews, business, study. 24 text scenes, 35 overlays, 23 charts, 7 scenes in 3D, 17 scenes with your video, 18 transitions, 12 filters, 15 caption styles, 12 colour sets. |
+| <img src="docs/readme/themes/days.jpg" width="110" alt="days"> | `days` | The everyday, kept, in three looks: instant photographs, a strip of film, a sunlit wall. For families, travel, home, beauty. 24 text scenes, 35 overlays, 23 charts, 7 scenes in 3D, 17 scenes with your video, 18 transitions, 12 filters, 15 caption styles, 12 colour sets. |
+| <img src="docs/readme/themes/archive.jpg" width="110" alt="archive"> | `archive` | The past, well kept, in three looks: a documentary, a file, an old map. For history, brands with a past, investigations, travel. 24 text scenes, 35 overlays, 23 charts, 7 scenes in 3D, 17 scenes with your video, 18 transitions, 12 filters, 15 caption styles, 12 colour sets. |
+| <img src="docs/readme/themes/signal.jpg" width="110" alt="signal"> | `signal` | Light on a dark screen, in three looks: an interface, a terminal, a neon coast. For technology, coding, music, travel. 24 text scenes, 35 overlays, 23 charts, 7 scenes in 3D, 17 scenes with your video, 18 transitions, 12 filters, 15 caption styles, 12 colour sets. |
+| <img src="docs/readme/themes/gloss.jpg" width="110" alt="gloss"> | `gloss` | Expensive and calm, in three looks: a deep field with gold, a magazine cover, smoked glass. For beauty, fashion, products, premium services. 24 text scenes, 35 overlays, 23 charts, 7 scenes in 3D, 17 scenes with your video, 18 transitions, 12 filters, 15 caption styles, 12 colour sets. |
+| <img src="docs/readme/themes/lesson.jpg" width="110" alt="lesson"> | `lesson` | Explained at the board, in three looks: chalk, a white board, a blueprint. For teaching, languages, plans, building, how things work. 24 text scenes, 35 overlays, 23 charts, 7 scenes in 3D, 17 scenes with your video, 18 transitions, 12 filters, 15 caption styles, 12 colour sets. |
+| <img src="docs/readme/themes/midnight.jpg" width="110" alt="midnight"> | `midnight` | Stories for the dark, in three looks: fog, found footage, a wall of clues. For scary stories, true crime, investigations, book and film reviews. 24 text scenes, 35 overlays, 23 charts, 7 scenes in 3D, 17 scenes with your video, 18 transitions, 12 filters, 15 caption styles, 12 colour sets. |
 | <img src="docs/readme/themes/nordic.jpg" width="110" alt="nordic"> | `nordic` | Quiet and light, thin letters, two looks: one hairline that does everything, or the video as a window on a white wall whose edge the words cross. Frosted glass as a filter. 21 text scenes, 23 overlays, 23 charts, 22 scenes in 3D, 37 scenes with your video, 24 transitions, 18 filters, 12 caption styles, 12 colour sets. |
 | <img src="docs/readme/themes/posteahora-launch.jpg" width="110" alt="posteahora-launch"> | `posteahora-launch` | One theme in four looks: speech bubbles, a bolt, a large interface, cut paper. Scenes that show a video being made from a chat with an AI app, 16 caption styles, 11 colour sets, or your own colours. |
-| <img src="docs/readme/themes/tech.jpg" width="110" alt="tech"> | `tech` | Rounded, glowing editorial style: frosted dark glass cards with large radii, a soft accent glow that fades in, big tabular numerals with a small dim unit, tracked mono labels, and springy eased motion that settles. Colours and fonts live in this file. |
-| <img src="docs/readme/themes/collage.jpg" width="110" alt="collage"> | `collage` | Hand-made magazine collage: ransom-note letters on torn paper tiles, tape, hand-drawn arrows and circles, cream, kraft and ink with tomato, sun, sky and pink. Snappy overshoot on a stepped 12 fps clock. 44 text pieces, 20 overlays, 12 charts, 4 paper 3D scenes, 12 lottie marks, 10 transitions and 15 picture effects (incl. text behind the head). |
-| <img src="docs/readme/themes/newsprint.jpg" width="110" alt="newsprint"> | `newsprint` | Paper look, faceless or on footage: warm paper with grain, one signal red, a mono header strip and a grotesk headline with a red italic-serif key word, springy white cards (phones, receipts, calendars, polls), rubber stamps and red marker circles. 19 text pieces, 34 overlays, 14 transitions and 26 picture effects. |
-| <img src="docs/readme/themes/phosphor.jpg" width="110" alt="phosphor"> | `phosphor` | Night terminal look, faceless or on footage: near-black ground with a dot grid and scanlines, one acid-lime accent, typed headlines with a block cursor, outline line art, mono readouts, flicker-in and CRT exits. 19 text pieces, 34 overlays, 14 transitions and 26 picture effects. |
-| <img src="docs/readme/themes/minimal.jpg" width="110" alt="minimal"> | `minimal` | Quiet product-launch explainer: one object centred on a near-black canvas, one line of text. |
-| <img src="docs/readme/themes/neon-coast.jpg" width="110" alt="neon-coast"> | `neon-coast` | Neon coast at dusk: tilted panels with cut corners, layered sunset lettering, palms and neon script. |
-| <img src="docs/readme/themes/editorial.jpg" width="110" alt="editorial"> | `editorial` (default) | Merlot and cream talking-head reel look: loud grotesk stacks, one huge serif word behind the head, an italic payoff with a single gold word, tight merlot caption boxes. |
-| <img src="docs/readme/themes/glass.jpg" width="110" alt="glass"> | `glass` | Frosted glass for fast, professional edits: milky or smoked glass cards with big rounded corners. |
-| <img src="docs/readme/themes/fashion.jpg" width="110" alt="fashion"> | `fashion` | Fashion film: the footage carries everything, one short white word at a time. |
-| <img src="docs/readme/themes/futuristic.jpg" width="110" alt="futuristic"> | `futuristic` | Sci-fi interface: thin glowing line-work, notched frames, corner brackets, mono readouts in cyan. |
-| <img src="docs/readme/themes/comic.jpg" width="110" alt="comic"> | `comic` | Print comic: flat primary colours, halftone dots, thick ink, bursts and speech balloons. |
-| <img src="docs/readme/themes/lifestyle.jpg" width="110" alt="lifestyle"> | `lifestyle` | Bright and airy: mint-cream paper, warm ink, one fresh green, handwriting accents. |
-| <img src="docs/readme/themes/historical.jpg" width="110" alt="historical"> | `historical` | Archive documentary: black-and-white photographs on torn paper, maps and timelines, old-film wear. |
-| <img src="docs/readme/themes/grunge.jpg" width="110" alt="grunge"> | `grunge` | Photocopied street poster: soot black and bone paper, torn edges, tape, stamps, marker scribbles. |
-| <img src="docs/readme/themes/horror.jpg" width="110" alt="horror"> | `horror` | Horror title sequence: near-black slate, bone-white condensed capitals, grain and flicker. |
-| <img src="docs/readme/themes/lines-of-light.jpg" width="110" alt="lines-of-light"> | `lines-of-light` | Thin neon lines on near-black and deep teal haze, each with a red and blue echo. |
-| <img src="docs/readme/themes/psychedelic.jpg" width="110" alt="psychedelic"> | `psychedelic` | UV blacklight poster: AI-painted space sky and mushroom forest, dark navy letters with a neon cyan rim and magenta glow. |
-| <img src="docs/readme/themes/chalkboard.jpg" width="110" alt="chalkboard"> | `chalkboard` | Classroom blackboard: green slate, handwritten white chalk with yellow for emphasis, taped printouts marked up in chalk. |
 
 `blank` is a plain starting point for a theme of your own: press **New theme** on the **Library** page, or ask your
 agent ("make me a theme from minimal with my colours and the Sora font").
@@ -200,16 +205,11 @@ agent ("make me a theme from minimal with my colours and the Sora font").
 | <img src="docs/readme/effects/agent-rain.jpg" width="110" alt="agent-rain"> | `agent-rain` | Little Claude agents tumble down over the picture. |
 | <img src="docs/readme/effects/stamp.jpg" width="110" alt="stamp"> | `stamp` | A small "Edited by Claude" pill on a full-screen result. |
 | <img src="docs/readme/effects/endcard.jpg" width="110" alt="endcard"> | `endcard` | Claude answers the comment keyword and a card of results resolves from pixels. |
-| <img src="docs/readme/effects/comment-dm.jpg" width="110" alt="comment-dm"> | `comment-dm` | Instagram: a viewer comments your keyword, then your auto-DM arrives. |
-| <img src="docs/readme/effects/dm-send.jpg" width="110" alt="dm-send"> | `dm-send` | Instagram: a message thread where your outgoing messages pop in one after another. |
-| <img src="docs/readme/effects/feed-scroll.jpg" width="110" alt="feed-scroll"> | `feed-scroll` | Instagram: a phone card swipes up through your reels, each with its view count. |
-| <img src="docs/readme/effects/insights-zoom.jpg" width="110" alt="insights-zoom"> | `insights-zoom` | Instagram: a reel-insights card with numbers counting up and a highlighted stat. |
-| <img src="docs/readme/effects/platform-orbit.jpg" width="110" alt="platform-orbit"> | `platform-orbit` | Nine platform badges spin in a tilted ring around your head. |
-| <img src="docs/readme/effects/strike-checklist.jpg" width="110" alt="strike-checklist"> | `strike-checklist` | Big uppercase items above your head, each crossed out in red on its cue. |
-| <img src="docs/readme/effects/app-strike.jpg" width="110" alt="app-strike"> | `app-strike` | Editing-app tiles pop in and get red crosses. |
-| <img src="docs/readme/effects/screen-scroll.jpg" width="110" alt="screen-scroll"> | `screen-scroll` | A browser window scrolls down a tall screenshot with a cursor, like a screen recording. |
-| <img src="docs/readme/effects/proof-deck.jpg" width="110" alt="proof-deck"> | `proof-deck` | Stills from the finished edit are dealt like tilted cards behind you. |
-| <img src="docs/readme/effects/edit-looks.jpg" width="110" alt="edit looks"> | `myth_marker`, `poll_glass` and 28 more | Thirty designed edit effects: a huge word behind your head and a card, chart or panel under your face (a myth slashed, a poll, a streak grid, a split-flap countdown, a podcast player, a chalk cheat sheet), every piece entering with overshoot. Ask for one by name with `/make-video`, like the other edit effects ("put the poll look at 4 seconds"). |
+| <img src="docs/readme/effects/app-claude-done.jpg" width="110" alt="claude-work"> | `claude-work`, `claude-code`, `claude-done` | App screens: Claude takes the job, works through its steps and hands the finished video over. |
+| <img src="docs/readme/effects/app-direct.jpg" width="110" alt="direct"> | `direct`, `comments`, `networks` | App screens: a viewer writes your word, the answer comes by itself, the video goes out to every network. |
+| <img src="docs/readme/effects/app-profile.jpg" width="110" alt="profile"> | `profile`, `insights`, `video-page` | App screens: your page fills up, the numbers of one video climb, the long one waits for its click. |
+| <img src="docs/readme/effects/app-checkout.jpg" width="110" alt="checkout"> | `checkout`, `booking`, `map-place` and 26 more | App screens: an order is paid, an hour is booked, the way to your place is drawn; a chat, mail, notes, a table, a store page. |
+| <img src="docs/readme/effects/price-card.jpg" width="110" alt="price-card"> | `price-card`, `poll`, `hall` and 21 more | Twenty-four scenes around your own shot: it becomes the picture on a price card, a pin on a route, the last work in a hall, or you stand before a poll, a list, a growing line. Works in every theme. |
 | <img src="docs/readme/effects/backdrop.jpg" width="110" alt="backdrop"> | `backdrop` | An accent-colour background with soft top-light and a drifting grid. |
 
 **Everything else**

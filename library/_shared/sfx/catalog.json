@@ -1,6 +1,6 @@
 {
   "id": "sfx",
-  "title": "Sound effects",
+  "title": "Sounds",
   "summary": "Short sound effects shared by every theme, all synthesized in code (generate.py and generate_extra.py: numpy only, no samples), so they can be shared freely. Each file peaks at -3 dBFS; a storyboard sets how loud each one plays.",
   "usage": "In a footage storyboard: \"sounds\": [{\"name\": \"whoosh\", \"at\": 3.8, \"gain\": -14}]. gain is dB (default -14); the voice is never changed.",
   "groups": [

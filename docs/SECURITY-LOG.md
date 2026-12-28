@@ -7,8 +7,9 @@ Every security check of this repository gets a row here, newest first, whether i
 
 | Date | Check | Commit checked | Result |
 |---|---|---|---|
+| 2026-12-28 | Weekly: changes since the first check, and the dependencies | `50fbb0d` | Problems found, all fixed: [#19](https://github.com/posteahora/studio/pull/19). Dependencies: 0 known vulnerabilities. Not covered: a hosted install, the worker's Docker image, and the pipeline's Python packages. |
 | 2026-12-27 | One change: using the studio from Codex (agent tools, file storage on one computer) | `c401d75` | Problems found, all fixed: [#14](https://github.com/posteahora/studio/pull/14). One remaining limit, on uploads to PosteAhora, is described in SECURITY.md. Not covered: Windows and macOS. |
-| 2026-12-26 | Whole code base (first check) | `454952d` | Problems found, all fixed: [#6](https://github.com/posteahora/studio/pull/6), [#7](https://github.com/posteahora/studio/pull/7), [#8](https://github.com/posteahora/studio/pull/8). Dependencies: 0 known vulnerabilities. Not covered: a hosted install, and the worker's Docker image. |
+| 2026-12-26 | Whole code base (first check) | `e83cd18` (its id since the history was rewritten on 2026-12-27) | Problems found, all fixed: [#6](https://github.com/posteahora/studio/pull/6), [#7](https://github.com/posteahora/studio/pull/7), [#8](https://github.com/posteahora/studio/pull/8). Dependencies: 0 known vulnerabilities. Not covered: a hosted install, and the worker's Docker image. |
 
 ## What a result means
 

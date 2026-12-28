@@ -1,0 +1,330 @@
+{
+  "id": "overlays",
+  "title": "Overlays",
+  "summary": "Thirty-five things that stand beside the speaker for a moment, chosen by what is being said: a price, a rating, a tip, an address, a step, a timer.",
+  "usage": "{\"piece\": \"overlays/price\", \"start\": 6, \"end\": 9.4, \"props\": {\"name\": \"Curso inicial\", \"old\": \"$120\", \"price\": \"$79\", \"times\": [1.2]}}. Those under \"Round the speaker\" also need \"behind\": \"around\". Choose by the words, not by the look: score for a result, tries for a risk, tip for advice, thinking for a doubt. Give a piece 3 to 4.5 seconds, and hide the captions for those seconds when it brings words of its own (captionTrack \"hide\"). times: when each thing is said, in seconds into the piece. Write every prop, in the language of the video: the words in the defaults are samples. Every piece here is drawn in all three looks of the theme; the look is chosen once for a video (\"variant\": \"panel\", \"nightlight\", \"showroom\"). images: the user's own pictures, and the check says how many. When none fits, take the nearest and change it, or draw one with library/themes/drive/kit.js.",
+  "groups": [
+    "Under the face",
+    "Round the speaker"
+  ],
+  "items": [
+    {
+      "id": "name",
+      "name": "Who is speaking",
+      "group": "Under the face",
+      "piece": "overlays/name",
+      "description": "Who is speaking: the name and the trade, under the face. Props: name, role (what they do), sign (one of the kit's signs, may be left out).",
+      "seconds": 3.2,
+      "tall": true
+    },
+    {
+      "id": "score",
+      "name": "A figure under the face",
+      "group": "Under the face",
+      "piece": "overlays/score",
+      "description": "A figure that counts up. Under the face. Props: value, label (one to three words). times: when it is said.",
+      "seconds": 3,
+      "tall": true
+    },
+    {
+      "id": "award",
+      "name": "A badge",
+      "group": "Under the face",
+      "piece": "overlays/award",
+      "description": "Something reached: a sign and its name. Under the face. Props: title (one to three words), label (a word), sign.",
+      "seconds": 3,
+      "tall": true
+    },
+    {
+      "id": "rating",
+      "name": "Stars",
+      "group": "Under the face",
+      "piece": "overlays/rating",
+      "description": "What clients give: the mark, its stars and how many of them. Under the face. Props: value, of, label.",
+      "seconds": 3.2,
+      "tall": true
+    },
+    {
+      "id": "tries",
+      "name": "Chances left",
+      "group": "Under the face",
+      "piece": "overlays/tries",
+      "description": "How few chances there are: some of the marks go out. Under the face. Props: count (up to five), lost, label. times: when they go.",
+      "seconds": 3.2,
+      "tall": true
+    },
+    {
+      "id": "next-step",
+      "name": "Which step",
+      "group": "Under the face",
+      "piece": "overlays/next-step",
+      "description": "Which step this is and what it is. Under the face. Props: number, of, text (two to four words).",
+      "seconds": 3,
+      "tall": true
+    },
+    {
+      "id": "countdown",
+      "name": "Time left",
+      "group": "Under the face",
+      "piece": "overlays/countdown",
+      "description": "How much time is left. Under the face. Props: value, unit, label. times: the figure.",
+      "seconds": 3.2,
+      "tall": true
+    },
+    {
+      "id": "price",
+      "name": "A price drops",
+      "group": "Under the face",
+      "piece": "overlays/price",
+      "description": "A price that drops: the old one is struck out. Under the face. Props: name, old (may be left out), price. times: the new price.",
+      "seconds": 3.4,
+      "tall": true
+    },
+    {
+      "id": "product",
+      "name": "What you sell",
+      "group": "Under the face",
+      "piece": "overlays/product",
+      "images": 1,
+      "description": "The thing you sell: its picture, name and price. Under the face. Props: images (one), name, price, kind (a word, may be left out).",
+      "seconds": 3.4,
+      "tall": true
+    },
+    {
+      "id": "button",
+      "name": "What to do now",
+      "group": "Under the face",
+      "piece": "overlays/button",
+      "description": "What to do now, as a button that is pressed. Under the face. Props: text (one to three words), note, sign. times: when it is said.",
+      "seconds": 3.2,
+      "tall": true
+    },
+    {
+      "id": "choice",
+      "name": "Two answers",
+      "group": "Under the face",
+      "piece": "overlays/choice",
+      "description": "A question with two answers for the viewers. Under the face. Props: question, answers (two).",
+      "seconds": 3.6,
+      "tall": true
+    },
+    {
+      "id": "versus-small",
+      "name": "One against the other",
+      "group": "Under the face",
+      "piece": "overlays/versus-small",
+      "description": "Two things against each other; the one you pick wins. Under the face. Props: names (two), pick (1 or 2, 0 for neither). times: the pick.",
+      "seconds": 3.2,
+      "tall": true
+    },
+    {
+      "id": "client",
+      "name": "A client said",
+      "group": "Under the face",
+      "piece": "overlays/client",
+      "description": "What a client said, with their name and stars. Under the face. Props: name, text (three to eight words), stars (0 for none).",
+      "seconds": 3.6,
+      "tall": true
+    },
+    {
+      "id": "tip",
+      "name": "A piece of advice",
+      "group": "Under the face",
+      "piece": "overlays/tip",
+      "description": "A piece of advice. Under the face. Props: title (a word), text (four to eight words).",
+      "seconds": 3.6,
+      "tall": true
+    },
+    {
+      "id": "warning",
+      "name": "A warning",
+      "group": "Under the face",
+      "piece": "overlays/warning",
+      "description": "What not to do. Under the face. Props: title (a word), text (three to seven words).",
+      "seconds": 3.4,
+      "tall": true
+    },
+    {
+      "id": "checks",
+      "name": "Ticked off",
+      "group": "Under the face",
+      "piece": "overlays/checks",
+      "description": "Two or three short things that are true, ticked one by one. Under the face. Props: items (one to three words each). times: each of them.",
+      "seconds": 3.4,
+      "tall": true
+    },
+    {
+      "id": "goal",
+      "name": "How close the goal is",
+      "group": "Under the face",
+      "piece": "overlays/goal",
+      "description": "How close a goal is, as a bar with its marks. Under the face. Props: label, value, of.",
+      "seconds": 3.4,
+      "tall": true
+    },
+    {
+      "id": "growth",
+      "name": "From one to another",
+      "group": "Under the face",
+      "piece": "overlays/growth",
+      "description": "From one figure to another. Under the face. Props: from, to, label. times: the second figure.",
+      "seconds": 3.4,
+      "tall": true
+    },
+    {
+      "id": "time-saved",
+      "name": "Time saved",
+      "group": "Under the face",
+      "piece": "overlays/time-saved",
+      "description": "What used to take long now takes little. Under the face. Props: from, to, label. times: the second time.",
+      "seconds": 3.4,
+      "tall": true
+    },
+    {
+      "id": "saved",
+      "name": "Save this",
+      "group": "Under the face",
+      "piece": "overlays/saved",
+      "description": "Save this one, with a bookmark. Under the face. Props: text, note. times: when it is said.",
+      "seconds": 3.2,
+      "tall": true
+    },
+    {
+      "id": "place",
+      "name": "Where it is",
+      "group": "Under the face",
+      "piece": "overlays/place",
+      "description": "Where it is: a pin, the name and the address. Under the face. Props: name, address, top.",
+      "seconds": 3.2,
+      "tall": true
+    },
+    {
+      "id": "examples",
+      "name": "Examples",
+      "group": "Under the face",
+      "piece": "overlays/examples",
+      "images": 2,
+      "description": "Two or three pictures of the user's side by side. Under the face. Props: images (two or three), labels (one for each, may be left out). times: each picture.",
+      "seconds": 3.6,
+      "tall": true
+    },
+    {
+      "id": "thinking",
+      "name": "A thought",
+      "group": "Under the face",
+      "piece": "overlays/thinking",
+      "description": "What the speaker thinks but does not say. Under the face. Props: text (two to six words). times: when it is thought.",
+      "seconds": 3,
+      "tall": true
+    },
+    {
+      "id": "day-count",
+      "name": "Which day",
+      "group": "Under the face",
+      "piece": "overlays/day-count",
+      "description": "Which day of how many, with a row of marks. Under the face. Props: label, value, of, note.",
+      "seconds": 3,
+      "tall": true
+    },
+    {
+      "id": "translation",
+      "name": "In two languages",
+      "group": "Under the face",
+      "piece": "overlays/translation",
+      "description": "A phrase in its own language and what it means, one above the other. Under the face. Props: text, meaning. times: the phrase, the meaning.",
+      "seconds": 3.6,
+      "tall": true
+    },
+    {
+      "id": "promo-code",
+      "name": "A code",
+      "group": "Under the face",
+      "piece": "overlays/promo-code",
+      "description": "A code to type in and what it gives. Under the face. Props: value, code, note. times: the code.",
+      "seconds": 3.4,
+      "tall": true
+    },
+    {
+      "id": "notification",
+      "name": "A message came",
+      "group": "Under the face",
+      "piece": "overlays/notification",
+      "description": "A message that has just come. Under the face. Props: images (one, may be left out), name, text.",
+      "seconds": 3.2,
+      "tall": true
+    },
+    {
+      "id": "app-card",
+      "name": "An app card",
+      "group": "Under the face",
+      "piece": "overlays/app-card",
+      "images": 1,
+      "description": "A program with its picture, stars and a button. Under the face. Props: images (one: its icon), name, text, stars, button.",
+      "seconds": 3.6,
+      "tall": true
+    },
+    {
+      "id": "timer",
+      "name": "Seconds that run",
+      "group": "Under the face",
+      "piece": "overlays/timer",
+      "description": "Seconds that run, with a line that grows shorter. Under the face. For exercises and quick tasks. Props: value (seconds, counted in real time), label.",
+      "seconds": 5,
+      "tall": true
+    },
+    {
+      "id": "facts",
+      "name": "Facts side by side",
+      "group": "Under the face",
+      "piece": "overlays/facts",
+      "description": "Two or three facts side by side. Under the face. Props: items ({label, value}). times: each fact.",
+      "seconds": 3.4,
+      "tall": true
+    },
+    {
+      "id": "poll",
+      "name": "How people answered",
+      "group": "Under the face",
+      "piece": "overlays/poll",
+      "description": "How people answered, as two bars that fill. Under the face. Props: question, items (two {label, value}, in per cent).",
+      "seconds": 3.6,
+      "tall": true
+    },
+    {
+      "id": "amounts",
+      "name": "How much of what",
+      "group": "Under the face",
+      "piece": "overlays/amounts",
+      "description": "How much of what: a short table for a recipe or an estimate. Under the face. Props: items (up to four {label, value}). times: each row.",
+      "seconds": 3.6,
+      "tall": true
+    },
+    {
+      "id": "distance",
+      "name": "How far",
+      "group": "Under the face",
+      "piece": "overlays/distance",
+      "description": "How far it is from one place to another. Under the face. Props: from, to, value. times: the figure.",
+      "seconds": 3.4,
+      "tall": true
+    },
+    {
+      "id": "benefits",
+      "name": "What you get",
+      "group": "Round the speaker",
+      "piece": "overlays/benefits",
+      "description": "What you get, as signs that stand round the speaker, behind the back. Props: signs (three to five of the kit's signs).",
+      "seconds": 3.4,
+      "tall": true
+    },
+    {
+      "id": "around-words",
+      "name": "Words round the head",
+      "group": "Round the speaker",
+      "piece": "overlays/around-words",
+      "description": "Short words that stand round the head: doubts, questions, what people say. Behind the back. Props: items (three to five, one or two words each). times: each of them.",
+      "seconds": 3.4,
+      "tall": true
+    }
+  ]
+}

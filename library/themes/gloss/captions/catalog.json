@@ -1,0 +1,160 @@
+{
+  "id": "captions",
+  "title": "Captions",
+  "summary": "Fifteen caption styles, five for each look: fine letters with gold, strips of a cover, smoked glass. Two rows at most, and one word never takes the whole width.",
+  "usage": "In a storyboard: {\"variant\": \"issue\", \"captions\": \"cover-strips\"}. A style belongs to one look (\"variant\"): keep to those of the look the video wears. One style for the body of the video and at most one other for a single strong line, on the \"captionTrack\". Styles: library/themes/gloss/captions/styles.js.",
+  "groups": [
+    "Atelier",
+    "New issue",
+    "Glass case"
+  ],
+  "items": [
+    {
+      "id": "thin-gold",
+      "name": "Line of gold",
+      "group": "Atelier",
+      "piece": "captions/thin-gold",
+      "font": "Prata",
+      "description": "Fine letters on the deep field, a thin line of gold grows under them. The everyday style of the look Atelier.",
+      "backed": true,
+      "variant": "atelier"
+    },
+    {
+      "id": "gold-word",
+      "name": "Word in gold",
+      "group": "Atelier",
+      "piece": "captions/gold-word",
+      "font": "Prata",
+      "description": "Fine letters on the deep field, the word being said in gold. For values, reasons, slow stories.",
+      "backed": true,
+      "variant": "atelier"
+    },
+    {
+      "id": "open-serif",
+      "name": "Fine letters on the picture",
+      "group": "Atelier",
+      "piece": "captions/open-serif",
+      "font": "Prata",
+      "description": "White fine letters on the picture itself, from pale to full with the voice. For a calm background.",
+      "variant": "atelier"
+    },
+    {
+      "id": "gold-sheet",
+      "name": "Main word on gold",
+      "group": "Atelier",
+      "piece": "captions/gold-sheet",
+      "font": "Prata",
+      "description": "The main word large on a sheet of gold, the others small and plain over it. For a price, a name, the point.",
+      "backed": true,
+      "variant": "atelier"
+    },
+    {
+      "id": "salon-note",
+      "name": "Quiet note",
+      "group": "Atelier",
+      "piece": "captions/salon-note",
+      "font": "Jost",
+      "description": "Small plain letters on light paper with a thin line of gold inside. The quietest one, for explaining.",
+      "backed": true,
+      "variant": "atelier"
+    },
+    {
+      "id": "cover-strips",
+      "name": "Strips of a cover",
+      "group": "New issue",
+      "piece": "captions/cover-strips",
+      "font": "Big Shoulders",
+      "description": "Huge capitals, each row on a strip: black, then white. The everyday style of the look New issue.",
+      "backed": true,
+      "variant": "issue"
+    },
+    {
+      "id": "cover-word",
+      "name": "Word on the bright field",
+      "group": "New issue",
+      "piece": "captions/cover-word",
+      "font": "Big Shoulders",
+      "description": "White paper, the word being said on the bright field of the cover. For lists, names, reasons.",
+      "backed": true,
+      "variant": "issue"
+    },
+    {
+      "id": "headline",
+      "name": "Heading on the picture",
+      "group": "New issue",
+      "piece": "captions/headline",
+      "font": "Big Shoulders",
+      "description": "Huge white capitals on the picture itself, the second row in the bright colour. For a plain background.",
+      "variant": "issue"
+    },
+    {
+      "id": "issue-key",
+      "name": "Main word of the issue",
+      "group": "New issue",
+      "piece": "captions/issue-key",
+      "font": "Big Shoulders",
+      "description": "The main word huge on the bright field, the others small on black over it. For a figure, a name, a launch.",
+      "backed": true,
+      "variant": "issue"
+    },
+    {
+      "id": "one-look",
+      "name": "One word",
+      "group": "New issue",
+      "piece": "captions/one-look",
+      "font": "Big Shoulders",
+      "description": "One huge word at a time on the bright field. For hooks and quick lists.",
+      "backed": true,
+      "variant": "issue"
+    },
+    {
+      "id": "smoked-glass",
+      "name": "Smoked glass",
+      "group": "Glass case",
+      "piece": "captions/smoked-glass",
+      "font": "Red Hat Display",
+      "description": "White letters on a card of smoked glass with a lit rim. The everyday style of the look Glass case.",
+      "backed": true,
+      "variant": "vitrine"
+    },
+    {
+      "id": "glass-lit",
+      "name": "Lit word on glass",
+      "group": "Glass case",
+      "piece": "captions/glass-lit",
+      "font": "Red Hat Display",
+      "description": "Smoked glass, the word being said on a round field of the warm colour. For lists and choices.",
+      "backed": true,
+      "variant": "vitrine"
+    },
+    {
+      "id": "glass-rows",
+      "name": "Two cards of glass",
+      "group": "Glass case",
+      "piece": "captions/glass-rows",
+      "font": "Red Hat Display",
+      "description": "Each row on a card of its own, the second one warm. For this and that, a list.",
+      "backed": true,
+      "variant": "vitrine"
+    },
+    {
+      "id": "case-key",
+      "name": "Main word in the case",
+      "group": "Glass case",
+      "piece": "captions/case-key",
+      "font": "Red Hat Display",
+      "description": "The main word large on smoked glass, the others small over it. For a thing, a price, the point.",
+      "backed": true,
+      "variant": "vitrine"
+    },
+    {
+      "id": "soft-title",
+      "name": "Soft letters on the picture",
+      "group": "Glass case",
+      "piece": "captions/soft-title",
+      "font": "Red Hat Display",
+      "description": "White letters on the picture itself, they come with the voice. For a calm background, slow stories.",
+      "variant": "vitrine"
+    }
+  ]
+}

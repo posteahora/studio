@@ -54,6 +54,56 @@ const ENTRY = {
   zoom: ['a zoom', 'zooms', 'A zoom is an object with "start", "end" (seconds) and "scale".'],
   caption: ['a caption track entry', 'caption track entries', 'A caption track entry is an object with "start", "end" (seconds) and "style".'],
 };
+/** How much a storyboard may hold: entries in one list, the length of a clip in seconds (two hours), values in all, characters in one text, in one name and in all. */
+export const MOST_ENTRIES = 300, LONGEST_CLIP = 7200, MOST_VALUES = 30000, LONGEST_TEXT = 10000, LONGEST_NAME = 200, MOST_TEXT = 300000;
+const NAMES = new Set(['piece', 'name', 'theme', 'style', 'id']), TIMES = new Set(['start', 'end', 'at', 'lead', 'duration', 'wordsPerMinute']), PER_WORD = new Set(['emphasis', 'captionBreaks', 'voiceGains']);      // a long talk has more words than entries
+/**
+ * Problems with how much a storyboard (or its plan) holds. Asked before every other check: those compare entries with each
+ * other and run once more for every idea, so their time grows much faster than the storyboard.
+ */
+export function sizeProblems(storyboard, what = 'storyboard') {
+  if (!isObject(storyboard)) return [];
+  const problems = [], {footage, ideas} = storyboard, short = key => JSON.stringify(String(key).slice(0, 40));
+  const counted = (holder, where) => { for (const [list, value] of Object.entries(holder)) if (Array.isArray(value) && value.length > MOST_ENTRIES && !PER_WORD.has(list)) problems.push(`${where}${short(list)} has ${value.length} entries: a ${what} holds at most ${MOST_ENTRIES} in one list. Keep the ones that matter most.`); };
+  if (isObject(footage) && footage.duration !== undefined) {
+    if (!Number.isFinite(footage.duration)) problems.push('"footage.duration" is the length of the clip in seconds, as a number.');
+    else if (footage.duration > LONGEST_CLIP) problems.push(`"footage.duration" is ${footage.duration} s: a clip is at most ${LONGEST_CLIP} s long (${LONGEST_CLIP / 3600} hours).`);
+  }
+  counted(storyboard, '');
+  if (problems.length) return problems;
+  if (Array.isArray(ideas)) ideas.forEach((idea, i) => { if (isObject(idea?.change)) counted(idea.change, `Idea ${i + 1}: `); });
+  // Every value, however deep: a list of its own instead of recursion, so that depth costs nothing.
+  const open = [[storyboard, false]];      // each with whether it is inside "props", where a piece names its own fields
+  for (let values = 0, text = 0; open.length;) {
+    const [holder, inProps] = open.pop();
+    for (const key of Object.keys(holder)) {
+      const value = holder[key], most = NAMES.has(key) ? LONGEST_NAME : LONGEST_TEXT;
+      if (++values > MOST_VALUES) return [...problems, `The ${what} holds more than ${MOST_VALUES} values. Make it smaller: fewer entries, and less data in their "props".`];
+      if (key.length > LONGEST_NAME) return [...problems, `The ${what} has a field with a name of ${key.length} characters (${short(key)}…): at most ${LONGEST_NAME}.`];
+      if (typeof value === 'string' && value.length > most) return [...problems, `${short(key)} holds ${value.length} characters: at most ${most} there. Shorten it, or put it in a file of the project.`];
+      text += key.length + (typeof value === 'string' ? value.length : 0);
+      if (text > MOST_TEXT) return [...problems, `The ${what} holds more than ${MOST_TEXT} characters of text. Shorten it, or put the long parts in files of the project.`];
+      // Times are added up and compared with each other: a text there would be read as a number again each time, or joined to the next.
+      if (!inProps && TIMES.has(key) && (typeof value === 'string' || (value !== null && typeof value === 'object'))) return [...problems, `${short(key)} is a number, not ${typeof value === 'string' ? `the text ${short(value.trim())}` : Array.isArray(value) ? 'a list' : 'an object'}.`];
+      if (value === null || typeof value !== 'object') continue;
+      // The messages repeat a name, so it is a text: a list or an object there would be printed whole, once per message. "style" may be an object.
+      if (!inProps && NAMES.has(key) && (Array.isArray(value) || key !== 'style')) return [...problems, `${short(key)} is a text, not ${Array.isArray(value) ? 'a list' : 'an object'}.`];
+      if (!inProps && key === 'candidates' && Array.isArray(value) && value.length > MOST_ENTRIES) return [...problems, `"candidates" has ${value.length} entries: a shot holds at most ${MOST_ENTRIES}.`];
+      open.push([value, inProps || key === 'props']);
+    }
+  }
+  return problems;
+}
+/** The first problems of a long list, as many as are worth reading at once: at most 200, and 100000 characters. */
+export function firstProblems(problems) {
+  const out = []; let room = 100000;
+  for (const problem of problems) {
+    const text = problem.length > LONGEST_TEXT ? problem.slice(0, LONGEST_TEXT) + '…' : problem;
+    if (out.length === 200 || text.length > room) return [...out, `And ${problems.length - out.length} more problems. Fix these first, then check again.`];
+    out.push(text); room -= text.length;
+  }
+  return out;
+}
 /** The object a field should hold, for a message, from what it holds instead ("visual": "scenes/x" → {"piece": "scenes/x"}). */
 const like = (field, value) => `{"${field}": ${typeof value === 'string' ? JSON.stringify(value) : '"…"'}}`;
 /** The theme a storyboard uses when it does not name one ("theme": "horror"). */
@@ -622,8 +672,10 @@ export const isMoment = overlay => typeof overlay?.piece === 'string' && overlay
 function momentProblems(o, name, storyboard) {
   const out = [], length = o.end - o.start, hidden = (Array.isArray(storyboard.captionTrack) ? storyboard.captionTrack : []).some(c => c?.hide && c.start <= o.start + .25 && c.end >= o.end - .25);
   if (o.cutaway !== true || o.region || o.behind || o.raise) out.push(`${name}: a moment is the whole picture: give it "cutaway": true, and no "region", "behind" or "raise".`);
-  if (length < 2.4 || length > 8) out.push(`${name}: a moment runs 2.4 to 8 seconds (4 is its own pace), this one ${+length.toFixed(2)} s.`);
-  if (storyboard.captions && !hidden) out.push(`${name}: a moment has words of its own, and the captions would lie over them. Add {"start": ${o.start}, "end": ${o.end}, "hide": true} to "captionTrack".`);
+  // Windows of App screens that follow one another on a cut ("joined") do not arrive and leave each time: one may be short, or stand long.
+  const joined = o.theme === 'ui/apps' && Array.isArray(o.props?.joined);
+  if (joined ? length < .8 || length > 20 : length < 2.4 || length > 8) out.push(joined ? `${name}: a joined app screen runs 0.8 to 20 seconds, this one ${+length.toFixed(2)} s.` : `${name}: a moment runs 2.4 to 8 seconds (4 is its own pace), this one ${+length.toFixed(2)} s.`);
+  if (storyboard.captions && !hidden && !(joined && storyboard.captionsOnGraphics === true)) out.push(`${name}: a moment has words of its own, and the captions would lie over them. Add {"start": ${o.start}, "end": ${o.end}, "hide": true} to "captionTrack".`);
   const other = (Array.isArray(storyboard.overlays) ? storyboard.overlays : []).find(p => isObject(p) && p !== o && isMoment(p) && p.start < o.end && o.start < p.end);
   if (other) out.push(`${name}: another moment ("${other.piece}") plays at the same time. Give each its own stretch.`);
   return out;

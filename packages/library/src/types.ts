@@ -47,6 +47,8 @@ export interface Collection {
   manifest: ThemeManifest;
   /** A picture of the theme at work, as a path in the library's public files; null when there is none. */
   thumb: string | null;
+  /** A few seconds of the theme at work with no sound (its reel.mp4, made by `npm run theme:reel`), relative to the library root; null when it has none. */
+  clip: string | null;
   /** The theme's own guidance for whoever is composing with it. */
   rules: string | null;
   categories: LibraryCategory[];

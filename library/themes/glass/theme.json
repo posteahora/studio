@@ -1,8 +1,10 @@
 {
   "id": "glass",
   "title": "Glass",
+  "retired": true,
   "extends": "fashion",
   "summary": "Polished frosted-glass for fast, professional talking-head edits: milky or smoked glass cards with big rounded corners, a soft sheen and a bright rim, floating over the footage; one clean sans (Inter Tight), heavy for words and light for numerals; one azure accent with iris and mint; fast smooth arrivals, punch-ins and quick zoom-blur cuts. Original work in the genre of glass product UI.",
+  "preview": ["effects/inset_frame + overlays/ui-notify + captions/capsules", "text/statement", "transitions/card_open", "moments/freeze-name@1.2", "d3/bar-chart", "overlays/ui-timeline", "transitions/panel_drop", "three/floating-card"],
   "categories": [
     "overlays",
     "text",

@@ -1,5 +1,6 @@
 {
   "id": "ui/watchlist",
+  "retired": true,
   "title": "Watch list",
   "summary": "The pieces of a \"videos to watch\" recommendation listicle on talking-head footage: one media window under the speaker that holds an animated hook clip, then a YouTube-style video card per item (thumbnail, title, channel line), a two-line title over the hook, optional white label tabs, and a caption style that sits inside the window. Drawn in code (no logos); thumbnails, titles and numbers are props. Built by the `watchlist` template; any footage storyboard borrows a piece with \"theme\": \"ui/watchlist\".",
   "categories": [

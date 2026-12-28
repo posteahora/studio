@@ -1,0 +1,103 @@
+{
+  "id": "captions",
+  "title": "Captions",
+  "summary": "Ten caption styles in ink, white and one colour: slanted bars, a jagged cry, a quiet box, letters that fill from dots, words that rush in. Two rows at most, and one word never takes the whole width.",
+  "usage": "In a storyboard: {\"captions\": \"ink-bar\"}. One style for the body of the video and at most one other for a single strong line, on the \"captionTrack\". Styles: library/themes/manga/captions/styles.js.",
+  "groups": [
+    "Every day",
+    "Quiet",
+    "Loud"
+  ],
+  "items": [
+    {
+      "id": "ink-bar",
+      "name": "Ink bar",
+      "group": "Every day",
+      "piece": "captions/ink-bar",
+      "font": "Dela Gothic One",
+      "description": "White letters on slanted black bars, the word being said in the colour. The everyday style of the theme.",
+      "backed": true
+    },
+    {
+      "id": "turned-white",
+      "name": "Black on white",
+      "group": "Every day",
+      "piece": "captions/turned-white",
+      "font": "Dela Gothic One",
+      "description": "A white slanted plate; the word being said turns over: white letters on black. For lessons and facts.",
+      "backed": true
+    },
+    {
+      "id": "cry",
+      "name": "Cry",
+      "group": "Loud",
+      "piece": "captions/cry",
+      "font": "Dela Gothic One",
+      "description": "A jagged balloon that jumps out with the phrase. For surprise, a mistake, a strong word; not for a whole video.",
+      "backed": true
+    },
+    {
+      "id": "story-box",
+      "name": "Story box",
+      "group": "Quiet",
+      "piece": "captions/story-box",
+      "font": "M PLUS Rounded 1c",
+      "description": "A quiet white box with a double ink frame, lettered word by word. For telling and explaining.",
+      "backed": true
+    },
+    {
+      "id": "screentone",
+      "name": "Dots to ink",
+      "group": "Loud",
+      "piece": "captions/screentone",
+      "font": "Dela Gothic One",
+      "description": "Letters filled with grey dots; the voice fills each one with solid colour. For hooks and headings.",
+      "backed": true
+    },
+    {
+      "id": "rush",
+      "name": "Rush",
+      "group": "Loud",
+      "piece": "captions/rush",
+      "font": "Dela Gothic One",
+      "description": "Slanted white letters rush in from the left one after another and stop dead. For sport, energy, quick lists.",
+      "backed": true
+    },
+    {
+      "id": "panel-words",
+      "name": "Panel words",
+      "group": "Every day",
+      "piece": "captions/panel-words",
+      "font": "Dela Gothic One",
+      "description": "Each word stands in a slanted panel, black, white, black; the one being said takes the colour. For lists and comparisons.",
+      "backed": true
+    },
+    {
+      "id": "hollow",
+      "name": "Hollow to full",
+      "group": "Every day",
+      "piece": "captions/hollow",
+      "font": "Dela Gothic One",
+      "description": "Hollow letters with a white edge fill up as they are said. For calm lines over a dark or plain picture.",
+      "backed": true
+    },
+    {
+      "id": "one-big",
+      "name": "One big word",
+      "group": "Loud",
+      "piece": "captions/one-big",
+      "font": "Dela Gothic One",
+      "description": "The main word large in the colour, the others small on a black line above it. For promises and the point of a thought.",
+      "backed": true
+    },
+    {
+      "id": "murmur",
+      "name": "Murmur",
+      "group": "Quiet",
+      "piece": "captions/murmur",
+      "font": "M PLUS Rounded 1c",
+      "description": "Small round white letters with an ink edge and a short bar of the colour under the word being said. The quietest one.",
+      "backed": true
+    }
+  ]
+}

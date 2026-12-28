@@ -1,0 +1,126 @@
+{
+  "id": "transitions",
+  "title": "Transitions",
+  "summary": "Twelve transitions of the theme's own. Each is made for one pair of pictures (the speaker, a screen of words or figures, a picture).",
+  "usage": "A plain cut is the default; a transition stands where the thought changes, two or three in 30 seconds. Choose by what is on each side of the cut (the groups). In a footage storyboard, at the cut where a full-screen cutaway starts or ends, or at a jump cut: \"transitions\": [{\"name\": \"marker_strokes\", \"at\": 7.8, \"seconds\": 0.7}]. On a shot (the transition INTO it from the shot before): {\"transition\": {\"name\": \"torn_sheet\", \"seconds\": 0.7}}. Keep each near the length it names. Shaders: transitions/theme_transitions.py.",
+  "groups": [
+    "Speaker to picture",
+    "Speaker to screen",
+    "Screen to screen",
+    "Screen to picture",
+    "Screen to speaker",
+    "Picture to screen",
+    "Picture to picture",
+    "Picture to speaker"
+  ],
+  "items": [
+    {
+      "id": "torn_sheet",
+      "name": "Torn sheet",
+      "group": "Speaker to picture",
+      "src": "clips/torn_sheet.mp4",
+      "portrait": true,
+      "seconds": 0.8,
+      "description": "The next picture comes up as a torn sheet with a rough white edge. For a break with what was said before."
+    },
+    {
+      "id": "pen_circle",
+      "name": "Circled with a pen",
+      "group": "Speaker to picture",
+      "src": "clips/pen_circle.mp4",
+      "portrait": true,
+      "seconds": 0.9,
+      "description": "The pen circles a place, and the next picture opens out of the circle. For: look at this."
+    },
+    {
+      "id": "underlined",
+      "name": "Underlined",
+      "group": "Speaker to picture",
+      "src": "clips/underlined.mp4",
+      "portrait": true,
+      "seconds": 0.7,
+      "description": "A stroke of the marker is drawn under the face and opens into the next picture. After a line that is underlined."
+    },
+    {
+      "id": "marker_strokes",
+      "name": "Marker strokes",
+      "group": "Speaker to screen",
+      "src": "clips/marker_strokes.mp4",
+      "portrait": true,
+      "seconds": 0.9,
+      "description": "A marker goes over the picture line by line, and the next one comes out where it has passed. For the main turn of a lesson."
+    },
+    {
+      "id": "sticky_note",
+      "name": "Sticky note",
+      "group": "Speaker to screen",
+      "src": "clips/sticky_note.mp4",
+      "portrait": true,
+      "seconds": 0.7,
+      "description": "A yellow note is laid over the picture and taken off again. For a tip, a reminder."
+    },
+    {
+      "id": "pad_page",
+      "name": "Page of the pad",
+      "group": "Screen to screen",
+      "src": "clips/pad_page.mp4",
+      "portrait": true,
+      "seconds": 0.8,
+      "description": "The page goes up over the rings of a pad; the next picture is on the page under it. For the next step."
+    },
+    {
+      "id": "page_margin",
+      "name": "Next page",
+      "group": "Screen to screen",
+      "src": "clips/page_margin.mp4",
+      "portrait": true,
+      "seconds": 0.7,
+      "description": "The next page of the exercise book pushes this one out, with its margin between them. For one step after another."
+    },
+    {
+      "id": "taped_photo",
+      "name": "Photo on the page",
+      "group": "Screen to picture",
+      "src": "clips/taped_photo.mp4",
+      "portrait": true,
+      "seconds": 0.9,
+      "description": "A clean page comes, a photograph opens on it and grows to every edge. From an explanation to an example."
+    },
+    {
+      "id": "pen_line",
+      "name": "Pen line",
+      "group": "Screen to speaker",
+      "src": "clips/pen_line.mp4",
+      "portrait": true,
+      "seconds": 0.6,
+      "description": "A pen line on a slight slant crosses the frame and leaves the next picture behind it. The quietest one, for every day."
+    },
+    {
+      "id": "squared",
+      "name": "Squares",
+      "group": "Picture to screen",
+      "src": "clips/squared.mp4",
+      "portrait": true,
+      "seconds": 0.9,
+      "description": "The squares of the paper fill from the corner and turn into the next picture. For figures, plans, puzzles."
+    },
+    {
+      "id": "pile_of_photos",
+      "name": "Pile of photographs",
+      "group": "Picture to picture",
+      "src": "clips/pile_of_photos.mp4",
+      "portrait": true,
+      "seconds": 0.8,
+      "description": "The photograph on top of the pile is taken away to the side; the next one is under it. For examples, memories, places."
+    },
+    {
+      "id": "sheet_up",
+      "name": "Loose sheet",
+      "group": "Picture to speaker",
+      "src": "clips/sheet_up.mp4",
+      "portrait": true,
+      "seconds": 0.8,
+      "description": "A loose sheet is pulled off to the right, and what it covered comes up. For an answer after a question."
+    }
+  ]
+}

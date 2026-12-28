@@ -1,0 +1,177 @@
+{
+  "id": "magazine",
+  "title": "Magazine",
+  "summary": "A page of a quiet magazine: an upright row and an italic one, pictures down to the edge, one mustard dash. Twelve colour sets. For food, restaurants, travel, beauty, books, a calm personal blog.",
+  "preview": [
+    "moments/cover-page@1.7",
+    "text/recipe",
+    "effects/bright_wall + overlays/price",
+    "transitions/page_turned",
+    "moments/gallery@1.4",
+    "d3/climb",
+    "moments/word-behind@1.2",
+    "three/open-book@1.2"
+  ],
+  "categories": [
+    "text",
+    "moments",
+    "overlays",
+    "d3",
+    "three",
+    "transitions",
+    "effects",
+    "fonts",
+    "captions"
+  ],
+  "pieceFonts": [
+    "400 20px Newsreader",
+    "400 20px \"Newsreader Italic\"",
+    "300 20px Fraunces",
+    "300 20px \"Fraunces Italic\"",
+    "500 20px \"Cormorant Garamond\"",
+    "500 20px \"Cormorant Garamond Italic\"",
+    "400 20px \"Playfair Display\"",
+    "400 20px \"Playfair Display Italic\"",
+    "400 20px \"Instrument Serif\"",
+    "400 20px \"Instrument Serif Italic\"",
+    "500 20px \"Bodoni Moda\"",
+    "500 20px \"Bodoni Moda Italic\"",
+    "400 20px \"Libre Caslon Text\"",
+    "400 20px \"Libre Caslon Text Italic\"",
+    "400 20px \"EB Garamond\"",
+    "400 20px \"EB Garamond Italic\"",
+    "400 20px \"Source Serif 4\"",
+    "400 20px \"Source Serif 4 Italic\"",
+    "400 20px Lora",
+    "400 20px \"Lora Italic\"",
+    "400 20px \"DM Serif Display\"",
+    "400 20px \"DM Serif Display Italic\"",
+    "400 20px Prata"
+  ],
+  "look": {
+    "surface": "#F4F5F8",
+    "ink": "#1B2140",
+    "dim": "#6A708A",
+    "line": "#1B2140",
+    "accent": "#EDB92E",
+    "accent2": "#6A708A",
+    "head": "Newsreader",
+    "headWeight": 400,
+    "body": "Newsreader Italic",
+    "mono": "Newsreader Italic",
+    "card": "outline",
+    "radius": 0
+  },
+  "colors": {
+    "paper": "#f4f5f8",
+    "card": "#ffffff",
+    "ink": "#1b2140",
+    "dim": "#6a708a",
+    "line": "#1b2140",
+    "blue": "#edb92e"
+  },
+  "frame": {
+    "background": "#F4F5F8",
+    "headingFont": "Newsreader",
+    "headingColor": "#1B2140",
+    "ground": "light"
+  },
+  "palettes": [
+    {
+      "id": "blue-ink-and-mustard",
+      "title": "Blue ink and mustard",
+      "main": "#EDB92E",
+      "dark": "#1B2140",
+      "light": "#F4F5F8",
+      "second": "#6A708A"
+    },
+    {
+      "id": "milk-and-sage",
+      "title": "Milk and sage",
+      "main": "#A9C29A",
+      "dark": "#1F2E27",
+      "light": "#F6F7F3",
+      "second": "#5F6E65"
+    },
+    {
+      "id": "black-and-white",
+      "title": "Black and white",
+      "main": "#C4C4C4",
+      "dark": "#141414",
+      "light": "#FFFFFF",
+      "second": "#666666"
+    },
+    {
+      "id": "apricot",
+      "title": "Apricot",
+      "main": "#F2A971",
+      "dark": "#3A241B",
+      "light": "#FBF6F0",
+      "second": "#7C665A"
+    },
+    {
+      "id": "blue-china",
+      "title": "Blue china",
+      "main": "#8DB9DB",
+      "dark": "#17324A",
+      "light": "#F3F7FA",
+      "second": "#586F82"
+    },
+    {
+      "id": "olive-and-linen",
+      "title": "Olive and linen",
+      "main": "#B9B55A",
+      "dark": "#2C2E1B",
+      "light": "#F3F1E7",
+      "second": "#68674F"
+    },
+    {
+      "id": "dusty-rose",
+      "title": "Dusty rose",
+      "main": "#E0A9AC",
+      "dark": "#3B2430",
+      "light": "#F9F4F3",
+      "second": "#7A626D"
+    },
+    {
+      "id": "sea-water",
+      "title": "Sea water",
+      "main": "#7CC4BE",
+      "dark": "#12363A",
+      "light": "#F1F7F6",
+      "second": "#527376"
+    },
+    {
+      "id": "lilac",
+      "title": "Lilac",
+      "main": "#B9AEDD",
+      "dark": "#2B2740",
+      "light": "#F6F5FA",
+      "second": "#6A6582"
+    },
+    {
+      "id": "caramel",
+      "title": "Caramel",
+      "main": "#CF9A5E",
+      "dark": "#2B1C14",
+      "light": "#F7F2EB",
+      "second": "#735F53"
+    },
+    {
+      "id": "lemon-and-graphite",
+      "title": "Lemon and graphite",
+      "main": "#E9DE4F",
+      "dark": "#25282B",
+      "light": "#F7F7F4",
+      "second": "#666A6D"
+    },
+    {
+      "id": "evening",
+      "title": "Evening",
+      "main": "#4A7A67",
+      "dark": "#1E2126",
+      "light": "#F2EDE3",
+      "second": "#A9AAA6"
+    }
+  ]
+}

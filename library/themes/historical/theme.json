@@ -1,7 +1,9 @@
 {
   "id": "historical",
   "title": "Historical",
+  "retired": true,
   "summary": "An archive-documentary look: silver black-and-white photographs on torn paper sheets over a near-black navy field, dry crimson brush strokes and label bars, condensed white capitals with dates in dark boxes, old book serifs and typewriter references, all under grain, dust, scratches and a slow projector flicker. Everything drifts and pushes in slowly; nothing bounces.",
+  "preview": ["effects/sepia_tone + overlays/film-frame + overlays/chapter-tag", "text/statement", "transitions/luma_melt", "effects/paper_print", "d3/ranking", "effects/silver_print + overlays/then-now", "transitions/accordion_fold", "three/photo-table"],
   "categories": ["overlays", "text", "effects", "transitions", "fonts", "captions", "voiceover", "d3", "three", "lottie"],
   "pieceFonts": [
     "700 20px Oswald",

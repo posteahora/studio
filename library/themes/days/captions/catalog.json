@@ -1,0 +1,159 @@
+{
+  "id": "captions",
+  "title": "Captions",
+  "summary": "Fifteen caption styles, five for each look: the edge of a photograph, a strip of film, sun on plaster. Two rows at most, and one word never takes the whole width.",
+  "usage": "In a storyboard: {\"variant\": \"film\", \"captions\": \"strip-of-film\"}. A style belongs to one look (\"variant\"): keep to those of the look the video wears. One style for the body of the video and at most one other for a single strong line, on the \"captionTrack\". Styles: library/themes/days/captions/styles.js.",
+  "groups": [
+    "Instant photographs",
+    "Film strip",
+    "Sunlit wall"
+  ],
+  "items": [
+    {
+      "id": "photo-edge",
+      "name": "Edge of a photograph",
+      "group": "Instant photographs",
+      "piece": "captions/photo-edge",
+      "font": "Caveat",
+      "description": "A note by hand on the white edge of a photograph. The everyday style of the look Instant photographs.",
+      "backed": true,
+      "variant": "prints"
+    },
+    {
+      "id": "paper-tape",
+      "name": "Paper tape",
+      "group": "Instant photographs",
+      "piece": "captions/paper-tape",
+      "font": "Caveat",
+      "description": "Letters by hand on a piece of soft tape. For names, places, short remarks.",
+      "backed": true,
+      "variant": "prints"
+    },
+    {
+      "id": "album-line",
+      "name": "Line of an album",
+      "group": "Instant photographs",
+      "piece": "captions/album-line",
+      "font": "Karla",
+      "description": "Plain letters on linen, the word being said in the colour. For telling and explaining.",
+      "backed": true,
+      "variant": "prints"
+    },
+    {
+      "id": "by-hand",
+      "name": "By hand on the picture",
+      "group": "Instant photographs",
+      "piece": "captions/by-hand",
+      "font": "Caveat",
+      "description": "White letters by hand on the picture itself, a stroke under the word being said. For a calm background.",
+      "variant": "prints"
+    },
+    {
+      "id": "album-key",
+      "name": "Main word by hand",
+      "group": "Instant photographs",
+      "piece": "captions/album-key",
+      "font": "Caveat",
+      "description": "The main word large by hand on the edge of a photograph, the others small over it. For a name, a dish, a date.",
+      "backed": true,
+      "variant": "prints"
+    },
+    {
+      "id": "strip-of-film",
+      "name": "Strip of film",
+      "group": "Film strip",
+      "piece": "captions/strip-of-film",
+      "font": "Familjen Grotesk",
+      "description": "Light letters on a strip of film with its holes. The everyday style of the look Film strip.",
+      "backed": true,
+      "variant": "film"
+    },
+    {
+      "id": "frame-number",
+      "name": "Number of the frame",
+      "group": "Film strip",
+      "piece": "captions/frame-number",
+      "font": "JetBrains Mono",
+      "description": "Small even letters and the number of a frame at the left. For steps, details, the making of things.",
+      "backed": true,
+      "variant": "film"
+    },
+    {
+      "id": "open-frame",
+      "name": "On the frame itself",
+      "group": "Film strip",
+      "piece": "captions/open-frame",
+      "font": "Familjen Grotesk",
+      "description": "White letters on the picture, from pale to full with the voice. For a calm background.",
+      "variant": "film"
+    },
+    {
+      "id": "chosen-frame",
+      "name": "Chosen frame",
+      "group": "Film strip",
+      "piece": "captions/chosen-frame",
+      "font": "Familjen Grotesk",
+      "description": "Warm paper, a frame of the colour goes round the word being said, as on a contact sheet. For choices and lists.",
+      "backed": true,
+      "variant": "film"
+    },
+    {
+      "id": "film-key",
+      "name": "Main word on film",
+      "group": "Film strip",
+      "piece": "captions/film-key",
+      "font": "Familjen Grotesk",
+      "description": "The main word large on a strip of film, the others small and even over it. For a place, a number, the point.",
+      "backed": true,
+      "variant": "film"
+    },
+    {
+      "id": "sun-on-plaster",
+      "name": "Sun on plaster",
+      "group": "Sunlit wall",
+      "piece": "captions/sun-on-plaster",
+      "font": "Instrument Serif",
+      "description": "Fine letters on warm plaster with a patch of sun. The everyday style of the look Sunlit wall.",
+      "backed": true,
+      "variant": "sunlit"
+    },
+    {
+      "id": "two-voices",
+      "name": "Two voices",
+      "group": "Sunlit wall",
+      "piece": "captions/two-voices",
+      "font": "Instrument Serif",
+      "description": "White letters on the picture, the second row slanted. For a thought and its turn, slow stories.",
+      "variant": "sunlit"
+    },
+    {
+      "id": "quiet-wall",
+      "name": "Quiet line",
+      "group": "Sunlit wall",
+      "piece": "captions/quiet-wall",
+      "font": "Instrument Sans",
+      "description": "Small letters on a pale wall. The quietest one, for long explanations and care.",
+      "backed": true,
+      "variant": "sunlit"
+    },
+    {
+      "id": "slanted-key",
+      "name": "Main word slanted",
+      "group": "Sunlit wall",
+      "piece": "captions/slanted-key",
+      "font": "Instrument Serif Italic",
+      "description": "The main word large and slanted on the picture, the others small over it. For a name, a feeling, a dish.",
+      "variant": "sunlit"
+    },
+    {
+      "id": "one-in-light",
+      "name": "One word",
+      "group": "Sunlit wall",
+      "piece": "captions/one-in-light",
+      "font": "Instrument Serif",
+      "description": "One fine word at a time on plaster in the sun. For hooks and slow lines.",
+      "backed": true,
+      "variant": "sunlit"
+    }
+  ]
+}

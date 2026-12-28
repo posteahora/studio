@@ -44,20 +44,20 @@ try {
   faces.captionBand = captionBand(join(dir, 'footage.mp4'));
   writeFileSync(join(dir, 'faces.json'), JSON.stringify(faces));
   if (!existsSync(file)) {
-    // A neutral starting point that works in every theme: a shared caption style that suits the picture and two text effects.
+    // A neutral starting point that works in every theme: a shared caption style that suits the picture and, where the theme has them, two text effects.
     const themeDir = join(root, 'library', themePath(theme));
     if (!existsSync(themeDir)) throw Error(`No such theme "${theme}".`);
     // Bright or busy behind the captions: start on a style with its own box. "clean" has no Cyrillic letters (card-marker does).
     const cyrillic = /[\u0400-\u04ff]/.test(readFileSync(join(dir, 'words.json'), 'utf8'));
     const captions = needsBacking(faces.captionBand) ? 'card-marker' : cyrillic ? 'into-focus' : 'clean';
-    const hasText = existsSync(join(themeDir, 'text/catalog.json'));
-    const effects = join(themeDir, 'effects/catalog.json'), hasGrade = existsSync(effects) && JSON.parse(readFileSync(effects, 'utf8')).items.some(i => i.id === 'grade_clean');
+    const has = (category, id) => { const catalog = join(themeDir, category, 'catalog.json'); return existsSync(catalog) && JSON.parse(readFileSync(catalog, 'utf8')).items.some(i => i.id === id); };
+    const hasGrade = has('effects', 'grade_clean'), opening = [{piece: 'text/corner-labels', start: 0, end: faces.duration}, {piece: 'text/keyword-slam', start: .3, end: Math.min(faces.duration, 2.3)}];
     writeFileSync(file, JSON.stringify({
       title: project, theme, captions, plan: 'plan.json',      // the visual plan comes first (AGENTS.md, "The visual plan"); check requires it
       ...(styleFlag ? {style: styleFlag} : {}),      // their own look, only when asked for: a style with colours belongs to one theme
       footage: {file: 'footage.mp4', duration: faces.duration, ...(hasGrade ? {look: {name: 'grade_clean', amount: 1}} : {})},
       zooms: [], effects: [], transitions: [],
-      overlays: hasText ? [{piece: 'text/corner-labels', start: 0, end: faces.duration}, {piece: 'text/keyword-slam', start: .3, end: Math.min(faces.duration, 2.3)}] : [],
+      overlays: opening.filter(o => has(...o.piece.split('/'))),      // a theme without these two starts with none
     }, null, 2) + '\n');
     console.log(`Wrote a starter storyboard: projects/${project}/storyboard.json`);
   }

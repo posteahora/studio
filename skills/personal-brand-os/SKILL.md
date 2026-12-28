@@ -112,7 +112,7 @@ Under `## Brand Identity`, write these lines exactly; the Studio and the video e
 **Keyword:** STRETCH
 ```
 
-Also seed `style/active.json` with `contentskills_write_brand_file` (`{ "carousel": "editorial-paper", "video": "editorial" }`) if `contentskills_read_brand_file` finds none.
+Also seed `style/active.json` with `contentskills_write_brand_file` (`{ "carousel": "editorial-paper", "video": "modern" }`) if `contentskills_read_brand_file` finds none.
 
 End with: *"Your brand brief and copy-paste bio are saved. Ready to build your first 7-day calendar? Just say **Plan my week** (and anytime you want a custom carousel look, send me an inspo screenshot and say **Create a carousel style**)."*
 

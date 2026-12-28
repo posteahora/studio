@@ -1,0 +1,325 @@
+{
+  "id": "game",
+  "title": "Game",
+  "summary": "A video as a game, in five looks: \"variant\" in the storyboard picks one for the whole video. platformer (the default): blocks, coins, grass. quest: dialogue windows, parchment, a map. arcade: scores, records, a tube screen. mobile: thick glossy buttons and stars. world: marks and mission lines over the real picture. The person always stays filmed, in live colours; the world round them plays. Twelve colour sets, a clear day first. For lessons, challenges, launches, apps, food, children, fitness, and any advice in steps.",
+  "preview": ["moments/in-world@1", "text/word-card", "effects/world_in_colours + overlays/choice", "transitions/bricks_up", "moments/dialogue@1.6", "d3/plans", "moments/power-up@1", "three/prize-block"],
+  "categories": [
+    "text",
+    "moments",
+    "overlays",
+    "d3",
+    "three",
+    "transitions",
+    "effects",
+    "fonts",
+    "captions"
+  ],
+  "pieceFonts": [
+    "400 20px \"Press Start 2P\"",
+    "400 20px \"Jersey 10\"",
+    "700 20px Rubik",
+    "900 20px Rubik",
+    "800 20px \"Saira Condensed\"",
+    "700 20px \"Chakra Petch\"",
+    "400 20px Silkscreen",
+    "700 20px Silkscreen",
+    "400 20px Tiny5",
+    "600 20px Handjet",
+    "800 20px Handjet",
+    "400 20px VT323",
+    "400 20px Bungee",
+    "400 20px \"Russo One\"",
+    "700 20px Oxanium",
+    "400 20px \"Lilita One\"",
+    "800 20px Nunito",
+    "400 20px \"Titan One\"",
+    "700 20px \"Baloo 2\"",
+    "800 20px \"Baloo 2\"",
+    "700 20px Tektur",
+    "800 20px Tektur"
+  ],
+  "look": {
+    "surface": "#17182F",
+    "ink": "#FFF4DA",
+    "dim": "#A9B4CC",
+    "line": "#3A4468",
+    "accent": "#FFC42E",
+    "accent2": "#4DB8FF",
+    "head": "Press Start 2P",
+    "headWeight": 400,
+    "body": "Press Start 2P",
+    "mono": "Jersey 10",
+    "card": "flat",
+    "radius": 0
+  },
+  "colors": {
+    "paper": "#fff4da",
+    "card": "#ffffff",
+    "ink": "#17182f",
+    "dim": "#5a5f7d",
+    "line": "#d9cfb4",
+    "blue": "#1f7fc4"
+  },
+  "frame": {
+    "background": "#17182F",
+    "headingFont": "Press Start 2P",
+    "headingColor": "#FFF4DA",
+    "ground": "dark"
+  },
+  "variants": [
+    {
+      "id": "platformer",
+      "title": "Platformer",
+      "description": "Blocks, coins, grass and a clear sky. For advice in steps, results, challenges."
+    },
+    {
+      "id": "quest",
+      "title": "Quest",
+      "description": "Windows of dialogue, parchment, a map, a chest. For stories, questions, recipes, travel."
+    },
+    {
+      "id": "arcade",
+      "title": "Arcade",
+      "description": "Scores, records, a menu with a cursor, a tube screen. For figures, comparisons, technology."
+    },
+    {
+      "id": "mobile",
+      "title": "Mobile game",
+      "description": "Thick glossy buttons, stars, ribbons. For apps, children, sweets, cheerful sales."
+    },
+    {
+      "id": "world",
+      "title": "Open world",
+      "description": "Marks, a map and mission lines over the real picture. The most restrained: for places, property, cars, sport, serious topics."
+    }
+  ],
+  "palettes": [
+    {
+      "id": "day",
+      "title": "Day",
+      "main": "#4DB8FF",
+      "dark": "#17182F",
+      "light": "#FFF4DA",
+      "second": "#FFC42E"
+    },
+    {
+      "id": "sunset",
+      "title": "Sunset",
+      "main": "#FFA552",
+      "dark": "#2B1A33",
+      "light": "#FFF1DE",
+      "second": "#FFD24A"
+    },
+    {
+      "id": "night",
+      "title": "Night",
+      "main": "#3D5BD9",
+      "dark": "#0D1230",
+      "light": "#EAF0FF",
+      "second": "#FFD65C"
+    },
+    {
+      "id": "cave",
+      "title": "Cave",
+      "main": "#6B7A8F",
+      "dark": "#1A1D26",
+      "light": "#F1EEE6",
+      "second": "#5FE0C8"
+    },
+    {
+      "id": "ice",
+      "title": "Ice",
+      "main": "#9ADBF5",
+      "dark": "#123047",
+      "light": "#F4FBFF",
+      "second": "#FF9D5C"
+    },
+    {
+      "id": "forest",
+      "title": "Forest",
+      "main": "#5DBB63",
+      "dark": "#14291C",
+      "light": "#F6F3DC",
+      "second": "#FFC93C"
+    },
+    {
+      "id": "desert",
+      "title": "Desert",
+      "main": "#E8B25A",
+      "dark": "#33200F",
+      "light": "#FFF6E0",
+      "second": "#2FA7B0"
+    },
+    {
+      "id": "candy",
+      "title": "Candy",
+      "main": "#FF8FC0",
+      "dark": "#3A1636",
+      "light": "#FFF3F8",
+      "second": "#FFD84D"
+    },
+    {
+      "id": "pocket",
+      "title": "Pocket console",
+      "main": "#9BBC5A",
+      "dark": "#1E3320",
+      "light": "#EEF3D2",
+      "second": "#D5E39A"
+    },
+    {
+      "id": "underwater",
+      "title": "Underwater",
+      "main": "#1FA8B8",
+      "dark": "#06283A",
+      "light": "#E9FAF7",
+      "second": "#FF8B5E"
+    },
+    {
+      "id": "neon-city",
+      "title": "Neon city",
+      "main": "#2E7BFF",
+      "dark": "#0B0B1E",
+      "light": "#F3F2FF",
+      "second": "#FF4FA3"
+    },
+    {
+      "id": "one-bit",
+      "title": "One bit",
+      "main": "#9AA0A8",
+      "dark": "#121316",
+      "light": "#F5F5F2",
+      "second": "#E2E4E6"
+    }
+  ],
+  "palettePreview": [
+    {
+      "piece": "text/number",
+      "at": 2.4,
+      "props": {
+        "value": "+38",
+        "label": "clients",
+        "note": "in 30 days"
+      },
+      "say": {
+        "es": {
+          "label": "clientes",
+          "note": "en 30 días"
+        },
+        "pt": {
+          "label": "clientes",
+          "note": "em 30 dias"
+        }
+      }
+    },
+    {
+      "piece": "d3/towers",
+      "at": 3.2,
+      "props": {
+        "title": "Where clients come from",
+        "items": [
+          {
+            "label": "Reels",
+            "value": 48
+          },
+          {
+            "label": "Friends",
+            "value": 31
+          },
+          {
+            "label": "Search",
+            "value": 17
+          }
+        ],
+        "unit": "%",
+        "best": 1
+      },
+      "say": {
+        "es": {
+          "title": "De dónde vienen",
+          "items": [
+            {
+              "label": "Reels",
+              "value": 48
+            },
+            {
+              "label": "Amigos",
+              "value": 31
+            },
+            {
+              "label": "Google",
+              "value": 17
+            }
+          ]
+        },
+        "pt": {
+          "title": "De onde vêm",
+          "items": [
+            {
+              "label": "Reels",
+              "value": 48
+            },
+            {
+              "label": "Amigos",
+              "value": 31
+            },
+            {
+              "label": "Google",
+              "value": 17
+            }
+          ]
+        }
+      }
+    },
+    {
+      "piece": "text/steps",
+      "at": 3.4,
+      "props": {
+        "title": "3 steps",
+        "items": [
+          "Pick a topic",
+          "Film it",
+          "Post today"
+        ]
+      },
+      "say": {
+        "es": {
+          "title": "3 pasos",
+          "items": [
+            "Elige tema",
+            "Graba",
+            "Publica hoy"
+          ]
+        },
+        "pt": {
+          "title": "3 passos",
+          "items": [
+            "Escolha o tema",
+            "Grave",
+            "Poste hoje"
+          ]
+        }
+      }
+    },
+    {
+      "piece": "text/finish",
+      "at": 3,
+      "props": {
+        "title": "It is ready",
+        "label": "Your first reel",
+        "button": "Save this"
+      },
+      "say": {
+        "es": {
+          "title": "Está listo",
+          "label": "Tu primer reel",
+          "button": "Guárdalo"
+        },
+        "pt": {
+          "title": "Está pronto",
+          "label": "Seu primeiro reel",
+          "button": "Salve isto"
+        }
+      }
+    }
+  ]
+}

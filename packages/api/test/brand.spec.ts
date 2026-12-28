@@ -141,7 +141,7 @@ describe('the Brand Studio', () => {
     expect(style.fonts.display).toBe('Georgia');
     expect(studio.data.carouselStyles.builtin.map((entry) => entry.id)).toEqual(['editorial-paper', 'dark-neon', 'bold-creator']);
     expect(studio.data.videoStyles.themes.length).toBeGreaterThanOrEqual(17);
-    expect(studio.data.videoStyles.themes.find((theme) => theme.id === 'editorial')).toMatchObject({ isDefault: true, thumbUrl: 'https://assets.test/library/_thumbs/editorial.jpg' });
+    expect(studio.data.videoStyles.themes.find((theme) => theme.id === 'modern')).toMatchObject({ isDefault: true, thumbUrl: 'https://assets.test/library/_thumbs/modern.jpg' });
     expect(studio.data.videoStyles.custom[0]).toMatchObject({ id: 'punchy', label: 'Punchy', baseTheme: 'modern' });
   });
 
@@ -157,7 +157,7 @@ describe('the Brand Studio', () => {
   it('sets a default only to a style that exists, and carries a video style to the video editor', async () => {
     expect((await h.api.brand.setDefault({ body: { kind: 'carousel', id: 'no-such-style' } })).status).toBe(422);
     expect((await h.api.brand.setDefault({ body: { kind: 'carousel', id: '../x' } })).status).toBe(400);
-    expect(await h.api.brand.setDefault({ body: { kind: 'carousel', id: 'warm-paper' } })).toMatchObject({ ok: true, data: { carousel: 'warm-paper', video: 'editorial' } });
+    expect(await h.api.brand.setDefault({ body: { kind: 'carousel', id: 'warm-paper' } })).toMatchObject({ ok: true, data: { carousel: 'warm-paper', video: 'modern' } });
     const after = await h.api.brand.studioData();
     expect(after.ok && after.data.active).toMatchObject({ carousel: 'warm-paper', carouselLabel: 'Warm Paper' });
 

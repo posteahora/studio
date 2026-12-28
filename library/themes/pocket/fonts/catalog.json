@@ -1,0 +1,120 @@
+{
+  "id": "fonts",
+  "title": "Fonts",
+  "summary": "9 faces: those of the three looks and pairs to change them for. All bundled locally with open licences.",
+  "usage": "Leave \"style\" out and each look wears its own faces. Another pair for a whole video: \"style\": {\"fonts\": {\"display\": \"Plus Jakarta Sans\", \"text\": \"Public Sans\"}}; its letters are fitted to the same places. Each names its partner in its note.",
+  "groups": [
+    "Headings",
+    "Small words"
+  ],
+  "items": [
+    {
+      "id": "inter",
+      "family": "Inter",
+      "file": "files/Inter-Variable.ttf",
+      "group": "Headings",
+      "weights": [
+        100,
+        900
+      ],
+      "note": "The face of the looks Liquid glass and Settings and chat, for everything. Has Russian letters.",
+      "license": "OFL-1.1"
+    },
+    {
+      "id": "figtree",
+      "family": "Figtree",
+      "file": "files/Figtree-Variable.ttf",
+      "group": "Headings",
+      "weights": [
+        100,
+        900
+      ],
+      "note": "The face of the look Lock screen, for everything.",
+      "license": "OFL-1.1"
+    },
+    {
+      "id": "plus-jakarta-sans",
+      "family": "Plus Jakarta Sans",
+      "file": "files/PlusJakartaSans-Variable.ttf",
+      "group": "Headings",
+      "weights": [
+        100,
+        900
+      ],
+      "note": "Round and friendly. Pairs with Public Sans.",
+      "license": "OFL-1.1"
+    },
+    {
+      "id": "public-sans",
+      "family": "Public Sans",
+      "file": "files/PublicSans-Variable.ttf",
+      "group": "Small words",
+      "weights": [
+        100,
+        900
+      ],
+      "note": "Small words beside Plus Jakarta Sans.",
+      "license": "OFL-1.1"
+    },
+    {
+      "id": "nunito",
+      "family": "Nunito",
+      "file": "files/Nunito-Variable.ttf",
+      "group": "Headings",
+      "weights": [
+        100,
+        900
+      ],
+      "note": "Soft ends. Pairs with Rubik. Has Russian letters.",
+      "license": "OFL-1.1"
+    },
+    {
+      "id": "rubik",
+      "family": "Rubik",
+      "file": "files/Rubik-Variable.ttf",
+      "group": "Small words",
+      "weights": [
+        100,
+        900
+      ],
+      "note": "Small words beside Nunito. Has Russian letters.",
+      "license": "OFL-1.1"
+    },
+    {
+      "id": "golos-text",
+      "family": "Golos Text",
+      "file": "files/GolosText-Variable.ttf",
+      "group": "Headings",
+      "weights": [
+        100,
+        900
+      ],
+      "note": "Plain, one family for everything. Has Russian letters.",
+      "license": "OFL-1.1"
+    },
+    {
+      "id": "hanken-grotesk",
+      "family": "Hanken Grotesk",
+      "file": "files/HankenGrotesk-Variable.ttf",
+      "group": "Headings",
+      "weights": [
+        100,
+        900
+      ],
+      "note": "Even and quiet. Pairs with Lexend.",
+      "license": "OFL-1.1"
+    },
+    {
+      "id": "lexend",
+      "family": "Lexend",
+      "file": "files/Lexend-Variable.ttf",
+      "group": "Small words",
+      "weights": [
+        100,
+        900
+      ],
+      "note": "Small words beside Hanken Grotesk.",
+      "license": "OFL-1.1"
+    }
+  ]
+}

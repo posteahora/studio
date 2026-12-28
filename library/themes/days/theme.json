@@ -1,0 +1,182 @@
+{
+  "id": "days",
+  "title": "Lifestyle",
+  "summary": "The everyday, kept. Three looks: instant photographs with a note by hand, a strip of film on warm paper, a plaster wall in the sun with arches. Twelve colour sets. For families, travel, home, food, beauty, slow living, weddings.",
+  "preview": [
+    "moments/cover-page:prints@1.7",
+    "text/steps:film",
+    "effects/late_sun + overlays/place:prints",
+    "transitions/film_runs",
+    "moments/hero-card:sunlit@1.6",
+    "d3/ring:sunlit@1.4",
+    "moments/gallery:prints@1.4",
+    "three/flip-cards:prints@1.4"
+  ],
+  "categories": [
+    "text",
+    "moments",
+    "overlays",
+    "d3",
+    "three",
+    "transitions",
+    "effects",
+    "fonts",
+    "captions"
+  ],
+  "pieceFonts": [
+    "700 20px Caveat",
+    "500 20px Karla",
+    "600 20px \"Familjen Grotesk\"",
+    "500 20px \"JetBrains Mono\"",
+    "400 20px \"Instrument Serif\"",
+    "400 20px \"Instrument Serif Italic\"",
+    "500 20px \"Instrument Sans\"",
+    "600 20px \"Cormorant Garamond\"",
+    "400 20px Jost",
+    "600 20px Comfortaa",
+    "500 20px Comfortaa"
+  ],
+  "look": {
+    "surface": "#F6F1E7",
+    "ink": "#2C2B26",
+    "dim": "#5A6070",
+    "line": "#2C2B26",
+    "accent": "#5D7A52",
+    "accent2": "#EBAA7C",
+    "head": "Caveat",
+    "headWeight": 700,
+    "body": "Karla",
+    "mono": "Karla",
+    "card": "flat",
+    "radius": 12
+  },
+  "colors": {
+    "paper": "#f6f1e7",
+    "card": "#ffffff",
+    "ink": "#2c2b26",
+    "dim": "#5a6070",
+    "line": "#2c2b26",
+    "blue": "#5d7a52"
+  },
+  "frame": {
+    "background": "#F6F1E7",
+    "headingFont": "Caveat",
+    "headingColor": "#2C2B26",
+    "ground": "light"
+  },
+  "palettes": [
+    {
+      "id": "sage-and-peach",
+      "title": "Sage and peach",
+      "main": "#5D7A52",
+      "dark": "#2C2B26",
+      "light": "#F6F1E7",
+      "second": "#EBAA7C"
+    },
+    {
+      "id": "terracotta",
+      "title": "Terracotta",
+      "main": "#B0603C",
+      "dark": "#2B221D",
+      "light": "#F7EFE6",
+      "second": "#E9C08F"
+    },
+    {
+      "id": "sea-and-sand",
+      "title": "Sea and sand",
+      "main": "#3E7387",
+      "dark": "#1F2729",
+      "light": "#F4F0E6",
+      "second": "#E8C48C"
+    },
+    {
+      "id": "olive-grove",
+      "title": "Olive grove",
+      "main": "#6F7339",
+      "dark": "#26261A",
+      "light": "#F5F2E3",
+      "second": "#E5B56B"
+    },
+    {
+      "id": "dusty-rose",
+      "title": "Dusty rose",
+      "main": "#A9617A",
+      "dark": "#2A2024",
+      "light": "#F8F0EE",
+      "second": "#EDBFA6"
+    },
+    {
+      "id": "linen-and-clay",
+      "title": "Linen and clay",
+      "main": "#8A6B50",
+      "dark": "#282220",
+      "light": "#F5EFE6",
+      "second": "#D7A98A"
+    },
+    {
+      "id": "lavender-field",
+      "title": "Lavender field",
+      "main": "#6E67A3",
+      "dark": "#23222C",
+      "light": "#F4F1F3",
+      "second": "#E9C3A0"
+    },
+    {
+      "id": "honey",
+      "title": "Honey",
+      "main": "#9C7020",
+      "dark": "#282214",
+      "light": "#F8F2E1",
+      "second": "#EDC05E"
+    },
+    {
+      "id": "fresh-mint",
+      "title": "Fresh mint",
+      "main": "#3C7F6C",
+      "dark": "#1D2724",
+      "light": "#F1F4EC",
+      "second": "#F2BC94"
+    },
+    {
+      "id": "cornflower",
+      "title": "Cornflower",
+      "main": "#4A6BA8",
+      "dark": "#1E232C",
+      "light": "#F2F2EE",
+      "second": "#F0C687"
+    },
+    {
+      "id": "fig",
+      "title": "Fig",
+      "main": "#77485F",
+      "dark": "#261C21",
+      "light": "#F6EFEC",
+      "second": "#D9B48C"
+    },
+    {
+      "id": "pebble",
+      "title": "Pebble",
+      "main": "#5C6468",
+      "dark": "#212426",
+      "light": "#F2F1EC",
+      "second": "#E0B48A"
+    }
+  ],
+  "variants": [
+    {
+      "id": "prints",
+      "title": "Instant photographs",
+      "description": "Photographs with a white edge, tape, notes by hand on pale linen. For families, travel, friends, memories."
+    },
+    {
+      "id": "film",
+      "title": "Film strip",
+      "description": "Strips of film on warm paper, small numbers, plain letters. For photographers, travel, food, the making of things."
+    },
+    {
+      "id": "sunlit",
+      "title": "Sunlit wall",
+      "description": "Plaster with the light of a window moving over it, pictures in arches, fine letters. For home, beauty, wellbeing, weddings."
+    }
+  ]
+}

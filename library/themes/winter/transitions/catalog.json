@@ -1,0 +1,198 @@
+{
+  "id": "transitions",
+  "title": "Transitions",
+  "summary": "Eighteen transitions of the theme's own, six for each look. Each is made for one pair of pictures (the speaker, a screen of words or figures, a picture).",
+  "usage": "A plain cut is the default; a transition stands where the thought changes, two or three in 30 seconds. Choose by what is on each side of the cut (the groups) and by the look the video wears (\"variant\"): one made for another look is refused. In a footage storyboard, at the cut where a full-screen cutaway starts or ends, or at a jump cut: \"transitions\": [{\"name\": \"knitted_over\", \"at\": 7.8, \"seconds\": 1.1}]. On a shot (the transition INTO it from the shot before): {\"transition\": {\"name\": \"garland_lit\", \"seconds\": 1.0}}. Keep each near the length it names. Shaders: transitions/theme_transitions.py.",
+  "groups": [
+    "Speaker to picture",
+    "Speaker to screen",
+    "Screen to screen",
+    "Screen to picture",
+    "Screen to speaker",
+    "Picture to screen",
+    "Picture to picture",
+    "Picture to speaker"
+  ],
+  "items": [
+    {
+      "id": "knitted_over",
+      "name": "Knitted over",
+      "group": "Speaker to picture",
+      "variant": "knitted",
+      "src": "clips/knitted_over.mp4",
+      "portrait": true,
+      "seconds": 1.1,
+      "description": "Row after row is knitted over the picture and unravels into the next one. The signature of the look Knitted."
+    },
+    {
+      "id": "garland_lit",
+      "name": "Garland is lit",
+      "group": "Speaker to picture",
+      "variant": "evening",
+      "src": "clips/garland_lit.mp4",
+      "portrait": true,
+      "seconds": 1.0,
+      "description": "It gets dark, warm lights come up all over the frame, and the next picture is seen in them. The signature of the look Evening by the tree."
+    },
+    {
+      "id": "snowdrift",
+      "name": "Snowdrift",
+      "group": "Speaker to picture",
+      "variant": "paper",
+      "src": "clips/snowdrift.mp4",
+      "portrait": true,
+      "seconds": 1.0,
+      "description": "Two drifts of snow rise over the picture, and the next one comes behind them. The signature of the look Paper winter."
+    },
+    {
+      "id": "two_yarns",
+      "name": "Balls of yarn",
+      "group": "Speaker to screen",
+      "variant": "knitted",
+      "src": "clips/two_yarns.mp4",
+      "portrait": true,
+      "seconds": 0.9,
+      "description": "Rows of three colours run in one after another and become the next picture. For a list, a set of things."
+    },
+    {
+      "id": "candle_line",
+      "name": "Candle line",
+      "group": "Speaker to screen",
+      "variant": "evening",
+      "src": "clips/candle_line.mp4",
+      "portrait": true,
+      "seconds": 1.0,
+      "description": "A line of warm light runs through the dark, and the next picture opens out of it. For a reveal, a wish."
+    },
+    {
+      "id": "paper_hills",
+      "name": "Paper hills",
+      "group": "Speaker to screen",
+      "variant": "paper",
+      "src": "clips/paper_hills.mp4",
+      "portrait": true,
+      "seconds": 1.0,
+      "description": "Hills cut from coloured paper pass one behind another, and the next picture after them. For a new part, a journey."
+    },
+    {
+      "id": "fir_field",
+      "name": "Fir green",
+      "group": "Screen to screen",
+      "variant": "evening",
+      "src": "clips/fir_field.mp4",
+      "portrait": true,
+      "seconds": 0.8,
+      "description": "A field of dark green with a gold edge rises and goes on up. For a new part."
+    },
+    {
+      "id": "snowball",
+      "name": "Snowball",
+      "group": "Screen to screen",
+      "variant": "paper",
+      "src": "clips/snowball.mp4",
+      "portrait": true,
+      "seconds": 0.8,
+      "description": "A white circle grows from the middle, and the next picture in it. For the next thing on a list."
+    },
+    {
+      "id": "patch_grows",
+      "name": "Patch grows",
+      "group": "Screen to picture",
+      "variant": "knitted",
+      "src": "clips/patch_grows.mp4",
+      "portrait": true,
+      "seconds": 0.8,
+      "description": "A patch with a light edge opens over the picture and grows to every edge. For a detail, a gift, a dish."
+    },
+    {
+      "id": "gold_frame",
+      "name": "Gold frame",
+      "group": "Screen to picture",
+      "variant": "evening",
+      "src": "clips/gold_frame.mp4",
+      "portrait": true,
+      "seconds": 0.8,
+      "description": "A picture in a thin gold frame opens over the frame and grows to every edge. For a dish, a gift."
+    },
+    {
+      "id": "greeting_card",
+      "name": "Card opened",
+      "group": "Screen to picture",
+      "variant": "paper",
+      "src": "clips/greeting_card.mp4",
+      "portrait": true,
+      "seconds": 0.8,
+      "description": "The picture is the cover of a card and is opened over its left edge. For a greeting, a gift."
+    },
+    {
+      "id": "scarf_passes",
+      "name": "Scarf",
+      "group": "Screen to speaker",
+      "variant": "knitted",
+      "src": "clips/scarf_passes.mp4",
+      "portrait": true,
+      "seconds": 0.7,
+      "description": "A wide band with a yellow edge passes from the left. For a turn, a new part."
+    },
+    {
+      "id": "wrapping",
+      "name": "Wrapped",
+      "group": "Picture to screen",
+      "variant": "knitted",
+      "src": "clips/wrapping.mp4",
+      "portrait": true,
+      "seconds": 0.8,
+      "description": "Paper closes over the picture from both sides and opens on the next one. For: and here is what is inside."
+    },
+    {
+      "id": "gold_dots",
+      "name": "Tree ornament",
+      "group": "Picture to picture",
+      "variant": "evening",
+      "src": "clips/gold_dots.mp4",
+      "portrait": true,
+      "seconds": 0.9,
+      "description": "A round gold thing opens from the middle, dark inside it, and then the next picture. For a surprise, a result."
+    },
+    {
+      "id": "paper_torn",
+      "name": "Torn paper",
+      "group": "Picture to picture",
+      "variant": "paper",
+      "src": "clips/paper_torn.mp4",
+      "portrait": true,
+      "seconds": 0.8,
+      "description": "The next picture comes up as a torn sheet with a rough white edge. For a break with what was said before."
+    },
+    {
+      "id": "thread_line",
+      "name": "Thread",
+      "group": "Picture to speaker",
+      "variant": "knitted",
+      "src": "clips/thread_line.mp4",
+      "portrait": true,
+      "seconds": 0.6,
+      "description": "A thread crosses the frame and leaves the next picture behind it. The quietest one, for every day."
+    },
+    {
+      "id": "lights_out",
+      "name": "Lights out",
+      "group": "Picture to speaker",
+      "variant": "evening",
+      "src": "clips/lights_out.mp4",
+      "portrait": true,
+      "seconds": 0.9,
+      "description": "The picture goes into the dark green, and the next one comes out of it. For a pause, a memory."
+    },
+    {
+      "id": "sledge",
+      "name": "Sledge",
+      "group": "Picture to speaker",
+      "variant": "paper",
+      "src": "clips/sledge.mp4",
+      "portrait": true,
+      "seconds": 0.6,
+      "description": "The next picture slides in and pushes this one out over the snow. For one thing after another."
+    }
+  ]
+}

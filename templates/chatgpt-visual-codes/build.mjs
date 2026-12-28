@@ -1,13 +1,13 @@
 // ChatGPT visual codes: a talking-head list of slash commands for a chat app. The speaker fills the frame; over the hook a white
-// label says what the video is. For each command a phone screen cuts in over the speaker: the picture is attached,
-// the command is typed while it is spoken and sent as the sentence turns to what it does; the chat shows it being
-// made, then the finished picture pops up and stays until the next command. The closing ask is the speaker again
-// under a second label. Captions are one word at a time at one fixed spot. The rules are in README.md, "The rules".
+// label says what the video is. For each command the chat's window cuts in over the speaker: the picture is attached, the
+// command is typed while it is spoken and sent as the sentence turns to what it does; the chat goes to work on the
+// picture, then the finished one pops up and stays until the next command. The closing ask is the speaker again under a
+// second label. Captions are one word at a time at one fixed spot. The rules are in README.md, "The rules".
 import {copyFileSync, existsSync, mkdirSync, readFileSync, writeFileSync} from 'node:fs';
 import {extname, join} from 'node:path';
 import {execFileSync} from 'node:child_process';
+import {screen} from '../_apps.mjs';
 
-const KIT = 'ui/chatgpt';
 const HOOK_MIN = .5;            // the first screen never lands before this: the label and the face get a beat
 const CARD_LEAD = .13;          // the first screen lands this long before "type" is said
 const WAIT = .9;                // from the send to the picture: long enough to read "it is being made", short enough to keep pace
@@ -148,10 +148,9 @@ export default async function build(ctx) {
   mkdirSync(assets, {recursive: true});
   const copyIn = (path, name) => { if (!path) return ''; const file = name + (extname(path) || '.jpg').toLowerCase(); copyFileSync(ctx.resolve(path), join(assets, file)); return url(file); };
   const upload = copyIn(spec.upload, 'upload');
-  if (!upload && !items.some(item => item.upload)) console.warn('No "upload": the phone screen shows an empty attachment. Give the picture the commands are run on.');
+  if (!upload && !items.some(item => item.upload)) console.warn('No "upload": the chat shows your own shot. Give the picture the commands are run on.');
 
   // 6. The storyboard.
-  const app = {...(spec.accent ? {accent: spec.accent} : {}), ...(spec.screen ?? {})};
   // "ownText": the clip already has its own labels and captions in the picture, so no label is added and the captions
   // run only while the app or a picture covers the clip's own.
   const own = !!spec.ownText;
@@ -161,9 +160,10 @@ export default async function build(ctx) {
   if (hookEnd > .05) sections.push({id: 'hook', title: title.join(' ') || 'Hook', start: 0, end: hookEnd, job: 'hook'});
   beats.forEach((beat, i) => {
     const {item} = beat, n = String(i + 1).padStart(2, '0'), image = item.upload ? copyIn(item.upload, n + '-upload') : upload;
-    overlays.push({piece: 'overlays/composer', theme: KIT, start: beat.cardIn, end: r3(beat.sendAt), sound: item.sound ?? 'key_run', props: {
-      text: beat.command, image, ...app, typeFrom: r3(beat.typeFrom - beat.cardIn), typeTo: r3(beat.typeTo - beat.cardIn), sendAt: r3(beat.sendAt - beat.cardIn)}});
-    overlays.push({piece: 'overlays/chat', theme: KIT, start: r3(beat.sendAt), end: beat.resultAt, sound: 'pop', props: {text: beat.command, image, ...(spec.statuses ? {statuses: spec.statuses} : {}), ...app}});
+    overlays.push(screen('chat-command', beat.cardIn, beat.resultAt, {
+      name: spec.app ?? 'ChatGPT', text: beat.command, ...(image ? {src: image} : {src: ''}), title: [].concat(spec.statuses ?? 'Drawing it')[0],
+      times: [r3(beat.typeFrom - beat.cardIn), r3(beat.sendAt - beat.cardIn)], typeTo: r3(beat.typeTo - beat.cardIn),
+    }, [i > 0 && beat.faceFrom == null, true], {sound: item.sound ?? 'key_run'}));
     overlays.push({piece: 'overlays/picture-pop', start: beat.resultAt, end: beat.end, sound: item.resultSound ?? 'whoosh_fast', props: {src: copyIn(item.result, n), ...RESULT_BOX, ...(spec.result ?? {})}});
     sections.push({id: `code-${i + 1}`, title: `${beat.command}: typed, sent, then ${item.does ?? 'its picture'}`, start: i || hookEnd > .05 ? beat.cardIn : 0, end: beats[i + 1]?.cardIn ?? beat.end, job: 'demo'});
   });
@@ -176,17 +176,21 @@ export default async function build(ctx) {
   const headTop = faces.bounds ? faces.bounds.y * 1920 : null, labelBottom = (spec.labelY ?? 290) + (Math.max(title.length, cta?.lines?.length ?? 0) - .5) * 93 + 10;
   if (headTop != null && !own && (title.length || cta?.lines?.length) && headTop < labelBottom - 40) console.warn(`The label (down to y ${Math.round(labelBottom)}) sits on the speaker's forehead (the head starts at y ${Math.round(headTop)}). Record with a little more room above the head, use one line, or move it with "labelY".`);
 
+  // The captions keep their one spot, over the pictures too, and wait while a window is up: the command is read as it is typed.
+  const says = {style: 'outline-word', theme: 'modern'}, track = [];
+  const during = (start, end, what) => end - start > .05 && track.push({start: r3(start), end: r3(end), ...what});
+  if (hookEnd > .05) during(0, hookEnd, own ? {hide: true} : says);
+  beats.forEach((beat, i) => { during(beat.cardIn, beat.resultAt, {hide: true}); during(beat.resultAt, beat.end, says); if (beats[i + 1]) during(beat.end, beats[i + 1].cardIn, own ? {hide: true} : says); });
+  if (closing < duration - .1) during(closing, duration, own ? {hide: true} : says);
+
   const existing = existsSync(join(dir, 'storyboard.json')) ? JSON.parse(readFileSync(join(dir, 'storyboard.json'), 'utf8')) : {};
   const storyboard = {
     title: spec.name ?? ([].concat(spec.title ?? []).join(' ') || project), theme: spec.theme ?? 'modern',
     captions: spec.captions ?? existing.captions,
     captionPlacement: 'fixed',
-    captionsOnGraphics: true,      // the captions keep their one spot over the phone screen and the pictures on purpose
+    captionsOnGraphics: true,      // the captions keep their one spot over the pictures on purpose
     ...(spec.captionAt ? {captionAt: spec.captionAt} : {}),
-    captionTrack: own ? [...(hookEnd > .05 ? [{start: 0, end: hookEnd, hide: true}] : []),
-      ...beats.flatMap((beat, i) => [{start: beat.cardIn, end: beat.end, style: 'outline-word', theme: 'modern'}, ...(beats[i + 1] && beats[i + 1].cardIn - beat.end > .05 ? [{start: beat.end, end: beats[i + 1].cardIn, hide: true}] : [])]),
-      ...(closing < duration - .1 ? [{start: r3(closing), end: duration, hide: true}] : [])]
-      : [{start: 0, end: duration, style: 'outline-word', theme: 'modern'}],      // no "plan": the template is the plan
+    captionTrack: track,      // no "plan": the template is the plan
     footage: {...existing.footage, file: 'footage.mp4', duration},
     sections,
     zooms: [], effects: [], transitions: [],

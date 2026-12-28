@@ -1,0 +1,243 @@
+{
+  "id": "d3",
+  "title": "Diagrams",
+  "summary": "Twenty-three diagrams, each with one thought: growth, a share, a comparison, a funnel, a plan, a goal, a loss, a round. Lengths, areas and counts are true to the figures, counted from zero.",
+  "usage": "{\"piece\": \"d3/towers\", \"start\": 6, \"end\": 10, \"cutaway\": true, \"props\": {\"title\": \"De dónde vienen\", \"items\": [{\"label\": \"Reels\", \"value\": 48}, {\"label\": \"Amigos\", \"value\": 31}], \"unit\": \"%\", \"best\": 1, \"times\": [0.5, 1.2]}}. Only figures the speaker says or the user gives. One in 30 seconds is enough. Give a piece 3 to 4.5 seconds, and hide the captions for those seconds when it brings words of its own (captionTrack \"hide\"). times: when each thing is said, in seconds into the piece. Write every prop, in the language of the video: the words in the defaults are samples. The pieces of the seven restrained themes are the same moments, each set in its theme's own hand (library/_shared/calm/hand.js and the theme's kit.js). When none fits, take the nearest and change it, or draw one with library/themes/label/kit.js.",
+  "groups": [
+    "Growth and time",
+    "Comparison",
+    "Parts of a whole"
+  ],
+  "items": [
+    {
+      "id": "climb",
+      "name": "Month by month",
+      "group": "Growth and time",
+      "piece": "d3/climb",
+      "description": "A figure that grows from month to month: one line that climbs, its last point marked. A full screen. Props: title, items ({label, value}, three to six), unit. times: the last one.",
+      "seconds": 4.2,
+      "tall": true,
+      "cutaway": true
+    },
+    {
+      "id": "week",
+      "name": "The strongest day",
+      "group": "Growth and time",
+      "piece": "d3/week",
+      "description": "Seven days or hours: which one is the strongest. A full screen. Props: title, items ({label, value}, up to seven), best (its number), note. times: the strongest.",
+      "seconds": 4,
+      "tall": true,
+      "cutaway": true
+    },
+    {
+      "id": "plan",
+      "name": "The plan",
+      "group": "Growth and time",
+      "piece": "d3/plan",
+      "description": "What happens when: three or four stops down one line. A full screen. Props: title, items ({label, value}: what, when). times: each stop.",
+      "seconds": 4.4,
+      "tall": true,
+      "cutaway": true
+    },
+    {
+      "id": "calendar",
+      "name": "Days crossed off",
+      "group": "Growth and time",
+      "piece": "d3/calendar",
+      "description": "Days of a month crossed off one by one. A full screen. Props: title, value (how many are done), of (28 to 31), label. times: the figure.",
+      "seconds": 4.2,
+      "tall": true,
+      "cutaway": true
+    },
+    {
+      "id": "savings",
+      "name": "Saving up",
+      "group": "Growth and time",
+      "piece": "d3/savings",
+      "description": "How a sum grows until it reaches a goal. A full screen. Props: title, items ({label, value}, three to seven), goal, unit. times: the goal is reached.",
+      "seconds": 4.4,
+      "tall": true,
+      "cutaway": true
+    },
+    {
+      "id": "who-stays",
+      "name": "Who stays",
+      "group": "Growth and time",
+      "piece": "d3/who-stays",
+      "description": "Where people leave: bars that grow shorter, the deepest fall in the colour. A full screen. Props: title, items ({label, value}, three to six), unit. times: the deepest fall.",
+      "seconds": 4.2,
+      "tall": true,
+      "cutaway": true
+    },
+    {
+      "id": "timetable",
+      "name": "The timetable",
+      "group": "Growth and time",
+      "piece": "d3/timetable",
+      "description": "What is done in which week: bars on a grid. A full screen. Props: title, items ({label, from, to}, two to five), columns (their names). times: each bar.",
+      "seconds": 4.4,
+      "tall": true,
+      "cutaway": true
+    },
+    {
+      "id": "loop",
+      "name": "The round",
+      "group": "Growth and time",
+      "piece": "d3/loop",
+      "description": "Steps that lead back to the first one. A full screen. Props: title, items (three to five), label (how often). times: each step.",
+      "seconds": 4.6,
+      "tall": true,
+      "cutaway": true
+    },
+    {
+      "id": "towers",
+      "name": "Side by side",
+      "group": "Comparison",
+      "piece": "d3/towers",
+      "description": "Shares or sums side by side as bars; the best one is the strong colour. A full screen. Props: title, items ({label, value}, two to five), unit, best (its number). times: the best one.",
+      "seconds": 4.2,
+      "tall": true,
+      "cutaway": true
+    },
+    {
+      "id": "duel",
+      "name": "Two figures",
+      "group": "Comparison",
+      "piece": "d3/duel",
+      "description": "Two figures as two bars, each as long as its value. A full screen. Props: title, items (two {label, value}), unit, best. times: the first and the second.",
+      "seconds": 4,
+      "tall": true,
+      "cutaway": true
+    },
+    {
+      "id": "ranking",
+      "name": "Places",
+      "group": "Comparison",
+      "piece": "d3/ranking",
+      "description": "Places from first to last. A full screen. Props: title, items ({label, value}, three to five, best first), unit. times: each place.",
+      "seconds": 4.4,
+      "tall": true,
+      "cutaway": true
+    },
+    {
+      "id": "two-ways",
+      "name": "Two ways",
+      "group": "Comparison",
+      "piece": "d3/two-ways",
+      "description": "Two roads from one start: what happens with each. A full screen. Props: title, items (two {label, value}), start, unit. times: the first road, the second.",
+      "seconds": 4.2,
+      "tall": true,
+      "cutaway": true
+    },
+    {
+      "id": "dial",
+      "name": "Where it stands",
+      "group": "Comparison",
+      "piece": "d3/dial",
+      "description": "Where a thing stands between two ends, on a scale of three parts. A full screen. Props: title, value (0 to 100), items (the names of the three parts), note. times: the needle stops.",
+      "seconds": 4,
+      "tall": true,
+      "cutaway": true
+    },
+    {
+      "id": "plans",
+      "name": "Offers",
+      "group": "Comparison",
+      "piece": "d3/plans",
+      "description": "Two or three offers side by side with their price; one is recommended. A full screen. Props: title, items ({label, price, value}: value is how many of `of` things are in it), of, best. times: each offer, then the best.",
+      "seconds": 4.6,
+      "tall": true,
+      "cutaway": true
+    },
+    {
+      "id": "times-more",
+      "name": "How many times more",
+      "group": "Comparison",
+      "piece": "d3/times-more",
+      "description": "How many times more one thing gives than another: one block against a row of them. A full screen. Props: title, value (two to eight), items (two {label}). times: the first, the second.",
+      "seconds": 4.2,
+      "tall": true,
+      "cutaway": true
+    },
+    {
+      "id": "map-of-ideas",
+      "name": "Map of ideas",
+      "group": "Comparison",
+      "piece": "d3/map-of-ideas",
+      "description": "Ideas laid out on two scales, so that the best corner is seen. A full screen. Props: title, ends (left, right, bottom, top), items ({label, x, y}, 0 to 10), best (its number). times: each idea.",
+      "seconds": 4.4,
+      "tall": true,
+      "cutaway": true
+    },
+    {
+      "id": "skills",
+      "name": "Marks out of ten",
+      "group": "Comparison",
+      "piece": "d3/skills",
+      "description": "Marks out of ten for several things. A full screen. Props: title, items ({label, value}, two to five), of. times: each mark.",
+      "seconds": 4.2,
+      "tall": true,
+      "cutaway": true
+    },
+    {
+      "id": "ring",
+      "name": "A share",
+      "group": "Parts of a whole",
+      "piece": "d3/ring",
+      "description": "One share of a whole as a round picture that fills. A full screen. Props: value (per cent), label, note. times: the figure.",
+      "seconds": 3.8,
+      "tall": true,
+      "cutaway": true
+    },
+    {
+      "id": "one-of",
+      "name": "So many out of ten",
+      "group": "Parts of a whole",
+      "piece": "d3/one-of",
+      "description": "So many out of ten, as people in two rows. A full screen. Props: value, of (up to 12), label. times: the figure.",
+      "seconds": 3.8,
+      "tall": true,
+      "cutaway": true
+    },
+    {
+      "id": "funnel",
+      "name": "The funnel",
+      "group": "Parts of a whole",
+      "piece": "d3/funnel",
+      "description": "How many are left at each step: bars that grow shorter. A full screen. Props: title, items ({label, value}, three or four). times: each step.",
+      "seconds": 4.4,
+      "tall": true,
+      "cutaway": true
+    },
+    {
+      "id": "bill",
+      "name": "The bill",
+      "group": "Parts of a whole",
+      "piece": "d3/bill",
+      "description": "What a thing costs, line by line, and the sum. A full screen. Props: title, items ({label, value}, two to five), unit, total (the word for the sum). times: each line, then the sum.",
+      "seconds": 4.6,
+      "tall": true,
+      "cutaway": true
+    },
+    {
+      "id": "jar",
+      "name": "How much is taken",
+      "group": "Parts of a whole",
+      "piece": "d3/jar",
+      "description": "How much of a whole is taken, as a row of ten that fills. A full screen. Props: value (per cent), label, note. times: the figure.",
+      "seconds": 4,
+      "tall": true,
+      "cutaway": true
+    },
+    {
+      "id": "layers",
+      "name": "What it is made of",
+      "group": "Parts of a whole",
+      "piece": "d3/layers",
+      "description": "What a sum is made of, as slabs laid on each other. A full screen. Props: title, items ({label, value}, two to four), unit. times: each slab.",
+      "seconds": 4.4,
+      "tall": true,
+      "cutaway": true
+    }
+  ]
+}

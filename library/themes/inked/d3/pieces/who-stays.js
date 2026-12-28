@@ -1,0 +1,11 @@
+// Where people leave: a line that falls. A full screen.
+// Props: title, items ({label, value}, three to six), unit. times: the deepest fall.
+import {piece} from '../../kit.js';
+
+export const meta = {duration: 4.2, live: true, opens: true, says: true};
+export const defaults = {title: 'Where they stop watching', items: [{label: '0 s', value: 100}, {label: '3 s', value: 54}, {label: '10 s', value: 41}, {label: '30 s', value: 28}], unit: '%'};
+
+export const mount = piece(defaults, {beats: [1.6], draw(k, {title, items, unit}, t) {
+  const {is, scene, heading, low, F, line, note, O, burst, T, mid, slam, part, along, poly, dots, hatch, K, W, Y, C, P, blend, on, quake, g, black, sparks, R} = k, list = items.slice(0, 6), n = list.length, top = low(title) + 62, foot = 446, most = Math.max(...list.map(o => o.value)), x = i => 44 + i * 272 / (n - 1), y = v => foot - (foot - top) * v / most, way = list.map((o, i) => [x(i), y(o.value)]), falls = list.map((o, i) => i ? list[i - 1].value - o.value : 0), worst = falls.indexOf(Math.max(...falls)), q = part(t, .3, 1.2), done = [...way.slice(0, 1 + Math.floor(q * (n - 1))), along(way, q)], f = is(P, Y, C, P), end = done.at(-1), mx = (x(worst - 1) + x(worst)) / 2 + 20, my = (y(list[worst - 1].value) + y(list[worst].value)) / 2;
+  return scene(t, {cy: 330, calm: true, f: is(C, C)}) + heading(t, title) + poly([[44, foot], ...way, [316, foot]], k.clip(0, 0, 44 + 272 * q, 640, R(0, top - 20, 360, 500, f) + (black ? hatch(40, top - 20, 280, foot - top + 30, W, 9, 1.4) : dots(blend(f, K, .18), top, foot - top, 0, 5.6)))) + line([[28, foot], [334, foot]], K, 6) + line(way, K, 11, q, {cap: 'round'}) + list.map((o, i) => q >= i / (n - 1) - .01 ? O(x(i), y(o.value), 9, W, {stroke: K, sw: 5}) + note(x(i), foot + 28, o.label, 20, undefined, {a: 'middle', fit: 70}) + (i !== worst - 1 || true ? note(x(i) + (i ? 0 : 6), y(o.value) - 18, `${o.value}${unit}`, 23, undefined, {a: 'middle', face: k.big, fit: 76}) : '') : '').join('') + g(quake(t, 1.8), slam(t, 1.6, mx + 26, my - 22, burst(mx + 34, my - 34, 54, 42, is(Y, W, Y, W), {n: 15, seed: 6}) + T(mx + 34, my - 34 + mid(33), `−${falls[worst]}${unit}`, 33, is(K, k.H, K, P), {a: 'middle', fit: 82}))) + sparks(t, 1.8, mx + 34, my - 34, 52, 11, is(W, W, K, K));
+}});

@@ -1,0 +1,184 @@
+{
+  "id": "cutout",
+  "title": "Collage",
+  "summary": "Cut and glued. Three looks: shapes cut from coloured paper, words from letters of old magazines, layers of torn paper. Twelve colour sets. For children, art and design, food, travel, small shops, teaching.",
+  "preview": [
+    "moments/cover-page:scissors@1.7",
+    "text/steps:layers",
+    "effects/paper_wall + overlays/tip:scissors",
+    "transitions/cut_with_scissors",
+    "text/statement:letters@1.6",
+    "d3/jar:scissors@1.4",
+    "moments/cover-page:layers@1.7",
+    "three/podium:layers@1.4"
+  ],
+  "categories": [
+    "text",
+    "moments",
+    "overlays",
+    "d3",
+    "three",
+    "transitions",
+    "effects",
+    "fonts",
+    "captions"
+  ],
+  "pieceFonts": [
+    "400 20px \"Londrina Solid\"",
+    "500 20px \"DM Sans\"",
+    "700 20px \"DM Sans\"",
+    "400 20px \"Abril Fatface\"",
+    "400 20px Anton",
+    "400 20px \"Alfa Slab One\"",
+    "600 20px \"Zilla Slab\"",
+    "700 20px Rubik",
+    "500 20px Rubik",
+    "700 20px \"Bricolage Grotesque\"",
+    "500 20px \"Work Sans\"",
+    "800 20px \"Roboto Slab\"",
+    "500 20px \"Roboto Slab\""
+  ],
+  "look": {
+    "surface": "#F5EFE2",
+    "ink": "#1C1B24",
+    "dim": "#5A6070",
+    "line": "#1C1B24",
+    "accent": "#2A5BC4",
+    "accent2": "#F3B92F",
+    "head": "Londrina Solid",
+    "headWeight": 400,
+    "body": "DM Sans",
+    "mono": "DM Sans",
+    "card": "flat",
+    "radius": 12
+  },
+  "colors": {
+    "paper": "#f5efe2",
+    "card": "#ffffff",
+    "ink": "#1c1b24",
+    "dim": "#5a6070",
+    "line": "#1c1b24",
+    "blue": "#2a5bc4"
+  },
+  "frame": {
+    "background": "#F5EFE2",
+    "headingFont": "Londrina Solid",
+    "headingColor": "#1C1B24",
+    "ground": "light"
+  },
+  "palettes": [
+    {
+      "id": "blue-and-sun",
+      "title": "Blue and sun",
+      "main": "#2A5BC4",
+      "dark": "#1C1B24",
+      "light": "#F5EFE2",
+      "second": "#F3B92F"
+    },
+    {
+      "id": "leaf-and-peach",
+      "title": "Leaf and peach",
+      "main": "#2F7A4F",
+      "dark": "#17201B",
+      "light": "#F6EFE1",
+      "second": "#F59E72"
+    },
+    {
+      "id": "orange-and-sky",
+      "title": "Orange and sky",
+      "main": "#DB6420",
+      "dark": "#221A15",
+      "light": "#F7F0E3",
+      "second": "#7FBCE0"
+    },
+    {
+      "id": "pink-and-olive",
+      "title": "Pink and olive",
+      "main": "#C8487E",
+      "dark": "#231820",
+      "light": "#F8EEE8",
+      "second": "#A9B24A"
+    },
+    {
+      "id": "lagoon-and-corn",
+      "title": "Lagoon and corn",
+      "main": "#0E7F86",
+      "dark": "#12201F",
+      "light": "#F2F0E2",
+      "second": "#F6C945"
+    },
+    {
+      "id": "plum-and-apricot",
+      "title": "Plum and apricot",
+      "main": "#7A3E78",
+      "dark": "#20151F",
+      "light": "#F5EDE6",
+      "second": "#F7B26A"
+    },
+    {
+      "id": "brown-paper",
+      "title": "Brown paper",
+      "main": "#8A5A32",
+      "dark": "#231A13",
+      "light": "#F1E6D2",
+      "second": "#6FA3A0"
+    },
+    {
+      "id": "ink-and-coral",
+      "title": "Ink and coral",
+      "main": "#2B3A67",
+      "dark": "#161A28",
+      "light": "#F3EEE4",
+      "second": "#F08C74"
+    },
+    {
+      "id": "grass-and-lilac",
+      "title": "Grass and lilac",
+      "main": "#4B7D2A",
+      "dark": "#1A2013",
+      "light": "#F4F0E3",
+      "second": "#C7A8E0"
+    },
+    {
+      "id": "petrol-and-rose",
+      "title": "Petrol and rose",
+      "main": "#1C6074",
+      "dark": "#131D21",
+      "light": "#F2EDE5",
+      "second": "#F0A6B4"
+    },
+    {
+      "id": "mustard-and-navy",
+      "title": "Mustard and navy",
+      "main": "#A87400",
+      "dark": "#1D1A12",
+      "light": "#F6EFDB",
+      "second": "#5F7FB8"
+    },
+    {
+      "id": "slate-and-butter",
+      "title": "Slate and butter",
+      "main": "#4A5568",
+      "dark": "#171A20",
+      "light": "#F1EFE6",
+      "second": "#F4D35E"
+    }
+  ],
+  "variants": [
+    {
+      "id": "scissors",
+      "title": "Coloured paper",
+      "description": "Large plain shapes cut with scissors, the speaker cut out with a white edge. For children, art, food, teaching."
+    },
+    {
+      "id": "letters",
+      "title": "Letters from magazines",
+      "description": "Brown paper, words put together from cut letters, pictures cut roughly and glued. For stories, opinions, music, vintage."
+    },
+    {
+      "id": "layers",
+      "title": "Torn layers",
+      "description": "Sheets of coloured paper torn and laid one over another, heavy slab letters. For travel, news, projects, small shops."
+    }
+  ]
+}

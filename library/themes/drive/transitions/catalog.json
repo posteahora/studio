@@ -1,0 +1,198 @@
+{
+  "id": "transitions",
+  "title": "Transitions",
+  "summary": "Eighteen transitions of the theme's own, six for each look. Each is made for one pair of pictures (the speaker, a screen of words or figures, a picture).",
+  "usage": "A plain cut is the default; a transition stands where the thought changes, two or three in 30 seconds. Choose by what is on each side of the cut (the groups) and by the look the video wears (\"variant\"): one made for another look is refused. In a footage storyboard, at the cut where a full-screen cutaway starts or ends, or at a jump cut: \"transitions\": [{\"name\": \"new_route\", \"at\": 7.8, \"seconds\": 0.9}]. On a shot (the transition INTO it from the shot before): {\"transition\": {\"name\": \"light_opens\", \"seconds\": 1.0}}. Keep each near the length it names. Shaders: transitions/theme_transitions.py.",
+  "groups": [
+    "Speaker to picture",
+    "Speaker to screen",
+    "Screen to screen",
+    "Screen to picture",
+    "Screen to speaker",
+    "Picture to screen",
+    "Picture to picture",
+    "Picture to speaker"
+  ],
+  "items": [
+    {
+      "id": "new_route",
+      "name": "New route",
+      "group": "Speaker to picture",
+      "variant": "panel",
+      "src": "clips/new_route.mp4",
+      "portrait": true,
+      "seconds": 0.9,
+      "description": "The route goes on: this picture leaves upwards, a stop passes on the map, the next one comes. For steps and plans."
+    },
+    {
+      "id": "light_opens",
+      "name": "Light opens",
+      "group": "Speaker to picture",
+      "variant": "nightlight",
+      "src": "clips/light_opens.mp4",
+      "portrait": true,
+      "seconds": 1.0,
+      "description": "It gets dark, a line of light runs across, and the next picture opens out of it. The signature of the look Night light."
+    },
+    {
+      "id": "white_room",
+      "name": "White room",
+      "group": "Speaker to picture",
+      "variant": "showroom",
+      "src": "clips/white_room.mp4",
+      "portrait": true,
+      "seconds": 0.9,
+      "description": "The picture goes into the white of the showroom, and the next one comes out of it. The signature of the look Showroom."
+    },
+    {
+      "id": "white_cards",
+      "name": "White cards",
+      "group": "Speaker to screen",
+      "variant": "panel",
+      "src": "clips/white_cards.mp4",
+      "portrait": true,
+      "seconds": 0.9,
+      "description": "Cards rise one after another over the picture, and the last one becomes the next screen. The signature of the look Panel."
+    },
+    {
+      "id": "light_parts",
+      "name": "Light parts",
+      "group": "Speaker to screen",
+      "variant": "nightlight",
+      "src": "clips/light_parts.mp4",
+      "portrait": true,
+      "seconds": 1.0,
+      "description": "The same line stands upright and parts like a door. For a reveal, a new chapter."
+    },
+    {
+      "id": "light_wall",
+      "name": "Light wall",
+      "group": "Speaker to screen",
+      "variant": "showroom",
+      "src": "clips/light_wall.mp4",
+      "portrait": true,
+      "seconds": 0.7,
+      "description": "A light wall rises over the picture and goes on up. For a new part."
+    },
+    {
+      "id": "map_grid",
+      "name": "Blocks of the map",
+      "group": "Screen to screen",
+      "variant": "panel",
+      "src": "clips/map_grid.mp4",
+      "portrait": true,
+      "seconds": 0.9,
+      "description": "The blocks of a map fill from the corner and turn into the next picture. For figures and plans."
+    },
+    {
+      "id": "dark_doors",
+      "name": "Dark doors",
+      "group": "Screen to screen",
+      "variant": "nightlight",
+      "src": "clips/dark_doors.mp4",
+      "portrait": true,
+      "seconds": 0.8,
+      "description": "Two dark halves with a lit edge close over the picture and open on the next one. For another place, another day."
+    },
+    {
+      "id": "window_grows",
+      "name": "Window grows",
+      "group": "Screen to picture",
+      "variant": "panel",
+      "src": "clips/window_grows.mp4",
+      "portrait": true,
+      "seconds": 0.8,
+      "description": "A white screen comes, a picture opens on it as a rounded card and grows to every edge. From words to a picture."
+    },
+    {
+      "id": "from_the_middle",
+      "name": "From the middle",
+      "group": "Screen to picture",
+      "variant": "showroom",
+      "src": "clips/from_the_middle.mp4",
+      "portrait": true,
+      "seconds": 0.8,
+      "description": "A picture opens in the middle of the frame and grows out of it. For a detail or an example."
+    },
+    {
+      "id": "night_line",
+      "name": "Thin light",
+      "group": "Screen to speaker",
+      "variant": "nightlight",
+      "src": "clips/night_line.mp4",
+      "portrait": true,
+      "seconds": 0.6,
+      "description": "A thin line of light goes up the frame and leaves the next picture behind it. The quietest one of the night."
+    },
+    {
+      "id": "three_gates",
+      "name": "Three gates",
+      "group": "Picture to screen",
+      "variant": "showroom",
+      "src": "clips/three_gates.mp4",
+      "portrait": true,
+      "seconds": 0.8,
+      "description": "Three gates go up, the sides first, and the next picture is behind them. For an opening, a start."
+    },
+    {
+      "id": "to_the_side",
+      "name": "Card beside card",
+      "group": "Picture to picture",
+      "variant": "panel",
+      "src": "clips/to_the_side.mp4",
+      "portrait": true,
+      "seconds": 0.9,
+      "description": "The picture steps back to a rounded card, the next card slides in and comes up. For examples and options."
+    },
+    {
+      "id": "tail_lights",
+      "name": "Lights pass",
+      "group": "Picture to picture",
+      "variant": "nightlight",
+      "src": "clips/tail_lights.mp4",
+      "portrait": true,
+      "seconds": 0.7,
+      "description": "A point of light runs over the frame, dark behind it, then the next picture. For speed, a sudden turn."
+    },
+    {
+      "id": "next_model",
+      "name": "Next one",
+      "group": "Picture to picture",
+      "variant": "showroom",
+      "src": "clips/next_model.mp4",
+      "portrait": true,
+      "seconds": 0.7,
+      "description": "Two pictures pass with a light wall between them. For things of one row."
+    },
+    {
+      "id": "lane_line",
+      "name": "Lane line",
+      "group": "Picture to speaker",
+      "variant": "panel",
+      "src": "clips/lane_line.mp4",
+      "portrait": true,
+      "seconds": 0.6,
+      "description": "A line in the colour crosses the frame and leaves the next picture behind it. The quietest one, for every day."
+    },
+    {
+      "id": "into_the_dark",
+      "name": "Into the dark",
+      "group": "Picture to speaker",
+      "variant": "nightlight",
+      "src": "clips/into_the_dark.mp4",
+      "portrait": true,
+      "seconds": 0.9,
+      "description": "The picture goes into the dark, and the next one comes out of it. For a pause, a serious turn."
+    },
+    {
+      "id": "sheet_off",
+      "name": "Cover comes off",
+      "group": "Picture to speaker",
+      "variant": "showroom",
+      "src": "clips/sheet_off.mp4",
+      "portrait": true,
+      "seconds": 0.9,
+      "description": "The picture is taken off like a cover, and the next one comes up from behind. For what was hidden."
+    }
+  ]
+}

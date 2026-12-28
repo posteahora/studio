@@ -1,0 +1,110 @@
+{
+  "id": "effects",
+  "title": "Filters",
+  "summary": "Twelve filters: three grades for a whole video, and nine for a phrase or a moment. In a grade the face keeps its live, natural light and colour. A filter adds no things of its own.",
+  "usage": "Every video takes one grade as its look: \"footage\": {\"look\": {\"name\": \"grade_clean\", \"amount\": 1}}. A moment has a reason in the words, one or two in a video, never two at once: {\"name\": \"yellow_wall\", \"at\": 2.4, \"seconds\": 2.6, \"where\": \"all\", \"amount\": 1}. They come, hold and go within their seconds: give them 2 to 4. They take their colours from the set the video wears. Words that stand on glass are overlays of their own.",
+  "groups": [
+    "Whole video",
+    "One phrase",
+    "A moment",
+    "Frosted glass"
+  ],
+  "items": [
+    {
+      "id": "grade_clean",
+      "name": "Clean light",
+      "group": "Whole video",
+      "src": "clips/grade_clean.mp4",
+      "portrait": true,
+      "description": "The clip put right and nothing more: its cast taken out, the face brought up, a little depth."
+    },
+    {
+      "id": "clear_day",
+      "name": "Clear day",
+      "group": "Whole video",
+      "src": "clips/clear_day.mp4",
+      "portrait": true,
+      "description": "Clear light and a calm room; the face keeps its natural colour."
+    },
+    {
+      "id": "night_road",
+      "name": "Night road",
+      "group": "Whole video",
+      "src": "clips/night_road.mp4",
+      "portrait": true,
+      "description": "The room goes dark, as on a road at night; the face stays light."
+    },
+    {
+      "id": "yellow_wall",
+      "name": "Yellow wall",
+      "group": "One phrase",
+      "src": "clips/yellow_wall.mp4",
+      "portrait": true,
+      "description": "The room becomes a wall in the colour of the sign; the person stays as they are. The signature of the theme."
+    },
+    {
+      "id": "yellow_print",
+      "name": "Print on a sign",
+      "group": "One phrase",
+      "src": "clips/yellow_print.mp4",
+      "portrait": true,
+      "description": "The picture becomes a dark print on the colour of the sign, and comes back. For a warning."
+    },
+    {
+      "id": "black_white",
+      "name": "Black and white",
+      "group": "One phrase",
+      "src": "clips/black_white.mp4",
+      "portrait": true,
+      "description": "A soft black and white for one phrase."
+    },
+    {
+      "id": "lights_down",
+      "name": "Lights down",
+      "group": "One phrase",
+      "src": "clips/lights_down.mp4",
+      "portrait": true,
+      "description": "The light in the room goes down and stays on the person."
+    },
+    {
+      "id": "colour_arrives",
+      "name": "Colour arrives",
+      "group": "A moment",
+      "src": "clips/colour_arrives.mp4",
+      "portrait": true,
+      "description": "A bright line crosses a grey picture, and the colour comes after it. For: here is the way out."
+    },
+    {
+      "id": "black_below",
+      "name": "Black board below",
+      "group": "A moment",
+      "src": "clips/black_below.mp4",
+      "portrait": true,
+      "description": "Under the chin the picture goes into the dark colour with a bright edge: a place for words."
+    },
+    {
+      "id": "soft_behind",
+      "name": "Soft behind",
+      "group": "One phrase",
+      "src": "clips/soft_behind.mp4",
+      "portrait": true,
+      "description": "The room goes out of focus, as behind a portrait lens; the person stays sharp."
+    },
+    {
+      "id": "glass_right",
+      "name": "Glass on the right",
+      "group": "Frosted glass",
+      "src": "clips/glass_right.mp4",
+      "portrait": true,
+      "description": "Frosted glass slides in from the right to the middle, and the person makes room for it. Words, a table or a list stand on the glass."
+    },
+    {
+      "id": "glass_below",
+      "name": "Glass below",
+      "group": "Frosted glass",
+      "src": "clips/glass_below.mp4",
+      "portrait": true,
+      "description": "Frosted glass rises to the chest; the head stays clear."
+    }
+  ]
+}

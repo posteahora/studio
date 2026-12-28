@@ -191,9 +191,9 @@ function FontCard({ item, sample }: { item: LibraryItem; sample: string }) {
 
 /**
  * Shared pieces have no look of their own: every theme wears them. On the shared page they are drawn in the
- * pipeline's default theme (DEFAULT_THEME in the open-source timeline.js), as the stage page does when given none.
+ * plain theme that new videos start with.
  */
-const SHARED_PREVIEW_THEME = 'editorial';
+const SHARED_PREVIEW_THEME = 'modern';
 
 /** How many items of a category match the filter: the number on its tab while something is typed. */
 function MatchCount({ slug, categories, search, total }: { slug: string; categories: string[]; search: string; total: number }) {
@@ -419,10 +419,10 @@ const railOf = <T extends { id: string }>(tabs: T[]): { title: TextKey; tabs: T[
   ].filter((section) => section.tabs.length > 0);
 };
 
-/** The style's own cover: the same clip or picture as its card on the Styles page. */
+/** The style's own cover: the same clip or picture as its card on the Styles page. A clip plays under the pointer, as there. */
 function Cover({ url, colors }: { url: string | null; colors: Record<string, string> }) {
   const path = (url ?? '').split('?')[0]!;
-  if (url && /\.(mp4|webm)$/i.test(path)) return <video src={`${url}#t=0.5`} muted loop autoPlay playsInline className="cs-style-cover" aria-hidden="true" />;
+  if (url && /\.(mp4|webm)$/i.test(path)) return <video src={`${url}#t=0.5`} muted loop playsInline preload="metadata" className="cs-style-cover" aria-hidden="true" onMouseEnter={(event) => void event.currentTarget.play().catch(() => undefined)} onMouseLeave={(event) => event.currentTarget.pause()} />;
   // eslint-disable-next-line @next/next/no-img-element
   if (url) return <img src={url} alt="" className="cs-style-cover" />;
   const tones = Object.values(colors);
@@ -492,7 +492,8 @@ export function ThemeView({ slug }: { slug: string }) {
     const total = data.categories.filter((candidate) => members.includes(candidate.id)).reduce((sum, candidate) => sum + candidate.count, 0);
     return [{ ...own, count: total, members }];
   });
-  const rail = railOf(tabs);
+  // A shared category whose every item is off the menu has nothing to show.
+  const rail = railOf(slug === 'shared' ? tabs.filter((tab) => tab.count > 0) : tabs);
   const ordered = rail.flatMap((section) => section.tabs);
   const wanted = asked ? (hostOf(slug, asked) ?? asked) : null;
   const category = ordered.find((candidate) => candidate.id === wanted)?.id ?? ordered[0]?.id;
@@ -534,9 +535,12 @@ export function ThemeView({ slug }: { slug: string }) {
                   </Button>
                 </>
               )}
-              <Button className="cs-create" leftSection={<Icon.Plus size={16} />} onClick={create.open}>
-                {t('New video in this style')}
-              </Button>
+              {/* App screens and the shared things go into a video of any style; they are not a style themselves. */}
+              {data.kind === 'theme' && (
+                <Button className="cs-create" leftSection={<Icon.Plus size={16} />} onClick={create.open}>
+                  {t('New video in this style')}
+                </Button>
+              )}
             </Group>
             <NewVideoDialog opened={creating} onClose={create.close} style={data.slug} />
           </div>

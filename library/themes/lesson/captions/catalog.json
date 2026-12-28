@@ -1,0 +1,161 @@
+{
+  "id": "captions",
+  "title": "Captions",
+  "summary": "Fifteen caption styles, five for each look: chalk on a board, markers on white, light lines on blue. Two rows at most, and one word never takes the whole width.",
+  "usage": "In a storyboard: {\"variant\": \"marker\", \"captions\": \"board-marker\"}. A style belongs to one look (\"variant\"): keep to those of the look the video wears. One style for the body of the video and at most one other for a single strong line, on the \"captionTrack\". Styles: library/themes/lesson/captions/styles.js.",
+  "groups": [
+    "Chalk",
+    "White board",
+    "Blueprint"
+  ],
+  "items": [
+    {
+      "id": "chalk-board",
+      "name": "Chalk on a board",
+      "group": "Chalk",
+      "piece": "captions/chalk-board",
+      "font": "Cabin Sketch",
+      "description": "Letters of chalk on a piece of a board inside a frame by hand. The everyday style of the look Chalk.",
+      "backed": true,
+      "variant": "slate"
+    },
+    {
+      "id": "chalk-under",
+      "name": "Underlined with chalk",
+      "group": "Chalk",
+      "piece": "captions/chalk-under",
+      "font": "Patrick Hand",
+      "description": "Letters by hand on a board, a stroke of bright chalk under the word being said. For rules, terms, lists.",
+      "backed": true,
+      "variant": "slate"
+    },
+    {
+      "id": "chalk-open",
+      "name": "Chalk on the picture",
+      "group": "Chalk",
+      "piece": "captions/chalk-open",
+      "font": "Cabin Sketch",
+      "description": "White letters of chalk on the picture itself, the word being said in bright chalk. For a dark plain background.",
+      "variant": "slate"
+    },
+    {
+      "id": "chalk-key",
+      "name": "Main word in chalk",
+      "group": "Chalk",
+      "piece": "captions/chalk-key",
+      "font": "Cabin Sketch",
+      "description": "The main word large in bright chalk on a board, the others small by hand. For a term, a figure, a rule.",
+      "backed": true,
+      "variant": "slate"
+    },
+    {
+      "id": "desk-note",
+      "name": "Quiet note",
+      "group": "Chalk",
+      "piece": "captions/desk-note",
+      "font": "Patrick Hand",
+      "description": "Small letters by hand on a dark board. The quietest one, for long explanations.",
+      "backed": true,
+      "variant": "slate"
+    },
+    {
+      "id": "board-marker",
+      "name": "Marker on white",
+      "group": "White board",
+      "piece": "captions/board-marker",
+      "font": "Shantell Sans",
+      "description": "Letters by marker on white, the word being said in the colour. The everyday style of the look White board.",
+      "backed": true,
+      "variant": "marker"
+    },
+    {
+      "id": "marker-field",
+      "name": "Marked bright",
+      "group": "White board",
+      "piece": "captions/marker-field",
+      "font": "Shantell Sans",
+      "description": "White ground, a wide bright marker over the words as they are said; it stays. For the point of a sentence.",
+      "backed": true,
+      "variant": "marker"
+    },
+    {
+      "id": "magnet-rows",
+      "name": "Two cards by marker",
+      "group": "White board",
+      "piece": "captions/magnet-rows",
+      "font": "Shantell Sans",
+      "description": "The first row on white, the second on the colour. For a question and its answer, wrong and right.",
+      "backed": true,
+      "variant": "marker"
+    },
+    {
+      "id": "marker-key",
+      "name": "Main word by marker",
+      "group": "White board",
+      "piece": "captions/marker-key",
+      "font": "Shantell Sans",
+      "description": "The main word large by marker on white with a bright stroke, the others small on the colour. For a number, a rule.",
+      "backed": true,
+      "variant": "marker"
+    },
+    {
+      "id": "one-marker",
+      "name": "One word",
+      "group": "White board",
+      "piece": "captions/one-marker",
+      "font": "Shantell Sans",
+      "description": "One word at a time by marker on the bright colour. For hooks and quick lists.",
+      "backed": true,
+      "variant": "marker"
+    },
+    {
+      "id": "blue-sheet",
+      "name": "Letters on a drawing",
+      "group": "Blueprint",
+      "piece": "captions/blue-sheet",
+      "font": "Architects Daughter",
+      "description": "White letters on blue inside a thin line. The everyday style of the look Blueprint.",
+      "backed": true,
+      "variant": "blueprint"
+    },
+    {
+      "id": "with-size",
+      "name": "With a dimension",
+      "group": "Blueprint",
+      "piece": "captions/with-size",
+      "font": "Architects Daughter",
+      "description": "White letters on blue, a dimension with two ends grows under them. For figures, sizes, steps.",
+      "backed": true,
+      "variant": "blueprint"
+    },
+    {
+      "id": "part-name",
+      "name": "Name of a part",
+      "group": "Blueprint",
+      "piece": "captions/part-name",
+      "font": "Share Tech Mono",
+      "description": "Even letters on blue, the word being said on the bright colour. For parts, tools, terms.",
+      "backed": true,
+      "variant": "blueprint"
+    },
+    {
+      "id": "draft-open",
+      "name": "By hand on the picture",
+      "group": "Blueprint",
+      "piece": "captions/draft-open",
+      "font": "Architects Daughter",
+      "description": "White letters on the picture itself, a thin line under the word being said. For a calm background.",
+      "variant": "blueprint"
+    },
+    {
+      "id": "draft-key",
+      "name": "Main word of a drawing",
+      "group": "Blueprint",
+      "piece": "captions/draft-key",
+      "font": "Architects Daughter",
+      "description": "The main word large on blue, the others small and even over it. For a size, a part, a price.",
+      "backed": true,
+      "variant": "blueprint"
+    }
+  ]
+}

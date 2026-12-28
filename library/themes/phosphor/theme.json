@@ -2,7 +2,9 @@
   "drawnWithoutPicture": ["text/pip-frame","overlays/contact-sheet","overlays/storyboard-strip","overlays/screen-push","overlays/view-slam","overlays/reel-grid","overlays/tile-burst","d3/reel-stats","d3/reel-cards","d3/cut-timeline","d3/cut-tally"],
   "id": "phosphor",
   "title": "Phosphor",
+  "retired": true,
   "summary": "Night HUD / terminal look: near-black, one acid-lime accent, mono readouts, outline line-art, flicker-in.",
+  "preview": ["effects/moody_grade + overlays/frame-lines + captions/console", "text/statement", "transitions/column_wipe", "moments/freeze-name@1.2", "d3/bar-chart", "effects/moody_cover + overlays/masthead", "transitions/cube_spin", "three/type-blocks"],
   "categories": [
     "overlays",
     "text",

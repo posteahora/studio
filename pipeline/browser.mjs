@@ -11,8 +11,9 @@ import {browserBinary} from './tools.mjs';
 /**
  * @returns {evaluate(js), screenshot() -> Buffer (JPEG, or PNG with alpha when `transparent`), close()}
  * The page is the draft player in render mode: window.draft.seek(t) and window.draft.view(shot, n).
+ * `path` opens another page of this server instead (the piece stage), which also says when it is ready in window.__ready.
  */
-export async function openDraft(project, {width, height, scale = 1, cut = 'all', transparent = false, captions = undefined}) {
+export async function openDraft(project, {width, height, scale = 1, cut = 'all', transparent = false, captions = undefined, path = undefined}) {
   const {server, port} = await start(0), guard = await guardBrowser({ownPort: port});
   const profile = mkdtempSync(join(tmpdir(), 'faceless-chrome-'));
   const chrome = spawn(browserBinary(), ['--headless', '--remote-debugging-port=0', '--hide-scrollbars', '--use-angle=swiftshader', '--enable-unsafe-swiftshader', '--no-first-run', ...guard.flags, `--user-data-dir=${profile}`, 'about:blank'], {stdio: ['ignore', 'ignore', 'pipe']});
@@ -68,7 +69,7 @@ export async function openDraft(project, {width, height, scale = 1, cut = 'all',
     listeners.push(message => { if (message.method === 'Page.javascriptDialogOpening') page('Page.handleJavaScriptDialog', {accept: false}).catch(() => {}); });
     // The page may load this render's own server and the internet, never another address on this computer or the local network.
     await guardPage(page, listener => listeners.push(listener), {allow: [`http://127.0.0.1:${port}`]});
-    await page('Page.navigate', {url: `http://127.0.0.1:${port}/pipeline/draft/?project=${project}&render=1&cut=${cut}${captions === 'off' ? '&captions=off' : ''}`});
+    await page('Page.navigate', {url: `http://127.0.0.1:${port}${path ?? `/pipeline/draft/?project=${project}&render=1&cut=${cut}${captions === 'off' ? '&captions=off' : ''}`}`});
     for (let tries = 0; !(await evaluate('window.__ready === true')); tries++) {
       if (errors.length) throw Error(`The draft failed to load: ${errors[0]}`);
       if (tries > 150) throw Error('The draft did not finish loading within 30s.');

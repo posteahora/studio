@@ -1,0 +1,198 @@
+{
+  "id": "transitions",
+  "title": "Transitions",
+  "summary": "Eighteen transitions of the theme's own, six for each look. Each is made for one pair of pictures (the speaker, a screen of words or figures, a picture).",
+  "usage": "A plain cut is the default; a transition stands where the thought changes, two or three in 30 seconds. Choose by what is on each side of the cut (the groups) and by the look the video wears (\"variant\"): one made for another look is refused. In a footage storyboard, at the cut where a full-screen cutaway starts or ends, or at a jump cut: \"transitions\": [{\"name\": \"sponge\", \"at\": 7.8, \"seconds\": 1.0}]. On a shot (the transition INTO it from the shot before): {\"transition\": {\"name\": \"marker_fills\", \"seconds\": 1.0}}. Keep each near the length it names. Shaders: transitions/theme_transitions.py.",
+  "groups": [
+    "Speaker to picture",
+    "Speaker to screen",
+    "Screen to screen",
+    "Screen to picture",
+    "Screen to speaker",
+    "Picture to screen",
+    "Picture to picture",
+    "Picture to speaker"
+  ],
+  "items": [
+    {
+      "id": "sponge",
+      "name": "Sponge over the board",
+      "group": "Speaker to picture",
+      "variant": "slate",
+      "src": "clips/sponge.mp4",
+      "portrait": true,
+      "seconds": 1.0,
+      "description": "A wide sponge goes over the picture row by row and leaves the board clean, then the next picture. The signature of the look Chalk."
+    },
+    {
+      "id": "marker_fills",
+      "name": "Filled by marker",
+      "group": "Speaker to picture",
+      "variant": "marker",
+      "src": "clips/marker_fills.mp4",
+      "portrait": true,
+      "seconds": 1.0,
+      "description": "A bright marker fills the frame row by row, and the next picture comes out behind it. The signature of the look White board."
+    },
+    {
+      "id": "drawing_unrolled",
+      "name": "Drawing unfolded",
+      "group": "Speaker to picture",
+      "variant": "blueprint",
+      "src": "clips/drawing_unrolled.mp4",
+      "portrait": true,
+      "seconds": 1.1,
+      "description": "A folded drawing is opened part by part, and the next picture is on it. The signature of the look Blueprint."
+    },
+    {
+      "id": "chalk_rows",
+      "name": "Rows of chalk",
+      "group": "Speaker to screen",
+      "variant": "slate",
+      "src": "clips/chalk_rows.mp4",
+      "portrait": true,
+      "seconds": 1.0,
+      "description": "Chalk fills the frame row by row, and the next picture comes out behind it. For a list, a rule."
+    },
+    {
+      "id": "sheets_pinned",
+      "name": "Sheets under magnets",
+      "group": "Speaker to screen",
+      "variant": "marker",
+      "src": "clips/sheets_pinned.mp4",
+      "portrait": true,
+      "seconds": 0.9,
+      "description": "Sheets come up one after another, and the last one becomes the next screen. For steps, ideas, a list."
+    },
+    {
+      "id": "board_slides",
+      "name": "Next board",
+      "group": "Screen to screen",
+      "variant": "slate",
+      "src": "clips/board_slides.mp4",
+      "portrait": true,
+      "seconds": 0.7,
+      "description": "The board is pushed up, and the next one comes from under it. For the next task, the next rule."
+    },
+    {
+      "id": "chart_fills",
+      "name": "Share of a circle",
+      "group": "Screen to screen",
+      "variant": "marker",
+      "src": "clips/chart_fills.mp4",
+      "portrait": true,
+      "seconds": 0.9,
+      "description": "A hand goes round once, the colour behind it and then the next picture. For a share, time, a result."
+    },
+    {
+      "id": "grid_fills",
+      "name": "Squares of a drawing",
+      "group": "Screen to screen",
+      "variant": "blueprint",
+      "src": "clips/grid_fills.mp4",
+      "portrait": true,
+      "seconds": 0.9,
+      "description": "The squares of a drawing fill row by row and turn into the next picture. For figures, parts of a whole."
+    },
+    {
+      "id": "board_window",
+      "name": "Window on the board",
+      "group": "Screen to picture",
+      "variant": "slate",
+      "src": "clips/board_window.mp4",
+      "portrait": true,
+      "seconds": 0.9,
+      "description": "The board comes, a picture opens on it in a line of chalk and grows over the frame. From words to a picture."
+    },
+    {
+      "id": "photo_magnet",
+      "name": "Picture under a magnet",
+      "group": "Screen to picture",
+      "variant": "marker",
+      "src": "clips/photo_magnet.mp4",
+      "portrait": true,
+      "seconds": 0.9,
+      "description": "The next picture is laid on the board with a white edge, straightens and fills the frame. For an example."
+    },
+    {
+      "id": "board_down",
+      "name": "Board comes down",
+      "group": "Screen to speaker",
+      "variant": "slate",
+      "src": "clips/board_down.mp4",
+      "portrait": true,
+      "seconds": 0.7,
+      "description": "A board with a bright edge comes down over the picture and goes on. For a new part."
+    },
+    {
+      "id": "blue_print_rolls",
+      "name": "Blue sheet",
+      "group": "Screen to speaker",
+      "variant": "blueprint",
+      "src": "clips/blue_print_rolls.mp4",
+      "portrait": true,
+      "seconds": 0.7,
+      "description": "A blue sheet with a light edge passes from the left. For a turn, a new part."
+    },
+    {
+      "id": "compass_ring",
+      "name": "Circle by compasses",
+      "group": "Picture to screen",
+      "variant": "blueprint",
+      "src": "clips/compass_ring.mp4",
+      "portrait": true,
+      "seconds": 0.9,
+      "description": "A circle with a light line opens from the middle, and the next picture in it. For a detail."
+    },
+    {
+      "id": "sheet_taken_off",
+      "name": "Sheet taken off",
+      "group": "Picture to picture",
+      "variant": "marker",
+      "src": "clips/sheet_taken_off.mp4",
+      "portrait": true,
+      "seconds": 0.9,
+      "description": "The picture is a sheet that hung on the board; it is taken off, and the next one is under it. For what is behind a thing."
+    },
+    {
+      "id": "to_the_drawing",
+      "name": "Part beside part",
+      "group": "Picture to picture",
+      "variant": "blueprint",
+      "src": "clips/to_the_drawing.mp4",
+      "portrait": true,
+      "seconds": 0.9,
+      "description": "The picture steps back to a part on the blue sheet, the next part slides in and comes up. For parts of one thing."
+    },
+    {
+      "id": "chalk_line",
+      "name": "Line of chalk",
+      "group": "Picture to speaker",
+      "variant": "slate",
+      "src": "clips/chalk_line.mp4",
+      "portrait": true,
+      "seconds": 0.6,
+      "description": "A line of chalk crosses the frame and leaves the next picture behind it. The quietest one, for every day."
+    },
+    {
+      "id": "marker_edge",
+      "name": "Line by marker",
+      "group": "Picture to speaker",
+      "variant": "marker",
+      "src": "clips/marker_edge.mp4",
+      "portrait": true,
+      "seconds": 0.6,
+      "description": "A line by marker crosses the frame and leaves the next picture behind it. The quietest one, for every day."
+    },
+    {
+      "id": "ruler_line",
+      "name": "Line by ruler",
+      "group": "Picture to speaker",
+      "variant": "blueprint",
+      "src": "clips/ruler_line.mp4",
+      "portrait": true,
+      "seconds": 0.6,
+      "description": "A thin light line goes up the frame and leaves the next picture behind it. The quietest one, for every day."
+    }
+  ]
+}

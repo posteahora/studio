@@ -150,6 +150,7 @@ Then make it its own. `docs/BUILDING-A-THEME.md` is the guide; the short version
 | `<category>/pieces/<id>.js` + `catalog.json` | Its pieces (`overlays`, `text`, `d3`, `three`, `scenes` …), each listed in its category's catalog |
 | `captions/styles.js` | Caption styles only this theme has. Every theme also gets the shared set in `library/_shared/captions/`, so add one here only when it belongs to the theme's world |
 | `effects/theme_effects.py` + `catalog.json` | Effects only this theme has: `EFFECTS = {name: fn(img, progress, amount, frame, seed) -> img}` |
+| `sfx/*.wav` + `catalog.json` | The theme's own sounds, under the shared names (`whoosh`, `pop`, `ding`): each plays in place of the shared one in a video in this theme, and a name it lacks plays the shared sound. Synthesized in code: give the theme a palette in `library/_shared/sfx/generate_themes.py` and run it with the theme's name |
 | `transitions/theme_transitions.py` + `catalog.json` | `PALETTE` for the shared transitions, and its own `PIXEL` (GLSL) and `VERTEX` (mesh) transitions |
 | `fonts/`, `lottie/`, `art/` | Font files with their licences, animations, painted art |
 | `*/clips/`, `make_previews.py` | The preview clips the Library page shows, and the script that draws them |
@@ -157,9 +158,20 @@ Then make it its own. `docs/BUILDING-A-THEME.md` is the guide; the short version
 ```sh
 npm run theme:check -- my-theme                 # what a base theme must have (kit, rules, piece counts, previews)
 npm run theme:test -- my-theme --stills         # a trial video from a five-line script: look at its frames
+npm run theme:reel -- my-theme                  # its card on the Styles page: a cover, and a clip that plays on hover
 npm run library:build && npm test               # the catalog, and the fixture tests
 npm start                                       # see it on the Library page and make a real video in it
 ```
+
+`theme:reel` picks what to show from the theme's own catalogs: the speaker in the theme first (that frame is the cover), then
+its screens, transitions, effects, captions and 3D. Look at the clip; to choose yourself, list four to ten beats in
+`theme.json`, such as `"preview": ["effects/warm + overlays/score", "text/level", "transitions/iris"]`, and run it again.
+A theme with looks names one after a colon: `"text/level:arcade"`.
+The cover has to tell this theme from the others in a small card, so start with a scene (`moments/magazine-cover@1.6`, from 1.6 s in) or an
+effect with one or two graphics over it.
+
+A theme that should no longer be offered gets `"retired": true` in its `theme.json`: it leaves the Styles page and the list
+agents choose from, and the videos made in it still open and play.
 
 Open a pull request with the folder. Videos and audio are committed as plain files: keep each preview clip small
 (a few seconds, under 2 MB). Everything in a theme

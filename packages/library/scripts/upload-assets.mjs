@@ -27,7 +27,7 @@ const TYPES = {
 
 const catalog = JSON.parse(readFileSync(join(here, '../src/catalog.gen.json'), 'utf8'));
 const assets = [...new Set(
-  catalog.collections.flatMap((c) => c.categories.flatMap((category) => category.items.map((item) => item.asset))).filter(Boolean),
+  catalog.collections.flatMap((c) => c.categories.flatMap((category) => category.items.map((item) => item.asset)).concat(c.clip)).filter(Boolean),
 )];
 
 // Theme pictures come from the README's folder and are kept under _thumbs/.

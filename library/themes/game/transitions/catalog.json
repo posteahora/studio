@@ -1,0 +1,258 @@
+{
+  "id": "transitions",
+  "title": "Transitions",
+  "summary": "Twenty-four transitions of the theme's own, about five for each look. Each is made for one pair of pictures (the speaker, a screen of words or figures, a picture).",
+  "usage": "A plain cut is the default; a transition stands where the thought changes, two or three in 30 seconds. Choose by what is on each side of the cut (the groups) and by the look the video wears (\"variant\"): one made for another look is refused. In a footage storyboard, at the cut where a full-screen cutaway starts or ends, or at a jump cut: \"transitions\": [{\"name\": \"stripes\", \"at\": 7.8, \"seconds\": 0.7}]. On a shot (the transition INTO it from the shot before): {\"transition\": {\"name\": \"squares\", \"seconds\": 0.7}}. Keep each near the length it names. Shaders: transitions/theme_transitions.py.",
+  "groups": [
+    "Speaker to picture",
+    "Speaker to screen",
+    "Screen to screen",
+    "Screen to picture",
+    "Screen to speaker",
+    "Picture to screen",
+    "Picture to picture",
+    "Picture to speaker"
+  ],
+  "items": [
+    {
+      "id": "iris",
+      "name": "The round",
+      "group": "Speaker to picture",
+      "variant": "platformer",
+      "src": "clips/iris.mp4",
+      "portrait": true,
+      "seconds": 1.0,
+      "description": "A round hole closes on the head in steps and opens on the next picture. The end of a part, a small joke."
+    },
+    {
+      "id": "squares",
+      "name": "Squares",
+      "group": "Speaker to picture",
+      "variant": "quest",
+      "src": "clips/squares.mp4",
+      "portrait": true,
+      "seconds": 0.7,
+      "description": "The picture falls apart into large squares and the next one comes together out of them. For \"imagine\", \"let us go there\"."
+    },
+    {
+      "id": "drawn_by_beam",
+      "name": "Beam",
+      "group": "Speaker to picture",
+      "variant": "arcade",
+      "src": "clips/drawn_by_beam.mp4",
+      "portrait": true,
+      "seconds": 0.8,
+      "description": "A bright beam goes down and draws the next picture behind it."
+    },
+    {
+      "id": "tap",
+      "name": "Tap",
+      "group": "Speaker to picture",
+      "variant": "mobile",
+      "src": "clips/tap.mp4",
+      "portrait": true,
+      "seconds": 0.7,
+      "description": "Rings of colour run out from the point that is tapped, and the next picture is in the last one. For \"press here\", an app, a link."
+    },
+    {
+      "id": "slant_cut",
+      "name": "Slant",
+      "group": "Speaker to picture",
+      "variant": "world",
+      "src": "clips/slant_cut.mp4",
+      "portrait": true,
+      "seconds": 0.6,
+      "description": "A dark slab with a bright edge cuts across on a slant. The one for most cuts of this look."
+    },
+    {
+      "id": "bricks_up",
+      "name": "Bricks",
+      "group": "Speaker to screen",
+      "variant": "platformer",
+      "src": "clips/bricks_up.mp4",
+      "portrait": true,
+      "seconds": 0.9,
+      "description": "Bricks jump into their places from the ground up and become the next picture. For \"let us build it\", a plan, a sum."
+    },
+    {
+      "id": "spiral",
+      "name": "Spiral",
+      "group": "Speaker to screen",
+      "variant": "quest",
+      "src": "clips/spiral.mp4",
+      "portrait": true,
+      "seconds": 1.0,
+      "description": "Dark squares wind in to the middle and unwind on the next picture. Something is about to begin: a problem, a test."
+    },
+    {
+      "id": "dialogue_box",
+      "name": "Dialogue window",
+      "group": "Speaker to screen",
+      "variant": "quest",
+      "src": "clips/dialogue_box.mp4",
+      "portrait": true,
+      "seconds": 1.0,
+      "description": "The window of a dialogue opens in the middle, waits and grows to the edges. For a question and its answer."
+    },
+    {
+      "id": "stripes",
+      "name": "Stripes",
+      "group": "Speaker to screen",
+      "variant": "mobile",
+      "src": "clips/stripes.mp4",
+      "portrait": true,
+      "seconds": 0.7,
+      "description": "Three broad stripes in the set's colours run across, and the next picture comes after them. The one for most cuts of this look."
+    },
+    {
+      "id": "next_floor_up",
+      "name": "Next floor",
+      "group": "Screen to screen",
+      "variant": "platformer",
+      "src": "clips/next_floor_up.mp4",
+      "portrait": true,
+      "seconds": 0.8,
+      "description": "The camera goes up through a floor of grass and earth to the next level. For \"next\", \"the second point\"."
+    },
+    {
+      "id": "falling_blocks",
+      "name": "Falling pieces",
+      "group": "Screen to screen",
+      "variant": "arcade",
+      "src": "clips/falling_blocks.mp4",
+      "portrait": true,
+      "seconds": 1.1,
+      "description": "Pieces of four squares fall into their places until the next picture is full. For things that add up."
+    },
+    {
+      "id": "match_three",
+      "name": "Three in a row",
+      "group": "Screen to screen",
+      "variant": "mobile",
+      "src": "clips/match_three.mp4",
+      "portrait": true,
+      "seconds": 0.9,
+      "description": "Round tiles swell in a wave, burst, and the next picture is under them. Sweet, loud; once in a video."
+    },
+    {
+      "id": "scroll_open",
+      "name": "Parchment",
+      "group": "Screen to picture",
+      "variant": "quest",
+      "src": "clips/scroll_open.mp4",
+      "portrait": true,
+      "seconds": 0.8,
+      "description": "Two rolls of parchment part and the next picture is written between them. For a story, a recipe, a place."
+    },
+    {
+      "id": "jump_in",
+      "name": "Jump",
+      "group": "Screen to speaker",
+      "variant": "platformer",
+      "src": "clips/jump_in.mp4",
+      "portrait": true,
+      "seconds": 0.7,
+      "description": "The next picture jumps up from below and pushes the old one out. Back to the speaker with energy."
+    },
+    {
+      "id": "snake",
+      "name": "Snake",
+      "group": "Screen to speaker",
+      "variant": "arcade",
+      "src": "clips/snake.mp4",
+      "portrait": true,
+      "seconds": 1.1,
+      "description": "A thick line of squares runs along the rows and leaves the next picture behind it. A light, playful moment."
+    },
+    {
+      "id": "waypoint",
+      "name": "Mark of the goal",
+      "group": "Screen to speaker",
+      "variant": "world",
+      "src": "clips/waypoint.mp4",
+      "portrait": true,
+      "seconds": 0.7,
+      "description": "A diamond grows out of its point and opens on the next picture. For \"here it is\", an address, the main thing."
+    },
+    {
+      "id": "tube_off",
+      "name": "Tube off",
+      "group": "Picture to screen",
+      "variant": "arcade",
+      "src": "clips/tube_off.mp4",
+      "portrait": true,
+      "seconds": 0.9,
+      "description": "The tube is switched off into a line and a dot, and the next picture jumps out of it. For \"stop\", \"forget that\"."
+    },
+    {
+      "id": "mission_bands",
+      "name": "Mission bands",
+      "group": "Picture to screen",
+      "variant": "world",
+      "src": "clips/mission_bands.mp4",
+      "portrait": true,
+      "seconds": 0.9,
+      "description": "Dark bands with a bright edge close and open on the next picture. A new chapter, a serious one."
+    },
+    {
+      "id": "coin_flip",
+      "name": "Coin",
+      "group": "Picture to picture",
+      "variant": "platformer",
+      "src": "clips/coin_flip.mp4",
+      "portrait": true,
+      "seconds": 0.9,
+      "description": "The picture turns once on its edge as a coin and shows its other side. For \"on the other hand\", before and after."
+    },
+    {
+      "id": "static",
+      "name": "Lost signal",
+      "group": "Picture to picture",
+      "variant": "arcade",
+      "src": "clips/static.mp4",
+      "portrait": true,
+      "seconds": 0.6,
+      "description": "The signal is lost for a moment in large squares, and the next picture is there. A sharp turn in the story."
+    },
+    {
+      "id": "next_card",
+      "name": "Next card",
+      "group": "Picture to picture",
+      "variant": "mobile",
+      "src": "clips/next_card.mp4",
+      "portrait": true,
+      "seconds": 0.9,
+      "description": "The picture becomes a card and goes to the back of the pack; the one behind it comes up. For examples one after another."
+    },
+    {
+      "id": "fast_travel",
+      "name": "Fast travel",
+      "group": "Picture to picture",
+      "variant": "world",
+      "src": "clips/fast_travel.mp4",
+      "portrait": true,
+      "seconds": 1.3,
+      "description": "The picture goes up until it is a point on the map, and we come down at the next point. From one place to another."
+    },
+    {
+      "id": "gate_shut",
+      "name": "Gate",
+      "group": "Picture to speaker",
+      "variant": "quest",
+      "src": "clips/gate_shut.mp4",
+      "portrait": true,
+      "seconds": 1.0,
+      "description": "A wooden gate slams shut and opens on the next picture. For \"that is over\", the end of a mistake."
+    },
+    {
+      "id": "star_open",
+      "name": "Star",
+      "group": "Picture to speaker",
+      "variant": "mobile",
+      "src": "clips/star_open.mp4",
+      "portrait": true,
+      "seconds": 0.7,
+      "description": "A star turns, grows and opens on the next picture. For a result, praise, a good review."
+    }
+  ]
+}

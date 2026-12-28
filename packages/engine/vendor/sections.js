@@ -65,7 +65,7 @@ export function checkSections(storyboard) {
 const lead = (words, start, end, n = 5) => {
   const said = words.filter(w => w.start >= start - .05 && w.start < end - .05);
   if (!said.length) return '';
-  return said.slice(0, n).map(w => w.text).join(' ').replace(/[,.;:!?…]+$/, '') + (said.length > n ? '…' : '');
+  return said.slice(0, n).map(w => w.text).join(' ').slice(0, 200).replace(/[,.;:!?…]+$/, '') + (said.length > n ? '…' : '');
 };
 
 /**

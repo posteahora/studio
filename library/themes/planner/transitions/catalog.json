@@ -1,0 +1,126 @@
+{
+  "id": "transitions",
+  "title": "Transitions",
+  "summary": "Twelve transitions of the theme's own. Each is made for one pair of pictures (the speaker, a screen of words or figures, a picture).",
+  "usage": "A plain cut is the default; a transition stands where the thought changes, two or three in 30 seconds. Choose by what is on each side of the cut (the groups). In a footage storyboard, at the cut where a full-screen cutaway starts or ends, or at a jump cut: \"transitions\": [{\"name\": \"next_card\", \"at\": 7.8, \"seconds\": 0.7}]. On a shot (the transition INTO it from the shot before): {\"transition\": {\"name\": \"calendar\", \"seconds\": 0.7}}. Keep each near the length it names. Shaders: transitions/theme_transitions.py.",
+  "groups": [
+    "Speaker to picture",
+    "Speaker to screen",
+    "Screen to screen",
+    "Screen to picture",
+    "Screen to speaker",
+    "Picture to screen",
+    "Picture to picture",
+    "Picture to speaker"
+  ],
+  "items": [
+    {
+      "id": "swiped",
+      "name": "Swiped away",
+      "group": "Speaker to picture",
+      "src": "clips/swiped.mp4",
+      "portrait": true,
+      "seconds": 0.8,
+      "description": "The picture is the top card of a pack and is swiped away; the next one is under it. For done, no, next."
+    },
+    {
+      "id": "next_card",
+      "name": "Next card",
+      "group": "Speaker to screen",
+      "src": "clips/next_card.mp4",
+      "portrait": true,
+      "seconds": 1.0,
+      "description": "Cards with tabs rise one after another, and the last one becomes the next picture. The signature of the theme, for a new part."
+    },
+    {
+      "id": "days",
+      "name": "Days of the week",
+      "group": "Speaker to screen",
+      "src": "clips/days.mp4",
+      "portrait": true,
+      "seconds": 0.9,
+      "description": "Seven days fill one after another and become the next picture. For routines, a week, a plan."
+    },
+    {
+      "id": "note_over",
+      "name": "Yellow card",
+      "group": "Speaker to screen",
+      "src": "clips/note_over.mp4",
+      "portrait": true,
+      "seconds": 0.7,
+      "description": "A yellow card rises over the picture and goes on up. For a tip, a price, the call to act."
+    },
+    {
+      "id": "calendar",
+      "name": "Calendar",
+      "group": "Screen to screen",
+      "src": "clips/calendar.mp4",
+      "portrait": true,
+      "seconds": 1.0,
+      "description": "The boxes of a month fill day by day and turn into the next picture. For time that passes, habits."
+    },
+    {
+      "id": "next_day",
+      "name": "Next day",
+      "group": "Screen to screen",
+      "src": "clips/next_day.mp4",
+      "portrait": true,
+      "seconds": 0.6,
+      "description": "The next picture pushes this one out like the next day in a calendar. The quietest one."
+    },
+    {
+      "id": "card_grows",
+      "name": "Card grows",
+      "group": "Screen to picture",
+      "src": "clips/card_grows.mp4",
+      "portrait": true,
+      "seconds": 0.8,
+      "description": "A picture opens on the table as a rounded card and grows to every edge. From words to a picture."
+    },
+    {
+      "id": "soft_field",
+      "name": "Soft field",
+      "group": "Screen to speaker",
+      "src": "clips/soft_field.mp4",
+      "portrait": true,
+      "seconds": 0.7,
+      "description": "A soft field of the colour passes from the right. For every day."
+    },
+    {
+      "id": "ticked_off",
+      "name": "Ticked off",
+      "group": "Screen to speaker",
+      "src": "clips/ticked_off.mp4",
+      "portrait": true,
+      "seconds": 0.8,
+      "description": "From the place of the tick the colour opens, and the next picture in it. After a task that is done."
+    },
+    {
+      "id": "blocks_of_time",
+      "name": "Blocks of time",
+      "group": "Picture to screen",
+      "src": "clips/blocks_of_time.mp4",
+      "portrait": true,
+      "seconds": 0.8,
+      "description": "Blocks of the day run in from the side and become the next picture. For tasks and hours."
+    },
+    {
+      "id": "beside_cards",
+      "name": "Card beside card",
+      "group": "Picture to picture",
+      "src": "clips/beside_cards.mp4",
+      "portrait": true,
+      "seconds": 0.9,
+      "description": "The picture steps back to a rounded card, the next card slides in and comes up. For options and examples."
+    },
+    {
+      "id": "card_lifted",
+      "name": "Card lifted",
+      "group": "Picture to speaker",
+      "src": "clips/card_lifted.mp4",
+      "portrait": true,
+      "seconds": 0.8,
+      "description": "The card is lifted off the one under it. For what is behind, an answer."
+    }
+  ]
+}

@@ -1,0 +1,265 @@
+{
+  "id": "text",
+  "title": "Text scenes",
+  "summary": "Twenty-four scenes of words and pictures, set as one straight sign on the picture: a chapter, a list, a mistake put right, a recipe, a coupon, a route, a before and after.",
+  "usage": "Filling the frame: {\"piece\": \"text/number\", \"start\": 6, \"end\": 9.6, \"cutaway\": true, \"props\": {\"value\": \"+38\", \"label\": \"clientes\", \"note\": \"en 30 días\", \"times\": [0.4]}}. Over the speaker: {\"piece\": \"text/comment\", \"start\": 2, \"end\": 6, \"props\": {...}}. Give a piece 3 to 4.5 seconds, and hide the captions for those seconds when it brings words of its own (captionTrack \"hide\"). times: when each thing is said, in seconds into the piece. Write every prop, in the language of the video: the words in the defaults are samples. The pieces of the seven restrained themes are the same moments, each set in its theme's own hand (library/_shared/calm/hand.js and the theme's kit.js). images: the user's own pictures, and the check says how many. When none fits, take the nearest and change it, or draw one with library/themes/signs/kit.js.",
+  "groups": [
+    "Full screens",
+    "Over the speaker"
+  ],
+  "items": [
+    {
+      "id": "number",
+      "name": "One figure",
+      "group": "Full screens",
+      "piece": "text/number",
+      "images": 1,
+      "description": "One large figure with what it counts and a picture of the user's. A full screen. Props: images (one), value (\"+38\", \"12 %\"), label (one or two words), note (a few words). times: when the figure is said.",
+      "seconds": 3.6,
+      "tall": true,
+      "cutaway": true
+    },
+    {
+      "id": "steps",
+      "name": "Steps with pictures",
+      "group": "Full screens",
+      "piece": "text/steps",
+      "images": 2,
+      "description": "Two to four steps, each with a picture of the user's own. A full screen. Props: images (one for each step), items (one to three words each). times: when each step is said.",
+      "seconds": 4.2,
+      "tall": true,
+      "cutaway": true
+    },
+    {
+      "id": "versus",
+      "name": "Before and now",
+      "group": "Full screens",
+      "piece": "text/versus",
+      "images": 2,
+      "description": "Two sides of one thing, one above the other: before and now, theirs and yours. A full screen. Props: images (two), first and second {title, value}. The second is the one that wins. times: when each is said.",
+      "seconds": 4,
+      "tall": true,
+      "cutaway": true
+    },
+    {
+      "id": "statement",
+      "name": "The main thought",
+      "group": "Full screens",
+      "piece": "text/statement",
+      "images": 1,
+      "description": "The main thought, a row at a time, its accent set apart. A full screen. Props: images (one), text (three to seven words), accent (a word or two of it). times: when the thought starts.",
+      "seconds": 3.4,
+      "tall": true,
+      "cutaway": true
+    },
+    {
+      "id": "chapter",
+      "name": "Next chapter",
+      "group": "Full screens",
+      "piece": "text/chapter",
+      "images": 1,
+      "description": "The next part of the video: its number, its name and one picture. A full screen, short. Props: images (one), number, label (the word before the number: Part, Lesson, Day), title (one to four words). times: when the name is said.",
+      "seconds": 2.8,
+      "tall": true,
+      "cutaway": true
+    },
+    {
+      "id": "list",
+      "name": "A list",
+      "group": "Full screens",
+      "piece": "text/list",
+      "description": "A list said one by one. A full screen. Props: title (two to four words), items (two to five, one to four words each). times: when each item is said.",
+      "seconds": 4.4,
+      "tall": true,
+      "cutaway": true
+    },
+    {
+      "id": "mistake",
+      "name": "Say it this way",
+      "group": "Full screens",
+      "piece": "text/mistake",
+      "description": "The words people use and the words to use in their place: the first are struck out, the second take over. A full screen. Props: wrong, right (three to seven words each). times: when the wrong and the right words are said.",
+      "seconds": 4.2,
+      "tall": true,
+      "cutaway": true
+    },
+    {
+      "id": "question",
+      "name": "A question",
+      "group": "Full screens",
+      "piece": "text/question",
+      "description": "A question to the viewer with two to four answers; the right one, if there is one, lights up. A full screen. Props: question (three to seven words), items (the answers), right (its number, 0 for a question to all). times: each answer, then the right one.",
+      "seconds": 4.6,
+      "tall": true,
+      "cutaway": true
+    },
+    {
+      "id": "finish",
+      "name": "The end",
+      "group": "Full screens",
+      "piece": "text/finish",
+      "description": "The end of the video: what is ready and what to do now. A full screen. Props: title (two to four words), label (what it is), button (one to three words). times: when the title and the button are said.",
+      "seconds": 3.6,
+      "tall": true,
+      "cutaway": true
+    },
+    {
+      "id": "word-card",
+      "name": "A new word",
+      "group": "Full screens",
+      "piece": "text/word-card",
+      "description": "A new word, how it sounds, what it means and the word in a sentence. A full screen. Props: word, sound (may be left out), meaning, example. times: the word, its meaning, the example.",
+      "seconds": 4.4,
+      "tall": true,
+      "cutaway": true
+    },
+    {
+      "id": "fill-gap",
+      "name": "The missing word",
+      "group": "Full screens",
+      "piece": "text/fill-gap",
+      "description": "A sentence with a gap and the words to choose from; the right one takes its place. A full screen. Props: title, text (with ___ for the gap), items (two or three), right (its number). times: the sentence, then the answer.",
+      "seconds": 4.6,
+      "tall": true,
+      "cutaway": true
+    },
+    {
+      "id": "recipe",
+      "name": "What it is made of",
+      "group": "Full screens",
+      "piece": "text/recipe",
+      "images": 3,
+      "description": "Two to four things and what comes out of them, each with its picture. A full screen. Props: images (one for each thing, then the result), title, items (one word or two each), result. times: each thing, then the result.",
+      "seconds": 4.8,
+      "tall": true,
+      "cutaway": true
+    },
+    {
+      "id": "fork",
+      "name": "A choice",
+      "group": "Full screens",
+      "piece": "text/fork",
+      "description": "A choice and what each way leads to; the better one is in the colour. A full screen. Props: question, items (two {label, value}: the choice and what follows), good (the number of the better one). times: the first way, the second, the ring.",
+      "seconds": 4.8,
+      "tall": true,
+      "cutaway": true
+    },
+    {
+      "id": "book",
+      "name": "A book",
+      "group": "Full screens",
+      "piece": "text/book",
+      "images": 1,
+      "description": "A book and what to take from it: its cover drawn, the ideas one by one. A full screen. Props: images (one: the cover), title, author, items (two or three ideas of three to six words). times: each idea.",
+      "seconds": 5,
+      "tall": true,
+      "cutaway": true
+    },
+    {
+      "id": "coupon",
+      "name": "A coupon",
+      "group": "Full screens",
+      "piece": "text/coupon",
+      "description": "A discount and its code between two rules. A full screen. Props: value (the discount), label (on what), code, note (until when). times: the discount, then the code.",
+      "seconds": 3.8,
+      "tall": true,
+      "cutaway": true
+    },
+    {
+      "id": "giveaway",
+      "name": "A giveaway",
+      "group": "Full screens",
+      "piece": "text/giveaway",
+      "images": 1,
+      "description": "A prize and what to do to win it. A full screen. Props: images (one: the prize), title, items (two or three things to do), note (when the winner is named). times: each thing to do.",
+      "seconds": 4.8,
+      "tall": true,
+      "cutaway": true
+    },
+    {
+      "id": "app",
+      "name": "An app",
+      "group": "Full screens",
+      "piece": "text/app",
+      "images": 1,
+      "description": "A program or a site on the screen of a phone, and what it does. A full screen. Props: images (one: its screen), title, items (two or three, one to three words each). times: each thing it does.",
+      "seconds": 4.6,
+      "tall": true,
+      "cutaway": true
+    },
+    {
+      "id": "showcase",
+      "name": "Goods and prices",
+      "group": "Full screens",
+      "piece": "text/showcase",
+      "images": 3,
+      "description": "Three or four goods with their prices; the best one is marked. A full screen. Props: images (one for each), title, items ({label, value}), best (its number, 0 for none). times: each of them, then the best.",
+      "seconds": 4.6,
+      "tall": true,
+      "cutaway": true
+    },
+    {
+      "id": "passport",
+      "name": "At a glance",
+      "group": "Full screens",
+      "piece": "text/passport",
+      "images": 1,
+      "description": "A flat, a car or a course at a glance: its picture, its price and three or four facts. A full screen. Props: images (one), title, price, items ({label, value}). times: the price, then the facts.",
+      "seconds": 4.6,
+      "tall": true,
+      "cutaway": true
+    },
+    {
+      "id": "route",
+      "name": "A route",
+      "group": "Full screens",
+      "piece": "text/route",
+      "images": 2,
+      "description": "Two to four stops of a day or a trip on one line. A full screen. Props: images (one for each stop), title, items ({label, value}: the stop and its time). times: each stop.",
+      "seconds": 4.8,
+      "tall": true,
+      "cutaway": true
+    },
+    {
+      "id": "workout",
+      "name": "An exercise",
+      "group": "Full screens",
+      "piece": "text/workout",
+      "images": 1,
+      "description": "An exercise: how many, how many rounds are done, what comes next. A full screen. Props: images (one: the exercise), name, value, unit, rounds, done, next. times: the number is said.",
+      "seconds": 4,
+      "tall": true,
+      "cutaway": true
+    },
+    {
+      "id": "chat",
+      "name": "A conversation",
+      "group": "Full screens",
+      "piece": "text/chat",
+      "description": "Two people talk: two to four lines, one side and the other, the answer in the colour. A full screen. Props: images (one or two: who talks, may be left out), title, items (the lines in turn), names (two). times: each line.",
+      "seconds": 5.2,
+      "tall": true,
+      "cutaway": true
+    },
+    {
+      "id": "before-after",
+      "name": "Before and after",
+      "group": "Full screens",
+      "piece": "text/before-after",
+      "images": 2,
+      "description": "Two pictures of the user's in one frame, one above the other. A full screen. Props: images (two), names (two), note. times: the second picture.",
+      "seconds": 3.8,
+      "tall": true,
+      "cutaway": true
+    },
+    {
+      "id": "comment",
+      "name": "A comment",
+      "group": "Over the speaker",
+      "piece": "text/comment",
+      "description": "Someone's comment or question on the strip under the face, to be answered in words. Over the shot. Props: name, text (three to nine words). times: when it is read out.",
+      "seconds": 3.6,
+      "tall": true
+    }
+  ]
+}

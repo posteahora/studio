@@ -1,0 +1,183 @@
+{
+  "id": "archive",
+  "title": "Historical",
+  "summary": "The past, well kept. Three looks: chapters of a documentary film, a file with typed sheets and photographs under a clip, an old map with a route. Twelve colour sets. For history, family stories, brands with a past, travel, investigations, books.",
+  "preview": [
+    "moments/cover-page:chapter@1.7",
+    "text/route:map",
+    "effects/living_portrait + overlays/name:file",
+    "transitions/old_projector",
+    "moments/hero-card:file@1.6",
+    "d3/plan:map@1.4",
+    "text/chapter:chapter@1.6",
+    "three/open-book:file@1.4"
+  ],
+  "categories": [
+    "text",
+    "moments",
+    "overlays",
+    "d3",
+    "three",
+    "transitions",
+    "effects",
+    "fonts",
+    "captions"
+  ],
+  "pieceFonts": [
+    "500 20px Oswald",
+    "400 20px Oswald",
+    "500 20px \"Source Serif 4\"",
+    "400 20px \"Special Elite\"",
+    "700 20px \"Courier Prime\"",
+    "600 20px Cinzel",
+    "500 20px Cinzel",
+    "500 20px Alegreya",
+    "400 20px \"PT Mono\"",
+    "400 20px \"PT Serif\"",
+    "700 20px \"Playfair Display\"",
+    "500 20px \"Playfair Display\""
+  ],
+  "look": {
+    "surface": "#EBDFC6",
+    "ink": "#1B2430",
+    "dim": "#5A6070",
+    "line": "#1B2430",
+    "accent": "#8C5A22",
+    "accent2": "#D8A648",
+    "head": "Oswald",
+    "headWeight": 500,
+    "body": "Source Serif 4",
+    "mono": "Source Serif 4",
+    "card": "flat",
+    "radius": 12
+  },
+  "colors": {
+    "paper": "#ebdfc6",
+    "card": "#ffffff",
+    "ink": "#1b2430",
+    "dim": "#5a6070",
+    "line": "#1b2430",
+    "blue": "#8c5a22"
+  },
+  "frame": {
+    "background": "#EBDFC6",
+    "headingFont": "Oswald",
+    "headingColor": "#1B2430",
+    "ground": "dark"
+  },
+  "palettes": [
+    {
+      "id": "navy-and-brass",
+      "title": "Navy and brass",
+      "main": "#8C5A22",
+      "dark": "#17212F",
+      "light": "#EBDFC6",
+      "second": "#D8A648"
+    },
+    {
+      "id": "bottle-green",
+      "title": "Bottle green",
+      "main": "#6E5A20",
+      "dark": "#13241D",
+      "light": "#E9E1C9",
+      "second": "#CDB35A"
+    },
+    {
+      "id": "burgundy",
+      "title": "Burgundy",
+      "main": "#7D3140",
+      "dark": "#25131A",
+      "light": "#EEDFCB",
+      "second": "#D9A766"
+    },
+    {
+      "id": "sepia",
+      "title": "Sepia",
+      "main": "#7B5430",
+      "dark": "#2A1F16",
+      "light": "#EFE2C8",
+      "second": "#C99A5A"
+    },
+    {
+      "id": "sea-chart",
+      "title": "Sea chart",
+      "main": "#24647A",
+      "dark": "#10222C",
+      "light": "#E6E2CF",
+      "second": "#D9B26A"
+    },
+    {
+      "id": "slate",
+      "title": "Slate",
+      "main": "#4E5C6B",
+      "dark": "#1A1F26",
+      "light": "#E6E1D5",
+      "second": "#CFAE6E"
+    },
+    {
+      "id": "olive-drab",
+      "title": "Olive drab",
+      "main": "#5D6430",
+      "dark": "#1D2015",
+      "light": "#E9E3C9",
+      "second": "#D49B4A"
+    },
+    {
+      "id": "royal-violet",
+      "title": "Royal violet",
+      "main": "#5C4684",
+      "dark": "#1B1728",
+      "light": "#EAE1D4",
+      "second": "#D8B25E"
+    },
+    {
+      "id": "copper",
+      "title": "Copper",
+      "main": "#99502A",
+      "dark": "#1F1814",
+      "light": "#EEDFCB",
+      "second": "#8FB3A8"
+    },
+    {
+      "id": "ink-blue",
+      "title": "Ink blue",
+      "main": "#2F4E8A",
+      "dark": "#131A2A",
+      "light": "#E8E2D3",
+      "second": "#E0B45C"
+    },
+    {
+      "id": "tobacco",
+      "title": "Tobacco",
+      "main": "#8A6420",
+      "dark": "#221C10",
+      "light": "#EEE3C6",
+      "second": "#A8B27A"
+    },
+    {
+      "id": "granite",
+      "title": "Granite",
+      "main": "#5B5A55",
+      "dark": "#1C1C1B",
+      "light": "#E7E2D6",
+      "second": "#D7A25C"
+    }
+  ],
+  "variants": [
+    {
+      "id": "chapter",
+      "title": "Documentary",
+      "description": "Deep blue, a thin frame, torn paper, tall capitals and numbers of chapters. For history, big stories, portraits."
+    },
+    {
+      "id": "file",
+      "title": "The file",
+      "description": "A folder with typed sheets, photographs under a clip, a stamp. For investigations, cases, how a brand began."
+    },
+    {
+      "id": "map",
+      "title": "Old map",
+      "description": "Coasts, a dotted route, a compass, capitals cut in stone. For travel, routes, plans, wine and food of a region."
+    }
+  ]
+}

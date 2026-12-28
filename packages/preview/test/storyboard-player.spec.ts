@@ -14,6 +14,7 @@ const PAGE = readFileSync(join(import.meta.dirname, '../static/storyboard-player
 const AUDIO = (JSON.parse(readFileSync(join(ROOT, 'settings/defaults.json'), 'utf8')) as { audio: object }).audio;
 const timeline = (await import(/* @vite-ignore */ pathToFileURL(join(ROOT, 'pipeline/timeline.js')).href)) as object;
 const placement = (await import(/* @vite-ignore */ pathToFileURL(join(ROOT, 'library/_shared/placement.js')).href)) as object;
+const themes = (await import(/* @vite-ignore */ pathToFileURL(join(ROOT, 'library/_shared/themes.js')).href)) as object;
 
 /** A file's sound: a 1 kHz tone (which the loudness meter hears as loud as it is) at a level that may change over time. */
 interface Tone {
@@ -44,7 +45,7 @@ async function open(storyboard: object, files: Record<string, Tone | object>) {
     for (let i = 0; i < 30; i++) await new Promise((next) => setImmediate(next));
   };
   const toneOf = new WeakMap<ArrayBuffer, Tone>();
-  const effects: { at: number; level: number }[] = [];
+  const effects: { at: number; seconds: number; level: number }[] = [];
   let frames: ((now: number) => void)[] = [];
   let time = 0;
   let hear: (event: { source: unknown; data: object }) => void = () => undefined;
@@ -97,7 +98,7 @@ async function open(storyboard: object, files: Record<string, Tone | object>) {
       return Object.assign(sampled(found), { tone: found });
     }
     createBufferSource() {
-      const source = { buffer: null as { tone: Tone } | null, out: null as Gain | null, connect: (node: Gain) => (source.out = node), start: () => void effects.push({ at: time, level: source.out!.gain.value * source.buffer!.tone.level(0) }) };
+      const source = { buffer: null as { tone: Tone } | null, out: null as Gain | null, connect: (node: Gain) => (source.out = node), start: () => void effects.push({ at: time, seconds: source.buffer!.tone.seconds, level: source.out!.gain.value * source.buffer!.tone.level(0) }) };
       return source;
     }
   }
@@ -169,7 +170,7 @@ async function open(storyboard: object, files: Record<string, Tone | object>) {
       if (found && 'seconds' in (found as object)) toneOf.set(bytes, found as Tone);
       return { ok: Boolean(found), status: found ? 200 : 404, headers: new Headers(), json: async () => found, arrayBuffer: async () => bytes };
     },
-    bring: (path: string) => (path === '/pipeline/timeline.js' ? timeline : path === '/library/_shared/placement.js' ? placement : { settings: { audio: AUDIO } }),
+    bring: (path: string) => (path === '/pipeline/timeline.js' ? timeline : path === '/library/_shared/placement.js' ? placement : path === '/library/_shared/themes.js' ? themes : { settings: { audio: AUDIO } }),
   };
   const script = /<script type="module">([\s\S]*?)<\/script>/.exec(PAGE)![1]!.replace(/^import (\{[^}]+\}) from ('[^']+');$/gm, 'const $1 = bring($2);');
   const AsyncFunction = (async () => undefined).constructor as new (...args: string[]) => (...args: unknown[]) => Promise<void>;
@@ -250,6 +251,14 @@ describe('the sound of a talking video on the storyboard page', () => {
 
     await page.runTo(12);
     expect(page.bed()!.paused).toBe(true);
+  });
+
+  it('plays the theme’s own sound of a name, and the shared one where the theme has none', async () => {
+    const page = await open(footage({ theme: 'game' }), { [CLIP]: take, [BED]: tone(60, 0.2), '/library/themes/game/sfx/impact.wav': tone(0.9, 0.4) });
+    await page.tell({ seek: 0 });
+    await page.tell({ play: true });
+    await page.runTo(7);
+    expect(page.effects.map((effect) => effect.seconds)).toEqual([0.9, 0.5]);
   });
 
   it('sets them against how loud the clip speaks, and dips them under the words', async () => {

@@ -1,0 +1,178 @@
+{
+  "id": "signs",
+  "title": "Signs",
+  "summary": "The shot or a picture goes to every edge and one sign lies on it, straight, with an arrow where to go. Twelve colour sets. For step by step advice, careers, travel, moving, public speaking, city life.",
+  "preview": [
+    "moments/cover-page@1.7",
+    "text/number",
+    "effects/yellow_wall + overlays/next-step",
+    "transitions/arrow_right",
+    "moments/place@1.2",
+    "d3/plan",
+    "moments/quote@1.4",
+    "three/podium@1.2"
+  ],
+  "categories": [
+    "text",
+    "moments",
+    "overlays",
+    "d3",
+    "three",
+    "transitions",
+    "effects",
+    "fonts",
+    "captions"
+  ],
+  "pieceFonts": [
+    "800 20px Overpass",
+    "500 20px \"Overpass\"",
+    "700 20px \"B612\"",
+    "400 20px \"B612\"",
+    "600 20px Signika",
+    "400 20px \"Signika\"",
+    "600 20px \"Fira Sans\"",
+    "400 20px \"Fira Sans\"",
+    "700 20px \"PT Sans\"",
+    "400 20px \"PT Sans\"",
+    "700 20px \"Atkinson Hyperlegible\"",
+    "400 20px \"Atkinson Hyperlegible\"",
+    "600 20px Barlow",
+    "400 20px Barlow",
+    "600 20px \"Work Sans\"",
+    "400 20px \"Work Sans\"",
+    "600 20px Archivo",
+    "400 20px \"Archivo\"",
+    "600 20px \"Public Sans\"",
+    "400 20px \"Public Sans\"",
+    "600 20px \"Golos Text\"",
+    "400 20px \"Golos Text\"",
+    "600 20px \"DM Sans\"",
+    "400 20px \"DM Sans\""
+  ],
+  "look": {
+    "surface": "#FFC72E",
+    "ink": "#15181B",
+    "dim": "#5A6070",
+    "line": "#15181B",
+    "accent": "#FFC72E",
+    "accent2": "#15181B",
+    "head": "Overpass",
+    "headWeight": 800,
+    "body": "Overpass",
+    "mono": "Overpass",
+    "card": "outline",
+    "radius": 0
+  },
+  "colors": {
+    "paper": "#f5f6f6",
+    "card": "#ffffff",
+    "ink": "#15181b",
+    "dim": "#5a6070",
+    "line": "#15181b",
+    "blue": "#ffc72e"
+  },
+  "frame": {
+    "background": "#F5F6F6",
+    "headingFont": "Overpass",
+    "headingColor": "#15181B",
+    "ground": "light"
+  },
+  "palettes": [
+    {
+      "id": "yellow-sign",
+      "title": "Yellow sign",
+      "main": "#FFC72E",
+      "dark": "#15181B",
+      "light": "#F5F6F6",
+      "second": "#15181B"
+    },
+    {
+      "id": "blue-road-sign",
+      "title": "Blue road sign",
+      "main": "#1F56A8",
+      "dark": "#14315E",
+      "light": "#F5F7FA",
+      "second": "#FFFFFF"
+    },
+    {
+      "id": "green-highway",
+      "title": "Green highway",
+      "main": "#1B6B4A",
+      "dark": "#123D2C",
+      "light": "#F4F8F5",
+      "second": "#FFFFFF"
+    },
+    {
+      "id": "white",
+      "title": "White",
+      "main": "#FFFFFF",
+      "dark": "#17191B",
+      "light": "#D5D9DC",
+      "second": "#17191B"
+    },
+    {
+      "id": "black",
+      "title": "Black",
+      "main": "#17191C",
+      "dark": "#17191C",
+      "light": "#EDEEEF",
+      "second": "#FFFFFF"
+    },
+    {
+      "id": "orange",
+      "title": "Orange",
+      "main": "#FF9A3D",
+      "dark": "#1D1611",
+      "light": "#F7F4F0",
+      "second": "#1D1611"
+    },
+    {
+      "id": "light-blue",
+      "title": "Light blue",
+      "main": "#9FD3EE",
+      "dark": "#10242F",
+      "light": "#F3F7F9",
+      "second": "#10242F"
+    },
+    {
+      "id": "lime",
+      "title": "Lime",
+      "main": "#CDE84F",
+      "dark": "#171C10",
+      "light": "#F5F7F0",
+      "second": "#171C10"
+    },
+    {
+      "id": "turquoise",
+      "title": "Turquoise",
+      "main": "#0F6F78",
+      "dark": "#0C3F45",
+      "light": "#F0F7F7",
+      "second": "#FFFFFF"
+    },
+    {
+      "id": "brown",
+      "title": "Brown",
+      "main": "#6E4526",
+      "dark": "#3F2815",
+      "light": "#F7F2EC",
+      "second": "#FFFFFF"
+    },
+    {
+      "id": "pink",
+      "title": "Pink",
+      "main": "#F7B5C8",
+      "dark": "#2A1720",
+      "light": "#FBF5F7",
+      "second": "#2A1720"
+    },
+    {
+      "id": "sand",
+      "title": "Sand",
+      "main": "#E6D3AE",
+      "dark": "#2B241A",
+      "light": "#F8F5EE",
+      "second": "#2B241A"
+    }
+  ]
+}

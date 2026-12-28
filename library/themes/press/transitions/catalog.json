@@ -1,0 +1,198 @@
+{
+  "id": "transitions",
+  "title": "Transitions",
+  "summary": "Eighteen transitions of the theme's own, six for each look. Each is made for one pair of pictures (the speaker, a screen of words or figures, a picture).",
+  "usage": "A plain cut is the default; a transition stands where the thought changes, two or three in 30 seconds. Choose by what is on each side of the cut (the groups) and by the look the video wears (\"variant\"): one made for another look is refused. In a footage storyboard, at the cut where a full-screen cutaway starts or ends, or at a jump cut: \"transitions\": [{\"name\": \"page_turned\", \"at\": 7.8, \"seconds\": 0.8}]. On a shot (the transition INTO it from the shot before): {\"transition\": {\"name\": \"dots_swell\", \"seconds\": 1.0}}. Keep each near the length it names. Shaders: transitions/theme_transitions.py.",
+  "groups": [
+    "Speaker to picture",
+    "Speaker to screen",
+    "Screen to screen",
+    "Screen to picture",
+    "Screen to speaker",
+    "Picture to screen",
+    "Picture to picture",
+    "Picture to speaker"
+  ],
+  "items": [
+    {
+      "id": "page_turned",
+      "name": "Page turned",
+      "group": "Speaker to picture",
+      "variant": "front",
+      "src": "clips/page_turned.mp4",
+      "portrait": true,
+      "seconds": 0.8,
+      "description": "The page of the newspaper is turned, and the next picture is on the page under it. The signature of the look Front page."
+    },
+    {
+      "id": "dots_swell",
+      "name": "Printed dots",
+      "group": "Speaker to picture",
+      "variant": "dots",
+      "src": "clips/dots_swell.mp4",
+      "portrait": true,
+      "seconds": 1.0,
+      "description": "Dots of a print swell from below in two inks until they are one ground, and the next picture swells out of them. The signature of the look Printed dots."
+    },
+    {
+      "id": "marker_over",
+      "name": "Marker",
+      "group": "Speaker to picture",
+      "variant": "cuttings",
+      "src": "clips/marker_over.mp4",
+      "portrait": true,
+      "seconds": 1.0,
+      "description": "A marker goes over the picture line by line, and the next one comes out behind it. The signature of the look Cuttings."
+    },
+    {
+      "id": "press_columns",
+      "name": "Columns go up",
+      "group": "Speaker to screen",
+      "variant": "front",
+      "src": "clips/press_columns.mp4",
+      "portrait": true,
+      "seconds": 0.8,
+      "description": "The columns of a page rise one after another and become the next picture. For news, a list."
+    },
+    {
+      "id": "two_inks",
+      "name": "Two inks",
+      "group": "Speaker to screen",
+      "variant": "dots",
+      "src": "clips/two_inks.mp4",
+      "portrait": true,
+      "seconds": 0.8,
+      "description": "Two inks are rolled over the picture side by side, and the next one is behind them. For this and that."
+    },
+    {
+      "id": "file_of_cuttings",
+      "name": "File of cuttings",
+      "group": "Speaker to screen",
+      "variant": "cuttings",
+      "src": "clips/file_of_cuttings.mp4",
+      "portrait": true,
+      "seconds": 0.9,
+      "description": "Cards of a file rise one after another, and the last one becomes the next screen. For facts, a list."
+    },
+    {
+      "id": "lines_struck",
+      "name": "Lines struck out",
+      "group": "Screen to screen",
+      "variant": "cuttings",
+      "src": "clips/lines_struck.mp4",
+      "portrait": true,
+      "seconds": 0.9,
+      "description": "The lines of a text are struck out one after another and open on the next picture. For a mistake, a myth."
+    },
+    {
+      "id": "photo_of_the_day",
+      "name": "Photo of the day",
+      "group": "Screen to picture",
+      "variant": "front",
+      "src": "clips/photo_of_the_day.mp4",
+      "portrait": true,
+      "seconds": 0.9,
+      "description": "Salmon paper comes, a photograph in a thin line opens on it and grows over the frame. From words to a picture."
+    },
+    {
+      "id": "big_dot",
+      "name": "One large dot",
+      "group": "Screen to picture",
+      "variant": "dots",
+      "src": "clips/big_dot.mp4",
+      "portrait": true,
+      "seconds": 0.8,
+      "description": "One dot grows from the middle in the first ink, and the next picture in it. For a detail, an event."
+    },
+    {
+      "id": "cutting_laid",
+      "name": "Cutting laid down",
+      "group": "Screen to picture",
+      "variant": "cuttings",
+      "src": "clips/cutting_laid.mp4",
+      "portrait": true,
+      "seconds": 0.9,
+      "description": "The next picture is laid on the desk as a cutting, straightens and fills the frame. For an example, a proof."
+    },
+    {
+      "id": "ink_field",
+      "name": "Field of ink",
+      "group": "Screen to speaker",
+      "variant": "front",
+      "src": "clips/ink_field.mp4",
+      "portrait": true,
+      "seconds": 0.7,
+      "description": "A field in the ink of the issue rises and goes on up. For a new part, the main news."
+    },
+    {
+      "id": "ink_roller",
+      "name": "Roller",
+      "group": "Screen to speaker",
+      "variant": "dots",
+      "src": "clips/ink_roller.mp4",
+      "portrait": true,
+      "seconds": 0.7,
+      "description": "The second ink is rolled over the frame from the left. For a turn, a new part."
+    },
+    {
+      "id": "paper_unfolds",
+      "name": "Paper unfolds",
+      "group": "Picture to screen",
+      "variant": "front",
+      "src": "clips/paper_unfolds.mp4",
+      "portrait": true,
+      "seconds": 1.0,
+      "description": "A folded newspaper is opened part by part, and the next picture is on it. For a story, a result."
+    },
+    {
+      "id": "dots_rings",
+      "name": "Rings of ink",
+      "group": "Picture to screen",
+      "variant": "dots",
+      "src": "clips/dots_rings.mp4",
+      "portrait": true,
+      "seconds": 0.9,
+      "description": "Rings of three inks open one inside another, and the next picture last. For a result, a launch."
+    },
+    {
+      "id": "print_run",
+      "name": "Print run",
+      "group": "Picture to picture",
+      "variant": "dots",
+      "src": "clips/print_run.mp4",
+      "portrait": true,
+      "seconds": 0.6,
+      "description": "The next sheet follows this one through the press. For one thing after another."
+    },
+    {
+      "id": "torn_out",
+      "name": "Torn out",
+      "group": "Picture to picture",
+      "variant": "cuttings",
+      "src": "clips/torn_out.mp4",
+      "portrait": true,
+      "seconds": 0.8,
+      "description": "The next picture comes as a page torn out of an issue. For a break with what was said before."
+    },
+    {
+      "id": "column_rule",
+      "name": "Rule",
+      "group": "Picture to speaker",
+      "variant": "front",
+      "src": "clips/column_rule.mp4",
+      "portrait": true,
+      "seconds": 0.6,
+      "description": "A thin rule crosses the frame and leaves the next picture behind it. The quietest one, for every day."
+    },
+    {
+      "id": "pen_line",
+      "name": "Line by pen",
+      "group": "Picture to speaker",
+      "variant": "cuttings",
+      "src": "clips/pen_line.mp4",
+      "portrait": true,
+      "seconds": 0.6,
+      "description": "A line by pen crosses the frame and leaves the next picture behind it. The quietest one, for every day."
+    }
+  ]
+}
