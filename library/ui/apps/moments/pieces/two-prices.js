@@ -1,11 +1,12 @@
 // Two things side by side with their prices: both are hidden until they are named, then the dear one is crossed out and the free one is
 // lit. For "this costs 20, but this is free", swaps, savings. Props: title, items (2 of {title, value, src or pictures, label, logo}; logo:
 // true shows the picture whole on white, `pictures` are two that are used together), times (the second each one is shown).
-import {app, span, glide, land, plain, list, object, PLACES} from '../../app.js';
+import {app, span, glide, land, plain, list, object} from '../../app.js';
+import {photo} from '/library/_shared/samples.js';
 
 const AT = [.6, 1.7], TINT = ['#D9822B', '#1E9E62'];
 export const meta = {duration: 4.5, live: true, opens: true, person: true};
-export const defaults = {title: 'The same evening', items: [{title: 'Restaurant', value: '$90', label: 'Paid', src: PLACES[2]}, {title: 'At home', value: '$12', label: 'Yours', src: PLACES[0]}]};
+export const defaults = {title: 'The same evening', items: [{title: 'Restaurant', value: '$90', label: 'Paid', src: photo('cafe')}, {title: 'At home', value: '$12', label: 'Yours', src: photo('dining')}]};
 
 export const mount = app(defaults, {beats: AT}, {name: p => p.title, icon: 'card', tone: 'day', accent: '#17181A', h: 620, big: true}, (a, p) => {
   const items = list(p.items, 2, defaults.items).map(object).map(e => ({...e, srcs: (Array.isArray(e.pictures) ? e.pictures : [e.src]).slice(0, 2)})), shows = items.map(e => e.srcs.map(src => a.show(src)));

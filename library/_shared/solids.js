@@ -14,16 +14,16 @@
 import {media} from '/library/_shared/common/moments/pieces/_kit.js';
 import {makeSolid} from '/library/_shared/common/moments/pieces/_solid.js';
 import {waited} from '/library/_shared/timed.js';
+import {PHOTOS} from '/library/_shared/samples.js';
 import {PI, STANDS, part, propsOf} from '/library/_shared/sheet.js';
 
 export const UNIT = 100 / 3;
-const SAMPLES = ['dish', 'cafe', 'living-room', 'kitchen', 'house', 'bag'].map(name => `/library/_shared/sample/places/${name}.svg`);
 
 export function solids({looks = [], brush, settings, toys = () => ({})}) {
   return function solid(defaults, {build, beats = []}, {around = false, exact = []} = {}) {
-    return async (el, props = defaults, {look, palette, variant} = {}) => {
+    return async (el, props = defaults, {look, palette, variant, samples = PHOTOS} = {}) => {
       const {images, ...sample} = defaults, p = propsOf(sample, props, exact), query = new URLSearchParams(location.search), still = query.has('render') && !query.has('embed'), life = Number(props?.life) || 0, times = Array.isArray(props?.times) ? props.times : [];
-      const asked = (Array.isArray(props?.images) ? props.images : []).filter(src => typeof src === 'string' && src).slice(0, 12), held = images === undefined ? [] : await Promise.all((asked.length ? asked : SAMPLES).map(src => media(src, still)));
+      const asked = (Array.isArray(props?.images) ? props.images : []).filter(src => typeof src === 'string' && src).slice(0, 12), held = images === undefined ? [] : await Promise.all((asked.length ? asked : samples).map(src => media(src, still)));
       const worn = looks.includes(variant) ? variant : looks[0], k = brush(palette, worn, look, {live: null, cut: null, held: []}, held.map(h => h.picture)); k.count = held.length; Object.assign(k, settings(k));
       const canvas = Object.assign(document.createElement('canvas'), {width: 1080, height: 1920}), c = canvas.getContext('2d'); Object.assign(canvas.style, {display: 'block', width: '100%', height: '100%', objectFit: 'cover'}); el.append(canvas);
       const s = things(k, held, toys), draw = build(k, p, s), clockOf = times.some(Number.isFinite) ? waited(beats, times, Math.max(STANDS, life)) : t => t;

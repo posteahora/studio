@@ -52,7 +52,7 @@ function tools(k) {
     if (!set.has(key)) { const [w, h] = sizeOf(p), q = Math.min(1, 760 / Math.max(w, h)) * (Math.max(w, h) < 500 ? 760 / Math.max(w, h) : 1); set.set(key, inked(p, {width: w * q, height: h * q, ...m})); } return set.get(key);
   };
   /** The user's picture number i drawn in the ink of the look, filling a box; `how`: colour, dusk, night, pale, screen. */
-  const art = (i, x, y, w, h, z = 1, how) => w <= 0 || h <= 0 ? '' : mark(c => { const p = inkOf(i, how); if (p) k.drawn(c, p, x, y, w, h, Math.max(1, z)); else { c.fillStyle = D; c.fillRect(x, y, w, h); } });
+  const art = (i, x, y, w, h, z = 1, how) => w <= 0 || h <= 0 ? '' : mark(c => { const p = inkOf(i, how); if (p) k.drawn(c, p, x, y, w, h, Math.max(1, z)); else { c.fillStyle = D; c.fillRect(x, y, w, h); } }, x, w);
   // the person in ink, worked out once for a frame
   let shotInk = null, shotCut = null; const wipe = k.wipe; k.wipe = () => { shotInk = shotCut = null; wipe(); };
   const room = [0, 1].map(() => document.createElement('canvas'));
@@ -172,7 +172,7 @@ const SIGNS = {check: ['M-10 1L-3 8L11 -8'], cross: ['M-8 -8L8 8M8 -8L-8 8'], pl
   pin: ['M0 12C-12 -1 -9 -12 0 -12S12 -1 0 12Z', 1], star: ['M0 -12L3.5 -4L12 -3.4L5.6 2.2L7.6 10.8L0 6.2L-7.6 10.8L-5.6 2.2L-12 -3.4L-3.5 -4Z', 1], bell: ['M-10 7C-6 3 -8 -11 0 -11S6 3 10 7ZM-3 11H3', 1], eye: ['M-12 0C-6 -9 6 -9 12 0C6 9 -6 9 -12 0Z', 0, 'M-2 0A2 2 0 1 0 2 0A2 2 0 1 0 -2 0'], play: ['M-7 -10L11 0L-7 10Z', 1], cart: ['M-12 -9H-8L-5 5H8L11 -5H-7M-4 10V10.1M7 10V10.1'], lock: ['M-8 -1H8V11H-8ZM-5 -1V-6C-5 -13 5 -13 5 -6V-1'],
   home: ['M-11 0L0 -11L11 0M-8 -2V10H8V-2'], chat: ['M-11 -9H11V5H0L-6 11V5H-11Z'], bolt: ['M3 -12L-7 2H-1L-3 12L7 -3H1Z', 1], save: ['M-7 -11H7V11L0 5L-7 11Z', 1], question: ['M-6 -5C-6 -13 7 -12 6 -4C5 0 0 0 0 5M0 10V10.2'], alert: ['M0 -11V4M0 10V10.2'], flag: ['M-7 12V-11H9L4 -5L9 1H-7'], bag: ['M-9 -5H9L10 11H-10ZM-5 -5C-5 -13 5 -13 5 -5']};
 
-const made = sheet({fallback: DEFAULT, inks: (palette, look) => inksOf(look === 'manga' && palette === DEFAULT ? MANGA : palette, look), faces: (look, asked) => (look === 'manga' ? japan : own)(look, asked), tools, brush: {lead: 1.04}});
+const made = sheet({fallback: DEFAULT, inks: (palette, look) => inksOf(look === 'manga' && palette === DEFAULT ? MANGA : palette, look), faces: (look, asked) => (look === 'manga' ? japan : own)(look, asked), tools, brush: {lead: 1.04, aside: 14, room: 276}});
 /** A drawing for every look, or one of its own for each. */
 export const piece = Object.assign((defaults, drawing, options) => made(defaults, Object.fromEntries(LOOKS.map(look => [look, drawing[look] ?? drawing])), options), {brush: made.brush});
 /** The same piece in the theme Manga: its files hand their drawing on with this. */

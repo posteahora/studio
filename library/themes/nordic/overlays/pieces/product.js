@@ -8,7 +8,7 @@ export const defaults = {images: [], price: '2.80 €'};
 export const mount = piece(defaults, {
   draw({shadow, clip, ph, R, T, K, N, come, ease}, {price}, t) {
     const high = 128 * ease(t, .1, .7), down = 38 * (1 - come(t, .8, .4));
-    return shadow(254, 92, 92, high, .2) + clip(254, 92, 92, high, ph(0, 254, 92, 92, 128, 1.25 - .2 * ease(t, .1, 2.5))) + (price && t > .8 ? clip(254, 220, 92, 38, R(254, 220 - down, 92, 38, N) + T(300, 246 - down, price, 22, K, {a: 'middle', fit: 82})) : '');
+    return shadow(24, 92, 92, high, .2) + clip(24, 92, 92, high, ph(0, 24, 92, 92, 128, 1.25 - .2 * ease(t, .1, 2.5))) + (price && t > .8 ? clip(24, 220, 92, 38, R(24, 220 - down, 92, 38, N) + T(70, 246 - down, price, 22, K, {a: 'middle', fit: 82})) : '');
   },
   beats: [.1, .8],
 }, {over: true});

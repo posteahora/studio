@@ -30,7 +30,10 @@ export async function mount(el, props = defaults) {
   Object.assign(box.style, {position: 'absolute', left: p.x + 'px', top: p.y + 'px', width: p.width + 'px', height: p.height + 'px', borderRadius: p.radius + 'px', overflow: 'hidden', background: '#000'});
   Object.assign(pan.style, {position: 'absolute', inset: 0, transformOrigin: `${p.focus[0] * 100}% ${p.focus[1] * 100}%`});
   const fill = {position: 'absolute', inset: 0, width: '100%', height: '100%', objectFit: 'cover', objectPosition: `${p.focus[0] * 100}% ${p.focus[1] * 100}%`, filter: p.grade || 'none'};
-  box.append(pan); el.append(box);
+  // On the library's pages (no `life`) the frame is smaller than 1080: everything is made smaller with it.
+  const whole = document.createElement('div');
+  Object.assign(whole.style, {position: 'absolute', left: 0, top: 0, width: '1080px', height: '1920px', transformOrigin: '0 0', transform: 'life' in props ? 'none' : `scale(${(el.clientWidth || 1080) / 1080})`});
+  box.append(pan); whole.append(box); el.append(whole);
   if (p.shade > 0) {
     const dark = document.createElement('div'), full = `rgba(0,0,0,${p.shade})`;
     Object.assign(dark.style, {position: 'absolute', inset: 0, background: p.shadeFrom === 'all' ? full : `linear-gradient(${p.shadeFrom === 'top' ? 'to bottom' : 'to top'}, ${full}, rgba(0,0,0,0) 62%)`});

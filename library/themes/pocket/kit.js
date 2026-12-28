@@ -40,14 +40,14 @@ function glass(k, dark = false) {
   return {
     size: dark ? 36 : 34, lead: 1.1, rad: 16, pad: 18, stroke: 2.3, behind, pane, back, sheet, dock, full: back,
     ground: t => sheet(t) + dock(t),
-    title: (t, s, {size = k.size, y = 104, room} = {}) => dark ? k.in(t, .04, k.head(180, y + size * .84, s, size, K, {room: room ?? 304, a: 'middle'})) : k.in(t, .04, k.head(44, y + size * .84, s, size, K, {room: room ?? 272})),
+    title: (t, s, {size = k.size, y = 104, room} = {}) => dark ? k.in(t, .04, k.head(162, y + size * .84, s, size, K, {room: room ?? 268, a: 'middle'})) : k.in(t, .04, k.head(32, y + size * .84, s, size, K, {room: room ?? 264})),
     page(t, {title = '', photo: i = null, share = .4, size = k.size} = {}) {
-      const h0 = title ? k.tall(title, size, dark ? 304 : 272) : 0, py = i === null ? 0 : Math.round(640 * (1 - share)), foot = i === null ? 516 : Math.min(500, py - 4), top = dark && title ? 104 + h0 + 10 : 90, y0 = dark ? top + 14 : title ? 104 + h0 + 14 : 108;
-      return {m: (i === null ? k.ground(t) : back(i, t) + (dark ? k.clip(24, py + 10, 312, 700, k.photo(i, 24, py + 10, 312, 640 - py - 10, 1.08 - .08 * soft(part(t, 0, 3.4))), 24) : '')) + pane(24, top, 312, foot - top) + (title ? k.title(t, title, {size}) : ''), x: 44, y: y0, w: 272, h: foot - 14 - y0, ax: 44, a: 'start'};
+      const h0 = title ? k.tall(title, size, dark ? 268 : 264) : 0, py = i === null ? 0 : Math.round(640 * (1 - share)), foot = i === null ? 516 : Math.min(500, py - 4), top = dark && title ? 104 + h0 + 10 : 90, y0 = dark ? top + 14 : title ? 104 + h0 + 14 : 108;
+      return {m: (i === null ? k.ground(t) : back(i, t) + (dark ? k.clip(16, py + 10, 296, 700, k.photo(i, 16, py + 10, 296, 640 - py - 10, 1.08 - .08 * soft(part(t, 0, 3.4))), 24) : '')) + pane(16, top, 296, foot - top) + (title ? k.title(t, title, {size}) : ''), x: 32, y: y0, w: 264, h: foot - 14 - y0, ax: 32, a: 'start'};
     },
     stage(t, {title = '', share = .52, size = k.size} = {}) {
-      const y = Math.round(640 * (1 - share)), h0 = title ? k.tall(title, size, dark ? 304 : 272) : 0, q = glide(part(t, 0, .6)), top = dark && title ? 104 + h0 + 8 : 90, y0 = dark ? top + 12 : title ? 104 + h0 + 12 : 106;
-      return {m: behind(dark ? k.blur(k.live(), 3) + R(0, 0, 360, 640, G, 0, .36) : k.blur(k.live(), 2.4)) + (q < 1 ? k.window(24, y, 312, 640 - y, q) : k.clip(24, y, 312, 700, k.window(24, y, 312, 640 - y, 1), 26)) + k.g({o: q}, pane(24, top, 312, y - 12 - top)) + (title ? k.title(Math.max(0, t - .3), title, {size}) : ''), x: 44, y: y0, w: 272, h: y - 24 - y0, ax: 44, a: 'start', win: [24, y, 312, 640 - y]};
+      const y = Math.round(640 * (1 - share)), h0 = title ? k.tall(title, size, dark ? 268 : 264) : 0, q = glide(part(t, 0, .6)), top = dark && title ? 104 + h0 + 8 : 90, y0 = dark ? top + 12 : title ? 104 + h0 + 12 : 106;
+      return {m: behind(dark ? k.blur(k.live(), 3) + R(0, 0, 360, 640, G, 0, .36) : k.blur(k.live(), 2.4)) + (q < 1 ? k.window(16, y, 296, 640 - y, q) : k.clip(16, y, 296, 700, k.window(16, y, 296, 640 - y, 1), 26)) + k.g({o: q}, pane(16, top, 296, y - 12 - top)) + (title ? k.title(Math.max(0, t - .3), title, {size}) : ''), x: 32, y: y0, w: 264, h: y - 24 - y0, ax: 32, a: 'start', win: [16, y, 296, 640 - y]};
     },
     rule: (x, y, w, q = 1, colour) => R(x, y - .6, w * q, 1.2, colour ?? WHITE, 0, colour ? 1 : .26),
     row(x, y, w, h, {n, head, sub, value, on, q = 1}) {
@@ -55,7 +55,7 @@ function glass(k, dark = false) {
       return (n === undefined ? '' : k.app(x, y + h / 2 - s / 2, s, n - 1, n)) + T(l, base, head, 23, K, {fit: room}) + (sub ? M(l, base + 23, sub, 18, S, {fit: room}) : '') + (value ? M(x + w, base, value, 20, on ? K : S, {a: 'end', fit: 80}) : '') + k.rule(l, y + h, w - (l - x), q);
     },
     panel: (x, y, w, h, {on = false} = {}) => R(x, y, w, h, on ? Q : WHITE, 14, on ? 1 : .15),
-    tag(x, y, s, size = 18, {f = Q, c, a = 'start', room = 290} = {}) { const z = k.sized(s, size, room - size * 1.5, k.small), w = k.wide(s, z, k.small) + size * 1.5, l = a === 'middle' ? x - w / 2 : a === 'end' ? x - w : x; return R(l, y - size * 1.24, w, size * 1.8, f, size, f === k.CARD ? .9 : 1) + M(l + w / 2, y, s, z, c ?? k.on(f), {a: 'middle', fit: w, weight: 600}); },
+    tag(x, y, s, size = 18, {f = Q, c, a = 'start', room = 268} = {}) { const z = k.sized(s, size, room - size * 1.5, k.small), w = k.wide(s, z, k.small) + size * 1.5, l = a === 'middle' ? x - w / 2 : a === 'end' ? x - w : x; return R(l, y - size * 1.24, w, size * 1.8, f, size, f === k.CARD ? .9 : 1) + M(l + w / 2, y, s, z, c ?? k.on(f), {a: 'middle', fit: w, weight: 600}); },
     hi: (x, y, w, size, q = 1) => R(x, y + size * .2, w * q, 4, Q, 2),
     ring: (x, y, r, q, {w = 20} = {}) => k.dial(x, y, r, q, w * .75, '#FFFFFF44', WHITE),
     bar: (x, y, w, h, q, {on = false} = {}) => R(x, y, w, h, WHITE, h / 2, .2) + R(x, y, w * q, h, on ? Q : WHITE, h / 2, on ? 1 : .72),
@@ -76,21 +76,21 @@ function settings(k) {
   return {
     size: 37, lead: 1.08, rad: 14, pad: 18, group, bubble, tabs,
     ground: t => R(0, 0, 360, 640, G) + tabs(t),
-    title: (t, s, {size = k.size, y = 96, room = 316} = {}) => k.in(t, .04, k.head(26, y + size * .84, s, size, K, {room})),
+    title: (t, s, {size = k.size, y = 96, room = 268} = {}) => k.in(t, .04, k.head(28, y + size * .84, s, size, K, {room})),
     page(t, {title = '', photo: i = null, share = .4, size = k.size} = {}) {
-      const top = title ? 96 + k.tall(title, size, 316) + 10 : 92, py = i === null ? 0 : Math.round(640 * (1 - share)), foot = i === null ? 528 : Math.min(500, py - 12);
-      return {m: (i === null ? k.ground(t) : R(0, 0, 360, 640, G) + k.clip(20, py, 320, 700, k.shown(t, .1, i, 20, py, 320, 660 - py), 20)) + group(20, top, 320, foot - top) + (title ? k.title(t, title, {size}) : ''), x: 38, y: top + 12, w: 284, h: foot - 26 - top, ax: 38, a: 'start'};
+      const top = title ? 96 + k.tall(title, size, 268) + 10 : 92, py = i === null ? 0 : Math.round(640 * (1 - share)), foot = i === null ? 528 : Math.min(500, py - 12);
+      return {m: (i === null ? k.ground(t) : R(0, 0, 360, 640, G) + k.clip(16, py, 296, 700, k.shown(t, .1, i, 16, py, 296, 660 - py), 20)) + group(16, top, 296, foot - top) + (title ? k.title(t, title, {size}) : ''), x: 32, y: top + 12, w: 264, h: foot - 26 - top, ax: 32, a: 'start'};
     },
     stage(t, {title = '', share = .52, size = k.size} = {}) {
-      const y = Math.round(640 * (1 - share)), top = title ? 96 + k.tall(title, size, 316) + 8 : 90, q = glide(part(t, 0, .6));
-      return {m: R(0, 0, 360, 640, G) + (q < 1 ? k.window(20, y, 320, 640 - y, q) : k.clip(20, y, 320, 700, k.window(20, y, 320, 640 - y, 1), 20)) + k.g({o: q}, group(20, top, 320, y - 12 - top)) + (title ? k.title(Math.max(0, t - .3), title, {size}) : ''), x: 38, y: top + 12, w: 284, h: y - 34 - top, ax: 38, a: 'start', win: [20, y, 320, 640 - y]};
+      const y = Math.round(640 * (1 - share)), top = title ? 96 + k.tall(title, size, 268) + 8 : 90, q = glide(part(t, 0, .6));
+      return {m: R(0, 0, 360, 640, G) + (q < 1 ? k.window(16, y, 296, 640 - y, q) : k.clip(16, y, 296, 700, k.window(16, y, 296, 640 - y, 1), 20)) + k.g({o: q}, group(16, top, 296, y - 12 - top)) + (title ? k.title(Math.max(0, t - .3), title, {size}) : ''), x: 32, y: top + 12, w: 264, h: y - 34 - top, ax: 32, a: 'start', win: [16, y, 296, 640 - y]};
     },
     row(x, y, w, h, {n, head, sub, value, on, q = 1}) {
       const s = Math.min(38, h - 14), l = n === undefined ? x : x + 50, base = y + h / 2 + (sub ? -2 : 8), room = w - (l - x) - (value ? 88 : 0);
       return (n === undefined ? '' : k.app(x, y + h / 2 - s / 2, s, n - 1, n)) + T(l, base, head, 22.5, K, {fit: room, weight: 600}) + (sub ? M(l, base + 23, sub, 18, S, {fit: room}) : '') + (value ? M(x + w, base, value, 20, on ? Q : S, {a: 'end', fit: 84}) : '') + k.rule(l, y + h, w - (l - x), q);
     },
     panel: (x, y, w, h, {on = false} = {}) => R(x, y, w, h, on ? Q : G, 14),
-    tag(x, y, s, size = 18, {f = Q, c, a = 'start', room = 300} = {}) { const z = k.sized(s, size, room - size * 1.5, k.small), w = k.wide(s, z, k.small) + size * 1.5, l = a === 'middle' ? x - w / 2 : a === 'end' ? x - w : x; return R(l, y - size * 1.24, w, size * 1.8, f, size) + M(l + w / 2, y, s, z, c ?? k.on(f), {a: 'middle', fit: w, weight: 600}); },
+    tag(x, y, s, size = 18, {f = Q, c, a = 'start', room = 268} = {}) { const z = k.sized(s, size, room - size * 1.5, k.small), w = k.wide(s, z, k.small) + size * 1.5, l = a === 'middle' ? x - w / 2 : a === 'end' ? x - w : x; return R(l, y - size * 1.24, w, size * 1.8, f, size) + M(l + w / 2, y, s, z, c ?? k.on(f), {a: 'middle', fit: w, weight: 600}); },
     ring: (x, y, r, q, {w = 20} = {}) => k.dial(x, y, r, q, w * .8, L, Q),
     bar: (x, y, w, h, q, {i = 0, on = false} = {}) => R(x, y, w, h, G, h / 2) + R(x, y, w * q, h, on ? Q : k.hue(i + 1), h / 2),
     col: (x, foot, w, h, q, {on = false} = {}) => R(x, foot - h * q, w, h * q, on ? Q : k.B, Math.min(7, w / 3)),

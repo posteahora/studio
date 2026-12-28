@@ -30,6 +30,13 @@ The original project's example and gallery videos show its author. PosteAhora St
 licence gives no right to reuse a person's likeness or voice. Product names and looks
 shown in the UI kits (`library/ui/`) belong to their owners and are used to depict those products.
 
+The photographs in `library/_shared/sample/photos/`, which the previews are drawn with (also inside the preview clips and
+covers), are by photographers on Flickr, under Creative Commons Attribution 2.0. Every author, title and change is named in
+`library/_shared/sample/photos/CREDITS.md`.
+
+The posts and reels in `library/_shared/sample/posts/` were published by PosteAhora and Mivu and are shown here by their
+owner as samples. They are not covered by the project licence.
+
 ## The service
 
 | What | Where | Licence |

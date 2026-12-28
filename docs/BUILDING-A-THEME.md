@@ -48,6 +48,13 @@ transition or caption style saved to a private theme is private; one added to a 
   hashes only. D3 v7 is `window.d3` for `overlays`, `text`, `d3`, `panels` and `hud`; Three.js r160
   core (no addons) is `window.THREE` for `three`. `scenes` gets neither.
 - **No fake facts.** Sample data is labelled illustrative. Sample text is generic.
+- **Words stand at the left, clear of the right.** The apps draw their buttons over the right edge, not the left. Keep a
+  small indent at the left and leave the right free: words end by x 888 of 1080, by 853 in the lower part
+  (`library/_shared/safe-zone.json`). A picture may still fill the whole frame.
+- **Samples are real.** A piece that takes pictures is shown with photographs that fit its sample words, and with published
+  posts where it shows somebody's posts, never with drawn stand-ins. `library/_shared/samples.js` says which; `mount` gets
+  them as `samples` in its third argument. A new photograph needs a free licence and a line in
+  `library/_shared/sample/photos/CREDITS.md`.
 - **Look at everything.** A piece that runs without errors can still be unreadable or off-style.
 
 `mount` is called as `mount(el, {...defaults, ...props}, {look, theme})`. The third argument is

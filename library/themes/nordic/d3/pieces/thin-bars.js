@@ -7,7 +7,7 @@ export const defaults = {title: 'What people order most', names: ['Croissant', '
 
 export const mount = piece(defaults, {
   draw({paper, titled, up, T, R, K, M, cell, quiet, ease, part}, {title, names, values}, t) {
-    return paper() + titled(t, title) + rowsOf(names, values).map((r, i) => { const y = 212 + i * 84, q = ease(t, .5 + i * .35, .8), c = i ? quiet : K; return up(24, y - 12, r.name, 30, c, t, .4 + i * .35, {fit: 206}) + T(336, y - 12, countUp(r.said, q), 30, c, {a: 'end', o: part(t, .5 + i * .35, .2), fit: 96}) + R(24, y, 312, 1, cell) + R(24, y - 1, 312 * r.share * q, i ? 2 : 4, i ? quiet : M); }).join('');
+    return paper() + titled(t, title) + rowsOf(names, values).map((r, i) => { const y = 212 + i * 84, q = ease(t, .5 + i * .35, .8), c = i ? quiet : K; return up(24, y - 12, r.name, 30, c, t, .4 + i * .35, {fit: 170}) + T(284, y - 12, countUp(r.said, q), 30, c, {a: 'end', o: part(t, .5 + i * .35, .2), fit: 80}) + R(24, y, 260, 1, cell) + R(24, y - 1, 260 * r.share * q, i ? 2 : 4, i ? quiet : M); }).join('');
   },
   beats: [.4, .75, 1.1, 1.45],
 });

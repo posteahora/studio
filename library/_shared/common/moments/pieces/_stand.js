@@ -1,9 +1,10 @@
 // The person before a wall in the theme's colours: the way most calm scenes make room for what they show. The shot sinks until
 // the head is under `top`; over it is the wall, and the person stands in front of whatever is drawn on the wall.
+import {photo} from '/library/_shared/samples.js';
 import {headOf, glide, out, span, plain} from './_kit.js';
 
-/** Drawn places and things for the samples of scenes that show work, not people. */
-export const PLACES = ['kitchen', 'living-room', 'cafe', 'house', 'dish', 'bag'].map(name => `/library/_shared/sample/places/${name}.svg`);
+/** Photographs for the samples of scenes that show work, not people. */
+export const PLACES = ['kitchen', 'living-room', 'cafe', 'house', 'dish', 'bag'].map(photo);
 
 /** How far a scene is open at the piece's second t: in over the first half second, out over the last. */
 export const opened = (t, leave = 3.35) => glide(span(t, .05, .5)) * (1 - glide(span(t, leave, .55)));

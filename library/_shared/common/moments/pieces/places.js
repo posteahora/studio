@@ -1,9 +1,10 @@
 // The room behind the person turns over in strips and is another place, then another, while they go on talking; then their own
 // room is back. For areas, offices, trips, "from anywhere". Props: items (3 of {src, title}).
-import {moment, SAMPLES, list, object, plain, out, glide, span, range, PI} from './_kit.js';
+import {moment, list, object, plain, out, glide, span, range, PI} from './_kit.js';
+import {photo} from '/library/_shared/samples.js';
 
 export const meta = {duration: 4, live: true, opens: true, person: true};
-export const defaults = {items: [{src: SAMPLES[0], title: 'Old town'}, {src: SAMPLES[3], title: 'Harbour'}, {src: SAMPLES[7], title: 'Centre'}]};
+export const defaults = {items: [{src: photo('old-town'), title: 'Old town'}, {src: photo('beach'), title: 'Beach'}, {src: photo('city'), title: 'Centre'}]};
 
 const TURNS = [.35, 1.35, 2.3], STRIPS = 7;
 export const mount = moment(defaults, {beats: TURNS, leave: 3.3}, (k, p) => {

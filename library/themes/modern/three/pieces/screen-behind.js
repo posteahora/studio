@@ -1,9 +1,10 @@
-import {PICTURES, entries, fall, glide, land, out, plain, range, scene, span, PI} from '/library/_shared/scene3d.js';
+import {entries, fall, glide, land, out, plain, range, scene, span, PI} from '/library/_shared/scene3d.js';
+import {photo} from '/library/_shared/samples.js';
 
 // A curved screen of tiles builds up behind you and flips to a second picture. For a place, a project, a graph you talk about. Give the
 // entry "behind": "around". Props: items (1 or 2 of {src, text}). times: when the second picture comes.
 export const meta = {duration: 4, live: true, wraps: true};
-export const defaults = {items: [{src: PICTURES[0], text: 'Before'}, {src: PICTURES[1], text: 'Now'}]};
+export const defaults = {items: [{src: photo('living-room-before'), text: 'Before'}, {src: photo('living-room-coral'), text: 'Now'}]};
 
 const ACROSS = 6, DOWN = 5, W = 13, H = 11;
 export const mount = scene(defaults, {layer: 'behind', beats: [1.9], leave: 3.6}, (k, p, s) => {

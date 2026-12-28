@@ -29,21 +29,21 @@ function panel(k) {
   return {
     size: 36, lead: 1.06, rad: 12, pad: 18, map, route, stop, card, turn,
     ground: t => map(t) + route(WAY, glide(part(t, .2, 1.4))),
-    title: (t, s, {size = k.size, y = 106, room = 280} = {}) => k.in(t, .04, k.head(40, y + size * .84, s, size, K, {room})),
+    title: (t, s, {size = k.size, y = 106, room = 260} = {}) => k.in(t, .04, k.head(34, y + size * .84, s, size, K, {room})),
     page(t, {title = '', photo: i = null, share = .4, size = k.size} = {}) {
-      const top = 88, y0 = title ? 106 + k.tall(title, size, 280) + 12 : 108, py = i === null ? 0 : Math.round(640 * (1 - share)), foot = i === null ? 482 : Math.min(482, py - 16);
-      return {m: k.ground(t) + (i === null ? '' : k.shown(t, .05, i, 0, py, 360, 640 - py)) + card(20, top, 320, foot + 14 - top) + (title ? k.title(t, title, {size}) : ''), x: 40, y: y0, w: 280, h: foot - y0, ax: 40, a: 'start'};
+      const top = 88, y0 = title ? 106 + k.tall(title, size, 260) + 12 : 108, py = i === null ? 0 : Math.round(640 * (1 - share)), foot = i === null ? 482 : Math.min(482, py - 16);
+      return {m: k.ground(t) + (i === null ? '' : k.shown(t, .05, i, 0, py, 360, 640 - py)) + card(16, top, 296, foot + 14 - top) + (title ? k.title(t, title, {size}) : ''), x: 34, y: y0, w: 260, h: foot - y0, ax: 34, a: 'start'};
     },
     stage(t, {title = '', share = .52, size = k.size} = {}) {
-      const y = Math.round(640 * (1 - share)), y0 = title ? 106 + k.tall(title, size, 280) + 10 : 108, q = glide(part(t, 0, .6));
-      return {m: map(t) + k.window(0, y, 360, 640 - y, q) + k.g({o: q}, card(20, 88, 320, y - 14 - 88)) + (title ? k.title(Math.max(0, t - .3), title, {size}) : ''), x: 40, y: y0, w: 280, h: y - 28 - y0, ax: 40, a: 'start', win: [0, y, 360, 640 - y]};
+      const y = Math.round(640 * (1 - share)), y0 = title ? 106 + k.tall(title, size, 260) + 10 : 108, q = glide(part(t, 0, .6));
+      return {m: map(t) + k.window(0, y, 360, 640 - y, q) + k.g({o: q}, card(16, 88, 296, y - 14 - 88)) + (title ? k.title(Math.max(0, t - .3), title, {size}) : ''), x: 34, y: y0, w: 260, h: y - 28 - y0, ax: 34, a: 'start', win: [0, y, 360, 640 - y]};
     },
     row(x, y, w, h, {n, head, sub, value, on: lit = false, q = 1}) {
       const l = n === undefined ? x : x + 44, base = y + h / 2 + (sub ? -2 : 9), room = w - (l - x) - (value ? 92 : 0);
       return (n === undefined ? '' : O(x + 16, y + h / 2, 16, Q) + T(x + 16, y + h / 2 + 6.5, n, 18, k.on(Q), {a: 'middle', fit: 22, weight: 600})) + T(l, base, head, 25, K, {fit: room, weight: 500}) + (sub ? M(l, base + 23, sub, 18, S, {fit: room}) : '') + (value ? M(x + w, base, value, 21, lit ? Q : S, {a: 'end', fit: 88}) : '') + k.rule(x, y + h, w, q);
     },
     panel: (x, y, w, h, {on: lit = false} = {}) => R(x, y, w, h, lit ? Q : blend(W, G, .8), 12),
-    tag(x, y, s, size = 18, {f = Q, c, a = 'start', room = 280} = {}) { const z = k.sized(s, size, room - size * 1.4, k.small), w = k.wide(s, z, k.small) + size * 1.4, l = a === 'middle' ? x - w / 2 : a === 'end' ? x - w : x; return R(l, y - size * 1.2, w, size * 1.72, f, size * .5) + M(l + w / 2, y - size * .02, s, z, c ?? k.on(f), {a: 'middle', fit: w, weight: 500}); },
+    tag(x, y, s, size = 18, {f = Q, c, a = 'start', room = 260} = {}) { const z = k.sized(s, size, room - size * 1.4, k.small), w = k.wide(s, z, k.small) + size * 1.4, l = a === 'middle' ? x - w / 2 : a === 'end' ? x - w : x; return R(l, y - size * 1.2, w, size * 1.72, f, size * .5) + M(l + w / 2, y - size * .02, s, z, c ?? k.on(f), {a: 'middle', fit: w, weight: 500}); },
     /** The scale of a figure: three quarters of a round, q of it lit. */
     arcs: (x, y, r, q) => P(k.arc(x, y, r, -.36, .36), null, {stroke: L, sw: 9}) + (q > 0 ? P(k.arc(x, y, r, -.36, -.36 + .72 * Math.min(1, q)), null, {stroke: Q, sw: 9}) : ''),
     ring: (x, y, r, q, {w = 20} = {}) => O(x, y, r, null, {stroke: L, sw: w * .55}) + (q > 0 ? P(k.arc(x, y, r, 0, Math.min(.9999, q)), null, {stroke: Q, sw: w * .55}) : ''),
@@ -66,14 +66,14 @@ function nightlight(k) {
   return {
     size: 38, lead: 1.1, rad: 10, pad: 6, stroke: 1.9, beam, cabin, lit, shade,
     ground: t => cabin() + beam(0, 566, 360, glide(part(t, .1, .9))) + k.fade(0, 566, 360, 74, [[0, Q, .13], [1, G, 0]]),
-    title: (t, s, {size = k.size, y = 100, room = 304} = {}) => k.in(t, .04, k.head(180, y + size * .84, s, size, K, {room, a: 'middle'})),
+    title: (t, s, {size = k.size, y = 100, room = 268} = {}) => k.in(t, .04, k.head(162, y + size * .84, s, size, K, {room, a: 'middle'})),
     page(t, {title = '', photo: i = null, share = .4, size = k.size} = {}) {
       const y0 = title ? 100 + k.tall(title, size) + 16 : 104, py = i === null ? 0 : Math.round(640 * (1 - share)), foot = i === null ? 510 : Math.min(FOOT, py - 22);
-      return {m: (i === null ? k.ground(t) : cabin() + lit(t, .25, i, py, 640 - py)) + (title ? k.title(t, title, {size}) : ''), x: 28, y: y0, w: 304, h: foot - y0, ax: 180, a: 'middle'};
+      return {m: (i === null ? k.ground(t) : cabin() + lit(t, .25, i, py, 640 - py)) + (title ? k.title(t, title, {size}) : ''), x: 28, y: y0, w: 268, h: foot - y0, ax: 162, a: 'middle'};
     },
     stage(t, {title = '', share = .52, size = k.size} = {}) {
       const y = Math.round(640 * (1 - share)), y0 = title ? 100 + k.tall(title, size) + 14 : 104, q = glide(part(t, 0, .6));
-      return {m: cabin() + k.window(0, y, 360, 640 - y, q) + beam(0, y, 360, q) + (title ? k.title(Math.max(0, t - .3), title, {size}) : ''), x: 28, y: y0, w: 304, h: y - 20 - y0, ax: 180, a: 'middle', win: [0, y, 360, 640 - y]};
+      return {m: cabin() + k.window(0, y, 360, 640 - y, q) + beam(0, y, 360, q) + (title ? k.title(Math.max(0, t - .3), title, {size}) : ''), x: 28, y: y0, w: 268, h: y - 20 - y0, ax: 162, a: 'middle', win: [0, y, 360, 640 - y]};
     },
     rule: (x, y, w, q = 1, colour = B) => R(x, y - .7, w * q, 1.4, colour),
     row(x, y, w, h, {n, head, sub, value, on, q = 1}) {
@@ -81,13 +81,13 @@ function nightlight(k) {
       return (n === undefined ? '' : T(x, base, n, 30, Q)) + T(l, base, head, 28, K, {fit: room}) + (sub ? M(l, base + 24, sub, 18, S, {fit: room}) : '') + (value ? T(x + w, base, value, 26, on ? Q : K, {a: 'end', fit: 92}) : '') + k.rule(x, y + h - 4, w, q);
     },
     panel: (x, y, w, h, {on = false} = {}) => R(x, y, w, h, on ? Q : blend(G, Q, .13), 10) + (on ? '' : k.g({}, P(`M${x + 10} ${y + .7}H${x + w - 10}`, null, {stroke: blend(G, Q, .5), sw: 1.2}))),
-    tag(x, y, s, size = 18, {f = Q, c, a = 'start', room = 304} = {}) { const z = k.sized(s, size, room - size * 1.3, k.small), w = k.wide(s, z, k.small) + size * 1.3, l = a === 'middle' ? x - w / 2 : a === 'end' ? x - w : x; return R(l, y - size * 1.16, w, size * 1.66, f, size) + M(l + w / 2, y, s, z, c ?? k.on(f), {a: 'middle', fit: w, weight: 500}); },
+    tag(x, y, s, size = 18, {f = Q, c, a = 'start', room = 268} = {}) { const z = k.sized(s, size, room - size * 1.3, k.small), w = k.wide(s, z, k.small) + size * 1.3, l = a === 'middle' ? x - w / 2 : a === 'end' ? x - w : x; return R(l, y - size * 1.16, w, size * 1.66, f, size) + M(l + w / 2, y, s, z, c ?? k.on(f), {a: 'middle', fit: w, weight: 500}); },
     hi: (x, y, w, size, q = 1) => beam(x, y + size * .24, w, q),
     ring: (x, y, r, q, {w = 20} = {}) => O(x, y, r, null, {stroke: B, sw: 2}) + (q > 0 ? k.glow(P(k.arc(x, y, r, 0, Math.min(.9999, q)), null, {stroke: blend(Q, WHITE, .5), sw: Math.min(6, w * .3)}), Q, 9) : ''),
     bar: (x, y, w, h, q, {on = false} = {}) => R(x, y + h / 2 - 1, w, 2, B) + (on ? beam(x, y + h / 2, w * q, q > 0 ? 1 : 0) : R(x, y + h / 2 - 2, w * q, 4, S, 2)),
     col: (x, foot, w, h, q, {on = false} = {}) => k.fade(x, foot - h * q, w, h * q, on ? [[0, Q], [1, Q, .25]] : [[0, B], [1, B, .3]]) + (q > 0 ? on ? beam(x, foot - h * q, w) : R(x, foot - h * q - 1, w, 2, S) : ''),
     pic: (i, x, y, w, h) => k.clip(x, y, w, h, k.photo(i, x, y, w, h), 8),
-    cardOf: (x, y) => shade(y - 34) + beam(40, y - 1, 280),
+    cardOf: (x, y) => shade(y - 34) + beam(28, y - 1, 268),
     arrive: (q, x, y, w, h, marks) => k.g({y: 18 * (1 - q), o: q}, marks),
   };
 }
@@ -105,14 +105,14 @@ function showroom(k) {
   return {
     size: 35, lead: 1.1, rad: 6, pad: 6, studio, foot, veil, full, button, stands,
     ground: () => studio() + k.fade(0, 540, 360, 100, [[0, blend(G, K, .16)], [1, blend(G, K, .34)]]),
-    title: (t, s, {size = k.size, y = 100, room = 304} = {}) => k.in(t, .04, k.head(180, y + size * .84, s, size, K, {room, a: 'middle'})),
+    title: (t, s, {size = k.size, y = 100, room = 268} = {}) => k.in(t, .04, k.head(162, y + size * .84, s, size, K, {room, a: 'middle'})),
     page(t, {title = '', photo: i = null, share = .4, size = k.size} = {}) {
       const y0 = title ? 100 + k.tall(title, size) + 14 : 104, py = i === null ? 0 : Math.round(640 * (1 - share)), low = i === null ? 516 : Math.min(FOOT, py - 14);
-      return {m: (i === null ? k.ground(t) : k.photo(i, 0, 0, 360, 640, 1.08 - .08 * soft(part(t, 0, 3.4))) + veil(py + 70)) + (title ? k.title(t, title, {size}) : ''), x: 28, y: y0, w: 304, h: low - y0, ax: 180, a: 'middle'};
+      return {m: (i === null ? k.ground(t) : k.photo(i, 0, 0, 360, 640, 1.08 - .08 * soft(part(t, 0, 3.4))) + veil(py + 70)) + (title ? k.title(t, title, {size}) : ''), x: 28, y: y0, w: 268, h: low - y0, ax: 162, a: 'middle'};
     },
     stage(t, {title = '', share = .52, size = k.size} = {}) {
       const y = Math.round(640 * (1 - share)), y0 = title ? 100 + k.tall(title, size) + 12 : 104, q = glide(part(t, 0, .7));
-      return {m: k.live() + stands(y + 34, q) + (title ? k.title(Math.max(0, t - .3), title, {size}) : ''), x: 28, y: y0, w: 304, h: y - 6 - y0, ax: 180, a: 'middle', win: [0, y - 4, 360, 644 - y]};
+      return {m: k.live() + stands(y + 34, q) + (title ? k.title(Math.max(0, t - .3), title, {size}) : ''), x: 28, y: y0, w: 268, h: y - 6 - y0, ax: 162, a: 'middle', win: [0, y - 4, 360, 644 - y]};
     },
     row(x, y, w, h, {n, head, sub, value, on, q = 1}) {
       const l = n === undefined ? x : x + 36, base = y + h / 2 + (sub ? -2 : 8), room = w - (l - x) - (value ? 98 : 0);

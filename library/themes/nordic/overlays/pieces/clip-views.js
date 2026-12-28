@@ -9,7 +9,7 @@ export const defaults = {images: [], views: '48k'};
 export const mount = piece(defaults, {
   draw({shadow, clip, ph, R, T, F, night, ease, part}, {views}, t) {
     const high = 140 * ease(t, .1, .6);
-    return shadow(258, 88, 86, high) + clip(258, 88, 86, high, ph(0, 258, 88, 86, 140, 1.15) + R(258, 190, 86, 38, night, .55) + T(301, 216, countUp(views, ease(t, .7, 1.6)), 21, WHITE, {a: 'middle', w: 400, fit: 76})) + F('M293 138L315 151L293 164Z', WHITE, part(t, .6, .3));
+    return shadow(16, 88, 86, high) + clip(16, 88, 86, high, ph(0, 16, 88, 86, 140, 1.15) + R(16, 190, 86, 38, night, .55) + T(59, 216, countUp(views, ease(t, .7, 1.6)), 21, WHITE, {a: 'middle', w: 400, fit: 76})) + F('M51 138L73 151L51 164Z', WHITE, part(t, .6, .3));
   },
   beats: [.7],
 }, {over: true});

@@ -17,9 +17,9 @@ shader_transitions.load_theme(here.parent)                 # this theme's own tr
 W, H, FPS, BEFORE, AFTER = 540, 960, 30, 28, 44             # frames either side of the cut
 ITEMS = {item['id']: item for item in json.loads((here / 'catalog.json').read_text())['items']}
 FRAMES = 90
-# The picture before and the picture after, by name: "speaker", one of the theme's screens or a drawn place (preview_screens.mjs).
-GROUPS = {'Speaker to picture': ('speaker', 'living-room'), 'Speaker to screen': ('speaker', 'list'), 'Screen to screen': ('steps', 'bars'), 'Screen to picture': ('list', 'kitchen'),
-          'Picture to screen': ('house', 'steps'), 'Picture to picture': ('kitchen', 'house'), 'Picture to speaker': ('living-room', 'speaker'), 'Screen to speaker': ('steps', 'speaker')}
+# The picture before and the picture after, by name: "speaker", one of the theme's screens or a photograph (preview_screens.mjs).
+GROUPS = {'Speaker to picture': ('speaker', 'living-room'), 'Speaker to screen': ('speaker', 'list'), 'Screen to screen': ('steps', 'bars'), 'Screen to picture': ('list', 'dining'),
+          'Picture to screen': ('coffee', 'steps'), 'Picture to picture': ('kitchen', 'living-room'), 'Picture to speaker': ('living-room', 'speaker'), 'Screen to speaker': ('steps', 'speaker')}
 # Where the last words of the screen before stand, and the round of one of its letters.
 PARAMS = {'underline_open': {'line_at': .578}, 'through_letter': {'eye': (.497, .43)}}
 

@@ -17,9 +17,9 @@ shader_transitions.load_theme(here.parent)                 # this theme's own tr
 W, H, FPS, BEFORE, AFTER = 540, 960, 30, 28, 44             # frames either side of the cut
 ITEMS = {item['id']: item for item in json.loads((here / 'catalog.json').read_text())['items']}
 FRAMES = 90
-# The picture before and the picture after, by name: "speaker", one of the theme's screens or a drawn place (preview_screens.mjs).
-GROUPS = {'Speaker to picture': ('speaker', 'living-room'), 'Speaker to screen': ('speaker', 'steps'), 'Screen to screen': ('steps', 'towers'), 'Screen to picture': ('steps', 'kitchen'),
-          'Picture to screen': ('house', 'steps'), 'Picture to picture': ('kitchen', 'house'), 'Picture to speaker': ('living-room', 'speaker'), 'Screen to speaker': ('towers', 'speaker')}
+# The picture before and the picture after, by name: "speaker", one of the theme's screens or a photograph (preview_screens.mjs).
+GROUPS = {'Speaker to picture': ('speaker', 'cafe'), 'Speaker to screen': ('speaker', 'steps'), 'Screen to screen': ('steps', 'towers'), 'Screen to picture': ('steps', 'bread'),
+          'Picture to screen': ('dough', 'steps'), 'Picture to picture': ('old-town', 'beach'), 'Picture to speaker': ('market', 'speaker'), 'Screen to speaker': ('towers', 'speaker')}
 SCREENS = ('steps', 'towers')                                # each of them in the look the transition is made for
 
 def speaker():

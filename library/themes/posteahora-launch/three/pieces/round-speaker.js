@@ -1,11 +1,11 @@
 // The user's own reels stand round the person, never over the face: a fan of shards with the title in solid letters, a ring of bubbles, a frame and a
 // timeline in depth, layers of a paper theatre. For "five ideas", examples, an introduction. Give the entry "behind": "around".
 // Props: items (3 to 8 of {src}), title (one to three words, looks bolt and cutout). times: when they start to come.
-import {FACES, PICTURES} from '/library/_shared/scene3d.js';
+import {POSTS} from '/library/_shared/samples.js';
 import {PI, arrive, clamp, glide, land, mix, part, range, solid} from '../../solid.js';
 
 export const meta = {duration: 3.4, live: true, wraps: true};
-export const defaults = {items: [...PICTURES, ...FACES.slice(0, 2)].map(src => ({src})), title: 'Five ideas'};
+export const defaults = {items: POSTS.map(src => ({src})), title: 'Five ideas'};
 
 export const mount = solid(defaults, {
   bolt: {

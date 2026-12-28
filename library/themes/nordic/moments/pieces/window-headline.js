@@ -8,7 +8,7 @@ export const defaults = {lines: ['Fewer things,', 'more', 'space']};
 export const mount = piece(defaults, {
   draw({paper, me, T, K, cross, clip, come, ease, mix}, {lines}, t) {
     const q = ease(t, .15, .9), box = [104 * q, 84 * q, mix(360, 232, q), mix(640, 300, q)], in_ = come(t, .85, .9);
-    return paper() + cross(...box, me(...box, q), c => T(mix(-310, 24, in_), 136, lines[0], 50, c, {fit: 306})) + clip(0, 390, 360, 60, T(104, 440 + 60 * (1 - come(t, 1.7, .6)), lines[1], LARGE, K, {fit: 236})) + clip(0, 450, 360, 58, T(104, 492 + 58 * (1 - come(t, 1.95, .6)), lines[2], LARGE, K, {fit: 236}));
+    return paper() + cross(...box, me(...box, q), c => T(mix(-310, 24, in_), 136, lines[0], 50, c, {fit: 260})) + clip(0, 390, 360, 60, T(24, 440 + 60 * (1 - come(t, 1.7, .6)), lines[1], LARGE, K, {fit: 260})) + clip(0, 450, 360, 58, T(24, 492 + 58 * (1 - come(t, 1.95, .6)), lines[2], LARGE, K, {fit: 260}));
   },
   beats: [.85, 1.7, 1.95],
 }, {shot: true});

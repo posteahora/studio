@@ -8,7 +8,7 @@ export const defaults = {title: 'Where they come from', names: ['Instagram', 'Go
 
 export const mount = piece(defaults, {
   draw({paper, ups, clip, R, T, K, M, on, quiet, ease, part}, {title, names, values}, t) {
-    return paper() + ups(24, 112, title, K, t, .1) + rowsOf(names, values).map((r, i) => { const y = 134 + i * 116, a = .4 + i * .5, q = ease(t, a, .9), fill = i ? quiet : M, words = c => T(38, y + 44, r.name, 31, c, {o: part(t, a, .3)}) + T(38, y + 86, countUp(r.said, q), 30, c, {o: part(t, a + .1, .2)}); return words(K) + clip(24, y, 312 * r.share * q, 104, R(24, y, 312, 104, fill) + words(on(fill))); }).join('');
+    return paper() + ups(24, 112, title, K, t, .1) + rowsOf(names, values).map((r, i) => { const y = 134 + i * 116, a = .4 + i * .5, q = ease(t, a, .9), fill = i ? quiet : M, words = c => T(38, y + 44, r.name, 31, c, {o: part(t, a, .3)}) + T(38, y + 86, countUp(r.said, q), 30, c, {o: part(t, a + .1, .2)}); return words(K) + clip(24, y, 260 * r.share * q, 104, R(24, y, 260, 104, fill) + words(on(fill))); }).join('');
   },
   beats: [.4, .9, 1.4],
 });
