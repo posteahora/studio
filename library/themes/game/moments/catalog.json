@@ -1,0 +1,220 @@
+{
+  "id": "moments",
+  "title": "Scenes with your video",
+  "summary": "Twenty scenes in which the shot itself is played with: it becomes a player's card, a paused game, a window on a map, one of two players; the speaker stands inside the game or lights up. The scenes every theme shares go with them.",
+  "usage": "{\"piece\": \"moments/quests\", \"start\": 6, \"end\": 10.4, \"cutaway\": true, \"props\": {\"items\": [\"Escribe el gancho\", \"Graba\", \"Corta\"], \"times\": [0.8, 1.7, 2.6]}}. The face stays whole and in its own colours in all of them, and in a smaller window the head and the shoulders fit. Never the same one twice in a video, and never two in a row. Give a piece 3 to 4.5 seconds, and hide the captions for those seconds when it brings words of its own (captionTrack \"hide\"). times: when each thing is said, in seconds into the piece. Write every prop, in the language of the video: the words in the defaults are samples. Every piece is drawn in all five looks and wears the one the video wears (\"variant\" in the storyboard), so it is never chosen by look. images: the user's own pictures, and the check says how many. When none fits, take the nearest and change it, or draw one with library/themes/game/kit.js and parts.js.",
+  "groups": [
+    "The speaker in the game",
+    "The game stops",
+    "The speaker in a window",
+    "With your pictures"
+  ],
+  "items": [
+    {
+      "id": "pixels-in",
+      "name": "Out of the squares",
+      "group": "The game stops",
+      "piece": "moments/pixels-in",
+      "description": "The speaker comes in out of large squares that grow small until the picture is whole. For the first second and for \"I will show myself\". Props: word (one or two words). times: when it is said.",
+      "seconds": 3,
+      "tall": true,
+      "cutaway": true
+    },
+    {
+      "id": "select",
+      "name": "Choose your player",
+      "group": "With your pictures",
+      "piece": "moments/select",
+      "images": 2,
+      "description": "Choose your player: the speaker in the middle of three, and the pointer stops on them. The others are pictures. Props: images (two: the other choices, people or things), title, word (written when the choice falls). times: when it falls.",
+      "seconds": 4.2,
+      "tall": true,
+      "cutaway": true
+    },
+    {
+      "id": "hero-card",
+      "name": "Player's card",
+      "group": "The speaker in a window",
+      "piece": "moments/hero-card",
+      "description": "The speaker's own shot shrinks into a player's card with a name and up to three strengths. For introductions. Props: name, role, items [{label, value}] (value 0 to 10, may be left out). times: when the name is said, then each strength.",
+      "seconds": 4.4,
+      "tall": true,
+      "cutaway": true
+    },
+    {
+      "id": "in-world",
+      "name": "Inside the game",
+      "group": "The speaker in the game",
+      "piece": "moments/in-world",
+      "description": "The speaker stands in the world of the game, and a sign beside the head says the thought. For the start of a chapter. Props: title (up to four words). times: when it is said.",
+      "seconds": 4,
+      "tall": true,
+      "cutaway": true
+    },
+    {
+      "id": "power-up",
+      "name": "Stronger",
+      "group": "The speaker in the game",
+      "piece": "moments/power-up",
+      "description": "The speaker lights up with an edge of light and grows a little: the moment the advice starts to work. The face stays as it is. Props: word (one or two words), note (may be left out). times: when it happens.",
+      "seconds": 3.6,
+      "tall": true,
+      "cutaway": true
+    },
+    {
+      "id": "rewards",
+      "name": "Rewards fly",
+      "group": "The speaker in the game",
+      "piece": "moments/rewards",
+      "description": "Rewards fly up from behind the speaker, as many as the figure says, and the figure counts on. For a result, a sum, a number of clients. Props: value, unit, label. times: when the figure is said.",
+      "seconds": 4,
+      "tall": true,
+      "cutaway": true
+    },
+    {
+      "id": "word-behind",
+      "name": "A word behind the head",
+      "group": "The speaker in the game",
+      "piece": "moments/word-behind",
+      "description": "One very large word built behind the head of the speaker. Props: word (up to seven letters), note (a short line under it). times: the word, the note.",
+      "seconds": 4,
+      "tall": true,
+      "cutaway": true
+    },
+    {
+      "id": "shelf",
+      "name": "Works run by",
+      "group": "With your pictures",
+      "piece": "moments/shelf",
+      "images": 3,
+      "description": "The speaker walks past their own works: pictures run by behind them like the levels of a game. For a portfolio, products, past clients. Props: images (three to six), title. times: when the title is said.",
+      "seconds": 4.4,
+      "tall": true,
+      "cutaway": true
+    },
+    {
+      "id": "loading",
+      "name": "Loading",
+      "group": "The game stops",
+      "piece": "moments/loading",
+      "description": "The next part loads in front of the speaker: they shrink, a bar fills, and the picture comes back with the new chapter. For \"and now\". Props: title, tip (a short true tip while it loads). times: when the title is said.",
+      "seconds": 3.6,
+      "tall": true,
+      "cutaway": true
+    },
+    {
+      "id": "pause",
+      "name": "Pause",
+      "group": "The game stops",
+      "piece": "moments/pause",
+      "description": "The picture stops like a paused game and a menu names two or three ways to go on; the pointer takes one. For a turn in the story. Props: title, items (two or three short lines), choice (the number taken, from 1). times: when it stops, when the choice falls.",
+      "seconds": 4.2,
+      "tall": true,
+      "cutaway": true
+    },
+    {
+      "id": "reload",
+      "name": "Second try",
+      "group": "The game stops",
+      "piece": "moments/reload",
+      "description": "The picture stops on a mistake, the game asks to go on and counts down, and the speaker starts again. For \"I did it wrong, now right\". Props: title, note (what went wrong), word (written at the new start). times: when it stops, when it starts again.",
+      "seconds": 4.2,
+      "tall": true,
+      "cutaway": true
+    },
+    {
+      "id": "save",
+      "name": "Saved",
+      "group": "The game stops",
+      "piece": "moments/save",
+      "description": "The picture stops, becomes a print in the album and the game says it is saved. For \"save this\". Props: words, note. times: when it stops.",
+      "seconds": 4,
+      "tall": true,
+      "cutaway": true
+    },
+    {
+      "id": "console",
+      "name": "On a small console",
+      "group": "The game stops",
+      "piece": "moments/console",
+      "description": "The shot turns out to be playing on a small console, and the words stand under it. For \"imagine\", for a joke, for stepping back. Props: words (a short line). times: when it is said.",
+      "seconds": 4,
+      "tall": true,
+      "cutaway": true
+    },
+    {
+      "id": "dialogue",
+      "name": "Dialogue",
+      "group": "The speaker in a window",
+      "piece": "moments/dialogue",
+      "description": "A question from the comments in a box of dialogue, typed out letter by letter, while the speaker listens above. For questions and answers. Props: who, question, answer (a few words, may be left out). times: when the question starts, when the answer is said.",
+      "seconds": 4.6,
+      "tall": true,
+      "cutaway": true
+    },
+    {
+      "id": "quests",
+      "name": "List of tasks",
+      "group": "The speaker in a window",
+      "piece": "moments/quests",
+      "description": "The speaker above and the list of tasks below, each ticked off as it is said. For a plan, homework, a checklist. Props: items (two or three short tasks). times: when each is said.",
+      "seconds": 4.4,
+      "tall": true,
+      "cutaway": true
+    },
+    {
+      "id": "bag",
+      "name": "The bag",
+      "group": "With your pictures",
+      "piece": "moments/bag",
+      "images": 3,
+      "description": "The speaker above, and below them the slots of a bag that fill one by one: what you need, what is included. The things are pictures. Props: images (three or four), title, items (a word for each). times: when each thing is said.",
+      "seconds": 4.4,
+      "tall": true,
+      "cutaway": true
+    },
+    {
+      "id": "split",
+      "name": "Two players",
+      "group": "With your pictures",
+      "piece": "moments/split",
+      "images": 1,
+      "description": "Two players: the speaker keeps the upper half, their client or their work takes the lower one. For \"I did, they got\" and before a proof. Props: images (one), one, two (a name for each half). times: when the second half is named.",
+      "seconds": 4,
+      "tall": true,
+      "cutaway": true
+    },
+    {
+      "id": "stream",
+      "name": "The screen large",
+      "group": "With your pictures",
+      "piece": "moments/stream",
+      "images": 1,
+      "description": "The way players show their screen: the picture large, the speaker in a window in the corner. For showing a page, a dish, a room. Props: images (one), words (what is seen). times: when it is said.",
+      "seconds": 4.2,
+      "tall": true,
+      "cutaway": true
+    },
+    {
+      "id": "upgrade",
+      "name": "Upgrade",
+      "group": "With your pictures",
+      "piece": "moments/upgrade",
+      "images": 2,
+      "description": "Before and after beside the speaker: the old picture is traded for the new one while they stand in their window above. Props: images (two: before, after), from, to (a word for each). times: when the new one is said.",
+      "seconds": 4.2,
+      "tall": true,
+      "cutaway": true
+    },
+    {
+      "id": "on-map",
+      "name": "On the map",
+      "group": "The speaker in a window",
+      "piece": "moments/on-map",
+      "description": "The speaker's window becomes a mark on a map and travels to a place. For a visit, a delivery, a city, an event. Props: place, note (the address or the hours). times: when the place is said.",
+      "seconds": 4.4,
+      "tall": true,
+      "cutaway": true
+    }
+  ]
+}

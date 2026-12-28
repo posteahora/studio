@@ -1,0 +1,152 @@
+{
+  "id": "three",
+  "title": "3D scenes",
+  "summary": "Thirteen scenes in the solid world of a game: a chest, a machine, an island, a podium. The user's own pictures, clips and words stand in them.",
+  "usage": "{\"piece\": \"three/chest\", \"start\": 6, \"end\": 10, \"cutaway\": true, \"props\": {\"images\": [\"/projects/<name>/img/1.jpg\"], \"title\": \"Tu primer cliente\", \"note\": \"En 7 días\", \"times\": [0.6, 2]}}. The one under \"Round the speaker\" is laid over the shot with \"behind\": \"around\". At most one or two in a video: each is a small event. Give a piece 3 to 4.5 seconds, and hide the captions for those seconds when it brings words of its own (captionTrack \"hide\"). times: when each thing is said, in seconds into the piece. Write every prop, in the language of the video: the words in the defaults are samples. Every piece is drawn in all five looks and wears the one the video wears (\"variant\" in the storyboard), so it is never chosen by look. images: the user's own pictures, and the check says how many. When none fits, take the nearest and change it, or draw one with library/themes/game/solid.js.",
+  "groups": [
+    "Full screens",
+    "Round the speaker"
+  ],
+  "items": [
+    {
+      "id": "chest",
+      "name": "Chest",
+      "group": "Full screens",
+      "piece": "three/chest",
+      "images": 1,
+      "description": "A chest opens and the thing rises out of it in its own light. Props: images (one of the user's own), title (what it is), note (its price or its use). times: when it opens, when the note is said.",
+      "seconds": 4,
+      "tall": true,
+      "cutaway": true
+    },
+    {
+      "id": "cartridge",
+      "name": "Cartridge",
+      "group": "Full screens",
+      "piece": "three/cartridge",
+      "images": 1,
+      "description": "A cartridge with the user's picture on its label drops into the console, and what is on it starts. Props: images (one or two of the user's own: the label, and what plays), title. times: when it goes in, when the title is said.",
+      "seconds": 4,
+      "tall": true,
+      "cutaway": true
+    },
+    {
+      "id": "cabinet",
+      "name": "Arcade machine",
+      "group": "Full screens",
+      "piece": "three/cabinet",
+      "images": 1,
+      "description": "A machine of the arcade plays the user's reel, and the camera walks up to its screen. Props: images (one, a picture or a clip), title (on its sign, one to three words), note. times: when the camera goes, when the note is said.",
+      "seconds": 4,
+      "tall": true,
+      "cutaway": true
+    },
+    {
+      "id": "coin-towers",
+      "name": "Towers of coins",
+      "group": "Full screens",
+      "piece": "three/coin-towers",
+      "description": "Amounts as towers of coins that grow one coin after the other; the tallest is topped with a star. Props: items ([label, value, what is written]), two to four, title. times: when each tower is said. One tower is as many times taller than another as its value is larger.",
+      "seconds": 4.2,
+      "tall": true,
+      "cutaway": true
+    },
+    {
+      "id": "word-of-cubes",
+      "name": "A word of cubes",
+      "group": "Full screens",
+      "piece": "three/word-of-cubes",
+      "description": "A short word falls together out of cubes and the camera goes round it. Props: word (one, up to seven letters), note (the rest of the thought). times: when the word is said, when the note is.",
+      "seconds": 3.6,
+      "tall": true,
+      "cutaway": true
+    },
+    {
+      "id": "island",
+      "name": "Island",
+      "group": "Full screens",
+      "piece": "three/island",
+      "images": 2,
+      "description": "A little world of blocks with the user's places standing on it as signs; the camera goes from one to the next. Props: places (two to four names), images (as many of the user's own), title. times: when each place is said.",
+      "seconds": 4.6,
+      "tall": true,
+      "cutaway": true
+    },
+    {
+      "id": "flip-cards",
+      "name": "Cards turn over",
+      "group": "Full screens",
+      "piece": "three/flip-cards",
+      "images": 3,
+      "description": "Cards lie with their backs up and turn over one after the other: what you get. Props: names (three, one or two words each), images (as many of the user's own), title. times: when each card is said.",
+      "seconds": 4,
+      "tall": true,
+      "cutaway": true
+    },
+    {
+      "id": "podium",
+      "name": "Podium",
+      "group": "Full screens",
+      "piece": "three/podium",
+      "images": 3,
+      "description": "Three steps rise with the user's pictures on them, the first place last. Props: names (first, second, third), images (in the same order), title. times: when the third, the second and the first are said.",
+      "seconds": 4.2,
+      "tall": true,
+      "cutaway": true
+    },
+    {
+      "id": "prize-block",
+      "name": "Prize block",
+      "group": "Full screens",
+      "piece": "three/prize-block",
+      "images": 2,
+      "description": "A block with a picture on every side spins, is hit from below and stops at the right one. Props: images (two to four of the user's own; the first is the answer), title, note. times: when it is hit, when the note is said.",
+      "seconds": 3.8,
+      "tall": true,
+      "cutaway": true
+    },
+    {
+      "id": "sky-steps",
+      "name": "Steps in the sky",
+      "group": "Full screens",
+      "piece": "three/sky-steps",
+      "images": 1,
+      "description": "Steps that hang in the air, one higher than the other, and the goal on the last. Props: steps (three or four, two or three words each), images (one of the user's own: the goal), title. times: when each step is said.",
+      "seconds": 4.6,
+      "tall": true,
+      "cutaway": true
+    },
+    {
+      "id": "gate",
+      "name": "Gate",
+      "group": "Full screens",
+      "piece": "three/gate",
+      "images": 1,
+      "description": "A heavy gate opens and the camera goes through to what is behind. Props: images (one of the user's own), title (over the gate), note (said when it is open). times: when it opens, when the note is said.",
+      "seconds": 4,
+      "tall": true,
+      "cutaway": true
+    },
+    {
+      "id": "claw",
+      "name": "Claw",
+      "group": "Full screens",
+      "piece": "three/claw",
+      "images": 3,
+      "description": "The claw goes down, takes one of the pictures and lifts it. Props: images (three to five of the user's own; the first is taken), title, note. times: when it takes the picture, when the note is said.",
+      "seconds": 4.2,
+      "tall": true,
+      "cutaway": true
+    },
+    {
+      "id": "orbit-cards",
+      "name": "Pictures round you",
+      "group": "Round the speaker",
+      "piece": "three/orbit-cards",
+      "images": 3,
+      "description": "The user's pictures go round the speaker at the height of the chest, as things a hero has picked up: they pass behind the back and before it, never before the face. Laid over the shot with \"behind\": \"around\". Props: images (three to six of the user's own), note. times: when the note is said.",
+      "seconds": 4,
+      "tall": true
+    }
+  ]
+}

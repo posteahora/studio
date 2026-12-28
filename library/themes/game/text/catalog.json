@@ -1,0 +1,111 @@
+{
+  "id": "text",
+  "title": "Text scenes",
+  "summary": "Ten scenes made of words, each drawn in the five looks of the theme: a new level, a reward, a quest list, a question with answers.",
+  "usage": "Filling the frame: {\"piece\": \"text/number\", \"start\": 6, \"end\": 9.6, \"cutaway\": true, \"props\": {\"value\": \"+38\", \"label\": \"clientes\", \"note\": \"en 30 días\", \"times\": [0.4]}}. Over the speaker: {\"piece\": \"text/comment\", \"start\": 2, \"end\": 6, \"props\": {...}}. Give a piece 3 to 4.5 seconds, and hide the captions for those seconds when it brings words of its own (captionTrack \"hide\"). times: when each thing is said, in seconds into the piece. Write every prop, in the language of the video: the words in the defaults are samples. Every piece is drawn in all five looks and wears the one the video wears (\"variant\" in the storyboard), so it is never chosen by look. images: the user's own pictures, and the check says how many. When none fits, take the nearest and change it, or draw one with library/themes/game/kit.js.",
+  "groups": [
+    "Full screens",
+    "Over the speaker"
+  ],
+  "items": [
+    {
+      "id": "level",
+      "name": "Next level",
+      "group": "Full screens",
+      "piece": "text/level",
+      "description": "The next part of the video begins: its number and its name. A full screen, short. Props: number, of (how many there are, may be left out), title (one to four words). times: when the name is said.",
+      "seconds": 2.6,
+      "tall": true,
+      "cutaway": true
+    },
+    {
+      "id": "statement",
+      "name": "The main thought",
+      "group": "Full screens",
+      "piece": "text/statement",
+      "description": "The main thought, as large as the frame allows. Props: text (three to seven words), accent (a word or two of it that take the colour). times: when the thought starts.",
+      "seconds": 3.4,
+      "tall": true,
+      "cutaway": true
+    },
+    {
+      "id": "number",
+      "name": "Reward",
+      "group": "Full screens",
+      "piece": "text/number",
+      "description": "One figure as large as the frame, the way a game shows a reward. Props: value (\"+38\", \"12 %\"), label (one or two words), note (a few words). times: when the figure is said.",
+      "seconds": 3.6,
+      "tall": true,
+      "cutaway": true
+    },
+    {
+      "id": "list",
+      "name": "What is inside",
+      "group": "Full screens",
+      "piece": "text/list",
+      "description": "What is inside: three to five short points, each ticked as it is said. Props: title, items (three to five). times: when each point is said.",
+      "seconds": 4.4,
+      "tall": true,
+      "cutaway": true
+    },
+    {
+      "id": "steps",
+      "name": "Three steps",
+      "group": "Full screens",
+      "piece": "text/steps",
+      "description": "Three steps, one after the other, as the way through a level. Props: title, items (three, one or two words each). times: when each step is said.",
+      "seconds": 4,
+      "tall": true,
+      "cutaway": true
+    },
+    {
+      "id": "mistake",
+      "name": "Wrong and right",
+      "group": "Full screens",
+      "piece": "text/mistake",
+      "description": "What people do wrong, and what works instead. Props: wrong, right (two to five words each). times: when each is said.",
+      "seconds": 4,
+      "tall": true,
+      "cutaway": true
+    },
+    {
+      "id": "versus",
+      "name": "Now against before",
+      "group": "Full screens",
+      "piece": "text/versus",
+      "description": "Now against before, as two sides of a game. Props: names (two: now, before), values (two, short: \"20 min\", \"3 hours\"). times: when each side is said.",
+      "seconds": 3.8,
+      "tall": true,
+      "cutaway": true
+    },
+    {
+      "id": "question",
+      "name": "Question with answers",
+      "group": "Full screens",
+      "piece": "text/question",
+      "description": "A question to the viewer with two or three answers, and the right one. Props: question, items (two or three short answers), right (the number of the right one, from 1). times: the question, then the right answer.",
+      "seconds": 4.4,
+      "tall": true,
+      "cutaway": true
+    },
+    {
+      "id": "comment",
+      "name": "A viewer's comment",
+      "group": "Over the speaker",
+      "piece": "text/comment",
+      "description": "A viewer's comment that the speaker answers. It stands on the picture, over the chest. Props: name (may be left out), text (up to twelve words).",
+      "seconds": 4,
+      "tall": true
+    },
+    {
+      "id": "finish",
+      "name": "The finish",
+      "group": "Full screens",
+      "piece": "text/finish",
+      "description": "The end of the way: what is done now, and one thing to do next. Props: title (two or three words), label (what was finished), button (one or two words). times: title, label, button.",
+      "seconds": 4,
+      "tall": true,
+      "cutaway": true
+    }
+  ]
+}

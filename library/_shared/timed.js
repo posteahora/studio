@@ -1,5 +1,5 @@
 // What the kits of the themes share about a storyboard's props: its words, made safe to draw, and a drawing's own clock, which
-// waits for the words the person says ("times"). (library/themes/posteahora-launch and library/themes/nordic draw with it.)
+// waits for the words the person says ("times"). (The themes posteahora-launch, nordic and game draw with it.)
 import {clamp, plain} from '/library/_shared/common/moments/pieces/_kit.js';
 
 /** Words of a storyboard for the drawings: every string plain and short, every list as long as the piece's own. */

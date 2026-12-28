@@ -1,0 +1,217 @@
+{
+  "id": "fonts",
+  "title": "Fonts",
+  "summary": "Fourteen pairs: pixel letters, signs and buttons, instruments. Each look has its own pair; the others are choices for a whole video. All bundled locally with open licences.",
+  "usage": "Leave \"style\" out and each look wears its own pair: Press Start 2P (platformer, arcade), Jersey 10 (quest), Rubik (mobile), Saira Condensed with Chakra Petch (world). Another pair for a whole video: \"style\": {\"fonts\": {\"display\": \"Lilita One\", \"text\": \"Nunito\"}}; its letters are fitted to the same places. Each names its partner in its note. Never two pixel headings together.",
+  "groups": [
+    "Pixels",
+    "Signs and buttons",
+    "Open world"
+  ],
+  "items": [
+    {
+      "id": "press-start-2p",
+      "family": "Press Start 2P",
+      "file": "files/PressStart2P-Regular.ttf",
+      "group": "Pixels",
+      "weights": [
+        400
+      ],
+      "note": "The theme's own face for the platformer and the arcade: the classic eight-bit letter. Wide, so for short words; the theme draws the accents of its capitals itself.",
+      "license": "OFL-1.1"
+    },
+    {
+      "id": "jersey-10",
+      "family": "Jersey 10",
+      "file": "files/Jersey10-Regular.ttf",
+      "group": "Pixels",
+      "weights": [
+        400
+      ],
+      "note": "The pixel face that reads best, narrow and tall: the voice of the quest look, and small words beside any other pixel face.",
+      "license": "OFL-1.1"
+    },
+    {
+      "id": "silkscreen",
+      "family": "Silkscreen",
+      "file": "files/Silkscreen-Bold.ttf",
+      "group": "Pixels",
+      "weights": [
+        700
+      ],
+      "note": "Narrower and cleaner than Press Start 2P, so words can stand larger. With Jersey 10.",
+      "license": "OFL-1.1"
+    },
+    {
+      "id": "silkscreen-regular",
+      "family": "Silkscreen",
+      "file": "files/Silkscreen-Regular.ttf",
+      "group": "Pixels",
+      "weights": [
+        400
+      ],
+      "note": "The lighter weight of Silkscreen, for small words.",
+      "license": "OFL-1.1"
+    },
+    {
+      "id": "tiny5",
+      "family": "Tiny5",
+      "file": "files/Tiny5-Variable.ttf",
+      "group": "Pixels",
+      "weights": [
+        400
+      ],
+      "note": "Scoreboards and price tags: a tiny pixel blown up to the whole screen. With Jersey 10.",
+      "license": "OFL-1.1"
+    },
+    {
+      "id": "handjet",
+      "family": "Handjet",
+      "file": "files/Handjet-Variable.ttf",
+      "group": "Pixels",
+      "weights": [
+        100,
+        900
+      ],
+      "note": "Letters made of dots, in every weight, with Cyrillic. Gadgets, news.",
+      "license": "OFL-1.1"
+    },
+    {
+      "id": "vt323",
+      "family": "VT323",
+      "file": "files/VT323-Regular.ttf",
+      "group": "Pixels",
+      "weights": [
+        400
+      ],
+      "note": "The screen of an old computer. Code, neural networks, lessons.",
+      "license": "OFL-1.1"
+    },
+    {
+      "id": "bungee",
+      "family": "Bungee",
+      "file": "files/Bungee-Regular.ttf",
+      "group": "Signs and buttons",
+      "weights": [
+        400
+      ],
+      "note": "The sign over an arcade: loud and without pixels. With Rubik.",
+      "license": "OFL-1.1"
+    },
+    {
+      "id": "russo-one",
+      "family": "Russo One",
+      "file": "files/RussoOne-Regular.ttf",
+      "group": "Signs and buttons",
+      "weights": [
+        400
+      ],
+      "note": "Racing and tournaments: wide, with cut corners, with Cyrillic. With Oxanium.",
+      "license": "OFL-1.1"
+    },
+    {
+      "id": "lilita-one",
+      "family": "Lilita One",
+      "file": "files/LilitaOne-Regular.ttf",
+      "group": "Signs and buttons",
+      "weights": [
+        400
+      ],
+      "note": "The \"Play\" button of a mobile game. Family, food, apps. With Nunito.",
+      "license": "OFL-1.1"
+    },
+    {
+      "id": "titan-one",
+      "family": "Titan One",
+      "file": "files/TitanOne-Regular.ttf",
+      "group": "Signs and buttons",
+      "weights": [
+        400
+      ],
+      "note": "The roundest of them. Children and sweets. With Nunito.",
+      "license": "OFL-1.1"
+    },
+    {
+      "id": "rubik",
+      "family": "Rubik",
+      "file": "files/Rubik-Variable.ttf",
+      "group": "Signs and buttons",
+      "weights": [
+        300,
+        900
+      ],
+      "note": "Rounded corners, one face for everything, with Cyrillic: the mobile look's own, headings at 900.",
+      "license": "OFL-1.1"
+    },
+    {
+      "id": "baloo-2",
+      "family": "Baloo 2",
+      "file": "files/Baloo2-Variable.ttf",
+      "group": "Signs and buttons",
+      "weights": [
+        400,
+        800
+      ],
+      "note": "Soft and dense, with good figures. One face for everything.",
+      "license": "OFL-1.1"
+    },
+    {
+      "id": "saira-condensed",
+      "family": "Saira Condensed",
+      "file": "files/SairaCondensed-ExtraBold.ttf",
+      "group": "Open world",
+      "weights": [
+        800
+      ],
+      "note": "Tall and narrow: the headings of the open world. Travel, property, cars. With Chakra Petch.",
+      "license": "OFL-1.1"
+    },
+    {
+      "id": "chakra-petch",
+      "family": "Chakra Petch",
+      "file": "files/ChakraPetch-Bold.ttf",
+      "group": "Open world",
+      "weights": [
+        700
+      ],
+      "note": "Small words of the open world: marks, distances, notes.",
+      "license": "OFL-1.1"
+    },
+    {
+      "id": "tektur",
+      "family": "Tektur",
+      "file": "files/Tektur-Variable.ttf",
+      "group": "Open world",
+      "weights": [
+        400,
+        900
+      ],
+      "note": "An instrument panel, with Cyrillic: space, gadgets, sport.",
+      "license": "OFL-1.1"
+    },
+    {
+      "id": "oxanium",
+      "family": "Oxanium",
+      "file": "files/Oxanium-Variable.ttf",
+      "group": "Open world",
+      "weights": [
+        200,
+        800
+      ],
+      "note": "Small words beside Russo One.",
+      "license": "OFL-1.1"
+    },
+    {
+      "id": "nunito",
+      "family": "Nunito",
+      "file": "files/Nunito-Variable.ttf",
+      "group": "Signs and buttons",
+      "weights": [
+        200,
+        1000
+      ],
+      "note": "Small words beside Lilita One and Titan One.",
+      "license": "OFL-1.1"
+    }
+  ]
+}
