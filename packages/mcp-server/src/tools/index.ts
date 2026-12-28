@@ -14,3 +14,4 @@ export const tools = [whoami, ...libraryTools, ...brandTools, ...projectTools, .
 
 /** What the studio offers besides on a person's own computer. Never listed by a hosted service. */
 export const localTools = [addFile] as unknown as Tool[];
+export { isPosteAhoraUpload } from './media.tools';

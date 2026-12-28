@@ -38,7 +38,7 @@ export interface ProjectService {
   reopen(userId: string, name: string): Promise<ProjectResult>;
   /** Deletes the project. `forget` is called first with its id, to remove what it keeps in storage. */
   /** Renames a project, or archives it or brings it back. A project with a job running keeps its name until the job is done. */
-  update(userId: string, name: string, change: { name?: string; archived?: boolean }): Promise<ProjectResult | { t: 'busy' }>;
+  update(userId: string, name: string, change: { name?: string; archived?: boolean; postText?: string | null }): Promise<ProjectResult | { t: 'busy' }>;
   /** A new project with this one's storyboard and plan; `copyFiles` brings its uploads over. */
   duplicate(userId: string, name: string, to: string, copyFiles: (fromId: string, toId: string) => Promise<void>): Promise<ProjectResult>;
   delete(userId: string, name: string, forget?: (projectId: string) => Promise<void>): Promise<boolean>;
@@ -142,6 +142,7 @@ export function makeProjectService(deps: {
         ...summaryOf(record, (await store.activity(userId, record.id)).get(record.id), await previewOf((await store.previews(userId, record.id)).get(record.id))),
         storyboard: record.storyboard,
         plan: record.plan,
+        postText: record.postText,
         check: checked,
         duration: outline.duration,
         sections: outline.sections.map(({ id, title, job, start, end, shots }) => ({ id, title, job, start, end, ...(shots ? { shots } : {}) })),

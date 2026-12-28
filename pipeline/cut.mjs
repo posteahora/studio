@@ -35,11 +35,24 @@ export function measureLoudness(file, filters = [], target = '') {
   const {stderr} = run('ffmpeg', ['-hide_banner', '-nostats', '-i', file, '-vn', '-af', [...filters, `loudnorm=${target}print_format=json`].join(','), '-f', 'null', '-'], 'Measuring loudness');
   return JSON.parse(stderr.slice(stderr.lastIndexOf('{'), stderr.lastIndexOf('}') + 1));
 }
-/** Transcribe a recording locally into {words: [{text, start, end}]}. */
+/** Transcribe a recording locally into {language, words: [{text, start, end}]}. */
 export function transcribe(video, output, {flags = [], quiet = false} = {}) {
   checkMedia(video);
   const r = spawnSync(transcribePython(), [join(root, 'pipeline/transcribe.py'), video, output, transcribeModels(), ...flags], {stdio: ['ignore', quiet ? 'ignore' : 'inherit', quiet ? 'ignore' : 'inherit']});
   if (r.status !== 0) throw Error('Transcribing failed.');
+}
+
+/** The flags that make a stretch of a recording be heard in the language of the whole: a few seconds are too little to tell it from. */
+export const inLanguage = code => (/^[a-z]{2,3}$/.test(code ?? '') ? ['--language', code] : []);
+/** Transcripts made before the recogniser knew any language but English: what they say of another language is noise. */
+const englishOnly = file => { try { return /small\.en/.test(JSON.parse(readFileSync(file, 'utf8')).transcriber); } catch { return false; } };
+
+/** The words of a transcript that a second hearing of one stretch does not replace. A word at the stretch's edge is timed
+ * differently each time, so it can stick out of it: heard again at the same moment it is the same word, not one said
+ * twice (kept, it reads as a stutter, and the cut goes through the middle of it). */
+export function rest(words, heard) {
+  const from = heard[0].start - .05, to = heard.at(-1).end + .05, same = text => text.toLowerCase().replace(/[^\p{L}\p{N}]/gu, '');
+  return words.filter(x => !(x.start >= from && x.end <= to) && !heard.some(h => h.start < x.end && h.end > x.start && same(h.text) === same(x.text)));
 }
 
 /** A second look where the recogniser is likely wrong. Whisper often merges a false start with its retake ("Claude
@@ -54,12 +67,12 @@ function refine(source, wordsFile, dir) {
   for (const w of long) {
     const from = Math.max(0, w.start - 2), to = w.end + 2;
     run('ffmpeg', ['-v', 'error', '-y', '-ss', String(from), '-to', String(to), '-i', source, '-vn', '-ac', '1', '-ar', '16000', wav], 'Cutting a stretch to re-check');
-    try { transcribe(wav, out); } catch { continue; }
+    try { transcribe(wav, out, {flags: inLanguage(data.language)}); } catch { continue; }
     const heard = JSON.parse(readFileSync(out, 'utf8')).words.map(x => ({...x, start: +(x.start + from).toFixed(3), end: +(x.end + from).toFixed(3)}))
       .filter(x => x.start >= from + .3 && x.end <= to - .3);      // the edges of a stretch are heard badly
     if (!heard.length) continue;
-    const a = heard[0].start, b = heard.at(-1).end, old = words.filter(x => x.start >= a - .05 && x.end <= b + .05);
-    if (heard.length > old.length) { words = [...words.filter(x => !(x.start >= a - .05 && x.end <= b + .05)), ...heard].sort((x, y) => x.start - y.start); fixed++; }
+    const kept = rest(words, heard);
+    if (heard.length > words.length - kept.length) { words = [...kept, ...heard].sort((x, y) => x.start - y.start); fixed++; }
   }
   for (const f of [wav, out]) if (existsSync(f)) rmSync(f);
   writeFileSync(wordsFile, JSON.stringify({...data, refined: {longWords: long.length, replaced: fixed}, words}, null, 1) + '\n');
@@ -128,7 +141,9 @@ else if (process.argv[1] === fileURLToPath(import.meta.url)) try {
   const source = resolve(video), dir = join(root, 'projects', project, 'edit'), target = Number(argv[argv.indexOf('--lufs') + 1]) || HOUSE();
   checkMedia(source); mkdirSync(dir, {recursive: true});
   const rawWords = join(dir, 'raw-words.json'), planFile = join(dir, '.plan.json'), rough = join(dir, '.rough.mov'), clean = join(dir, 'clean.mp4');
-  if (given) copyFileSync(resolve(given), rawWords); else if (!existsSync(rawWords)) transcribe(source, rawWords);
+  if (given) copyFileSync(resolve(given), rawWords); 
+  // A listing starts the edit over, so it may replace an old transcript; a cut must keep the one its word numbers came from.
+  else if (!existsSync(rawWords) || (argv.includes('--list') && englishOnly(rawWords))) transcribe(source, rawWords);
   if (!given) refine(source, rawWords, dir);
 
   run(effectsPython(), [join(root, 'pipeline/cut.py'), source, rawWords, planFile, ...argv.filter((a, i) => forPlan.includes(a) || forPlan.includes(argv[i - 1]))], 'Planning the cut');
@@ -161,7 +176,8 @@ else if (process.argv[1] === fileURLToPath(import.meta.url)) try {
   const wordsTmp = join(dir, '.words.json'); writeFileSync(wordsTmp, JSON.stringify({words: plan.words}));
   const {before, after, levelling} = finishAudio(rough, wordsTmp, clean, target, dir); rmSync(rough); rmSync(wordsTmp);
 
-  writeFileSync(join(dir, 'words.json'), JSON.stringify({source: relative(root, source), transcriber: JSON.parse(readFileSync(rawWords, 'utf8')).transcriber ?? 'supplied', duration: plan.duration.after, words: plan.words}, null, 1) + '\n');
+  const {transcriber = 'supplied', language} = JSON.parse(readFileSync(rawWords, 'utf8'));
+  writeFileSync(join(dir, 'words.json'), JSON.stringify({source: relative(root, source), transcriber, language, duration: plan.duration.after, words: plan.words}, null, 1) + '\n');
   // The finished clip, scanned as the recording was: what is still in it. Times are the clip's; `source` is the same
   // moment in the recording, which is what --sounds takes.
   const left = scan(clean, join(dir, 'words.json'), dir, longest);

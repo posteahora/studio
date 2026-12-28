@@ -20,7 +20,7 @@ import { projectsQuery } from '@/lib/queries/projects';
 import { saveLink } from '@/lib/save-link';
 import { ago, videoState, type VideoState } from '@/lib/video-state';
 import { isBegun, loadDraft, type Draft } from '../new/start-plan';
-import { publishVideo } from './[name]/agent-request';
+import { usePublish } from './[name]/agent-request';
 import { useT, type Translate } from '@/lib/i18n';
 
 const TONE: Record<VideoState, string> = { working: 'run', failed: 'fail', ask: 'todo', done: 'ok', idle: 'plain' };
@@ -45,6 +45,7 @@ export async function downloadVideo(project: Pick<ProjectSummary, 'name'>, t: Tr
 
 function VideoCard({ project }: { project: ProjectSummary }) {
   const t = useT();
+  const publish = usePublish();
   const { state, label } = videoState(project, t);
   const title = project.title ?? project.name;
   return (
@@ -81,7 +82,7 @@ function VideoCard({ project }: { project: ProjectSummary }) {
                 </ActionIcon>
               </Tooltip>
               <Tooltip label={t('Publish')}>
-                <ActionIcon variant="subtle" size="md" aria-label={t('Publish {title}', { title })} onClick={() => void publishVideo(project.name, title, t)}>
+                <ActionIcon variant="subtle" size="md" aria-label={t('Publish {title}', { title })} onClick={() => publish(project.name, title)}>
                   <Icon.Send size={17} />
                 </ActionIcon>
               </Tooltip>

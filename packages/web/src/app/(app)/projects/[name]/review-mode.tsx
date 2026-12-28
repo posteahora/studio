@@ -12,7 +12,7 @@ import { projectKeys } from '@/lib/queries/projects';
 import { setReviewFocus } from '@/lib/review-focus';
 import { Icon, V2Icon } from '@/components/icons';
 import { saveLink } from '@/lib/save-link';
-import { publishVideo } from './agent-request';
+import { usePublish } from './agent-request';
 import { Edits, shotName } from './edits';
 import { noteWords } from './note-words';
 import { marksQuery } from './notes';
@@ -58,6 +58,7 @@ function Row({ label, children }: { label?: string; children: ReactNode }) {
  */
 export function ReviewMode({ project }: { project: Project }) {
   const t = useT();
+  const publish = usePublish();
   const queryClient = useQueryClient();
   const jobs = useJobs(project.name);
   const video = useRef<HTMLVideoElement>(null);
@@ -402,7 +403,7 @@ export function ReviewMode({ project }: { project: Project }) {
               <Button size="compact-md" className="cs-b1" variant="default" component="a" href={saveLink(source.url, downloadName)} download={downloadName} leftSection={<Icon.Download size={17} />}>
                 {t('Download')}
               </Button>
-              <Button size="compact-md" className="cs-b1" leftSection={<Icon.Send size={17} />} onClick={() => void publishVideo(project.name, project.title ?? project.name, t)}>
+              <Button size="compact-md" className="cs-b1" leftSection={<Icon.Send size={17} />} onClick={() => publish(project.name, project.title ?? project.name)}>
                 {t('Publish')}
               </Button>
             </>

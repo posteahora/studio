@@ -1,7 +1,7 @@
 """Plan a clean-up edit of a talking-head recording from its word timings and its sound.
   python pipeline/cut.py <video> <words.json> <plan.json> [--gap 0.3] [--pad-in 0.07] [--pad-out 0.1] [--drop 12-15,40] [--keep 3-4] [--sounds 12.3-12.9]
 Decides which words stay, groups them into segments, and finds each segment's in and out points.
-Dropped automatically: filler words (um, uh…; "like" and "you know" only when set off by commas),
+Dropped automatically: filler words of the language spoken (um, uh…; "like" and "you know" only when set off by commas; pipeline/speech_words.py),
 stutters (the same word twice in a row) and repeated takes (a phrase started again within a few
 words: the LAST take is kept). --drop / --keep take word numbers (as printed by `npm run cut … --list`)
 for the editor's own decisions. Any silence longer than --gap (default 0.15 s, the user's "keep it tight") between kept
@@ -16,9 +16,10 @@ In and out points are moved to where the sound actually starts and stops (word t
 recogniser are a few hundredths out), padded a little so no word is clipped, then put on whole
 frames. Writes {fps, duration, segments: [{in, out, at, first, last, text}], removed: [...], words: [...]}.
 """
-import json, re, subprocess, sys
+import json, subprocess, sys
 from pathlib import Path
 import numpy as np
+from speech_words import fillers, is_small, plain, set_off
 
 args = [a for a in sys.argv[1:] if not a.startswith('--')]
 video, words_file, plan_file = args[:3]
@@ -33,20 +34,20 @@ def spans(text):
 drop_by_hand, keep_by_hand, tight_by_hand = spans(option('--drop', '', str)), spans(option('--keep', '', str)), spans(option('--tight', '', str))
 sounds_by_hand = sorted((a, b) for a, b in (map(float, part.split('-')) for part in filter(None, option('--sounds', '', str).split(','))) if b > a)
 
-words = json.loads(Path(words_file).read_text())['words']
-norm = [re.sub(r"[^a-z0-9']", '', w['text'].lower()) for w in words]
+transcript = json.loads(Path(words_file).read_text(encoding='utf-8'))
+words, language = transcript['words'], transcript.get('language') or 'en'
+norm = [plain(w['text']) for w in words]
 n = len(words)
 reason = [None] * n
 
 # ---- what to drop
-FILLERS = {'um', 'umm', 'uh', 'uhh', 'uhm', 'er', 'erm', 'ah', 'hmm', 'mm', 'mhm'}
-SMALL = set("a an the of to in on at by for from with as and or but so if than then that this these those it its it's i you we they he she "
-            "my your our their is are was were be been am do does did have has had will would can could not no all some any each every".split())
+FILLERS = fillers(language)
 comma = lambda i: 0 <= i < n and words[i]['text'].rstrip().endswith((',', '…', '...'))
 for i in range(n):
     if norm[i] in FILLERS: reason[i] = 'filler'
-    elif norm[i] == 'like' and comma(i) and (i == 0 or comma(i - 1)): reason[i] = 'filler'          # ", like, "
-    elif norm[i] == 'you' and i + 1 < n and norm[i + 1] == 'know' and comma(i + 1) and (i == 0 or comma(i - 1)): reason[i] = reason[i + 1] = 'filler'
+    for said in set_off(language):          # ", like, " and ", you know, "
+        last = i + len(said) - 1
+        if tuple(norm[i:last + 1]) == said and comma(last) and (i == 0 or comma(i - 1)): reason[i:last + 1] = ['filler'] * len(said)
 live = [i for i in range(n) if not reason[i]]
 k = 0
 while k < len(live):
@@ -56,7 +57,7 @@ while k < len(live):
             if all(norm[live[k + j]] == norm[live[later + j]] and norm[live[k + j]] for j in range(size)):
                 # Small words alone ("of the back end of the company") recur in any fluent sentence: they mark a
                 # restart only when said twice in a row.
-                if later > k + size and all(norm[live[k + j]] in SMALL for j in range(size)): continue
+                if later > k + size and all(is_small(norm[live[k + j]], language) for j in range(size)): continue
                 # The discarded stretch may end a sentence, but must not reach into the next one.
                 if any(words[i]['text'].rstrip().endswith(('.', '!', '?')) for i in range(live[k], live[later - 1])): break
                 hit = later

@@ -1,5 +1,7 @@
+import { useRouter } from 'next/navigation';
 import { handToAgent } from '@/lib/hand-to-agent';
-import type { Translate } from '@/lib/i18n';
+import { useT, type Translate } from '@/lib/i18n';
+import { canPublishHere } from '@/lib/publish';
 import type { Mark } from '@contentskills/api-schema';
 
 /**
@@ -70,5 +72,12 @@ export const publishRequest = (project: string) =>
 
 export const publishVideo = (project: string, title: string, t: Translate) =>
   handToAgent(publishRequest(project), t('Publish “{title}”', { title }), t('Claude writes the captions and posts through PosteAhora. It asks you before anything goes out.'));
+
+/** What "Publish" does: opens the studio's own page for it on the user's computer, and hands it to their agent in a hosted studio. */
+export function usePublish() {
+  const t = useT();
+  const router = useRouter();
+  return (project: string, title: string) => (canPublishHere() ? router.push(`/publish/${project}`) : void publishVideo(project, title, t));
+}
 
 export { handToAgent };

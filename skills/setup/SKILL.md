@@ -18,7 +18,7 @@ The user may never have used a terminal: run every command for them, and say in 
 2. Check the three tools and install what is missing (ask before installing): `node --version` (22 or newer),
    `ffmpeg -version`, `uv --version`. macOS: `brew install node ffmpeg uv`. Windows:
    `winget install OpenJS.NodeJS.LTS Gyan.FFmpeg astral-sh.uv`.
-3. In the folder, run `npm run setup`. It downloads the voice and video tools (about 2.5 GB) and is safe to run again.
+3. In the folder, run `npm run setup`. It downloads the voice and video tools (about 3.7 GB) and is safe to run again.
    **Lite** (the user says "lite", "small", "light", or is short on space): `npm run setup -- --lite` instead (about
    1 GB). It has everything for videos from a topic or script in the built-in voice; it leaves out the tools for
    editing their own clips or narrating with their own recording (a plain `npm run setup` adds them). Tell the user
