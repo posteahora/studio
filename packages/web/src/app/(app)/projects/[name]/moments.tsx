@@ -7,6 +7,7 @@ import type { ReactNode } from 'react';
 import { Icon, V2Icon } from '@/components/icons';
 import { SayToClaude } from '@/components/say-to-claude';
 import { publishVideo } from './agent-request';
+import { CaptionStyles, type Captions } from './captions';
 import { Choose, type Choices, type ChoiceScene } from './scene-choices';
 import { downloadVideo } from '../projects';
 import { useT } from '@/lib/i18n';
@@ -70,6 +71,8 @@ export function Moments({
   current,
   onCurrent,
   choices,
+  captions,
+  onCaptions,
   player,
   stillOf,
   clipOf,
@@ -83,6 +86,9 @@ export function Moments({
   current: number;
   onCurrent: (index: number) => void;
   choices: Choices;
+  captions: Captions;
+  /** The captions are open rather than a moment; called to open them. */
+  onCaptions: { open: boolean; show: () => void };
   player: ReactNode;
   stillOf: (sceneId: string) => string | null;
   clipOf: (sceneId: string) => string | null;
@@ -95,7 +101,7 @@ export function Moments({
   const scene = scenes[current];
   const footage = project.kind === 'footage';
   return (
-    <Panel title={project.title ?? project.name} line={t('Tap a moment and say what to change')} menu={menu} bar={bar}>
+    <Panel title={project.title ?? project.name} line={onCaptions.open ? t('Tap a style to see it on your video') : t('Tap a moment and say what to change')} menu={menu} bar={bar}>
       {notice}
       {!scene ? (
         <Stack gap="xs">
@@ -104,59 +110,72 @@ export function Moments({
         </Stack>
       ) : (
         <>
-          <div className="cs-moment">
+          <div className="cs-moment" data-captions={onCaptions.open || undefined}>
             <div className="cs-moment-video">
               {player}
-              {isBusy(scene.id) && <Busy />}
+              {!onCaptions.open && isBusy(scene.id) && <Busy />}
             </div>
-            <div className="cs-moment-said">
-              <Text size="sm" c="dimmed">
-                {t('Moment {current} of {n}', { current: current + 1, n: scenes.length })}
-              </Text>
-              <Text fw={700} fz={17} lineClamp={4}>
-                {scene.line ? `“${scene.line}”` : (scene.title ?? t('No words in this scene'))}
-              </Text>
-            </div>
-            <div className="cs-moment-how">
-              <Title order={2}>{footage ? t('How should it look?') : t('What should change?')}</Title>
-              {footage ? (
-                <>
-                  <Choose key={scene.id} panel project={project} scene={scene} choices={choices} still={stillOf(scene.id)} clip={clipOf(scene.id)} onTouch={() => onCurrent(current)} />
-                  {choices.none && <SayToClaude words={t('Show me ideas for every moment')} />}
-                </>
-              ) : (
-                <TextInput
-                  aria-label={t('Say it in your own words')}
-                  placeholder={t('Say it in your own words')}
-                  maxLength={1500}
-                  value={choices.drafts[scene.id]?.comment ?? ''}
-                  onChange={(event) => choices.edit(scene.id, { comment: event.currentTarget.value })}
-                />
-              )}
-            </div>
+            {onCaptions.open ? (
+              <div className="cs-moment-how">
+                <CaptionStyles captions={captions} spoken={scenes.some((entry) => entry.line)} />
+              </div>
+            ) : (
+              <>
+                <div className="cs-moment-said">
+                  <Text size="sm" c="dimmed">
+                    {t('Moment {current} of {n}', { current: current + 1, n: scenes.length })}
+                  </Text>
+                  <Text fw={700} fz={17} lineClamp={4}>
+                    {scene.line ? `“${scene.line}”` : (scene.title ?? t('No words in this scene'))}
+                  </Text>
+                </div>
+                <div className="cs-moment-how">
+                  <Title order={2}>{footage ? t('How should it look?') : t('What should change?')}</Title>
+                  {footage ? (
+                    <>
+                      <Choose key={scene.id} panel project={project} scene={scene} choices={choices} still={stillOf(scene.id)} clip={clipOf(scene.id)} onTouch={() => onCurrent(current)} />
+                      {choices.none && <SayToClaude words={t('Show me ideas for every moment')} />}
+                    </>
+                  ) : (
+                    <TextInput
+                      aria-label={t('Say it in your own words')}
+                      placeholder={t('Say it in your own words')}
+                      maxLength={1500}
+                      value={choices.drafts[scene.id]?.comment ?? ''}
+                      onChange={(event) => choices.edit(scene.id, { comment: event.currentTarget.value })}
+                    />
+                  )}
+                </div>
+              </>
+            )}
           </div>
-          {scenes.length > 1 && (
-            <div className="cs-moments" role="group" aria-label={t('The moments, in order')}>
-              {scenes.map((entry, index) => {
-                const idea = choices.chosenOf(entry.id);
-                const picture = (idea && choices.pictureOf(entry.id, idea.id)?.picture) ?? stillOf(entry.id);
-                return (
-                  <button key={entry.id} type="button" aria-label={t('Moment {current} of {n}', { current: index + 1, n: scenes.length })} aria-current={index === current || undefined} onClick={() => onCurrent(index)}>
-                    <span>
-                      {/* eslint-disable-next-line @next/next/no-img-element */}
-                      {picture ? <img src={picture} alt="" /> : <b>{index + 1}</b>}
-                      {isBusy(entry.id) && <Busy />}
-                      {choices.isChange(entry.id) && <i aria-hidden />}
-                    </span>
-                    <small>
-                      {choices.isChange(entry.id) && <em>{t('To change')}</em>}
-                      {entry.line || entry.title}
-                    </small>
-                  </button>
-                );
-              })}
-            </div>
-          )}
+          <div className="cs-moments" role="group" aria-label={t('The captions, then the moments in order')}>
+            <button type="button" className="cs-moments-captions" aria-current={onCaptions.open || undefined} onClick={onCaptions.show}>
+              <span aria-hidden>Aa</span>
+              <small>
+                <strong>{t('Captions')}</strong>
+                {captions.name ?? (captions.current ? null : t('Not chosen yet'))}
+              </small>
+            </button>
+            {scenes.map((entry, index) => {
+              const idea = choices.chosenOf(entry.id);
+              const picture = (idea && choices.pictureOf(entry.id, idea.id)?.picture) ?? stillOf(entry.id);
+              return (
+                <button key={entry.id} type="button" aria-label={t('Moment {current} of {n}', { current: index + 1, n: scenes.length })} aria-current={(!onCaptions.open && index === current) || undefined} onClick={() => onCurrent(index)}>
+                  <span>
+                    {/* eslint-disable-next-line @next/next/no-img-element */}
+                    {picture ? <img src={picture} alt="" /> : <b>{index + 1}</b>}
+                    {isBusy(entry.id) && <Busy />}
+                    {choices.isChange(entry.id) && <i aria-hidden />}
+                  </span>
+                  <small>
+                    {choices.isChange(entry.id) && <em>{t('To change')}</em>}
+                    {entry.line || entry.title}
+                  </small>
+                </button>
+              );
+            })}
+          </div>
         </>
       )}
     </Panel>

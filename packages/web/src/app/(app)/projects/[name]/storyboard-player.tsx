@@ -1,7 +1,7 @@
 'use client';
 
 import type { Project } from '@contentskills/api-schema';
-import { ActionIcon, Anchor, Group, Skeleton, Slider, Stack, Text } from '@/ui';
+import { ActionIcon, Anchor, Group, Loader, Skeleton, Slider, Stack, Text } from '@/ui';
 import { useQuery } from '@tanstack/react-query';
 import { useEffect, useImperativeHandle, useRef, useState, type ReactNode, type Ref } from 'react';
 import { Icon } from '@/components/icons';
@@ -41,6 +41,7 @@ export function StoryboardPlayer({
   onTime,
   bare,
   onPlay,
+  still,
   ref,
 }: {
   project: Project;
@@ -54,6 +55,8 @@ export function StoryboardPlayer({
   bare?: boolean;
   /** What the round button does while the cover is on. */
   onPlay?: () => void;
+  /** The moment the picture stands on when it opens, in seconds. */
+  still?: number | null;
   ref?: Ref<PlayerHandle>;
 }) {
   const t = useT();
@@ -69,7 +72,21 @@ export function StoryboardPlayer({
     queryFn: () => unwrap(api.projects.preview({ params: { name: project.name } })),
     staleTime: 50 * 60 * 1000,
     retry: false,
+    // Beside the chat the video stays in view while its next version opens.
+    placeholderData: bare ? (previous) => previous : undefined,
   });
+  // A page for each version of the storyboard. The one before it stays on top until the new one can be seen. Beside the
+  // chat a fresh link to the same version opens nothing again.
+  const version = link.data && !link.isPlaceholderData ? (bare ? String(project.revision) : `${project.revision} ${link.data.url}`) : null;
+  const [page, setPage] = useState<{ key: string; url: string } | null>(null);
+  const [last, setLast] = useState<{ key: string; url: string } | null>(null);
+  if (version && link.data && page?.key !== version) {
+    if (bare && ready) setLast(page);
+    setPage({ key: version, url: link.data.url });
+    setReady(null);
+  }
+  const stand = useRef(still);
+  stand.current = still;
   const tell = (message: Record<string, unknown>) => {
     if ('play' in message || 'seek' in message) onMove?.();
     previewFrame.tell(frame.current, message);
@@ -88,6 +105,7 @@ export function StoryboardPlayer({
       if (!data?.storyboard) return;
       if (data.failed) setFailed(data.failed);
       if (data.ready && typeof data.duration === 'number') {
+        if (typeof stand.current === 'number') previewFrame.tell(frame.current, { seek: Math.min(stand.current, data.duration) });
         setReady({ duration: data.duration, voice: data.voice ?? 'none', shots: Array.isArray(data.shots) ? data.shots : [] });
         const remembered = globalThis.localStorage?.getItem(SAFE_KEY) === '1';
         setSafe(remembered);
@@ -101,7 +119,13 @@ export function StoryboardPlayer({
     };
     globalThis.addEventListener('message', onMessage);
     return () => globalThis.removeEventListener('message', onMessage);
-  }, [link.data?.url]);
+  }, [page?.key]);
+  // The new page draws the moment it was told to; then the one over it goes.
+  useEffect(() => {
+    if (!last || (!ready && !failed)) return;
+    const timer = setTimeout(() => setLast(null), 250);
+    return () => clearTimeout(timer);
+  }, [last, ready, failed]);
 
   shotsNow.current = ready?.shots ?? [];
   const duration = ready?.duration ?? 0;
@@ -152,18 +176,26 @@ export function StoryboardPlayer({
   const current = project.sections.find((section) => time >= section.start - 0.001 && time < section.end) ?? null;
   const screen = (
       <div className="cs-phone">
-        {link.isPending ? (
-          <Skeleton h="100%" />
-        ) : (
-          <iframe
-            ref={frame}
-            key={link.data.url}
-            src={`${link.data.url}&view=storyboard`}
-            title={t('Live preview of the storyboard')}
-            allow={previewFrame.autoplay}
-            {...previewFrame.attributes}
-            style={{ position: 'absolute', inset: 0, width: '100%', height: '100%', border: 0 }}
-          />
+        {!page && <Skeleton h="100%" />}
+        {[last, page].map(
+          (entry) =>
+            entry && (
+              <iframe
+                ref={entry === page ? frame : undefined}
+                key={entry.key}
+                src={`${entry.url}&view=storyboard`}
+                title={t('Live preview of the storyboard')}
+                aria-hidden={entry !== page || undefined}
+                allow={previewFrame.autoplay}
+                {...previewFrame.attributes}
+                style={{ position: 'absolute', inset: 0, zIndex: entry === page ? 0 : 1, width: '100%', height: '100%', border: 0 }}
+              />
+            ),
+        )}
+        {bare && !cover && page && !ready && (
+          <span className="cs-moment-busy">
+            <Loader size={24} color="#fff" />
+          </span>
         )}
         {cover}
         {bare && (

@@ -12,6 +12,8 @@ import { Segment } from '@/components/segment';
 import { env } from '@/lib/env';
 import { projectKeys } from '@/lib/queries/projects';
 import { handToAgent, storyboardNotesRequest } from './agent-request';
+import { captionMoment } from './caption-pick';
+import { useCaptions } from './captions';
 import { Moments } from './moments';
 import { noteWords } from './note-words';
 import { marksQuery } from './notes';
@@ -278,6 +280,10 @@ export function StoryboardMode({ project, panel }: { project: Project; /** Besid
     setCovered(true);
     setWatching(false);
   };
+  // Beside the chat the captions come first: a newcomer does not know that they can be changed.
+  const [onCaptions, setOnCaptions] = useState(Boolean(panel));
+  const captions = useCaptions(project, scenes.map((scene) => scene.line).join(' '), Boolean(panel));
+  const words = project.lanes.find((lane) => lane.id === 'words')?.items ?? [];
   const idea = selected ? choices.chosenOf(selected.id) : null;
   const drawnIdea = selected && idea ? choices.pictureOf(selected.id, idea.id) : null;
   const shown = drawnIdea?.picture ?? picture;
@@ -288,7 +294,7 @@ export function StoryboardMode({ project, panel }: { project: Project; /** Besid
     else player.current?.watch(selected.id, selected.start);
   };
   const cover =
-    (footage || panel) && covered && shown ? (
+    (footage || panel) && covered && shown && !onCaptions ? (
       <div className="cs-live-cover">
         {/* eslint-disable-next-line @next/next/no-img-element */}
         <img src={shown} alt={`${t('Frame {index}', { index: current + 1 })}${idea ? `: ${idea.title}` : ''}`} style={footage ? undefined : chosenOption(selected)} />
@@ -321,6 +327,8 @@ export function StoryboardMode({ project, panel }: { project: Project; /** Besid
   const failure = !jobs.active && failed?.status === 'failed' ? ((failed.error ?? '').split('\n').find((line) => /FAIL|Error|failed/i.test(line)) ?? t('It stopped before finishing.')).trim().slice(0, 220) : null;
 
   if (panel) {
+    // The moment the captions are shown on: words are being said.
+    const still = captionMoment(words);
     const open = marks.data?.filter((mark) => mark.stage === 'storyboard' && mark.status !== 'done' && mark.kind !== 'keep') ?? [];
     const working = heard || open.some((mark) => mark.status === 'in-progress');
     const making = jobs.active && !['frames', 'stills', 'sketch'].includes(jobs.active.kind) ? jobs.active : null;
@@ -335,8 +343,20 @@ export function StoryboardMode({ project, panel }: { project: Project; /** Besid
         menu={panel.menu}
         scenes={scenes}
         current={current}
-        onCurrent={choose}
+        onCurrent={(index) => {
+          setOnCaptions(false);
+          choose(index);
+        }}
         choices={choices}
+        captions={captions}
+        onCaptions={{
+          open: onCaptions,
+          show: () => {
+            player.current?.pause();
+            if (still !== null) player.current?.seek(still);
+            setOnCaptions(true);
+          },
+        }}
         stillOf={stillOf}
         clipOf={clipOf}
         isBusy={(sceneId) => working && open.some((mark) => mark.section === sceneId)}
@@ -344,12 +364,13 @@ export function StoryboardMode({ project, panel }: { project: Project; /** Besid
           <StoryboardPlayer
             ref={player}
             bare
+            still={onCaptions ? still : null}
             project={project}
             cover={cover}
             onPlay={() => (watching ? setWatching(false) : watch())}
             onMove={() => setCovered(false)}
             onTime={(seconds, sceneId) => {
-              if (cover) return;
+              if (cover || onCaptions) return;
               const at = sceneId ? scenes.findIndex((scene) => scene.id === sceneId) : scenes.findIndex((scene) => seconds >= scene.start - 0.001 && seconds < scene.end);
               if (at >= 0 && (sceneId || footage)) setCurrent(at);
             }}
@@ -398,8 +419,20 @@ export function StoryboardMode({ project, panel }: { project: Project; /** Besid
             </Stack>
           ) : scenes.length > 0 ? (
             <>
-              {line(t('Happy with every moment?'))}
-              <Button size="md" className="cs-create" leftSection={<Icon.Wand size={18} />} disabled={makeBlocked || marks.isError} loading={approveAndMake.isPending} onClick={() => approveAndMake.mutate(false)}>
+              {captions.changed ? (
+                <div className="cs-captions-saved">
+                  {line(made ? t('Your new captions are not in the video yet') : t('Your captions are saved'))}
+                  <Text size="sm">
+                    {made && t('Make it again and they will be. It takes about a minute.')}{' '}
+                    <Anchor component="button" type="button" disabled={captions.saving} onClick={captions.undo}>
+                      {t('Undo')}
+                    </Anchor>
+                  </Text>
+                </div>
+              ) : (
+                line(t('Happy with everything?'))
+              )}
+              <Button size="md" className="cs-create" leftSection={<Icon.Wand size={18} />} disabled={makeBlocked || marks.isError || captions.saving} loading={approveAndMake.isPending} onClick={() => approveAndMake.mutate(false)}>
                 {made ? t('Make it again') : t('Make the video')}
               </Button>
             </>

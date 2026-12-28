@@ -117,7 +117,7 @@ const REST_MS = 120;
  * What an item drawn live shows: its cover, a small picture made beforehand, with the live page opened over it only
  * while it plays. An item with no cover (one of the user's own theme) has the live page draw one, near the screen only.
  */
-function Drawn({ cover, src, title, over, play, near }: { cover: string | null; src: string; title: string; over?: boolean; play: boolean; near: boolean }) {
+export function Drawn({ cover, src, title, over, play, near }: { cover: string | null; src: string; title: string; over?: boolean; play: boolean; near: boolean }) {
   const [broken, setBroken] = useState(false);
   const [open, setOpen] = useState(false);
   const [ready, setReady] = useState(false);
