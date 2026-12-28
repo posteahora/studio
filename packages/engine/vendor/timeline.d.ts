@@ -38,6 +38,10 @@ export function entriesOf(
   name: (i: number) => string,
   entry: [one: string, many: string, is: string],
 ): [Record<string, any>, number][];
+/** Problems with how much a storyboard or its plan holds (entries, values, text, length of the clip). Asked before every other check. */
+export function sizeProblems(storyboard: unknown, what?: string): string[];
+/** The first problems of a long list, as many as are worth reading at once. */
+export function firstProblems(problems: string[]): string[];
 export function describe(candidate: any): string;
 export function pickOf(shot: any): number;
 export function soundCues(storyboard: Storyboard, duration: number, cutTimes?: number[]): any[];

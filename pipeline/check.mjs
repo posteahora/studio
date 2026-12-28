@@ -15,7 +15,7 @@ import {houseLufs} from './settings.mjs';
 import {sampleKeys} from './sample-keys.mjs';
 import {themeFile} from './tools.mjs';
 import {qualityName, readQuality, statusOf} from './quality.mjs';
-import {describe, buildTimeline, buildFootageTimeline, checkStoryboard, checkFootageStoryboard, entriesOf, isObject, objectsOf, pickOf, soundCues, DEFAULT_THEME, LAYOUT_PRESETS} from './timeline.js';
+import {describe, buildTimeline, buildFootageTimeline, checkStoryboard, checkFootageStoryboard, entriesOf, firstProblems, isObject, objectsOf, pickOf, sizeProblems, soundCues, DEFAULT_THEME, LAYOUT_PRESETS} from './timeline.js';
 import {checkIdeas, checkSections, editMoves, mostMoves, ROOM, sectionsOf, secs} from './sections.js';
 
 export const root = fileURLToPath(new URL('..', import.meta.url));
@@ -130,6 +130,7 @@ function planProblems(project, storyboard) {
   if (!isProjectFile(storyboard.plan)) return ['"plan" is a file in the project\'s own folder, e.g. "plan.json".'];
   const plan = readProjectJson(project, storyboard.plan), where = `projects/${project}/${storyboard.plan}`;
   if (!plan) return [`No visual plan at ${where}. Write it first (AGENTS.md, "The visual plan"): one beat per idea, with what is said, the idea and the visual that explains it.`];
+  const size = sizeProblems(plan, 'plan'); if (size.length) return size;
   // read: each beat that is an object, with its position. A beat that is not an object, or "beats" that is not a list, is one problem, and the rest of the plan is still checked.
   const problems = [], beats = plan.beats, read = entriesOf(beats, problems, `"beats" in ${where}`, i => `Plan beat ${i + 1}`, BEAT);
   if (!Array.isArray(beats) || !beats.length) return problems.length ? problems : [`${where} has no "beats".`];
@@ -305,6 +306,7 @@ export function styleProblems(project, storyboard) {
 
 /** Every problem `npm run check` reports: pieces, effects, transitions, sounds and the storyboard's own sections. */
 export function problemsOf(storyboard) {
+  const size = sizeProblems(storyboard); if (size.length) return size;
   const problems = storyboard.footage ? checkFootageStoryboard(storyboard, readLibrary(storyboard.theme), libraryOf, readSounds()) : checkStoryboard(storyboard, readLibrary(storyboard.theme), readSounds(), libraryOf);
   problems.push(...overuseProblems(storyboard));
   if (storyboard.music?.name) {                                         // a bed that is not in the catalog would fail late, in the mix
@@ -395,9 +397,9 @@ export function readVoice(project) {
 
 if (process.argv[1] === fileURLToPath(import.meta.url)) {
   try {
-    const storyboard = readStoryboard(process.argv[2]), problems = [...cutProblems(process.argv[2], storyboard), ...styleProblems(process.argv[2], storyboard), ...captionProblems(process.argv[2], storyboard), ...planProblems(process.argv[2], storyboard), ...shotVisualProblems(process.argv[2], storyboard), ...problemsOf(storyboard)];
+    const storyboard = readStoryboard(process.argv[2]), size = sizeProblems(storyboard), problems = size.length ? size : [...cutProblems(process.argv[2], storyboard), ...styleProblems(process.argv[2], storyboard), ...captionProblems(process.argv[2], storyboard), ...planProblems(process.argv[2], storyboard), ...shotVisualProblems(process.argv[2], storyboard), ...problemsOf(storyboard)];
     if (!problems.length) problems.push(...ideaProblems(process.argv[2], storyboard));      // judged once the storyboard itself is sound
-    if (problems.length) { console.error(`${problems.length} problem(s) in projects/${process.argv[2]}/storyboard.json:\n` + problems.map(p => '  - ' + p).join('\n')); process.exit(1); }
+    if (problems.length) { console.error(`${problems.length} problem(s) in projects/${process.argv[2]}/storyboard.json:\n` + firstProblems(problems).map(p => '  - ' + p).join('\n')); process.exit(1); }
     if (storyboard.footage) {
       console.log(`"${storyboard.title}" · footage, ${storyboard.footage.duration}s · ${(storyboard.overlays ?? []).length} overlays · ${(storyboard.zooms ?? []).length} zooms · ${(storyboard.effects ?? []).length} effects · ${(storyboard.transitions ?? []).length} transitions${storyboard.layouts ? ` · ${storyboard.layouts.length} layout changes` : ''}${(() => { const c = soundCues(storyboard, storyboard.footage.duration), auto = c.filter(x => x.auto).length; return c.length ? ` · ${c.length} sounds${auto ? ` (${auto} automatic)` : ''}` : ''; })()}\n`);
       for (const o of [...(storyboard.overlays ?? [])].sort((a, b) => a.start - b.start)) console.log(`  ${o.start.toFixed(1).padStart(5)}s – ${o.end.toFixed(1).padStart(4)}s  ${o.piece}${o.theme ? `  [${o.theme}]` : ''}${o.cutaway ? '  (full screen)' : ''}${o.behind === 'person' ? '  (behind the person)' : o.behind === 'around' ? '  (round the person)' : o.behind ? '  (behind the clip)' : ''}${o.exit ? '  (slice exit)' : ''}`);
