@@ -1,7 +1,7 @@
 {
   "id": "text",
   "title": "Text scenes",
-  "summary": "Ten scenes made of words, each drawn in the five looks of the theme: a new level, a reward, a quest list, a question with answers.",
+  "summary": "Twenty-four scenes of words and pictures, each drawn in the five looks of the theme: a new level, a reward, a quest list, a new word, a recipe, a coupon, a route, a before and after.",
   "usage": "Filling the frame: {\"piece\": \"text/number\", \"start\": 6, \"end\": 9.6, \"cutaway\": true, \"props\": {\"value\": \"+38\", \"label\": \"clientes\", \"note\": \"en 30 días\", \"times\": [0.4]}}. Over the speaker: {\"piece\": \"text/comment\", \"start\": 2, \"end\": 6, \"props\": {...}}. Give a piece 3 to 4.5 seconds, and hide the captions for those seconds when it brings words of its own (captionTrack \"hide\"). times: when each thing is said, in seconds into the piece. Write every prop, in the language of the video: the words in the defaults are samples. Every piece is drawn in all five looks and wears the one the video wears (\"variant\" in the storyboard), so it is never chosen by look. images: the user's own pictures, and the check says how many. When none fits, take the nearest and change it, or draw one with library/themes/game/kit.js.",
   "groups": [
     "Full screens",
@@ -103,6 +103,154 @@
       "group": "Full screens",
       "piece": "text/finish",
       "description": "The end of the way: what is done now, and one thing to do next. Props: title (two or three words), label (what was finished), button (one or two words). times: title, label, button.",
+      "seconds": 4,
+      "tall": true,
+      "cutaway": true
+    },
+    {
+      "id": "word-card",
+      "name": "A word and its meaning",
+      "group": "Full screens",
+      "piece": "text/word-card",
+      "description": "A new word as a card: the word, how it sounds, what it means and a phrase with it. Props: word, sound (may be left out), meaning, example (may be left out). times: when the meaning is said, when the phrase is said.",
+      "seconds": 4.4,
+      "tall": true,
+      "cutaway": true
+    },
+    {
+      "id": "fill-gap",
+      "name": "Fill the gap",
+      "group": "Full screens",
+      "piece": "text/fill-gap",
+      "description": "A phrase with a gap and the words that could stand in it; then the right one jumps into its place. Props: title, text (the gap is written ___), items (two or three words), right (the number of the right one, from 1). times: when the answer is said.",
+      "seconds": 4.4,
+      "tall": true,
+      "cutaway": true
+    },
+    {
+      "id": "crafting",
+      "name": "One from three",
+      "group": "Full screens",
+      "piece": "text/crafting",
+      "images": 4,
+      "description": "What it is made of: two or three things put together give the result, each with its picture. Props: title, items (two or three short names), result, images (the things in their order, then the result). times: when each thing is said, then the result.",
+      "seconds": 4.6,
+      "tall": true,
+      "cutaway": true
+    },
+    {
+      "id": "fork",
+      "name": "Two answers, two ends",
+      "group": "Full screens",
+      "piece": "text/fork",
+      "description": "One choice, two ways, and where each of them leads. Props: question, items [{label, value}] (two: the choice and what comes of it), good (which way is lit, 1 or 2; 0 for neither). times: when each way is said, then the outcome.",
+      "seconds": 4.6,
+      "tall": true,
+      "cutaway": true
+    },
+    {
+      "id": "book",
+      "name": "A book in three thoughts",
+      "group": "Full screens",
+      "piece": "text/book",
+      "images": 1,
+      "description": "A book, a film or a course: its cover, who made it and what is worth taking from it. Props: title, author, items (two or three thoughts), images (the cover). times: when each thought is said.",
+      "seconds": 4.6,
+      "tall": true,
+      "cutaway": true
+    },
+    {
+      "id": "coupon",
+      "name": "Coupon",
+      "group": "Full screens",
+      "piece": "text/coupon",
+      "description": "An offer as a ticket: how much, for what, the word to say and until when. Props: value (\"-20%\", \"2x1\", \"$15\"), label, code (may be left out), note (until when; may be left out). times: when the offer is said, when the code is said.",
+      "seconds": 4,
+      "tall": true,
+      "cutaway": true
+    },
+    {
+      "id": "giveaway",
+      "name": "Giveaway",
+      "group": "Full screens",
+      "piece": "text/giveaway",
+      "images": 1,
+      "description": "A prize draw: what is given, what to do for it and when the winner is named. Props: title, items (two or three things to do), note (the date; may be left out), images (the prize). times: when each thing is said.",
+      "seconds": 4.6,
+      "tall": true,
+      "cutaway": true
+    },
+    {
+      "id": "app",
+      "name": "An app in three steps",
+      "group": "Full screens",
+      "piece": "text/app",
+      "images": 1,
+      "description": "An app or a site on a phone, with what it does beside it. Props: title, items (two or three short things), images (a picture of the screen). times: when each thing is said.",
+      "seconds": 4.4,
+      "tall": true,
+      "cutaway": true
+    },
+    {
+      "id": "showcase",
+      "name": "Shelf with prices",
+      "group": "Full screens",
+      "piece": "text/showcase",
+      "images": 4,
+      "description": "Two to four things to choose from, with their pictures and prices, and the one to take. Props: title, items [{label, value}] (value: the price or a word; may be empty), best (the number of the one to take, from 1; 0 for none), images (one for each). times: when each is said, then the best.",
+      "seconds": 4.6,
+      "tall": true,
+      "cutaway": true
+    },
+    {
+      "id": "passport",
+      "name": "Passport of a thing",
+      "group": "Full screens",
+      "piece": "text/passport",
+      "images": 1,
+      "description": "A flat, a car, a trip or a dish with its main figures: the picture, the name, the price and three or four facts. Props: title, price (may be left out), items [{label, value}] (three or four facts), images (one). times: when each fact is said.",
+      "seconds": 4.6,
+      "tall": true,
+      "cutaway": true
+    },
+    {
+      "id": "route",
+      "name": "Route of a day",
+      "group": "Full screens",
+      "piece": "text/route",
+      "images": 3,
+      "description": "A walk or a trip: three or four stops on one way, each with its picture, name and time. Props: title, items [{label, value}] (value: the time or how to get there; may be empty), images (one for each). times: when each stop is said.",
+      "seconds": 4.8,
+      "tall": true,
+      "cutaway": true
+    },
+    {
+      "id": "workout",
+      "name": "Exercise",
+      "group": "Full screens",
+      "piece": "text/workout",
+      "description": "One exercise or one step of a practice: its name, how many times, the rounds and a clock that runs out. Props: name, value (how many), unit (\"reps\", \"minutes\"), rounds (1 to 6), done (rounds already done), next (what comes after; may be left out). times: when the figure is said.",
+      "seconds": 4,
+      "tall": true,
+      "cutaway": true
+    },
+    {
+      "id": "chat",
+      "name": "Conversation",
+      "group": "Full screens",
+      "piece": "text/chat",
+      "description": "A talk in messages: two voices, one after the other. For a script of a sale, a scene from life, a question and its answer. Props: title, items (two to four messages; the first, third stand on the left, the others on the right), names (two; may be empty). times: when each message is said.",
+      "seconds": 4.8,
+      "tall": true,
+      "cutaway": true
+    },
+    {
+      "id": "photo-compare",
+      "name": "Before and after",
+      "group": "Full screens",
+      "piece": "text/photo-compare",
+      "images": 2,
+      "description": "Two pictures of the same place, face or thing: a line walks across and opens the second. Props: names (two: before, after), images (two, taken from one point), note (may be left out). times: when the second is said.",
       "seconds": 4,
       "tall": true,
       "cutaway": true

@@ -60,6 +60,8 @@ export function partsOf(k) {
   const note = (x, y, s, size, colour = W, o = {}) => X(x, y, s, size * is(.72, 1.3, .72, 1, .98), colour, {face: small, e: 4, ...o});
   /** The size of a figure and of small words, as large as they look in the mobile game. */
   const fs = n => n * is(.74, 1.42, .74, 1, 1.18), ss = n => n * is(.76, 1.4, .76, 1, 1.02);
+  /** From the middle of a row down to the foot of its letters. */
+  const mid = z => z * is(.5, .3, .5, .36, .35);
   /** Room for `s` on a plate: how wide a plate must be for it. */
   const roomOf = (s, size, face = big) => wide(s, size, face) + 2 * pad;
   /** From a full picture (q 0) to the rectangle x, y, w, h (q 1). */
@@ -80,5 +82,5 @@ export function partsOf(k) {
   const shown = (i, x, y, w, h, z = 1) => { const e = is(6, 9, 5, 6, 5); return plate(x, y, w, h) + clip(x + e, y + e, w - 2 * e, h - 2 * e, k.photo(i, x + e, y + e, w - 2 * e, h - 2 * e, z), is(0, 0, 0, 13, 0)); };
   /** Words on a plate as wide as they need, with their middle at x; y is the top. */
   const said = (x, y, s, size, {f, h = is(50, 48, 50, 52, 50), room: most = 312, c, face = big} = {}) => { const text = caps(s), z = Math.min(size, size * (most - 2 * pad) / Math.max(1, wide(text, size, face))), w = wide(text, z, face) + 2 * pad; return plate(x - w / 2, y, w, h, f) + T(x + (k.pixels ? z * .04 : 0), y + h / 2 + z * is(.5, .3, .5, .36, .35), text, z, c ?? (f ? on(f) : ink.ink), {a: 'middle', face}); };
-  return {room, stay, bye, frame, shown, said, is, ink, pad, plate, badge, gauge, prize, enter, scene, over, heading, low, caps, column, note, fs, ss, roomOf};
+  return {room, stay, bye, frame, shown, said, is, ink, pad, plate, badge, gauge, prize, enter, scene, over, heading, low, caps, column, note, fs, ss, roomOf, mid};
 }

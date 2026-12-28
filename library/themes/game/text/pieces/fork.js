@@ -1,0 +1,14 @@
+// One choice, two ways, and where each of them leads. A full screen.
+// Props: question, items [{label, value}] (two: the choice and what comes of it), good (which way is lit, 1 or 2; 0 for neither). times: when each way is said, then the outcome.
+import {shared} from '../../parts.js';
+
+export const meta = {duration: 4.6, live: true, says: true};
+export const defaults = {question: 'They ask for a discount', items: [{label: 'Say yes', value: 'They ask again next time'}, {label: 'Offer less for less', value: 'The price keeps its worth'}], good: 2};
+const AT = [.8, 1.6, 2.7];
+
+export const mount = shared(defaults, {beats: AT, draw(k, {question, items, good}, t) {
+  const {scene, over, plate, lines, wrap, T, M, D, N, W, Y, Q, B, ink, fs, ss, enter, pop, slide, g, is, pad, look, badge, on, prize, ease, small, mid, S} = k, lead = is(1.45, .94, 1.45, 1.06, 1), q = wrap(question, fs(31), 304 - 2 * pad, 3), h = 36 + q.rows.length * q.size * lead, y0 = 104, y1 = y0 + h, a = y1 + 54, foot = 488, w = 144, own = Number(good) - 1, seen = t > AT[2];
+  const way = i => [[180, y1 + 6], [180, y1 + 26], [i ? 260 : 100, y1 + 26], [i ? 260 : 100, a + 8]], dash = look === 'quest' ? {dash: [9, 9]} : {};
+  return scene(t, {calm: true}) + enter(t, .05, plate(28, y0, 304, h) + lines(T, 28 + pad, y0 + 18 + q.size * is(1.1, .72, 1.1, .8, .82), question, fs(31), ink.ink, {room: 304 - 2 * pad, most: 3, lead}), {y: y0 + h / 2}) + items.map((_, i) => D(way(i), N, 13, ease(t, AT[i] - .35, .4), {o: look === 'quest' ? 0 : .85}) + D(way(i), look === 'quest' ? B : seen && i === own ? Y : W, 6, ease(t, AT[i] - .35, .4), dash)).join('')
+    + items.map((e, i) => { const x = i ? 188 : 28, win = seen && i === own, lose = seen && own >= 0 && i !== own, r = wrap(e.label, ss(21), w - 26, 2, small), hh = 28 + r.rows.length * r.size * is(1.5, .98, 1.5, 1.1, 1.1), y2 = a + hh + 24, lo = is(1.6, 1, 1.6, 1.16, 1.16); let z = ss(21), rr = wrap(e.value, z, w - 24, 4, small); while (z > 8 && rr.rows.length * rr.size * lo > foot - y2 - 38) { z *= .94; rr = wrap(e.value, z, w - 24, 4, small); } return g({o: lose ? .55 : 1}, enter(t, AT[i], plate(x, a, w, hh, win ? Y : S) + lines(M, x + w / 2 + is(0, 0, 0, 0, 3), a + 14 + r.size * is(1.12, .7, 1.12, .82, .84), e.label, ss(21), on(win ? Y : S), {a: 'middle', room: w - 26, most: 2, lead: is(1.5, .98, 1.5, 1.1, 1.1)}), {x: x + w / 2, y: a + 20, far: .7}) + enter(t, AT[i] + .5, plate(x, y2, w, foot - y2) + badge(x + w / 2, y2, 12, own < 0 ? 'star' : i === own ? 'check' : 'cross', own < 0 ? S : i === own ? k.G : k.H) + lines(M, x + w / 2 + is(0, 0, 0, 0, 3), y2 + (foot - y2 + 12 - (rr.rows.length - 1) * rr.size * lo) / 2 + mid(rr.size), e.value, z, ink.ink, {a: 'middle', room: w - 24, most: 4, lead: lo}), {x: x + w / 2, y: y2 + 60, far: .7})) + (win ? pop(t, AT[2], x + w - 6, a - 2, prize(x + w - 6, a - 2, 1.3, t)) : ''); }).join('') + over();
+}}, {exact: ['items']});
