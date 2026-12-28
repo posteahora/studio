@@ -457,6 +457,11 @@ Job kind `frames` with `"mode": "ideas"` draws them into `out/review/ideas/`: a 
 again. The page starts this job itself for a new version of the storyboard. A choice arrives as a review note with `idea`,
 the id of the one picked (`contentskills_list_notes`).
 
+**How much a storyboard may hold.** At most 300 entries in one of its lists (`shots`, `overlays`, `zooms` and so on, each list in
+an idea's `change`, and `beats` in the plan), 30000 values and 300000 characters in all, 10000 characters in one text and 200 in a name (`piece`,
+`name`, `theme`, `style`, `id`). The lists that go word by word (`emphasis`, `captionBreaks`, `voiceGains`) may be longer. A clip is at most 7200 seconds long (2 hours). Every `duration`, `start`, `end`,
+`at` and `lead`, and `wordsPerMinute`, is a number.
+
 **A re-make only redoes what changed.** Drawing each frame's graphics in headless Chrome is the slow part, and the
 picture of a frame depends only on what is on screen at that moment. So `make` keeps its work in
 the project's `.cache/`, which the service holds between jobs (it is not among the project's files, and the service
