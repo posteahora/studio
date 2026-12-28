@@ -42,4 +42,8 @@ export const BEFORE: string;
 export function withIdea(storyboard: Storyboard, section: Pick<Section, 'start' | 'end'>, idea: Pick<Idea, 'change'>): Storyboard;
 export function ideasOf(storyboard: Storyboard): { section: Section; idea: Idea }[];
 export function movesWith(storyboard: Storyboard, chosen: { section: Pick<Section, 'start' | 'end'>; idea: Pick<Idea, 'change'> }[]): { moves: number; most: number };
-export function checkIdeas(storyboard: Storyboard, judge: (tried: Storyboard, full: boolean) => string[]): string[];
+export function checkIdeas(
+  storyboard: Storyboard,
+  judge: (tried: Storyboard, full: boolean) => string[],
+  hidden?: (list: string, entry: Record<string, any>) => boolean,
+): string[];

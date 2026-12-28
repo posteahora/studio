@@ -1,32 +1,25 @@
-import {C, STEP, stage, word, measure, wrap, capH, up, span, snap, leave} from '../../kit.js';
+import {C, stage, plate, setIn, rise, measure, up, cues, span, snap, easeIn} from '../../kit.js';
 
-// A line of heavy type over the footage, built word by word on the beat; the words of `mark` get a solid
-// charcoal block that wipes in behind them from the left (white type on charcoal) — an editorial highlight.
-// `y` is the top line's baseline area centre; `width` the text measure; `maxSize` the largest size.
+// A sentence over the picture, word by word; the words that matter stand on a leaning plate of the main colour. For a
+// condition, a warning, the main tip, while the face stays in view. Props: text, mark (the words to mark, as they stand
+// in the text), y (the middle of the block: below the chin), width, maxSize (height of the capitals, 100), shade (a soft
+// dark ground under it, true), times (when each word is said, seconds into the piece), life.
 export const meta = {duration: 4, live: true};
-export const defaults = {text: 'This is the part that matters', mark: 'the part', y: 1520, width: 900, maxSize: 110};
+export const defaults = {text: 'Never send the price alone', mark: 'the price alone', y: 1300, width: 733, maxSize: 100, shade: true, step: .16};
 
 export function mount(el, props = defaults) {
-  const st = stage(el, {mode: 'overlay'}), {W} = st, text = up(props.text), mark = up(props.mark ?? ''), o = {track: .01};
-  let size = props.maxSize ?? 110, lines; for (; size > 36; size -= 3) { lines = wrap(text, size, props.width ?? 900, o); if (lines.length <= 3) break; }
-  const cap = capH(size, o), pitch = cap * 1.6, top = (props.y ?? 1520) - (lines.length * pitch) / 2;
-  const mi = text.indexOf(mark), blocks = st.root.append('g'), type = st.root.append('g'), items = []; let n = 0, pos = 0;
-  lines.forEach((line, li) => {
-    const lw = measure(line, size, o); let x = W / 2 - lw / 2; const y = top + cap + li * pitch;
-    line.split(' ').forEach(wd => {
-      const at = text.indexOf(wd, pos); pos = at + wd.length;
-      const isM = mark && mi >= 0 && at >= mi && at < mi + mark.length, w = measure(wd, size, o), sp = measure(' ', size, o);
-      const blk = isM ? blocks.append('rect').attr('x', x - size * .14).attr('y', y - cap - size * .16).attr('height', cap + size * .32).attr('fill', C.coal) : null;
-      items.push({w: word(type, wd, x, y, size, {anchor: 'start', order: 'left', track: o.track, seed: n, lift: isM ? null : st}), blk, bw: w + sp * (isM ? 1 : 0) + size * .28, at: .1 + n * STEP});
-      x += w + sp; n++;
-    });
+  const st = stage(el, {mode: 'overlay'}), text = up(props.text ?? defaults.text).slice(0, 240), mark = up(props.mark ?? '').trim(), i = mark ? text.indexOf(mark) : -1, o = {weight: 900, track: 0}, width = Math.max(200, Number(props.width) || 733);
+  // the marked words keep together on a line of their own; what comes before and after wraps around them
+  const parts = i < 0 ? [{s: text}] : [{s: text.slice(0, i).trim()}, {s: mark, hit: true}, {s: text.slice(i + mark.length).trim()}].filter(p => p.s && /[\p{L}\p{N}]/u.test(p.s)), cap = Math.min(props.maxSize ?? 100, 130);
+  const lines = parts.flatMap(p => p.hit ? [p] : setIn(p.s, width, 400, {cap, lines: Math.max(1, Math.ceil(measure(p.s, cap / .7, o) / width))}).lines.map(s => ({s})));
+  const one = setIn(lines.map(l => l.s), width - (i < 0 ? 0 : 60), 3000, {cap}), pitch = one.cap * 1.66, h = pitch * lines.length, top = (props.y ?? 1300) - h / 2, total = text.split(/\s+/).length, at = cues(props, total, .15, .16);
+  if (props.shade !== false) { const id = st.uid('shade'), g = st.defs.append('linearGradient').attr('id', id).attr('x1', 0).attr('x2', 0).attr('y1', 0).attr('y2', 1); [[0, 0], [.3, .62], [1, .72]].forEach(([p, a]) => g.append('stop').attr('offset', p).attr('stop-color', C.ink).attr('stop-opacity', a)); st.root.append('rect').attr('class', 'scrim').attr('y', top - 200).attr('width', 1080).attr('height', 1920 - top + 200).attr('fill', `url(#${id})`); }
+  const shade = st.root.select('.scrim'), items = []; let n = 0;
+  lines.forEach((l, li) => {
+    const y = top + li * pitch + pitch / 2 + one.cap / 2, words = l.s.split(' ');
+    if (l.hit) { items.push({p: plate(st.root, st, l.s, {x: 96, y: y - one.cap * 1.3, h: one.cap * 1.6, cap: one.cap, max: width + 60}), at: at[n]}); n += words.length; return; }
+    let x = 120; const space = measure('a b', one.size, o) - measure('ab', one.size, o); for (const w of words) { items.push({r: rise(st.root, st, w, x, y, one.size), at: at[n++] ?? 0}); x += measure(w, one.size, o) + space; }
   });
-  // join neighbouring mark blocks: each block reaches into the next word's space
-  const life = props.life ?? meta.duration, out = Math.max(.8, life - .45);
-  return {seek(t) {
-    items.forEach(it => {
-      it.w.seek(t, {at: it.at, step: .03, hold: .06, out, outStep: .02});
-      if (it.blk) { const a = snap(span(t, it.at - .08, STEP)), b = snap(span(t, out, STEP)); it.blk.attr('width', Math.max(0, it.bw * a - (it.bw * b))).attr('transform', `translate(${it.bw * b} 0)`).attr('opacity', a > 0 && b < 1 ? 1 : 0); }
-    });
-  }};
+  const life = props.life ?? meta.duration, out = Math.max(.8, life - .35);
+  return {seek(t) { shade.attr('opacity', span(t, 0, .25) * (1 - span(t, out, .3))); items.forEach(it => it.p ? it.p.seek(snap(span(t, it.at, .45)), snap(span(t, out, .3))) : it.r.seek(snap(span(t, it.at, .45)), easeIn(span(t, out, .25)))); }};
 }

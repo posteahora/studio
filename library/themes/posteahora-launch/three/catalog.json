@@ -1,0 +1,47 @@
+{
+  "id": "three",
+  "title": "3D",
+  "summary": "Four scenes in real 3D with the user's own reels on them: many reels, from the chat to the reel, to every network, round the person. Each is drawn four times, once for each look of the theme (\"variant\").",
+  "usage": "The whole picture: {\"piece\": \"three/many-reels\", \"start\": 4, \"end\": 7.8, \"cutaway\": true, \"props\": {\"title\": \"A month of videos\", \"items\": [{\"src\": \"/projects/<project>/1.jpg\", \"name\": \"north.cafe\", \"text\": \"How we do it\"}]}}. Round the person: {\"piece\": \"three/round-speaker\", \"start\": 4, \"end\": 7.4, \"behind\": \"around\", \"props\": {…}}. One of them in 30 seconds is enough. Every picture is the user's own, a photo, a screenshot or a clip (\"src\"); with none, the library's samples would show, and the check says so. Write every word in the language of the video. Kit: library/themes/posteahora-launch/solid.js.",
+  "groups": [
+    "Your videos",
+    "How it is made",
+    "Publishing",
+    "Round the speaker"
+  ],
+  "items": [
+    {
+      "id": "many-reels",
+      "name": "Many reels",
+      "group": "Your videos",
+      "piece": "three/many-reels",
+      "description": "Many of the user's reels at once: a wall of them split by the bolt, a chat that answers every request with one, a timeline as large as the frame, prints on pegs. For \"a month of videos\", \"twenty from one clip\", an editor's work. Props: items (3 to 20 of {src, name, text}), title (looks bolt and cutout), asks (look talk: three short requests). times: when the wall splits (bolt), when each request is written (talk).",
+      "seconds": 3.8
+    },
+    {
+      "id": "from-chat",
+      "name": "From the chat to the reel",
+      "group": "How it is made",
+      "piece": "three/from-chat",
+      "description": "The request is written, the work is done and the reel is there: a chat struck open by the bolt, an answer that turns over and is the reel, a reel taken apart into its layers, a book whose page stands up. For how the studio works, for any service that is ordered in a chat. Props: items (the finished reel first; look cutout shows two more behind it), request (two lines), app (\"Claude Code\", \"Codex\"), done (three things it did), title (look bolt), reply (the button, look talk), layers (three names) and words (two lines), look ui, plan (three steps, look cutout). times: when the reel appears (bolt, talk), when it comes apart (ui), when the page is turned (cutout).",
+      "seconds": 3.8
+    },
+    {
+      "id": "every-network",
+      "name": "To every network",
+      "group": "Publishing",
+      "piece": "three/every-network",
+      "description": "One clip flies out of the bolt to every network, the brand's sign sends them out, switches and one large button, a paper week whose doors open. For publishing everywhere, planning, \"it runs by itself\". Props: items (the clip; look cutout: up to six, one a day), title (looks bolt and talk), nets (one to four names), button and sent (look ui: the button before and after the click), days (six, short) and week (the line under them, look cutout). times: when they fly out (bolt, talk), when the button is pressed (ui), when the first door opens (cutout).",
+      "seconds": 3.8
+    },
+    {
+      "id": "round-speaker",
+      "name": "Reels round the person",
+      "group": "Round the speaker",
+      "piece": "three/round-speaker",
+      "description": "The user's reels stand round the person, never over the face: a fan with the title in solid letters, a ring of bubbles, a frame and a timeline in depth, a paper theatre. For \"five ideas\", examples, an introduction. Props: items (3 to 8 of {src}), title (one to three words, looks bolt and cutout). times: when they start to come. Give the entry \"behind\": \"around\".",
+      "seconds": 3.4,
+      "over": true
+    }
+  ]
+}

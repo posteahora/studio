@@ -2,23 +2,25 @@
 // about what the theme looks like, the fix belongs here.
 //
 // THE STYLE (original work in the genre of fast editorial "dynamic opener" edits)
-//   Frame    Black (#111111) around full-bleed vertical pictures. Colour comes from the
-//            pictures (footage, or the studio-light tones below on title cards); graphics are white or
-//            charcoal only. No glows, no gradients on type, no rounded corners, no drop shadows you can see.
+//   Cut      Everything is cut on a slant: plates have leaning ends, a field of colour meets the picture along a
+//            diagonal, and a big figure or word is sliced through with its halves shifted (plate, field, sliced).
+//   Frame    A dark ground around full-bleed vertical pictures. Colour comes from the video's colour set: main,
+//            dark, light, second. No glows, no gradients, no rounded corners, no drop shadows you can see.
 //   Layout   The frame splits into 2-3 vertical strips with staggered top/bottom edges, a 2x2 mosaic, a
 //            narrow slot that widens, or a centred card that punches up to full frame on the beat.
-//   Type     ONE big word, centred, Pliant Black (900) in off-white capitals with light
-//            tracking. It builds and leaves LETTER BY LETTER in a scattered (seeded) order: each letter
+//   Type     ONE big word, centred, Sofia Sans Extra Condensed Black (900) in light capitals, set tight. It builds and leaves LETTER BY LETTER in a scattered (seeded) order: each letter
 //            passes through a GHOST state (translucent fill, hairline outline) before it turns solid, and
-//            goes back through ghost before it drops out. Small labels: Valley Sans 600, widely tracked
-//            capitals. Counters / frame numbers: Lilex 600. One signal yellow (#ffd23f) for marks on the beat.
+//            goes back through ghost before it drops out. Small labels: Sofia Sans 600, widely tracked
+//            capitals. Counters / frame numbers: Lilex 600. The main colour (C.signal) for marks on the beat.
 //   Motion   On the beat (STEP = 0.2 s grid): fast arrivals that land hard (expo-out), hard cuts, short
 //            holds. Panels slide in from alternate ends; nothing floats or drifts.
-//   Avoid    Neon, glow, chrome, script fonts, colour on type, slow fades, centred plates behind text.
+//   Avoid    Neon, glow, chrome, script fonts, slow fades, square-ended plates.
 //
 // EXPORTS (every animated value is set from t inside seek(t): no timers, Math.random or Date.now)
-//   C, F, FRAME, SAFE, STEP   colours {bg, ink, coal, graphite, rule, white, bone, ghost, dim, mute, signal},
-//                          fonts {head: Pliant, sans: Valley Sans, mono: Lilex, alt: Archivo Black,
+//   wear(palette)          puts a colour set on (the loader calls it); C, TONES and fields hold its colours.
+//   C, F, FRAME, SAFE, STEP   colours {bg, ink, coal, graphite, rule, white, bone, ghost, dim, mute, signal (main), onSignal
+//                          (text on it), second, onSecond, mark (the main colour where it must show on dark), item, onItem, button, onButton},
+//                          fonts {head: Sofia Sans Extra Condensed, sans: Sofia Sans, mono: Lilex, alt: Archivo Black,
 //                          tall: Anton}, the 1080x1920 frame, the app safe zone, the beat step (s).
 //   clamp, span, mix       from the shared kit. span(t, start, length) -> 0..1.
 //   snap(x), punch(x), io(x), easeIn(x), lin(x)   expo-out (the theme's arrival), back-out with a small
@@ -60,6 +62,18 @@
 //   label(parent, x, y, str, {size, anchor, weight, track, color, opacity, font, lift})   small tracked capitals ('\n' = new line).
 //   mono(parent, x, y, str, {size, anchor, color, opacity})   Lilex figures.
 //   rule(parent, x0, y0, x1, y1, {width, color})    a hairline that draws: rule.draw(q) / rule.range(a, b).
+//   plate(parent, st, str, {x, y, h, cap, max, width, fill, color, font, left, right})   words on a plate with leaning ends: seek(q, out).
+//   field(parent, st, {yLeft, yRight, from, fill})   a field of colour that meets the picture along a diagonal: seek(q).
+//   sliced(parent, st, str, x, y, size, {color, shift, at})   capitals cut through, the lower half shifted: seek(on, cut).
+//   screen(el, props, {ground})   a full screen of information that opens over the picture on a slant and leaves the same way: {st, root, end, seek(t)}.
+//   blade(parent, st)      a group shown through a slanted opening the size of the frame: seek(q, out).
+//   slab(parent, fill, yLeft, yRight, from)   half the frame up to a diagonal, wider than the frame: a <g> to move.
+//   setIn(str, width, height, {lines, cap, font})   the largest setting of some words in a box: {lines, size, cap, pitch, h}.
+//   rows(parent, st, set, x, y, {color, gap, words})   those lines rising from under their own line: seek(t, at, out).
+//   rise(parent, st, str, x, y, size, {color})   one line (or word) rising into place, baseline y: seek(q, out).
+//   type(parent, str, x, y, size, {color, font, weight, anchor})   plain text in the theme's face.
+//   pop()                  the colour that stands out on the light ground, and the text colour on it: {fill, on}.
+//   cues(props, n, first, step)   when each of n things lands: props.times (seconds), else one every `step`.
 //   typed(str, q), count(value, q, decimals)         first q of a string / a number counting up to value.
 //   presence(t, life, fade)  overlay opacity: in over `fade`, out before `life` ends (props.life).
 //   leave(t, life, len)      0 while up, rising to 1 over the last `len` s of `life`.
@@ -68,14 +82,14 @@
 //   veil(st, parent, a, color)   a charcoal veil over pictures so white type reads.
 //   corners(st, parent, labels, {size, inset, color})   small corner labels [tl, tr, bl, br]; returns seek(t, at, out).
 import {clamp, span, mix} from '/library/_shared/kit.js';
+import {blend, shadesOf} from '/library/_shared/palette.js';
 export {clamp, span, mix};
 
 // ---------------------------------------------------------------- theme
-export const C = {
-  bg: '#111111', ink: '#0a0a0a', coal: '#111111', graphite: '#2b2a27', rule: '#3a3833',
-  white: '#f4f2ed', bone: '#d9d5cb', ghost: 'rgba(244,242,237,.26)', dim: '#9a978f', mute: '#5e5b55', signal: '#ffd23f',
-};
-export const F = {head: 'Pliant', sans: '"Valley Sans"', mono: 'Lilex', alt: '"Archivo Black"', tall: 'Anton'};
+// The colours come from the video's colour set ("palettes" of the theme, library/_shared/palette.js): the loader calls
+// wear() before a piece mounts, so never keep a copy of a colour outside a piece's mount().
+export const C = {};
+export const F = {head: '"Sofia Sans Extra Condensed"', sans: '"Sofia Sans"', mono: 'Lilex', alt: '"Archivo Black"', tall: 'Anton'};
 export const FRAME = {width: 1080, height: 1920};
 export const SAFE = {left: 70, top: 250, right: 1010, bottom: 1440};
 export const STEP = .2;
@@ -95,30 +109,27 @@ export function count(value, q, decimals = null) {
   return s.slice(0, m.index) + txt + s.slice(m.index + m[0].length);
 }
 
-/** Flat picture tones for panels with no image. Four equal stops: the panels are flat colour, never a gradient. */
+/** Flat picture tones for panels with no image. Four equal stops: the panels are flat colour, never a gradient. ember is the main colour, the rest are greys between dark and light. */
+const GREYS = {teal: .19, bone: .31, rose: .4, steel: .26, ink: .12, olive: .24, cobalt: .06, sand: .16};
 export const TONES = {
-  ember: {stops: ['#ffd23f', '#ffd23f', '#ffd23f', '#ffd23f'], at: [.35, .3]},
-  teal: {stops: ['#3a3833', '#3a3833', '#3a3833', '#3a3833'], at: [.7, .25]},
-  bone: {stops: ['#57534b', '#57534b', '#57534b', '#57534b'], at: [.4, .3]},
-  rose: {stops: ['#6b675e', '#6b675e', '#6b675e', '#6b675e'], at: [.6, .3]},
-  steel: {stops: ['#4a4740', '#4a4740', '#4a4740', '#4a4740'], at: [.3, .25]},
-  ink: {stops: ['#2b2a27', '#2b2a27', '#2b2a27', '#2b2a27'], at: [.5, .3]},
-  olive: {stops: ['#46433d', '#46433d', '#46433d', '#46433d'], at: [.65, .35]},
-  cobalt: {stops: ['#1e1e1c', '#1e1e1c', '#1e1e1c', '#1e1e1c'], at: [.4, .2]},
-  sand: {stops: ['#34322e', '#34322e', '#34322e', '#34322e'], at: [.55, .3]},
+  ember: {at: [.35, .3]}, teal: {at: [.7, .25]}, bone: {at: [.4, .3]}, rose: {at: [.6, .3]}, steel: {at: [.3, .25]},
+  ink: {at: [.5, .3]}, olive: {at: [.65, .35]}, cobalt: {at: [.4, .2]}, sand: {at: [.55, .3]},
 };
 const toneNames = Object.keys(TONES);
 const toneAlias2 = {amber: 'ember', orange: 'ember', red: 'rose', magenta: 'rose', pink: 'rose', cyan: 'teal', blue: 'cobalt', sky: 'steel', cream: 'bone', paper: 'bone', white: 'bone', black: 'ink', dark: 'ink', slate: 'steel', lime: 'olive', green: 'olive', gold: 'sand', yellow: 'sand', violet: 'cobalt', purple: 'cobalt'};
 export const toneOf = name => TONES[name] ? name : toneAlias2[name] ?? (typeof name === 'number' ? toneNames[name % toneNames.length] : 'ink');
 
 /** Title-card grounds: bg and the type colour on it. */
-export const fields = {
-  charcoal: {bg: '#111111', fg: '#f4f2ed'},
-  black: {bg: '#0a0a0a', fg: '#f4f2ed'},
-  graphite: {bg: '#2b2a27', fg: '#f4f2ed'},
-  bone: {bg: '#d9d5cb', fg: '#111111'},
-  signal: {bg: '#ffd23f', fg: '#111111'},
-};
+export const fields = {charcoal: {}, black: {}, graphite: {}, bone: {}, signal: {}};
+/** Put a colour set on: every colour, tone and ground of the theme, from its four roles. */
+export function wear(palette) {
+  const s = shadesOf(palette);
+  Object.assign(C, {bg: s.dark, coal: s.dark, ink: s.dark, graphite: s.graphite, rule: s.line, white: s.light, bone: s.bone, dim: s.dim, mute: s.mute, ghost: s.light + '42',
+    signal: s.main, onSignal: s.onMain, second: s.second, onSecond: s.onSecond, mark: s.mark, item: s.item, onItem: s.onItem, button: s.button, onButton: s.onButton});
+  for (const [name, t] of Object.entries(TONES)) t.stops = Array(4).fill(name === 'ember' ? s.main : blend(s.dark, s.light, GREYS[name]));
+  for (const [name, bg, fg] of [['charcoal', s.dark, s.light], ['black', s.deep, s.light], ['graphite', s.graphite, s.light], ['bone', s.bone, s.dark], ['signal', s.main, s.onMain]]) Object.assign(fields[name], {bg, fg});
+}
+wear({main: '#FFFFFF', dark: '#111111', light: '#FFFFFF', second: '#C9CCD1'});      // black and white, the theme's default set
 const fieldAlias = {yellow: 'signal', gold: 'signal', accent: 'signal', teal: 'charcoal', slate: 'charcoal', dark: 'charcoal', void: 'black', deep: 'black', ink: 'black', noir: 'black', white: 'bone', paper: 'bone', cream: 'bone', mist: 'bone', grey: 'graphite', gray: 'graphite', steel: 'graphite'};
 export const fieldOf = name => fields[name] ?? fields[fieldAlias[name]] ?? fields.charcoal;
 
@@ -253,8 +264,10 @@ export function punchCard(st, parent, {tone: tn = 'teal', image = null, from = .
 // ---------------------------------------------------------------- text
 const ctx = document.createElement('canvas').getContext('2d'), caps = {};
 const fontCss = (size, {font = F.head, weight = 800} = {}) => `${weight} ${size}px ${font}`;
-const bareW = (str, o) => { ctx.font = fontCss(100, o); return ctx.measureText(str).width; };
-export function measure(str, size, o = {}) { str = String(str ?? ''); return (bareW(str, o) + (o.track ?? .06) * 100 * Math.max(0, [...str].length - 1)) * size / 100; }
+// The heading font's own space is so narrow that two words read as one: each space gets this much more, in ems.
+export const AIR = .07, airOf = font => (font === F.head ? AIR : 0);
+const bareW = (str, o) => { ctx.font = fontCss(100, o); return ctx.measureText(str).width + (str.split(' ').length - 1) * airOf(o.font ?? F.head) * 100; };
+export function measure(str, size, o = {}) { str = String(str ?? ''); return (bareW(str, o) + (o.track ?? .01) * 100 * Math.max(0, [...str].length - 1)) * size / 100; }
 export function capH(size, o = {}) { const key = fontCss(100, o); if (!caps[key]) { ctx.font = key; caps[key] = ctx.measureText('H').actualBoundingBoxAscent || 70; } return caps[key] * size / 100; }
 export const fit = (lines, width, max, o = {}) => Math.min(max, ...[].concat(lines).map(l => 100 * width / Math.max(1, measure(l, 100, o))));
 export function wrap(str, size, width, o = {}) {
@@ -264,7 +277,7 @@ export function wrap(str, size, width, o = {}) {
 }
 
 /** THE BIG WORD: letters that build in and drop out one at a time, in a scattered order, via a ghost state. */
-export function word(parent, str, x, y, size, {font = F.head, weight = 900, track = .06, anchor = 'middle', color = C.white, seed = 3, order: mode = 'scatter', outOrder = null, ghost = .3, stroke = false, lift = false} = {}) {
+export function word(parent, str, x, y, size, {font = F.head, weight = 900, track = .01, anchor = 'middle', color = C.white, seed = 3, order: mode = 'scatter', outOrder = null, ghost = .3, stroke = false, lift = false} = {}) {
   str = String(str ?? ''); const chars = [...str], o = {font, weight, track: 0};
   const pre = chars.map((_, i) => bareW(chars.slice(0, i).join(''), o) * size / 100 + track * size * i);
   const w = measure(str, size, {font, weight, track}), x0 = anchor === 'middle' ? x - w / 2 : anchor === 'end' ? x - w : x;
@@ -326,6 +339,123 @@ export function rule(parent, x0, y0, x1, y1, {width = 2, color = C.white} = {}) 
   const ln = (parent.root ?? parent).append('line').attr('stroke', tone(color)).attr('stroke-width', width).attr('stroke-linecap', 'butt');
   const self = {node: ln, range(a, b) { a = clamp(a); b = clamp(b); ln.attr('x1', mix(x0, x1, a)).attr('y1', mix(y0, y1, a)).attr('x2', mix(x0, x1, b)).attr('y2', mix(y0, y1, b)).attr('opacity', b - a > .001 ? 1 : 0); return self; }, draw(q) { return self.range(0, q); }};
   return self.draw(0);
+}
+
+// ---------------------------------------------------------------- the cut: leaning plates, a diagonal field, a sliced word
+const LEAN = .3;                                   // how far a plate's end leans, as a share of its height
+/**
+ * Words on a plate with leaning ends. x, y is its top left corner and h its height; `cap` the height of its capitals,
+ * made smaller where the plate would pass `max` px. The words keep their case. seek(q, out) wipes it open from the left
+ * (q 0..1) and away to the right (out 0..1).
+ */
+export function plate(parent, st, str, {x, y, h = null, cap = 60, max = 900, width = null, fill = C.signal, color = C.onSignal, font = F.head, weight = 900, left = null, right = null, pad = 27} = {}) {
+  const o = {font, weight, track: 0}, ends = (l, r) => l + r + 2 * pad - Math.min(l, r) * .6;
+  const full = cap * 100 / capH(100, o), H = h ?? cap * 1.85, l = left ?? H * LEAN, r = right ?? H * LEAN;
+  const size = Math.min(full, 100 * (max - ends(l, r)) / Math.max(1, measure(str, 100, o))), real = capH(size, o), w = width ?? measure(str, size, o) + ends(l, r);
+  const cid = st.uid('plate'), clip = st.defs.append('clipPath').attr('id', cid).append('polygon'), root = (parent.root ?? parent).append('g').attr('clip-path', `url(#${cid})`);
+  root.append('rect').attr('x', x).attr('y', y).attr('width', w).attr('height', H).attr('fill', fill);
+  /** More words on the same plate, tx px from its left edge, on the same line. */
+  const text = (s, tx, {size: px = size} = {}) => root.append('text').attr('x', x + tx).attr('y', y + (H + capH(px, o)) / 2).attr('fill', color).style('font', fontCss(px, {font, weight})).style('word-spacing', `${airOf(font)}em`).text(s);
+  if (str) text(str, l * .7 + pad);
+  const self = {root, x, y, w, h: H, cap: real, text, seek(q, out = 0) {
+    const a = x + w * clamp(out), b = x + w * clamp(q);
+    clip.attr('points', b - a < 1 ? '' : `${a + l},${y} ${b},${y} ${b - r},${y + H} ${a},${y + H}`);
+    return self;
+  }};
+  return self.seek(0);
+}
+/** A field of colour that meets the picture along a diagonal: from the top down to yLeft / yRight, or from there to the bottom. seek(q) slides it in. */
+export function field(parent, st, {yLeft, yRight, from = 'top', fill = C.signal, edge = C.coal, line = 30} = {}) {
+  const top = from === 'top', d = top ? 1 : -1, end = top ? 0 : st.H, root = (parent.root ?? parent).append('g');
+  const shape = (c, by) => root.append('polygon').attr('fill', c).attr('points', `0,${end} ${st.W},${end} ${st.W},${yRight + by * d} 0,${yLeft + by * d}`);
+  if (line) shape(edge, line);
+  shape(fill, 0);
+  const far = (top ? Math.max(yLeft, yRight) : st.H - Math.min(yLeft, yRight)) + line;
+  const self = {root, seek(q) { root.attr('transform', `translate(0 ${(-(1 - clamp(q)) * far * d).toFixed(1)})`).attr('opacity', q > 0 ? 1 : 0); return self; }};
+  return self.seek(0);
+}
+/** Capitals cut through along a slightly tilted line, the lower half shifted by `shift` px; `at` is the cut's height, a share of the capitals. seek(on, cut): shown, and how far it is cut (0..1). */
+export function sliced(parent, st, str, x, y, size, {color = C.onSignal, shift = 22, at = .29} = {}) {
+  const o = {weight: 900, track: 0}, w = measure(str, size, o), cap = capH(size, o), mid = y - cap * at, tilt = w * .035, root = (parent.root ?? parent).append('g');
+  const half = () => {
+    const cid = st.uid('cut'), clip = st.defs.append('clipPath').attr('id', cid).append('polygon'), g = root.append('g');
+    return {g, clip, text: g.append('g').attr('clip-path', `url(#${cid})`).append('text').attr('x', x).attr('y', y).attr('fill', color).style('font', fontCss(size, o)).style('word-spacing', `${airOf(o.font ?? F.head)}em`).text(str)};
+  };
+  const a = half(), b = half(), L = x - 200, R = x + w + 200, lo = y - cap * 2, hi = y + cap * 2;
+  const self = {root, w, cap, text: s => { a.text.text(s); b.text.text(s); }, seek(on, cut = 1) {
+    const gap = Math.max(4, cap * .022) * cut;
+    a.clip.attr('points', `${L},${lo} ${R},${lo} ${R},${mid - tilt - gap} ${L},${mid + tilt - gap}`);
+    b.clip.attr('points', `${L},${mid + tilt + gap} ${R},${mid - tilt + gap} ${R},${hi} ${L},${hi}`);
+    b.g.attr('transform', `translate(${(shift * cut).toFixed(1)} 0)`); root.attr('opacity', on ? 1 : 0); return self;
+  }};
+  return self.seek(false);
+}
+
+// ---------------------------------------------------------------- full screens of information
+/** Plain text in the theme's face (baseline y). */
+export function type(parent, str, x, y, size, {color = C.white, font = F.head, weight = 900, anchor = 'start'} = {}) {
+  return (parent.root ?? parent).append('text').attr('x', x).attr('y', y).attr('fill', color).attr('text-anchor', anchor).style('font', fontCss(size, {font, weight})).style('word-spacing', `${airOf(font)}em`).text(str);
+}
+/** The main colour, or the dark one in a set whose main colour is as light as the light ground (black and white). */
+export const pop = () => near(C.signal, C.white) ? {fill: C.coal, on: C.white} : {fill: C.signal, on: C.onSignal};
+const rgb = c => [1, 3, 5].map(i => parseInt(c.slice(i, i + 2), 16)), near = (a, b) => { const p = rgb(a), q = rgb(b); return Math.hypot(...p.map((v, i) => v - q[i])) < 90; };
+/** When each of n things lands: props.times (seconds into the piece, so they meet the spoken words), else one every `step`. */
+export const cues = (props, n, first = .5, step = .6) => Array.from({length: n}, (_, i) => props.times?.[i] ?? first + i * (props.step ?? step));
+/** A group seen through a slanted opening the size of the frame, wiped open from the left (q) and shut the same way (out). */
+export function blade(parent, st, lean = 390) {
+  const cid = st.uid('blade'), clip = st.defs.append('clipPath').attr('id', cid).append('polygon'), root = (parent.root ?? parent).append('g').attr('clip-path', `url(#${cid})`);
+  const A = -1200, B = 2280, T = -1000, Z = 2920, far = 1080 + lean;             // drawn past the frame, so nothing shows at its edges
+  const self = {root, seek(q, out = 0) {
+    q = clamp(q); out = clamp(out);
+    const edge = (v, end, y) => v <= 0 ? A : v >= 1 ? end : v * far - lean * y / 1920, l = [edge(out, B, T), edge(out, B, Z)], r = [q >= 1 ? B : edge(q, B, T), q >= 1 ? B : edge(q, B, Z)];
+    clip.attr('points', q <= 0 || out >= 1 ? '' : `${l[0]},${T} ${r[0]},${T} ${r[1]},${Z} ${l[1]},${Z}`); return self;
+  }};
+  return self.seek(0);
+}
+/** One half of the frame up to a diagonal (from 'top' or 'bottom'), wider than the frame so it can slide along it. */
+export function slab(parent, fill, yLeft, yRight, from = 'top') {
+  const gg = (parent.root ?? parent).append('g'), d = (yRight - yLeft) / 1080, a = -1300, b = 2380, end = from === 'top' ? -2400 : 4400;
+  gg.append('polygon').attr('fill', fill).attr('points', `${a},${yLeft + d * a} ${b},${yLeft + d * b} ${b},${end} ${a},${end}`); return gg;
+}
+/**
+ * A full screen: it opens over whatever is under it on a slant and, given props.life, leaves the same way in the last
+ * 0.45 s. Everything is drawn on `root` in 1080x1920 pixels (made smaller, centred, in a squarer box). ground: dark,
+ * main, light, grey or null. A piece says so with meta.opens: a "cutaway" of it then opens over the picture.
+ */
+export function screen(el, props = {}, {ground = 'dark'} = {}) {
+  const st = stage(el, {mode: 'tall', clear: true}), door = blade(st.root, st), k = st.k, fill = {dark: C.coal, main: C.signal, light: C.white, grey: C.graphite}[ground];
+  const root = door.root.append('g').attr('transform', k < 1 ? `translate(${(st.W * (1 - k) / 2).toFixed(1)} 0) scale(${k.toFixed(4)})` : null);
+  if (fill) root.append('rect').attr('x', -1200).attr('y', -1000).attr('width', 3480).attr('height', 4000).attr('fill', fill);
+  const end = props.life && !props.stays ? Math.max(.8, props.life - .45) : null, opened = Boolean(props.opened);      // beside a transition it stands open
+  return {st, root, end, opened, seek: t => door.seek(opened ? 1 : io(span(t, 0, .42)), end == null ? 0 : io(span(t, end, .42)))};
+}
+/** The largest setting of some words in a box: up to `lines` lines, capitals up to `cap` px high. An array is kept line by line. */
+export function setIn(str, width, height, {lines: most = 4, cap = 330, font = F.head, weight = 900, lead = 1.42} = {}) {
+  const o = {font, weight, track: 0}, ratio = capH(100, o) / 100, given = Array.isArray(str) ? str.slice(0, 12).map(l => String(l).slice(0, 120)).filter(Boolean) : null, text = given ? '' : String(str ?? '').trim().slice(0, 400), tries = Math.min(12, most);      // a screen holds no more than this
+  const at = lines => { const size = Math.min(cap / ratio, fit(lines, width, 4000, o), height / (ratio * (1 + (lines.length - 1) * lead))); return {lines, size}; };
+  let best = given ? at(given.length ? given : ['']) : null;
+  if (!given) for (let n = 1; n <= tries; n++) {
+    // the narrowest measure that still gives n lines: the most even lines
+    let lo = 0, hi = measure(text, 100, o); for (let i = 0; i < 14; i++) { const mid = (lo + hi) / 2; if (wrap(text, 100, mid, o).length <= n) hi = mid; else lo = mid; }
+    const s = at(wrap(text, 100, hi + .5, o)); if (!best || s.size > best.size * 1.04) best = s;
+  }
+  const c = best.size * ratio, pitch = c * lead; return {...best, cap: c, pitch, h: c + (best.lines.length - 1) * pitch, font, weight};
+}
+/** One line rising into place from under its own baseline, and leaving upwards. */
+export function rise(parent, st, str, x, y, size, {color = C.white, font = F.head, weight = 900} = {}) {
+  const o = {font, weight, track: 0}, cap = capH(size, o), w = measure(str, size, o), cid = st.uid('rise');
+  st.defs.append('clipPath').attr('id', cid).append('rect').attr('x', x - cap * .1).attr('y', y - cap * 1.36).attr('width', w + cap * .5).attr('height', cap * 1.66);
+  const root = (parent.root ?? parent).append('g').attr('clip-path', `url(#${cid})`), node = type(root, str, x, y, size, {color, font, weight});
+  const self = {root, node, w, cap, seek(q, out = 0) {
+    const a = 1 - clamp(q), b = clamp(out), dy = (a - b) * cap * 1.75, lean = -(a + b) * 9;
+    node.attr('opacity', q > 0 && b < 1 ? 1 : 0).attr('transform', a || b ? `translate(${x} ${(y + dy).toFixed(1)}) skewX(${lean.toFixed(2)}) translate(${-x} ${-y})` : null); return self;
+  }};
+  return self.seek(0);
+}
+/** The lines of a setIn(), first baseline cap-high under y: each rises `gap` s after the one before. */
+export function rows(parent, st, set, x, y, {color = C.white, gap = .12} = {}) {
+  const list = set.lines.map((line, i) => rise(parent, st, line, x, y + set.cap + i * set.pitch, set.size, {color, font: set.font, weight: set.weight}));
+  return {list, bottom: y + set.h, seek(t, at = 0, out = null) { list.forEach((r, i) => r.seek(snap(span(t, at + i * gap, .55)), out == null ? 0 : easeIn(span(t, out + i * .04, .25)))); }};
 }
 
 // ---------------------------------------------------------------- footage helpers

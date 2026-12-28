@@ -1,53 +1,229 @@
 {
  "id": "three",
  "title": "3D",
- "summary": "3D scenes in the modern editorial style: flat picture panels painted with the kit's studio-light tones (the light is in the picture, no glow), white frames and heavy white type, on near-black charcoal with grain. Motion lands on the 0.2 s beat with expo-out snaps and small overshoots; nothing drifts. Pass \"clear\": true for a transparent canvas over footage.",
- "usage": "{\"piece\": \"three/panel-ring\"} or {\"background\": {\"piece\": \"three/bokeh-sweep\"}}. Most take tones (kit tone names) and some take images (stills) and word. Files: library/themes/modern/three/pieces/.",
+ "summary": "Real 3D built from the user's own things: reels on a ring, an app on a phone, a product on its box, a name on a shopfront. Drawn in the colours of the video. Twenty are the whole picture for about 4 seconds; the last group stands round the speaker.",
+ "usage": "The whole picture: {\"piece\": \"three/phone\", \"start\": 4, \"end\": 8, \"cutaway\": true, \"props\": {\"image\": \"/projects/<project>/app.png\", \"text\": \"Your calendar, sorted\"}}. Round the speaker: {\"piece\": \"three/photos-around\", \"start\": 4, \"end\": 8, \"behind\": \"around\", \"props\": {\"items\": [{\"src\": \"/projects/<project>/1.jpg\"}, …]}}. \"times\" puts the steps on the words, in seconds from the start. Every picture is the user's own: with none, the drawn samples of the library would show, and the check says so. Files: library/themes/modern/three/pieces/.",
  "groups": [
-  "Panels",
-  "Type",
-  "Backdrops"
+  "Your work",
+  "Apps and sites",
+  "Shop and place",
+  "Teach and tell",
+  "Round the speaker",
+  "Earlier"
  ],
  "items": [
   {
+   "id": "reel-ring",
+   "name": "Reels on a ring",
+   "group": "Your work",
+   "piece": "three/reel-ring",
+   "description": "Your reels stand on a ring that turns one reel at a time; the one in front steps out and its views land under it. For \"my best videos\", an agency, a series. Props: items (3 to 8 of {src, name, views, likes}), unit (\"views\"). times: when it turns to the next reel (up to 3)."
+  },
+  {
+   "id": "case-deck",
+   "name": "Deck of work",
+   "group": "Your work",
+   "piece": "three/case-deck",
+   "description": "A deck of your work in depth: the front card flies off when you go on to the next one. For a portfolio, homes on sale, clients. Props: items (2 to 7 of {src, text, note}), text (the plate above). times: when each card flies off (up to 3)."
+  },
+  {
+   "id": "photo-slats",
+   "name": "Turning slats",
+   "group": "Your work",
+   "piece": "three/photo-slats",
+   "description": "One full-frame picture turns into the next, slat by slat, like an old street billboard. For before and after, or two or three kinds of what you do. Props: items (2 or 3 of {src, text}). times: when each new picture comes (1 or 2)."
+  },
+  {
+   "id": "gallery-walk",
+   "name": "Walk through a gallery",
+   "group": "Your work",
+   "piece": "three/gallery-walk",
+   "description": "The camera walks through a gallery of your work and stops at one picture. For \"look at what we did\", an exhibition of projects. Props: items (3 to 10 of {src}; the walk stops at the first one), text (the plate at the stop). times: when it stops."
+  },
+  {
+   "id": "video-wall",
+   "name": "Wall of videos",
+   "group": "Your work",
+   "piece": "three/video-wall",
+   "description": "A leaning wall of your videos slides past in columns, then steps back for the figure. For \"we made 240 videos\", a content plan, a year of work. Props: items (3 to 12 of {src, name, views, likes}), text (the figure), note (the line under it). times: the figure, the line."
+  },
+  {
+   "id": "three-reels",
+   "name": "Three reels on the chest",
+   "group": "Your work",
+   "piece": "three/three-reels",
+   "description": "Three of your reels stand on your chest and the best one steps forward. For your own videos, when the face has to stay in view. Props: items (3 of {src, name, views, likes}, the best one first), unit (\"views\"). times: when the best one steps forward.",
+   "over": true
+  },
+  {
+   "id": "podium",
+   "name": "Top three",
+   "group": "Your work",
+   "piece": "three/podium",
+   "description": "Third, second and first place rise, and each thing drops on its step; the winner turns. For a top three of dishes, products or services. Props: items (3 of {src, text}, first place first), text (the plate above). times: third place, second, first."
+  },
+  {
+   "id": "phone",
+   "name": "Phone with your app",
+   "group": "Apps and sites",
+   "piece": "three/phone",
+   "description": "A phone with your app on its screen turns to its side; a message springs off the screen on the word. For an app, a booking service, a shop. Props: image (a tall screenshot of the app, or a screen recording), text (the plate), alert ({title, text}: the message). times: the plate, the message."
+  },
+  {
+   "id": "laptop",
+   "name": "Laptop with your site",
+   "group": "Apps and sites",
+   "piece": "three/laptop",
+   "description": "A laptop opens on your site, comes closer and the page scrolls. For a site, an online course, a program. Props: image (a long screenshot of the page), text (the plate). times: when the plate lands."
+  },
+  {
+   "id": "app-layers",
+   "name": "App in layers",
+   "group": "Apps and sites",
+   "piece": "three/app-layers",
+   "description": "A screen of your app comes apart: its parts lift off one by one and are named. For \"how it works\", design, a tutorial. Props: image (a tall screenshot), items (1 to 3 of {text, from, to}: a part's name, and where it is in the picture, 0 the top edge to 1 the bottom one). times: when each part is named."
+  },
+  {
+   "id": "product-box",
+   "name": "Product box",
+   "group": "Shop and place",
+   "piece": "three/product-box",
+   "description": "Your product as a box: it drops, turns right round, and the price springs up beside it. For a shop, a brand, packaging. Props: front (a picture of the whole front of your box, 2:3), or image (a photo of the product) with name and note; details (2 lines on its side); price; text (the plate). times: the turn, the price, the plate."
+  },
+  {
+   "id": "shopfront",
+   "name": "Shopfront",
+   "group": "Shop and place",
+   "piece": "three/shopfront",
+   "description": "Your place as a shopfront: the letters of your name drop on the sign, your photo is in the window, the door opens. For a cafe, a salon, a shop. Props: name (up to 10 letters), image (in the window), door (a picture on the door), open (\"OPEN\"), text (the plate: the address). times: the plate, the door."
+  },
+  {
+   "id": "floor-plan",
+   "name": "Floor plan stands up",
+   "group": "Shop and place",
+   "piece": "three/floor-plan",
+   "description": "A plan stands up into rooms and the furniture drops in. For homes on sale, a renovation, furniture. Props: value and unit (the area), note (the rooms), walls (up to 24 of [x1, y1, x2, y2] in metres, from the user's plan), things (up to 16 of {kind, x, y, turn}; kind is bed, sofa, table, kitchen, wardrobe or chair). Without walls it is a sample flat, not theirs. times: when the area is said."
+  },
+  {
+   "id": "neighbourhood",
+   "name": "Your building in the quarter",
+   "group": "Shop and place",
+   "piece": "three/neighbourhood",
+   "description": "A quarter grows out of the ground, your building in the main colour, and a pin with your photo drops on it. For a cafe, a clinic, homes. The streets are made up: it says \"we are here\", not where. Props: image (the photo in the pin), text (the name), note (\"3 minutes on foot\"). times: when the pin lands, the name, the note."
+  },
+  {
+   "id": "billboard",
+   "name": "Billboard at night",
+   "group": "Shop and place",
+   "piece": "three/billboard",
+   "description": "A billboard over the city at night: its lights flicker on over your picture. For a launch, an offer, a brand. Props: image, lines (1 or 2 short lines on it), note (an offer: \"-20%\"); without lines the picture fills the board. times: when it lights up."
+  },
+  {
+   "id": "plans",
+   "name": "Prices side by side",
+   "group": "Shop and place",
+   "piece": "three/plans",
+   "description": "Two or three prices stand up, and the one you advise steps forward and turns. For services, courses, subscriptions. Props: items (2 or 3 of {name, price, points}: up to 3 short points each), pick (which one, counted from 1), action (the words on its button), text (the plate above). times: each plan, then the choice."
+  },
+  {
+   "id": "steps-cube",
+   "name": "Cube of steps",
+   "group": "Teach and tell",
+   "piece": "three/steps-cube",
+   "description": "A cube that turns to its next side on the word: every side a picture and a step. For two to four steps, services, days of a course. Props: items (2 to 4 of {src, text}). times: when it turns to each next side."
+  },
+  {
+   "id": "book",
+   "name": "Your guide as a book",
+   "group": "Teach and tell",
+   "piece": "three/book",
+   "description": "Your guide as a book: it turns to face you, opens and its pages go over. For a free guide, a course, a menu. Props: cover (a picture of the whole cover, about 2:3), or lines (the title, 1 or 2 lines) with image; pages (up to 5 of {src, text}: page pictures or names of the steps); text (the plate). times: when it opens, the plate, the second page, the third."
+  },
+  {
+   "id": "solid-word",
+   "name": "One solid word",
+   "group": "Teach and tell",
+   "piece": "three/solid-word",
+   "description": "One word as heavy solid letters that drop one by one. For the single word that matters: new, free, sale. Props: word (2 to 9 letters), text (the plate under it). times: when the plate lands."
+  },
+  {
+   "id": "clients-globe",
+   "name": "Clients round the world",
+   "group": "Teach and tell",
+   "piece": "three/clients-globe",
+   "description": "The globe turns to your city and lines fly from it to your clients, each with a face. For travel, online courses, delivery. Props: from ({lat, lon}), items (1 to 6 of {src, lat, lon}), text (the plate). times: when each client is named, up to 6; the plate comes with the second."
+  },
+  {
+   "id": "screen-behind",
+   "name": "Screen behind you",
+   "group": "Round the speaker",
+   "piece": "three/screen-behind",
+   "description": "A curved screen of tiles builds up behind you and flips to a second picture. For a place, a project, a graph you talk about. Give the entry \"behind\": \"around\". Props: items (1 or 2 of {src, text}). times: when the second picture comes.",
+   "over": true
+  },
+  {
+   "id": "windows-around",
+   "name": "Windows round you",
+   "group": "Round the speaker",
+   "piece": "three/windows-around",
+   "description": "Windows float round you: two behind the shoulders, two in front of the chest. For \"all my work on one screen\", tools, marketing. Give the entry \"behind\": \"around\". Props: items (2 to 4 of {src}: screenshots, photos or a clip; the last one is upright).",
+   "over": true
+  },
+  {
+   "id": "photos-around",
+   "name": "Photos round you",
+   "group": "Round the speaker",
+   "piece": "three/photos-around",
+   "description": "Your photos circle round you and pass behind the head, never over the face. For many clients, many works, years of it. Give the entry \"behind\": \"around\". Props: items (4 to 14 of {src}).",
+   "over": true
+  },
+  {
+   "id": "message-blocks",
+   "name": "Heavy messages",
+   "group": "Round the speaker",
+   "piece": "three/message-blocks",
+   "description": "Heavy speech bubbles turn over into place on your chest, one for each thing said. For questions and words of clients. Props: items (1 to 3 short lines, word for word from the speech). times: when each is said.",
+   "over": true
+  },
+  {
    "id": "lookbook-strips",
    "name": "Lookbook strips",
-   "group": "Panels",
+   "group": "Earlier",
    "piece": "three/lookbook-strips",
    "description": "Five tall picture strips with staggered heights flip about their vertical axes on the beat, in a scattered order, turning to new pictures; a big word builds across them letter by letter and drops out. word, tones, backs, images."
   },
   {
    "id": "card-slab",
    "name": "Card slab",
-   "group": "Panels",
+   "group": "Earlier",
    "piece": "three/card-slab",
    "description": "A deck of thin portrait picture cards seen three-quarter on fans open in depth card by card, turns a notch per beat, and closes back into one slab. count, tones."
   },
   {
    "id": "panel-ring",
    "name": "Panel ring",
-   "group": "Panels",
+   "group": "Earlier",
    "piece": "three/panel-ring",
    "description": "A carousel of ten tall picture panels on a ring, turning one panel per bar with a hard landing; the front panel gets a thin white frame. Loops. word, tones, images."
   },
   {
    "id": "frame-corridor",
    "name": "Frame corridor",
-   "group": "Backdrops",
+   "group": "Earlier",
    "piece": "three/frame-corridor",
    "description": "A slow even dolly down an endless gallery corridor of thin white portrait frames, studio-light pictures hanging on both walls and fading into the charcoal ahead. speed, tones."
   },
   {
    "id": "slab-word",
    "name": "Slab word",
-   "group": "Type",
+   "group": "Earlier",
    "piece": "three/slab-word",
    "description": "A big word built from tall white slabs (one per column of each heavy capital): letters drop in column by column in a scattered order, ghost until they lock solid, then drop out. word."
   },
   {
    "id": "bokeh-sweep",
    "name": "Bokeh sweep",
-   "group": "Backdrops",
+   "group": "Earlier",
    "piece": "three/bokeh-sweep",
    "description": "Out-of-focus warm and cool studio light over charcoal with a broad white light sweep crossing on a diagonal and lifting the discs it passes. Loops. count, tones, sweeps."
   }

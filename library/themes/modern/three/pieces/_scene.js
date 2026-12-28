@@ -12,7 +12,7 @@ const texCache = new Map();
 
 /** A studio-light picture (a kit TONE) as a canvas texture, w x h px, with fine grain. Cached. */
 export function toneTexture(name, w = 256, h = 512, seed = 1) {
-  const T = window.THREE, key = `${toneOf(name)}:${w}:${h}:${seed}`;
+  const T = window.THREE, key = `${toneOf(name)}:${TONES[toneOf(name)].stops[0]}:${w}:${h}:${seed}`;
   if (texCache.has(key)) return texCache.get(key);
   const tone = TONES[toneOf(name)], c = document.createElement('canvas'); c.width = w; c.height = h;
   const x = c.getContext('2d'), cx = tone.at[0] * w, cy = tone.at[1] * h, r = Math.hypot(w, h) * .95;
@@ -26,7 +26,7 @@ export function toneTexture(name, w = 256, h = 512, seed = 1) {
   texCache.set(key, tex); return tex;
 }
 
-/** Text drawn to a canvas texture: {tex, aspect}. Heavy Pliant capitals by default. */
+/** Text drawn to a canvas texture: {tex, aspect}. Heavy capitals by default. */
 export function textTexture(str, {size = 160, font = F.head, weight = 800, color = C.white, track = .04, pad = .2} = {}) {
   const T = window.THREE, c = document.createElement('canvas'), x = c.getContext('2d'), f = `${weight} ${size}px ${font}`;
   x.font = f; const chars = [...String(str)], ws = chars.map(ch => x.measureText(ch).width), w = ws.reduce((a, b) => a + b, 0) + track * size * Math.max(0, chars.length - 1);

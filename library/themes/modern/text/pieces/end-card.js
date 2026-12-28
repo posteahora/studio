@@ -1,28 +1,27 @@
-import {C, STEP, stage, g, mosaic, veil, words, label, rule, corners, fit, up, span, snap} from '../../kit.js';
+import {AIR, C, F, STEP, stage, plate, sliced, fit, capH, wrap, up, span, snap} from '../../kit.js';
 
-// The end card. A 2x2 mosaic of pictures wipes in cell by cell; the closing lines build over it in heavy
-// capitals; the action and handle sit below in tracked labels with a rule; a strip of small type at the foot.
+// The end card: a full field of the main colour. The closing words, very large, land one line after another and are cut
+// through; what to do next stands under them, and the last thing (a keyword, a handle) on a leaning plate. Props: lines
+// (one or two short ones), action, handle, strip (small, at the foot).
 export const meta = {duration: 5, live: true};
-export const defaults = {
-  lines: ['FOLLOW', 'FOR MORE'], action: 'NEW VIDEO EVERY WEEK', handle: '@YOURNAME', strip: 'SEE YOU NEXT TIME',
-  labels: ['THE END', 'FIN.'], tones: ['steel', 'ember', 'rose', 'teal'], images: [], field: 'charcoal',
-};
+export const defaults = {lines: ['RECORD', 'ONCE.'], action: 'Publish everywhere.', handle: 'Save this video', strip: ''};
 
 export function mount(el, props = defaults) {
-  const st = stage(el, {mode: 'tall', field: props.field}), {W, H, k} = st, lines = [].concat(props.lines).map(up);
-  const pics = g(st), mo = mosaic(st, pics, {tones: props.tones, images: props.images ?? []}), vl = veil(st, pics, .4);
-  const size = fit(lines, W * .82, 200 * (.6 + .4 * k)), block = words(st.root, lines, W / 2, H * .44, size, {lift: st});
-  const ry = block.bottom + 70 * (.6 + .4 * k), rl = rule(st.root, W / 2 - 90, ry, W / 2 + 90, ry, {width: 3});
-  const act = props.action ? label(st.root, W / 2, ry + 60 * (.6 + .4 * k), up(props.action), {size: 22 + 4 * k, anchor: 'middle', track: .3, lift: st}) : null;
-  const handle = props.handle ? label(st.root, W / 2, ry + 120 * (.6 + .4 * k), props.handle, {size: 36 + 6 * k, anchor: 'middle', track: .06, weight: 800, lift: st}) : null;
-  const strip = props.strip ? label(st.root, W / 2, H - 60 * (.6 + .4 * k), up(props.strip), {size: 18 + 4 * k, anchor: 'middle', track: .5, opacity: .8, lift: st}) : null;
-  const cl = corners(st, st.root, props.labels);
+  const st = stage(el, {mode: 'tall', field: 'signal'}), {H} = st, k = .55 + .45 * st.k, x = 120, o = {weight: 900, track: 0};
+  const lines = [].concat(props.lines ?? defaults.lines).map(up).slice(0, 3), size = fit(lines, 790, 252 * k * 100 / capH(100, o), o), cap = capH(size, o);
+  const words = lines.map((line, i) => sliced(st.root, st, line, x, H * .156 + cap + i * cap * 1.24, size, {shift: 18 * k}));
+  let y = H * .156 + cap + (lines.length - 1) * cap * 1.24 + 102 * k;
+  // A line that is only just too long is drawn a little smaller, rather than leaving one word alone under it.
+  const full = 81 * k * 100 / capH(100, o), whole = props.action ? fit(up(props.action), 790, full, o) : full, small = whole > full * .8 ? whole : full, said = props.action ? wrap(up(props.action), small, 790, o).slice(0, 3) : [], c2 = capH(small, o);
+  const next = said.map((line, i) => st.root.append('text').attr('x', x).attr('y', y + c2 + i * c2 * 1.42).attr('fill', C.onSignal).style('font', `900 ${small}px ${F.head}`).style('word-spacing', `${AIR}em`).text(line));
+  y += said.length ? c2 + (said.length - 1) * c2 * 1.42 + 150 * k : 40 * k;
+  const last = props.handle ? plate(st.root, st, String(props.handle), {x: x - 6, y, h: 162 * k, cap: 42 * k, max: 800, font: F.sans, weight: 700, fill: C.button, color: C.onButton}) : null;
+  const foot = props.strip ? st.root.append('text').attr('x', x).attr('y', H - 84 * k).attr('fill', C.onSignal).style('font', `700 ${36 * k}px ${F.sans}`).text(String(props.strip)) : null;
   return {seek(t) {
     st.tick(t);
-    mo.seek(t, 0); vl.attr('opacity', .4 * snap(span(t, .4, STEP)));
-    block.seek(t, {at: .6, step: .05});
-    rl.draw(snap(span(t, 1.5, STEP * 2)));
-    act?.attr('opacity', t > 1.7 ? 1 : 0); handle?.attr('opacity', t > 1.9 ? 1 : 0); strip?.attr('opacity', t > 2.2 ? .8 : 0);
-    cl(t, .5);
+    words.forEach((w, i) => w.seek(t >= .1 + i * STEP, snap(span(t, .5 + i * STEP * .6, STEP * 1.6))));
+    next.forEach((line, i) => line.attr('opacity', t > 1 + i * .1 ? 1 : 0));
+    last?.seek(snap(span(t, 1.3, STEP * 1.8)));
+    foot?.attr('opacity', t > 1.7 ? 1 : 0);
   }};
 }

@@ -92,11 +92,11 @@ video then gets that look. Without a reference your agent uses the default theme
 
 **Add something specific** (names are under each card in the **Library**: open a theme and look through its tabs)
 
-- *Put text_behind_slice on the hook* — big words behind you, sliced on the beat.
-- *Use neon_poster when I say "five ways"* — turns you into a game poster for a moment.
+- *Put word-cut on the hook* — a wall of colour behind you with your word on it, cut in two on the beat.
+- *Use magazine-cover when I introduce my client* — your shot is a magazine cover for a moment.
 - *Add the spatial windows effect behind me* — frosted glass windows float around you with live stats; it takes on
   the colours and fonts of whichever theme the video uses.
-- *Show feed_scroll when I mention my best reels*
+- *Show feed when I say nobody watches* — your video is swiped away in a feed and comes back as the one that took off.
 - *Add a bar chart of the numbers I say at 0:20*
 - *Glitch on every cut* · *cel shade the whole video* · *add a vhs look to the intro*
 

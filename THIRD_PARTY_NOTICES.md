@@ -9,6 +9,7 @@ keep their own licences. Each licence text sits beside the file it covers.
 | three.js 0.160.1 | `library/_shared/vendor/three-0.160.1.min.js` | `library/_shared/vendor/three-LICENSE.txt` |
 | GSAP 3.12.5 | `library/_shared/vendor/gsap-3.12.5.min.js` | `library/_shared/vendor/gsap-LICENSE.md` |
 | lottie-web 5.12.2 | `library/_shared/vendor/lottie-5.12.2.min.js` | `library/_shared/vendor/lottie-LICENSE.md` |
+| Land outlines: Natural Earth (public domain), from world-atlas 2.0.2 | `library/_shared/land.js` | `library/_shared/land-LICENSE.txt` |
 | YuNet face detector | `library/models/yunet/` | `library/models/yunet/YUNET-LICENSE` |
 | PP-HumanSeg person segmentation | `library/models/pphumanseg/` | `library/models/pphumanseg/LICENSE` |
 | Fonts | `library/**/fonts/` | `<family>-LICENSE.txt` next to each font file |

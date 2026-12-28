@@ -129,8 +129,10 @@ export function makeThemeFileService(deps: { db: Db; storage: ObjectStorage; cat
   const stylesOfTheme = (slug: string): CaptionStyleEntry[] | undefined =>
     deps.catalog
       .get(slug)
-      ?.categories.find((category) => category.id === 'captions')
-      ?.items.map(({ id, name, description, extra }) => ({ id, name, ...(description ? { description } : {}), ...(extra?.backed === true ? { backed: true as const } : {}) }));
+      // The retired ones too: they are off the menu, and still in the file it takes in.
+      ?.categories.filter((category) => category.id === 'captions')
+      .flatMap((category) => [...category.items, ...category.retired])
+      .map(({ id, name, description, extra }) => ({ id, name, ...(description ? { description } : {}), ...(extra?.backed === true ? { backed: true as const } : {}) }));
 
   return {
     codeAllowed: deps.allowCode,

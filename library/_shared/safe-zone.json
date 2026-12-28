@@ -1,4 +1,9 @@
 {
-  "_about": "Where TikTok, Reels and Shorts draw their own UI on a 1080x1920 frame: the top 220 px (search bar), the bottom 450 px (caption, name, buttons), 35 px each side, and the button column right of x 945 below y 1160. Graphics stay inside left..right, top..bottom; captions may go down to captionBottom. One source for library/_shared/placement.js, pipeline/qa.py, library/_shared/signature.py and pipeline/draft/player.js.",
-  "left": 35, "top": 220, "right": 1045, "rightLow": 945, "split": 1160, "bottom": 1470, "captionBottom": 1660
+  "_about": "Where the vertical-video apps draw their own UI on a 1080x1920 frame; everything that matters stays clear of it. \"platforms\" holds each app's numbers: the top bar, the sides, the button column (right of rightLow below y split) and the caption, name and buttons at the bottom (adsBottom: an ad has a call-to-action there too). A clip of someone talking is held to the strictest of the apps it is made for (all of them unless the storyboard's \"platforms\" names some): safeZone() in placement.js, safe_zone() in pipeline/settings.py and safeZoneOf() in packages/engine/src/check.ts work that out. The first line is for videos drawn from scenes, whose pieces are laid out to it, with the captions in a lane of their own down to captionBottom. Top, sides and adsBottom follow the platforms' published guidance for ads (Meta's ads guide, TikTok's in-feed template, Google's vertical safe zone): none publishes figures for ordinary posts, whose bottom is this project's own 450 px.",
+  "left": 35, "top": 220, "right": 1045, "rightLow": 945, "split": 1160, "bottom": 1470, "captionBottom": 1660,
+  "platforms": {
+    "instagram": {"left": 65, "top": 269, "right": 1015, "rightLow": 853, "split": 1152, "bottom": 1470, "adsBottom": 1248},
+    "tiktok": {"left": 120, "top": 240, "right": 960, "rightLow": 900, "split": 840, "bottom": 1470, "adsBottom": 1260},
+    "youtube": {"left": 48, "top": 288, "right": 888, "rightLow": 888, "split": 1152, "bottom": 1470, "adsBottom": 1248}
+  }
 }

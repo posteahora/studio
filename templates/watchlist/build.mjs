@@ -4,6 +4,7 @@
 // The rules it follows are in README.md, "The rules".
 import {copyFileSync, existsSync, mkdirSync, readFileSync, readdirSync, rmSync, writeFileSync} from 'node:fs';
 import {extname, join} from 'node:path';
+import {safeZone} from '../../library/_shared/placement.js';
 
 const WINDOW = {x: 70, y: 930, width: 940};                                  // library/ui/watchlist/ui.js
 const cardHeight = w => Math.round(w * 9 / 16) + Math.round(w * .185);       // library/ui/watchlist/overlays/pieces/video-card.js
@@ -86,11 +87,11 @@ export default async function build(ctx) {
   const head = {top: faces.bounds.y * 1920, bottom: (faces.bounds.y + faces.bounds.h) * 1920}, headHeight = head.bottom - head.top;
   // A head that is small enough but sits too low is lifted: the whole picture moves up until the chin clears the
   // window (the strip this opens at the very bottom of the frame shows the blurred backdrop).
-  const lift = Math.max(0, Math.ceil(head.bottom - (win.y - 15))), fits = head.top - headHeight * .12 - lift >= (title.length ? 400 : 220);   // .12: the forehead above the tracked face
+  const lift = Math.max(0, Math.ceil(head.bottom - (win.y - 15))), fits = head.top - headHeight * .12 - lift >= (title.length ? 400 : safeZone({footage: true}).top);   // .12: the forehead above the tracked face
   const framing = spec.framing ?? (fits ? 'full' : 'top'), layouts = [];
   if (framing === 'full' && lift) layouts.push({at: 0, x: 0, y: -lift, width: 1080, height: 1920, radius: 0, shadow: 0, ramp: 0, backdrop: 'blur'});
   if (framing === 'top') {
-    const y = title.length ? 440 : 240, room = win.y - 30 - y, scale = Math.max(.4, Math.min(1, room / (headHeight * 1.08)));
+    const y = title.length ? 440 : 290, room = win.y - 30 - y, scale = Math.max(.4, Math.min(1, room / (headHeight * 1.08)));
     layouts.push({at: 0, x: Math.round(540 - 540 * scale), y, width: Math.round(1080 * scale), height: room, radius: 28, shadow: 1, ramp: 0, backdrop: 'blur', focus: 1, face: [.5, .5]});
     if (!spec.framing) console.warn(`The speaker's head spans y ${Math.round(head.top)}-${Math.round(head.bottom)} (${Math.round(headHeight / 19.2)}% of the frame): too big or too low to sit above the media window (y ${win.y}) and under the title. The clip is shown in a smaller window instead. For the full-frame look, record with the phone further back: head about a quarter of the frame's height, chin above the middle.`);
   }

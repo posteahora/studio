@@ -17,7 +17,7 @@ the start, and do not read `make-video`, `video-rules` or `reference` in full: a
 | --- | --- | --- |
 | 1. Cut the raw take | `steps/1-cut.md` | the scan of the cut is clean and the job `footage` has run |
 | 2. Decide the moves | `steps/2-plan.md` | every move in the plan has a reason in the words |
-| 3. Write the storyboard | `steps/3-storyboard.md` | the save returns no `problems` |
+| 3. Write the storyboard | `steps/3-storyboard.md`, then `steps/3b-graphics.md` for anything drawn | the save returns no `problems` |
 | 4. Look at it | `steps/4-look.md` | you have seen a frame of every move and fixed what was wrong |
 | 5. Ask for approval | `steps/5-approval.md` | the link is sent, and you have stopped |
 | 6. Check the video | `steps/6-check.md` | the quality check passes and you have looked at its sheet |

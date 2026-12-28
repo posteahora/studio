@@ -201,7 +201,9 @@ export function buildTimeline(storyboard, cut = 'all', voice = null, viewing = {
       if (level) word.emph = level;
       if (shot.tone) word.tone = shot.tone;
     }
-    const placed = {...shot, visual: candidate.visual, overlay: candidate.overlay, background: candidate.background, effect: candidate.effect, status: candidate.status ?? 'draft',
+    // With a transition into it, a full screen stands open from its first frame instead of opening by itself.
+    const visual = shot.transition && candidate.visual?.piece ? {...candidate.visual, props: {...candidate.visual.props, opened: true}} : candidate.visual;
+    const placed = {...shot, visual, overlay: candidate.overlay, background: candidate.background, effect: candidate.effect, status: candidate.status ?? 'draft',
       candidateIndex: index, picked: index === pick, start: cursor, end: cursor + duration, words, audio, narrated};
     cursor += duration;
     return placed;
@@ -250,6 +252,17 @@ function checkTransition(transition, label, library) {
   const problems = [], names = [...(library.transitions ?? [])];
   if (!names.includes(transition?.name)) problems.push(`${label}: transition "${transition?.name}" is not in the theme. ${names.length ? 'Options: ' + names.join(', ') + '.' : 'This theme has no transitions.'}`);
   if (transition?.seconds != null && !(transition.seconds >= .1 && transition.seconds <= 3)) problems.push(`${label}: transition "seconds" must be between 0.1 and 3.`);
+  problems.push(...optionProblems(transition?.params, label, 'params'));
+  return problems;
+}
+const OPTION_NUMBERS = ['cut', 'top', 'bottom', 'line_at'], finite = v => typeof v === 'number' && Number.isFinite(v), share = v => finite(v) && v >= 0 && v <= 1;
+/** Problems with the options of a transition ("params") or an effect ("props"): an object, with numbers where a place in the frame is named. */
+function optionProblems(options, label, field) {
+  if (options == null) return [];
+  if (typeof options !== 'object' || Array.isArray(options)) return [`${label}: "${field}" must be an object, e.g. {"amount": 0.5}.`];
+  const problems = OPTION_NUMBERS.filter(k => options[k] != null && !(k === 'line_at' ? share : finite)(options[k])).map(k => `${label}: "${field}.${k}" must be a number from 0 to 1 (a height in the frame).`);
+  if (options.eye != null && !(Array.isArray(options.eye) && options.eye.length === 2 && options.eye.every(share))) problems.push(`${label}: "${field}.eye" must be two numbers from 0 to 1, [x, y]: where the round of the letter is in the frame.`);
+  if (options.box != null && !(Array.isArray(options.box) && options.box.length === 4 && options.box.every(finite))) problems.push(`${label}: "${field}.box" must be four numbers, [x, y, width, height].`);
   return problems;
 }
 
@@ -362,18 +375,33 @@ export function faceSeen(track, t, gap = .3) {
   const near = lo > 0 && Math.abs(track[lo - 1][0] - t) < Math.abs(track[lo][0] - t) ? track[lo - 1] : track[lo];
   return Math.abs(near[0] - t) <= gap && !(near[5] > .2);     // [5]: seconds since a real detection (a held box; QA only, so strict)
 }
-/** Punch-in at time t: {scale, cx, cy}. Zooms ease in and out and push toward the speaker's face. */
+/**
+ * The point the zoom at time t grows from, 0..1 of the footage. It brings the speaker's face to the middle of the width, as far
+ * as the edges of the footage allow, and keeps the eyes at their height. The camera aims once, at where the face is on average
+ * while the zoom lasts: following every sample of the track would make the picture tremble.
+ */
+function aimOf(storyboard, track, zoom) {
+  // Zooms that overlap are one camera move, so they share their aim and their closest point.
+  let from = zoom.start, to = zoom.end, peak = zoom.scale;
+  for (const z of [...storyboard.zooms].sort((a, b) => a.start - b.start)) if (z.start < to && z.end > from) { from = Math.min(from, z.start); to = Math.max(to, z.end); peak = Math.max(peak, z.scale); }
+  const during = (track ?? []).filter(s => s[0] >= from && s[0] <= to), seen = during.filter(s => !(s[5] > .2)), used = seen.length ? seen : during;
+  const held = faceAt(track, zoom.start), mean = middle => used.reduce((sum, s) => sum + middle(s), 0) / used.length;
+  const x = used.length ? mean(s => s[1] + s[3] / 2) : held.x + held.w / 2, y = used.length ? mean(s => s[2] + s[4] / 2) : held.y + held.h / 2;
+  return {cx: peak > 1 ? Math.max(0, Math.min(1, (peak * x - .5) / (peak - 1))) : x, cy: y};
+}
+/** Punch-in at time t: {scale, cx, cy}. Zooms ease in and out and push toward the speaker's face (aimOf). */
 export function zoomAt(storyboard, track, t) {
-  let scale = 1;
+  let scale = 1, closest = null;
   for (const zoom of storyboard.zooms ?? []) {
     // "ramp" eases both ends; "rampIn" / "rampOut" set one end, and 0 is a hard punch (for a zoom that starts or stops on a jump cut).
     const half = (zoom.end - zoom.start) / 2, into = Math.min(zoom.rampIn ?? zoom.ramp ?? .22, zoom.rampIn != null ? 2 * half : half), out = Math.min(zoom.rampOut ?? zoom.ramp ?? .22, zoom.rampOut != null ? 2 * half - (zoom.rampIn != null ? into : 0) : half);
     if (t < zoom.start - 1e-6 || t >= zoom.end - 1e-6) continue;
     const edge = (x, ramp) => ramp > 0 ? smoothstep(x / ramp) : 1;
-    scale = Math.max(scale, 1 + (zoom.scale - 1) * Math.min(edge(t - zoom.start, into), edge(zoom.end - t, out)));
+    const now = 1 + (zoom.scale - 1) * Math.min(edge(t - zoom.start, into), edge(zoom.end - t, out));
+    if (now > scale) { scale = now; closest = zoom; }
   }
   const face = faceAt(track, t);
-  return {scale, cx: face.x + face.w / 2, cy: face.y + face.h / 2};
+  return {scale, ...(closest ? aimOf(storyboard, track, closest) : {cx: face.x + face.w / 2, cy: face.y + face.h / 2})};
 }
 /** Where a point (0..1) of the footage lands once the zoom at time t is applied. */
 export const zoomed = (zoom, x, y) => ({x: (x - zoom.cx) * zoom.scale + zoom.cx, y: (y - zoom.cy) * zoom.scale + zoom.cy});
@@ -383,21 +411,28 @@ export function buildFootageTimeline(storyboard, words = [], faces = null) {
   // An overlay that ends after the clip does is simply still up on the last frame (it does not play its exit).
   // "behind": "around" (pieces that wrap round the speaker, e.g. a ring of cards) plays as two overlays: the far half of
   // the piece behind the person and the near half in front of them (the piece draws one half for props.part).
+  // A transition on the cut where a full screen starts or ends does the opening or the closing: the piece stands open there.
+  const cutTimes = Float64Array.from(storyboard.transitions ?? [], t => Number(t.at)).sort();
+  const cutAt = at => { let lo = 0, hi = cutTimes.length; while (lo < hi) { const mid = (lo + hi) >> 1; if (cutTimes[mid] <= at - .1) lo = mid + 1; else hi = mid; } return lo < cutTimes.length && cutTimes[lo] < at + .1; };
   const overlays = (storyboard.overlays ?? []).flatMap((o, i) => {
-    const one = {...o, index: i, life: o.end - o.start, end: Math.min(o.end, duration)};
+    const one = {...o, index: i, life: o.end - o.start, end: Math.min(o.end, duration), ...(o.cutaway && !o.cell && (cutAt(o.start) || cutAt(o.end)) ? {props: {...o.props, ...(cutAt(o.start) ? {opened: true} : {}), ...(cutAt(o.end) ? {stays: true} : {})}} : {})};
     return o.behind !== 'around' ? [one] : [{...one, behind: 'person', props: {...o.props, part: 'back'}}, {...one, behind: false, props: {...o.props, part: 'front'}}];
   });
   // Effects change the footage only, so captions and graphics stay sharp and in place. "layer": "all" opts an effect into hitting everything.
   const events = (storyboard.effects ?? []).map(e => ({effect: e.name, amount: e.amount ?? .6, where: e.where ?? 'pulse', layer: e.layer === 'all' ? 'all' : 'footage', start: Math.round(e.at * format.fps), end: Math.round((e.at + (e.seconds ?? .3)) * format.fps), ...(e.theme ? {theme: e.theme} : {}), ...(e.props ? {props: e.props} : {})}));
+  // A picture that parts along a line parts under the chin, where the face stands just before the cut.
+  const underChin = at => { const f = faces?.track?.length ? faceInFrame(storyboard, faces.track, Math.max(0, at - 1 / format.fps), format) : null; return f ? {cut: Math.round(Math.min(.8, Math.max(.4, f.y + f.h + .035)) * 1000) / 1000} : {}; };
   // Shader transitions sit on a cut in the picture, e.g. where a full-screen cutaway starts or ends.
-  const cuts = (storyboard.transitions ?? []).map(t => ({name: t.name, frame: Math.round(t.at * format.fps), frames: Math.max(2, Math.round((t.seconds ?? .4) * format.fps)), params: t.params, ...(t.theme ? {theme: t.theme} : {})}));
+  const cuts = (storyboard.transitions ?? []).map(t => ({name: t.name, frame: Math.round(t.at * format.fps), frames: Math.max(2, Math.round((t.seconds ?? .4) * format.fps)), params: ['frame_cut', 'bolt_crack', 'open_on_line'].includes(t.name) && t.params?.cut == null ? {...t.params, ...underChin(t.at)} : t.params, ...(t.theme ? {theme: t.theme} : {})}));
   // Caption words may be marked from the storyboard: "emphasis" (word numbers, or {number: level}; level 2 stands alone) and "captionBreaks" (a new phrase starts at these words).
   const levels = Array.isArray(storyboard.emphasis) ? Object.fromEntries(storyboard.emphasis.map(i => [i, 1])) : storyboard.emphasis ?? {}, breaks = new Set(storyboard.captionBreaks ?? []);
   // A caption-track entry with "tone" (e.g. "light" or "claude" while the backdrop is light) gives that tone to the words spoken in it; styles that know tones draw them in dark ink.
   const tones = (storyboard.captionTrack ?? []).filter(c => c.tone), toneAt = t => tones.find(c => t >= c.start && t < c.end)?.tone;
-  const marked = Object.keys(levels).length || breaks.size || tones.length ? words.map((w, i) => ({...w, ...(levels[i] ? {emph: levels[i], solo: levels[i] >= 2} : {}), ...(breaks.has(i) || (i && toneAt(w.start) !== toneAt(words[i - 1].start)) ? {breakBefore: true} : {}), ...(toneAt(w.start) ? {tone: toneAt(w.start)} : {})})) : words;   // a phrase never mixes tones: it would carry dark ink onto the dark backdrop
+  // "label" ("Step 1") goes the same way to the words spoken in it; a style with room for a label draws it above them.
+  const labels = (storyboard.captionTrack ?? []).filter(c => typeof c.label === 'string' && c.label.trim()), labelAt = t => labels.find(c => t >= c.start && t < c.end)?.label.trim();
+  const marked = Object.keys(levels).length || breaks.size || tones.length || labels.length ? words.map((w, i) => ({...w, ...(levels[i] ? {emph: levels[i], solo: levels[i] >= 2} : {}), ...(breaks.has(i) || (i && (toneAt(w.start) !== toneAt(words[i - 1].start) || labelAt(w.start) !== labelAt(words[i - 1].start))) ? {breakBefore: true} : {}), ...(toneAt(w.start) ? {tone: toneAt(w.start)} : {}), ...(labelAt(w.start) ? {label: labelAt(w.start)} : {})})) : words;   // a phrase never mixes tones: it would carry dark ink onto the dark backdrop
   const sounds = soundCues(storyboard, duration);
-  return {footage: true, duration, format, words: marked.filter(w => w.start < duration - .02), overlays, events, cuts, sounds, music: storyboard.music ?? null, voiceLufs: storyboard.voiceLufs, voiceEq: storyboard.voiceEq ?? null, voiceGains: storyboard.voiceGains ?? [], layouts: Boolean(storyboard.layouts), track: faces?.track ?? null, estimated: 0};
+  return {footage: true, duration, format, words: marked.filter(w => w.start < duration - .02), overlays, events, cuts, sounds, music: storyboard.music ?? null, voiceLufs: storyboard.voiceLufs, voiceEq: storyboard.voiceEq ?? null, voiceGains: storyboard.voiceGains ?? [], layouts: Boolean(storyboard.layouts) || raisedOverlays(storyboard).length > 0, track: faces?.track ?? null, estimated: 0};
 }
 
 // ---------- footage layouts: the clip as a card, in half the frame, picture-in-picture, or side by side ----------
@@ -405,17 +440,18 @@ export function buildFootageTimeline(storyboard, words = [], faces = null) {
 // All numbers are frame pixels (1080x1920). A layout is where the clip's window sits; the clip always fills
 // its window (cropped, never stretched), and "face": [u, v] says where in the window the speaker's face should sit.
 
-/** The named layouts. Any field can be overridden on a keyframe: x, y, width, height, rotate (degrees), radius, shadow (0..1), border (px), face, zoom, second. */
+/** The named layouts. Any field can be overridden on a keyframe: x, y, width, height, rotate (degrees), slant (px the top edge leans to the right), radius, shadow (0..1), border (px), face, zoom, second. */
 export const LAYOUT_PRESETS = {
-  full: {x: 0, y: 0, width: 1080, height: 1920, rotate: 0, radius: 0, shadow: 0, border: 0, focus: 0, face: [.5, .45], zoom: 1},
+  full: {x: 0, y: 0, width: 1080, height: 1920, rotate: 0, slant: 0, radius: 0, shadow: 0, border: 0, focus: 0, face: [.5, .45], zoom: 1},
   card: {x: 120, y: 190, width: 840, height: 1200, shadow: 1, focus: 1, face: [.5, .46]},
   top: {x: 0, y: 0, width: 1080, height: 960, focus: 1, face: [.5, .52]},
   bottom: {x: 0, y: 960, width: 1080, height: 960, focus: 1, face: [.5, .5]},
   pip: {x: 680, y: 1150, width: 330, height: 440, shadow: 1, focus: 1, face: [.5, .48]},
+  window: {x: 200, y: 262, width: 680, height: 850, slant: 118, focus: 1, face: [.5, .46]},
   split: {x: 48, y: 480, width: 480, height: 800, shadow: 1, focus: 1, face: [.5, .46], second: {x: 552, y: 480, width: 480, height: 800, raw: true}},
 };
 const EASES = {glide: x => 1 - Math.pow(1 - x, 4), smooth: smoothstep, linear: x => x, back: x => { const c = 1.70158; return 1 + (c + 1) * Math.pow(x - 1, 3) + c * Math.pow(x - 1, 2); }};
-const NUMS = ['x', 'y', 'width', 'height', 'rotate', 'radius', 'shadow', 'border', 'focus', 'fx', 'fy', 'zoom'];
+const NUMS = ['x', 'y', 'width', 'height', 'rotate', 'slant', 'radius', 'shadow', 'border', 'focus', 'fx', 'fy', 'zoom'];
 /** A keyframe as a full state: preset, then its own overrides. */
 function layoutTarget(key) {
   const preset = LAYOUT_PRESETS[key.to ?? 'full'] ?? LAYOUT_PRESETS.full, m = {...LAYOUT_PRESETS.full, ...preset, ...key}, face = key.face ?? preset.face ?? LAYOUT_PRESETS.full.face;
@@ -451,22 +487,58 @@ function layoutAt(storyboard, t) {
   state.full = !state.second && Math.abs(state.x) < .01 && Math.abs(state.y) < .01 && Math.abs(state.width - 1080) < .01 && Math.abs(state.height - 1920) < .01 && Math.abs(state.rotate) < .001;
   return state;
 }
+// "raise": true on an overlay that stands on a field of colour under the face (the modern theme's objects): the picture
+// moves up as the field arrives and back down as it leaves, so the chin stays clear of the field. The top of the head
+// never leaves the frame. The field's edge and its timing are the ones library/themes/modern/objects.js draws with.
+export const FIELD = {left: 1172, right: 1032, arrive: .5, leave: .36, tail: .42};
+const raisedOverlays = storyboard => (Array.isArray(storyboard.overlays) ? storyboard.overlays : []).filter(o => o?.raise === true && o.end > o.start);
+const raises = new WeakMap();
+/** How many pixels an overlay lifts the picture: one height for its whole time, from where the head stands meanwhile. */
+function raiseOf(storyboard, overlay, track, format) {
+  let known = raises.get(overlay); if (known && known.track === track && known.storyboard === storyboard) return known.px;
+  const W = format.width, H = format.height, ks = H / 1920; let chin = 0, top = Infinity;
+  for (let i = 0; i <= 8; i++) {
+    const t = overlay.start + (overlay.end - overlay.start) * i / 8; if (track?.length && !faceSeen(track, t)) continue;
+    const head = headOf(faceAt(track, t)), face = faceAt(track, t), {panes: [p], full} = panesAt(storyboard, track, t, format, false); if (!full) continue;
+    const x = ((face.x + face.w / 2) * W * p.s + p.tx) / W, edge = (FIELD.left + (FIELD.right - FIELD.left) * x) * ks;
+    chin = Math.max(chin, head.bottom * H * p.s + p.ty - (edge - 46 * ks)); top = Math.min(top, head.top * H * p.s + p.ty);
+  }
+  const px = Math.max(0, Math.min(chin, top - 24 * ks)); known = {track, storyboard, px: Number.isFinite(px) ? px : 0}; raises.set(overlay, known); return known.px;
+}
+/** How far the picture stands raised at time t, in frame pixels. */
+export function raiseAt(storyboard, track, t, format = DEFAULT_FORMAT) {
+  let px = 0;
+  for (const o of raisedOverlays(storyboard)) {
+    if (t < o.start || t >= o.end) continue;
+    const a = Math.min(1, (t - o.start) / FIELD.arrive), b = Math.max(0, Math.min(1, (t - (o.end - FIELD.tail)) / FIELD.leave));
+    px = Math.max(px, raiseOf(storyboard, o, track, format) * (a >= 1 ? 1 : 1 - 2 ** (-10 * a)) * (1 - b ** 3));
+  }
+  return px;
+}
 /**
  * The clip's windows ("panes") at time t, with the zoom folded in. Each: {x, y, width, height, rotate, radius, shadow, border, k, raw,
  * s, tx, ty (the clip inside its window: scale and offset, window pixels), m: [a, b, c, d, e, f] (clip pixel -> frame pixel, CSS matrix order)}.
  * Shared by the draft player and the combiner so both place the picture identically.
  */
-export function panesAt(storyboard, track, t, format = DEFAULT_FORMAT) {
-  const state = layoutAt(storyboard, t), zoom = zoomAt(storyboard, track, t), W = format.width, H = format.height;
+export function panesAt(storyboard, track, t, format = DEFAULT_FORMAT, raised = true) {
+  const state = layoutAt(storyboard, t), zoom = zoomAt(storyboard, track, t), face = faceAt(track, t), W = format.width, H = format.height;
+  // The face in the footage, and where the zoom alone puts it.
+  const at = {x: face.x + face.w / 2, y: face.y + face.h / 2}, shown = zoomed(zoom, at.x, at.y);
+  const windowed = r => r.width < W - 1 || r.height < H - 1, head = headOf(face);
   const pane = (r, extra) => {
-    const s0 = Math.max(r.width / W, r.height / H), s = s0 * zoom.scale * state.zoom, fcx = zoom.cx * W, fcy = zoom.cy * H;
-    const nx = r.width / 2 + (fcx - W / 2) * s0, ny = r.height / 2 + (fcy - H / 2) * s0, px = nx + (state.fx * r.width - nx) * state.focus, py = ny + (state.fy * r.height - ny) * state.focus;
-    const tx = Math.min(0, Math.max(r.width - W * s, px - fcx * s)), ty = Math.min(0, Math.max(r.height - H * s, py - fcy * s));
+    const s0 = Math.max(r.width / W, r.height / H), wanted = s0 * zoom.scale * state.zoom;
+    // In a window the head always stands whole, with the shoulders where they fit: a zoom goes no further than that.
+    const s = windowed(r) ? Math.max(s0, Math.min(wanted, r.height * .94 / ((head.shoulders - head.top) * H))) : wanted, fcx = at.x * W, fcy = at.y * H;
+    const nx = r.width / 2 + (shown.x - .5) * W * s0, ny = r.height / 2 + (shown.y - .5) * H * s0, px = nx + (state.fx * r.width - nx) * state.focus, py = ny + (state.fy * r.height - ny) * state.focus;
+    const tx = Math.min(0, Math.max(r.width - W * s, px - fcx * s)), room = windowed(r) ? Math.max(0, Math.min(r.height * .06, (r.height - (head.bottom - head.top) * H * s) / 2)) - head.top * H * s : -Infinity;
+    const lift = windowed(r) ? Math.min(Math.max(py - fcy * s, room), Math.max(room, r.height - head.shoulders * H * s)) : py - fcy * s, ty = Math.min(0, Math.max(r.height - H * s, lift));
     const a = (r.rotate ?? 0) * Math.PI / 180, cos = Math.cos(a), sin = Math.sin(a), cx = r.x + r.width / 2, cy = r.y + r.height / 2, lx = tx - r.width / 2, ly = ty - r.height / 2;
     return {x: r.x, y: r.y, width: r.width, height: r.height, rotate: r.rotate ?? 0, s, tx, ty, m: [s * cos, s * sin, -s * sin, s * cos, cx + cos * lx - sin * ly, cy + sin * lx + cos * ly], ...extra};
   };
-  const panes = [pane(state, {radius: state.radius, shadow: state.shadow, border: state.border, k: 1, raw: false})];
+  const panes = [pane(state, {slant: state.slant, radius: state.radius, shadow: state.shadow, border: state.border, k: 1, raw: false})];
   if (state.second) panes.push(pane(state.second, {radius: state.radius, shadow: state.shadow, border: state.border, k: state.second.k, raw: state.second.raw}));
+  const up = raised && state.full ? raiseAt(storyboard, track, t, format) : 0;
+  if (up) { panes[0].ty -= up; panes[0].m[5] -= up; }
   return {panes, backdrop: state.backdrop ?? 'blur', full: state.full, zoom};
 }
 /**
@@ -476,8 +548,8 @@ export function panesAt(storyboard, track, t, format = DEFAULT_FORMAT) {
  */
 export function windowsAt(storyboard, track, t, format = DEFAULT_FORMAT) {
   const {panes, backdrop, full} = panesAt(storyboard, track, t, format), round = n => Math.round(n * 1000) / 1000;
-  if (full && panes[0].s <= 1.001) return null;
-  return {backdrop, full, panes: panes.map(p => ({x: round(p.x), y: round(p.y), width: round(p.width), height: round(p.height), rotate: round(p.rotate), radius: round(p.radius),
+  if (full && panes[0].s <= 1.001 && panes[0].ty > -2) return null;
+  return {backdrop, full, panes: panes.map(p => ({x: round(p.x), y: round(p.y), width: round(p.width), height: round(p.height), rotate: round(p.rotate), ...(p.slant ? {slant: round(p.slant)} : {}), radius: round(p.radius),
     shadow: round(p.shadow), border: round(p.border), k: round(p.k), raw: p.raw, m: p.m.map(v => Math.round(v * 1e5) / 1e5)}))};
 }
 /**
@@ -499,6 +571,13 @@ export function shutterStates(storyboard, track, t, format = DEFAULT_FORMAT, at 
   const n = Math.max(3, Math.min(12, Math.ceil(far / 5)));
   return Array.from({length: n}, (_, i) => (at ?? (time => zoomAt(storyboard, track, time)))(from + open * i / (n - 1)));
 }
+/** The whole head and the shoulders, from the tracked face box (which runs from the forehead to the chin): 0..1 of the footage's height. */
+export const headOf = face => ({top: Math.max(0, face.y - face.h * .32), bottom: Math.min(1, face.y + face.h * 1.03), shoulders: Math.min(1, face.y + face.h * 1.6)});
+/** How much of the head the clip's window cuts off at time t, 0..1 of the head's height (0 where the clip fills the frame). */
+export function headCut(storyboard, track, t, format = DEFAULT_FORMAT) {
+  const head = headOf(faceAt(track, t)), {panes, full} = panesAt(storyboard, track, t, format), p = panes[0], H = format.height; if (full) return 0;
+  const top = head.top * H * p.s + p.ty, bottom = head.bottom * H * p.s + p.ty; return (Math.max(0, -top) + Math.max(0, bottom - p.height)) / Math.max(1, bottom - top);
+}
 /** Where the face is in the finished frame at time t (0..1 of the frame), after zooms and layouts. */
 export function faceInFrame(storyboard, track, t, format = DEFAULT_FORMAT) {
   const face = faceAt(track, t), {panes} = panesAt(storyboard, track, t, format), [a, b, c, d, e, f] = panes[0].m, W = format.width, H = format.height;
@@ -518,7 +597,7 @@ export function authoredEvents(storyboard, edl = null, merge = .15) {
     if (/scrim/.test(o.piece)) continue;
     ts.push(o.start); const p = o.props ?? {};
     const list = v => Array.isArray(v) ? v : [];      // a prop of the same name can be a number in another piece (hud/data-stream rows: 11)
-    const cues = [...list(p.times), ...list(p.lines).map(l => l?.at), ...list(p.items).map(i => i?.at), ...list(p.rows).map(i => i?.at), p.typeAt, p.sendAt, p.postAt, p.pressAt, p.cutAt, p.sortAt, p.bAt, p.swapAt, p.note?.at];
+    const cues = [...list(p.times), ...list(p.lines).map(l => l?.at), ...list(p.items).map(i => i?.at), ...list(p.rows).map(i => i?.at), p.typeAt, p.sendAt, p.postAt, p.pressAt, p.cutAt, p.sortAt, p.bAt, p.swapAt, p.answerAt, p.winAt, p.wasAt, p.nowAt, p.tapAt, p.note?.at];
     for (const c of cues) if (typeof c === 'number') ts.push(o.start + c - (o.offset ?? 0));
   }
   const all = ts.filter(t => t >= 0 && t < D).sort((a, b) => a - b), out = [];
@@ -537,6 +616,79 @@ export function projectStats(storyboard, edl = null) {
 /** A file inside the project, as a storyboard or a data file names it: "footage.mp4", "edit/clean.mp4". Plain steps down from the project's folder, nothing else. */
 export const isProjectFile = path => typeof path === 'string' && path.length <= 300 && !/[\\\u0000-\u001f]/.test(path) && path.split('/').every(step => step && !/^[.-]/.test(step));
 
+/** A piece that plays the user's own video inside a drawn scene (library/_shared/common/moments). */
+export const isMoment = overlay => typeof overlay?.piece === 'string' && overlay.piece.startsWith('moments/');
+/** What a moment needs from its storyboard entry, as sentences. It is the whole picture for a few seconds, words included. */
+function momentProblems(o, name, storyboard) {
+  const out = [], length = o.end - o.start, hidden = (Array.isArray(storyboard.captionTrack) ? storyboard.captionTrack : []).some(c => c?.hide && c.start <= o.start + .25 && c.end >= o.end - .25);
+  if (o.cutaway !== true || o.region || o.behind || o.raise) out.push(`${name}: a moment is the whole picture: give it "cutaway": true, and no "region", "behind" or "raise".`);
+  if (length < 2.4 || length > 8) out.push(`${name}: a moment runs 2.4 to 8 seconds (4 is its own pace), this one ${+length.toFixed(2)} s.`);
+  if (storyboard.captions && !hidden) out.push(`${name}: a moment has words of its own, and the captions would lie over them. Add {"start": ${o.start}, "end": ${o.end}, "hide": true} to "captionTrack".`);
+  const other = (Array.isArray(storyboard.overlays) ? storyboard.overlays : []).find(p => isObject(p) && p !== o && isMoment(p) && p.start < o.end && o.start < p.end);
+  if (other) out.push(`${name}: another moment ("${other.piece}") plays at the same time. Give each its own stretch.`);
+  return out;
+}
+
+/** How many pictures of the user's these overlays of `posteahora-launch` need; without them they draw samples, which are for the library's pages only. */
+export const OWN_PICTURES = {'overlays/examples': 4, 'overlays/before-after': 2};
+function pictureProblems(o, name) {
+  const wanted = Object.hasOwn(OWN_PICTURES, o.piece) ? OWN_PICTURES[o.piece] : 0, images = Array.isArray(o.props?.images) ? o.props.images : [], own = images.filter(src => typeof src === 'string' && /^\/projects\/|^https:\/\//.test(src)).length;
+  return own >= wanted ? [] : [`${name}: give it "images", ${wanted} pictures of the user's own (${own} given), each by its address from the root ("/projects/<name>/img/before.jpg"); without them the library's samples would show. No such pictures? Ask the user for them, or choose another piece.`];
+}
+
+/**
+ * The figures and the words of the video itself that each piece of `posteahora-launch` shows, by prop: one list for every look, or a list per look with the rest under `any`.
+ * The library shows these pieces with samples, which must never be told to somebody's viewers as true.
+ */
+export const OWN_FIGURES = {
+  'd3/rise': {talk: ['names', 'values'], any: ['labels', 'values']}, 'd3/versus': ['values', 'amounts', 'labels'], 'd3/shares': ['labels', 'values'],
+  'd3/funnel': {cutout: ['values', 'share'], any: ['values', 'labels']}, 'd3/best-time': {cutout: ['best', 'from', 'to'], any: ['days', 'hours', 'grid', 'best']},
+  'overlays/growth': {talk: ['to'], bolt: ['to'], any: ['gain']}, 'overlays/time-saved': ['before', 'after'], 'overlays/price': ['before', 'after'],
+  'three/many-reels': {talk: ['asks'], ui: [], any: ['title']}, 'three/every-network': {ui: ['nets'], cutout: ['days', 'week'], any: ['nets', 'title']}, 'three/round-speaker': {bolt: ['title'], cutout: ['title'], any: []},
+  'moments/one-ask': ['ask', 'title', 'lines'], 'moments/three-asks': ['asks', 'title', 'lines'],
+  'moments/look-pick': {talk: ['names', 'say', 'lines'], ui: ['names', 'button', 'lines'], cutout: ['names', 'note', 'lines'], any: ['names', 'lines']},
+  'moments/plan-yes': {talk: ['parts', 'at', 'titles', 'plan', 'yes', 'title', 'lines'], any: ['parts', 'at', 'titles', 'ask', 'approved', 'title', 'lines']},
+};
+function figureProblems(o, name, variant) {
+  const all = Object.hasOwn(OWN_FIGURES, o.piece) ? OWN_FIGURES[o.piece] : [], wanted = Array.isArray(all) ? all : (Object.hasOwn(all, variant) ? all[variant] : all.any), props = isObject(o.props) ? o.props : {};
+  const missing = wanted.filter(prop => props[prop] === undefined || props[prop] === '' || (Array.isArray(props[prop]) && !props[prop].some(v => v !== '')));
+  return missing.length ? [`${name}: write ${missing.map(prop => `"${prop}"`).join(', ')} in its props, as the person says it; without that the library's samples would show as if they were true.`] : [];
+}
+
+/**
+ * What each 3D scene (of `modern`, and the last four of `posteahora-launch`) shows of the user's: a prop with a picture ("image"), the "src" of every entry of "items", or, with a
+ * list, any one of its props. The library shows these scenes with drawn samples, which must never end up in somebody's video.
+ */
+export const OWN_THINGS = {
+  ...Object.fromEntries(['reel-ring', 'case-deck', 'photo-slats', 'gallery-walk', 'video-wall', 'three-reels', 'podium', 'steps-cube', 'screen-behind', 'windows-around', 'photos-around', 'clients-globe'].map(id => [`three/${id}`, ['items']])),
+  ...Object.fromEntries(['phone', 'laptop', 'app-layers', 'shopfront', 'neighbourhood', 'billboard'].map(id => [`three/${id}`, ['image']])),
+  'three/product-box': ['image', 'front'], 'three/book': ['image', 'cover'], 'three/floor-plan': ['walls'],
+  ...Object.fromEntries(['many-reels', 'from-chat', 'every-network', 'round-speaker'].map(id => [`three/${id}`, ['items']])),
+};
+function sampleProblems(o, name) {
+  const wanted = Object.hasOwn(OWN_THINGS, o.piece) ? OWN_THINGS[o.piece] : null, props = isObject(o.props) ? o.props : {}, own = src => typeof src === 'string' && src !== '' && !src.startsWith('/library/_shared/sample/');
+  if (!wanted) return [];
+  if (wanted[0] === 'walls') return Array.isArray(props.walls) && props.walls.length ? [] : [`${name}: without "walls" it draws a made-up flat. Give the walls of the user's own plan as [x1, y1, x2, y2] in metres, or show a photo of the place instead.`];
+  if (wanted[0] === 'items') {
+    const items = Array.isArray(props.items) ? props.items : [], bare = items.findIndex(item => !own(item?.src));
+    return items.length && bare < 0 ? [] : [`${name}: ${items.length ? `entry ${bare + 1} of "items" has no picture` : 'it has no "items"'}. Give every entry a "src": a photo, a screenshot or a clip of the user's own. Too few of them? Choose another piece.`];
+  }
+  return wanted.some(key => own(props[key])) ? [] : [`${name}: give it the user's own picture in ${wanted.map(key => `"${key}"`).join(' or ')}; without one the library's sample would show. No such picture? Ask the user for it, or choose another piece.`];
+}
+
+/**
+ * What a piece's catalog entry asks for: `variant`, the look of the theme it is drawn for, and `images`, the least number of the user's own
+ * pictures it shows. Without them the library's samples would stand in somebody's video. `needs` of a library: piece → {variant, images}.
+ * A `variant` of null: the piece is borrowed from another theme, whose looks this video does not wear.
+ */
+function needProblems(piece, props, name, library, variant) {
+  const {variant: look, images = 0} = library?.needs?.get(piece) ?? {}, out = [], looks = library?.looks ?? [], worn = looks.includes(variant) ? variant : looks[0];
+  if (look && worn && look !== worn && variant !== null) out.push(`${name}: it is drawn for the look "${look}" and this video wears "${worn}". Choose a piece marked "${worn}" (or with no mark, which goes with every look), or give the whole video "variant": "${look}".`);
+  const given = isObject(props) && Array.isArray(props.images) ? props.images : [], own = given.filter(src => typeof src === 'string' && src.startsWith('/projects/')).length;
+  if (own < images) out.push(`${name}: give it "images", ${images === 1 ? 'a picture' : `${images} pictures`} of the user's own (${own} given), each by its address from the root ("/projects/<name>/img/before.jpg"); without that the library's samples would show. No such pictures? Ask the user for them, or choose another piece.`);
+  return out;
+}
+
 /** `library` = the storyboard theme's {pieces, captions, effects, transitions}; `libraryOf(theme)` reads another theme's, for overlays, effects and transitions that name their own ("theme": "neon-coast"); `sfx` = Set of sound names. */
 export function checkFootageStoryboard(storyboard, library, libraryOf = () => library, sfx = null) {
   const problems = eventSoundProblems(storyboard, sfx), duration = storyboard.footage?.duration;
@@ -551,9 +703,15 @@ export function checkFootageStoryboard(storyboard, library, libraryOf = () => li
     if (from && !from.pieces.has(o.piece)) problems.push(`${name}: not in the ${o.theme ?? 'storyboard'} theme. Pieces: ${[...from.pieces].join(', ')}.`);
     if (!(o.start >= 0 && o.end > o.start)) problems.push(`${name}: needs "start" and a later "end", in seconds.`);
     if (o.start >= duration) problems.push(`${name}: starts after the footage ends (${duration}s).`);
+    if (isMoment(o) && o.end > o.start) problems.push(...momentProblems(o, name, storyboard));
+    if ((o.theme ?? storyboard.theme) === 'modern') problems.push(...sampleProblems(o, name));
+    if ((o.theme ?? storyboard.theme) === 'posteahora-launch') problems.push(...sampleProblems(o, name), ...pictureProblems(o, name), ...figureProblems(o, name, typeof storyboard.variant === 'string' ? storyboard.variant : 'talk'));
+    problems.push(...needProblems(o.piece, o.props, name, from, o.theme && o.theme !== storyboard.theme ? null : storyboard.variant ?? undefined));
     // "behind": true = under the clip's windows (layouts); "person" = over the clip but behind the person (cut out per frame when the video is made)
     // "around" = the far half behind the person, the near half in front (pieces that wrap round the speaker)
     if (o.behind !== undefined && ![true, false, 'person', 'around'].includes(o.behind)) problems.push(`${name}: "behind" is true (under the clip's windows), "person" (behind the person) or "around" (round the person: the far half behind, the near half in front), got ${JSON.stringify(o.behind)}.`);
+    // "raise": true = the picture moves up while the overlay stands, so a field of colour under the face stays off the chin
+    if (o.raise !== undefined && typeof o.raise !== 'boolean') problems.push(`${name}: "raise" is true (the picture moves up so the chin clears the overlay's field of colour) or false, got ${JSON.stringify(o.raise)}.`);
     // "exit": "slice" or {"type": "slice", "at": seconds into the overlay, "angle": degrees, "y": 0..1 down the overlay's box}
     if (o.exit !== undefined) {
       const x = o.exit === 'slice' ? {type: 'slice'} : o.exit;
@@ -567,7 +725,7 @@ export function checkFootageStoryboard(storyboard, library, libraryOf = () => li
       }
     }
   });
-  for (const e of [...entries('effects', 'Effect', ENTRY.effect).map(([e]) => e), ...(storyboard.footage.look ? [storyboard.footage.look] : [])]) { const from = lib(e, `Effect "${e.name}"`); if (from && !from.effects.has(e.name)) problems.push(`Effect "${e.name}" is not in the ${e.theme ?? 'storyboard'} theme. Options: ${[...from.effects].join(', ')}.`); if (e.where !== undefined && !EFFECT_PLACES.includes(e.where)) problems.push(`Effect "${e.name}" at ${e.at}s: "where" must be one of ${EFFECT_PLACES.join(', ')} (got "${e.where}").`); }
+  for (const e of [...entries('effects', 'Effect', ENTRY.effect).map(([e]) => e), ...(storyboard.footage.look ? [storyboard.footage.look] : [])]) { problems.push(...optionProblems(e.props, `Effect "${e.name}"`, 'props')); const from = lib(e, `Effect "${e.name}"`); if (from && !from.effects.has(e.name)) problems.push(`Effect "${e.name}" is not in the ${e.theme ?? 'storyboard'} theme. Options: ${[...from.effects].join(', ')}.`); if (e.where !== undefined && !EFFECT_PLACES.includes(e.where)) problems.push(`Effect "${e.name}" at ${e.at}s: "where" must be one of ${EFFECT_PLACES.join(', ')} (got "${e.where}").`); }
   entries('transitions', 'Transition', ENTRY.transition).forEach(([t, i]) => {
     const from = lib(t, `Transition ${i + 1}`); if (from) problems.push(...checkTransition(t, `Transition ${i + 1}`, from));
     if (!(t.at > 0 && t.at < duration)) problems.push(`Transition ${i + 1}: needs "at", the cut it sits on, in seconds inside the footage (${duration}s).`);
@@ -585,6 +743,7 @@ export function checkFootageStoryboard(storyboard, library, libraryOf = () => li
     const name = `Caption track ${i + 1}`, from = lib(c, name);
     if (!(c.start >= 0 && c.end > c.start)) problems.push(`${name}: needs "start" and a later "end".`);
     if (c.style && from && !from.captions.has(c.style)) problems.push(`${name}: unknown caption style "${c.style}". Options: ${[...from.captions].join(', ')}.`);
+    if (c.label !== undefined && !(typeof c.label === 'string' && c.label.trim() && c.label.length <= 24)) problems.push(`${name}: "label" is a short text for a caption style with a label, such as "Step 1": at most 24 characters.`);
   });
   entries('sounds', 'Sound', ENTRY.sound).forEach(([s, i]) => {
     if (sfx && !sfx.has(s.name)) problems.push(`Sound ${i + 1}: "${s.name}" is not in library/_shared/sfx. Options: ${[...sfx].join(', ')}.`);

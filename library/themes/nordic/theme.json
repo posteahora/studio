@@ -1,0 +1,294 @@
+{
+  "id": "nordic",
+  "title": "Nordic",
+  "summary": "Scandinavian calm: thin letters, one hairline, a lot of air, live pictures in natural light. Two looks: \"variant\" in the storyboard picks one for the whole video. line (the default): the video fills the frame, and one hairline leads the words, small ones above it and large ones below. window: the video is a window on a sheet of paper, and words cross its edge and change colour. Frosted glass goes with both. Albert Sans light; twelve colour sets, snow and graphite first. For homes and interiors, design, beauty, care, food, slow travel, considered products and calm advice.",
+  "categories": [
+    "text",
+    "moments",
+    "overlays",
+    "d3",
+    "three",
+    "transitions",
+    "effects",
+    "fonts",
+    "captions"
+  ],
+  "pieceFonts": [
+    "200 20px \"Albert Sans\"",
+    "300 20px \"Albert Sans\"",
+    "400 20px \"Albert Sans\"",
+    "500 20px \"Albert Sans\"",
+    "600 20px \"Albert Sans\"",
+    "200 20px \"Hanken Grotesk\"",
+    "300 20px \"Hanken Grotesk\"",
+    "400 20px \"Hanken Grotesk\"",
+    "200 20px \"Jost\"",
+    "300 20px \"Jost\"",
+    "400 20px \"Jost\"",
+    "300 20px \"Quicksand\"",
+    "500 20px \"Quicksand\"",
+    "100 20px \"Work Sans\"",
+    "300 20px \"Work Sans\"",
+    "400 20px \"Work Sans\"",
+    "100 20px \"Josefin Sans\"",
+    "300 20px \"Josefin Sans\"",
+    "400 20px \"Josefin Sans\"",
+    "300 20px \"Barlow Semi Condensed\"",
+    "400 20px \"Barlow Semi Condensed\"",
+    "200 20px \"Geist\"",
+    "300 20px \"Geist\"",
+    "400 20px \"Geist Mono\"",
+    "400 20px \"Spline Sans Mono\"",
+    "200 20px \"Newsreader\"",
+    "300 20px \"Newsreader\"",
+    "300 20px \"Cormorant\"",
+    "400 20px Italiana"
+  ],
+  "look": {
+    "surface": "#1D2022",
+    "ink": "#EFF1F1",
+    "dim": "#8B9397",
+    "line": "#4A4F52",
+    "accent": "#1D2022",
+    "accent2": "#C3CDD1",
+    "head": "Albert Sans",
+    "headWeight": 300,
+    "body": "Albert Sans",
+    "mono": "Spline Sans Mono",
+    "card": "flat",
+    "radius": 0
+  },
+  "colors": {
+    "paper": "#eff1f1",
+    "card": "#ffffff",
+    "ink": "#1d2022",
+    "dim": "#5d666b",
+    "line": "#c3cdd1",
+    "blue": "#1d2022"
+  },
+  "frame": {
+    "background": "#EFF1F1",
+    "headingFont": "Albert Sans",
+    "headingColor": "#1D2022",
+    "ground": "light"
+  },
+  "variants": [
+    {
+      "id": "line",
+      "title": "Line",
+      "description": "The video fills the frame; one hairline leads the words, small above it, large below. For talking to camera, advice, stories."
+    },
+    {
+      "id": "window",
+      "title": "Window",
+      "description": "The video is a window on a sheet of paper, and words cross its edge. For interiors, products, portfolios and everything worth looking at."
+    }
+  ],
+  "palettes": [
+    {
+      "id": "snow",
+      "title": "Snow and graphite",
+      "main": "#1D2022",
+      "dark": "#1D2022",
+      "light": "#EFF1F1",
+      "second": "#C3CDD1"
+    },
+    {
+      "id": "mist",
+      "title": "Mist",
+      "main": "#546E7C",
+      "dark": "#1C2830",
+      "light": "#EBEFF1",
+      "second": "#C6D3D9"
+    },
+    {
+      "id": "fjord",
+      "title": "Fjord",
+      "main": "#1F4E79",
+      "dark": "#0F2130",
+      "light": "#EDF2F6",
+      "second": "#BDD3E5"
+    },
+    {
+      "id": "cobalt",
+      "title": "Cobalt",
+      "main": "#2A45C9",
+      "dark": "#0F1633",
+      "light": "#F0F3FA",
+      "second": "#C7D2F7"
+    },
+    {
+      "id": "pine",
+      "title": "Pine",
+      "main": "#2F5443",
+      "dark": "#15231C",
+      "light": "#EEF2EF",
+      "second": "#BFD1C6"
+    },
+    {
+      "id": "sage",
+      "title": "Sage",
+      "main": "#66734F",
+      "dark": "#22271C",
+      "light": "#F0F2EC",
+      "second": "#D0D8C2"
+    },
+    {
+      "id": "linen",
+      "title": "Linen",
+      "main": "#77695A",
+      "dark": "#2A2622",
+      "light": "#F1EFEB",
+      "second": "#DAD3C8"
+    },
+    {
+      "id": "yellow",
+      "title": "Swedish yellow",
+      "main": "#F0BE45",
+      "dark": "#1B1D1F",
+      "light": "#F4F5F3",
+      "second": "#F6E3AE"
+    },
+    {
+      "id": "apricot",
+      "title": "Apricot",
+      "main": "#E69A68",
+      "dark": "#2B201A",
+      "light": "#F8F3EF",
+      "second": "#F6DAC5"
+    },
+    {
+      "id": "powder",
+      "title": "Powder",
+      "main": "#D3A0A8",
+      "dark": "#2D2024",
+      "light": "#F7F2F2",
+      "second": "#EDD8DB"
+    },
+    {
+      "id": "plum",
+      "title": "Plum",
+      "main": "#5B3E63",
+      "dark": "#251B29",
+      "light": "#F2EFF3",
+      "second": "#D8CADC"
+    },
+    {
+      "id": "night",
+      "title": "Night",
+      "main": "#A9BAC3",
+      "dark": "#15181B",
+      "light": "#ECEFF0",
+      "second": "#2B3238",
+      "ground": "dark"
+    }
+  ],
+  "palettePreview": [
+    {
+      "piece": "text/number",
+      "at": 2.6,
+      "props": {
+        "value": 12,
+        "say": "more square metres"
+      },
+      "say": {
+        "es": {
+          "say": "metros cuadrados más"
+        },
+        "pt": {
+          "say": "metros quadrados a mais"
+        }
+      }
+    },
+    {
+      "piece": "d3/thin-bars",
+      "at": 2.8,
+      "props": {
+        "title": "What people order most",
+        "names": [
+          "Croissant",
+          "Coffee",
+          "Juice",
+          "Cake"
+        ],
+        "values": [
+          "42 %",
+          "31 %",
+          "18 %",
+          "9 %"
+        ]
+      },
+      "say": {
+        "es": {
+          "title": "Lo que más piden",
+          "names": [
+            "Cruasán",
+            "Café",
+            "Zumo",
+            "Tarta"
+          ]
+        },
+        "pt": {
+          "title": "O que mais pedem",
+          "names": [
+            "Croissant",
+            "Café",
+            "Suco",
+            "Bolo"
+          ]
+        }
+      }
+    },
+    {
+      "piece": "text/list",
+      "at": 3.4,
+      "props": {
+        "title": "Take these away first",
+        "items": [
+          "The table",
+          "The sofa",
+          "The curtain"
+        ]
+      },
+      "say": {
+        "es": {
+          "title": "Quita primero",
+          "items": [
+            "La mesa",
+            "El sofá",
+            "La cortina"
+          ]
+        },
+        "pt": {
+          "title": "Tire primeiro",
+          "items": [
+            "A mesa",
+            "O sofá",
+            "A cortina"
+          ]
+        }
+      }
+    },
+    {
+      "piece": "text/window-word",
+      "at": 2.8,
+      "props": {
+        "first": "You sell",
+        "was": "coffee",
+        "now": "a pause"
+      },
+      "say": {
+        "es": {
+          "first": "Vendes",
+          "was": "café",
+          "now": "una pausa"
+        },
+        "pt": {
+          "first": "Você vende",
+          "was": "café",
+          "now": "uma pausa"
+        }
+      }
+    }
+  ]
+}

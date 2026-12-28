@@ -1,0 +1,66 @@
+{
+ "id": "text",
+ "title": "Text scenes",
+ "summary": "Six scenes made of words, one for each job in a short video: the opening line, the main thought, three steps, a number, three reasons, the ask. Each is drawn four times, once for each look of the theme (\"variant\"). Two stand over the speaker, four fill the frame.",
+ "usage": "Over the speaker: {\"piece\": \"text/headline\", \"start\": 0, \"end\": 3, \"props\": {\"lines\": [\"I edit videos\", \"from the chat\"], \"times\": [0.4, 1.2]}}. Filling the frame: {\"piece\": \"text/steps\", \"start\": 6, \"end\": 9.5, \"cutaway\": true, \"props\": {...}}. Hide the captions for those seconds in both cases (captionTrack \"hide\"): the scene says the words, and the two over the speaker stand where captions do. times: when each line, step or item is said, in seconds into the piece. A scene takes 2 seconds to build: give it 3 to 4.5. Short words, or they get small. Write every word in the language of the video. Use a full screen only where the viewer has to remember something, at most two or three in 30 seconds, and never two in a row.",
+ "groups": [
+  "Over the speaker",
+  "Full screens"
+ ],
+ "items": [
+  {
+   "id": "headline",
+   "name": "The opening line",
+   "group": "Over the speaker",
+   "piece": "text/headline",
+   "description": "Two short lines under the face, the second on the colour that stands out. For the first seconds: what the video is about. Props: lines (two, two to four words each).",
+   "seconds": 3.4,
+   "tall": true
+  },
+  {
+   "id": "comment",
+   "name": "The ask: comment a word",
+   "group": "Over the speaker",
+   "piece": "text/comment",
+   "description": "\"Comment VIDEO\": the word is written as large as the frame allows. For the end, and only where a comment really brings something. Props: say, word (one word), box and sent (look ui: the field's name and \"Sent\").",
+   "seconds": 3.4,
+   "tall": true
+  },
+  {
+   "id": "statement",
+   "name": "Two halves of a thought",
+   "group": "Full screens",
+   "piece": "text/statement",
+   "description": "Two short sentences set against each other: \"You talk. The studio edits.\" For the main thought, once a video. Props: first and second (each two parts: who, what they do), was (look cutout only, two parts: the old way, crossed out).",
+   "seconds": 3.4,
+   "cutaway": true
+  },
+  {
+   "id": "steps",
+   "name": "Three steps",
+   "group": "Full screens",
+   "piece": "text/steps",
+   "description": "Three steps, each a third of the frame, one at a time as they are said. For \"it takes three steps\". Props: steps (three, two to four words each).",
+   "seconds": 3.4,
+   "cutaway": true
+  },
+  {
+   "id": "number",
+   "name": "A number",
+   "group": "Full screens",
+   "piece": "text/number",
+   "description": "Counts up to one whole number from 1 to 9999, with a line above and a word below: \"Post to 15 networks\". Only a number that is true. Props: before, number, after.",
+   "seconds": 3.4,
+   "cutaway": true
+  },
+  {
+   "id": "benefits",
+   "name": "Three reasons",
+   "group": "Full screens",
+   "piece": "text/benefits",
+   "description": "Three reasons, one after the other: \"Free. Open source. On your computer.\" Props: items (three, one to three words each).",
+   "seconds": 3.4,
+   "cutaway": true
+  }
+ ]
+}

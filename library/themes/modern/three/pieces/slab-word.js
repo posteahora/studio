@@ -1,6 +1,6 @@
 import {stage3, C, F, STEP, span, snap, punch, easeIn, clamp, hash} from './_scene.js';
 
-// A big word built from slabs: each heavy Pliant capital is cut into tall vertical white slabs
+// A big word built from slabs: each heavy capital is cut into tall vertical white slabs
 // (one per column run of the letter). Letters arrive in a scattered order, their slabs dropping in
 // column by column with a small overshoot, translucent (the ghost) until the letter locks solid.
 // The camera holds three-quarter on and turns a notch per bar; at the end the letters drop out

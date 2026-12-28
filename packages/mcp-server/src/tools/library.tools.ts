@@ -53,8 +53,8 @@ const listItems = defineTool({
   name: 'contentskills_list_library_items',
   title: 'List the items in a theme category',
   description:
-    'Lists the items in one category of a theme (overlays, text, effects, transitions, fonts, captions, d3, three, lottie, scenes, panels, hud, sfx, signature, voiceover …): ' +
-    'each with the name a storyboard uses for it, what it does and the props it takes. A long category comes in parts: read them all with "part", or narrow it with search.',
+    'Lists the items in one category of a theme (overlays, moments, text, effects, transitions, fonts, captions, d3, three, lottie, scenes, panels, hud, sfx, voiceover …; "moments" are scenes that play the person’s own video inside them): ' +
+    'each with the name a storyboard uses for it, what it does and the props it takes. An item with "status": "passed" in its extra has been judged on real clips of people talking: prefer it where it does the job. A long category comes in parts: read them all with "part", or narrow it with search.',
   input: Type.Object(
     {
       slug,
@@ -179,7 +179,7 @@ const savePiece = defineTool({
     'A piece is one ES module, drawn at 1080x1920: `export const meta = {duration}` (seconds); optional `export const defaults = {...}` with everything a storyboard may override (all text, data, colours, positions); ' +
     '`export function mount(el, props)` builds DOM/SVG/canvas inside el and returns `{seek(t)}`. seek(t) must be a pure function of t (seconds): set every animated value from t, never from timers, requestAnimationFrame or Math.random, because frames are drawn out of order. ' +
     'It may import the theme’s kit (`../../kit.js`) and the shared vendor libraries (d3, three, lottie) the way the theme’s own pieces do: read one first with the skill "building-a-theme". ' +
-    'Keep text inside the safe zone (x 35-1045, y 220-1470). Then use it in a storyboard and draw stills to see it.',
+    'Keep text inside the apps\' safe zone (x 120-850, y 290-1470 is clear on Instagram, TikTok and YouTube). Then use it in a storyboard and draw stills to see it.',
   input: Type.Object(
     {
       slug,
@@ -291,8 +291,8 @@ const saveThemeKit = defineTool({
   description:
     'Replaces, in one of the user’s own themes, either its kit ("kit": the theme’s kit.js, which its pieces import as "../../kit.js": colours, type and drawing helpers) or its caption styles ("captions": captions/styles.js, which must `export const styles = [{id, name, font, description, css, …}]`). ' +
     'The parent theme’s file is used until one is saved. Write the whole file: the parent’s own pieces import the kit too, so keep every name they use (read the playbook building-a-theme first). A storyboard picks a caption style by its id: "captions": "<id>". ' +
-    'The ids are read from the text, so write each as plain text (in the style, or as what a helper is called with), in the list itself or in a styles.push({…}) on a line of its own (not in a loop, a condition or a function), and add "backed": true to a style that draws its own box or outline, so it is allowed over a bright picture (a style that keeps one of the parent’s ids keeps the parent’s "backed"; say "backed": false if yours has no box). Your list takes the place of the parent’s: to keep those too, import {styles as parent} from "/library/themes/<parent>/captions/styles.js" and start the list with ...parent. ' +
-    'The caption styles file is also read on the machine that makes the video, not only in the browser, so "captions" works when PosteAhora Studio runs on the user’s own computer; a shared service refuses it and says so (use one of the parent theme’s caption styles there). A kit works everywhere custom code does.',
+    'The ids are read from the text, so write each as plain text (in the style, or as what a helper is called with), in the list itself or in a styles.push({…}) on a line of its own (not in a loop, a condition or a function), and add "backed": true to a style that draws its own box or outline, so it is allowed over a bright picture (a style that keeps one of the parent’s ids keeps the parent’s "backed"; say "backed": false if yours has no box). The shared caption styles stay available beside yours. Your list takes the place of the parent’s: to keep those too, import {styles as parent} from "/library/themes/<parent>/captions/styles.js" and start the list with ...parent. ' +
+    'The caption styles file is also read on the machine that makes the video, not only in the browser, so "captions" works when PosteAhora Studio runs on the user’s own computer; a shared service refuses it and says so (use one of the shared caption styles there). A kit works everywhere custom code does.',
   input: Type.Object(
     { slug, kind: Type.Union([Type.Literal('kit'), Type.Literal('captions')]), code: Type.String({ description: 'The whole JavaScript module (up to 300 KB).' }) },
     { additionalProperties: false },

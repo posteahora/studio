@@ -1,0 +1,271 @@
+{
+  "id": "d3",
+  "title": "Diagrams",
+  "summary": "Twenty-four diagrams, each with one thought: growth, a share, a comparison, a funnel, a week. Lengths, areas and counts are true to the figures, counted from zero.",
+  "usage": "{\"piece\": \"d3/months\", \"start\": 6, \"end\": 9.8, \"cutaway\": true, \"props\": {\"title\": \"Pedidos al mes\", \"labels\": [\"Ene\", \"Feb\", \"Mar\"], \"values\": [\"12\", \"26\", \"41\"], \"times\": [0.4, 2]}}. Only figures the speaker says or the user gives. One in 30 seconds is enough. Give a piece 3 to 4.5 seconds, and hide the captions for those seconds when it brings words of its own (captionTrack \"hide\"). times: when each thing is said, in seconds into the piece. Write every prop, in the language of the video: the words in the defaults are samples. \"variant\" says which look of the theme a piece is drawn for; no mark means both. images: the user's own pictures, and the check says how many. When none fits, take the nearest and change it, or draw one with library/themes/nordic/draw.js and charts.js.",
+  "groups": [
+    "Full screens",
+    "Over the speaker"
+  ],
+  "items": [
+    {
+      "id": "months",
+      "name": "Month by month",
+      "group": "Full screens",
+      "piece": "d3/months",
+      "variant": "line",
+      "description": "One figure over time: a curve is drawn month by month and the large number counts with it. Props: title, labels (three to eight, short: \"Jan\"), values (one for each). times: when the growth starts, when the last value is said.",
+      "seconds": 3.6,
+      "tall": true,
+      "cutaway": true
+    },
+    {
+      "id": "slope",
+      "name": "Slope",
+      "group": "Full screens",
+      "piece": "d3/slope",
+      "variant": "line",
+      "description": "Before and after for two or three things: lines that climb or fall, the first one is the point. Props: title, sides (two: \"before\", \"now\"), names (two or three), before, after (a figure for each). times: when each line is said.",
+      "seconds": 3.6,
+      "tall": true,
+      "cutaway": true
+    },
+    {
+      "id": "thin-bars",
+      "name": "Thin bars",
+      "group": "Full screens",
+      "piece": "d3/thin-bars",
+      "variant": "line",
+      "description": "What there is most of: two to four thin bars, the first one heavy. Props: title, names (two to four), values (\"42 %\"). times: when each is said.",
+      "seconds": 3.6,
+      "tall": true,
+      "cutaway": true
+    },
+    {
+      "id": "ring",
+      "name": "Ring",
+      "group": "Full screens",
+      "piece": "d3/ring",
+      "variant": "line",
+      "description": "A share as a ring that closes round its number. Props: title, value (0 to 100), note (\"out of 100\"). times: when the number is said.",
+      "seconds": 3.6,
+      "tall": true,
+      "cutaway": true
+    },
+    {
+      "id": "one-in-four",
+      "name": "Out of a hundred",
+      "group": "Full screens",
+      "piece": "d3/one-in-four",
+      "variant": "line",
+      "description": "A hundred strokes, one for each person, and those it is about stand out. Props: title, value (1 to 100), notes (two short lines). times: when the hundred are said, when the number is.",
+      "seconds": 3.6,
+      "tall": true,
+      "cutaway": true
+    },
+    {
+      "id": "funnel-lines",
+      "name": "Funnel lines",
+      "group": "Full screens",
+      "piece": "d3/funnel-lines",
+      "variant": "line",
+      "description": "From many to few: three figures and three lines as long as they are. Props: title, values (three, the greatest first), names (what each is). times: when each is said.",
+      "seconds": 3.6,
+      "tall": true,
+      "cutaway": true
+    },
+    {
+      "id": "schedule",
+      "name": "Schedule",
+      "group": "Full screens",
+      "piece": "d3/schedule",
+      "variant": "line",
+      "description": "The stages of a job on a scale of weeks (or days, or months). Props: title, names (two to four stages), from, to (where each starts and ends, counted from 0: \"1\", \"4\"), length (how many weeks the scale has, up to 12). times: when each stage is said.",
+      "seconds": 3.6,
+      "tall": true,
+      "cutaway": true
+    },
+    {
+      "id": "best-hours",
+      "name": "Best hours",
+      "group": "Full screens",
+      "piece": "d3/best-hours",
+      "variant": "line",
+      "description": "The twenty-four hours of a day as strokes, and the one that stands out. Props: title, values (24 numbers in one string, from midnight on), best (the hour as it is said: \"20:00\"). times: when the day is said, when the hour is.",
+      "seconds": 3.6,
+      "tall": true,
+      "cutaway": true
+    },
+    {
+      "id": "price-place",
+      "name": "Where the price stands",
+      "group": "Full screens",
+      "piece": "d3/price-place",
+      "variant": "line",
+      "description": "Where a price stands among the others: a point travels along the scale to its place. Props: title, low, high (the ends of the scale, as they are written: \"18 €\"), others (the other prices, numbers in one string), price (\"29 €\"), name (whose it is). times: when the scale is said, when the price is.",
+      "seconds": 3.6,
+      "tall": true,
+      "cutaway": true
+    },
+    {
+      "id": "goal",
+      "name": "How far the goal is",
+      "group": "Full screens",
+      "piece": "d3/goal",
+      "variant": "line",
+      "description": "How far a goal is: the line fills up and says what is left. Props: title, now (\"7.200 €\"), goal (\"10.000 €\"), of (\"of 10.000 €\"), left (\"2.800 € to go\"). times: when the amount is said, when what is left is.",
+      "seconds": 3.6,
+      "tall": true,
+      "cutaway": true
+    },
+    {
+      "id": "two-dots",
+      "name": "From one to the other",
+      "group": "Full screens",
+      "piece": "d3/two-dots",
+      "variant": "line",
+      "description": "The way from one figure to another, for two or three things: an open dot, a full one and the line between. Props: title, names, before, after (a figure for each, all in one unit), most (the end of the scale: 100). times: when each is said.",
+      "seconds": 3.6,
+      "tall": true,
+      "cutaway": true
+    },
+    {
+      "id": "week",
+      "name": "The best day",
+      "group": "Over the speaker",
+      "piece": "d3/week",
+      "variant": "line",
+      "description": "Seven days as thin bars at the foot of the shot, the best one bright; the head stays clear. Props: title (what is counted), days (seven letters), values (seven figures). times: when the days are said, when the best one is.",
+      "seconds": 3.6,
+      "tall": true
+    },
+    {
+      "id": "area",
+      "name": "A larger square",
+      "group": "Full screens",
+      "piece": "d3/area",
+      "variant": "window",
+      "images": 1,
+      "description": "A square that grows to its new size, true to the figures, with the old size left as a line. For floor space, a plot, a portion. Props: title, images (one of the user's own), before, after (plain figures), unit (\"m²\"), note. times: when the new size is said.",
+      "seconds": 3.6,
+      "tall": true,
+      "cutaway": true
+    },
+    {
+      "id": "filled-window",
+      "name": "Filled window",
+      "group": "Full screens",
+      "piece": "d3/filled-window",
+      "variant": "window",
+      "images": 1,
+      "description": "A picture that fills the screen as high as the share is, with a giant number that turns white where the picture reaches it. Props: title, value (0 to 100), note, images (one of the user's own). times: when the number is said.",
+      "seconds": 3.6,
+      "tall": true,
+      "cutaway": true
+    },
+    {
+      "id": "funnel-windows",
+      "name": "Funnel windows",
+      "group": "Full screens",
+      "piece": "d3/funnel-windows",
+      "variant": "window",
+      "images": 3,
+      "description": "From many to few with pictures: three windows as wide as their figures. Props: title, images (three of the user's own), values (the greatest first), names (what each is). times: when each is said.",
+      "seconds": 3.6,
+      "tall": true,
+      "cutaway": true
+    },
+    {
+      "id": "growth-steps",
+      "name": "Growth steps",
+      "group": "Full screens",
+      "piece": "d3/growth-steps",
+      "variant": "window",
+      "images": 1,
+      "description": "Growth in columns, and the last one is a window with a picture. Props: title, labels (three to six, short), values (one for each), images (one of the user's own). times: when the growth starts, when the last value is said.",
+      "seconds": 3.6,
+      "tall": true,
+      "cutaway": true
+    },
+    {
+      "id": "heat-week",
+      "name": "A week by hours",
+      "group": "Full screens",
+      "piece": "d3/heat-week",
+      "variant": "window",
+      "description": "A week by hours: the darker the window, the more people, and the fullest one is framed. Props: title, days (seven letters), hours (four), grid (four rows of seven values, one row an hour: \"1 1 2 2 3 3 3\"), best (the answer in words). times: when the days are said, when the best time is.",
+      "seconds": 3.6,
+      "tall": true,
+      "cutaway": true
+    },
+    {
+      "id": "hundred",
+      "name": "A hundred windows",
+      "group": "Full screens",
+      "piece": "d3/hundred",
+      "variant": "window",
+      "images": 1,
+      "description": "A hundred little windows that show one picture, as many of them as the share is. Props: value (0 to 100), images (one of the user's own), notes (two short lines). times: when the number is said.",
+      "seconds": 3.6,
+      "tall": true,
+      "cutaway": true
+    },
+    {
+      "id": "makeup",
+      "name": "What it is made of",
+      "group": "Full screens",
+      "piece": "d3/makeup",
+      "variant": "window",
+      "description": "What a whole is made of: two to four areas that fill the screen, true to their shares. Props: title, names, values (\"52 %\"). times: when each is said.",
+      "seconds": 3.6,
+      "tall": true,
+      "cutaway": true
+    },
+    {
+      "id": "month",
+      "name": "A month that fills up",
+      "group": "Full screens",
+      "piece": "d3/month",
+      "variant": "window",
+      "description": "A month whose taken days fill up, and how many are left. Props: title (the month), days (28 to 31), starts (the weekday of the 1st, Monday is 1), busy (the taken days in one string), notes (two short lines). times: when the taken days are said, when the rest is.",
+      "seconds": 3.6,
+      "tall": true,
+      "cutaway": true
+    },
+    {
+      "id": "photo-columns",
+      "name": "Photo columns",
+      "group": "Full screens",
+      "piece": "d3/photo-columns",
+      "variant": "window",
+      "images": 2,
+      "description": "Two or three things as columns with their own pictures, as high as their figures. Props: title, images (one for each, the user's own), names, values (\"42\"). times: when each is said.",
+      "seconds": 3.6,
+      "tall": true,
+      "cutaway": true
+    },
+    {
+      "id": "saving",
+      "name": "Two widths",
+      "group": "Full screens",
+      "piece": "d3/saving",
+      "variant": "window",
+      "images": 1,
+      "description": "The old way and the new one as two widths, true to the figures. Props: title, values (two, as they are said: \"3 h\", \"10 min\"), amounts (the same two in one unit: \"180\", \"10\"), names (what each is), images (one of the user's own). times: when each is said.",
+      "seconds": 3.6,
+      "tall": true,
+      "cutaway": true
+    },
+    {
+      "id": "sources",
+      "name": "Where from",
+      "group": "Full screens",
+      "piece": "d3/sources",
+      "variant": "window",
+      "description": "Where people come from: two or three heavy bars, their words turning light where the bar passes under them. Props: title, names, values (\"48 %\"). times: when each is said.",
+      "seconds": 3.6,
+      "tall": true,
+      "cutaway": true
+    }
+  ]
+}

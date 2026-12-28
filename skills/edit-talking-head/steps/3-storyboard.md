@@ -4,32 +4,36 @@ Read the project again first (`contentskills_get_project`) and pass its `revisio
 The fields are in `reference`, section "Footage projects": fetch that section once, now.
 
 **One theme, one caption style.** Choose the theme that fits the speaker (`contentskills_list_themes`), and find pieces
-with `contentskills_list_library_items`. The hue that marks an important word is the same all the way through.
+with `contentskills_list_library_items`. Where one marked `"status": "passed"` does the job, take it: it has been judged
+on real clips. The hue that marks an important word is the same all the way through.
 
 **Timing.** Take times from the words. A graphic lands on its word, not before it: a picture that arrives early gives
 the line away. Its slot holds the entrance plus time to read it twice, about 1.2 s at the least.
 
-**Captions.** On a patterned or bright top choose a style with its own box (`contentskills_list_library_items`
-`{"slug": "<theme>", "category": "captions"}`, those marked `backed`). `"emphasis"` only on the words you marked in step 2. Hide or move
+**Colours.** Where the theme has colour sets (`modern`), the user picks them in the web app, under the video's title. Leave
+`palette` out: the ones they chose are kept. Set it only when they ask you for a colour.
+
+**Captions.** List them with `contentskills_list_library_items` `{"slug": "<theme>", "category": "captions"}` and choose by
+the picture first, then by the topic. When the theme lists styles of its own (`modern` has fourteen, `two-plates` first), take
+one of those: they wear its shapes and the colours of the video. Otherwise use the shared ones (`"slug": "shared"`). Calm picture behind the words: the group Calm (`clean` is the safe one). A patterned
+or bright top: an outline or a box, such as `card-marker`, `outline` or, for a serious topic, `business-bar`. Money, law,
+health and news stay in Calm or Business; Loud is for the hook, Character only where its idea fits the subject. One style
+for the body, at most one louder one for the hook (`captionTrack`). `"emphasis"` only on the words you marked in step 2. Hide or move
 the captions (`captionTrack`) while a graphic says the same words: never the same line twice on screen.
 
-**Camera.** A push in is `{"start", "end", "scale": 1.08 to 1.18, "rampIn": 0.4}`; it ends on a jump cut or eases out.
+**Camera.** A push in is `{"start", "end", "scale": 1.08 to 1.18, "ramp": 0.5}`: half a second in and half a second back out. When it ends on a jump cut, use
+`"rampIn": 0.5, "rampOut": 0`. With only `rampIn` set, the way back takes 0.22 s and looks like a lurch.
 On a jump cut with no other change, a hard punch (`"rampIn": 0`) makes the cut look meant. The pipeline adds motion
 blur to eased zooms and layout moves by itself; do not add a blur effect for it.
 
 **Layouts.** Move the clip to make room for something, and come back to full frame when it has been said. Keep the face
-below y 220 and whole in every window. A plain backdrop (`"#111111"`) reads better than a blurred copy of the face.
+below y 288, and the whole head with the shoulders in every window: never crop a head, use an upright window (`"to": "window"`). A plain backdrop (`"#111111"`) reads better than a blurred copy of the face.
 
-**Graphics.**
-- Set every prop that holds words or figures. A piece left alone shows its sample text ("Weekly views", 12, 18) as if
-  the speaker had said it, and the check refuses it. `""` leaves a label out.
-- Off the face, the hair and the forehead: 56 px of clear space round the face box, with the zoom it plays under.
-- Behind the person (`"behind": "person"`) only when the word still reads with the head in front of it: a long word set
-  above the head, or a shape. A five-letter word at head height becomes its first and last letters.
-- Inside the safe zone: y 220 to 1470, 35 px from the sides, 945 px on the right below y 1160.
-- One thing at a time. If two graphics are up together, one of them is not needed.
+**Screens, overlays and other graphics.** Read `steps/3b-graphics.md` before you add any.
 
-**Effects and transitions.** None by default. One is right when the words call for it (a flashback, a before and after),
+**Grade.** If the theme has grades for a whole video (`modern`: `grade_clean`, `grade_warm`, `grade_deep`; `posteahora-launch`: `grade_clean`, `grade_warm`, `grade_evening`; `nordic`: `grade_clean`, `quiet_room`, `linen`, `north_morning`), set one: `"footage": {"look": {"name": "grade_clean", "amount": 1}}`. It puts the light and the camera's colour right.
+
+**Effects and transitions.** None by default. Choose a transition by the two pictures it joins (the groups in the theme's catalog), and hide the captions from its first frame. One is right when the words call for it (a flashback, a before and after),
 in the theme's colours, and it is a move like any other. Sounds are placed by themselves.
 
 **Sections.** Name the parts (`"sections"`: `id`, `title`, `start`, `end`, `job`), covering the clip with no gaps, so

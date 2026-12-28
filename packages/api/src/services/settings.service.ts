@@ -6,7 +6,10 @@ type Obj = Record<string, unknown>;
 
 export interface SettingsService {
   get(userId: string): Promise<Settings>;
-  /** Returns the problems instead of saving when the settings are not valid. */
+  /**
+   * Returns the problems instead of saving when the settings are not valid. The user's colour sets (`palettes`, `palette`)
+   * are made on their own screen: left out they stay, null removes them.
+   */
   update(userId: string, own: Obj): Promise<Settings | { problems: string[] }>;
   getBrandBrief(userId: string): Promise<string | null>;
   updateBrandBrief(userId: string, brief: string | null): Promise<string | null>;
@@ -29,7 +32,13 @@ export function makeSettingsService(db: Db): SettingsService {
       const own = (await row(userId))?.settings ?? {};
       return { merged: mergedSettings(own), own };
     },
-    async update(userId, own) {
+    async update(userId, given) {
+      const before = (await row(userId))?.settings ?? {};
+      const own: Obj = { ...given };
+      for (const key of ['palettes', 'palette']) {
+        if (own[key] === undefined && before[key] !== undefined) own[key] = before[key];
+        if (own[key] === null) delete own[key];
+      }
       const problems = settingsProblems(own);
       if (problems.length > 0) return { problems };
       await db.updateTable('users').set({ settings: json(own) }).where('id', '=', userId).execute();

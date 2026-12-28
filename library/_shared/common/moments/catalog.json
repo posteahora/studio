@@ -1,0 +1,174 @@
+{
+ "id": "moments",
+ "title": "Scenes with your video",
+ "summary": "For a few seconds the person's own video becomes part of a scene: a reel in a feed, a clip in an editor, a magazine cover. The video goes on playing inside it, and most end back on it. Drawn once, worn by every theme in its own colours, fonts and shapes.",
+ "usage": "\"overlays\": [{\"piece\": \"moments/feed\", \"start\": 4, \"end\": 8, \"cutaway\": true, \"props\": {\"items\": [{\"src\": \"/projects/<project>/a.jpg\", \"name\": \"north.cafe\", \"views\": \"840\"}], \"name\": \"your.brand\", \"value\": \"1.2 M\"}}], \"captionTrack\": [{\"start\": 4, \"end\": 8, \"hide\": true}]",
+ "groups": [
+  "About making videos",
+  "Any topic"
+ ],
+ "items": [
+  {
+   "id": "reel-cascade",
+   "name": "Reels fly past",
+   "group": "About making videos",
+   "piece": "moments/reel-cascade",
+   "description": "Other reels fly past the camera while the shot turns between them; they stand in a column and the shot grows back out of it. For \"I made all of these\", a series, a portfolio of videos. Props: items (up to 12 of {src, name, views}).",
+   "seconds": 5,
+   "cutaway": true
+  },
+  {
+   "id": "feed",
+   "name": "Swiped away in the feed",
+   "group": "About making videos",
+   "piece": "moments/feed",
+   "description": "The shot is swiped away like a reel: other people's reels go by with their views, and the shot comes back as the one that took off. For hooks, reach, \"why nobody watches\". Props: items (3 of {src, name, views, likes}), name (yours), value (your views), likes (yours), unit (\"views\").",
+   "seconds": 4,
+   "cutaway": true
+  },
+  {
+   "id": "edit-timeline",
+   "name": "In the editor",
+   "group": "About making videos",
+   "piece": "moments/edit-timeline",
+   "description": "The shot goes into an editor: the pauses are cut out, captions and music are laid under it, and it comes back edited. For video tools, editors, \"how I edit\". Props: labels (the 3 steps), items (up to 4 pieces of the captions), title (on the finished clip), value (the plate while it works), note (the plate when it is done), clips (2 pictures between the takes).",
+   "seconds": 4.5,
+   "cutaway": true
+  },
+  {
+   "id": "raw-to-edit",
+   "name": "Raw to edited",
+   "group": "About making videos",
+   "piece": "moments/raw-to-edit",
+   "description": "One shot in two halves, grey as it was filmed and edited; the edge slides across until only the edited one is left. For before and after of a video. Props: a, b (the two plates), title (on the edited one), items (its captions, up to 3).",
+   "seconds": 4,
+   "cutaway": true
+  },
+  {
+   "id": "ask",
+   "name": "Ask for it, get it",
+   "group": "About making videos",
+   "piece": "moments/ask",
+   "description": "A request is typed over the shot and sent, and the edited shot sweeps up from below. For AI tools, assistants, \"I just asked for it\". Props: label (the heading), value (what is typed, up to 34 letters), title and items (on the edited shot).",
+   "seconds": 4,
+   "cutaway": true
+  },
+  {
+   "id": "script-boards",
+   "name": "Script in six frames",
+   "group": "About making videos",
+   "piece": "moments/script-boards",
+   "description": "The shot becomes frame 1 of a drawn plan: six frames with their lines, ticked off one by one. For scripts, shot lists, a plan of anything visual. Props: title, items (6 of {src, text}; an entry without \"src\" shows the shot itself).",
+   "seconds": 4.5,
+   "cutaway": true
+  },
+  {
+   "id": "timeline-flight",
+   "name": "Flight along the timeline",
+   "group": "About making videos",
+   "piece": "moments/timeline-flight",
+   "description": "The shot lies down as the first clip of a timeline, the camera flies over the clips, the words and the sound, and the last one stands up as the shot again. For editing, a process, a day in many clips. Props: items (up to 8 of {src, text}).",
+   "seconds": 5,
+   "cutaway": true
+  },
+  {
+   "id": "reel-results",
+   "name": "Results of a reel",
+   "group": "About making videos",
+   "piece": "moments/reel-results",
+   "description": "The shot becomes a small card and its numbers grow beside it, over a line that takes off. For results of a video, a campaign, a month. Props: items (up to 3 of {label, value}; the value is a number), note (the plate below), thousands (\",\" or \".\").",
+   "seconds": 4,
+   "cutaway": true
+  },
+  {
+   "id": "comment-word",
+   "name": "Comment a word, get all this",
+   "group": "About making videos",
+   "piece": "moments/comment-word",
+   "description": "For the last seconds of a video: write a word and get all of these. The shot becomes the first tile of a grid that fills up, and it ends on the grid. Props: title (the ask, with the word), note (what they get), items (up to 12 of {src}; without \"src\" the shot itself).",
+   "seconds": 4,
+   "cutaway": true
+  },
+  {
+   "id": "three-formats",
+   "name": "One take, three shapes",
+   "group": "About making videos",
+   "piece": "moments/three-formats",
+   "description": "The frame changes its shape round the person: upright, square, wide, and the person stays whole. For \"film once, post everywhere\". Props: title (above), labels (the 3 plates).",
+   "seconds": 4,
+   "cutaway": true
+  },
+  {
+   "id": "many-from-one",
+   "name": "Sixteen videos from one",
+   "group": "About making videos",
+   "piece": "moments/many-from-one",
+   "description": "The camera pulls back from the shot: it is one of four, then one of sixteen, each cut and titled its own way. For \"one shoot, a month of videos\". Props: items (up to 8 titles on the tiles), title (the plate at the end).",
+   "seconds": 4,
+   "cutaway": true
+  },
+  {
+   "id": "word-cut",
+   "name": "The word is cut",
+   "group": "Any topic",
+   "piece": "moments/word-cut",
+   "description": "A wall of colour stands behind the person with one word on it; a cut runs across, the halves fall apart and the room is back. For the one strong word of a video: stop, enough, never. Props: title (one short word, up to 12 letters).",
+   "seconds": 3,
+   "cutaway": true
+  },
+  {
+   "id": "magazine-cover",
+   "name": "Cover of a magazine",
+   "group": "Any topic",
+   "piece": "moments/magazine-cover",
+   "description": "The shot is suddenly a magazine cover: a big word behind the person, two lines on the chest, a bar code. For an introduction, a client's story, a big claim. Props: title (the big word), kicker (top left), sub (top right), items (2 lines).",
+   "seconds": 4,
+   "cutaway": true
+  },
+  {
+   "id": "works",
+   "name": "Three works in turn",
+   "group": "Any topic",
+   "piece": "moments/works",
+   "description": "The shot turns aside and three works stand in its place one after another, each with its name and a figure. For flats, repairs, dishes, cases. Props: items (3 of {src, title, note}).",
+   "seconds": 4,
+   "cutaway": true
+  },
+  {
+   "id": "many-screens",
+   "name": "A wall of phones",
+   "group": "Any topic",
+   "piece": "moments/many-screens",
+   "description": "The shot is on a phone, and the camera pulls back over a wall of phones that all show it. For reach, an audience, \"everyone will see this\". Props: value (a number that counts up), unit (\"people\"), note (the second line), thousands (\",\" or \".\").",
+   "seconds": 4,
+   "cutaway": true
+  },
+  {
+   "id": "freeze-name",
+   "name": "The picture stops: a name",
+   "group": "Any topic",
+   "piece": "moments/freeze-name",
+   "description": "The picture stops, the person is cut out of it on the theme's colour, and their name and work land on the chest; then the video goes on. For an introduction, a guest, a client. Props: title (the name), sub (who they are), times ([second the picture stops]).",
+   "seconds": 4,
+   "cutaway": true
+  },
+  {
+   "id": "places",
+   "name": "The room changes",
+   "group": "Any topic",
+   "piece": "moments/places",
+   "description": "The room behind the person turns over in strips and is another place, then another, while they go on talking; then their own room is back. For areas, offices, trips, \"from anywhere\". Props: items (3 of {src, title}).",
+   "seconds": 4,
+   "cutaway": true
+  },
+  {
+   "id": "two-voices",
+   "name": "Objection and answer",
+   "group": "Any topic",
+   "piece": "moments/two-voices",
+   "description": "The frame splits: an objection above, the answer below, both said by the same person, and the one who is silent goes dim. For objections, clients' questions, a dialogue. Props: a (what the client says), b (the answer).",
+   "seconds": 4,
+   "cutaway": true
+  }
+ ]
+}

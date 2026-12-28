@@ -13,9 +13,9 @@ export function mount(el, props = defaults) {
   const vl = veil(st, pics, .28);
   const items = Array.from({length: steps}, (_, i) => {
     const s = i < from ? String(from - i) : up(props.go), size = fit(s, W * .8, (i < from ? 640 : 300) * (.6 + .4 * k), {weight: 900}), cap = capH(size, {weight: 900});
-    return word(st.root, s, W / 2, H / 2 + cap / 2, size, {weight: 900, seed: i + 1, lift: st, ...(toneOf(tones[i % tones.length]) === 'ember' ? {color: C.ink} : {})});
+    return word(st.root, s, W / 2, H / 2 + cap / 2, size, {weight: 900, seed: i + 1, lift: st, ...(toneOf(tones[i % tones.length]) === 'ember' ? {color: C.onSignal} : {})});
   });
-  const lab = props.label ? label(st.root, W / 2, H * .2, up(props.label), {size: 26 + 4 * k, anchor: 'middle', track: .4, lift: st, color: C.signal}) : null;
+  const lab = props.label ? label(st.root, W / 2, H * .2, up(props.label), {size: 26 + 4 * k, anchor: 'middle', track: .4, lift: st, color: C.mark}) : null;
   const note = props.note ? label(st.root, W / 2, H * .82, up(props.note), {size: 22 + 4 * k, anchor: 'middle', track: .4, opacity: .85, lift: st}) : null;
   const cl = corners(st, st.root, props.labels);
   return {seek(t) {

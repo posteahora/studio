@@ -96,7 +96,7 @@ ships, so that is what a custom theme starts with.
 
 | Path | Contents | Minimum | In a custom theme |
 | --- | --- | --- | --- |
-| `theme.json` | THE single source of truth. `id`, `title`, `summary`, `categories` (in the order below), `pieceFonts`, `colors` (roles, never hexes in pieces), `fonts` (roles), optional `series`, `radius`, `glow`, `ease`, plus `look` and `frame` (the few values the app reads; keep them in step with `colors`). `kit.js` and the python effects read this one file | | `title` and `summary`, and in `manifest`: `colors`, `look`, `frame`, `fonts`, `pieceFonts` (see "Settings"). Everything else is the parent's |
+| `theme.json` | THE single source of truth. `id`, `title`, `summary`, `categories` (in the order below), `pieceFonts`, `colors` (roles, never hexes in pieces), `fonts` (roles), optional `series`, `radius`, `glow`, `ease`, plus `look` and `frame` (the few values the app reads; keep them in step with `colors`; `look.lean`, 0 to 1, is how much the shared scenes lean their plates and edges in this theme: 0 is straight), and `standsAlone: ["overlays"]` when the theme's overlays are a whole set in one look and the shared ones should not be offered beside them. `kit.js` and the python effects read this one file | | `title` and `summary`, and in `manifest`: `colors`, `look`, `frame`, `fonts`, `pieceFonts` (see "Settings"). Everything else is the parent's |
 | `kit.js` | the drawing kit | | The parent's, until you save your own (`contentskills_save_theme_kit`, kind `"kit"`). Your pieces may import it |
 | `overlays/` | see-through graphics for footage, 1080×1920, `"over": true` in the catalog. Positions are props; defaults keep the middle of the frame (the face) clear; `props.life` makes them animate out before their time ends | 12 | Add your own pieces |
 | `text/` | text effects — the same set in every theme so storyboards can switch themes. Title cards (`"tall": true`, must work from 1000×1000 square to 1080×1920): `headline-slam`, `split-stack`, `marquee-wall`, `statement`, `big-number`, `quote-card`, `agenda`, `versus`, `chapter`, `countdown`, `end-card`. Overlays (`"over": true`): `keyword-slam`, `highlight-swipe`, `lower-third`, `side-text`, `marquee-band`, `corner-labels`, `pip-frame`, `sticker` | all 19 | Add your own pieces. A piece saved under one of these ids replaces the parent's in this theme: keep its props |
@@ -104,7 +104,7 @@ ships, so that is what a custom theme starts with.
 | `transitions/` | the theme's own transitions plus a selection from the shared shader transitions that suits the theme | 8 | Add your own shader transitions (pixel GLSL) |
 | `transitions/theme_transitions.py` | `PALETTE` (the theme's backdrop, edge and glow colours for the shared transitions, plus its own colour names), and `PIXEL = {name: fragment GLSL}` / `VERTEX = {name: mesh spec}` for transitions only this theme has, written with the shared engine's helpers. Deterministic: hashes of cell ids and `seed` only | 6 own | Your shaders join `PIXEL`. `PALETTE` and `VERTEX` are the parent's |
 | `fonts/` | `files/*.ttf` with licence texts, `catalog.json`. Open licences only | 10 | Add your own font files |
-| `captions/` | caption styles | 5 | The parent's, until you save your own `captions/styles.js` (`contentskills_save_theme_kit`, kind `"captions"`) |
+| `captions/` | caption styles in the theme's own look | optional | The 42 shared styles work in every theme. Save your own `captions/styles.js` (`contentskills_save_theme_kit`, kind `"captions"`) to add styles that only fit this theme |
 | `d3/` | diagrams on 1000×1000 cards; support `clear: true` | 10 | Add your own pieces |
 | `three/` | 3D scenes | 6 | Add your own pieces |
 | `lottie/` | Lottie animations | 10 | Add your own (`contentskills_save_lottie`) |
@@ -176,6 +176,36 @@ Only these keys; anything left out is inherited. Any other key is refused (`"two
   mounts. This list replaces the parent's as a whole, so repeat the parent's entries your theme still
   draws with and add one for each weight of your own fonts that a piece measures.
 
+### Colour sets (base themes)
+
+A base theme can let the user choose its colours. `library/themes/modern` is the example.
+
+- `palettes` in `theme.json`: `[{"id", "title", "main", "dark", "light", "second"}]`, colours as `#RRGGBB`; the first is the default.
+- `kit.js` exports `wear(palette)`. The loader calls it before a piece is mounted; it fills the kit's colours in place, from
+  `shadesOf(palette)` in `library/_shared/palette.js` (what is written on each colour, the greys between). A piece takes every
+  colour from the kit when it mounts, never a hex of its own and never a colour read when the module loads.
+- `PALETTE_ROLES` in `transitions/theme_transitions.py` says which of those shades each colour of the transitions takes.
+- `palettePreview`: the blocks the web app shows the colours on, `[{"piece", "at", "props", "say": {"es": {…}, "pt": {…}}, "lift"}]`:
+  the second to show, sample words and their translations, and how far the picture under it moves down (a share of the height).
+- The titles are translated in `packages/web/src/lib/i18n/` (`esServer`, `ptServer`).
+- `ground` in a set (`dark`, `main` or `light`) puts every screen on that one ground, for pieces that read it from the `palette` they mount with.
+- `"ground": "light"` in the theme's `frame` makes the light colour the ground behind its pieces; without it, the dark one is.
+
+### Looks (base themes)
+
+A base theme can draw all of its blocks in more than one way, and a video wears one. `library/themes/posteahora-launch` is the example.
+
+- `variants` in `theme.json`: `[{"id", "title", "description"}]`; the first is the default. The storyboard names one in `"variant"`.
+- A piece gets the id as `variant` in the third argument of `mount`, beside `look`, `theme` and `palette`. One piece draws every look
+  with the same props, so a video can change its look without changing its storyboard.
+- That theme draws with two kits: `draw.js` (a finished drawing whose parts come in, for scenes with the person's video) and `film.js`
+  (every frame drawn anew from its second, for letters that are typed, counters and lines that grow); it also loads the user's
+  pictures, and with `around: true` a drawing has a part behind the person and a part in front).
+- A caption style made for one look has `"variant"` in `captions/catalog.json`; the check keeps a video to the styles of its own look.
+- Pieces can be made for one look each instead: the same `"variant"` in the piece's catalog entry (`library/themes/nordic`). `"images": 2` there says
+  how many pictures of the user's own it needs, and `says: true` in the piece's `meta` says that all its props are the video's own words and
+  figures. The check asks for what is missing, so that no sample ends up in somebody's video.
+
 ### Fonts
 
 `contentskills_add_theme_file {slug, kind: "font", itemId, name, fileName, weights?}`, where `name` is
@@ -212,7 +242,7 @@ theme is settings, fonts and art only (a kit, caption styles and Lottie animatio
   no tool for it.
 
 Everything in "Ground rules" holds: the same loader runs your piece and the built-in ones. Keep text
-inside the safe zone (x 35–1045, y 220–1470) of the 1080×1920 frame.
+inside x 120–850, y 290–1470 of the 1080×1920 frame, which every app leaves clear.
 
 ### Shader transitions
 
@@ -245,8 +275,10 @@ JavaScript module, up to 300 KB. Saving again replaces it; until one is saved th
   (see the top of this file): safest on a theme whose pieces are mostly yours. It lands at `kit.js`,
   also on `futuristic`, whose own pieces draw with `hud.js`.
 - `kind: "captions"` is `captions/styles.js`. It must `export const styles = [{id, name, font,
-  description, css, …}]`. A storyboard picks a style by its id: `"captions": "<id>"`. It replaces the
-  parent's list as a whole, so keep the entries the user's storyboards name: `import {styles as parent}
+  description, css, …}]`. A storyboard picks a style by its id: `"captions": "<id>"`. It takes the place of
+  the parent's list, never of the shared set (`library/_shared/captions/`), which stays available beside it; a style of yours
+  with a shared id wins over the shared one. The styles
+  a parent once listed are kept for the storyboards that name them: `import {styles as parent}
   from "/library/themes/<parent>/captions/styles.js"` and `[...parent, {…}]` keeps them all. The ids are
   read from the text when the file is saved (it is not run for that), so write each as plain text: in
   the style, or as what a helper is called with (`boxed("my-box", …)`). What the text does not settle
@@ -256,11 +288,14 @@ JavaScript module, up to 300 KB. Saving again replaces it; until one is saved th
   A style that draws its own box or outline says `backed: true`, as in a built-in theme's catalog, so
   it is allowed over a bright picture. A style that keeps an id of the parent's keeps the parent's
   `backed` (a copy of the parent's file loses nothing); if you take its box away, say `backed: false`.
+  In a theme with colour sets a style can follow the colours of the video: give it `palette: {main, dark, light, second}`
+  (its colours when there are none to follow) and write `var(--c-main)`, `var(--c-onMain)` and so on in its css and html
+  (the names are those of `shadesOf` in `library/_shared/palette.js`).
   The save returns the ids it read, and `contentskills_list_library_items {category:
   "captions"}` lists them. Unlike the kit, this file is also read on the machine that makes the
   video (to learn which phrase is on screen), not only in the browser: it is taken when PosteAhora Studio
   runs on the user's own computer, and a shared service refuses it with the reason, as it does the
-  theme's Python. There, use one of the parent's caption styles.
+  theme's Python. There, use one of the shared caption styles.
 - Then draw a scene that uses it (`stills` or `frames`) and look.
 
 ### Lottie animations

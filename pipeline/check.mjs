@@ -5,18 +5,24 @@ import {readFileSync, readdirSync, existsSync} from 'node:fs';
 import {fileURLToPath} from 'node:url';
 import {join} from 'node:path';
 import {themePath, COMMON} from '../library/_shared/themes.js';
+import {paletteProblem} from '../library/_shared/palette.js';
+import {captionVariantProblems, namedVariantProblems, variantOf, variantProblem, variantsOf} from '../library/_shared/variant.js';
 import {STYLE_NAME, isStyleName} from '../library/_shared/style.js';
 import {isProjectFile} from './timeline.js';
-import {SAFE} from '../library/_shared/placement.js';
+import {bandText, needsBacking} from './caption-band.mjs';
+import {PLATFORMS, SAFE, safeZone} from '../library/_shared/placement.js';
 import {houseLufs} from './settings.mjs';
 import {sampleKeys} from './sample-keys.mjs';
 import {themeFile} from './tools.mjs';
+import {qualityName, readQuality, statusOf} from './quality.mjs';
 import {describe, buildTimeline, buildFootageTimeline, checkStoryboard, checkFootageStoryboard, entriesOf, isObject, objectsOf, pickOf, soundCues, DEFAULT_THEME, LAYOUT_PRESETS} from './timeline.js';
 import {checkIdeas, checkSections, editMoves, mostMoves, ROOM, sectionsOf, secs} from './sections.js';
 
 export const root = fileURLToPath(new URL('..', import.meta.url));
 
-/** Every catalog a theme can use: its own folders, then the shared pieces every theme wears (library/_shared/common). */
+/** The caption styles every theme can use. */
+const SHARED_CAPTIONS = join(root, 'library/_shared/captions/catalog.json');
+/** Every catalog a theme can use: its own folders, then the shared pieces every theme wears (library/_shared/common) and the shared captions. */
 function catalogFiles(theme) {
   const out = [];
   for (const dir of [join(root, 'library', themePath(theme)), join(root, 'library', COMMON)]) {
@@ -25,17 +31,19 @@ function catalogFiles(theme) {
       if (existsSync(file)) out.push({category, file});
     }
   }
+  out.push({category: 'captions', file: SHARED_CAPTIONS});
   return out;
 }
 
 /** Everything a storyboard may reference, read from the library catalogs. */
 export function readLibrary(theme = DEFAULT_THEME) {
-  const pieces = new Set(), captions = new Set(), effects = new Set(), transitions = new Set(), dir = join(root, 'library', themePath(theme));
+  const pieces = new Set(), captions = new Set(), effects = new Set(), transitions = new Set(), needs = new Map(), dir = join(root, 'library', themePath(theme));
   if (!existsSync(dir)) throw Error(`No such theme "${theme}". Themes: ${readdirSync(join(root, 'library', 'themes')).filter(n => !n.includes('.')).join(', ')}`);
   for (const {category, file} of catalogFiles(theme)) {
     const data = JSON.parse(readFileSync(file, 'utf8'));
     for (const item of [...(data.items ?? []), ...(data.retired ?? [])]) {      // no items: a theme's art/catalog.json lists images, not pieces. retired: off the menu for new storyboards, still valid in old ones
       if (item.piece) pieces.add(item.piece);
+      if (item.piece && category !== 'captions' && (item.variant || item.images) && !needs.has(item.piece)) needs.set(item.piece, {variant: item.variant, images: item.images});
       if (category === 'captions') captions.add(item.id);
       // Effects that change one frame at a time; the time-bending ones and the footage demos are not wired in.
       if (category === 'effects' && !['Time', 'On footage'].includes(item.group)) effects.add(item.id);
@@ -51,7 +59,8 @@ export function readLibrary(theme = DEFAULT_THEME) {
   if (existsSync(elementFx)) for (const item of JSON.parse(readFileSync(elementFx, 'utf8')).items) effects.add(item.id);
   const editFx = join(root, 'library', '_shared', 'edit-fx', 'catalog.json');               // edit effects (layers_3d, giant_city, …), shared by every theme
   if (existsSync(editFx)) for (const item of JSON.parse(readFileSync(editFx, 'utf8')).items) effects.add(item.id);
-  return {pieces, captions, effects, transitions};
+  const looks = variantsOf(JSON.parse(readFileSync(join(dir, 'theme.json'), 'utf8')).variants).map(v => v.id);
+  return {pieces, captions, effects, transitions, needs, looks};
 }
 
 const libraries = {};
@@ -182,7 +191,15 @@ function talkingHeadProblems(storyboard, read) {
   return problems;
 }
 /** Problems with the storyboard's "ideas" (pipeline/sections.js), each judged as the storyboard would be with it in place. */
-export const ideaProblems = (project, storyboard) => checkIdeas(storyboard, (tried, full) => [...captionProblems(project, tried), ...problemsOf(tried), ...(!full || made(project) ? [] : talkingHeadProblems(tried, []))]);
+export const ideaProblems = (project, storyboard) => checkIdeas(storyboard, (tried, full) => [...captionProblems(project, tried), ...problemsOf(tried), ...(!full || made(project) ? [] : talkingHeadProblems(tried, []))], (list, entry) => isHidden(list, entry, entry.theme || storyboard.theme || DEFAULT_THEME));
+/** Whether an entry of a storyboard's "overlays", "effects", "transitions" or "captionTrack" names an item that is off the menu: hidden in library/quality.json, or retired in its catalog. */
+function isHidden(list, entry, theme) {
+  const name = {overlays: entry.piece, effects: entry.name && `effects/${entry.name}`, transitions: entry.name && `transitions/${entry.name}`, captionTrack: entry.style && `captions/${entry.style}`}[list];
+  if (!name) return false;
+  if (statusOf(readQuality(join(root, 'library')), name, theme) === 'hidden') return true;
+  const all = catalogFiles(theme).map(({category, file}) => ({category, ...JSON.parse(readFileSync(file, 'utf8'))})), has = key => all.some(c => (c[key] ?? []).some(item => qualityName(c.category, item) === name));
+  return has('retired') && !has('items');
+}
 /** The base themes, by folder name. */
 const baseThemes = () => JSON.parse(readFileSync(join(root, 'library/themes/index.json'), 'utf8'));
 /** The props a piece would fill with its sample words and figures: named in its defaults, and not set in this entry. */
@@ -241,20 +258,22 @@ function cutProblems(project, storyboard) {
   return problems;
 }
 
-/** Captions that will not be readable: plain light letters over a bright picture (a white top, a pale wall). `npm run footage`
- * measures the picture where captions sit (faces.json `captionBand.light`: the share of the clip too bright for white
- * letters); a style with its own box or outline (`"backed": true` in the theme's captions catalog) is always fine. Caught
+/** Captions that will not be readable: plain light letters over a bright picture (a white top, a pale wall) or a busy one (a patterned top). `npm run footage`
+ * measures the picture where captions sit (faces.json `captionBand`, pipeline/caption-band.mjs: how much of the clip is too bright
+ * for white letters, or too busy for plain ones); a style with its own box or outline (`"backed": true` in the captions catalog) is always fine, and so is a shared style of plain letters, which gets a shade there. Caught
  * here so the storyboard the user approves is the video they get, instead of failing the quality check after the make. */
 function captionProblems(project, storyboard) {
-  const light = storyboard.footage && readProjectJson(project, 'faces.json')?.captionBand?.light;
-  if (!light || light <= .15) return [];
-  let styles = []; try { styles = JSON.parse(readFileSync(join(root, 'library', themePath(storyboard.theme ?? DEFAULT_THEME), 'captions/catalog.json'), 'utf8')).items; } catch { return []; }
+  const band = storyboard.footage && readProjectJson(project, 'faces.json')?.captionBand;
+  if (!needsBacking(band)) return [];
+  const read = file => existsSync(file) ? JSON.parse(readFileSync(file, 'utf8')).items : [];
+  const own = read(join(root, 'library', themePath(storyboard.theme ?? DEFAULT_THEME), 'captions/catalog.json')), styles = [...own, ...read(SHARED_CAPTIONS).filter(s => !own.some(o => o.id === s.id))];
   const used = [storyboard.captions, ...objectsOf(storyboard.captionTrack).filter(c => !c.theme).map(c => c.style)].filter(Boolean);
   // inkOnLight: a style that draws dark ink over a bright picture by itself (it reads the picture's tone) is fine too.
-  const ok = i => i.backed || i.inkOnLight;
-  const backed = styles.filter(ok).map(i => i.id);
+  const ok = i => i.backed || i.inkOnLight, theme = themePath(storyboard.theme ?? DEFAULT_THEME);
+  const worn = variantOf(storyboard.variant, JSON.parse(readFileSync(join(root, 'library', theme, 'theme.json'), 'utf8')).variants), mine = i => !i.variant || i.variant === worn;
+  const quality = readQuality(join(root, 'library')), backed = styles.filter(i => ok(i) && mine(i) && statusOf(quality, qualityName('captions', i), storyboard.theme ?? DEFAULT_THEME) !== 'hidden').map(i => i.id);
   const weak = [...new Set(used)].filter(id => styles.some(i => i.id === id && !ok(i)));
-  return weak.length && backed.length ? [`captions "${weak.join('", "')}": plain letters with no box, and the picture behind the captions is bright for ${Math.round(light * 100)}% of the clip, so they would fail the contrast check after the make. Use a style with its own box or outline: ${backed.join(', ')}.`] : [];
+  return weak.length && backed.length ? [`captions "${weak.join('", "')}": plain letters with no box, and the picture behind the captions is ${bandText(band)}, so they would be hard to read. Use a style with its own box or outline: ${backed.join(', ')}.`] : [];
 }
 
 /**
@@ -288,32 +307,40 @@ export function problemsOf(storyboard) {
     if (!beds.includes(storyboard.music.name)) problems.push(`music "${storyboard.music.name}" is not in library/_shared/music/catalog.json (${beds.length ? 'beds: ' + beds.join(', ') : 'no music beds are installed'}). Remove "music", or add your own mp3 and a catalog entry.`);
   }
   problems.push(...safeZoneProblems(storyboard));
+  const theme = storyboard.theme ?? DEFAULT_THEME, dir = join(root, 'library', themePath(theme)), {palettes, variants} = JSON.parse(readFileSync(join(dir, 'theme.json'), 'utf8')), itemsOf = category => { const file = join(dir, category, 'catalog.json'); return existsSync(file) ? JSON.parse(readFileSync(file, 'utf8')).items : []; };
+  const colours = paletteProblem(storyboard.palette, palettes, theme), look = variantProblem(storyboard.variant, variants, theme);
+  if (colours) problems.push(colours);
+  if (look) problems.push(look); else if (variants) problems.push(...captionVariantProblems(storyboard, itemsOf('captions'), variants, theme), ...['transitions', 'effects'].flatMap(list => namedVariantProblems(storyboard, list, itemsOf(list), variants, theme)));
   return problems.length ? problems : checkSections(storyboard);      // sections are judged once the rest is sound (they need a duration, or the shots)
 }
 
 /**
- * The app safe zone, decided in the storyboard (it kept coming up in edit notes). TikTok, Reels
- * and Shorts draw their search bar over the top 220 px and the caption, name and buttons over the bottom 450 px, so a
- * graphic placed there is hidden, and the face there sits under the search field. Checked here on the boxes the
+ * The app safe zone, decided in the storyboard (it kept coming up in edit notes). TikTok, Reels and Shorts draw their
+ * search bar over the top and the caption, name and buttons over the bottom, so a graphic placed there is hidden, and
+ * the face there sits under the search field. How much depends on the app: "platforms" says which the video is for. Checked here on the boxes the
  * storyboard sets; pipeline/qa.py measures every word drawn in the finished video (text-safe-zone, face-top-bar).
  * A full-frame scene (a region about the size of the frame) and a cutaway are left to that measurement.
  */
 function safeZoneProblems(storyboard) {
-  if (!storyboard.footage) return [];
-  const tol = 10, out = [], fmtBox = r => `y ${Math.round(r.y)} to ${Math.round(r.y + r.height)}`;
+  const {platforms, ads} = storyboard, out = [];
+  if (platforms !== undefined && !(Array.isArray(platforms) && platforms.length && platforms.every(p => PLATFORMS.includes(p)))) out.push(`"platforms" lists the apps the video is for: any of ${PLATFORMS.map(p => `"${p}"`).join(', ')}. Leave it out to keep it safe on all of them.`);
+  if (ads !== undefined && typeof ads !== 'boolean') out.push('"ads" is true (the video runs as an ad, so the app draws a button over more of the bottom) or false.');
+  if (!storyboard.footage) return out;
+  const zone = safeZone(storyboard), tol = 10, fmtBox = r => `y ${Math.round(r.y)} to ${Math.round(r.y + r.height)}`;
   for (const o of objectsOf(storyboard.overlays)) {      // an entry that is not an object is checkFootageStoryboard's to name
     const r = o.region; if (!r || o.cutaway || o.behind) continue;
     if (r.width >= 1000 && r.height >= 1700) continue;                                      // a whole-frame scene, not a box
     const where = `overlay "${o.piece}" at ${o.start}s (region ${fmtBox(r)})`;
-    if (r.y < SAFE.top - tol) out.push(`${where} starts under the app's top bar and search field (above y ${SAFE.top}). Move the region down to y ${SAFE.top}+ or make it smaller.`);
-    else if (r.y + r.height > SAFE.bottom + tol) out.push(`${where} runs into the app's caption and buttons (below y ${SAFE.bottom}). Raise it or make it shorter so it ends by y ${SAFE.bottom}.`);
+    if (r.y < zone.top - tol) out.push(`${where} starts under the app's top bar and search field (above y ${zone.top}). Move the region down to y ${zone.top}+ or make it smaller.`);
+    else if (r.y + r.height > zone.bottom + tol) out.push(`${where} runs into the app's caption and buttons (below y ${zone.bottom}). Raise it or make it shorter so it ends by y ${zone.bottom}.`);
+    // a box may be wider than its words: the sides here are only the frame's margin, and qa.py measures the words
     else if (r.x < SAFE.left - 30 || r.x + r.width > SAFE.right + 30) out.push(`${where} runs off the side margin (x ${SAFE.left} to ${SAFE.right}). Bring it in from the edge.`);
   }
   // the face sits at "face" [u, v] of the clip's window; with the forehead, its top is about 15% of the window above that
   for (const l of objectsOf(storyboard.layouts)) {
     const m = {...LAYOUT_PRESETS.full, ...(LAYOUT_PRESETS[l.to ?? 'full'] ?? {}), ...l}, fy = (l.face ?? LAYOUT_PRESETS[l.to ?? 'full']?.face ?? m.face)[1];
     const top = m.y + (fy - .15 * (m.zoom ?? 1)) * m.height;
-    if (top < SAFE.top - tol) out.push(`layout at ${l.at}s puts the face at about y ${Math.round(top)}, under the app's top bar and search field: keep it below y ${SAFE.top}. Lower the window ("y") or the face in it ("face" v).`);
+    if (top < zone.top - tol) out.push(`layout at ${l.at}s puts the face at about y ${Math.round(top)}, under the app's top bar and search field: keep it below y ${zone.top}. Lower the window ("y") or the face in it ("face" v).`);
   }
   return out;
 }

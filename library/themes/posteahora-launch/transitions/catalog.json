@@ -1,13 +1,200 @@
 {
   "id": "transitions",
   "title": "Transitions",
-  "summary": "Soft, fast cuts: a short zoom-blur push, a blur dissolve, a white dip (into a light shot) and a punch-in. Keep them 0.2-0.4 s.",
-  "usage": "On a shot: {\"transition\": {\"name\": \"blur_dissolve\", \"seconds\": 0.3}}. Shaders: transitions/theme_transitions.py.",
-  "groups": ["Soft", "Hits"],
+  "summary": "Sixteen transitions of the theme's own, four for each look: every one is made for one pair of pictures (speaker to screen, screen to screen, screen to speaker, speaker to speaker). After them, four soft cuts that go with every look.",
+  "usage": "A plain cut is the default; a transition stands where the thought changes. Choose by what is on each side of the cut (the groups) and by the look the video wears (\"variant\"): one made for another look is refused. In a footage storyboard, at the cut where a full-screen cutaway starts or ends, or at a jump cut: \"transitions\": [{\"name\": \"bubble_open\", \"at\": 7.8, \"seconds\": 0.6}]. The screen beside it then stands open from its first frame. On a shot (the transition INTO it from the shot before): {\"transition\": {\"name\": \"next_reply\", \"seconds\": 0.65}}. Keep each at the length it names. Shaders: transitions/theme_transitions.py.",
+  "groups": [
+    "Speaker to screen",
+    "Screen to screen",
+    "Screen to speaker",
+    "Speaker to speaker",
+    "Soft",
+    "Hits"
+  ],
   "items": [
-    {"id": "blur_dissolve", "name": "blur dissolve", "group": "Soft", "description": "The shot goes soft as the next comes up out of the same blur."},
-    {"id": "soft_zoom", "name": "soft zoom", "group": "Soft", "description": "A short soft zoom-blur push into the next shot."},
-    {"id": "white_dip", "name": "white dip", "group": "Soft", "description": "A quick dip through white: for the switch into a light shot."},
-    {"id": "punch_zoom", "name": "punch zoom", "group": "Hits", "description": "A fast punch-in onto the next shot, for a hard beat."}
+    {
+      "id": "bubble_open",
+      "name": "Said and shown",
+      "group": "Speaker to screen",
+      "variant": "talk",
+      "src": "clips/bubble_open.mp4",
+      "portrait": true,
+      "seconds": 0.6,
+      "description": "The next picture comes out of the speaker's words as a growing speech bubble. Look: conversation. About 0.6 s."
+    },
+    {
+      "id": "bolt_crack",
+      "name": "Crack",
+      "group": "Speaker to screen",
+      "variant": "bolt",
+      "src": "clips/bolt_crack.mp4",
+      "portrait": true,
+      "seconds": 0.6,
+      "description": "For a claim that breaks a belief: a jagged crack runs under the chin and the picture parts along it, the head leaving whole, upwards. It finds the chin by itself; \"params\": {\"cut\": 0.63} sets it by hand (0 top, 1 bottom). Look: bolt. About 0.6 s."
+    },
+    {
+      "id": "layer_drag",
+      "name": "Drag the frame away",
+      "group": "Speaker to screen",
+      "variant": "ui",
+      "src": "clips/layer_drag.mp4",
+      "portrait": true,
+      "seconds": 0.8,
+      "description": "The shot of the speaker becomes a selected layer, and the cursor drags it off the screen under it. Look: large interface. About 0.8 s."
+    },
+    {
+      "id": "photo_drop",
+      "name": "Photograph",
+      "group": "Speaker to screen",
+      "variant": "cutout",
+      "src": "clips/photo_drop.mp4",
+      "portrait": true,
+      "seconds": 0.75,
+      "description": "The shot turns out to be a photograph: it tilts and drops off the next picture. Look: cut out. About 0.75 s."
+    },
+    {
+      "id": "next_reply",
+      "name": "Next reply",
+      "group": "Screen to screen",
+      "variant": "talk",
+      "src": "clips/next_reply.mp4",
+      "portrait": true,
+      "seconds": 0.65,
+      "description": "The next screen comes in from below like the next message of a chat. Look: conversation. About 0.65 s."
+    },
+    {
+      "id": "bolt_edge",
+      "name": "Toothed edge",
+      "group": "Screen to screen",
+      "variant": "bolt",
+      "src": "clips/bolt_edge.mp4",
+      "portrait": true,
+      "seconds": 0.5,
+      "description": "A toothed edge with a bright band crosses the frame. The quickest of the four. Look: bolt. About 0.5 s."
+    },
+    {
+      "id": "next_clip",
+      "name": "Next clip",
+      "group": "Screen to screen",
+      "variant": "ui",
+      "src": "clips/next_clip.mp4",
+      "portrait": true,
+      "seconds": 0.75,
+      "description": "The two screens are clips on a track, and the track moves on by one under the playhead. Look: large interface. About 0.75 s."
+    },
+    {
+      "id": "sheet_tear",
+      "name": "Tear off the sheet",
+      "group": "Screen to screen",
+      "variant": "cutout",
+      "src": "clips/sheet_tear.mp4",
+      "portrait": true,
+      "seconds": 0.75,
+      "description": "The screen is a sheet of paper torn off from the top; the next one lies under it. Look: cut out. About 0.75 s."
+    },
+    {
+      "id": "bubble_fold",
+      "name": "Fold into a reply",
+      "group": "Screen to speaker",
+      "variant": "talk",
+      "src": "clips/bubble_fold.mp4",
+      "portrait": true,
+      "seconds": 0.7,
+      "description": "The screen folds up into a small bubble beside the speaker and is gone. Look: conversation. About 0.7 s."
+    },
+    {
+      "id": "bolt_window",
+      "name": "Window in the bolt",
+      "group": "Screen to speaker",
+      "variant": "bolt",
+      "src": "clips/bolt_window.mp4",
+      "portrait": true,
+      "seconds": 0.6,
+      "description": "The bolt opens as a window with the speaker in it and grows over the frame. Look: bolt. About 0.6 s."
+    },
+    {
+      "id": "curtain_pull",
+      "name": "Pull the curtain",
+      "group": "Screen to speaker",
+      "variant": "ui",
+      "src": "clips/curtain_pull.mp4",
+      "portrait": true,
+      "seconds": 0.8,
+      "description": "The cursor pulls a curtain with a round handle down over the screen, and the speaker is on it. Look: large interface. About 0.8 s."
+    },
+    {
+      "id": "scissors",
+      "name": "Scissors",
+      "group": "Screen to speaker",
+      "variant": "cutout",
+      "src": "clips/scissors.mp4",
+      "portrait": true,
+      "seconds": 0.9,
+      "description": "Scissors cross the screen, the halves fall apart, and the speaker is behind them. Look: cut out. About 0.9 s."
+    },
+    {
+      "id": "bubble_breath",
+      "name": "Breath",
+      "group": "Speaker to speaker",
+      "variant": "talk",
+      "src": "clips/bubble_breath.mp4",
+      "portrait": true,
+      "seconds": 0.6,
+      "description": "From wide to close or back, for a new thought: the frame draws in as a bubble and comes out as the next shot. Look: conversation. About 0.6 s."
+    },
+    {
+      "id": "bolt_strike",
+      "name": "Strike",
+      "group": "Speaker to speaker",
+      "variant": "bolt",
+      "src": "clips/bolt_strike.mp4",
+      "portrait": true,
+      "seconds": 0.45,
+      "description": "A cut on a stressed word, hidden by a bolt that strikes across the frame. Look: bolt. About 0.45 s."
+    },
+    {
+      "id": "crop_in",
+      "name": "Crop",
+      "group": "Speaker to speaker",
+      "variant": "ui",
+      "src": "clips/crop_in.mp4",
+      "portrait": true,
+      "seconds": 0.85,
+      "description": "From wide to close: a crop frame closes on the face, and what it holds grows to the whole frame. \"params\": {\"face\": [0.5, 0.45], \"zoom\": 1.22} say where the face is and how much closer the next shot is. Look: large interface. About 0.85 s."
+    },
+    {
+      "id": "print_on",
+      "name": "Stick on a print",
+      "group": "Speaker to speaker",
+      "variant": "cutout",
+      "src": "clips/print_on.mp4",
+      "portrait": true,
+      "seconds": 0.6,
+      "description": "The next shot is a print stuck over the one before; it straightens and fills the frame. Look: cut out. About 0.6 s."
+    },
+    {
+      "id": "blur_dissolve",
+      "name": "blur dissolve",
+      "group": "Soft",
+      "description": "The shot goes soft as the next comes up out of the same blur."
+    },
+    {
+      "id": "soft_zoom",
+      "name": "soft zoom",
+      "group": "Soft",
+      "description": "A short soft zoom-blur push into the next shot."
+    },
+    {
+      "id": "white_dip",
+      "name": "white dip",
+      "group": "Soft",
+      "description": "A quick dip through white: for the switch into a light shot."
+    },
+    {
+      "id": "punch_zoom",
+      "name": "punch zoom",
+      "group": "Hits",
+      "description": "A fast punch-in onto the next shot, for a hard beat."
+    }
   ]
 }

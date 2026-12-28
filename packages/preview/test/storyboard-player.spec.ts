@@ -13,6 +13,7 @@ const ROOT = join(import.meta.dirname, '../../..');
 const PAGE = readFileSync(join(import.meta.dirname, '../static/storyboard-player.html'), 'utf8');
 const AUDIO = (JSON.parse(readFileSync(join(ROOT, 'settings/defaults.json'), 'utf8')) as { audio: object }).audio;
 const timeline = (await import(/* @vite-ignore */ pathToFileURL(join(ROOT, 'pipeline/timeline.js')).href)) as object;
+const placement = (await import(/* @vite-ignore */ pathToFileURL(join(ROOT, 'library/_shared/placement.js')).href)) as object;
 
 /** A file's sound: a 1 kHz tone (which the loudness meter hears as loud as it is) at a level that may change over time. */
 interface Tone {
@@ -138,7 +139,7 @@ async function open(storyboard: object, files: Record<string, Tone | object>) {
   const elements: Record<string, object> = {
     player: { style: {}, contentWindow: { __ready: true, draft }, addEventListener: (_: string, loaded: () => void) => setImmediate(loaded) },
     screen: { getBoundingClientRect: () => ({ width: 540 }) },
-    safe: {},
+    safe: { querySelector: () => ({ setAttribute: () => undefined }) },
     note: {},
   };
   const said: { ready?: boolean; failed?: string; duration?: number }[] = [];
@@ -168,7 +169,7 @@ async function open(storyboard: object, files: Record<string, Tone | object>) {
       if (found && 'seconds' in (found as object)) toneOf.set(bytes, found as Tone);
       return { ok: Boolean(found), status: found ? 200 : 404, headers: new Headers(), json: async () => found, arrayBuffer: async () => bytes };
     },
-    bring: (path: string) => (path === '/pipeline/timeline.js' ? timeline : { settings: { audio: AUDIO } }),
+    bring: (path: string) => (path === '/pipeline/timeline.js' ? timeline : path === '/library/_shared/placement.js' ? placement : { settings: { audio: AUDIO } }),
   };
   const script = /<script type="module">([\s\S]*?)<\/script>/.exec(PAGE)![1]!.replace(/^import (\{[^}]+\}) from ('[^']+');$/gm, 'const $1 = bring($2);');
   const AsyncFunction = (async () => undefined).constructor as new (...args: string[]) => (...args: unknown[]) => Promise<void>;

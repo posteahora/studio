@@ -222,4 +222,39 @@ describe('projects', () => {
     const refused = await api.projects.approve({ params: { name: 'was-good' }, body: { revision: 2 } });
     expect(refused).toMatchObject({ status: 422, error: { code: 'storyboard_not_valid' } });
   });
+
+  it('keeps the colours the user chose when an agent writes the storyboard anew, and starts their next videos with their default', async () => {
+    h.as(userA);
+    const clip = { theme: 'modern', footage: { file: 'assets/take.mp4', duration: 6, uncut: true }, overlays: [] };
+    const own = { name: 'My brand', main: '#824CFF', dark: '#110D1C', light: '#F6F2FF', second: '#F6F2FF' };
+    const palette = (answer: Awaited<ReturnType<typeof api.projects.saveStoryboard>>) => (answer.ok ? answer.data.storyboard.palette : answer.error);
+    const save = (next: Record<string, unknown>, source: 'web' | 'mcp') => api.projects.saveStoryboard({ params: { name: 'colours' }, body: { storyboard: next, source } });
+
+    const created = await api.projects.create({ body: { name: 'colours', storyboard: clip } });
+    expect(created.ok && 'palette' in created.data.storyboard).toBe(false);
+    expect(palette(await save({ ...clip, palette: 'orange' }, 'web'))).toBe('orange');
+    expect(palette(await save({ ...clip, title: 'Rewritten' }, 'mcp'))).toBe('orange');
+    // Another theme has no such set: nothing is carried into it.
+    expect(palette(await save({ ...clip, theme: 'minimal' }, 'mcp'))).toBeUndefined();
+    // An earlier version comes back exactly as it was, with no colours chosen.
+    const first = await api.projects.restoreRevision({ params: { name: 'colours', revision: 1 } });
+    expect(first.ok && 'palette' in first.data.storyboard).toBe(false);
+    const wrong = await save({ ...clip, palette: { ...own, main: 'purple' } }, 'mcp');
+    expect(wrong.ok && wrong.data.check.problems.join()).toContain('"palette.main" is not a colour');
+
+    expect((await api.settings.update({ body: { own: { palettes: [own], palette: own } } })).status).toBe(200);
+    // An agent that saves the other settings and does not mention the colours leaves them where they are.
+    const after = await api.settings.update({ body: { own: { me: { name: 'Ada' } } } });
+    expect(after.ok && after.data.own).toEqual({ me: { name: 'Ada' }, palettes: [own], palette: own });
+    const next = await api.projects.create({ body: { name: 'next-colours', storyboard: clip } });
+    expect(next.ok && next.data.storyboard.palette).toEqual(own);
+    const plain = await api.projects.create({ body: { name: 'no-colours', storyboard: { ...clip, theme: 'minimal' } } });
+    expect(plain.ok && 'palette' in plain.data.storyboard).toBe(false);
+    h.as(userB);
+    const theirs = await api.projects.create({ body: { name: 'their-colours', storyboard: clip } });
+    expect(theirs.ok && 'palette' in theirs.data.storyboard).toBe(false);
+    h.as(userA);
+    const cleared = await api.settings.update({ body: { own: { palettes: null, palette: null } } });
+    expect(cleared.ok && cleared.data.own).toEqual({});
+  });
 });

@@ -1,164 +1,260 @@
 {
- "id": "text",
- "title": "Text animations",
- "summary": "Title cards and text overlays in the modern editorial look: one huge white word in heavy Pliant capitals that builds and drops out letter by letter in a scattered order through a translucent ghost, over charcoal and picture panels (strips, slots, mosaics, punch-in cards) in studio-light tones or your own stills.",
- "usage": "Title cards fill the frame (square to 9:16): {\"background\": {\"piece\": \"text/headline-slam\", \"props\": {\"lines\": [\"YOUR\", \"WORDS\"]}}} or a footage \"cutaway\". Fields: charcoal (default), black, graphite, bone. Picture panels take tones (ember, teal, bone, rose, steel, ink, olive, cobalt, sand) or \"image\"/\"images\" (server paths to stills). Overlays are see-through, in 1080x1920 frame pixels: {\"piece\": \"text/keyword-slam\", \"start\": 1.2, \"end\": 3.4, \"props\": {\"word\": \"LISTEN\", \"y\": 1560}}; they leave letter by letter before `life` ends. Props match the other themes so storyboards can switch. Kit: library/themes/modern/kit.js.",
- "groups": [
-  "Title cards",
-  "Overlays"
- ],
- "items": [
-  {
-   "id": "headline-slam",
-   "name": "Headline",
-   "group": "Title cards",
-   "piece": "text/headline-slam",
-   "description": "Three picture strips slide in from alternate ends with staggered edges; the headline builds letter by letter in a scattered order (ghost, then solid) across them, then drops out and the strips leave. images: stills for the strips.",
-   "tall": true
-  },
-  {
-   "id": "split-stack",
-   "name": "Split stack",
-   "group": "Title cards",
-   "piece": "text/split-stack",
-   "description": "Top word builds on charcoal; a picture slot opens below and widens to the edges and the bottom word builds over it. Caption under the top word, note at the foot.",
-   "tall": true
-  },
-  {
-   "id": "marquee-wall",
-   "name": "Marquee wall",
-   "group": "Title cards",
-   "piece": "text/marquee-wall",
-   "description": "A wall of heavy capitals in rows running opposite ways; one row snaps solid per beat while the rest stay ghosted.",
-   "tall": true
-  },
-  {
-   "id": "statement",
-   "name": "Statement",
-   "group": "Title cards",
-   "piece": "text/statement",
-   "description": "A sentence in heavy left-aligned capitals, one word per beat, each building letter by letter; emphasis words sit on a picture block that wipes in behind them. Tag, rule and foot.",
-   "tall": true
-  },
-  {
-   "id": "big-number",
-   "name": "Big number",
-   "group": "Title cards",
-   "piece": "text/big-number",
-   "description": "A picture card punches up from the middle to full frame on the beat while a huge figure counts up over it; kicker above, label and note below.",
-   "tall": true
-  },
-  {
-   "id": "quote-card",
-   "name": "Quote card",
-   "group": "Title cards",
-   "piece": "text/quote-card",
-   "description": "A narrow picture slot opens and widens at the top with a quote mark on it; the quote arrives a word per beat in heavy sentence case; rule and attribution.",
-   "tall": true
-  },
-  {
-   "id": "agenda",
-   "name": "Agenda",
-   "group": "Title cards",
-   "piece": "text/agenda",
-   "description": "Title builds at the top; each item lands on its beat with a picture-strip thumbnail wiping in, a mono number and heavy capitals.",
-   "tall": true
-  },
-  {
-   "id": "versus",
-   "name": "Versus",
-   "group": "Title cards",
-   "piece": "text/versus",
-   "description": "Upper and lower picture panels slide in from opposite sides; word A builds on top, word B below, VS in a charcoal tab on the seam.",
-   "tall": true
-  },
-  {
-   "id": "chapter",
-   "name": "Chapter",
-   "group": "Title cards",
-   "piece": "text/chapter",
-   "description": "A huge ghosted chapter number, a picture slot opening across the middle and the title building over it; kicker and note.",
-   "tall": true
-  },
-  {
-   "id": "countdown",
-   "name": "Countdown",
-   "group": "Title cards",
-   "piece": "text/countdown",
-   "description": "Each count punches a new picture card to full frame behind a huge digit that builds and drops out; GO on the last beat.",
-   "tall": true
-  },
-  {
-   "id": "end-card",
-   "name": "End card",
-   "group": "Title cards",
-   "piece": "text/end-card",
-   "description": "A 2x2 picture mosaic wipes in cell by cell; the closing lines build over it; action, handle and a strip of small type.",
-   "tall": true
-  },
-  {
-   "id": "keyword-slam",
-   "name": "Keyword slam",
-   "group": "Overlays",
-   "piece": "text/keyword-slam",
-   "description": "One huge white word, centred, building in a scattered order and dropping out letter by letter before it ends; small kicker. color: ink for bright footage; order: scatter/left/right/centre/edges.",
-   "over": true
-  },
-  {
-   "id": "highlight-swipe",
-   "name": "Highlight swipe",
-   "group": "Overlays",
-   "piece": "text/highlight-swipe",
-   "description": "A line of heavy type built word by word; the marked words get a solid charcoal block wiping in behind them.",
-   "over": true
-  },
-  {
-   "id": "lower-third",
-   "name": "Lower third",
-   "group": "Overlays",
-   "piece": "text/lower-third",
-   "description": "A charcoal strap slides in from the left; the name builds in heavy capitals, a hairline draws, the role types on.",
-   "over": true
-  },
-  {
-   "id": "side-text",
-   "name": "Side text",
-   "group": "Overlays",
-   "piece": "text/side-text",
-   "description": "Heavy capitals running up the frame edge, building letter by letter, with a small tracked sub line.",
-   "over": true
-  },
-  {
-   "id": "marquee-band",
-   "name": "Marquee band",
-   "group": "Overlays",
-   "piece": "text/marquee-band",
-   "description": "A charcoal band wipes across with heavy capitals running through it, solid and ghosted words alternating, and a white tab label.",
-   "over": true
-  },
-  {
-   "id": "corner-labels",
-   "name": "Corner labels",
-   "group": "Overlays",
-   "piece": "text/corner-labels",
-   "description": "Small tracked labels type on in the four corners in turn, each with a short hairline; optional heavy mark.",
-   "over": true
-  },
-  {
-   "id": "pip-frame",
-   "name": "Picture-in-picture frame",
-   "group": "Overlays",
-   "piece": "text/pip-frame",
-   "description": "A slot opens to a hairline frame (or charcoal card), corner ticks lock on, a white tab label and a running frame number.",
-   "over": true
-  },
-  {
-   "id": "sticker",
-   "name": "Sticker",
-   "group": "Overlays",
-   "piece": "text/sticker",
-   "description": "A white square tag punches in on the beat with the word in heavy charcoal capitals and a tracked line along its foot.",
-   "over": true
-  }
- ]
+  "id": "text",
+  "title": "Text animations",
+  "summary": "Screens and overlays cut on a slant: fields of the main colour that slide in along one diagonal, very large condensed capitals, small labels on leaning plates. Each does one job in a video: open it, explain, prove, sell, or add to what the speaker says.",
+  "usage": "Screens fill the frame over the speaker: {\"piece\": \"text/agenda\", \"start\": 4, \"end\": 8, \"cutaway\": true, \"props\": {...}}, and as the \"background\" of a scene in a video without a person. They open over the picture and leave it by themselves; hide the captions for those seconds (captionTrack \"hide\"), since the screen says the words. Overlays stand on the picture with the face in view: no \"cutaway\". times: when each word, item or step is said, in seconds into the piece, so it lands on the voice. Use a screen only where the viewer has to remember a word, a number or an order, and let the face come back after it: about three or four screens and two or three overlays in 30 seconds. Colours come from the storyboard's \"palette\". People are shown with the whole head and the shoulders, never cropped. Kit: library/themes/modern/kit.js.",
+  "groups": [
+    "Screens",
+    "Overlays"
+  ],
+  "items": [
+    {
+      "id": "headline-slam",
+      "name": "Cut headline",
+      "group": "Screens",
+      "piece": "text/headline-slam",
+      "description": "Opening line: two fields slide in from opposite sides along a diagonal and carry half of the words each. For the first seconds: the subject or the viewer's problem in two to five words. Props: lines (two), kicker.",
+      "tall": true
+    },
+    {
+      "id": "word-cuts",
+      "name": "One word a screen",
+      "group": "Screens",
+      "piece": "text/word-cuts",
+      "description": "Each word cuts in on a slant over the last, on a ground of its own. For a short promise said fast, three to seven words. Props: words, times.",
+      "tall": true
+    },
+    {
+      "id": "statement",
+      "name": "Statement",
+      "group": "Screens",
+      "piece": "text/statement",
+      "description": "The one thought of the video, line by line, each as large as its words allow, the marked words on a plate. Once a video. Props: statement (lines), emphasis, tag, foot, times.",
+      "tall": true
+    },
+    {
+      "id": "myth",
+      "name": "Myth and truth",
+      "group": "Screens",
+      "piece": "text/myth",
+      "description": "A common belief is cut in two and slides away, the truth stands under it. For arguing with what people think. Props: wrong, right, wrongLabel, rightLabel, cutAt (on the word that turns it).",
+      "tall": true
+    },
+    {
+      "id": "question",
+      "name": "Question and answer",
+      "group": "Screens",
+      "piece": "text/question",
+      "description": "The viewer's question under a huge question mark, then a cut to a one-word answer. For a comment, an objection, a doubt. Props: question, answer, note, answerAt.",
+      "tall": true
+    },
+    {
+      "id": "agenda",
+      "name": "List",
+      "group": "Screens",
+      "piece": "text/agenda",
+      "description": "Items arrive on a leaning plate as they are said, the earlier ones step back to grey. Three to six mistakes, reasons or tips. Props: title, kicker, items, numbered, times.",
+      "tall": true
+    },
+    {
+      "id": "steps",
+      "name": "Steps",
+      "group": "Screens",
+      "piece": "text/steps",
+      "description": "A screen for each step: a huge figure and one or two words. For instructions and chapters. Props: steps (words, or {title, note}), from, times.",
+      "tall": true
+    },
+    {
+      "id": "points",
+      "name": "Speaker and points",
+      "group": "Screens",
+      "piece": "text/points",
+      "description": "The ground for a speaker who steps back into a slanted window, head and shoulders whole, while points appear under it. Use it with \"behind\": true (not \"cutaway\") for the same seconds as the layout \"window\". Props: items (two or three), times.",
+      "tall": true
+    },
+    {
+      "id": "big-number",
+      "name": "Big number",
+      "group": "Screens",
+      "piece": "text/big-number",
+      "description": "The figure rolls into place digit by digit and a field rises on a slant with what it counts. For a result, a term, an amount. Props: value (text: \"30\", \"$4.2M\", \"87%\"), label, note, kicker.",
+      "tall": true
+    },
+    {
+      "id": "versus",
+      "name": "Versus",
+      "group": "Screens",
+      "piece": "text/versus",
+      "description": "Two sides on two fields that meet on a slant; the better one grows. For two ways, two prices, two terms. Props: a, b, aNote, bNote, win (\"a\", \"b\" or \"\"), winAt.",
+      "tall": true
+    },
+    {
+      "id": "before-after",
+      "name": "Before and after",
+      "group": "Screens",
+      "piece": "text/before-after",
+      "description": "Two pictures of the same thing, a slanted line rises and the second follows it. For renovation, design, a site. Props: before, after (upright pictures), beforeLabel, afterLabel, cutAt, doneAt.",
+      "tall": true
+    },
+    {
+      "id": "quote-card",
+      "name": "Client's words",
+      "group": "Screens",
+      "piece": "text/quote-card",
+      "description": "What a client said, word by word, with their portrait in a slanted frame and their name on a plate. Real words of a real person only. Props: quote, by, role, image (upright, head and shoulders in its upper part), times.",
+      "tall": true
+    },
+    {
+      "id": "app-demo",
+      "name": "App in action",
+      "group": "Screens",
+      "piece": "text/app-demo",
+      "description": "A phone rises, a finger taps, the next screen cuts in. For apps and online services: the one action the words are about. Props: lines, mark, screens (one or two real screenshots), tap [across, down], tapAt, done.",
+      "tall": true
+    },
+    {
+      "id": "price",
+      "name": "Price",
+      "group": "Screens",
+      "piece": "text/price",
+      "description": "The old price is struck through and a field rises with the new one, the term on a plate. Only prices the user gave. Props: title, was, now, note, wasAt, nowAt.",
+      "tall": true
+    },
+    {
+      "id": "comment-cta",
+      "name": "Comment the word",
+      "group": "Screens",
+      "piece": "text/comment-cta",
+      "description": "The word to comment is typed into a field and sent; under it, what the viewer gets. For the last three seconds. Props: say, word, then, typeAt, sendAt.",
+      "tall": true
+    },
+    {
+      "id": "split-stack",
+      "name": "Split stack",
+      "group": "Screens",
+      "piece": "text/split-stack",
+      "description": "Top word builds on charcoal; a picture slot opens below and widens to the edges and the bottom word builds over it. Caption under the top word, note at the foot.",
+      "tall": true
+    },
+    {
+      "id": "marquee-wall",
+      "name": "Marquee wall",
+      "group": "Screens",
+      "piece": "text/marquee-wall",
+      "description": "A wall of heavy capitals in rows running opposite ways; one row snaps solid per beat while the rest stay ghosted.",
+      "tall": true
+    },
+    {
+      "id": "chapter",
+      "name": "Chapter",
+      "group": "Screens",
+      "piece": "text/chapter",
+      "description": "A huge ghosted chapter number, a picture slot opening across the middle and the title building over it; kicker and note.",
+      "tall": true
+    },
+    {
+      "id": "countdown",
+      "name": "Countdown",
+      "group": "Screens",
+      "piece": "text/countdown",
+      "description": "Each count punches a new picture card to full frame behind a huge digit that builds and drops out; GO on the last beat.",
+      "tall": true
+    },
+    {
+      "id": "end-card",
+      "name": "End card",
+      "group": "Screens",
+      "piece": "text/end-card",
+      "description": "A full field of the main colour: one or two very large closing words that are cut through, what to do next under them, and a keyword or handle on a leaning plate. Props: lines, action, handle, strip.",
+      "tall": true
+    },
+    {
+      "id": "highlight-swipe",
+      "name": "Marked sentence",
+      "group": "Overlays",
+      "piece": "text/highlight-swipe",
+      "description": "A sentence over the picture word by word, the words that matter on a leaning plate. For a condition, a warning, the main tip. Props: text, mark, y, width, maxSize, shade, times.",
+      "over": true
+    },
+    {
+      "id": "checks",
+      "name": "Checklist",
+      "group": "Overlays",
+      "piece": "text/checks",
+      "description": "Lines drive in on dark plates and their ticks are drawn as they are said. For what a service includes or what to prepare. Props: items (up to four), x, y, size, times.",
+      "over": true
+    },
+    {
+      "id": "footnote",
+      "name": "Term explained",
+      "group": "Overlays",
+      "piece": "text/footnote",
+      "description": "A light card with a word and what it means, while the speaker goes on. For money, law, medicine. Props: term, text (one plain sentence), x, y, width.",
+      "over": true
+    },
+    {
+      "id": "pip-frame",
+      "name": "Slanted window",
+      "group": "Overlays",
+      "piece": "text/pip-frame",
+      "description": "A window with something to show: a document, a site, a chart, a product; its name on a plate. Props: image, box {x, y, w, h}, label, caption, fit.",
+      "over": true
+    },
+    {
+      "id": "sticker",
+      "name": "Sticker",
+      "group": "Overlays",
+      "piece": "text/sticker",
+      "description": "A leaning tag stuck beside the head: free, new, a discount. Props: text (one or two words), ring (small, under them), x, y, r, tilt, solid.",
+      "over": true
+    },
+    {
+      "id": "behind-word",
+      "name": "Word behind the head",
+      "group": "Overlays",
+      "piece": "text/behind-word",
+      "description": "One huge word of three to six letters passing behind the head. Use it with \"behind\": \"person\", once a video, with some room above the head. Props: word, y, color.",
+      "over": true
+    },
+    {
+      "id": "keyword-slam",
+      "name": "Keyword slam",
+      "group": "Overlays",
+      "piece": "text/keyword-slam",
+      "description": "One huge white word, centred, building in a scattered order and dropping out letter by letter before it ends; small kicker. color: ink for bright footage; order: scatter/left/right/centre/edges.",
+      "over": true
+    },
+    {
+      "id": "lower-third",
+      "name": "Lower third",
+      "group": "Overlays",
+      "piece": "text/lower-third",
+      "description": "A name strap of two leaning plates: the name on the second colour, the role on the dark one fitted into its end. Props: name, role, x, y, size.",
+      "over": true
+    },
+    {
+      "id": "side-text",
+      "name": "Side text",
+      "group": "Overlays",
+      "piece": "text/side-text",
+      "description": "Heavy capitals running up the frame edge, building letter by letter, with a small tracked sub line.",
+      "over": true
+    },
+    {
+      "id": "marquee-band",
+      "name": "Marquee band",
+      "group": "Overlays",
+      "piece": "text/marquee-band",
+      "description": "A charcoal band wipes across with heavy capitals running through it, solid and ghosted words alternating, and a white tab label.",
+      "over": true
+    },
+    {
+      "id": "corner-labels",
+      "name": "Corner labels",
+      "group": "Overlays",
+      "piece": "text/corner-labels",
+      "description": "Small tracked labels type on in the four corners in turn, each with a short hairline; optional heavy mark.",
+      "over": true
+    }
+  ]
 }

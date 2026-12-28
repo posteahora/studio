@@ -1,4 +1,4 @@
-import {C, STEP, stage, measure, up, pad, span, snap} from '../../kit.js';
+import {C, F, STEP, stage, measure, up, pad, span, snap} from '../../kit.js';
 
 // A small index tag: a white block with an index number in Lilex and a word in heavy charcoal capitals,
 // wiping open from its left edge on the beat. Props: index, text, x, y, align left|right, dark (charcoal block).
@@ -14,7 +14,7 @@ export function mount(el, props = defaults) {
   const g = st.root.append('g').attr('clip-path', `url(#${cid})`);
   g.append('rect').attr('x', x).attr('y', y).attr('width', w).attr('height', h).attr('fill', bg);
   if (idx) { g.append('text').attr('x', x + 18).attr('y', y + 42).attr('fill', fg).style('font', '700 26px Lilex').text(idx); g.append('rect').attr('x', x + iw - 2).attr('y', y + 16).attr('width', 2).attr('height', h - 32).attr('fill', fg).attr('opacity', .5); }
-  g.append('text').attr('x', x + iw + 22).attr('y', y + 43).attr('fill', fg).style('font', '800 30px Pliant').style('letter-spacing', '.14em').text(txt);
+  g.append('text').attr('x', x + iw + 22).attr('y', y + 43).attr('fill', fg).style('font', `800 30px ${F.head}`).style('letter-spacing', '.14em').text(txt);
   const life = props.life ?? meta.duration, out = Math.max(.6, life - .3);
   return {seek(t) {
     const a = snap(span(t, 0, STEP * 1.3)), b = snap(span(t, out, STEP * 1.3));

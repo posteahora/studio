@@ -17,6 +17,9 @@
 import {existsSync, readFileSync} from 'node:fs';
 import {join} from 'node:path';
 import {phrases} from '../library/_shared/captions.js';
+import {styles as sharedStyles} from '../library/_shared/captions/styles.js';
+import {shadesOf, wornPalette} from '../library/_shared/palette.js';
+import {SAFE, safeZone} from '../library/_shared/placement.js';
 
 /** '#FFE600' (or an rgba() string) -> the .ass colour '&H0000E6FF'. Alpha 0 means solid. */
 export function assColour(value, alpha = 0) {
@@ -50,19 +53,22 @@ const cleanText = text => String(text).replace(/\\/g, '/').replace(/[{}]/g, c =>
  * parts a subtitle file can use and leaves the rest. Styles built by a helper in their file (a factory
  * call instead of a plain object) come back partly empty — the caller fills those from the storyboard's
  * `simpleCaptions` knobs or the defaults. Nothing here guesses a colour the file does not state.
+ * `spec` is the storyboard's "palette", for a style that names the colours of the video (var(--c-main)).
  */
-export function readThemeStyle(root, theme, styleId) {
+export function readThemeStyle(root, theme, styleId, spec = null) {
   const file = join(root, 'library', 'themes', theme, 'captions', 'styles.js');
-  if (!styleId || !existsSync(file)) return {};
+  if (!styleId) return {};
+  if (!existsSync(file)) return readSharedStyle(styleId);
   const source = readFileSync(file, 'utf8');
   // Values named at the top of the file: const WHITE = '#f5f5f2', lift = '0 .04em .3em rgba(0,0,0,.45)' —
   // the css templates refer to them as ${WHITE} and ${lift}, so they are resolved before parsing.
-  const named = {};
+  const named = {}; let shades = null;
   for (const m of source.matchAll(/([A-Za-z_$][\w$]*)\s*=\s*'([^']*)'/g)) named[m[1]] ??= m[2];
   for (const m of source.matchAll(/([A-Za-z_$][\w$]*)\s*=\s*"([^"]*)"/g)) named[m[1]] ??= m[2];
   try {     // a theme's own palette, for styles whose css is built from theme.json tokens
-    const palette = JSON.parse(readFileSync(join(root, 'library', 'themes', theme, 'theme.json'), 'utf8')).colors ?? {};
-    for (const [key, value] of Object.entries(palette)) if (typeof value === 'string') named[key] ??= value;
+    const manifest = JSON.parse(readFileSync(join(root, 'library', 'themes', theme, 'theme.json'), 'utf8')), worn = wornPalette(spec, manifest.palettes);
+    for (const [key, value] of Object.entries(manifest.colors ?? {})) if (typeof value === 'string') named[key] ??= value;
+    if (worn) shades = shadesOf(worn);
   } catch { /* no theme.json, or no colours in it */ }
   const colour = raw => {
     if (!raw) return undefined;
@@ -74,7 +80,7 @@ export function readThemeStyle(root, theme, styleId) {
   };
   // The style's own chunk of the file: from its id to the next style's id.
   const at = source.search(new RegExp(`id:\\s*['"]${styleId.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')}['"]`));
-  if (at < 0) return {};
+  if (at < 0) return readSharedStyle(styleId);
   const rest = source.slice(at), next = rest.slice(10).search(/\n\s*\{?\s*id:\s*['"]/);
   const chunk = next < 0 ? rest : rest.slice(0, next + 10);
   const out = {};
@@ -83,13 +89,14 @@ export function readThemeStyle(root, theme, styleId) {
   if (group) out.group = {maxWords: Number(group[1]), maxChars: Number(group[2])};
   const rawCss = chunk.match(/css:\s*`([\s\S]*?)`/)?.[1];
   // Resolve ${...} references first: a `}` inside one would otherwise look like the end of a css rule.
-  const css = rawCss?.replace(/\$\{([^}]*)\}/g, (_, expr) => named[expr.trim().split('.').at(-1)] ?? '');
+  const css = rawCss?.replace(/\$\{([^}]*)\}/g, (_, expr) => named[expr.trim().split('.').at(-1)] ?? '')
+    .replace(/var\(--c-([A-Za-z]+)\)/g, (all, name) => shades && Object.hasOwn(shades, name) ? shades[name] : all);
   if (css) {
     const main = css.match(new RegExp(`\\.cap-${styleId}\\s*\\{([^}]*)\\}`))?.[1] ?? '';
     const shorthand = main.match(/font:\s*(\d{3,4})\s+([\d.]+)cqw\/[\d.]+\s+([^;]+);/);
     if (shorthand) { out.weight = Number(shorthand[1]); out.sizeCqw = Number(shorthand[2]); out.font ??= shorthand[3].replace(/["']/g, '').trim(); }
     const sizeOnly = main.match(/font-size:\s*([\d.]+)cqw/); if (sizeOnly && !out.sizeCqw) out.sizeCqw = Number(sizeOnly[1]);
-    const textColour = colour(main.match(/color:\s*([^;]+);/)?.[1]); if (textColour) out.color = textColour;
+    const textColour = colour(main.match(/color:([^;]+)/)?.[1].trim()); if (textColour) out.color = textColour;
     const bottom = main.match(/bottom:\s*([\d.]+)%/); if (bottom) out.bottomPct = Number(bottom[1]);
     if (/text-transform:\s*uppercase/.test(main)) out.uppercase = true;
     const spacing = main.match(/letter-spacing:\s*([\d.]+)em/); if (spacing) out.spacingEm = Number(spacing[1]);
@@ -100,7 +107,28 @@ export function readThemeStyle(root, theme, styleId) {
     const span = css.match(new RegExp(`\\.cap-${styleId}[^{]*>\\s*span\\s*\\{([^}]*)\\}`))?.[1]
       ?? css.match(new RegExp(`\\.cap-${styleId}\\s+span\\s*\\{([^}]*)\\}`))?.[1] ?? '';
     const box = colour(span.match(/background:\s*([^;]+);/)?.[1]); if (box) out.box = box;
+    // In the colours of the video, the spoken word takes their mark, not the default yellow; on a light box it stays in the letters' own dark.
+    if (rawCss.includes('var(--c-') && shades) out.highlight = out.box === shades.light ? false : shades.mark;
   }
+  return out;
+}
+
+/** The same for a style every theme can use (library/_shared/captions/styles.js), read from the style itself. */
+function readSharedStyle(styleId) {
+  const style = sharedStyles.find(s => s.id === styleId);
+  if (!style) return {};
+  const rule = part => style.css.match(new RegExp(`\\.cap-${styleId}${part}\\{([^}]*)\\}`))?.[1] ?? '';
+  const main = rule(''), panel = rule(' p'), out = {font: style.font, group: style.group, sizeCqw: 7};
+  const shorthand = main.match(/font:(\d{3}) ([\d.]+)cqw/);
+  if (shorthand) { out.weight = Number(shorthand[1]); out.sizeCqw = Number(shorthand[2]); }
+  const hex = css => css.match(/(?:^|;)color:(#[0-9a-fA-F]+)/)?.[1], long = c => c?.length === 4 ? '#' + [...c.slice(1)].map(x => x + x).join('') : c;
+  const colour = long(hex(panel) ?? hex(main)), box = long(panel.match(/background:(#[0-9a-fA-F]+)/)?.[1]?.slice(0, 7));
+  if (colour) out.color = colour;
+  if (box) out.box = box;
+  // Dark letters stand on a light box, where the yellow of a spoken word would not be read.
+  if (colour && parseInt(colour.slice(1, 3), 16) < 90) out.highlight = false;
+  if (/text-transform:uppercase/.test(main + panel)) out.uppercase = true;
+  out.bottomPct = Number(main.match(/bottom:([\d.]+)%/)?.[1]);
   return out;
 }
 
@@ -111,7 +139,7 @@ export function readThemeStyle(root, theme, styleId) {
  * `position` is 'bottom' (the style's own spot, or the user's caption line), 'top' or 'middle'.
  */
 export function resolveLook({root, theme, storyboard, settingsBottom, width, height}) {
-  const fromStyle = storyboard?.captions ? readThemeStyle(root, theme, storyboard.captions) : {};
+  const fromStyle = storyboard?.captions ? readThemeStyle(root, theme, storyboard.captions, storyboard.palette) : {};
   const knobs = storyboard?.simpleCaptions ?? {};
   // The knobs are authored data: a number that is not a number falls back instead of poisoning
   // every figure derived from it with NaN.
@@ -122,7 +150,7 @@ export function resolveLook({root, theme, storyboard, settingsBottom, width, hei
     sizeCqw,
     weight: fromStyle.weight ?? 700,
     color: knobs.color ?? fromStyle.color ?? '#FFFFFF',
-    highlight: knobs.highlight === undefined ? '#FFE600' : knobs.highlight,
+    highlight: knobs.highlight === undefined ? fromStyle.highlight ?? '#FFE600' : knobs.highlight,
     dim: knobs.dim ?? false,
     box: knobs.box === true ? (fromStyle.box ?? '#000000') : knobs.box ?? fromStyle.box ?? false,
     outline: knobs.outline ?? '#000000',
@@ -133,6 +161,7 @@ export function resolveLook({root, theme, storyboard, settingsBottom, width, hei
     position: knobs.position ?? 'bottom',
     bottomPct: fromStyle.bottomPct,
     bottomPx: settingsBottom ?? 1650,
+    zone: safeZone(storyboard),
     maxWords: knobNum(knobs.words, fromStyle.group?.maxWords ?? 4),
     maxChars: fromStyle.group?.maxChars ?? 24,
     width, height,
@@ -184,9 +213,10 @@ export function buildAss(words, look, {offset = 0, until = Infinity} = {}) {
   const alignment = look.position === 'top' ? 8 : look.position === 'middle' ? 5 : 2;
   // .ass margins measure from the alignment's edge to the text. Bottom: the caption line the user
   // picked (a y in frame pixels) becomes a distance up from the bottom edge. Top: clear the apps'
-  // top bar, which covers the first 220 px.
-  const marginV = look.position === 'top' ? 230 : look.position === 'middle' ? 0
-    : Math.max(0, Math.round(height - (look.bottomPct ? height - look.bottomPct * height / 100 + sizePx / 2 : look.bottomPx)));
+  // top bar. Either way the words stay inside the app safe zone of this video.
+  const zone = look.zone ?? SAFE, ky = height / 1920;
+  const marginV = look.position === 'top' ? Math.round((zone.top + 10) * ky) : look.position === 'middle' ? 0
+    : Math.max(Math.round((1920 - zone.captionBottom) * ky), Math.round(height - (look.bottomPct ? height - look.bottomPct * height / 100 + sizePx / 2 : look.bottomPx)));
   const boxed = Boolean(look.box);
   const styleLine = [
     'Cap', font, sizePx,

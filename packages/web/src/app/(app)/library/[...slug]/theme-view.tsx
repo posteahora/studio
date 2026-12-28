@@ -117,7 +117,8 @@ function LivePiece({ theme, item }: { theme: string; item: LibraryItem }) {
 function snippetOf(category: string, item: LibraryItem): string {
   if (category === 'effects') return `{"effect": {"name": "${item.id}", "amount": 0.4, "where": "in"}}`;
   if (category === 'transitions') return `{"transition": {"name": "${item.id}", "seconds": 0.5}}`;
-  if (['moments', 'signature', 'element-fx', 'overlay-fx', 'edit-fx'].includes(category)) return `{"name": "${item.id}", "at": 0, "seconds": 3, "where": "all", "amount": 1, "props": {}}`;
+  if (['signature', 'element-fx', 'overlay-fx', 'edit-fx'].includes(category)) return `{"name": "${item.id}", "at": 0, "seconds": 3, "where": "all", "amount": 1, "props": {}}`;
+  if (category === 'moments') return `{"piece": "${item.ref}", "start": 0, "end": ${item.extra?.seconds ?? 4}, "cutaway": true, "props": {}}`;
   if (category === 'captions') return `{"captions": "${item.id}"}`;
   if (category === 'sfx') return `{"name": "${item.id}", "at": 0}`;
   return item.ref ? `{"piece": "${item.ref}"}` : `"${item.id}"`;
@@ -212,8 +213,8 @@ function MatchCount({ slug, categories, search, total }: { slug: string; categor
 }
 
 /**
- * Categories shown inside another one's tab. The shared collection keeps its effects in three categories (the scripted
- * set pieces, the element effects and the edit effects), each with its own id for agents and the checker; on this page
+ * Categories shown inside another one's tab. The shared collection keeps its effects in three categories (the older
+ * set pieces, now off the menu, the element effects and the edit effects), each with its own id for agents and the checker; on this page
  * they are one "Effects" tab, with the set pieces' own text and every group as a filter.
  */
 const MERGED: Record<string, Record<string, string[]>> = { shared: { signature: ['element-fx', 'edit-fx'] } };
@@ -406,7 +407,7 @@ function Items({ slug, title, previewTheme, category, search }: { slug: string; 
 /** The rail's sections: every category of a style sits under one of these, in this order. */
 const RAIL: { title: TextKey; ids: string[] }[] = [
   { title: 'Text#kind', ids: ['captions', 'text', 'fonts'] },
-  { title: 'Motion', ids: ['transitions', 'signature', 'effects', 'element-fx', 'edit-fx', 'overlay-fx'] },
+  { title: 'Motion', ids: ['transitions', 'moments', 'signature', 'effects', 'element-fx', 'edit-fx', 'overlay-fx'] },
   { title: 'Graphics', ids: ['scenes', 'overlays', 'panels', 'hud', 'd3', 'lottie', 'three', 'art', 'presenters'] },
   { title: 'Sound', ids: ['voiceover', 'music', 'sfx'] },
 ];

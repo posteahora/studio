@@ -1,58 +1,51 @@
-"""Renders this theme's transition previews: the sample clip (under the editorial grade) handing over to a title card.
+"""Renders this theme's transition previews, each between the two pictures it is made for: the sample clip, wide or
+close, and the theme's own screens (recorded by preview_screens.mjs, which needs Node and Playwright's Chromium).
   .tools/venv-effects/bin/python library/themes/modern/transitions/make_previews.py [name ...]
-Each loop is 1.6 seconds at 270x480: a short hold on the clip, the transition, a short hold on the card.
+Every loop is 270x480 at 30 fps and runs as the pipeline runs a transition: A moves up to the cut, B from the cut on.
 """
-import json, subprocess, sys
+import subprocess, sys, tempfile, threading
+from functools import partial
+from http.server import SimpleHTTPRequestHandler, ThreadingHTTPServer
 from pathlib import Path
 import cv2
-import numpy as np
 here = Path(__file__).resolve().parent
+repo = here.parents[3]
 sys.path.insert(0, str(here.parents[2] / '_shared'))
 import shader_transitions
-from shader_transitions import render
 shader_transitions.load_theme(here.parent)                 # this theme's own transitions (theme_transitions.py) and its colours
-from effects_engine import effect, load_theme
-load_theme(here.parent)
 
-W, H, HOLD, MOVE = 270, 480, 8, 24          # frames: hold, transition, hold = 40 at 30 fps (transitions here are short)
-CHAR, WHITE, DIM = (30, 28, 28), (242, 245, 245), (159, 154, 154)
-TONES = [((40, 70, 150), (20, 30, 60)), ((120, 110, 60), (40, 40, 30)), ((170, 180, 196), (90, 96, 110))]   # ember, teal, bone (BGR, lit / shade)
+W, H, FPS, BEFORE, AFTER = 540, 960, 30, 32, 60             # frames either side of the cut
+# name: the picture before and the frame it starts at, the picture after, seconds, params
+PAIRS = {
+    'slant_wipe': ('wide', 0, 'agenda', .64, None), 'frame_cut': ('wide', 30, 'myth', .76, None),
+    'slant_card': ('close', 0, 'app', .96, None), 'slant_push': ('number', 30, 'versus', .6, None),
+    'plate_open': ('statement', 40, 'cta', .8, None), 'slant_window': ('agenda', 50, 'close', .8, None),
+    'plate_sweep': ('wide', 10, 'close', .8, None), 'slant_flash': ('close', 10, 'wide', .52, None),
+}
+FRAMES = 90
 
-def graphic():
-    """A stand-in for a title card in the theme's look (BGR): the charcoal canvas, three vertical studio-tone strips
-    with staggered edges, one heavy white word across them and small tracked labels. Drawn at 4x and reduced."""
-    s = 4; w, h = W * s, H * s
-    image = np.zeros((h, w, 3), np.float32) + np.float32(CHAR)
-    y, x = np.mgrid[0:h, 0:w].astype(np.float32)
-    gap, sw = 6 * s, (w - 2 * 18 * s - 2 * 6 * s) / 3
-    for i, (top, bottom) in enumerate(((.16, .78), (.1, .86), (.2, .74))):
-        x0 = 18 * s + i * (sw + gap); lit, shade = (np.float32(c) for c in TONES[i])
-        light = np.exp(-(((x - x0 - sw * .35) / (sw * .7)) ** 2 + ((y - h * .38) / (h * .35)) ** 2))[..., None]
-        box = ((x >= x0) & (x < x0 + sw) & (y >= h * top) & (y < h * bottom))[..., None]
-        image = np.where(box, shade + (lit - shade) * light, image)
-    image += np.random.default_rng(3).normal(0, 2.5, (h, w, 1)).astype(np.float32)
-    image = np.clip(image, 0, 255).astype(np.uint8)
-    def text(label, yy, scale, color, thick, gap, font=cv2.FONT_HERSHEY_DUPLEX):
-        sizes = [cv2.getTextSize(c, font, scale * s, thick * s)[0][0] for c in label]; total = sum(sizes) + gap * s * (len(label) - 1); xx = (w - total) // 2
-        for i, c in enumerate(label):
-            cv2.putText(image, c, (xx, int(yy * s)), font, scale * s, color, thick * s, cv2.LINE_AA); xx += sizes[i] + gap * s
-    text('NEXT', 262, 1.9, WHITE, 5, 3)
-    text('CHAPTER 02', 64, .3, WHITE, 1, 4, cv2.FONT_HERSHEY_SIMPLEX)
-    text('ILLUSTRATIVE', 440, .26, DIM, 1, 4, cv2.FONT_HERSHEY_SIMPLEX)
-    return cv2.resize(image, (W, H), interpolation=cv2.INTER_AREA)
+def speaker():
+    video, wide = cv2.VideoCapture(str(here.parents[2] / '_shared/sample/clip.mp4')), []
+    while len(wide) < FRAMES: wide.append(cv2.resize(video.read()[1], (W, H), interpolation=cv2.INTER_AREA))
+    z = 1.32; w, h = int(W * z), int(H * z); x, y = (w - W) // 2, int((h - H) * .42)
+    return {'wide': wide, 'close': [cv2.resize(f, (w, h), interpolation=cv2.INTER_CUBIC)[y:y + H, x:x + W] for f in wide]}
+
+class Quiet(SimpleHTTPRequestHandler):
+    def log_message(self, *_): pass
 
 if __name__ == '__main__':
-    video = cv2.VideoCapture(str(here.parents[2] / '_shared/sample/clip.mp4'))
-    video.set(cv2.CAP_PROP_POS_FRAMES, 30)
-    frames = [effect('editorial_grade', cv2.resize(video.read()[1], (W, H), interpolation=cv2.INTER_AREA), 0, .85, i, 1) for i in range(HOLD + MOVE)]
-    target = graphic()
-    wanted = set(sys.argv[1:])
-    (here / 'clips').mkdir(exist_ok=True)
-    for item in json.loads((here / 'catalog.json').read_text())['items']:
-        name = item['id']
-        if wanted and name not in wanted: continue
-        out = subprocess.Popen(['ffmpeg', '-v', 'error', '-y', '-f', 'rawvideo', '-pix_fmt', 'bgr24', '-s', f'{W}x{H}', '-r', '30', '-i', 'pipe:0', '-c:v', 'libx264', '-crf', '23', '-pix_fmt', 'yuv420p', '-movflags', '+faststart', str(here / 'clips' / f'{name}.mp4')], stdin=subprocess.PIPE)
-        for i in range(HOLD + MOVE + HOLD):
-            progress = (i - HOLD + 1) / (MOVE + 1)             # never quite 0 or 1 while moving
-            out.stdin.write(render(name, frames[min(i, len(frames) - 1)], target, progress, item.get('params')).tobytes())
+    wanted = sys.argv[1:] or list(PAIRS)
+    pictures = speaker()
+    with tempfile.TemporaryDirectory() as folder:
+        server = ThreadingHTTPServer(('127.0.0.1', 0), partial(Quiet, directory=str(repo)))
+        threading.Thread(target=server.serve_forever, daemon=True).start()
+        subprocess.run(['node', str(here / 'preview_screens.mjs'), f'http://127.0.0.1:{server.server_port}', folder, str(FRAMES)], check=True)
+        server.shutdown()
+        for screen in Path(folder).iterdir(): pictures[screen.name] = [cv2.imread(str(f)) for f in sorted(screen.iterdir())]
+    for name in wanted:
+        a, start, b, seconds, params = PAIRS[name]; half = seconds * FPS / 2
+        out = subprocess.Popen(['ffmpeg', '-v', 'error', '-y', '-f', 'rawvideo', '-pix_fmt', 'bgr24', '-s', f'{W}x{H}', '-r', str(FPS), '-i', 'pipe:0', '-vf', 'scale=270:480:flags=area', '-c:v', 'libx264', '-crf', '23', '-pix_fmt', 'yuv420p', '-movflags', '+faststart', str(here / 'clips' / f'{name}.mp4')], stdin=subprocess.PIPE)
+        for i in range(BEFORE + AFTER):
+            before, after, p = pictures[a][min(FRAMES - 1, start + min(i, BEFORE))], pictures[b][min(FRAMES - 1, max(0, i - BEFORE))], (i - BEFORE + half) / (2 * half)
+            out.stdin.write((before if p <= 0 else after if p >= 1 else shader_transitions.render(name, before, after, p, params)).tobytes())
         out.stdin.close(); out.wait(); print(name)

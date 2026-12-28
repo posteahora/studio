@@ -71,10 +71,10 @@ export const styles = [
   {
     id: 'ink-bar', name: 'Ink bar', font: 'Strichpunkt Sans',
     description: 'The phrase set flush left on solid ink bars, one per line; words still to come wait at half strength and the spoken word lights up lime. Readable on any picture.',
-    group: {maxWords: 5, maxChars: 26},
-    css: `.cap-ink-bar{bottom:17.6%;left:6.5%;right:12.5%;text-align:left;font:800 6cqw/1.62 "Strichpunkt Sans";color:#fff}
+    group: {maxWords: 4, maxChars: 20},
+    css: `.cap-ink-bar{bottom:17.6%;left:6.5%;right:12.5%;text-align:left;font:800 7.4cqw/1.55 "Strichpunkt Sans";color:#fff}
           .cap-ink-bar p{display:inline;margin:0;background:${INKC};padding:.16em .34em .2em;-webkit-box-decoration-break:clone;box-decoration-break:clone}
-          .cap-ink-bar b{font-weight:800;color:${LIME}} .cap-ink-bar i{font-style:normal;opacity:.45}`,
+          .cap-ink-bar b{font-weight:800;color:${LIME}} .cap-ink-bar i{font-style:normal;opacity:.62}`,
     render: (p, t) => `<p>${eachWord(p, t, (w, i, on, spoken) => on ? `<b>${esc(w.text)}</b>` : spoken ? esc(w.text) : `<i>${esc(w.text)}</i>`)}</p>`,
   },
   {

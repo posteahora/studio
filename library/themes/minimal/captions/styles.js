@@ -80,10 +80,10 @@ export const styles = [
   {
     id: 'pill', name: 'White pill', font: 'Miranda Sans',
     description: 'The phrase in ink on one fully rounded white pill; words still to come wait in grey and the spoken word turns blue. Readable on any picture.',
-    group: {maxWords: 4, maxChars: 22},
-    css: `.cap-pill{bottom:18%;left:7%;right:13%;font:700 5.8cqw/1.3 "Miranda Sans";color:${INKC};letter-spacing:-.005em}
-          .cap-pill p{display:inline-block;margin:0;background:#fff;border:.22cqw solid ${LINE};border-radius:999px;padding:.34em .9em .4em;max-width:100%}
-          .cap-pill i{font-style:normal;color:#a9a8a3} .cap-pill b{font-weight:700;color:${BLUE}}`,
+    group: {maxWords: 4, maxChars: 18},
+    css: `.cap-pill{bottom:18%;left:7%;right:13%;font:700 7.4cqw/1.2 "Miranda Sans";color:${INKC};letter-spacing:-.005em}
+          .cap-pill p{display:inline-block;margin:0;background:#fff;border:.22cqw solid ${LINE};border-radius:999px;padding:.3em .72em .36em;max-width:100%}
+          .cap-pill i{font-style:normal;color:#7d7c77} .cap-pill b{font-weight:700;color:${BLUE}}`,
     render: (p, t) => `<p>${eachWord(p, t, (w, i, on, spoken) => on ? `<b>${esc(w.text)}</b>` : spoken ? esc(w.text) : `<i>${esc(w.text)}</i>`)}</p>`,
   },
   {
@@ -156,8 +156,9 @@ export const styles = [
           .cap-word-card b{display:inline-block;font-weight:800;background:#fff;border:.22cqw solid ${LINE};border-radius:.26em;padding:.16em .36em .2em}
           .cap-word-card b.k{background:${BLUE};border-color:${BLUE};color:#fff}`,
     render: (p, t) => {
-      const w = p.words[Math.max(0, activeIndex(p, t))], q = since(w, t, .22), size = Math.min(1, Math.max(.36, 7 / Math.max(1, bare(w.text).length)));
-      return `<b class="${key(w) ? 'k' : ''}" style="font-size:${size.toFixed(3)}em;opacity:${Math.min(1, q * 3).toFixed(3)};transform:translateY(${((1 - ease(q)) * .3).toFixed(3)}em) scale(${(.86 + .14 * back(q)).toFixed(3)})">${esc(bare(w.text))}</b>`;
+      const w = p.words[Math.max(0, activeIndex(p, t))], q = since(w, t, .22), size = Math.min(1, Math.max(.36, 9.5 / Math.max(1, bare(w.text).length)));
+      // The card is solid from its first frame: a fade on every word reads as flicker.
+      return `<b class="${key(w) ? 'k' : ''}" style="font-size:${size.toFixed(3)}em;transform:translateY(${((1 - ease(q)) * .12).toFixed(3)}em) scale(${(.92 + .08 * back(q)).toFixed(3)})">${esc(bare(w.text))}</b>`;
     },
   },
   {

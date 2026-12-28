@@ -15,7 +15,9 @@ Do this from the words alone, before you open the library. Get them with `conten
    - a full-screen picture, for the one idea the video is about.
 4. **Write the reason.** One line: what the viewer would miss without this move. "It keeps things moving" and "for
    variety" are not reasons.
-5. **Take moves out.** Read the plan again and drop the weakest third. Two moves next to each other weaken both.
+5. **Vary the frame.** Two marked moments in a row are never built the same way (`video-rules`, "Neighbours never share a
+   layout"): change the kind of one of them, do not add a third.
+6. **Take moves out.** Read the plan again and drop the weakest third. Two moves next to each other weaken both.
 
 ## What the check enforces
 

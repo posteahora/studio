@@ -1,5 +1,5 @@
 import type { Approval, CheckResult, Project, ProjectSummary } from '@contentskills/api-schema';
-import { checkProject, outlineOf, type ThemeLookup } from '@contentskills/engine';
+import { checkProject, outlineOf, paletteProblem, type ThemeLookup } from '@contentskills/engine';
 import type { CatalogIndex } from '@contentskills/library';
 import type { ProjectActivity, JsonObject, ProjectRecord, ProjectStore } from './project-store';
 
@@ -82,6 +82,8 @@ export function makeProjectService(deps: {
   linkFor?: (storageKey: string) => Promise<string>;
   /** The ids of the user's own music beds. */
   musicFor?: (userId: string) => Promise<string[]>;
+  /** The colours the user's next videos start with (settings "palette"), if they chose any. */
+  paletteFor?: (userId: string) => Promise<unknown>;
   /** The user's style profile, for a storyboard that names it. */
   styleFor?: (userId: string) => Promise<Record<string, unknown> | null>;
   /** The user's reference styles, by name, for a storyboard that names one. */
@@ -144,7 +146,25 @@ export function makeProjectService(deps: {
     };
   };
 
+  /**
+   * The colours are the user's choice, made on their own screen: an agent that writes the storyboard anew and leaves
+   * "palette" out does not undo it. A video's first storyboard starts with the colours they keep for their next videos.
+   */
+  const withPalette = async (userId: string, storyboard: JsonObject, before: JsonObject): Promise<JsonObject> => {
+    if ('palette' in storyboard || typeof storyboard.theme !== 'string') return storyboard;
+    const kept = typeof before.theme === 'string' ? before.palette : await deps.paletteFor?.(userId);
+    if (kept === undefined || kept === null) return storyboard;
+    const theme = (await deps.themesFor(userId))(storyboard.theme);
+    return theme && !paletteProblem(kept, theme.manifest.palettes) ? { ...storyboard, palette: kept } : storyboard;
+  };
+
   const save: ProjectService['saveStoryboard'] = async (userId, name, input) => {
+    const current = await store.get(userId, name);
+    return current ? replace(userId, name, { ...input, storyboard: await withPalette(userId, input.storyboard, current.storyboard) }) : { t: 'not_found' };
+  };
+
+  /** Saves the storyboard exactly as it is given. */
+  const replace: ProjectService['saveStoryboard'] = async (userId, name, input) => {
     const current = await store.get(userId, name);
     if (!current) return { t: 'not_found' };
     if (input.expectedRevision !== undefined && input.expectedRevision !== current.revision) {
@@ -172,7 +192,7 @@ export function makeProjectService(deps: {
 
     async create(userId, input) {
       if ((await store.count(userId)) >= MAX_PROJECTS) return { t: 'limit_reached' };
-      const record = await store.insert(userId, { name: input.name, storyboard: input.storyboard ?? {}, plan: input.plan ?? null, source: input.source ?? 'api' });
+      const record = await store.insert(userId, { name: input.name, storyboard: await withPalette(userId, input.storyboard ?? {}, {}), plan: input.plan ?? null, source: input.source ?? 'api' });
       if (!record) return { t: 'name_taken' };
       return detail(userId, record);
     },
@@ -206,7 +226,7 @@ export function makeProjectService(deps: {
       const record = await store.get(userId, name);
       const earlier = record && (await store.getRevision(record.id, revision));
       if (!record || !earlier) return { t: 'not_found' };
-      return save(userId, name, { storyboard: earlier.storyboard, plan: earlier.plan, expectedRevision: record.revision, source: 'api' });
+      return replace(userId, name, { storyboard: earlier.storyboard, plan: earlier.plan, expectedRevision: record.revision, source: 'api' });
     },
 
     async finish(userId, name, keep) {

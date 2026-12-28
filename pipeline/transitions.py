@@ -1,7 +1,8 @@
 """Stage 3 helper: shader transitions across the cuts of a finished picture.
   python pipeline/transitions.py <in.mp4> <out.mp4> <plan.json>
-plan = {fps, cuts: [{name, frame, frames, params?, themeDir?}], themeDir?}   frame = first frame after the cut, frames = length of the transition
+plan = {fps, cuts: [{name, frame, frames, params?, themeDir?}], themeDir?, palette?}   frame = first frame after the cut, frames = length of the transition
 themeDir is the storyboard's theme folder: its transitions/theme_transitions.py, if any, adds the theme's own transitions and colours.
+palette is the video's colour set (library/_shared/palette.js, shadesOf), for a theme that draws in one.
 A transition spans [frame - frames/2, frame + frames/2). Before the cut the moving picture is A and
 the first frame after the cut, held still, is B; after the cut the last frame before it, held still,
 is A and the moving picture is B. Same number of frames out as in; any audio is copied untouched.
@@ -13,7 +14,7 @@ sys.path.insert(0, str(Path(__file__).resolve().parent.parent / 'library' / '_sh
 from shader_transitions import render, load_theme
 
 source, output, plan = sys.argv[1], sys.argv[2], json.loads(Path(sys.argv[3]).read_text())
-load_theme(plan.get('themeDir'))
+load_theme(plan.get('themeDir'), plan.get('palette'))
 
 def frames_of(path):
     video = cv2.VideoCapture(path)
@@ -47,7 +48,7 @@ for index, image in enumerate(frames_of(source)):
         a, b = (image, held[cut['frame']]) if index < cut['frame'] else (held[cut['frame'] - 1], image)
         if cut.get('themeDir'): load_theme(cut['themeDir'])                                # a transition borrowed from another theme, in that theme's colours
         image = render(cut['name'], a, b, progress, cut.get('params'))
-        if cut.get('themeDir'): load_theme(plan.get('themeDir'))
+        if cut.get('themeDir'): load_theme(plan.get('themeDir'), plan.get('palette'))
         break                                                                        # where two overlap, the earlier one wins
     encoder.stdin.write(image.tobytes())
 encoder.stdin.close()

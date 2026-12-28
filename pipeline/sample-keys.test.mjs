@@ -10,3 +10,10 @@ export function mount() { const value = 3; }`;
   assert.deepEqual(sampleKeys(source), ['title', 'unit', 'items']);
   assert.deepEqual(sampleKeys('export function mount() {}'), []);
 });
+
+test('a piece that says all its words are the video\'s own names every one of them', () => {
+  const source = `export const meta = {duration: 4, live: true, says: true};
+export const defaults = {images: [], name: 'Clara', from: 8, ground: 'soft', way: 'up'};`;
+  assert.deepEqual(sampleKeys(source), ['name', 'from']);
+  assert.deepEqual(sampleKeys(source.replace(', says: true', '')), []);
+});

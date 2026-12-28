@@ -1,35 +1,19 @@
-import {C, STEP, stage, g, panel, veil, word, label, mono, rule, corners, fit, capH, up, span, snap} from '../../kit.js';
+import {C, F, screen, slab, setIn, rows, type, up, span, snap, easeIn, io} from '../../kit.js';
 
-// Two sides. The frame splits into an upper and a lower picture panel sliding in from opposite sides;
-// word A builds on the top panel, word B on the bottom; on the seam a rule draws and the mark (VS) sits
-// in a charcoal tab. Notes under each word.
-export const meta = {duration: 4.5, live: true};
-export const defaults = {
-  a: 'FAST', b: 'PERFECT', mark: 'VS', aNote: 'SHIPS TODAY', bNote: 'SHIPS SOMEDAY', labels: ['ROUND ONE', 'PICK A SIDE'],
-  tones: ['steel', 'ink'], images: [], field: 'charcoal',
-};
+// Two sides of a comparison on two fields that meet on a slant; then the better one grows and the other fades. For two
+// ways, two prices, two terms. Props: a, b (a figure or a word or two each), aNote, bNote (what each one is, above it),
+// win ('b', 'a', or '' for an even match), winAt (when the better one is named), life.
+export const meta = {duration: 4.5, live: true, opens: true};
+export const defaults = {a: '$300', b: '$900', aNote: 'By the hour', bNote: 'By the project', win: 'b', winAt: 2};
 
 export function mount(el, props = defaults) {
-  const st = stage(el, {mode: 'tall', field: props.field}), {W, H, k} = st, gap = 12, hh = (H - gap) / 2, tones = props.tones ?? defaults.tones;
-  const pics = g(st);
-  const pa = panel(st, pics, {x: 0, y: 0, w: W, h: hh, tone: tones[0], image: props.images?.[0]}), pb = panel(st, pics, {x: 0, y: hh + gap, w: W, h: hh, tone: tones[1], image: props.images?.[1]});
-  veil(st, pics, .28);
-  const A = up(props.a), B = up(props.b), size = fit([A, B], W * .8, 240 * (.6 + .4 * k)), cap = capH(size);
-  const wa = word(st.root, A, W / 2, hh * .55 + cap / 2, size, {seed: 2, lift: st}), wb = word(st.root, B, W / 2, hh + gap + hh * .45 + cap / 2, size, {seed: 7, lift: st});
-  const na = props.aNote ? label(st.root, W / 2, hh * .55 + cap / 2 + 60 * (.6 + .4 * k), up(props.aNote), {size: 20 + 4 * k, anchor: 'middle', track: .3, lift: st}) : null;
-  const nb = props.bNote ? label(st.root, W / 2, hh + gap + hh * .45 + cap / 2 + 60 * (.6 + .4 * k), up(props.bNote), {size: 20 + 4 * k, anchor: 'middle', track: .3, lift: st}) : null;
-  const tab = st.root.append('rect').attr('fill', st.field.bg), tw = 150 * (.7 + .3 * k), th = 70 * (.7 + .3 * k);
-  tab.attr('x', (W - tw) / 2).attr('y', hh + gap / 2 - th / 2).attr('width', tw).attr('height', th);
-  const vs = mono(st.root, W / 2, hh + gap / 2 + 11 * (.7 + .3 * k), up(props.mark), {size: 32 * (.7 + .3 * k), anchor: 'middle', color: C.signal});
-  const cl = corners(st, st.root, props.labels), out = meta.duration - .7;
+  const page = screen(el, props, {ground: null}), {root, st, end, opened} = page, win = props.win ?? 'b', at = props.winAt ?? defaults.winAt, clip = st.defs.select('clipPath polygon');
+  const side = (parent, v, note, y, width, color) => { const g = parent.append('g'), set = setIn(up(v), width, 300, {cap: 250, lines: 2}), words = rows(g, st, set, 120, y + 108, {color}); return {g, words, small: note ? type(g, String(note), 120, y + 40, 54, {color, font: F.sans, weight: 700}) : null}; };
+  const high = slab(root, C.graphite, 1090, 840, 'top'), low = slab(root, C.signal, 1090, 840, 'bottom'), A = side(high, props.a ?? defaults.a, props.aNote ?? '', 330, 740, C.white), B = side(low, props.b ?? defaults.b, props.bNote ?? '', 1090, 700, C.onSignal);
   return {seek(t) {
-    st.tick(t);
-    const a = snap(span(t, 0, STEP * 1.5)), b = snap(span(t, STEP, STEP * 1.5)), x = snap(span(t, out + .2, STEP * 1.5));
-    pa.set({x: -(1 - a) * W - x * W, dx: -(1 - a) * W - x * W, opacity: a > 0 ? 1 : 0});
-    pb.set({x: (1 - b) * W + x * W, dx: (1 - b) * W + x * W, opacity: b > 0 ? 1 : 0});
-    wa.seek(t, {at: .4, out}); wb.seek(t, {at: 1.2, out});
-    na?.attr('opacity', t > .9 && t < out ? 1 : 0); nb?.attr('opacity', t > 1.7 && t < out ? 1 : 0);
-    const on = t > .8 && t < out + .2; tab.attr('opacity', on ? 1 : 0); vs.attr('opacity', on ? 1 : 0);
-    cl(t, .4, out);
+    clip.attr('points', '-1200,-1000 2280,-1000 2280,2920 -1200,2920');
+    const q = opened ? 1 : snap(span(t, 0, .55)), r = opened ? 1 : snap(span(t, .16, .55)), o = end == null ? 0 : easeIn(span(t, end, .42)), g = win ? io(span(t, at, .5)) : 0, move = (win === 'b' ? -110 : 60) * g, d = -250 / 1080;
+    const x = -1300 * (1 - q) - 1300 * o; high.attr('transform', `translate(${x.toFixed(1)} ${(x * d).toFixed(1)})`); low.attr('transform', `translate(0 ${(1300 * (1 - r) + move * (1 - o) + 1300 * o).toFixed(1)})`);
+    for (const [s, name, y] of [[A, 'a', 420], [B, 'b', 1180]]) { s.words.seek(t, name === 'a' ? .35 : .55); s.small?.attr('opacity', span(t, name === 'a' ? .3 : .5, .2)); if (win) { const mine = win === name; s.g.attr('opacity', mine ? 1 : 1 - .6 * g).attr('transform', `translate(120 ${y}) scale(${(1 + (mine ? .05 : -.12) * g).toFixed(4)}) translate(-120 ${-y})`); } }
   }};
 }

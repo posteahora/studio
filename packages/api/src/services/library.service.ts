@@ -102,14 +102,17 @@ export function makeLibraryService(deps: {
 
   /**
    * A theme as the dashboard shows it: its own categories, with the shared overlays every theme wears listed in its
-   * overlays (marked shared; the theme's own piece of the same name wins), the shared set pieces as "Effects" before
-   * the theme's own filters, and the voices, which are the same for every theme.
+   * overlays (marked shared; the theme's own piece of the same name wins), the shared scenes that play the user's own video (after
+   * the theme's own) before its filters, and the voices, which are the same for every theme.
    */
   const shared = catalog.get('shared');
   const sharedCategory = (id: string) => shared?.categories.find((category) => category.id === id);
   const asShown = (collection: Collection): Collection => {
     if (collection.kind !== 'theme' || !shared) return collection;
-    const worn = sharedCategory('overlays');
+    // A theme whose overlays are a whole set in one look ("standsAlone" in its theme.json) is not offered the shared ones beside
+    // them, and neither is a theme built on it. A storyboard that already names one still plays.
+    const alone = [collection, ...(collection.extends ? [catalog.get(collection.extends)] : [])].some((theme) => Array.isArray(theme?.manifest.standsAlone) && theme.manifest.standsAlone.includes('overlays'));
+    const worn = alone ? undefined : sharedCategory('overlays');
     let categories = collection.categories.map((category) => {
       if (category.id !== 'overlays' || !worn) return category;
       const have = new Set(category.items.map((item) => item.ref));
@@ -119,15 +122,38 @@ export function makeLibraryService(deps: {
     if (worn && !categories.some((category) => category.id === 'overlays')) {
       categories = [...categories, { ...worn, items: worn.items.map((item) => ({ ...item, extra: { ...item.extra, shared: true } })) }];
     }
-    const moments = sharedCategory('signature');
+    const captions = sharedCategory('captions');
+    if (captions) {
+      const own = categories.find((category) => category.id === 'captions');
+      const extra = captions.items.filter((item) => !own?.items.some((mine) => mine.id === item.id)).map((item) => ({ ...item, extra: { ...item.extra, shared: true } }));
+      const all = {
+        ...captions,
+        usage: [own?.items.length ? own.usage : null, captions.usage].filter(Boolean).join('\n\n'),
+        groups: [...new Set([...(own?.items.length ? own.groups : []), ...captions.groups])],
+        items: [...(own?.items ?? []), ...extra],
+      };
+      categories = own ? categories.map((category) => (category === own ? all : category)) : [...categories, all];
+    }
+    const moments = sharedCategory('moments');
     if (moments) {
+      // A theme's own scenes come first, in the same category: two of one name would hide the second.
+      const own = categories.find((category) => category.id === 'moments');
+      categories = categories.filter((category) => category !== own);
       const at = categories.findIndex((category) => category.id === 'effects');
-      const entry = { ...moments, id: 'moments', title: 'Effects' };
+      const extra = moments.items.filter((item) => !own?.items.some((mine) => mine.ref === item.ref)).map((item) => ({ ...item, extra: { ...item.extra, shared: true } }));
+      const entry = {
+        ...moments,
+        usage: [own?.usage, moments.usage].filter(Boolean).join('\n\n') || null,
+        groups: [...new Set([...(own?.groups ?? []), ...moments.groups])],
+        items: [...(own?.items ?? []), ...extra],
+        retired: [...(own?.retired ?? []), ...moments.retired],
+      };
       categories = at >= 0 ? [...categories.slice(0, at), entry, ...categories.slice(at)] : [entry, ...categories];
     }
     const voices = sharedCategory('voiceover');
     if (voices) categories = [...categories, voices];
-    return { ...collection, categories };
+    // A category whose every item has left the menu has nothing to show.
+    return { ...collection, categories: categories.filter((category) => category.items.length > 0 || category.retired.length === 0) };
   };
 
   const find = async (userId: string, slug: string): Promise<{ collection: Collection; own: CustomTheme | null } | null> => {

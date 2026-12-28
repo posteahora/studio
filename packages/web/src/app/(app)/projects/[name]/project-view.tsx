@@ -18,6 +18,7 @@ import { themeHref } from '@/lib/queries/library';
 import { projectKeys, projectQuery, revisionsQuery } from '@/lib/queries/projects';
 import { Notes } from './notes';
 import { Renders } from './renders';
+import { ColoursButton, ColoursMode, usePalettes } from './colours-mode';
 import { ProjectFiles } from './project-files';
 import { ReviewMode } from './review-mode';
 import { useReviewFocus } from '@/lib/review-focus';
@@ -124,6 +125,17 @@ function Details({ project }: { project: Project }) {
 
 type View = 'storyboard' | 'review' | 'details';
 
+/** The menu's way to the colours, for the review editor, whose slim header has no room for the button. */
+function ColoursItem({ project, onClick }: { project: Project; onClick: () => void }) {
+  const t = useT();
+  if (!usePalettes(project).current) return null;
+  return (
+    <Menu.Item leftSection={<Icon.Colors />} onClick={onClick}>
+      {t('Colours of this video')}
+    </Menu.Item>
+  );
+}
+
 export function ProjectView({ name }: { name: string }) {
   const t = useT();
   const router = useRouter();
@@ -131,6 +143,7 @@ export function ProjectView({ name }: { name: string }) {
   const project = useQuery(projectQuery(name));
   const [confirming, confirm] = useDisclosure(false);
   const [chosen, setChosen] = useState<View | null>(null);
+  const [colouring, setColouring] = useState(false);
   const focus = useReviewFocus();
 
   const remove = useMutation({
@@ -182,6 +195,7 @@ export function ProjectView({ name }: { name: string }) {
   const made = data.madeAt !== null;
   // Before there is a video the storyboard is the page; after, the review is.
   const view: View = chosen ?? (made ? 'review' : 'storyboard');
+  const reviewing = view === 'review' && !colouring;
   const valid = data.check.problems.length === 0;
 
   // What the video is: beside the title, except in the review editor, where the header is one slim row.
@@ -223,6 +237,7 @@ export function ProjectView({ name }: { name: string }) {
               </Menu.Item>
             )}
             {focus?.sheet && <Menu.Divider />}
+            {reviewing && <ColoursItem project={data} onClick={() => setColouring(true)} />}
             <Menu.Item
               leftSection={<Icon.Edit />}
               onClick={() => {
@@ -258,7 +273,10 @@ export function ProjectView({ name }: { name: string }) {
     <Segment
       label={t('This video')}
       value={view}
-      onChange={(value) => setChosen(value)}
+      onChange={(value) => {
+        setChosen(value);
+        setColouring(false);
+      }}
       items={[
         { value: 'storyboard', label: t('Storyboard') },
         { value: 'review', label: t('Video'), disabled: !made, title: made ? undefined : t('Available once the video is made') },
@@ -266,7 +284,6 @@ export function ProjectView({ name }: { name: string }) {
       ]}
     />
   );
-  const reviewing = view === 'review';
 
   return (
     <Stack gap={reviewing ? 'sm' : 'lg'}>
@@ -283,6 +300,7 @@ export function ProjectView({ name }: { name: string }) {
               {data.title ?? data.name}
             </Title>
             {meta}
+            {!reviewing && !colouring && <ColoursButton project={data} onClick={() => setColouring(true)} />}
           </div>
         </div>
         {tabs}
@@ -293,9 +311,22 @@ export function ProjectView({ name }: { name: string }) {
       </header>
 
       <AgentRunPanel name={name} />
-      {view === 'storyboard' && <StoryboardMode project={data} />}
-      {view === 'review' && <ReviewMode project={data} />}
-      {view === 'details' && <Details project={data} />}
+      {colouring ? (
+        <ColoursMode
+          project={data}
+          onClose={(saved) => {
+            setColouring(false);
+            // New colours are seen on the storyboard first, where the video is made again.
+            if (saved) setChosen('storyboard');
+          }}
+        />
+      ) : (
+        <>
+          {view === 'storyboard' && <StoryboardMode project={data} />}
+          {view === 'review' && <ReviewMode project={data} />}
+          {view === 'details' && <Details project={data} />}
+        </>
+      )}
 
       <Modal opened={naming !== null} onClose={() => setNaming(null)} title={naming === 'copy' ? t('Make a copy of this video') : t('Rename this video')}>
         <form

@@ -1,3 +1,4 @@
+import { builtinCatalog, indexCatalog } from '@contentskills/library';
 import { afterAll, beforeAll, describe, expect, it } from 'vitest';
 import faceless from '../../engine/test/fixtures/faceless-ai-voice.storyboard.json' with { type: 'json' };
 import { sign, startHarness, USER_A, USER_B, type Harness } from './harness';
@@ -200,6 +201,14 @@ describe('what else a theme of your own can hold', () => {
   });
 });
 
+/** The caption styles every theme can use, listed after a theme's own. */
+const catalog = indexCatalog(builtinCatalog);
+const SHARED_CAPTIONS = catalog.get('shared')!.categories.find((category) => category.id === 'captions')!.items.map((item) => item.id);
+/** Every style of the "minimal" theme: off the menu, still valid. */
+const PARENTS = catalog.get('minimal')!.categories.find((category) => category.id === 'captions')!.retired.map((item) => item.id);
+const unknown = (id: string, own: string[]) => `Unknown caption style "${id}". Options: ${[...own, ...SHARED_CAPTIONS].join(', ')}.`;
+const ownOf = <T extends { extra?: Record<string, unknown> }>(items: T[]) => items.filter((item) => item.extra?.shared !== true);
+
 describe('a theme’s own caption styles', () => {
   it('can be named in a storyboard by the ids the file defines, and only by those', async () => {
     const h = await startHarness({ allowCustomCode: true, allowThemePython: true });
@@ -213,7 +222,7 @@ describe('a theme’s own caption styles', () => {
     };
 
     // Until there is a file, the parent's.
-    expect(await problemsWith('before', { captions: 'marker-slip' })).toEqual(['Unknown caption style "marker-slip". Options: top-line, blue-chip, pill, underline, marker, chat-bubble, search-bar, serif-quote, word-card.']);
+    expect(await problemsWith('before', { captions: 'marker-slip' })).toEqual([unknown('marker-slip', PARENTS)]);
 
     const own = `const boxed = (id, name) => ({id, name, font: 'Caveat', backed: true, css: '', render: () => ''});
       export const styles = [{id: 'marker-slip', name: 'Marker slip', font: 'Caveat', css: '', render: () => ''}, boxed('marker-box', 'Marker box')];`;
@@ -225,11 +234,11 @@ describe('a theme’s own caption styles', () => {
     expect(before.ok && before.data.check.problems).toEqual([]);
 
     // In neither file; and the parent's, whose file this one takes the place of: the video would have no captions.
-    expect(await problemsWith('neither', { captions: 'sticky-note' })).toEqual(['Unknown caption style "sticky-note". Options: marker-slip, marker-box.']);
-    expect(await problemsWith('parents', { captions: 'top-line' })).toEqual(['Unknown caption style "top-line". Options: marker-slip, marker-box.']);
+    expect(await problemsWith('neither', { captions: 'sticky-note' })).toEqual([unknown('sticky-note', ['marker-slip', 'marker-box'])]);
+    expect(await problemsWith('parents', { captions: 'top-line' })).toEqual([unknown('top-line', ['marker-slip', 'marker-box'])]);
 
     const listed = await h.api.library.listItems({ params: { slug: 'my-brand', category: 'captions' }, query: {} });
-    expect(listed.ok && listed.data.items.map(({ id, name, group, extra }) => ({ id, name, group, extra }))).toEqual([
+    expect(listed.ok && ownOf(listed.data.items).map(({ id, name, group, extra }) => ({ id, name, group, extra }))).toEqual([
       { id: 'marker-slip', name: 'Marker slip', group: 'Yours', extra: undefined },
       { id: 'marker-box', name: 'Marker box', group: 'Yours', extra: { backed: true } },
     ]);
@@ -243,7 +252,7 @@ describe('a theme’s own caption styles', () => {
     // Taken away, the theme is back to its parent's.
     const files = await h.api.library.listThemeFiles({ params });
     await h.api.library.deleteThemeFile({ params: { ...params, id: files.ok ? files.data.files[0]!.id : '' } });
-    expect(await problemsWith('after', { captions: 'marker-slip' })).toEqual(['Unknown caption style "marker-slip". Options: top-line, blue-chip, pill, underline, marker, chat-bubble, search-bar, serif-quote, word-card.']);
+    expect(await problemsWith('after', { captions: 'marker-slip' })).toEqual([unknown('marker-slip', PARENTS)]);
     await h.close();
   });
 
@@ -257,7 +266,7 @@ describe('a theme’s own caption styles', () => {
     const save = (code: string) => h.api.library.saveThemeCode({ params: board, body: { kind: 'captions', itemId: 'styles', name: 'Captions', code } });
     const listed = async () => {
       const items = await h.api.library.listItems({ params: { slug: 'my-board', category: 'captions' }, query: {} });
-      return items.ok && items.data.items.map(({ id, extra }) => ({ id, backed: extra?.backed === true }));
+      return items.ok && ownOf(items.data.items).map(({ id, extra }) => ({ id, backed: extra?.backed === true }));
     };
 
     const style = (id: string, more = '') => `{id: '${id}', name: '${id}', font: 'Caveat', css: '', render: () => ''${more}}`;
@@ -298,7 +307,8 @@ describe('a theme’s own caption styles', () => {
     const theme = await h.db.selectFrom('themes').select('id').where('slug', '=', 'my-brand').executeTakeFirstOrThrow();
     await h.db.insertInto('theme_files').values({ theme_id: theme.id, owner_id: USER_A, kind: 'captions', category: 'captions', item_id: 'styles', name: 'Captions', meta: JSON.stringify({ items: [{ id: 'mine' }] }), file_name: 'styles.js', storage_key: 'old', status: 'ready' }).execute();
     const captions = await h.api.library.listItems({ params: { slug: 'my-brand', category: 'captions' }, query: {} });
-    expect(captions.ok && captions.data.items.map((item) => item.id)).toEqual(['top-line', 'blue-chip', 'pill', 'underline', 'marker', 'chat-bubble', 'search-bar', 'serif-quote', 'word-card']);
+    expect(captions.ok && captions.data.items.map((item) => item.id)).toEqual(SHARED_CAPTIONS);
+    expect(await h.api.projects.create({ body: { name: 'parents', storyboard: { ...structuredClone(faceless), theme: 'my-brand', captions: 'top-line' } as Record<string, unknown> } })).toMatchObject({ ok: true, data: { check: { problems: [] } } });
     // The kit runs only in the browser that draws the pieces.
     expect(await h.api.library.saveThemeCode({ params, body: { kind: 'kit', itemId: 'kit', name: 'Kit', code: 'export const C = {ink: "#111"};' } })).toMatchObject({ ok: true });
     await h.close();

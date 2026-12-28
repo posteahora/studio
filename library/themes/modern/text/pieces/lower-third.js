@@ -1,23 +1,19 @@
-import {C, STEP, stage, word, label, rule, measure, capH, fit, up, span, snap} from '../../kit.js';
+import {C, F, STEP, stage, plate, up, span, snap} from '../../kit.js';
 
-// A name strap: a charcoal block slides in from the left edge on the beat, the name builds in heavy capitals on
-// it, a hairline draws under it and the role types on in tracked small capitals. Leaves the way it came.
+// A name strap: the name on a plate of the second colour, what the person does on a dark one that fits into its leaning
+// end. The two wipe open one after the other and leave the same way. Props: name, role, x, y (the strap's middle), size
+// (height of the name's capitals).
 export const meta = {duration: 4, live: true};
-export const defaults = {name: 'ALEX RIVERA', role: 'MAKES THINGS MOVE', y: 1540};
+export const defaults = {name: 'ANA LÓPEZ', role: 'marketing', x: 120, y: 1390, size: 56};
 
 export function mount(el, props = defaults) {
-  const st = stage(el, {mode: 'overlay'}), name = up(props.name), y = props.y ?? 1540, x0 = 64;
-  const size = fit(name, 760, 76), cap = capH(size), h = cap + 128, w = measure(name, size) + 96;
-  const blk = st.root.append('rect').attr('y', y - h / 2).attr('height', h).attr('fill', C.coal);
-  const nm = word(st.root, name, x0 + 48, y - h / 2 + 40 + cap, size, {anchor: 'start', seed: 2});
-  const rl = rule(st.root, x0 + 48, y - h / 2 + 40 + cap + 22, x0 + 48 + Math.min(w - 96, 220), y - h / 2 + 40 + cap + 22, {width: 2});
-  const role = props.role ? label(st.root, x0 + 48, y + h / 2 - 30, up(props.role), {size: 22, track: .3, color: C.white, opacity: .8}) : null;
-  const life = props.life ?? meta.duration, out = Math.max(.9, life - .5);
+  const st = stage(el, {mode: 'overlay'}), x = props.x ?? 120, cap = props.size ?? 56, h = cap * 2.3, y = (props.y ?? 1390) - h / 2, lean = h * .3;
+  const plain = C.second === C.white;      // a set whose second colour is its light one: the name takes the main colour instead
+  const name = plate(st.root, st, up(props.name ?? defaults.name), {x, y, h, cap, max: props.role ? 560 : 860, left: 0, right: lean, fill: plain ? C.signal : C.second, color: plain ? C.onSignal : C.onSecond});
+  const role = props.role ? plate(st.root, st, String(props.role), {x: x + name.w - lean + 8, y, h, cap: cap * .68, max: 1010 - x - name.w + lean, left: lean, right: lean, font: F.sans, weight: 700, fill: C.coal, color: C.white}) : null;
+  const life = props.life ?? meta.duration, out = Math.max(.9, life - .4);
   return {seek(t) {
-    const a = snap(span(t, 0, STEP * 1.4)), b = snap(span(t, out + .2, STEP * 1.4)), bw = w * a;
-    blk.attr('x', x0 - (b * (w + x0))).attr('width', Math.max(0, bw)).attr('opacity', a > 0 ? 1 : 0);
-    nm.seek(t, {at: .2, step: .035, hold: .07, out, outStep: .02});
-    rl.draw(snap(span(t, .55, STEP * 2)) * (t < out ? 1 : 0));
-    role?.attr('opacity', t > .75 && t < out ? .8 : 0);
+    name.seek(snap(span(t, 0, STEP * 1.8)), snap(span(t, out + .08, STEP * 1.2)));
+    role?.seek(snap(span(t, .22, STEP * 1.8)), snap(span(t, out, STEP * 1.2)));
   }};
 }
