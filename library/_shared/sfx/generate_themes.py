@@ -173,6 +173,10 @@ THEMES = {
     'collage': theme('paper', 'paper', 'paper', 'pluck', 329.63, ('Torn paper', 'Paper slap', 'Scissor snip', 'Toy guitar'), MAJOR, None, (700, 7200), heft=(1.3, 1.35)),
     'newsprint': theme('paper', 'wood', 'typewriter', 'typebell', 587.33, ('Newspaper flick', 'Press stamp', 'Typewriter key', 'Typewriter bell'), MAJOR, None, (260, 2400), heft=(0.62, 1.2)),
     'phosphor': theme('steps', 'pulse', 'relay', 'square', 329.63, ('Data burst', 'Tube thump', 'Relay', 'Terminal beep'), OPEN, None, (330, 2600), heft=(0.68, 0.95)),
+    'drive': theme('air', 'pulse', 'soft', 'sine', 466.16, ('Electric pass', 'Door shut softly', 'Touch on the screen', 'Cabin chime'), OPEN, ('room', .15), (240, 2600), heft=(0.9, 0.9)),
+    'pocket': theme('air', 'soft', 'glass', 'fm', 622.25, ('Swipe', 'Quiet vibration', 'Tap on the glass', 'Message tone'), MAJOR, None, (520, 4400), heft=(1.2, 1.15)),
+    'spell': theme('shimmer', 'wood', 'chalk', 'bell', 349.23, ('Sparks of a spell', 'Old book shut', 'Quill tap', 'Tower bell'), MINOR, ('hall', .35), (420, 5000), heft=(0.75, 0.9)),
+    'winter': theme('shimmer', 'soft', 'wood', 'glass', 783.99, ('Snow and sleigh bells', 'Step in the snow', 'Nutcracker tap', 'Little glass bell'), MAJOR, ('room', .28), (900, 7000), heft=(1.1, 1.2)),
 }
 
 def build(p, seed):

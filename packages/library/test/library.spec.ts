@@ -40,7 +40,14 @@ describe('built-in catalog', () => {
       // What theme.json asks the clip to show is there to be shown.
       const everywhere = catalog.get('shared')!.categories.filter((category) => ['captions', 'moments'].includes(category.id));
       const items = new Set([...collection.categories, ...everywhere].flatMap((category) => category.items.map((item) => `${category.id}/${item.id}`)));
-      for (const beat of (collection.manifest.preview ?? []) as string[]) for (const ref of beat.split(' + ').map((said) => said.split('@')[0]!)) expect(items.has(ref), `${collection.slug}: ${ref}`).toBe(true);
+      const looks = new Set(((collection.manifest.variants ?? []) as { id: string }[]).map((variant) => variant.id));
+      for (const beat of (collection.manifest.preview ?? []) as string[]) {
+        for (const said of beat.split(' + ')) {
+          const [ref, look] = said.split('@')[0]!.split(':') as [string, string?];
+          expect(items.has(ref), `${collection.slug}: ${ref}`).toBe(true);
+          if (look) expect(looks.has(look), `${collection.slug}: the look ${look} of ${ref}`).toBe(true);
+        }
+      }
     }
   });
 

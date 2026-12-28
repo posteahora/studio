@@ -1,0 +1,189 @@
+{
+  "id": "drive",
+  "title": "Drive",
+  "summary": "The calm screens of a new car. Three looks: a light map with white cards, a dark cabin where a line of light opens the picture, a showroom with the picture in the whole frame. Twelve colour sets. For services, finance, productivity, technology, property, cars, travel.",
+  "preview": [
+    "moments/cover-page:panel@1.7",
+    "text/number:nightlight",
+    "effects/night_cabin + overlays/growth:nightlight",
+    "transitions/light_opens",
+    "text/number:showroom",
+    "d3/plan:panel@1.2",
+    "moments/steps-out:showroom@1.2",
+    "three/phone:nightlight@1.2"
+  ],
+  "categories": [
+    "text",
+    "moments",
+    "overlays",
+    "d3",
+    "three",
+    "transitions",
+    "effects",
+    "fonts",
+    "captions"
+  ],
+  "pieceFonts": [
+    "200 20px Geist",
+    "400 20px Geist",
+    "500 20px Geist",
+    "600 20px Geist",
+    "200 20px Urbanist",
+    "300 20px Urbanist",
+    "400 20px Urbanist",
+    "500 20px Urbanist",
+    "400 20px \"Albert Sans\"",
+    "500 20px \"Albert Sans\"",
+    "300 20px Outfit",
+    "500 20px Figtree",
+    "300 20px Jost",
+    "400 20px \"Work Sans\"",
+    "400 20px Onest",
+    "500 20px Onest",
+    "400 20px \"Red Hat Display\"",
+    "400 20px \"DM Sans\""
+  ],
+  "look": {
+    "surface": "#ECEEF1",
+    "ink": "#17191D",
+    "dim": "#5A6070",
+    "line": "#17191D",
+    "accent": "#2C6BED",
+    "accent2": "#8FC2FF",
+    "head": "Geist",
+    "headWeight": 400,
+    "body": "Geist",
+    "mono": "Geist",
+    "card": "flat",
+    "radius": 12
+  },
+  "colors": {
+    "paper": "#eceef1",
+    "card": "#ffffff",
+    "ink": "#17191d",
+    "dim": "#5a6070",
+    "line": "#17191d",
+    "blue": "#2c6bed"
+  },
+  "frame": {
+    "background": "#ECEEF1",
+    "headingFont": "Geist",
+    "headingColor": "#17191D",
+    "ground": "light"
+  },
+  "palettes": [
+    {
+      "id": "signal-blue",
+      "title": "Signal blue",
+      "main": "#2C6BED",
+      "dark": "#07090D",
+      "light": "#ECEEF1",
+      "second": "#8FC2FF"
+    },
+    {
+      "id": "emerald",
+      "title": "Emerald",
+      "main": "#0B7F5C",
+      "dark": "#070D0B",
+      "light": "#EAF0ED",
+      "second": "#7DEBC0"
+    },
+    {
+      "id": "amber",
+      "title": "Amber",
+      "main": "#B0590A",
+      "dark": "#0E0B07",
+      "light": "#F2EFEA",
+      "second": "#FFC277"
+    },
+    {
+      "id": "graphite",
+      "title": "Graphite",
+      "main": "#3F4A5A",
+      "dark": "#090B0F",
+      "light": "#EEF0F2",
+      "second": "#E3EDFA"
+    },
+    {
+      "id": "lagoon",
+      "title": "Lagoon",
+      "main": "#0A7489",
+      "dark": "#060D0F",
+      "light": "#E8F0F2",
+      "second": "#8BE6F5"
+    },
+    {
+      "id": "olive",
+      "title": "Olive",
+      "main": "#5A6D1E",
+      "dark": "#0B0D07",
+      "light": "#F0F1EA",
+      "second": "#D3EE7C"
+    },
+    {
+      "id": "copper",
+      "title": "Copper",
+      "main": "#9E4C28",
+      "dark": "#0F0A08",
+      "light": "#F3EEEB",
+      "second": "#FFB08A"
+    },
+    {
+      "id": "ink-violet",
+      "title": "Ink violet",
+      "main": "#4A52D9",
+      "dark": "#08080F",
+      "light": "#EEEEF5",
+      "second": "#B4BAFF"
+    },
+    {
+      "id": "plum",
+      "title": "Plum",
+      "main": "#863C7A",
+      "dark": "#0D080D",
+      "light": "#F3EDF2",
+      "second": "#F0AEE6"
+    },
+    {
+      "id": "sand",
+      "title": "Sand",
+      "main": "#846428",
+      "dark": "#0E0C08",
+      "light": "#F4F0E8",
+      "second": "#F2D9A0"
+    },
+    {
+      "id": "petrol",
+      "title": "Petrol",
+      "main": "#1F5F7A",
+      "dark": "#060B0E",
+      "light": "#E9EFF2",
+      "second": "#9BD8F0"
+    },
+    {
+      "id": "leaf",
+      "title": "Leaf",
+      "main": "#3A762A",
+      "dark": "#080C07",
+      "light": "#EDF2EA",
+      "second": "#A9F28A"
+    }
+  ],
+  "variants": [
+    {
+      "id": "panel",
+      "title": "Panel",
+      "description": "A light map with its streets and one route, white cards, thin figures. For productivity, finance, services, teaching."
+    },
+    {
+      "id": "nightlight",
+      "title": "Night light",
+      "description": "Almost black: a line of light opens a live picture, the thinnest letters. For technology, business, the city."
+    },
+    {
+      "id": "showroom",
+      "title": "Showroom",
+      "description": "The picture in the whole frame, a short title, facts in a row. For goods, property, cars, travel."
+    }
+  ]
+}

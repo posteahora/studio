@@ -14,7 +14,7 @@ export const steps_out = {defaults: {images: [], title: 'Out of the office', not
 }};
 const TOP_OF = (k, title) => 104 + k.tall(title, k.size) + 14;
 export const word_behind = {defaults: {word: 'Profit', note: 'starts with the price'}, beats: [.15], options: shot, draw(k, p, t) {
-  const z = k.sized(p.word, 104, 296), foot = clamp(k.headTop + z * .34, 96 + z * .72, 230), q = glide(part(t, .15, .7)); return k.live() + k.R(0, 0, 360, 640, k.N, 0, .16 * q) + k.clip(0, foot - z, 360, z * 1.3, k.g({y: z * 1.2 * (1 - q)}, k.T(180, foot, p.word, z, k.W, {a: 'middle', fit: 300}))) + k.person() + under(k, t, p.note, '', {a: .9});
+  const z = k.sized(p.word, 104, 296), foot = clamp(k.headTop + z * .34, 96 + z * .72, 230), q = glide(part(t, .15, .7)); return k.live() + k.R(0, 0, 360, 640, k.N, 0, .16 * q) + k.clip(0, foot - z, 360, z * 1.3, k.g({y: z * 1.2 * (1 - q)}, k.T(180, foot, p.word, z, k.BIG ?? k.W, {a: 'middle', fit: 300}))) + k.person() + under(k, t, p.note, '', {a: .9});
 }};
 export const dialogue = {defaults: {who: 'Lucía asks', question: 'What if I have no time to film?', answer: 'Film once a week'}, beats: [.3, 1.9], options: shot, draw(k, p, t) {
   const b = k.stage(t, {share: .56}); return b.m + k.in(t, .35, k.M(b.ax, b.y + 18, p.who, 20, k.S, {a: b.a, fit: b.w}) + k.head(b.ax, b.y + 58, p.question, 33, k.K, {a: b.a, room: b.w})) + k.in(t, 1.9, k.tag(b.ax, b.win[1] + 8, p.answer, 27, {a: b.a, room: b.w}));

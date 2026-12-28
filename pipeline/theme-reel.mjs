@@ -8,7 +8,8 @@
 // What is shown is picked from the theme's own catalogs (`pickBeats`). A theme that wants to choose says so in theme.json:
 //   "preview": ["effects/day_level + overlays/score", "text/level", "transitions/iris", …]     four to ten, in this order
 // The first is the cover: the speaker, in the one picture that could be of no other theme. "a + b + c" draws the see-through
-// b and c over the effect a. "moments/feed@2" starts that scene two seconds in, where the picture worth showing is.
+// b and c over the effect a. "moments/feed@2" starts that scene two seconds in, where the picture worth showing is;
+// "moments/cover-page:castle@1.7" draws it in that look of the theme (theme.json "variants"), without one it is the first.
 // A piece is drawn by the library's stage page (library/_shared/stage.html), a see-through one over the sample clip; an
 // effect is run over that clip (pipeline/theme_reel.py); a transition is taken from its own preview clip.
 import {spawnSync} from 'node:child_process';
@@ -49,10 +50,11 @@ const isOver = item => item.over === true || OVER.includes(item.category);
 export function pickBeats(library, theme) {
   const manifest = readJson(join(library, 'themes', theme, 'theme.json'));
   if (manifest.preview) return manifest.preview.map(beat => beat.split(' + ').map(said => {
-    const [ref, from] = said.split('@');
+    const [named, from] = said.split('@'), [ref, look] = named.split(':');
     const item = itemsOf(library, theme, ref.split('/')[0]).find(entry => entry.ref === ref);
     if (!item) throw Error(`${theme}: theme.json "preview" names "${ref}", which is not in the theme's catalogs.`);
-    return from ? {...item, from: Number(from)} : item;
+    if (look && !manifest.variants?.some(variant => variant.id === look)) throw Error(`${theme}: theme.json "preview" names the look "${look}", which the theme does not have.`);
+    return {...item, ...(from ? {from: Number(from)} : {}), ...(look ? {look} : {})};
   }));
   const taken = [], look = manifest.variants?.[0]?.id;
   const graphics = OVER.slice(0, 3).find(name => itemsOf(library, theme, name).length) ?? 'overlays';
@@ -106,7 +108,7 @@ async function drawPiece(theme, item, folder, start) {
   const caption = item.category === 'captions', over = isOver(item);
   // The stage page always opens a piece: for a caption style any of the theme's will do, and the words then take its place.
   const page = await openDraft(null, {width: 1080, height: 1920, scale: WIDTH / 1080, transparent: over,
-    path: `/library/_shared/stage.html?theme=${theme}&t=0${over ? '&clear=1' : ''}&piece=${encodeURIComponent(caption ? firstPiece(theme) : item.piece)}`});
+    path: `/library/_shared/stage.html?theme=${theme}&t=0${over ? '&clear=1' : ''}${item.look ? `&variant=${item.look}` : ''}&piece=${encodeURIComponent(caption ? firstPiece(theme) : item.piece)}`});
   try {
     if (caption) await page.evaluate(captionStage(theme, item.id));
     const failed = await page.evaluate('window.__error ?? null');

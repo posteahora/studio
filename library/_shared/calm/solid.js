@@ -3,14 +3,15 @@
 //   export const solid = calmSolids(brush);        import {brush} from './kit.js'
 //   export const mount = solid(flip_cards);        a scene of three.js beside this file
 //
+// A kit whose ground is one of those colours names its own k.TOYS, and k.mat(x, y, w, h) puts paper under words that would sink in it.
 // k also has k.world(t) and k.toys (the colours things take in turn); s has drawnOn, printed and ground.
 import {solids} from '/library/_shared/solids.js';
 import {PI} from './hand.js';
 
 export {UNIT} from '/library/_shared/solids.js';
 
-export function calmSolids(brush, more = () => ({})) {
-  const made = solids({looks: ['only'], brush, toys, settings: k => ({edge: 0, light: {sun: 1.7, air: 2.1}, world: t => k.ground(t), toys: [k.Q, k.K, k.B, k.W], ...more(k)})});
+export function calmSolids(brush, {looks = ['only'], ...more} = {}) {
+  const made = solids({looks, brush, toys, settings: k => ({edge: 0, light: {sun: 1.7, air: 2.1}, world: t => k.ground(t), toys: k.TOYS ?? [k.Q, k.K, k.B, k.W], ...more})});
   return ({defaults, scene, options}) => made(defaults, scene, options);
 }
 

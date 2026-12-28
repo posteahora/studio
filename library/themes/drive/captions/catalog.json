@@ -1,0 +1,157 @@
+{
+  "id": "captions",
+  "title": "Captions",
+  "summary": "Fifteen caption styles, five for each look: a white card, a route that is passed, a line of light under thin letters. Two rows at most, and one word never takes the whole width.",
+  "usage": "In a storyboard: {\"variant\": \"nightlight\", \"captions\": \"beam\"}. A style belongs to one look (\"variant\"): keep to those of the look the video wears. One style for the body of the video and at most one other for a single strong line, on the \"captionTrack\". Styles: library/themes/drive/captions/styles.js.",
+  "groups": [
+    "Panel",
+    "Night light",
+    "Showroom"
+  ],
+  "items": [
+    {
+      "id": "white-card",
+      "name": "White card",
+      "group": "Panel",
+      "piece": "captions/white-card",
+      "font": "Geist",
+      "description": "Dark letters on a white card with a soft shadow, the word being said in the colour. The everyday style of the look Panel.",
+      "backed": true,
+      "variant": "panel"
+    },
+    {
+      "id": "on-the-way",
+      "name": "On the way",
+      "group": "Panel",
+      "piece": "captions/on-the-way",
+      "font": "Geist",
+      "description": "A white card with a route under the words; it is passed as they are said. For steps, plans, a story in order.",
+      "backed": true,
+      "variant": "panel"
+    },
+    {
+      "id": "next-turn",
+      "name": "Next turn",
+      "group": "Panel",
+      "piece": "captions/next-turn",
+      "font": "Geist",
+      "description": "A plate in the colour with an arrow at its left. For advice: do this, then that.",
+      "backed": true,
+      "variant": "panel"
+    },
+    {
+      "id": "thin-figure",
+      "name": "Thin figure",
+      "group": "Panel",
+      "piece": "captions/thin-figure",
+      "font": "Geist",
+      "description": "The main word large and thin on a white card, the others small over it. For a price, a number, the point.",
+      "backed": true,
+      "variant": "panel"
+    },
+    {
+      "id": "status",
+      "name": "Status line",
+      "group": "Panel",
+      "piece": "captions/status",
+      "font": "Geist",
+      "description": "Small letters on a dark line with one lit dot. The quietest one, for long explanations.",
+      "backed": true,
+      "variant": "panel"
+    },
+    {
+      "id": "beam",
+      "name": "Line of light",
+      "group": "Night light",
+      "piece": "captions/beam",
+      "font": "Urbanist",
+      "description": "Light letters on the picture and a line of light under them that grows with the voice. The everyday style of the look Night light.",
+      "variant": "nightlight"
+    },
+    {
+      "id": "dark-glass",
+      "name": "Dark glass",
+      "group": "Night light",
+      "piece": "captions/dark-glass",
+      "font": "Urbanist",
+      "description": "Light letters on a dark plate with a lit upper edge. For any picture.",
+      "backed": true,
+      "variant": "nightlight"
+    },
+    {
+      "id": "lit-letters",
+      "name": "Lit letters",
+      "group": "Night light",
+      "piece": "captions/lit-letters",
+      "font": "Urbanist",
+      "description": "Letters stand dark on the plate and light up with the voice. For a confession, a main thought.",
+      "backed": true,
+      "variant": "nightlight"
+    },
+    {
+      "id": "light-key",
+      "name": "Main word in light",
+      "group": "Night light",
+      "piece": "captions/light-key",
+      "font": "Urbanist",
+      "description": "The main word large and thin with a line of light under it, the others small over it. For the point of a thought.",
+      "variant": "nightlight"
+    },
+    {
+      "id": "one-light",
+      "name": "One word",
+      "group": "Night light",
+      "piece": "captions/one-light",
+      "font": "Urbanist",
+      "description": "One thin word at a time over a line of light. For hooks and slow, weighty lines.",
+      "variant": "nightlight"
+    },
+    {
+      "id": "open-title",
+      "name": "Title on the picture",
+      "group": "Showroom",
+      "piece": "captions/open-title",
+      "font": "Albert Sans",
+      "description": "White letters on the picture itself, the second row lighter. The everyday style of the look Showroom.",
+      "variant": "showroom"
+    },
+    {
+      "id": "white-button",
+      "name": "White button",
+      "group": "Showroom",
+      "piece": "captions/white-button",
+      "font": "Albert Sans",
+      "description": "Dark letters on a white plate with small round corners. For what to do and what it costs.",
+      "backed": true,
+      "variant": "showroom"
+    },
+    {
+      "id": "in-a-row",
+      "name": "Facts in a row",
+      "group": "Showroom",
+      "piece": "captions/in-a-row",
+      "font": "Albert Sans",
+      "description": "Each row by itself with a thin line at its left. For facts about a thing, a place, a service.",
+      "variant": "showroom"
+    },
+    {
+      "id": "grey-button",
+      "name": "Dark button",
+      "group": "Showroom",
+      "piece": "captions/grey-button",
+      "font": "Albert Sans",
+      "description": "White letters on a dark plate, the word being said on white. For explaining.",
+      "backed": true,
+      "variant": "showroom"
+    },
+    {
+      "id": "show-name",
+      "name": "Name of the thing",
+      "group": "Showroom",
+      "piece": "captions/show-name",
+      "font": "Albert Sans",
+      "description": "The main word large on the picture, the others small under a thin line. For a name, a place, a price.",
+      "variant": "showroom"
+    }
+  ]
+}

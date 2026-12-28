@@ -1,0 +1,114 @@
+{
+  "id": "fonts",
+  "title": "Fonts",
+  "summary": "9 faces: those of the three looks and pairs to change them for. All bundled locally with open licences.",
+  "usage": "Leave \"style\" out and each look wears its own faces. Another pair for a whole video: \"style\": {\"fonts\": {\"display\": \"Cormorant Garamond\", \"text\": \"EB Garamond\"}}; its letters are fitted to the same places. Each names its partner in its note.",
+  "groups": [
+    "Headings",
+    "Small words"
+  ],
+  "items": [
+    {
+      "id": "im-fell-english",
+      "family": "IM Fell English",
+      "file": "files/IMFellEnglish-Regular.ttf",
+      "group": "Headings",
+      "weights": [
+        400
+      ],
+      "note": "The face of the look Old parchment, for everything.",
+      "license": "OFL-1.1"
+    },
+    {
+      "id": "im-fell-english-italic",
+      "family": "IM Fell English Italic",
+      "file": "files/IMFellEnglishItalic-Regular.ttf",
+      "group": "Small words",
+      "weights": [
+        400
+      ],
+      "note": "The slanted letters of the same face, for quiet lines.",
+      "license": "OFL-1.1"
+    },
+    {
+      "id": "almendra",
+      "family": "Almendra",
+      "file": "files/Almendra-Regular.ttf",
+      "group": "Headings",
+      "weights": [
+        700
+      ],
+      "note": "The face of the look Castle at night, for everything.",
+      "license": "OFL-1.1"
+    },
+    {
+      "id": "abril-fatface",
+      "family": "Abril Fatface",
+      "file": "files/AbrilFatface-Regular.ttf",
+      "group": "Headings",
+      "weights": [
+        400
+      ],
+      "note": "The headings of the look Living newspaper. Pairs with Old Standard TT.",
+      "license": "OFL-1.1"
+    },
+    {
+      "id": "old-standard-tt",
+      "family": "Old Standard TT",
+      "file": "files/OldStandardTT-Regular.ttf",
+      "group": "Small words",
+      "weights": [
+        400
+      ],
+      "note": "Small words of the look Living newspaper. Has Russian letters.",
+      "license": "OFL-1.1"
+    },
+    {
+      "id": "old-standard-tt-italic",
+      "family": "Old Standard TT Italic",
+      "file": "files/OldStandardTTItalic-Regular.ttf",
+      "group": "Small words",
+      "weights": [
+        400
+      ],
+      "note": "The slanted letters of the same face, for quiet lines. Has Russian letters.",
+      "license": "OFL-1.1"
+    },
+    {
+      "id": "cormorant-garamond",
+      "family": "Cormorant Garamond",
+      "file": "files/CormorantGaramond-Variable.ttf",
+      "group": "Headings",
+      "weights": [
+        100,
+        900
+      ],
+      "note": "Tall and fine. Pairs with EB Garamond. Has Russian letters.",
+      "license": "OFL-1.1"
+    },
+    {
+      "id": "eb-garamond",
+      "family": "EB Garamond",
+      "file": "files/EBGaramond-Variable.ttf",
+      "group": "Small words",
+      "weights": [
+        100,
+        900
+      ],
+      "note": "Small words beside Cormorant Garamond. Has Russian letters.",
+      "license": "OFL-1.1"
+    },
+    {
+      "id": "playfair-display",
+      "family": "Playfair Display",
+      "file": "files/PlayfairDisplay-Variable.ttf",
+      "group": "Headings",
+      "weights": [
+        100,
+        900
+      ],
+      "note": "Bold and thin strokes, one family for everything. Has Russian letters.",
+      "license": "OFL-1.1"
+    }
+  ]
+}

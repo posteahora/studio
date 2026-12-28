@@ -1,4 +1,5 @@
-"""The ways one picture gives place to the next in the restrained themes (magazine, notes, report, planner, label, cover, signs).
+"""The ways one picture gives place to the next in the restrained themes (magazine, notes, report, planner, label, cover, signs) and
+in the mood themes (drive, pocket, spell, winter).
 A theme's theme_transitions.py names its own and says what they are made of:
 
     from calm_transitions import field, push
@@ -184,3 +185,46 @@ def nested(colours=('MAIN', 'LIGHT', 'SECOND'), r=0., at=(180., 320.), round_=Fa
     for j, c in enumerate((*colours, 'B(P)')):
         shape = 'length(P - M) - length(H) * o' if round_ else f'rbox(P, M - H * o, 2. * H * o, {r:.0f}. * (1. - o))'; out.append(f'o = even({j * .1:.2f}, {.98 - n * .1:.2f}); d = {shape}; if (o > 0.) col = ink(col, d, {c});')
     return _look('\n  '.join(out) + '\n  return col;')
+
+
+# ---------------------------------------------------------------- light, ink, snow and wool (drive, pocket, spell, winter)
+def beam(colour='SECOND', ground='DARK', upright=False):
+    """It gets dark, a line of light runs across, and the next picture opens out of the line."""
+    d, size, along = ('abs(P.x - 180.)', '180.', 'abs(P.y - 320.) / half_h()') if upright else ('abs(P.y - 320.)', 'half_h()', 'abs(P.x - 180.) / 180.')
+    return _look(f'float e = even(0., .42), o = {size} * even(.42, .58), run = smoothstep(e, e - .12, {along} * .9) * step(.001, e), d = {d} - o, on = 1. - part(.8, .2); vec3 col = mix(A(P), {ground}, .94 * glide(part(0., .4))); if (d < 0. && o > 0.) col = B(P);'
+                 f' float glow = (exp(-abs(d) * .11) * .75 + exp(-abs(d) * .02) * .22) * run * on; col += {colour} * glow; return mix(col, vec3(1.), cover(abs(d) - 1.4) * run * on);')
+
+
+def drift(colours=('LIGHT',), way='up', high=26., long_=1.):
+    """A drift with an uneven, soft crest comes over the picture; every next one is a little behind, and the last brings the next picture."""
+    at, size, _ = WAYS[way]; along = 'P.x' if way in ('up', 'down') else 'P.y'; n = len(colours); out = [f'float S = {size}, u = ({at}) * S, x = {along} * {long_:.2f}; vec3 col = A(P); float d;']
+    for j, c in enumerate((*colours, 'B(P)')):
+        out.append(f'd = u - (S + {high * 3:.1f}) * even({j * .12:.2f}, {.98 - n * .12:.2f}) + {high * 1.4:.1f} + {high:.1f} * (.6 * sin(x * .021 + {j * 2.1 + .7:.1f}) + .4 * sin(x * .047 + {j * 1.3:.1f})); col = ink(shadow(col, d, .22 * step(.001, part({j * .12:.2f}, .1))), d, {c});')
+    return _look('\n  '.join(out) + '\n  return col;')
+
+
+def lights(colour='SECOND', ground='DARK'):
+    """Soft round lights come up all over a dark frame, grow, and the next picture is seen in them."""
+    return _look(f'''vec3 col = mix(A(P), {ground}, .9 * glide(part(0., .34))); float seen = 0., glow = 0.; for (int i = 0; i < 26; i++) {{ vec2 at = vec2(rnd(vec2(float(i), 1.)) * 400. - 20., T - 20. + (2. * half_h() + 40.) * (float(i) + rnd(vec2(float(i), 2.))) / 26.); float a = rnd(vec2(float(i), 3.)) * .2, r = 14. + 20. * rnd(vec2(float(i), 4.)), o = even(a, .3), g = part(.36 + a * .5, .56), d = length(P - at) - r * o - 260. * g * g;
+    glow = max(glow, smoothstep(8., -8., d) * step(.001, o) * (1. - part(.5 + a, .26)) * (.4 + .6 * rnd(vec2(float(i), 5.)))); seen = max(seen, smoothstep(5., -5., d) * part(.36 + a, .2)); }}
+  col = mix(col, B(P), max(seen, part(.9, .1))); return mix(col, {colour}, glow * .72);''')
+
+
+def blot(colour='SECOND', at=('180.', '320.'), lead=.13):
+    """A drop of ink spreads with an uneven edge, and the next picture comes out in it."""
+    x, y = at
+    return _look(f'vec2 q = P - vec2({x}, {y}); float a = atan(q.y, q.x), far = length(vec2(180. + abs({x} - 180.), half_h() + abs({y} - 320.))) * 1.3, w = abs(a) / PI, e = 1. + .16 * (rough(w * 5. + 2.) - .5) + .10 * (rough(w * 17. + step(0., a) * 40. * w) - .5) + .04 * (rough(w * 60. + step(0., a) * 90. * w) - .5), o1 = far * even(0., {1 - lead:.2f}), o2 = far * even({lead:.2f}, {1 - lead:.2f}), d = length(q) / e;'
+                 f' vec3 col = A(P); if (o1 > .5) col = mix(col, {colour}, smoothstep(5., -5., d - o1)); if (o2 > .5) col = mix(col, B(P), smoothstep(7., -7., d - o2 + 5. * rough(P.x * .2 + P.y * .13))); return col;')
+
+
+def scroll(paper='LIGHT', wood='SECOND'):
+    """A scroll lies closed across the frame and unrolls up and down; the next picture is on the sheet."""
+    return _look(f'float e = even(0., .28), o = even(.24, .76), h = half_h() + 34., a = h * o, y = abs(P.y - 320.), R = 17.; vec3 col = A(P); float inside = max(y - a, abs(P.x - 180.) - 190. * e); if (inside < 0. && o > 0.) col = mix({paper} * (1. - .25 * smoothstep(a - 60., a, y)), B(P), glide(part(.32, .3)));'
+                 f' float r = o > 0. ? abs(y - a) : y, d = max(r - R, abs(P.x - 180.) - 190. * e); if (e > 0.) {{ col = shadow(col, d - 3., .35); float t = clamp(r / R, 0., 1.); col = ink(col, d, mix({paper}, {wood}, .18) * (.62 + .42 * sqrt(1. - t * t))); }} return col;')
+
+
+def knit(colours=('MAIN', 'LIGHT', 'SECOND'), n=22):
+    """Row after row is knitted over the picture, stitch by stitch, and then unravels into the next one. `n`: the stitches in a row."""
+    return _look(f'''float w = 360. / {n}., h = w * .82; vec2 q = vec2(P.x / w, (P.y - T) / h); float lean = abs(fract(q.x) - .5) * 1.5, row = floor(q.y + lean), i = floor(q.x), rows = ceil(2. * half_h() / h) + 1.; float along = mod(row, 2.) < .5 ? q.x / {n}. : 1. - q.x / {n}., a = (rows - row) / rows * .34 + along * .06, on = step(a, part(0., 1.) * .98 - .02) , off = step(.46 + (row / rows) * .40 + along * .06, k);
+  if (off > .5) return B(P); if (on < .5) return A(P); float m = mod(row, 12.), z = mod(i, 6.); vec3 c = {colours[0]}; if (m == 2. || m == 6.) c = mod(i, 2.) < .5 ? {colours[2 % len(colours)]} : c; if (m == 4. && (z == 0. || z == 1. || z == 5.)) c = {colours[1 % len(colours)]}; if ((m == 3. || m == 5.) && z == 0.) c = {colours[1 % len(colours)]};
+  float half_ = abs(fract(q.x * 2.) - .5), cell = fract(q.y + lean); return c * (1.06 - .42 * smoothstep(.28, .5, half_) - .28 * smoothstep(.3, .5, abs(cell - .5)));''')

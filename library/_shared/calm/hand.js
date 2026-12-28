@@ -6,6 +6,8 @@
 //   export const {make, brush} = hand({fallback, inks, faces, tools});
 //   export const mount = make(number);          // a drawing: {defaults, beats, draw(k, p, t, life), options}
 //
+// A theme with several looks (Drive, Pocket, Spell, Winter) calls `hands` instead, with colours and tools for each look.
+//
 // Drawings never place a title, a picture or a row by themselves. They ask the hand, so each theme answers with a layout of its own:
 //
 //   k.page(t, {title, photo, share, need})  the ground, the title, the picture i in its place; answers {m, x, y, w, h, ax, a}: its marks and
@@ -19,7 +21,8 @@
 //   k.in(t, a, marks, i)             how things arrive
 //
 // Colours: G the ground, K words, S quiet words, Q the accent, B a second field, L a pale line or track, W the white of cards; CARD, CK, CS,
-// CQ the same on a plate over the picture, CP its accent for thin signs and lines; hues the colours of the parts of a diagram, in turn.
+// CQ the same on a plate over the picture, CP its accent for thin signs and lines; hues the colours of the parts of a diagram, in turn; ON the
+// words tried first on a field of colour; BIG the colour of a large word on the picture itself (white unless said).
 import {sheet, contrast, blend, clamp, glide, mix, part, range, soft, PI} from '/library/_shared/sheet.js';
 
 export * from '/library/_shared/sheet.js';
@@ -27,12 +30,20 @@ export const X = 28, WIDE = 304, TOP = 104, FOOT = 490;
 
 const lum = c => contrast(c, '#000000') / 21;
 
-export function hand({fallback, inks, faces, tools = () => ({}), brush: how}) {
-  const made = sheet({fallback, inks: palette => {
-    const c = inks(palette), night = lum(c.G) < lum(c.K) && lum(c.G) < .2, W = c.W ?? (night ? blend(c.G, '#FFFFFF', .1) : '#FFFFFF');
-    return {N: lum(c.K) < lum(c.G) ? c.K : c.G, N2: c.L, W, CARD: W, CK: c.K, CS: c.S, CQ: c.Q, CP: c.CQ ?? c.Q, hues: [c.Q, c.K, c.B, c.S], night, ...c};
-  }, faces, brush: how, tools: k => { Object.assign(k, furniture(k), {wideOf: k.wide, sizedOf: k.sized}); return tools(k); }});
-  return {brush: made.brush, piece: made, make: ({defaults, beats, draw, options}) => made(defaults, {only: {draw, beats}}, options)};
+/** What the drawings expect of a theme's colours, from the few it names. */
+const filled = c => {
+  const night = lum(c.G) < lum(c.K) && lum(c.G) < .2, W = c.W ?? (night ? blend(c.G, '#FFFFFF', .1) : '#FFFFFF');
+  return {N: lum(c.K) < lum(c.G) ? c.K : c.G, N2: c.L, W, CARD: W, CK: c.K, CS: c.S, CQ: c.Q, CP: c.CQ ?? c.Q, hues: [c.Q, c.K, c.B, c.S], night, ...c};
+};
+
+export function hand({fallback, inks, faces, tools, brush}) { return hands({fallback, faces, brush, looks: {only: {inks, tools}}}); }
+
+/** The hand of a theme with several looks: `looks` is {name: {inks, tools}}, the first one is worn unless the storyboard says another.
+ *  A drawing's `draw` may be a table by look, {panel(k, p, t) {}, night(k, p, t) {}}, where a look has a picture of its own. */
+export function hands({fallback, looks, faces, brush: how}) {
+  const names = Object.keys(looks), of = look => looks[look] ?? looks[names[0]];
+  const made = sheet({fallback, inks: (palette, worn) => filled(of(worn).inks(palette)), faces, brush: how, tools: k => { Object.assign(k, furniture(k), {wideOf: k.wide, sizedOf: k.sized, wrapOf: k.wrap}); return of(k.look).tools?.(k) ?? {}; }});
+  return {brush: made.brush, piece: made, looks: names, make: ({defaults, beats, draw, options}) => made(defaults, Object.fromEntries(names.map(name => [name, {draw: typeof draw === 'function' ? draw : draw[name] ?? draw[names[0]], beats}])), options)};
 }
 
 /** Signs in one line each, on a field of 24 x 24 round its middle. */
@@ -42,7 +53,7 @@ const SIGNS = {check: 'M-9 1L-3 7L10 -7', cross: 'M-7 -7L7 7M7 -7L-7 7', plus: '
 
 function furniture(k) {
   const {T, M, R, O, P, D, g, lines, wrap, photo, clip, me, G, K, S, Q, L} = k;
-  const on = c => { const all = [k.K, k.W, k.CK, k.CARD, k.G, '#111111', '#FFFFFF']; return all.find(x => contrast(c, x) >= 4) ?? all.reduce((m, x) => contrast(c, x) > contrast(c, m) ? x : m); };
+  const on = c => { const all = [...(k.ON ?? []), k.K, k.W, k.CK, k.CARD, k.G, '#111111', '#FFFFFF']; return all.find(x => contrast(c, x) >= 4) ?? all.reduce((m, x) => contrast(c, x) > contrast(c, m) ? x : m); };
   const line = (x, y, x2, y2, c = L, w = 1.4, q = 1) => D([[x, y], [x2, y2]], c, w, q);
   return {
     arc, on, line, inkOf: lit => lit ? on(Q) : K, size: 38, lead: 1.1, rad: 0, pen: Q, pad: 18, stroke: 2.4,
@@ -70,6 +81,7 @@ function furniture(k) {
     shown: (t, a, i, x, y, w, h) => { const q = glide(part(t, a, .7)); return clip(x, y + h * (1 - q), w, h * q, photo(i, x, y, w, h, 1.08 - .08 * soft(part(t, a, 3)))); },
     pic: (i, x, y, w, h) => clip(x, y, w, h, photo(i, x, y, w, h), k.rad),
     panel: (x, y, w, h, {on: lit = false} = {}) => R(x, y, w, h, lit ? Q : k.W, k.rad),
+    outline: (x, y, w, h, colour = L, sw = 1.6, r = k.rad) => k.mark(c => k.saved(c, () => { c.beginPath(); c.roundRect(x, y, w, h, Math.min(r, w / 2, h / 2)); c.strokeStyle = colour; c.lineWidth = sw; c.stroke(); })),
     rule: (x, y, w, q = 1, colour = L) => line(x, y, x + w * q, y, colour, 1.4),
     row(x, y, w, h, {n, head, sub, value, on: lit = false, q = 1}) {
       const left = n === undefined ? x : x + 40, base = y + h / 2 + (sub ? -2 : 9);
@@ -97,6 +109,9 @@ function furniture(k) {
     arrive: (q, x, y, w, h, marks) => clip(0, y - 60 + (h + 60) * (1 - q), 360, (h + 60) * q + 60, g({y: 24 * (1 - q)}, marks)),
     /** The speaker in a window, on its way from the full picture. */
     window: (x, y, w, h, q = 1) => me(mix(0, x, q), mix(0, y, q), mix(360, w, q), mix(640, h, q), q, k.rad * q),
+    /** The speaker without the room, on the way to standing lower: their head begins at y, and head and shoulders fit under it. `chin` is
+     *  how low the face may reach, where a button lies under it. */
+    stood(y, q = 1, chin = 500) { const f = k.film.face ?? {y: .27, h: .26}, head = Math.max(0, k.headTop), s = Math.min(1, (640 - y) / (1216 * f.h), (chin - y) / Math.max(1, 640 * (f.y + f.h) - head)), top = 640 - (640 - head) * s; return k.person(0, Math.max(0, y - top) * q, mix(1, s, q)); },
     leave: (left, q) => left < .5 ? q * glide(clamp((left - .04) / .42)) : q,
   };
 }

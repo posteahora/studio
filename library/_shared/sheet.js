@@ -68,7 +68,7 @@ export function brush(C, look, faces, film, pictures, {accents, edge: EDGE = 6, 
   const [big, small] = faces;
 
   // ---------- words
-  /** One line. `fit` is the room it has: a longer one is set smaller. `of` is the whole line while it is still being typed. */
+  /** One line. `colour` may be a function of the canvas that answers a pattern. `fit` is the room it has: a longer one is set smaller. `of` is the whole line while it is still being typed. */
   const words = (face, x, y, s, size, colour, {a = 'start', fit = a === 'middle' ? 2 * Math.min(x - 16, 344 - x) : a === 'end' ? x - 16 : 344 - x, stroke, sw = 0, o = 1, of = s, ls = face.ls, weight = face.weight, font = face.font} = {}) => {
     const all = String(s), whole = String(of); if (!all || o <= 0) return ''; if (alone(whole)) fit = Math.min(fit, ONE);
     let z = size * (font === face.font ? face.scale : 1); const wide = widthOf(whole, z, font, weight, ls); if (wide > fit) z *= Math.max(1, fit) / wide;
@@ -76,7 +76,7 @@ export function brush(C, look, faces, film, pictures, {accents, edge: EDGE = 6, 
     if (font === OWN && face === small && z < size * .74) { font = narrow; z = Math.min(size * 1.55, Math.max(1, fit) / widthOf(whole, 1, font, weight, ls)); }
     const w = widthOf(whole, z, font, weight, ls), left = a === 'middle' ? x - w / 2 : a === 'end' ? x - w : x, own = font === OWN;
     return mark(c => saved(c, () => {
-      c.globalAlpha *= Math.min(1, o); c.font = `${weight} ${z}px "${font}"`; c.letterSpacing = `${ls * z}px`; c.textAlign = 'left'; c.lineJoin = 'round'; c.fillStyle = colour; if (stroke) { c.strokeStyle = stroke; c.lineWidth = sw * 2; }
+      c.globalAlpha *= Math.min(1, o); c.font = `${weight} ${z}px "${font}"`; c.letterSpacing = `${ls * z}px`; c.textAlign = 'left'; c.lineJoin = 'round'; c.fillStyle = typeof colour === 'function' ? colour(c) : colour; if (stroke) { c.strokeStyle = stroke; c.lineWidth = sw * 2; }
       const plain = own ? [...all].map(ch => TALL[ch]?.[0] ?? ch).join('') : all, u = z / 8, dots = own ? [...all].flatMap((ch, i) => TALL[ch] ? SIGNS[TALL[ch][1]].map(([dx, dy]) => [left + (i * 8 + dx) * u, y - z * .875 - u * .4 + dy * u]) : []) : [];
       if (stroke) { c.strokeText(plain, left, y); for (const [dx, dy] of dots) c.strokeRect(dx, dy, u, u); }
       c.fillText(plain, left, y); for (const [dx, dy] of dots) c.fillRect(dx, dy, u + .2, u + .2);

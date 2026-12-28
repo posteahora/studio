@@ -1,5 +1,5 @@
-"""The filters of the restrained themes (magazine, notes, report, planner, label, cover, signs), made from a few plain ways. A
-theme's theme_effects.py names its own:
+"""The filters of the restrained themes (magazine, notes, report, planner, label, cover, signs) and of the mood themes (drive,
+pocket, spell, winter), made from a few plain ways. A theme's theme_effects.py names its own:
 
     EFFECTS = named(paper_room=room(sat=.3, tint=('light', .2)), glass_below=glass_below)
 
