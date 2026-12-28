@@ -882,14 +882,16 @@ Tight, top bar with the Chat | Code toggle, iOS keyboard with key pop-ups, icons
 `contentskills_list_library_items {slug: "ui/claude", category: "overlays"}`). Use one with
 `{"piece": "overlays/composer", "theme": "ui/claude", "props": {...}}`.
 
-`ui/apps`, **App screens**, is every other app, in one style: 26 windows over the speaker, with the head and shoulders
+`ui/apps`, **App screens**, is every other app, in one style: 29 windows over the speaker, with the head and shoulders
 always in the picture and the room out of focus behind. Claude and AI (`claude-ask`, `claude-work`, `claude-code`,
-`claude-done`, `chat-ask`, `chat-picture`), a blog (`comments`, `direct`, `insights`, `profile`, `video-page`, `networks`,
-`notices`), work (`search`, `mail`, `calendar`, `notes`, `table`, `browser`, `app-store`), a shop and its clients
-(`checkout`, `booking`, `map-place`, `balance`, `three-tiers`, `switch-over`). They are scenes (`moments/…`), drawn from
+`claude-done`, `chat-ask`, `chat-picture`, `chat-command`), a blog (`comments`, `direct`, `insights`, `profile`, `video-page`, `networks`,
+`notices`, `watch-next`), work (`search`, `mail`, `calendar`, `notes`, `table`, `browser`, `app-store`), a shop and its clients
+(`checkout`, `booking`, `map-place`, `balance`, `three-tiers`, `two-prices`, `switch-over`). They are scenes (`moments/…`), drawn from
 the shot itself: put one in `overlays` with `"theme": "ui/apps"`, `"cutaway": true`, `start`, `end` and the props its
-catalog entry names, and hide the captions while it is up. The words, names and prices are always the video's own, never the samples. They copy no
+catalog entry names, and hide the captions while it is up. Windows that follow one another on a cut take `"joined": [before, after]`: true where
+a neighbour stands, so the window stays and only what is in it changes; such a window runs 0.8 to 20 s, and with `"captionsOnGraphics": true` the
+captions may run under it. The words, names and prices are always the video's own, never the samples. They copy no
 company's screen: the name of the app is written on the window.
 
 The kits `ui/chatgpt`, `ui/instagram`, `ui/reel-kit`, `ui/watchlist`, `ui/bad-good-great` and `ui/reaction-demo` are
-retired: videos and templates that name them still draw, new videos use `ui/apps`.
+retired: videos that name them still draw, new videos use `ui/apps`.

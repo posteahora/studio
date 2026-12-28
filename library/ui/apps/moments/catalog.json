@@ -65,6 +65,15 @@
    "cutaway": true
   },
   {
+   "id": "chat-command",
+   "name": "A command and a picture",
+   "group": "Claude and AI",
+   "piece": "moments/chat-command",
+   "description": "A command is typed under a picture and sent, and the picture goes to work: dots run over it until the result cuts in. For lists of commands, prompts for pictures. Props: name (the assistant), text (the command), src (the picture that is sent along), title (what it says while it works), typeTo (the second the typing ends), times (typing starts, the command is sent).",
+   "seconds": 4.5,
+   "cutaway": true
+  },
+  {
    "id": "comments",
    "name": "Comments",
    "group": "Your blog",
@@ -106,6 +115,15 @@
    "group": "Your blog",
    "piece": "moments/video-page",
    "description": "A video on a video site: the shot is the picture with its length, the title under it, and the views go up. For \"watch the long one\", recommending a video. Props: title, name (the channel), value (views), label (\"views\"), note (the length).",
+   "seconds": 4.5,
+   "cutaway": true
+  },
+  {
+   "id": "watch-next",
+   "name": "A video to watch",
+   "group": "Your blog",
+   "piece": "moments/watch-next",
+   "description": "A video to watch, small enough to talk over: its picture and length at the left, the title, the channel and the views beside it. For lists of videos, films, courses, episodes. Props: label (over it: \"Watch next\"), count (\"2 of 5\"), src (the picture, or a clip that plays), title, name (the channel), avatar, value (views as they should read), note (the length).",
    "seconds": 4.5,
    "cutaway": true
   },
@@ -231,7 +249,16 @@
    "name": "Bad, good, great",
    "group": "Shop and clients",
    "piece": "moments/three-tiers",
-   "description": "Three things in a row, from bad to great: each is hidden until it is named, and the best one is raised and lit. For comparing services, tools, places. Props: title, items (3 of {title, src, label}), times (the second each one is shown).",
+   "description": "Three things in a row, from bad to great: each is hidden until it is named, and the best one is raised and lit. For comparing services, tools, places. Props: title, items (3 of {title, src, label, logo}; logo: true shows the picture whole on white), times (the second each one is shown).",
+   "seconds": 4.5,
+   "cutaway": true
+  },
+  {
+   "id": "two-prices",
+   "name": "Paid or free",
+   "group": "Shop and clients",
+   "piece": "moments/two-prices",
+   "description": "Two things side by side with their prices: both are hidden until they are named, then the dear one is crossed out and the free one is lit. For \"this costs 20, but this is free\", swaps, savings. Props: title, items (2 of {title, value, src or pictures, label, logo}; logo: true shows the picture whole on white, `pictures` are two that are used together), times (the second each one is shown).",
    "seconds": 4.5,
    "cutaway": true
   },

@@ -1,18 +1,18 @@
 # chatgpt-visual-codes: slash commands that make a picture in ChatGPT
 
 A talking-head list of commands ("type slash poster and it turns your product photo into a street poster"). The speaker
-fills the frame; the ChatGPT app shows each command being typed and sent, then the picture it made pops up.
+fills the frame; a chat window shows each command being typed and sent, then the picture it made pops up.
 
 | When | On screen | Above the head |
 |---|---|---|
 | Hook (until the first command) | the speaker | the label, one or two lines |
-| Each command: said | the app's new-chat screen: the picture attached, the command typed as it is spoken | nothing |
-| Each command: sent | the chat: the picture and the command, a status line, a rippling dot grid | nothing |
+| Each command: said | the chat's window: the picture, and the command typed under it as it is spoken | nothing |
+| Each command: sent | the command as a message, dots running over the picture, a status line | nothing |
 | Each command: what it does | the finished picture, popped up over the speaker | nothing |
 | Closing ask | the speaker | the ask as a label |
 
-Captions are one word at a time, heavy capitals with a black edge, at one fixed spot low in the frame. A command is
-one caption, written as typed ("/POSTER").
+Captions are one word at a time, heavy capitals with a black edge, at one fixed spot low in the frame. They
+wait while the window is up, where the command itself is read. A command is one caption, written as typed ("/POSTER").
 
 ```sh
 cp templates/chatgpt-visual-codes/example.json my-codes.json        # fill it in; the agent then runs the commands in ChatGPT (below)
@@ -43,7 +43,7 @@ numbers and times: give that item `"at"` (the second "slash" is said) and `"word
   section).
 - `title` and `cta.lines`: the two labels.
 - `"ownText": true` when the recording already has its own labels and captions in the picture (recorded or exported
-  with text on): no label is added, and the captions run only while the app or a picture covers the clip's own.
+  with text on): no label is added, and the captions run only while a picture covers the clip's own.
   `"captionAt"` (the caption's bottom edge, y px) lines them up with the clip's. Look at a frame of the raw take first.
 
 ## Getting the results (the agent does this, not the user)
@@ -90,15 +90,15 @@ Rules:
 ## Recording
 
 The label sits at y 240 to 430. Leave room above your head for it (the top of your hair at about a quarter of the way
-down the frame); the build warns when the label would sit on your forehead. The phone screen and the pictures cover the
+down the frame); the build warns when the label would sit on your forehead. The window and the pictures cover the
 face while they are up: that is the format, and the quality check notes it (`overlay-on-face`).
 
 ## The rules
 
 - **One command, three beats.** Typed while it is said, sent as the sentence turns to what it does ("it will…"), and
   the picture lands about a second later on a word (`WAIT` in `build.mjs`). `resultAt` or `resultSays` moves it.
-- **Hard cuts.** The screen cuts in whole where the command's sentence starts and swaps to the chat in one frame, like
-  a screen recording. Only the picture moves: it pops to full size in five frames.
+- **Hard cuts.** After a picture the window cuts in whole where the command's sentence starts; only after the speaker does
+  it arrive. The picture pops to full size in five frames.
 - **The picture stays** until the next command's sentence starts, or the closing ask.
 - **Every picture is 9:16** and sits in the same frame (x 90, y 180, 900 x 1600): most of the screen, with the
   caption line across its lower part. Its edges run past the app safe zone; keep what must be read away from them. `"result": {x, y, width, height}` moves the frame.
@@ -106,12 +106,8 @@ face while they are up: that is the format, and the quality check notes it (`ove
   brings the speaker back for at least that long between two commands: the picture ends that much sooner and the next
   screen waits until just before "slash". Under about half a second it reads as a flicker.
 - **The first screen** lands just before the word "type", never in the first half second: the label and the face get a beat.
-- **Captions at one spot**, one word at a time, all the way through, over the app and the pictures too.
+- **Captions at one spot**, one word at a time, over the speaker and the pictures; none while the window is up.
 - **Labels are still.** The hook label is on screen from frame 0 to the first screen; the ask label from the closing
   ask to the end.
 - **Sounds follow the picture**: keys while typing, a pop on the send, a fast whoosh under each picture.
 - **Pace.** 4 to 6 s a command; the build warns past 8 s, or when a picture gets under 0.6 s.
-
-The app screen's top bar and keyboard run past the app safe zone (the quality check warns): they are furniture. What
-has to be read (the command as typed, the message, the caption) is inside it. `"screen": {"y": 230, "width": 700}`
-makes the phone smaller if everything must stay inside.

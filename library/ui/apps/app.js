@@ -3,6 +3,8 @@
 // header, shadow), the same letters (Geist) and the same way of arriving; only its tone and its accent are its own.
 //   export const mount = app(defaults, {beats, leave}, {name, icon, tone, accent, h}, (a, p) => (t, c) => { …draw inside the window… });
 // Inside build's draw, 0,0 is the window's left top corner, the window is 960 wide, and the header ends at y 116.
+// `props.joined` [before, after] is for windows that follow one another on a cut: true where a neighbour stands there already, so the
+// window does not arrive (or leave) again and its parts are there at once. `big: true` sets the name in the header larger, where it is the question of the screen.
 // `full: true` makes the window a whole phone screen (960 x 1230) with the shot shown inside it by a.shot(), and no person in front.
 import {moment, headOf, glide, out, land, span, mix, clamp, plain, list, object, number, figure, range, PI} from '../../_shared/common/moments/pieces/_kit.js';
 
@@ -60,6 +62,13 @@ function hand(k, tone, accent) {
   a.wide = (x, y, w, h, r = 0) => a.clip(x, y, w, h, r, () => { const own = Math.min(w, h * .9); c.drawImage(a.blurred(), 0, 24, 54, 54 * h / w, x, y, w, h); k.lv(x + (w - own) / 2, y, own, h); });
   a.face = (x, y, r) => k.lv(x - r, y - r, 2 * r, 2 * r, r, 1);
   a.show = k.show;
+  /** A thing the screen is about: its picture, whole on white when it is a logo (`logo: true`), and without one its first letter. */
+  a.thing = (show, e, x, y, w, h, r = 28) => {
+    if (e.src && !e.logo) return a.pic(show, x, y, w, h, r);
+    a.box(x, y, w, h, r, e.src ? '#FFFFFF' : tone.panel, tone.line);
+    if (!e.src) return a.text([...plain(e.title, 30)][0]?.toUpperCase() ?? '', x + w / 2, y + h / 2, h * .5, {w: 700, al: 'center', fill: accent});
+    const i = show.picture; if (!i) return; const [iw, ih] = [i.videoWidth || i.naturalWidth || i.width, i.videoHeight || i.naturalHeight || i.height], q = Math.min(w * .78 / iw, h * .78 / ih); c.drawImage(i, x + (w - iw * q) / 2, y + (h - ih * q) / 2, iw * q, ih * q);
+  };
   /** Draws something as it comes in: `q` 0 to 1, risen from a little below. */
   a.come = (q, draw, rise = 26) => { if (q <= 0) return; c.save(); c.globalAlpha *= clamp(q); c.translate(0, (1 - q) * rise); draw(); c.restore(); };
   a.clip = (x, y, w, h, r, draw) => { c.save(); c.beginPath(); c.roundRect(x, y, w, h, r); c.clip(); draw(); c.restore(); };
@@ -72,8 +81,9 @@ function hand(k, tone, accent) {
 /** One app screen. `see`: {name, icon, tone ('day' or 'night'), accent, h, full, note (a word at the right of the header)}; name and note may be functions of the props. */
 export function app(defaults, timing, screen, build) {
   return moment(defaults, {leave: 3.35, ...timing}, (k, p) => {
-    const {name, icon, tone = 'day', accent = '#17181A', h = 560, full = false, note = ''} = screen, T = TONES[p.tone] ?? TONES[tone], said = v => plain(typeof v === 'function' ? v(p) : v, 30);
-    const small = Object.assign(document.createElement('canvas'), {width: 54, height: 96}), s = small.getContext('2d'), a = hand(k, T, accent), draw = build(a, p);
+    const {name, icon, tone = 'day', accent = '#17181A', h = 560, full = false, big = false, note = ''} = screen, [before, after] = Array.isArray(p.joined) ? p.joined : [], T = TONES[p.tone] ?? TONES[tone], said = v => plain(typeof v === 'function' ? v(p) : v, 30), leaves = timing.leave ?? 3.35;
+    const small = Object.assign(document.createElement('canvas'), {width: 54, height: 96}), s = small.getContext('2d'), a = hand(k, T, accent); a.laid = (t, at, long = .3) => before ? 1 : out(span(t, at, long));      // how far a part of the screen has come in: all there where the window stood before
+    const draw = build(a, p);
     a.blurred = () => small;
     const frost = (c, q) => {      // the room out of focus: the shot made tiny, blurred and large again
       s.filter = 'blur(2.2px)'; s.drawImage(k.live, -3, -3, 60, 102); s.filter = 'none';
@@ -81,14 +91,14 @@ export function app(defaults, timing, screen, build) {
     };
     return t => ({back(c) {
       a.on(c);
-      const q = glide(span(t, .02, .5)) * (1 - glide(span(t, timing.leave ?? 3.35, .55))), high = full ? 1230 : typeof h === 'function' ? h(p) : h, y0 = 256, sink = full ? 0 : q * Math.max(0, y0 + high - 26 - headOf(k.face)[1] * 1920);
+      const q = (before ? 1 : glide(span(t, .02, .5))) * (after ? 1 : 1 - glide(span(t, leaves, .55))), high = full ? 1230 : typeof h === 'function' ? h(p) : h, y0 = 256, sink = full ? 0 : q * Math.max(0, y0 + high - 26 - headOf(k.face)[1] * 1920);
       c.save(); c.translate(0, sink); k.lv(0, 0, 1080, 1920); c.restore(); if (q <= 0) return; frost(c, q);
-      const e = land(span(t, .1, .5)) * (1 - glide(span(t, timing.leave ?? 3.35, .35)));
+      const e = (before ? 1 : land(span(t, .1, .5))) * (after ? 1 : 1 - glide(span(t, leaves, .35)));
       if (e > 0) { c.save(); c.globalAlpha = clamp(e * 1.4); c.translate(540, y0 + high * .3 + (1 - e) * 150); const z = mix(.94, 1, e); c.scale(z, z); c.translate(-W / 2, -high * .3);
         c.save(); c.shadowColor = 'rgba(0,0,0,.34)'; c.shadowBlur = 90; c.shadowOffsetY = 34; a.box(0, 0, W, high, 56, T.bg); c.restore();
         a.clip(0, 0, W, high, 56, () => {
           a.box(36, 28, 64, 64, 18, accent); if (icon === 'spark') a.spark(68, 60, 21, 0, '#FFFFFF'); else a.icon(icon, 68, 60, 38, inkOn(accent), {wide: 2.2});
-          const right = said(note), used = right ? a.width(right, 34) : 0; a.text(said(name), 122, 60, 42, {w: 600, max: 760 - used}); a.text(right, W - 40, 60, 34, {fill: T.soft, al: 'right'});
+          const right = said(note), used = right ? a.width(right, 34) : 0; a.text(said(name), 122, big ? 64 : 60, big ? 58 : 42, {w: big ? 700 : 600, max: 760 - used}); a.text(right, W - 40, 60, 34, {fill: T.soft, al: 'right'});
           draw(t, c);
         }); if (T === TONES.night) a.box(1.5, 1.5, W - 3, high - 3, 55, null, T.line); c.restore(); }
       if (!full) k.person({dy: sink});

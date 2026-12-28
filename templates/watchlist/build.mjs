@@ -1,15 +1,14 @@
-// Watch list: a talking-head "N videos to watch" listicle. One media window sits under the speaker the whole time: an
-// animated clip during the hook, then one video card per item (cut in hard just before the item's number word, on
-// screen until the next), then the clip again over the closing ask. Captions run inside the window.
+// Watch list: a talking-head "N videos to watch" listicle. One small window hangs above the speaker the whole time: a clip
+// and the title during the hook, then one video per item (cut in hard just before the item's number word, up until the
+// next). The closing ask is the speaker again under a label. Captions run under the chin where there is room.
 // The rules it follows are in README.md, "The rules".
-import {copyFileSync, existsSync, mkdirSync, readFileSync, readdirSync, rmSync, writeFileSync} from 'node:fs';
+import {copyFileSync, existsSync, mkdirSync, readFileSync, writeFileSync} from 'node:fs';
 import {extname, join} from 'node:path';
-import {safeZone} from '../../library/_shared/placement.js';
+import {chinUnder, hideUnder, screen} from '../_apps.mjs';
 
-const WINDOW = {x: 70, y: 930, width: 940};                                  // library/ui/watchlist/ui.js
-const cardHeight = w => Math.round(w * 9 / 16) + Math.round(w * .185);       // library/ui/watchlist/overlays/pieces/video-card.js
+const HEIGHT = 520;             // library/ui/apps/moments/pieces/watch-next.js
+const CAPTIONS = 1440;          // the captions' lower edge: under the chin, above the app's own caption
 const LEAD = .07;                // the card lands two frames before the number is spoken
-const KIT = 'ui/watchlist';
 const NUMBER_WORDS = ['one', 'two', 'three', 'four', 'five', 'six', 'seven', 'eight', 'nine', 'ten'];
 const bare = s => String(s).toLowerCase().replace(/[^a-z0-9#]/g, '');
 const r3 = x => Math.round(x * 1000) / 1000;
@@ -28,7 +27,7 @@ export default async function build(ctx) {
     ctx.run('node', args, 'Preparing the footage');
   }
   const words = JSON.parse(readFileSync(join(dir, 'words.json'), 'utf8')).words, faces = JSON.parse(readFileSync(join(dir, 'faces.json'), 'utf8'));
-  const duration = faces.duration, win = {...WINDOW, ...spec.window}, height = cardHeight(ctx.number(win.width, 'window.width', {min: 100, max: 1080}));
+  const duration = faces.duration;
 
   // 2. When each item starts: "at" (seconds), or the spoken word that opens it ("says", default the item's number).
   let from = 0;
@@ -47,69 +46,56 @@ export default async function build(ctx) {
   })();
   const cardIn = starts.map(t => r3(Math.max(0, t - LEAD))), hookEnd = cardIn[0], outroAt = r3(Math.min(duration, Math.max(cardIn.at(-1) + 1, ctaAt - LEAD)));
 
-  // 3. Pictures: the thumbnails and channel pictures are copied in; the hook clip becomes a run of stills.
+  // 3. Pictures: the thumbnails and channel pictures are copied in; the hook clip is cut to a few seconds that loop.
   const assets = join(dir, 'assets', 'watchlist'), url = name => `/projects/${project}/assets/watchlist/${name}`;
   mkdirSync(assets, {recursive: true});
   const copyIn = (path, name) => { if (!path) return ''; const file = name + (extname(path) || '.jpg').toLowerCase(); copyFileSync(ctx.resolve(path), join(assets, file)); return url(file); };
-  let frames = [];
-  const hook = spec.hook ?? {}, fps = ctx.number(hook.fps, 'hook.fps', {min: 1, max: 30, fallback: 12});
+  const hook = spec.hook ?? {}, title = [].concat(spec.title ?? []).filter(Boolean);
+  let film = hook.image ? copyIn(hook.image, 'hook') : '';
   if (hook.clip) {
-    const out = join(assets, 'hook'); rmSync(out, {recursive: true, force: true}); mkdirSync(out, {recursive: true});
-    const seconds = Math.min(hook.seconds ?? 4, 6);                             // it loops: a few seconds is plenty
-    ctx.run('ffmpeg', ['-v', 'error', '-y', '-ss', String(hook.start ?? 0), '-t', String(seconds), '-i', ctx.resolve(hook.clip), '-an',
-      '-vf', `fps=${fps},scale=${win.width}:${height}:force_original_aspect_ratio=increase,crop=${win.width}:${height}`, '-q:v', '4', join(out, '%03d.jpg')], 'Cutting the hook clip into stills');
-    frames = readdirSync(out).filter(f => f.endsWith('.jpg')).sort().map(f => url('hook/' + f));
-  } else if (hook.image) frames = [copyIn(hook.image, 'hook')];
-  else console.warn('No hook clip: the window starts empty until the first card. Give "hook": {"clip": "<a few seconds of video>"}.');
+    const seconds = ctx.number(hook.seconds, 'hook.seconds', {min: .5, max: 6, fallback: 4}), start = ctx.number(hook.start, 'hook.start', {min: 0, fallback: 0});
+    ctx.run('ffmpeg', ['-v', 'error', '-y', '-ss', String(start), '-t', String(seconds), '-i', ctx.resolve(hook.clip), '-an',
+      '-vf', 'fps=30,scale=1040:584:force_original_aspect_ratio=increase,crop=1040:584', '-c:v', 'libx264', '-preset', 'veryfast', '-crf', '18', '-g', '1', '-pix_fmt', 'yuv420p', join(assets, 'hook.mp4')], 'Cutting the hook clip');
+    film = url('hook.mp4');
+  }
+  if (!film) console.warn('No hook clip: the speaker opens alone under the title. Give "hook": {"clip": "<a few seconds of video>"}.');
 
-  // 4. The storyboard.
-  const box = {x: win.x, y: win.y, width: win.width}, overlays = [], title = [].concat(spec.title ?? []).filter(Boolean);
-  const titleProps = {lines: title, ...(spec.titleY ? {y: spec.titleY} : {})};
-  const clip = (start, end) => frames.length && end - start > .1 && overlays.push({piece: 'overlays/clip-window', theme: KIT, start, end, props: {frames, fps, ...box, height}});
-  const titled = (start, end) => title.length && end - start > .1 && overlays.push({piece: 'overlays/hook-title', theme: KIT, start, end, props: titleProps});
-  clip(0, hookEnd); titled(0, hookEnd);
+  // 4. The storyboard. The count at the right of the window says how many are left.
+  const opens = Boolean(film) && hookEnd > .8, asks = outroAt < duration - .1, heading = title.join(' '), overlays = [];
+  if (opens) overlays.push(screen('watch-next', 0, hookEnd, {label: spec.heading ?? 'Watch next', count: `${items.length} videos`, src: film, title: heading, name: '', value: '', avatar: '', note: ''}, [true, true]));
+  else if (title.length && hookEnd > .1) overlays.push({piece: 'overlays/label-tabs', start: 0, end: hookEnd, sound: null, props: {lines: title}});
   items.forEach((item, i) => {
-    const start = cardIn[i], end = i + 1 < items.length ? cardIn[i + 1] : outroAt;
-    overlays.push({piece: 'overlays/video-card', theme: KIT, start, end, props: {
-      thumbnail: copyIn(item.thumbnail, String(i + 1).padStart(2, '0')), avatar: copyIn(item.avatar, String(i + 1).padStart(2, '0') + '-channel'),
-      title: item.title ?? '', channel: item.channel ?? '', views: item.views ?? '', age: item.age ?? '', duration: item.duration ?? '', dark: !!(item.dark ?? spec.dark), ...box}});
-    if (item.label) overlays.push({piece: 'overlays/tabs', theme: KIT, start, end, props: {lines: [item.label]}});
+    const n = String(i + 1).padStart(2, '0');
+    overlays.push(screen('watch-next', cardIn[i], i + 1 < items.length ? cardIn[i + 1] : outroAt, {
+      label: item.label ?? spec.heading ?? 'Watch next', count: `${i + 1} of ${items.length}`, src: copyIn(item.thumbnail, n), avatar: copyIn(item.avatar, `${n}-channel`), title: item.title ?? '', name: item.channel ?? '',
+      value: [item.views && `${item.views} views`, item.age].filter(Boolean).join(', '), note: item.duration ?? '', ...((item.dark ?? spec.dark) ? {tone: 'night'} : {}),
+    }, [i > 0 || opens, i + 1 < items.length]));
   });
-  if (outroAt < duration - .1) {
-    clip(outroAt, duration);
-    if (cta.lines?.length) overlays.push({piece: 'overlays/tabs', theme: KIT, start: outroAt, end: duration, props: {lines: cta.lines}});
-    else titled(outroAt, duration);
-  }
+  const lines = cta?.lines?.length ? cta.lines : cta && title.length ? title : null;
+  if (asks && lines) overlays.push({piece: 'overlays/label-tabs', start: outroAt, end: duration, sound: null, props: {lines}});
 
-  // The speaker stays above the window. Footage shot for it (phone further back, head about a quarter of the
-  // frame's height, in the top half) plays full frame. A tighter shot cannot: its head would sit under the title or the
-  // window, so the clip goes into a smaller window of its own between them, on a blurred copy of itself.
-  const head = {top: faces.bounds.y * 1920, bottom: (faces.bounds.y + faces.bounds.h) * 1920}, headHeight = head.bottom - head.top;
-  // A head that is small enough but sits too low is lifted: the whole picture moves up until the chin clears the
-  // window (the strip this opens at the very bottom of the frame shows the blurred backdrop).
-  const lift = Math.max(0, Math.ceil(head.bottom - (win.y - 15))), fits = head.top - headHeight * .12 - lift >= (title.length ? 400 : safeZone({footage: true}).top);   // .12: the forehead above the tracked face
-  const framing = spec.framing ?? (fits ? 'full' : 'top'), layouts = [];
-  if (framing === 'full' && lift) layouts.push({at: 0, x: 0, y: -lift, width: 1080, height: 1920, radius: 0, shadow: 0, ramp: 0, backdrop: 'blur'});
-  if (framing === 'top') {
-    const y = title.length ? 440 : 290, room = win.y - 30 - y, scale = Math.max(.4, Math.min(1, room / (headHeight * 1.08)));
-    layouts.push({at: 0, x: Math.round(540 - 540 * scale), y, width: Math.round(1080 * scale), height: room, radius: 28, shadow: 1, ramp: 0, backdrop: 'blur', focus: 1, face: [.5, .5]});
-    if (!spec.framing) console.warn(`The speaker's head spans y ${Math.round(head.top)}-${Math.round(head.bottom)} (${Math.round(headHeight / 19.2)}% of the frame): too big or too low to sit above the media window (y ${win.y}) and under the title. The clip is shown in a smaller window instead. For the full-frame look, record with the phone further back: head about a quarter of the frame's height, chin above the middle.`);
-  }
+  // The captions run under the chin, over the window's scene, while the chin leaves room for them there.
+  const chin = chinUnder(faces, HEIGHT), room = chin <= CAPTIONS - 230, low = (faces.bounds.y + faces.bounds.h) * 1920 > CAPTIONS - 110;
+  if (!room) console.warn(`Under the window the speaker's chin stands at y ${chin}: no room for captions below it, so they are left out while a window is up. Record with the phone further back: head about a quarter of the frame's height.`);
 
   const existing = existsSync(join(dir, 'storyboard.json')) ? JSON.parse(readFileSync(join(dir, 'storyboard.json'), 'utf8')) : {};
   const theme = spec.theme ?? 'modern';
   const storyboard = {
     title: spec.name ?? title.join(' ') ?? project, theme,
-    captions: spec.captions ?? existing.captions,
+    captions: spec.captions ?? 'business-bar',
     captionPlacement: 'fixed',
-    captionsOnGraphics: true,      // the captions run inside the media window on purpose: the quality check skips captions-collide
-    captionTrack: [{start: 0, end: duration, style: 'window', theme: KIT}],      // no "plan": the template is the plan
+    captionAt: CAPTIONS,
+    ...(room ? {captionsOnGraphics: true} : {captionTrack: [...hideUnder(overlays), ...(asks && low ? [{start: outroAt, end: duration, hide: true}] : [])]}),      // no "plan": the template is the plan
     footage: {...existing.footage, file: 'footage.mp4', duration},
-    ...(layouts.length ? {layouts} : {}),
     zooms: [], effects: [], transitions: [],
     overlays,
-    template: {id: 'watchlist', items: items.length, framing},
+    sections: [
+      ...(hookEnd > .05 ? [{id: 'hook', title: heading || 'Hook', start: 0, end: hookEnd, job: 'hook'}] : []),
+      ...items.map((item, i) => ({id: `video-${i + 1}`, title: item.title || `Video ${i + 1}`, start: cardIn[i], end: i + 1 < items.length ? cardIn[i + 1] : outroAt, job: 'demo'})),
+      ...(asks ? [{id: 'ask', title: 'The closing ask', start: outroAt, end: duration, job: 'ask'}] : []),
+    ],
+    template: {id: 'watchlist', items: items.length},
   };
   writeFileSync(join(dir, 'storyboard.json'), JSON.stringify(storyboard, null, 2) + '\n');
-  console.log(`Hook 0-${hookEnd}s, ${items.length} cards at ${cardIn.join(', ')}s, closing ask at ${outroAt}s of ${duration}s. Framing: ${framing}.`);
+  console.log(`Hook 0-${hookEnd}s, ${items.length} cards at ${cardIn.join(', ')}s, closing ask at ${outroAt}s of ${duration}s.`);
 }

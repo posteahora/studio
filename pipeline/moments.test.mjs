@@ -31,6 +31,15 @@ test('captions have to be hidden under a scene, for the whole of it', () => {
   assert.equal(said([{start: 2, end: 5, hide: true}]), '');
 });
 
+test('app screens that follow one another on a cut may be short or stand long, and carry captions where the storyboard says so', () => {
+  const bare = found(video([scene('watch-next', 2, 3, {theme: 'ui/apps', props: {joined: [true, true]}})], {captions: 'clean'})).join();
+  assert.match(bare, /"captionTrack"/);
+  const said = (end, more) => found(video([scene('watch-next', 2, end, {theme: 'ui/apps', props: {joined: [true, true]}, ...more})], {captions: 'clean', captionsOnGraphics: true})).join();
+  assert.equal(said(3), ''); assert.equal(said(15), '');
+  assert.match(said(2.5), /0\.8 to 20 seconds, this one 0\.5 s/);
+  assert.match(said(3, {props: {}}), /2\.4 to 8 seconds/); assert.match(said(6, {props: {}}), /"captionTrack"/);
+});
+
 test('the shot is taken for the frames of the scenes only, with the person cut out where the piece asks for it', () => {
   const plan = storyboard => shotPlan(buildFootageTimeline(storyboard), storyboard);
   assert.equal(plan(video([])), null);

@@ -22,11 +22,11 @@ Start a spec by copying the template's `example.json`. Paths in a spec are relat
 | Template | Kind | What it makes |
 |---|---|---|
 | [compare-videos](compare-videos/) | direct | 2 to 4 videos side by side with labels (1080x960 for two, 1620x960 for three). |
-| [watchlist](watchlist/) | storyboard | A talking-head list of recommended videos: an animated clip under the speaker for the hook, then one YouTube-style card per item, captions inside the window. |
+| [watchlist](watchlist/) | storyboard | A talking-head list of recommended videos: one window above the head, with a playing clip for the hook and then each video in turn, captions under the chin. |
 | [reaction-demo](reaction-demo/) | storyboard | A short with no voice-over: a person reacting under one plain line, screen recordings of the app at work (sped up), then the finished result jumping through its best moments under a label, and an optional closing ask. |
-| [chatgpt-visual-codes](chatgpt-visual-codes/) | storyboard | A talking-head list of slash commands: a label over the hook, then for each command the ChatGPT app where it is typed and sent, and the picture it makes popping up; one-word captions at a fixed spot. Takes the raw recording. |
-| [pointer-bad-good-great](pointer-bad-good-great/) | storyboard | A talking-head ranking: for each question, three tiles above the head under BAD, GOOD and GREAT stay blurred until the speaker points at each and names it; the question sits on a pill over the chest. |
-| [pointer-paid-free](pointer-paid-free/) | storyboard | A talking-head comparison of paid tools and their free replacements: for each pair, two tiles above the head (the paid tool and its price under PAID, the free one and "$0" under FREE) stay blurred until the speaker points at each. |
+| [chatgpt-visual-codes](chatgpt-visual-codes/) | storyboard | A talking-head list of slash commands: a label over the hook, then for each command a chat window where it is typed and sent, and the picture it makes popping up; one-word captions at a fixed spot. Takes the raw recording. |
+| [pointer-bad-good-great](pointer-bad-good-great/) | storyboard | A talking-head ranking: for each question, a window above the head holds three things, bad, good and great, blurred until the speaker points at each and names it. |
+| [pointer-paid-free](pointer-paid-free/) | storyboard | A talking-head comparison of paid tools and their free replacements: for each pair, a window above the head holds the paid tool with its price and the free one with "$0", blurred until the speaker points at each. |
 
 ## Making a template
 
