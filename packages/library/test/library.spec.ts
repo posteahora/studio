@@ -17,7 +17,9 @@ const theme = (changes: Partial<CustomTheme> = {}): CustomTheme => ({
 describe('built-in catalog', () => {
   it('carries every theme of the library, each look with pieces to use, and the empty starter', () => {
     const themes = catalog.all().filter((collection) => collection.kind === 'theme');
-    expect(themes).toHaveLength(22);
+    const root = join(import.meta.dirname, '../../../library/themes'), json = (file: string) => JSON.parse(readFileSync(join(root, file), 'utf8'));
+    const offered = (json('index.json') as string[]).filter((id) => !json(`${id}/theme.json`).retired);
+    expect(themes.map((theme) => theme.slug).sort()).toEqual([...offered].sort());
     // Blank is the empty theme a from-scratch theme starts as: no scenes of its own, by design.
     expect(catalog.get('blank')?.categories.find((category) => category.id === 'scenes')?.items).toHaveLength(0);
     for (const collection of themes.filter((theme) => theme.slug !== 'blank')) {

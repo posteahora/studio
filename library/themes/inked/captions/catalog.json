@@ -1,0 +1,163 @@
+{
+  "id": "captions",
+  "title": "Captions",
+  "summary": "Fifteen caption styles, five for each of the theme's looks: letters cut from blocks, a splash, a narrator's box, a balloon, a marker stroke, a line that turns into a drawing. Two rows at most, and one word never takes the whole width.",
+  "usage": "In a storyboard: {\"variant\": \"novel\", \"captions\": \"narrator\"}. A style belongs to one look (\"variant\"): keep to those of the look the video wears. One style for the body of the video and at most one other for a single strong line, on the \"captionTrack\". Styles: library/themes/inked/captions/styles.js.",
+  "groups": [
+    "Cover",
+    "Graphic novel",
+    "Half drawn"
+  ],
+  "items": [
+    {
+      "id": "cut-letters",
+      "name": "Cut letters",
+      "group": "Cover",
+      "piece": "captions/cut-letters",
+      "font": "Luckiest Guy",
+      "description": "White letters on a coloured block with a thick ink edge; the word being said jumps up in yellow. For hooks and loud lines.",
+      "backed": true,
+      "variant": "cover"
+    },
+    {
+      "id": "splash",
+      "name": "Splash",
+      "group": "Cover",
+      "piece": "captions/splash",
+      "font": "Luckiest Guy",
+      "description": "A jagged splash bursts behind the word being said and goes with the voice from word to word. For numbers, prices, one strong word.",
+      "backed": true,
+      "variant": "cover"
+    },
+    {
+      "id": "title-strips",
+      "name": "Title strips",
+      "group": "Cover",
+      "piece": "captions/title-strips",
+      "font": "Luckiest Guy",
+      "description": "Each row stands on its own slanted strip that shoots out from the side, dark, then coloured. For explaining and telling.",
+      "backed": true,
+      "variant": "cover"
+    },
+    {
+      "id": "dotted-letters",
+      "name": "Printed dots",
+      "group": "Cover",
+      "piece": "captions/dotted-letters",
+      "font": "Luckiest Guy",
+      "description": "Letters printed in dots like an old comic; the voice fills each word with solid colour. For stories and warm topics.",
+      "backed": true,
+      "variant": "cover"
+    },
+    {
+      "id": "issue-title",
+      "name": "Issue title",
+      "group": "Cover",
+      "piece": "captions/issue-title",
+      "font": "Luckiest Guy",
+      "description": "The main word large on a coloured block, the rest of the line small above it on a white strip. For promises and names of things.",
+      "backed": true,
+      "variant": "cover"
+    },
+    {
+      "id": "narrator",
+      "name": "Narrator's box",
+      "group": "Graphic novel",
+      "piece": "captions/narrator",
+      "font": "Comic Neue",
+      "description": "A cream box with an ink frame, lettered word by word; a stripe of colour lies under the word being said. For stories told calmly.",
+      "backed": true,
+      "variant": "novel"
+    },
+    {
+      "id": "says",
+      "name": "Balloon",
+      "group": "Graphic novel",
+      "piece": "captions/says",
+      "font": "Comic Neue",
+      "description": "A white balloon whose tail points up at the speaker; the words are lettered in with the voice. For opinions and first person.",
+      "backed": true,
+      "variant": "novel"
+    },
+    {
+      "id": "stepped-boxes",
+      "name": "Stepped boxes",
+      "group": "Graphic novel",
+      "piece": "captions/stepped-boxes",
+      "font": "Comic Neue",
+      "description": "Two boxes one step apart, cream and coloured, as a page leads the eye down. For cause and effect, question and answer.",
+      "backed": true,
+      "variant": "novel"
+    },
+    {
+      "id": "inked-line",
+      "name": "Inked line",
+      "group": "Graphic novel",
+      "piece": "captions/inked-line",
+      "font": "Protest Strike",
+      "description": "Cream letters with an ink edge, no box; a thick stroke of colour runs under the word being said. For any talk over a good picture.",
+      "backed": true,
+      "variant": "novel"
+    },
+    {
+      "id": "word-panels",
+      "name": "Word by panel",
+      "group": "Graphic novel",
+      "piece": "captions/word-panels",
+      "font": "Protest Strike",
+      "description": "Every word gets a panel of its own, slanted against the next one; the panel being read takes the colour. For lists and short beats.",
+      "backed": true,
+      "variant": "novel"
+    },
+    {
+      "id": "marker-stroke",
+      "name": "Marker stroke",
+      "group": "Half drawn",
+      "piece": "captions/marker-stroke",
+      "font": "Protest Strike",
+      "description": "White letters; a broad marker stroke with an ink edge draws itself behind the word being said. The everyday style of the look.",
+      "backed": true,
+      "variant": "half"
+    },
+    {
+      "id": "filmed-to-drawn",
+      "name": "Filmed to drawn",
+      "group": "Half drawn",
+      "piece": "captions/filmed-to-drawn",
+      "font": "Protest Strike",
+      "description": "A plain white line, as filmed; the voice turns it into drawn letters with an ink edge and colour, word by word. The idea of the look in one line.",
+      "backed": true,
+      "variant": "half"
+    },
+    {
+      "id": "paper-cuts",
+      "name": "Paper cuts",
+      "group": "Half drawn",
+      "piece": "captions/paper-cuts",
+      "font": "Protest Strike",
+      "description": "Words cut out of white paper and laid on the picture one by one; the last one is coloured. For tips and lists.",
+      "backed": true,
+      "variant": "half"
+    },
+    {
+      "id": "pen-loop",
+      "name": "Pen loop",
+      "group": "Half drawn",
+      "piece": "captions/pen-loop",
+      "font": "Protest Strike",
+      "description": "A thick loop of the pen closes round the main word when it is said. For one important word in a calm line.",
+      "backed": true,
+      "variant": "half"
+    },
+    {
+      "id": "half-coloured",
+      "name": "Half coloured",
+      "group": "Half drawn",
+      "piece": "captions/half-coloured",
+      "font": "Protest Strike",
+      "description": "Colour rises into the letters to the middle, the upper half stays white. For calm lines with a touch of the drawing.",
+      "backed": true,
+      "variant": "half"
+    }
+  ]
+}

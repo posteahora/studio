@@ -1,0 +1,157 @@
+{
+  "id": "fonts",
+  "title": "Fonts",
+  "summary": "Thirteen faces for covers, stories and balloons. Each look has its own pair; the others are choices for a whole video. All bundled locally with open licences.",
+  "usage": "Leave \"style\" out and each look wears its own pair: Luckiest Guy (cover) or Protest Strike (novel, half) with Comic Neue. Another pair for a whole video: \"style\": {\"fonts\": {\"display\": \"Bangers\", \"text\": \"Shantell Sans\"}}; its letters are fitted to the same places. Each names its partner in its note.",
+  "groups": [
+    "Covers",
+    "Stories",
+    "Balloons"
+  ],
+  "items": [
+    {
+      "id": "luckiest-guy",
+      "family": "Luckiest Guy",
+      "file": "files/LuckiestGuy-Regular.ttf",
+      "group": "Covers",
+      "weights": [
+        400
+      ],
+      "note": "The theme's own face for the cover: round, loud, with excellent figures. Pairs with Comic Neue.",
+      "license": "Apache-2.0"
+    },
+    {
+      "id": "comic-neue",
+      "family": "Comic Neue",
+      "file": "files/ComicNeue-Bold.ttf",
+      "group": "Balloons",
+      "weights": [
+        700
+      ],
+      "note": "The small face of every look: a tidy hand for balloons and boxes.",
+      "license": "OFL-1.1"
+    },
+    {
+      "id": "protest-strike",
+      "family": "Protest Strike",
+      "file": "files/ProtestStrike-Regular.ttf",
+      "group": "Stories",
+      "weights": [
+        400
+      ],
+      "note": "The theme's own face for the graphic novel and the half drawn look: a poster headline. Pairs with Comic Neue.",
+      "license": "OFL-1.1"
+    },
+    {
+      "id": "bangers",
+      "family": "Bangers",
+      "file": "files/Bangers-Regular.ttf",
+      "group": "Covers",
+      "weights": [
+        400
+      ],
+      "note": "A slanted hero's blow. Pairs with Shantell Sans.",
+      "license": "OFL-1.1"
+    },
+    {
+      "id": "shantell-sans",
+      "family": "Shantell Sans",
+      "file": "files/ShantellSans-Variable.ttf",
+      "group": "Balloons",
+      "weights": [
+        700,
+        800
+      ],
+      "note": "A live hand with a marker, one face for everything, or the small partner of a heavy one. Has Russian letters.",
+      "license": "OFL-1.1"
+    },
+    {
+      "id": "anton",
+      "family": "Anton",
+      "file": "files/Anton-Regular.ttf",
+      "group": "Stories",
+      "weights": [
+        400
+      ],
+      "note": "A narrow newspaper headline: crime, money, news. Pairs with Comic Neue.",
+      "license": "OFL-1.1"
+    },
+    {
+      "id": "londrina-solid",
+      "family": "Londrina Solid",
+      "file": "files/LondrinaSolid-Black.ttf",
+      "group": "Stories",
+      "weights": [
+        900
+      ],
+      "note": "Cut with scissors, a live edge: street food, the city. Pairs with Patrick Hand.",
+      "license": "OFL-1.1"
+    },
+    {
+      "id": "patrick-hand",
+      "family": "Patrick Hand",
+      "file": "files/PatrickHand-Regular.ttf",
+      "group": "Balloons",
+      "weights": [
+        400
+      ],
+      "note": "A light hand; the small partner of Londrina Solid and Knewave.",
+      "license": "OFL-1.1"
+    },
+    {
+      "id": "titan-one",
+      "family": "Titan One",
+      "file": "files/TitanOne-Regular.ttf",
+      "group": "Covers",
+      "weights": [
+        400
+      ],
+      "note": "Round and kind: children, sweets, pets. Pairs with Balsamiq Sans.",
+      "license": "OFL-1.1"
+    },
+    {
+      "id": "balsamiq-sans",
+      "family": "Balsamiq Sans",
+      "file": "files/BalsamiqSans-Bold.ttf",
+      "group": "Balloons",
+      "weights": [
+        700
+      ],
+      "note": "A sketch on a napkin, calm: teaching and advice. Has Russian letters.",
+      "license": "OFL-1.1"
+    },
+    {
+      "id": "sigmar-one",
+      "family": "Sigmar One",
+      "file": "files/SigmarOne-Regular.ttf",
+      "group": "Covers",
+      "weights": [
+        400
+      ],
+      "note": "The heaviest, for one or two words. Pairs with Shantell Sans.",
+      "license": "OFL-1.1"
+    },
+    {
+      "id": "bowlby-one",
+      "family": "Bowlby One",
+      "file": "files/BowlbyOne-Regular.ttf",
+      "group": "Covers",
+      "weights": [
+        400
+      ],
+      "note": "A poster of the seventies, wide and steady. Pairs with Comic Neue.",
+      "license": "OFL-1.1"
+    },
+    {
+      "id": "knewave",
+      "family": "Knewave",
+      "file": "files/Knewave-Regular.ttf",
+      "group": "Stories",
+      "weights": [
+        400
+      ],
+      "note": "A wet brush: music, dance, fashion. Pairs with Patrick Hand.",
+      "license": "OFL-1.1"
+    }
+  ]
+}

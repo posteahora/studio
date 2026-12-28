@@ -144,7 +144,7 @@ export async function combineFootage(project, storyboard, scale, {only = null, s
   // so editing one effect re-makes only the chunks that effect is on. Without the per-effect fingerprints: the whole files.
   const fx = effectStamps(project, [themeDir(), ...accents], effectsPython()), fxStamp = name => fx ? fx.effects[name] ?? fx.builtin : null;
   const engine = fx ? sha([W, H, fps, width, footage, fileStamp(footage), plan.look, plan.palette ?? null, plan.look && fxStamp(plan.look.name), fx.base, accents])
-    : sha([W, H, fps, width, footage, fileStamp(footage), plan.look, plan.palette ?? null, passStamp(['pipeline/composite.py', 'library/_shared/effects_engine.py', 'library/_shared/lighting.py', 'library/_shared/grading.py', 'library/_shared/signature.py', 'library/_shared/signature_kit.py'], [themeDir(), ...accents]), accents]);
+    : sha([W, H, fps, width, footage, fileStamp(footage), plan.look, plan.palette ?? null, passStamp(['pipeline/composite.py', 'library/_shared/effects_engine.py', 'library/_shared/lighting.py', 'library/_shared/grading.py', 'library/_shared/drawn.py', 'library/_shared/signature.py', 'library/_shared/signature_kit.py'], [themeDir(), ...accents]), accents]);
   const range = section ? resolveRange(sectionsOf(storyboard, {words}), section, timeline.duration) : null;
   const planFile = extra => { const file = join(outDir, `.composite-${process.pid}-${extra.n ?? 0}.json`); writeFileSync(file, JSON.stringify({...plan, ...extra})); return file; };
   // Moments show the shot itself: the frames under them are made first, as pictures the page can draw (pipeline/shots.mjs).
@@ -207,7 +207,7 @@ export async function combineFootage(project, storyboard, scale, {only = null, s
   const passes = join(cacheDir(project), 'passes', `${W}x${H}`), stampOf = name => { try { return JSON.parse(readFileSync(join(passes, name + '.json'), 'utf8')); } catch { return {}; } };
   const cuts = {fps, cuts: timeline.cuts.map(c => c.theme ? {...c, themeDir: themeDir(c.theme)} : c), themeDir: themeDir(), ...paletteOf(storyboard)}, cutThemes = [themeDir(), ...new Set(timeline.cuts.map(c => c.theme).filter(Boolean).map(themeDir))];
   const joinedStamp = sha([chunks.map(c => c.key), fileStamp(footage)]);
-  const transitionStamp = sha([joinedStamp, cuts, passStamp(['pipeline/transitions.py', 'library/_shared/shader_transitions.py'], cutThemes)]);
+  const transitionStamp = sha([joinedStamp, cuts, passStamp(['pipeline/transitions.py', 'library/_shared/shader_transitions.py', 'library/_shared/transition_sheet.py'], cutThemes)]);
   const voiceLufs = timeline.voiceLufs ?? houseLufs();   // house mix: the voice at the user's level (settings audio.voiceLufs), always the loudest thing (pipeline/sounds.py)
   // everything the mixer is given, and nothing else: the stamp below hashes this same object, so a field added to the mix
   // (music, voiceEq, ...) can never be left out of the "nothing changed" test

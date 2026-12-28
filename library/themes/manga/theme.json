@@ -1,0 +1,162 @@
+{
+  "id": "manga",
+  "title": "Manga",
+  "summary": "A black and white page with one colour: ink, screens of dots, slanted panels, lines of speed. The world goes black and white, the person stays in colour. Twelve colour sets, black with pink first. For lessons, sport, advice, mistakes explained, opinions.",
+  "preview": [
+    "effects/world_to_page + overlays/sound-word",
+    "text/number",
+    "moments/power-up@1",
+    "transitions/panel_over",
+    "moments/reaction@1.4",
+    "d3/climb",
+    "effects/hero_in_colour + overlays/villain",
+    "three/pile@1.2"
+  ],
+  "categories": [
+    "text",
+    "moments",
+    "overlays",
+    "d3",
+    "three",
+    "transitions",
+    "effects",
+    "fonts",
+    "captions"
+  ],
+  "pieceFonts": [
+    "400 20px \"Dela Gothic One\"",
+    "800 20px \"M PLUS Rounded 1c\"",
+    "400 20px \"Reggae One\"",
+    "400 20px \"Potta One\"",
+    "400 20px \"Mochiy Pop One\"",
+    "700 20px \"Comic Neue\"",
+    "700 20px \"Shantell Sans\"",
+    "800 20px \"Shantell Sans\""
+  ],
+  "look": {
+    "surface": "#FFFFFF",
+    "ink": "#14131F",
+    "dim": "#5A5770",
+    "line": "#14131F",
+    "accent": "#FF3E86",
+    "accent2": "#FFD02E",
+    "head": "Dela Gothic One",
+    "headWeight": 400,
+    "body": "M PLUS Rounded 1c",
+    "mono": "M PLUS Rounded 1c",
+    "card": "outline",
+    "radius": 0
+  },
+  "colors": {
+    "paper": "#ffffff",
+    "card": "#ffffff",
+    "ink": "#14131f",
+    "dim": "#5a5770",
+    "line": "#14131f",
+    "blue": "#ff3e86"
+  },
+  "frame": {
+    "background": "#FFFFFF",
+    "headingFont": "Dela Gothic One",
+    "headingColor": "#14131F",
+    "ground": "light"
+  },
+  "palettes": [
+    {
+      "id": "pink",
+      "title": "Black and pink",
+      "main": "#FF3E86",
+      "dark": "#14131F",
+      "light": "#FFFFFF",
+      "second": "#FFD02E"
+    },
+    {
+      "id": "orange",
+      "title": "Black and orange",
+      "main": "#F2651A",
+      "dark": "#14131F",
+      "light": "#FFFFFF",
+      "second": "#FFC23D"
+    },
+    {
+      "id": "blue",
+      "title": "Black and blue",
+      "main": "#2455E8",
+      "dark": "#14131F",
+      "light": "#FFFFFF",
+      "second": "#9CC4FF"
+    },
+    {
+      "id": "emerald",
+      "title": "Black and emerald",
+      "main": "#0E9468",
+      "dark": "#14131F",
+      "light": "#FFFFFF",
+      "second": "#8DE8B4"
+    },
+    {
+      "id": "mustard",
+      "title": "Black and mustard",
+      "main": "#C98A00",
+      "dark": "#17140E",
+      "light": "#FFFFFF",
+      "second": "#FFD23D"
+    },
+    {
+      "id": "turquoise",
+      "title": "Black and turquoise",
+      "main": "#0094A6",
+      "dark": "#0F1A20",
+      "light": "#FFFFFF",
+      "second": "#7FE7EE"
+    },
+    {
+      "id": "lime",
+      "title": "Black and lime",
+      "main": "#5E9600",
+      "dark": "#14161A",
+      "light": "#FFFFFF",
+      "second": "#D4F23C"
+    },
+    {
+      "id": "ink-only",
+      "title": "Black and white only",
+      "main": "#14131F",
+      "dark": "#14131F",
+      "light": "#FFFFFF",
+      "second": "#FFFFFF"
+    },
+    {
+      "id": "sepia",
+      "title": "Sepia",
+      "main": "#B8521A",
+      "dark": "#3A2417",
+      "light": "#FBF1DE",
+      "second": "#F2C078"
+    },
+    {
+      "id": "blue-ink",
+      "title": "Blue ink",
+      "main": "#F2653A",
+      "dark": "#14275C",
+      "light": "#F3F6FF",
+      "second": "#FFD25A"
+    },
+    {
+      "id": "green-ink",
+      "title": "Green ink",
+      "main": "#C9661E",
+      "dark": "#123A2E",
+      "light": "#F4F7EC",
+      "second": "#F0D060"
+    },
+    {
+      "id": "plum-ink",
+      "title": "Plum ink",
+      "main": "#D14372",
+      "dark": "#3B1730",
+      "light": "#FFF4F3",
+      "second": "#FFC2A8"
+    }
+  ]
+}

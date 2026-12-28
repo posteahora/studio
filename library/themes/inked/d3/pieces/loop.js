@@ -1,0 +1,11 @@
+// Steps that lead back to the first one. A full screen.
+// Props: title, items (three to five), label (how often). times: each step.
+import {piece} from '../../kit.js';
+
+export const meta = {duration: 4.6, live: true, opens: true, says: true};
+export const defaults = {title: 'How a channel grows', items: ['Film', 'Post', 'Read comments', 'Fix one thing'], label: 'every week'};
+
+export const mount = piece(defaults, {beats: [.4, 1, 1.6, 2.2, 2.8], draw(k, {title, items, label}, t) {
+  const {is, scene, heading, low, tag, slam, line, along, range, PI, F, g, K, W, Y, C, P, big, part, wrap, plate, words, small, mid, on, pop, T} = k, list = items.slice(0, 5), n = list.length, top = low(title) + 30, cy = (top + 486) / 2 + 4, rx = 110, ry = Math.min(124, (486 - top) / 2 - 26), at = a => [180 + rx * Math.cos(a), cy + ry * Math.sin(a)], a0 = -PI / 2, ring = range(61).map(i => at(a0 + i / 60 * 2 * PI)), q = part(t, .4, .6 * n), [x, y] = along(ring, q), [bx, by] = along(ring, Math.max(0, q - .02)), turn = Math.atan2(y - by, x - bx) * 180 / PI, f = is(Y, Y, Y, P);
+  return scene(t, {cy, f: is(C, C), calm: true}) + heading(t, title) + line(ring, K, 21, q) + line(ring, f, 11, q) + (q < 1 && q > .02 ? g({x, y, turn}, F([[-4, -24], [26, 0], [-4, 24]], K) + F([[0, -14], [17, 0], [0, 14]], f)) : '') + list.map((s, i) => { const [X, Q] = at(a0 + i / n * 2 * PI), o = wrap(s, 22, 88, 2, small), w = Math.max(...o.rows.map(r => k.wide(r, o.size, small))) + 26, h = o.rows.length * o.size * 1.08 + 20, cx = Math.max(26 + w / 2, Math.min(334 - w / 2, X)), c = is(K, k.A, W, i ? W : K); return slam(t, .4 + i * .6, cx, Q, g({x: cx, y: Q, turn: is(i % 2 ? 2 : -3, 0, i % 2 ? 1.5 : -1.5, -3)}, plate(-w / 2, -h / 2, w, h, c) + o.rows.map((r, j) => words(small, 0, (j - (o.rows.length - 1) / 2) * o.size * 1.08 + mid(o.size), r, o.size, on(c), {a: 'middle', fit: w - 10})).join(''))); }).join('') + slam(t, .5 + n * .6, 180, cy, k.burst(180, cy, 54, 44, is(P, W, P, W), {n: 13, seed: 2}) + (() => { const o = wrap(label, 22, 84, 2, small); return o.rows.map((r, j) => words(small, 180, cy + (j - (o.rows.length - 1) / 2) * o.size * 1.05 + mid(o.size), r, o.size, on(is(P, W, P, W)), {a: 'middle', fit: 84})).join(''); })());
+}});
