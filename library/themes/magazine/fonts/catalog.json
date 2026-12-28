@@ -18,7 +18,9 @@
         900
       ],
       "note": "A calm newspaper face. Pairs with Newsreader Italic.",
-      "license": "OFL-1.1"
+      "license": "OFL-1.1",
+      "label": "Newspaper",
+      "with": "Newsreader Italic"
     },
     {
       "id": "newsreader-italic",
@@ -42,7 +44,9 @@
         900
       ],
       "note": "Thin, with soft curls: baking, home. Pairs with Fraunces Italic.",
-      "license": "OFL-1.1"
+      "license": "OFL-1.1",
+      "label": "Soft curls",
+      "with": "Fraunces Italic"
     },
     {
       "id": "fraunces-italic",
@@ -66,7 +70,9 @@
         900
       ],
       "note": "The lightest: beauty, style, wine. Has Russian letters. Pairs with Cormorant Garamond Italic.",
-      "license": "OFL-1.1"
+      "license": "OFL-1.1",
+      "label": "Tall and fine",
+      "with": "Cormorant Garamond Italic"
     },
     {
       "id": "cormorant-garamond-italic",
@@ -90,7 +96,9 @@
         900
       ],
       "note": "High contrast, made for covers: restaurants, fashion, travel. Has Russian letters. Pairs with Playfair Display Italic.",
-      "license": "OFL-1.1"
+      "license": "OFL-1.1",
+      "label": "Bold and thin",
+      "with": "Playfair Display Italic"
     },
     {
       "id": "playfair-display-italic",
@@ -113,7 +121,9 @@
         400
       ],
       "note": "Narrow and modern: more words fit in a row. Pairs with Instrument Serif Italic.",
-      "license": "OFL-1.1"
+      "license": "OFL-1.1",
+      "label": "Narrow and elegant",
+      "with": "Instrument Serif Italic"
     },
     {
       "id": "instrument-serif-italic",
@@ -136,7 +146,9 @@
         900
       ],
       "note": "A fashion magazine, thin and thick strokes side by side. Pairs with Bodoni Moda Italic.",
-      "license": "OFL-1.1"
+      "license": "OFL-1.1",
+      "label": "Fashion",
+      "with": "Bodoni Moda Italic"
     },
     {
       "id": "bodoni-moda-italic",
@@ -160,7 +172,9 @@
         900
       ],
       "note": "An old book, wide and solid: stories, tradition. Pairs with Libre Caslon Text Italic.",
-      "license": "OFL-1.1"
+      "license": "OFL-1.1",
+      "label": "Old book",
+      "with": "Libre Caslon Text Italic"
     },
     {
       "id": "libre-caslon-text-italic",
@@ -184,7 +198,9 @@
         900
       ],
       "note": "A book classic with a very even row. Has Russian letters. Pairs with EB Garamond Italic.",
-      "license": "OFL-1.1"
+      "license": "OFL-1.1",
+      "label": "Classic book",
+      "with": "EB Garamond Italic"
     },
     {
       "id": "eb-garamond-italic",
@@ -208,7 +224,9 @@
         900
       ],
       "note": "Thin and exact, no ornament: teaching, health. Has Russian letters. Pairs with Source Serif 4 Italic.",
-      "license": "OFL-1.1"
+      "license": "OFL-1.1",
+      "label": "Thin and exact",
+      "with": "Source Serif 4 Italic"
     },
     {
       "id": "source-serif-4-italic",
@@ -232,7 +250,9 @@
         900
       ],
       "note": "Flowing, reads well when small: personal blogs. Has Russian letters. Pairs with Lora Italic.",
-      "license": "OFL-1.1"
+      "license": "OFL-1.1",
+      "label": "Flowing",
+      "with": "Lora Italic"
     },
     {
       "id": "lora-italic",
@@ -255,7 +275,9 @@
         400
       ],
       "note": "Denser than the rest: holds on a bright video. Pairs with DM Serif Display Italic.",
-      "license": "OFL-1.1"
+      "license": "OFL-1.1",
+      "label": "Bold headline",
+      "with": "DM Serif Display Italic"
     },
     {
       "id": "dm-serif-display-italic",
@@ -277,7 +299,9 @@
         400
       ],
       "note": "A graceful heading, italic of another family: desserts, weddings. Has Russian letters. Pairs with Playfair Display Italic.",
-      "license": "OFL-1.1"
+      "license": "OFL-1.1",
+      "label": "Graceful",
+      "with": "Playfair Display Italic"
     }
   ]
 }

@@ -18,7 +18,9 @@
         900
       ],
       "note": "The face of road signs. Has Russian letters. One family for everything.",
-      "license": "OFL-1.1"
+      "license": "OFL-1.1",
+      "label": "Road sign",
+      "with": "Overpass"
     },
     {
       "id": "b612",
@@ -29,7 +31,9 @@
         700
       ],
       "note": "Made for cockpit screens: read from afar. One family for everything.",
-      "license": "OFL-1.1"
+      "license": "OFL-1.1",
+      "label": "Cockpit",
+      "with": "B612"
     },
     {
       "id": "b612-400",
@@ -52,7 +56,9 @@
         900
       ],
       "note": "Made for wayfinding, softer. One family for everything.",
-      "license": "OFL-1.1"
+      "license": "OFL-1.1",
+      "label": "Wayfinding",
+      "with": "Signika"
     },
     {
       "id": "fira-sans",
@@ -63,7 +69,9 @@
         600
       ],
       "note": "Friendly and clear: advice. Has Russian letters. One family for everything.",
-      "license": "OFL-1.1"
+      "license": "OFL-1.1",
+      "label": "Friendly",
+      "with": "Fira Sans"
     },
     {
       "id": "fira-sans-400",
@@ -85,7 +93,9 @@
         700
       ],
       "note": "City navigation. Has Russian letters. One family for everything.",
-      "license": "OFL-1.1"
+      "license": "OFL-1.1",
+      "label": "City map",
+      "with": "PT Sans"
     },
     {
       "id": "pt-sans-400",
@@ -107,7 +117,9 @@
         700
       ],
       "note": "Letters that are never mixed up: the easiest to read. One family for everything.",
-      "license": "OFL-1.1"
+      "license": "OFL-1.1",
+      "label": "Easiest to read",
+      "with": "Atkinson Hyperlegible"
     },
     {
       "id": "atkinson-hyperlegible-400",
@@ -129,7 +141,9 @@
         600
       ],
       "note": "Number plates and highways: cars, travel. One family for everything.",
-      "license": "OFL-1.1"
+      "license": "OFL-1.1",
+      "label": "Highway",
+      "with": "Barlow"
     },
     {
       "id": "barlow-400",
@@ -152,7 +166,9 @@
         900
       ],
       "note": "Wide and even: business, careers. One family for everything.",
-      "license": "OFL-1.1"
+      "license": "OFL-1.1",
+      "label": "Airy",
+      "with": "Work Sans"
     },
     {
       "id": "archivo",
@@ -164,7 +180,9 @@
         900
       ],
       "note": "Dense, from a newspaper: news. One family for everything.",
-      "license": "OFL-1.1"
+      "license": "OFL-1.1",
+      "label": "Newsroom",
+      "with": "Archivo"
     },
     {
       "id": "public-sans",
@@ -176,7 +194,9 @@
         900
       ],
       "note": "Strict and neutral: law, documents. One family for everything.",
-      "license": "OFL-1.1"
+      "license": "OFL-1.1",
+      "label": "Official",
+      "with": "Public Sans"
     },
     {
       "id": "golos-text",
@@ -188,7 +208,9 @@
         900
       ],
       "note": "Plain, for instructions. Has Russian letters. One family for everything.",
-      "license": "OFL-1.1"
+      "license": "OFL-1.1",
+      "label": "Plain",
+      "with": "Golos Text"
     },
     {
       "id": "dm-sans",
@@ -200,7 +222,9 @@
         900
       ],
       "note": "The softest, close to an app. One family for everything.",
-      "license": "OFL-1.1"
+      "license": "OFL-1.1",
+      "label": "Soft",
+      "with": "DM Sans"
     }
   ]
 }

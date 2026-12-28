@@ -1,6 +1,7 @@
 {
   "id": "spell",
   "title": "Spell",
+  "specimen": "moments/cover-page",
   "summary": "A school of magic. Three looks: an old parchment with a chart of stars and ovals, a castle at night with lit windows and candles, a newspaper whose photographs live. Twelve colour sets. For books, stories, herbs and recipes, crafts, travel, evening advice.",
   "preview": [
     "moments/cover-page:castle@1.7",

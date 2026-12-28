@@ -18,7 +18,12 @@
         400
       ],
       "note": "The theme's own face for the cover: round, loud, with excellent figures. Pairs with Comic Neue.",
-      "license": "Apache-2.0"
+      "license": "Apache-2.0",
+      "label": "Classic comic",
+      "with": "Comic Neue",
+      "variants": [
+        "cover"
+      ]
     },
     {
       "id": "comic-neue",
@@ -40,7 +45,13 @@
         400
       ],
       "note": "The theme's own face for the graphic novel and the half drawn look: a poster headline. Pairs with Comic Neue.",
-      "license": "OFL-1.1"
+      "license": "OFL-1.1",
+      "label": "Poster",
+      "with": "Comic Neue",
+      "variants": [
+        "novel",
+        "half"
+      ]
     },
     {
       "id": "bangers",
@@ -51,7 +62,12 @@
         400
       ],
       "note": "A slanted hero's blow. Pairs with Shantell Sans.",
-      "license": "OFL-1.1"
+      "license": "OFL-1.1",
+      "label": "Comic punch",
+      "with": "Shantell Sans",
+      "variants": [
+        "cover"
+      ]
     },
     {
       "id": "shantell-sans",
@@ -74,7 +90,13 @@
         400
       ],
       "note": "A narrow newspaper headline: crime, money, news. Pairs with Comic Neue.",
-      "license": "OFL-1.1"
+      "license": "OFL-1.1",
+      "label": "Tall and loud",
+      "with": "Comic Neue",
+      "variants": [
+        "novel",
+        "half"
+      ]
     },
     {
       "id": "londrina-solid",
@@ -85,7 +107,13 @@
         900
       ],
       "note": "Cut with scissors, a live edge: street food, the city. Pairs with Patrick Hand.",
-      "license": "OFL-1.1"
+      "license": "OFL-1.1",
+      "label": "Hand cut",
+      "with": "Patrick Hand",
+      "variants": [
+        "novel",
+        "half"
+      ]
     },
     {
       "id": "patrick-hand",
@@ -107,7 +135,12 @@
         400
       ],
       "note": "Round and kind: children, sweets, pets. Pairs with Balsamiq Sans.",
-      "license": "OFL-1.1"
+      "license": "OFL-1.1",
+      "label": "Chubby",
+      "with": "Balsamiq Sans",
+      "variants": [
+        "cover"
+      ]
     },
     {
       "id": "balsamiq-sans",
@@ -129,7 +162,12 @@
         400
       ],
       "note": "The heaviest, for one or two words. Pairs with Shantell Sans.",
-      "license": "OFL-1.1"
+      "license": "OFL-1.1",
+      "label": "Heaviest",
+      "with": "Shantell Sans",
+      "variants": [
+        "cover"
+      ]
     },
     {
       "id": "bowlby-one",
@@ -140,7 +178,12 @@
         400
       ],
       "note": "A poster of the seventies, wide and steady. Pairs with Comic Neue.",
-      "license": "OFL-1.1"
+      "license": "OFL-1.1",
+      "label": "Seventies poster",
+      "with": "Comic Neue",
+      "variants": [
+        "cover"
+      ]
     },
     {
       "id": "knewave",
@@ -151,7 +194,13 @@
         400
       ],
       "note": "A wet brush: music, dance, fashion. Pairs with Patrick Hand.",
-      "license": "OFL-1.1"
+      "license": "OFL-1.1",
+      "label": "Wet brush",
+      "with": "Patrick Hand",
+      "variants": [
+        "novel",
+        "half"
+      ]
     }
   ]
 }

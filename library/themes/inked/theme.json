@@ -1,6 +1,7 @@
 {
   "id": "inked",
   "title": "Comic",
+  "specimen": "moments/cover-page",
   "summary": "The video itself becomes the drawing: pictures and the room go into ink and flat colours, words come in balloons, panels and thick letters. Three looks, \"variant\" in the storyboard picks one for the whole video. cover (the default): letters cut out of blocks, rays, bursts. novel: a page of panels with a narrator's boxes. half: the person stays filmed and the drawing walks into the shot. Twelve colour sets, blue, pink and yellow first. For stories, launches, sales, opinions, lessons, food and travel.",
   "preview": [
     "moments/cover-page@1.2",

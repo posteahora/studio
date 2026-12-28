@@ -18,7 +18,9 @@
         900
       ],
       "note": "Geometry of the twenties. Has Russian letters. One family for everything.",
-      "license": "OFL-1.1"
+      "license": "OFL-1.1",
+      "label": "Geometric",
+      "with": "Jost"
     },
     {
       "id": "josefin-sans",
@@ -30,7 +32,9 @@
         900
       ],
       "note": "Thinner and more graceful, low small letters. One family for everything.",
-      "license": "OFL-1.1"
+      "license": "OFL-1.1",
+      "label": "Twenties",
+      "with": "Josefin Sans"
     },
     {
       "id": "poppins",
@@ -41,7 +45,9 @@
         300
       ],
       "note": "Even circles, modern. One family for everything.",
-      "license": "OFL-1.1"
+      "license": "OFL-1.1",
+      "label": "Even circles",
+      "with": "Poppins"
     },
     {
       "id": "poppins-400",
@@ -64,7 +70,9 @@
         900
       ],
       "note": "Wide and open. Has Russian letters. One family for everything.",
-      "license": "OFL-1.1"
+      "license": "OFL-1.1",
+      "label": "Wide and calm",
+      "with": "Montserrat"
     },
     {
       "id": "urbanist",
@@ -76,7 +84,9 @@
         900
       ],
       "note": "Thin, clean round figures. One family for everything.",
-      "license": "OFL-1.1"
+      "license": "OFL-1.1",
+      "label": "Thin and modern",
+      "with": "Urbanist"
     },
     {
       "id": "raleway",
@@ -88,7 +98,9 @@
         900
       ],
       "note": "Light and dressy: beauty, style. Has Russian letters. One family for everything.",
-      "license": "OFL-1.1"
+      "license": "OFL-1.1",
+      "label": "Dressy",
+      "with": "Raleway"
     },
     {
       "id": "tenor-sans",
@@ -99,7 +111,9 @@
         400
       ],
       "note": "No serifs but the bend of a book face: therapy, yoga. Has Russian letters. One family for everything.",
-      "license": "OFL-1.1"
+      "license": "OFL-1.1",
+      "label": "Soft bend",
+      "with": "Tenor Sans"
     },
     {
       "id": "questrial",
@@ -110,7 +124,9 @@
         400
       ],
       "note": "Plain and soft. One family for everything.",
-      "license": "OFL-1.1"
+      "license": "OFL-1.1",
+      "label": "Plain and soft",
+      "with": "Questrial"
     },
     {
       "id": "didact-gothic",
@@ -121,7 +137,9 @@
         400
       ],
       "note": "Letters of a copybook, very clear. Has Russian letters. One family for everything.",
-      "license": "OFL-1.1"
+      "license": "OFL-1.1",
+      "label": "Copybook",
+      "with": "Didact Gothic"
     },
     {
       "id": "outfit",
@@ -133,7 +151,9 @@
         900
       ],
       "note": "Geometry with short tails, compact. One family for everything.",
-      "license": "OFL-1.1"
+      "license": "OFL-1.1",
+      "label": "Round and clean",
+      "with": "Outfit"
     },
     {
       "id": "red-hat-display",
@@ -145,7 +165,9 @@
         900
       ],
       "note": "A little wider, calm. One family for everything.",
-      "license": "OFL-1.1"
+      "license": "OFL-1.1",
+      "label": "Wide and clear",
+      "with": "Red Hat Display"
     },
     {
       "id": "afacad",
@@ -157,7 +179,9 @@
         900
       ],
       "note": "Warm and quiet, takes little room. One family for everything.",
-      "license": "OFL-1.1"
+      "license": "OFL-1.1",
+      "label": "Quiet",
+      "with": "Afacad"
     }
   ]
 }

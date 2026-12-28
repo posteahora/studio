@@ -1,6 +1,7 @@
 {
  "id": "posteahora-launch",
  "title": "PosteAhora",
+  "specimen": "text/headline",
  "summary": "PosteAhora's own look, in four versions: \"variant\" in the storyboard picks one for the whole video. talk (the default): everything is said in speech bubbles, the shape of the brand's sign. bolt: fields and plates cut by the bolt of the sign. ui: a cursor, selection frames, tracks and buttons as large as the frame. cutout: people and words cut out of paper, with tape and a marker. Outfit for titles, Manrope for small words. Eleven colour sets, violet with lime first. Its scenes show how a video is made from a chat with an AI app: the request, the steps, a note, the finished clip. For promoting PosteAhora and this Studio, apps, online services and creators' tools.",
  "preview": ["moments/chat-result@2.4", "text/headline", "transitions/bubble_open", "moments/building@2", "d3/best-time", "effects/bolt_storm + overlays/week-posts", "moments/clip-in@1.4", "three/every-network"],
  "categories": [

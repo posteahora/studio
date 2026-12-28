@@ -18,7 +18,12 @@
         900
       ],
       "note": "The headings of the look Interface. Pairs with Share Tech Mono.",
-      "license": "OFL-1.1"
+      "license": "OFL-1.1",
+      "label": "Dashboard",
+      "with": "Share Tech Mono",
+      "variants": [
+        "bridge"
+      ]
     },
     {
       "id": "share-tech-mono",
@@ -41,7 +46,12 @@
         900
       ],
       "note": "Both the headings and the small words of the look Terminal. Has Russian letters.",
-      "license": "OFL-1.1"
+      "license": "OFL-1.1",
+      "label": "Code",
+      "with": "JetBrains Mono",
+      "variants": [
+        "terminal"
+      ]
     },
     {
       "id": "tilt-neon",
@@ -52,7 +62,12 @@
         400
       ],
       "note": "The headings of the look Neon coast, drawn like tubes. Pairs with Saira.",
-      "license": "OFL-1.1"
+      "license": "OFL-1.1",
+      "label": "Neon tubes",
+      "with": "Saira",
+      "variants": [
+        "coast"
+      ]
     },
     {
       "id": "saira",
@@ -76,7 +91,9 @@
         900
       ],
       "note": "Wide and square, one family for everything.",
-      "license": "OFL-1.1"
+      "license": "OFL-1.1",
+      "label": "Space",
+      "with": "Orbitron"
     },
     {
       "id": "exo-2",
@@ -88,7 +105,9 @@
         900
       ],
       "note": "Quick and clear, one family for everything. Has Russian letters.",
-      "license": "OFL-1.1"
+      "license": "OFL-1.1",
+      "label": "Quick",
+      "with": "Exo 2"
     },
     {
       "id": "space-grotesk",
@@ -100,7 +119,9 @@
         900
       ],
       "note": "Plain with a character. Pairs with Space Mono.",
-      "license": "OFL-1.1"
+      "license": "OFL-1.1",
+      "label": "A little odd",
+      "with": "Space Mono"
     },
     {
       "id": "space-mono",
