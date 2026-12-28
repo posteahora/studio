@@ -13,11 +13,11 @@
     "dark": "true draws the window dark",
     "theme": "the storyboard's theme (default modern); only its sounds and base caption style are used",
     "heading": "what the window is called (default \"Watch next\")",
-    "captions": "the caption style (default business-bar)"
+    "captions": "the caption style (default capsules)"
   },
   "uses": [
     "ui/apps: moments/watch-next",
-    "shared: overlays/label-tabs, captions/business-bar",
+    "shared: overlays/label-tabs, captions/capsules",
     "pipeline/footage.mjs",
     "ffmpeg (the hook clip)"
   ]

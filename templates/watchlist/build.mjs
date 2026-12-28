@@ -75,14 +75,14 @@ export default async function build(ctx) {
   if (asks && lines) overlays.push({piece: 'overlays/label-tabs', start: outroAt, end: duration, sound: null, props: {lines}});
 
   // The captions run under the chin, over the window's scene, while the chin leaves room for them there.
-  const chin = chinUnder(faces, HEIGHT), room = chin <= CAPTIONS - 230, low = (faces.bounds.y + faces.bounds.h) * 1920 > CAPTIONS - 110;
+  const chin = chinUnder(faces, HEIGHT), room = chin <= CAPTIONS - 170, low = (faces.bounds.y + faces.bounds.h) * 1920 > CAPTIONS - 110;
   if (!room) console.warn(`Under the window the speaker's chin stands at y ${chin}: no room for captions below it, so they are left out while a window is up. Record with the phone further back: head about a quarter of the frame's height.`);
 
   const existing = existsSync(join(dir, 'storyboard.json')) ? JSON.parse(readFileSync(join(dir, 'storyboard.json'), 'utf8')) : {};
   const theme = spec.theme ?? 'modern';
   const storyboard = {
     title: spec.name ?? title.join(' ') ?? project, theme,
-    captions: spec.captions ?? 'business-bar',
+    captions: spec.captions ?? 'capsules',
     captionPlacement: 'fixed',
     captionAt: CAPTIONS,
     ...(room ? {captionsOnGraphics: true} : {captionTrack: [...hideUnder(overlays), ...(asks && low ? [{start: outroAt, end: duration, hide: true}] : [])]}),      // no "plan": the template is the plan
