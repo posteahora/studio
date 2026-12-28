@@ -17,7 +17,7 @@ import { noteWords } from './note-words';
 import { marksQuery } from './notes';
 import { SceneChoices, useChoices } from './scene-choices';
 import { StoryboardPlayer, type PlayerHandle } from './storyboard-player';
-import { jobWords, useJobs } from './use-jobs';
+import { jobName, jobWords, useJobs } from './use-jobs';
 import { useT, type Translate } from '@/lib/i18n';
 
 /* eslint-disable @typescript-eslint/no-explicit-any */
@@ -364,7 +364,7 @@ export function StoryboardMode({ project, panel }: { project: Project; /** Besid
         bar={
           making ? (
             <Stack gap={8} style={{ flex: 1 }}>
-              {line(jobWords(making, t))}
+              {line(jobName(making, t))}
               <div className="cs-progress">
                 <i />
               </div>

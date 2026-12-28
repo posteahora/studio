@@ -27,6 +27,7 @@ import { PanelLoading, VideoReady } from './moments';
 import { StudioStopped } from '@/components/studio-stopped';
 import { useInClaude } from '@/lib/in-claude';
 import { AgentRunPanel } from './agent-run-panel';
+import { useJobs } from './use-jobs';
 import { useT } from '@/lib/i18n';
 
 function History({ name, revision }: { name: string; revision: number }) {
@@ -144,8 +145,10 @@ export function ProjectView({ name }: { name: string }) {
   const router = useRouter();
   const queryClient = useQueryClient();
   const project = useQuery(projectQuery(name));
+  const jobs = useJobs(name);
   const [confirming, confirm] = useDisclosure(false);
   const [chosen, setChosen] = useState<View | null>(null);
+  const [seenVideo, setSeenVideo] = useState<string | null>();
   const [colouring, setColouring] = useState(false);
   const focus = useReviewFocus();
   const inClaude = useInClaude();
@@ -198,6 +201,12 @@ export function ProjectView({ name }: { name: string }) {
 
   const data = project.data;
   const made = data.madeAt !== null;
+  // A new video has just been made beside the chat: show it, whatever was open to change it.
+  const lastVideo = jobs.loaded ? (jobs.list.find((job) => job.kind === 'make' && job.status === 'succeeded')?.id ?? null) : undefined;
+  if (lastVideo !== undefined && lastVideo !== seenVideo) {
+    setSeenVideo(lastVideo);
+    if (inClaude && seenVideo !== undefined && chosen === 'storyboard') setChosen(null);
+  }
   // Before there is a video the storyboard is the page; after, the review is.
   const view: View = chosen ?? (made ? 'review' : 'storyboard');
   const reviewing = view === 'review' && !colouring;
@@ -357,7 +366,7 @@ export function ProjectView({ name }: { name: string }) {
   if (panel) {
     return (
       <>
-        {view === 'storyboard' ? <StoryboardMode project={data} panel={{ menu }} /> : <VideoReady project={data} menu={menu} onChange={() => setChosen('review')} />}
+        {view === 'storyboard' ? <StoryboardMode project={data} panel={{ menu }} /> : <VideoReady project={data} menu={menu} onChange={() => setChosen('storyboard')} />}
         {dialogs}
       </>
     );
