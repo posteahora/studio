@@ -8,6 +8,7 @@ import { useEffect, useRef, useState, type CSSProperties } from 'react';
 import { Icon, V2Icon } from '@/components/icons';
 import { api, unwrap } from '@/lib/api';
 import { env } from '@/lib/env';
+import { previewFrame } from '@/lib/preview-frame';
 import { useT, type TextKey } from '@/lib/i18n';
 import { themeQuery } from '@/lib/queries/library';
 import { projectKeys } from '@/lib/queries/projects';
@@ -104,14 +105,13 @@ function Frames({ project, colours, onFound }: { project: Project; colours: Pale
     staleTime: 50 * 60 * 1000,
     retry: false,
   });
-  const origin = env.previewUrl ? new URL(env.previewUrl).origin : '';
   const found = useRef(onFound);
   found.current = onFound;
 
   useEffect(() => {
     setState('waiting');
     const onMessage = (event: MessageEvent) => {
-      if (event.origin !== origin || event.source !== frame.current?.contentWindow) return;
+      if (!previewFrame.sent(event, frame.current)) return;
       const data = event.data as { colours?: boolean; loaded?: boolean; ready?: boolean; failed?: boolean; height?: number; found?: unknown } | null;
       if (!data?.colours) return;
       if (data.failed) setState('failed');
@@ -122,13 +122,13 @@ function Frames({ project, colours, onFound }: { project: Project; colours: Pale
     };
     globalThis.addEventListener('message', onMessage);
     return () => globalThis.removeEventListener('message', onMessage);
-  }, [origin, link.data?.url]);
+  }, [link.data?.url]);
 
   const listening = state === 'listening' || state === 'ready';
   const { main, dark, light, second } = colours;
   useEffect(() => {
-    if (listening) frame.current?.contentWindow?.postMessage({ palette: { main, dark, light, second }, lang: t.locale }, origin);
-  }, [listening, main, dark, light, second, t.locale, origin]);
+    if (listening) previewFrame.tell(frame.current, { palette: { main, dark, light, second }, lang: t.locale });
+  }, [listening, main, dark, light, second, t.locale]);
 
   if (link.isError || !env.previewUrl || state === 'failed') {
     return (
@@ -147,7 +147,7 @@ function Frames({ project, colours, onFound }: { project: Project; colours: Pale
   return (
     <div className="cs-colours-stage">
       <div className="cs-colours-frames" style={height ? ({ '--frames': `${height}px` } as CSSProperties) : undefined} aria-busy={state !== 'ready'}>
-        {link.data && <iframe ref={frame} src={`${link.data.url}&view=colours`} title={t('Your video in these colours')} data-ready={state === 'ready' || undefined} />}
+        {link.data && <iframe {...previewFrame.attributes} ref={frame} src={`${link.data.url}&view=colours`} title={t('Your video in these colours')} data-ready={state === 'ready' || undefined} />}
         {state !== 'ready' && (
           <div className="cs-colours-drawing" role="status" aria-label={t('Drawing your frames')}>
             {[0, 1, 2, 3, 4].map((index) => (

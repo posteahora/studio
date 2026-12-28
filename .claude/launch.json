@@ -1,0 +1,17 @@
+{
+  "version": "0.0.1",
+  "autoVerify": false,
+  "configurations": [
+    {
+      "name": "studio",
+      "runtimeExecutable": "npm",
+      "runtimeArgs": ["start"],
+      "port": 3000,
+      "autoPort": false
+    },
+    {
+      "name": "studio-already-running",
+      "url": "http://localhost:3000"
+    }
+  ]
+}

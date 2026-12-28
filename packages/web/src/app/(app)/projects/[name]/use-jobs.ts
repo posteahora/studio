@@ -53,3 +53,6 @@ const WORDS: Record<JobKind, TextKey> = {
 
 /** What a running job is doing, in a sentence. */
 export const jobWords = (job: Job, t: Translate) => (job.status === 'queued' ? `${t(WORDS[job.kind])}: ${t('waiting its turn')}` : `${t(WORDS[job.kind])}${job.step ? `: ${t.server(job.step).toLowerCase()}` : ''}`);
+
+/** The same for the panel beside the chat: without the step, which is the pipeline's own word for it. */
+export const jobName = (job: Job, t: Translate) => (job.status === 'queued' ? jobWords(job, t) : t(WORDS[job.kind]));
