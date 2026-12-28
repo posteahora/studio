@@ -7,6 +7,7 @@ import { useEffect, useImperativeHandle, useRef, useState, type ReactNode, type 
 import { Icon } from '@/components/icons';
 import { api, ApiError, unwrap } from '@/lib/api';
 import { env } from '@/lib/env';
+import { previewFrame } from '@/lib/preview-frame';
 import { useT, type TextKey } from '@/lib/i18n';
 
 export interface PlayerHandle {
@@ -63,10 +64,9 @@ export function StoryboardPlayer({
     staleTime: 50 * 60 * 1000,
     retry: false,
   });
-  const origin = env.previewUrl ? new URL(env.previewUrl).origin : '';
   const tell = (message: Record<string, unknown>) => {
     if ('play' in message || 'seek' in message) onMove?.();
-    frame.current?.contentWindow?.postMessage(message, origin);
+    previewFrame.tell(frame.current, message);
   };
   const notify = useRef(onTime);
   notify.current = onTime;
@@ -77,7 +77,7 @@ export function StoryboardPlayer({
     setFailed(null);
     setPlaying(false);
     const onMessage = (event: MessageEvent) => {
-      if (event.origin !== origin || event.source !== frame.current?.contentWindow) return;
+      if (!previewFrame.sent(event, frame.current)) return;
       const data = event.data as { storyboard?: boolean; ready?: boolean; duration?: number; voice?: Voice; shots?: { id: string; start: number; end: number }[]; t?: number; playing?: boolean; failed?: string } | null;
       if (!data?.storyboard) return;
       if (data.failed) setFailed(data.failed);
@@ -85,7 +85,7 @@ export function StoryboardPlayer({
         setReady({ duration: data.duration, voice: data.voice ?? 'none', shots: Array.isArray(data.shots) ? data.shots : [] });
         const remembered = globalThis.localStorage?.getItem(SAFE_KEY) === '1';
         setSafe(remembered);
-        (event.source as Window).postMessage({ safe: remembered }, origin);
+        previewFrame.tell(frame.current, { safe: remembered });
       }
       if (typeof data.t === 'number') {
         setTime(data.t);
@@ -95,7 +95,7 @@ export function StoryboardPlayer({
     };
     globalThis.addEventListener('message', onMessage);
     return () => globalThis.removeEventListener('message', onMessage);
-  }, [origin, link.data?.url]);
+  }, [link.data?.url]);
 
   shotsNow.current = ready?.shots ?? [];
   const duration = ready?.duration ?? 0;
@@ -155,7 +155,8 @@ export function StoryboardPlayer({
             key={link.data.url}
             src={`${link.data.url}&view=storyboard`}
             title={t('Live preview of the storyboard')}
-            allow="autoplay"
+            allow={previewFrame.autoplay}
+            {...previewFrame.attributes}
             style={{ position: 'absolute', inset: 0, width: '100%', height: '100%', border: 0 }}
           />
         )}

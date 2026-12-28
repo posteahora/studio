@@ -5,6 +5,7 @@ import { CopyButton, Text } from '@/ui';
 import { Icon } from '@/components/icons';
 import { createContext, useContext, useEffect, useRef, useState, type ReactNode } from 'react';
 import { env } from '@/lib/env';
+import { previewFrame } from '@/lib/preview-frame';
 import { useT } from '@/lib/i18n';
 import { useInView, usePointed } from '@/lib/pointer-play';
 
@@ -96,7 +97,7 @@ function LiveFrame({ src, title, play, onReady }: { src: string; title: string; 
   const [ready, setReady] = useState(false);
   useEffect(() => {
     const onMessage = (event: MessageEvent) => {
-      if (event.source !== frame.current?.contentWindow || event.origin !== new URL(src).origin || !(event.data as { ready?: boolean } | null)?.ready) return;
+      if (!previewFrame.sent(event, frame.current) || !(event.data as { ready?: boolean } | null)?.ready) return;
       setReady(true);
       onReady?.();
     };
@@ -104,9 +105,9 @@ function LiveFrame({ src, title, play, onReady }: { src: string; title: string; 
     return () => globalThis.removeEventListener('message', onMessage);
   }, [onReady, src]);
   useEffect(() => {
-    if (ready) frame.current?.contentWindow?.postMessage(play ? { play: true } : { rest: true }, new URL(src).origin);
+    if (ready) previewFrame.tell(frame.current, play ? { play: true } : { rest: true });
   }, [ready, play, src]);
-  return <iframe ref={frame} src={src} title={title} tabIndex={-1} style={framed} />;
+  return <iframe {...previewFrame.attributes} ref={frame} src={src} title={title} tabIndex={-1} style={framed} />;
 }
 
 /** How long the pointer rests on a card before its page is opened: a pointer on its way across the grid opens none. */

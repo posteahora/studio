@@ -102,6 +102,19 @@ hash, nothing a storyboard or link adds), `frame-ancestors` limited to the web a
 `no-referrer`. It is a separate origin on purpose: it runs theme and piece code, which must never share an
 origin with anything holding a session. The token is kept out of its logs.
 
+On a person's own computer (`npm start`) the preview shares the web app's address instead, because the Claude
+app's browser reaches one address only (`packages/local/src/one-address.ts`). Isolation then rests on four
+things, all needed (`packages/preview/src/passes.ts`):
+
+- Every answer carries `sandbox allow-scripts` and the frames say the same, so a page has no origin: no reach
+  into the app, no storage, no cookies. Never add `allow-same-origin` to either.
+- Its policy names the preview's own folders, never `'self'` or the bare address: the web app's scripts are at
+  the same address and carry this install's token.
+- What is private is named by a pass, 160 random bits that last an hour and stand in the address where the
+  project's or the theme's name would. Cookies are not read. Anything new that is private needs a pass too.
+- `/_next` is refused to any request the browser marks as coming from another site, a sandboxed page included.
+  Stored files are answered with a sandbox of their own, so an uploaded file never runs as the app.
+
 **The one-computer install** listens on `127.0.0.1`, answers only requests that name this computer
 (`packages/shared/src/local-host.ts`, the `localOnly` host check on the API and preview), and the MCP server
 additionally checks the request's `Origin`. The web app refuses to serve its scripts to any host name but

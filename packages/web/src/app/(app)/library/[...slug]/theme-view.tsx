@@ -15,6 +15,7 @@ import { LoadError } from '@/components/query-state';
 import { Swatches } from '@/components/swatches';
 import { api, unwrap } from '@/lib/api';
 import { env } from '@/lib/env';
+import { previewFrame } from '@/lib/preview-frame';
 import { itemsQuery, libraryKeys, previewLinkQuery, themeHref, themeQuery, themesQuery } from '@/lib/queries/library';
 import { ThemeFormModal } from '../theme-form';
 import { CaptionCard, ClipCard, kindOf, PictureCard, PieceCard, PreviewStart, SoundCard, titleOf, useLivePage, VoiceCard } from './cards';
@@ -55,7 +56,7 @@ function LivePiece({ theme, item }: { theme: string; item: LibraryItem }) {
   live.current = playing;
   useEffect(() => {
     const onMessage = (event: MessageEvent) => {
-      if (event.source !== frame.current?.contentWindow || event.origin !== new URL(env.previewUrl).origin) return;
+      if (!previewFrame.sent(event, frame.current)) return;
       const data = event.data as { ready?: boolean; duration?: number; t?: number } | null;
       if (data?.ready && typeof data.duration === 'number' && data.duration > 0) setLength(data.duration);
       if (typeof data?.t === 'number' && live.current) setAt(data.t);
@@ -65,12 +66,13 @@ function LivePiece({ theme, item }: { theme: string; item: LibraryItem }) {
   }, []);
   if (!env.previewUrl || !item.ref) return null;
   const over = item.extra?.over === true;
-  const tell = (message: { play: true } | { seek: number }) => frame.current?.contentWindow?.postMessage(message, new URL(env.previewUrl).origin);
+  const tell = (message: { play: true } | { seek: number }) => previewFrame.tell(frame.current, message);
   return (
     <Stack gap="xs">
       <div style={{ position: 'relative', width: '100%', aspectRatio: '9 / 16', background: over ? 'var(--cs-stage)' : 'var(--cs-media)', borderRadius: 12, overflow: 'hidden' }}>
         {over && <video src={`${env.previewUrl}/library/_shared/sample/clip.mp4`} muted loop autoPlay playsInline style={{ position: 'absolute', inset: 0, width: '100%', height: '100%', objectFit: 'cover' }} />}
         <iframe
+          {...previewFrame.attributes}
           ref={frame}
           src={page(`/library/_shared/stage.html?theme=${encodeURIComponent(theme)}&piece=${encodeURIComponent(item.ref)}${over ? '&clear=1' : ''}`)}
           title={t('{name} preview', { name: item.name })}
@@ -364,7 +366,8 @@ function Items({ slug, title, previewTheme, category, search }: { slug: string; 
                 <iframe
                   src={page(`/embed/caption.html?theme=${encodeURIComponent(previewTheme)}&style=${encodeURIComponent(open.id)}`)}
                   title={t('{name} caption style', { name: titleOf(open.name) })}
-                  allow="autoplay"
+                  {...previewFrame.attributes}
+                  allow={previewFrame.autoplay}
                   style={{ position: 'absolute', inset: 0, width: '100%', height: '100%', border: 0 }}
                 />
               </div>
