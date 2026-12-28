@@ -1,0 +1,206 @@
+{
+  "id": "fonts",
+  "title": "Fonts",
+  "summary": "17 faces in twelve pairs, made for this theme. All bundled locally with open licences.",
+  "usage": "Leave \"style\" out and the theme wears Overpass. Another pair for a whole video: \"style\": {\"fonts\": {\"display\": \"B612\", \"text\": \"B612\"}}; its letters are fitted to the same places. Each names its partner in its note.",
+  "groups": [
+    "Headings",
+    "Small words"
+  ],
+  "items": [
+    {
+      "id": "overpass",
+      "family": "Overpass",
+      "file": "files/Overpass-Variable.ttf",
+      "group": "Headings",
+      "weights": [
+        100,
+        900
+      ],
+      "note": "The face of road signs. Has Russian letters. One family for everything.",
+      "license": "OFL-1.1"
+    },
+    {
+      "id": "b612",
+      "family": "B612",
+      "file": "files/B612-Bold.ttf",
+      "group": "Headings",
+      "weights": [
+        700
+      ],
+      "note": "Made for cockpit screens: read from afar. One family for everything.",
+      "license": "OFL-1.1"
+    },
+    {
+      "id": "b612-400",
+      "family": "B612",
+      "file": "files/B612-Regular.ttf",
+      "group": "Small words",
+      "weights": [
+        400
+      ],
+      "note": "Small words of B612.",
+      "license": "OFL-1.1"
+    },
+    {
+      "id": "signika",
+      "family": "Signika",
+      "file": "files/Signika-Variable.ttf",
+      "group": "Headings",
+      "weights": [
+        100,
+        900
+      ],
+      "note": "Made for wayfinding, softer. One family for everything.",
+      "license": "OFL-1.1"
+    },
+    {
+      "id": "fira-sans",
+      "family": "Fira Sans",
+      "file": "files/FiraSans-SemiBold.ttf",
+      "group": "Headings",
+      "weights": [
+        600
+      ],
+      "note": "Friendly and clear: advice. Has Russian letters. One family for everything.",
+      "license": "OFL-1.1"
+    },
+    {
+      "id": "fira-sans-400",
+      "family": "Fira Sans",
+      "file": "files/FiraSans-Regular.ttf",
+      "group": "Small words",
+      "weights": [
+        400
+      ],
+      "note": "Small words of Fira Sans. Has Russian letters.",
+      "license": "OFL-1.1"
+    },
+    {
+      "id": "pt-sans",
+      "family": "PT Sans",
+      "file": "files/PTSans-Bold.ttf",
+      "group": "Headings",
+      "weights": [
+        700
+      ],
+      "note": "City navigation. Has Russian letters. One family for everything.",
+      "license": "OFL-1.1"
+    },
+    {
+      "id": "pt-sans-400",
+      "family": "PT Sans",
+      "file": "files/PTSans-Regular.ttf",
+      "group": "Small words",
+      "weights": [
+        400
+      ],
+      "note": "Small words of PT Sans. Has Russian letters.",
+      "license": "OFL-1.1"
+    },
+    {
+      "id": "atkinson-hyperlegible",
+      "family": "Atkinson Hyperlegible",
+      "file": "files/AtkinsonHyperlegible-Bold.ttf",
+      "group": "Headings",
+      "weights": [
+        700
+      ],
+      "note": "Letters that are never mixed up: the easiest to read. One family for everything.",
+      "license": "OFL-1.1"
+    },
+    {
+      "id": "atkinson-hyperlegible-400",
+      "family": "Atkinson Hyperlegible",
+      "file": "files/AtkinsonHyperlegible-Regular.ttf",
+      "group": "Small words",
+      "weights": [
+        400
+      ],
+      "note": "Small words of Atkinson Hyperlegible.",
+      "license": "OFL-1.1"
+    },
+    {
+      "id": "barlow",
+      "family": "Barlow",
+      "file": "files/Barlow-SemiBold.ttf",
+      "group": "Headings",
+      "weights": [
+        600
+      ],
+      "note": "Number plates and highways: cars, travel. One family for everything.",
+      "license": "OFL-1.1"
+    },
+    {
+      "id": "barlow-400",
+      "family": "Barlow",
+      "file": "files/Barlow-Regular.ttf",
+      "group": "Small words",
+      "weights": [
+        400
+      ],
+      "note": "Small words of Barlow.",
+      "license": "OFL-1.1"
+    },
+    {
+      "id": "work-sans",
+      "family": "Work Sans",
+      "file": "files/WorkSans-Variable.ttf",
+      "group": "Headings",
+      "weights": [
+        100,
+        900
+      ],
+      "note": "Wide and even: business, careers. One family for everything.",
+      "license": "OFL-1.1"
+    },
+    {
+      "id": "archivo",
+      "family": "Archivo",
+      "file": "files/Archivo-Variable.ttf",
+      "group": "Headings",
+      "weights": [
+        100,
+        900
+      ],
+      "note": "Dense, from a newspaper: news. One family for everything.",
+      "license": "OFL-1.1"
+    },
+    {
+      "id": "public-sans",
+      "family": "Public Sans",
+      "file": "files/PublicSans-Variable.ttf",
+      "group": "Headings",
+      "weights": [
+        100,
+        900
+      ],
+      "note": "Strict and neutral: law, documents. One family for everything.",
+      "license": "OFL-1.1"
+    },
+    {
+      "id": "golos-text",
+      "family": "Golos Text",
+      "file": "files/GolosText-Variable.ttf",
+      "group": "Headings",
+      "weights": [
+        100,
+        900
+      ],
+      "note": "Plain, for instructions. Has Russian letters. One family for everything.",
+      "license": "OFL-1.1"
+    },
+    {
+      "id": "dm-sans",
+      "family": "DM Sans",
+      "file": "files/DMSans-Variable.ttf",
+      "group": "Headings",
+      "weights": [
+        100,
+        900
+      ],
+      "note": "The softest, close to an app. One family for everything.",
+      "license": "OFL-1.1"
+    }
+  ]
+}

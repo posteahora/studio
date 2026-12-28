@@ -1,0 +1,112 @@
+{
+  "id": "fonts",
+  "title": "Fonts",
+  "summary": "9 faces: those of the three looks and pairs to change them for. All bundled locally with open licences.",
+  "usage": "Leave \"style\" out and each look wears its own faces. Another pair for a whole video: \"style\": {\"fonts\": {\"display\": \"Neucha\", \"text\": \"Nunito\"}}; its letters are fitted to the same places. Each names its partner in its note.",
+  "groups": [
+    "Headings",
+    "Small words"
+  ],
+  "items": [
+    {
+      "id": "cabin-sketch",
+      "family": "Cabin Sketch",
+      "file": "files/CabinSketch-Regular.ttf",
+      "group": "Headings",
+      "weights": [
+        700
+      ],
+      "note": "The headings of the look Chalk. Pairs with Patrick Hand.",
+      "license": "OFL-1.1"
+    },
+    {
+      "id": "patrick-hand",
+      "family": "Patrick Hand",
+      "file": "files/PatrickHand-Regular.ttf",
+      "group": "Small words",
+      "weights": [
+        400
+      ],
+      "note": "Small words of the look Chalk, by hand.",
+      "license": "OFL-1.1"
+    },
+    {
+      "id": "shantell-sans",
+      "family": "Shantell Sans",
+      "file": "files/ShantellSans-Regular.ttf",
+      "group": "Headings",
+      "weights": [
+        700
+      ],
+      "note": "Both the headings and the small words of the look White board. Has Russian letters.",
+      "license": "OFL-1.1"
+    },
+    {
+      "id": "architects-daughter",
+      "family": "Architects Daughter",
+      "file": "files/ArchitectsDaughter-Regular.ttf",
+      "group": "Headings",
+      "weights": [
+        400
+      ],
+      "note": "The headings of the look Blueprint, as on a drawing. Pairs with Share Tech Mono.",
+      "license": "OFL-1.1"
+    },
+    {
+      "id": "share-tech-mono",
+      "family": "Share Tech Mono",
+      "file": "files/ShareTechMono-Regular.ttf",
+      "group": "Small words",
+      "weights": [
+        400
+      ],
+      "note": "Small words and measures of the look Blueprint.",
+      "license": "OFL-1.1"
+    },
+    {
+      "id": "neucha",
+      "family": "Neucha",
+      "file": "files/Neucha-Regular.ttf",
+      "group": "Headings",
+      "weights": [
+        400
+      ],
+      "note": "Quick letters by hand. Pairs with Nunito. Has Russian letters.",
+      "license": "OFL-1.1"
+    },
+    {
+      "id": "nunito",
+      "family": "Nunito",
+      "file": "files/Nunito-Variable.ttf",
+      "group": "Small words",
+      "weights": [
+        100,
+        900
+      ],
+      "note": "Small words beside Neucha. Has Russian letters.",
+      "license": "OFL-1.1"
+    },
+    {
+      "id": "pangolin",
+      "family": "Pangolin",
+      "file": "files/Pangolin-Regular.ttf",
+      "group": "Headings",
+      "weights": [
+        400
+      ],
+      "note": "Friendly letters by hand, one family for everything. Has Russian letters.",
+      "license": "OFL-1.1"
+    },
+    {
+      "id": "kalam",
+      "family": "Kalam",
+      "file": "files/Kalam-Regular.ttf",
+      "group": "Headings",
+      "weights": [
+        700
+      ],
+      "note": "A pen that writes fast, one family for everything.",
+      "license": "OFL-1.1"
+    }
+  ]
+}

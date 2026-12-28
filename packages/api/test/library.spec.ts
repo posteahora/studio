@@ -1,3 +1,4 @@
+import { builtinCatalog } from '@contentskills/library';
 import { afterAll, beforeAll, describe, expect, it } from 'vitest';
 import { sign, startHarness, USER_A, USER_B, type Harness } from './harness';
 
@@ -33,11 +34,11 @@ describe('library: built-in', () => {
     const result = await api.library.listThemes();
     if (!result.ok) throw new Error(result.error.message);
     const themes = result.data.themes;
-    expect(themes.filter((theme) => theme.kind === 'theme')).toHaveLength(22);
+    expect(themes.filter((theme) => theme.kind === 'theme')).toHaveLength(builtinCatalog.collections.filter((theme) => theme.kind === 'theme' && !theme.manifest.retired).length);
     // A retired theme is offered to nobody, and still opens for the videos made in it.
     expect(themes.some((theme) => theme.slug === 'minimal')).toBe(false);
     expect((await api.library.getTheme({ params: { slug: 'minimal' } })).ok).toBe(true);
-    expect(themes.map((theme) => theme.slug)).toEqual(expect.arrayContaining(['glass', 'blank', 'ui/claude', 'shared']));
+    expect(themes.map((theme) => theme.slug)).toEqual(expect.arrayContaining(['modern', 'blank', 'ui/claude', 'shared']));
     expect(themes.every((theme) => theme.source === 'builtin')).toBe(true);
   });
 

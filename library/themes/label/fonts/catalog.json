@@ -1,0 +1,291 @@
+{
+  "id": "fonts",
+  "title": "Fonts",
+  "summary": "24 faces in twelve pairs, made for this theme. All bundled locally with open licences.",
+  "usage": "Leave \"style\" out and the theme wears Barlow Condensed with Young Serif. Another pair for a whole video: \"style\": {\"fonts\": {\"display\": \"Oswald\", \"text\": \"Lora\"}}; its letters are fitted to the same places. Each names its partner in its note.",
+  "groups": [
+    "Headings",
+    "Small words"
+  ],
+  "items": [
+    {
+      "id": "barlow-condensed",
+      "family": "Barlow Condensed",
+      "file": "files/BarlowCondensed-SemiBold.ttf",
+      "group": "Headings",
+      "weights": [
+        600
+      ],
+      "note": "A bag from a good bakery. Pairs with Young Serif.",
+      "license": "OFL-1.1"
+    },
+    {
+      "id": "young-serif",
+      "family": "Young Serif",
+      "file": "files/YoungSerif-Regular.ttf",
+      "group": "Small words",
+      "weights": [
+        400
+      ],
+      "note": "Small words beside Barlow Condensed.",
+      "license": "OFL-1.1"
+    },
+    {
+      "id": "oswald",
+      "family": "Oswald",
+      "file": "files/Oswald-Variable.ttf",
+      "group": "Headings",
+      "weights": [
+        100,
+        900
+      ],
+      "note": "A newspaper poster with calm small print. Has Russian letters. Pairs with Lora.",
+      "license": "OFL-1.1"
+    },
+    {
+      "id": "lora",
+      "family": "Lora",
+      "file": "files/Lora-Variable.ttf",
+      "group": "Small words",
+      "weights": [
+        100,
+        900
+      ],
+      "note": "Small words beside Oswald. Has Russian letters.",
+      "license": "OFL-1.1"
+    },
+    {
+      "id": "league-gothic",
+      "family": "League Gothic",
+      "file": "files/LeagueGothic-Variable.ttf",
+      "group": "Headings",
+      "weights": [
+        100,
+        900
+      ],
+      "note": "Tall and dense: coffee, beer, meat. Pairs with Libre Caslon Text.",
+      "license": "OFL-1.1"
+    },
+    {
+      "id": "libre-caslon-text",
+      "family": "Libre Caslon Text",
+      "file": "files/LibreCaslonText-Variable.ttf",
+      "group": "Small words",
+      "weights": [
+        100,
+        900
+      ],
+      "note": "Small words beside League Gothic.",
+      "license": "OFL-1.1"
+    },
+    {
+      "id": "antonio",
+      "family": "Antonio",
+      "file": "files/Antonio-Variable.ttf",
+      "group": "Headings",
+      "weights": [
+        100,
+        900
+      ],
+      "note": "Thin and tall: tea, cosmetics, wine. Pairs with Cormorant Garamond.",
+      "license": "OFL-1.1"
+    },
+    {
+      "id": "cormorant-garamond",
+      "family": "Cormorant Garamond",
+      "file": "files/CormorantGaramond-Variable.ttf",
+      "group": "Small words",
+      "weights": [
+        100,
+        900
+      ],
+      "note": "Small words beside Antonio. Has Russian letters.",
+      "license": "OFL-1.1"
+    },
+    {
+      "id": "sofia-sans-extra-condensed",
+      "family": "Sofia Sans Extra Condensed",
+      "file": "files/SofiaSansExtraCondensed-Variable.ttf",
+      "group": "Headings",
+      "weights": [
+        100,
+        900
+      ],
+      "note": "Even and narrow: more words fit. Has Russian letters. Pairs with Literata.",
+      "license": "OFL-1.1"
+    },
+    {
+      "id": "literata",
+      "family": "Literata",
+      "file": "files/Literata-Variable.ttf",
+      "group": "Small words",
+      "weights": [
+        100,
+        900
+      ],
+      "note": "Small words beside Sofia Sans Extra Condensed. Has Russian letters.",
+      "license": "OFL-1.1"
+    },
+    {
+      "id": "bebas-neue",
+      "family": "Bebas Neue",
+      "file": "files/BebasNeue-Regular.ttf",
+      "group": "Headings",
+      "weights": [
+        400
+      ],
+      "note": "A shop sign and an old print shop. Pairs with Old Standard TT.",
+      "license": "OFL-1.1"
+    },
+    {
+      "id": "old-standard-tt",
+      "family": "Old Standard TT",
+      "file": "files/OldStandardTT-Regular.ttf",
+      "group": "Small words",
+      "weights": [
+        400
+      ],
+      "note": "Small words beside Bebas Neue. Has Russian letters.",
+      "license": "OFL-1.1"
+    },
+    {
+      "id": "fira-sans-extra-condensed",
+      "family": "Fira Sans Extra Condensed",
+      "file": "files/FiraSansExtraCondensed-Medium.ttf",
+      "group": "Headings",
+      "weights": [
+        500
+      ],
+      "note": "Clear in small figures: recipes in grams. Has Russian letters. Pairs with Bitter.",
+      "license": "OFL-1.1"
+    },
+    {
+      "id": "bitter",
+      "family": "Bitter",
+      "file": "files/Bitter-Variable.ttf",
+      "group": "Small words",
+      "weights": [
+        100,
+        900
+      ],
+      "note": "Small words beside Fira Sans Extra Condensed. Has Russian letters.",
+      "license": "OFL-1.1"
+    },
+    {
+      "id": "saira-extra-condensed",
+      "family": "Saira Extra Condensed",
+      "file": "files/SairaExtraCondensed-Medium.ttf",
+      "group": "Headings",
+      "weights": [
+        500
+      ],
+      "note": "Slightly technical: tools, workshops. Pairs with Zilla Slab.",
+      "license": "OFL-1.1"
+    },
+    {
+      "id": "zilla-slab",
+      "family": "Zilla Slab",
+      "file": "files/ZillaSlab-Medium.ttf",
+      "group": "Small words",
+      "weights": [
+        500
+      ],
+      "note": "Small words beside Saira Extra Condensed.",
+      "license": "OFL-1.1"
+    },
+    {
+      "id": "big-shoulders",
+      "family": "Big Shoulders",
+      "file": "files/BigShoulders-Variable.ttf",
+      "group": "Headings",
+      "weights": [
+        100,
+        900
+      ],
+      "note": "Chopped shoulders: barbecue, street food. Pairs with DM Serif Text.",
+      "license": "OFL-1.1"
+    },
+    {
+      "id": "dm-serif-text",
+      "family": "DM Serif Text",
+      "file": "files/DMSerifText-Regular.ttf",
+      "group": "Small words",
+      "weights": [
+        400
+      ],
+      "note": "Small words beside Big Shoulders.",
+      "license": "OFL-1.1"
+    },
+    {
+      "id": "yanone-kaffeesatz",
+      "family": "Yanone Kaffeesatz",
+      "file": "files/YanoneKaffeesatz-Variable.ttf",
+      "group": "Headings",
+      "weights": [
+        100,
+        900
+      ],
+      "note": "A coffee house, soft and warm. Has Russian letters. Pairs with Alegreya.",
+      "license": "OFL-1.1"
+    },
+    {
+      "id": "alegreya",
+      "family": "Alegreya",
+      "file": "files/Alegreya-Variable.ttf",
+      "group": "Small words",
+      "weights": [
+        100,
+        900
+      ],
+      "note": "Small words beside Yanone Kaffeesatz. Has Russian letters.",
+      "license": "OFL-1.1"
+    },
+    {
+      "id": "roboto-condensed",
+      "family": "Roboto Condensed",
+      "file": "files/RobotoCondensed-Variable.ttf",
+      "group": "Headings",
+      "weights": [
+        100,
+        900
+      ],
+      "note": "The most neutral. Has Russian letters. Pairs with Roboto Slab.",
+      "license": "Apache-2.0"
+    },
+    {
+      "id": "roboto-slab",
+      "family": "Roboto Slab",
+      "file": "files/RobotoSlab-Variable.ttf",
+      "group": "Small words",
+      "weights": [
+        100,
+        900
+      ],
+      "note": "Small words beside Roboto Condensed. Has Russian letters.",
+      "license": "Apache-2.0"
+    },
+    {
+      "id": "pathway-gothic-one",
+      "family": "Pathway Gothic One",
+      "file": "files/PathwayGothicOne-Regular.ttf",
+      "group": "Headings",
+      "weights": [
+        400
+      ],
+      "note": "Narrow and light, graceful small print. Pairs with Playfair Display.",
+      "license": "OFL-1.1"
+    },
+    {
+      "id": "playfair-display",
+      "family": "Playfair Display",
+      "file": "files/PlayfairDisplay-Variable.ttf",
+      "group": "Small words",
+      "weights": [
+        100,
+        900
+      ],
+      "note": "Small words beside Pathway Gothic One. Has Russian letters.",
+      "license": "OFL-1.1"
+    }
+  ]
+}

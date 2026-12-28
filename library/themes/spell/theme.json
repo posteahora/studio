@@ -1,0 +1,180 @@
+{
+  "id": "spell",
+  "title": "Spell",
+  "summary": "A school of magic. Three looks: an old parchment with a chart of stars and ovals, a castle at night with lit windows and candles, a newspaper whose photographs live. Twelve colour sets. For books, stories, herbs and recipes, crafts, travel, evening advice.",
+  "preview": [
+    "moments/cover-page:castle@1.7",
+    "text/number:parchment",
+    "effects/living_photo + overlays/name:gazette",
+    "transitions/candles_lit",
+    "moments/hero-card:gazette@1.4",
+    "d3/map-of-ideas:parchment@1.4",
+    "text/steps:castle",
+    "three/open-book:parchment@1.2"
+  ],
+  "categories": [
+    "text",
+    "moments",
+    "overlays",
+    "d3",
+    "three",
+    "transitions",
+    "effects",
+    "fonts",
+    "captions"
+  ],
+  "pieceFonts": [
+    "400 20px \"IM Fell English\"",
+    "400 20px \"IM Fell English Italic\"",
+    "700 20px Almendra",
+    "400 20px \"Abril Fatface\"",
+    "400 20px \"Old Standard TT\"",
+    "400 20px \"Old Standard TT Italic\"",
+    "600 20px \"Cormorant Garamond\"",
+    "500 20px \"EB Garamond\"",
+    "700 20px \"Playfair Display\""
+  ],
+  "look": {
+    "surface": "#E6D3A9",
+    "ink": "#2E1D10",
+    "dim": "#5A6070",
+    "line": "#2E1D10",
+    "accent": "#F2CF7E",
+    "accent2": "#6E4A2A",
+    "head": "IM Fell English",
+    "headWeight": 400,
+    "body": "IM Fell English",
+    "mono": "IM Fell English",
+    "card": "flat",
+    "radius": 12
+  },
+  "colors": {
+    "paper": "#e6d3a9",
+    "card": "#ffffff",
+    "ink": "#2e1d10",
+    "dim": "#5a6070",
+    "line": "#2e1d10",
+    "blue": "#f2cf7e"
+  },
+  "frame": {
+    "background": "#E6D3A9",
+    "headingFont": "IM Fell English",
+    "headingColor": "#2E1D10",
+    "ground": "light"
+  },
+  "palettes": [
+    {
+      "id": "gold-and-night",
+      "title": "Gold and night",
+      "main": "#F2CF7E",
+      "dark": "#0A1026",
+      "light": "#E6D3A9",
+      "second": "#6E4A2A"
+    },
+    {
+      "id": "emerald-hall",
+      "title": "Emerald hall",
+      "main": "#D9C77A",
+      "dark": "#06180F",
+      "light": "#DDD9B4",
+      "second": "#2F5A3C"
+    },
+    {
+      "id": "ruby-hall",
+      "title": "Ruby hall",
+      "main": "#F0C070",
+      "dark": "#1C080C",
+      "light": "#EAD2B4",
+      "second": "#7A2E22"
+    },
+    {
+      "id": "raven-blue",
+      "title": "Raven blue",
+      "main": "#C9D3E6",
+      "dark": "#0A1524",
+      "light": "#DAD8CC",
+      "second": "#34507A"
+    },
+    {
+      "id": "honey-hall",
+      "title": "Honey hall",
+      "main": "#FFD257",
+      "dark": "#17120A",
+      "light": "#EFDDA4",
+      "second": "#7A5A12"
+    },
+    {
+      "id": "mist",
+      "title": "Mist",
+      "main": "#D6DCE4",
+      "dark": "#14181E",
+      "light": "#DCD8CE",
+      "second": "#565E68"
+    },
+    {
+      "id": "heather",
+      "title": "Heather",
+      "main": "#E3C2E0",
+      "dark": "#170D20",
+      "light": "#E4D6D2",
+      "second": "#6B4470"
+    },
+    {
+      "id": "sea-cave",
+      "title": "Sea cave",
+      "main": "#A9E0D8",
+      "dark": "#051A1E",
+      "light": "#D5DBC8",
+      "second": "#1F5F62"
+    },
+    {
+      "id": "ember",
+      "title": "Ember",
+      "main": "#FFB067",
+      "dark": "#1A0C08",
+      "light": "#EBD0AE",
+      "second": "#8A421C"
+    },
+    {
+      "id": "moss",
+      "title": "Moss",
+      "main": "#C9D98C",
+      "dark": "#10150A",
+      "light": "#DEDAB0",
+      "second": "#55652A"
+    },
+    {
+      "id": "rose-window",
+      "title": "Rose window",
+      "main": "#F3B9B0",
+      "dark": "#200D16",
+      "light": "#EBD4C6",
+      "second": "#8A3F52"
+    },
+    {
+      "id": "ink",
+      "title": "Ink",
+      "main": "#E8E2CF",
+      "dark": "#0C0C10",
+      "light": "#E2DAC6",
+      "second": "#3A3630"
+    }
+  ],
+  "variants": [
+    {
+      "id": "parchment",
+      "title": "Old parchment",
+      "description": "Ink on an old sheet, star charts, pictures in ovals. For herbs, recipes, stories, books."
+    },
+    {
+      "id": "castle",
+      "title": "Castle at night",
+      "description": "A blue night, candles in the air, windows full of light, gold letters. For books, fairy tales, evening advice."
+    },
+    {
+      "id": "gazette",
+      "title": "Living newspaper",
+      "description": "An old paper with framed photographs that move and keep their colours. For news, stories, travel, the city."
+    }
+  ]
+}

@@ -1,0 +1,185 @@
+{
+  "id": "winter",
+  "title": "Winter",
+  "summary": "Christmas and the weeks round it. Three looks: a knitted jumper with patches sewn on, an evening by the tree with a garland and thin gold, a little town cut from paper. Twelve colour sets. For gifts, crafts, recipes, shops, families, greetings.",
+  "preview": [
+    "moments/cover-page:knitted@1.7",
+    "text/recipe:evening",
+    "effects/window_frost + overlays/tip:paper",
+    "transitions/knitted_over",
+    "moments/cover-page:paper@1.4",
+    "d3/savings:knitted@1.4",
+    "text/finish:evening@1.4",
+    "three/podium:paper@1.2"
+  ],
+  "categories": [
+    "text",
+    "moments",
+    "overlays",
+    "d3",
+    "three",
+    "transitions",
+    "effects",
+    "fonts",
+    "captions"
+  ],
+  "pieceFonts": [
+    "400 20px \"Jersey 10\"",
+    "500 20px Fredoka",
+    "600 20px Fredoka",
+    "300 20px Cormorant",
+    "500 20px Cormorant",
+    "600 20px Cormorant",
+    "500 20px \"Cormorant Italic\"",
+    "600 20px \"Cormorant Italic\"",
+    "600 20px Rubik",
+    "400 20px Rubik",
+    "600 20px \"Playfair Display\"",
+    "500 20px Lora",
+    "700 20px \"Baloo 2\"",
+    "600 20px Nunito"
+  ],
+  "look": {
+    "surface": "#F3EAD6",
+    "ink": "#0C231C",
+    "dim": "#5A6070",
+    "line": "#0C231C",
+    "accent": "#1E4B3E",
+    "accent2": "#E2AE46",
+    "head": "Fredoka",
+    "headWeight": 600,
+    "body": "Fredoka",
+    "mono": "Fredoka",
+    "card": "flat",
+    "radius": 12
+  },
+  "colors": {
+    "paper": "#f3ead6",
+    "card": "#ffffff",
+    "ink": "#0c231c",
+    "dim": "#5a6070",
+    "line": "#0c231c",
+    "blue": "#1e4b3e"
+  },
+  "frame": {
+    "background": "#F3EAD6",
+    "headingFont": "Fredoka",
+    "headingColor": "#0C231C",
+    "ground": "light"
+  },
+  "palettes": [
+    {
+      "id": "fir-and-gold",
+      "title": "Fir and gold",
+      "main": "#1E4B3E",
+      "dark": "#0C231C",
+      "light": "#F3EAD6",
+      "second": "#E2AE46"
+    },
+    {
+      "id": "midnight",
+      "title": "Midnight",
+      "main": "#1F3A68",
+      "dark": "#0B1526",
+      "light": "#EEF0F2",
+      "second": "#F0C264"
+    },
+    {
+      "id": "mulled-wine",
+      "title": "Mulled wine",
+      "main": "#6B2138",
+      "dark": "#220A13",
+      "light": "#F5E8DC",
+      "second": "#E5B35A"
+    },
+    {
+      "id": "frost",
+      "title": "Frost",
+      "main": "#2C6680",
+      "dark": "#0C1F28",
+      "light": "#EAF2F5",
+      "second": "#F2C879"
+    },
+    {
+      "id": "gingerbread",
+      "title": "Gingerbread",
+      "main": "#7A4526",
+      "dark": "#24120A",
+      "light": "#F7EBDA",
+      "second": "#F0B45E"
+    },
+    {
+      "id": "pine-and-copper",
+      "title": "Pine and copper",
+      "main": "#2B5238",
+      "dark": "#0D1D13",
+      "light": "#F1EDDD",
+      "second": "#E08F55"
+    },
+    {
+      "id": "plum",
+      "title": "Plum",
+      "main": "#56315F",
+      "dark": "#190D1E",
+      "light": "#F2EAF0",
+      "second": "#EDBE6A"
+    },
+    {
+      "id": "slate",
+      "title": "Slate",
+      "main": "#46525E",
+      "dark": "#12171C",
+      "light": "#EFF0EE",
+      "second": "#E4C27A"
+    },
+    {
+      "id": "cocoa",
+      "title": "Cocoa",
+      "main": "#5A3B31",
+      "dark": "#1D100C",
+      "light": "#F6ECE2",
+      "second": "#8FC0B8"
+    },
+    {
+      "id": "lake",
+      "title": "Lake",
+      "main": "#1D5C62",
+      "dark": "#081D20",
+      "light": "#E9F1EE",
+      "second": "#F0B36C"
+    },
+    {
+      "id": "olive-branch",
+      "title": "Olive branch",
+      "main": "#56612B",
+      "dark": "#181C0A",
+      "light": "#F3F0DC",
+      "second": "#E9B64A"
+    },
+    {
+      "id": "cloudberry",
+      "title": "Cloudberry",
+      "main": "#9A5A12",
+      "dark": "#26170A",
+      "light": "#F8F0E0",
+      "second": "#7FB0B8"
+    }
+  ],
+  "variants": [
+    {
+      "id": "knitted",
+      "title": "Knitted",
+      "description": "Letters and ornament in stitches, words on patches sewn on with a yellow thread. For gifts, crafts, shops, greetings."
+    },
+    {
+      "id": "evening",
+      "title": "Evening by the tree",
+      "description": "Dark fir green, a garland, thin gold letters. For recipes, the table, decorations, fine gifts."
+    },
+    {
+      "id": "paper",
+      "title": "Paper winter",
+      "description": "A town cut from paper with lit windows, snow, white cards. For children, crafts, toys, families."
+    }
+  ]
+}

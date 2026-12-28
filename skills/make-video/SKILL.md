@@ -85,7 +85,7 @@ before choosing a theme or writing a storyboard. Reading its script or notes is 
   not the pace: step through the first 6 s at 6 frames a second (`fps=6,tile=12x3` with ffmpeg, if you have a shell)
   and note what lands on which word.
 - **Pick the theme that matches.** Then say in one line which theme or UI kit matches and what differs. If none
-  matches, adapt or build one (`contentskills_create_theme`); do not fall back on the default (`editorial`).
+  matches, adapt or build one (`contentskills_create_theme`); do not fall back on the default (`modern`).
 - **Compare before reporting.** Put the reference's sheet beside your own (`"kind": "frames"`, `"mode": "moments"`,
   `"seconds": [...]` draws a sheet of those moments) at the same beats and fix what does not match. Then make a section
   of ours (`"kind": "preview"`, `"section"`) and run `"kind": "pace"` with `"file": "out/sections/<id>.mp4"` on it: our
@@ -96,13 +96,13 @@ before choosing a theme or writing a storyboard. Reading its script or notes is 
 
 - **Colours are the user's choice** where the theme has colour sets (`modern`): they pick them in the web app, under the video's title. Leave
   `palette` out of a storyboard you write (the ones they chose are kept), and set it only when they ask for a colour.
-- One **base theme** per video (`"theme": "neon-coast"`); every graphic, caption, effect and transition comes from it. The
+- One **base theme** per video (`"theme": "signal"`); every graphic, caption, effect and transition comes from it. The
   table of looks is in the skill `reference`; `contentskills_list_themes` lists every theme with a summary of its look,
   `contentskills_get_theme` `{"slug"}` gives its palette, rules and categories, and `contentskills_list_library_items`
   `{"slug", "category", "search"}` the pieces with the name a storyboard uses and the props each takes. For the user,
   the Library page of the web app (`/library`) shows the themes and their pieces.
 - A **second theme only as an accent**, only when the user asks, on a handful of beats: an overlay, effect, transition
-  or caption-track entry carries `"theme": "neon-coast"`. Two styles must never compete in one frame.
+  or caption-track entry carries `"theme": "signal"`. Two styles must never compete in one frame.
 - Take the library's piece that shows the thing being said; change its props, or a copy of it, when only the details are wrong; and
   when nothing fits, build a new piece without waiting to be asked, and tell the user in one line. It draws with the theme's kit and follows the piece contract
   (`seek(t)` depends only on `t`). Not available in the hosted service: adding a piece to a built-in theme or writing
@@ -121,6 +121,11 @@ before choosing a theme or writing a storyboard. Reading its script or notes is 
   hosted service: restyling the app by editing the kit's `ui.js` (colours, top bar, keyboard, icons); the kit is built
   in, so change only what each piece's props take (`contentskills_list_library_items` `{"slug": "ui/claude",
   "category": "overlays"}`).
+- **Every other app** is in `ui/apps`, App screens (`moments/…`, `"theme": "ui/apps"`): direct messages, comments, a video's
+  numbers, a profile, a search, mail, a calendar, notes, a table, a page in a browser, a store page, an order, a booking, a
+  map, an account, three things from bad to great, two prices, two plans side by side, a video to watch, a command typed in a chat, and Claude taking, doing and handing over a job.
+  Use one when the words name that very thing ("write me in direct", "it costs", "book a visit"), with the video's own words,
+  names and numbers in it, never the samples; one or two in a short video, and the captions hidden while it is up.
 
 ## 3. The storyboard standard (videos without footage)
 
@@ -186,10 +191,10 @@ This has a playbook of its own, `edit-talking-head`, read one step at a time: `c
 the edit is few moves with a reason each, not many pictures. Sections 1 to 4 here are for videos without footage. Sections
 6 to 10 hold for both, as something to look things up in.
 
-**Edit effects** are full-frame looks with the person kept in front (`giant_city`, `claw_machine`, `poll_glass`,
-`myth_marker` and the rest: `contentskills_list_library_items` `{"slug": "shared", "category": "edit-fx"}`). Use one when the
-user asks for it by name or in plain words ("put the poll look at 4 seconds"): one entry spanning the moment, every word
-on screen in `"props"`: `{"name": "poll_glass", "at": 4, "seconds": 3.4, "where": "all", "amount": 1, "props": {...}}`.
+**Scenes** turn the person's own shot into part of a picture for a few seconds, in the theme's look (`moments/poll`, `moments/price-card`,
+`moments/tick-list` and the rest: `contentskills_list_library_items` `{"slug": "shared", "category": "moments"}`). Use one when the words
+call for it or the user asks in plain words ("put a poll at 4 seconds"): one overlay entry over the moment, every word on screen in `"props"`:
+`{"piece": "moments/poll", "start": 4, "end": 8.5, "cutaway": true, "props": {...}}`, with the captions hidden meanwhile.
 
 ## 6. Sections, the cache and quick looks
 

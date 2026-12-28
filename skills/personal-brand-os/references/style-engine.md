@@ -18,7 +18,7 @@ Every asset created inside a brand workspace **MUST** use `brand.displayName` an
 
 ```text
 style/
-├── active.json                  # { "carousel": "editorial-paper", "video": "editorial" }
+├── active.json                  # { "carousel": "editorial-paper", "video": "modern" }
 ├── assets/                      # Shared avatar, logo, reusable brand marks
 ├── carousels/
 │   └── <slug>/
@@ -40,10 +40,10 @@ Tracks the one default style for each format (users can also flip defaults live 
 ```json
 {
   "carousel": "editorial-paper",
-  "video": "editorial"
+  "video": "modern"
 }
 ```
-Without the file, the defaults are `editorial-paper` and `editorial`.
+Without the file, the defaults are `editorial-paper` and `modern`.
 
 ### `style/carousels/<slug>/style.json` Schema
 ```json
@@ -85,10 +85,10 @@ What the renderer and the Studio take from it:
 ### `style/videos/<slug>/style.json` Schema (100% Compatible With the Style Profile)
 ```json
 {
-  "id": "editorial",
+  "id": "modern",
   "name": "Editorial Warm",
   "description": "Magazine-inspired talking-head pace with warm cream/tangerine boxed captions.",
-  "video": { "baseTheme": "editorial" },
+  "video": { "baseTheme": "modern" },
   "colors": {
     "accent": "#F29356",
     "accent2": "#D97438",
@@ -110,7 +110,7 @@ What the renderer and the Studio take from it:
   "pace": { "cutsPerSecond": 0.4, "medianShot": 2.0, "textOnScreen": 0.5 }
 }
 ```
-`video.baseTheme` must be a theme the service has (`contentskills_list_themes`); otherwise `editorial` is used. A picture or a clip uploaded into the style's folder is its preview in the Video styles tab.
+`video.baseTheme` must be a theme the service has (`contentskills_list_themes`); otherwise `modern` is used. A picture or a clip uploaded into the style's folder is its preview in the Video styles tab.
 
 ---
 

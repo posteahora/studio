@@ -1,0 +1,295 @@
+{
+  "id": "fonts",
+  "title": "Fonts",
+  "summary": "24 faces in twelve pairs, made for this theme. All bundled locally with open licences.",
+  "usage": "Leave \"style\" out and the theme wears Schibsted Grotesk with Spline Sans Mono. Another pair for a whole video: \"style\": {\"fonts\": {\"display\": \"IBM Plex Sans\", \"text\": \"IBM Plex Mono\"}}; its letters are fitted to the same places. Each names its partner in its note.",
+  "groups": [
+    "Headings",
+    "Small words"
+  ],
+  "items": [
+    {
+      "id": "schibsted-grotesk",
+      "family": "Schibsted Grotesk",
+      "file": "files/SchibstedGrotesk-Variable.ttf",
+      "group": "Headings",
+      "weights": [
+        100,
+        900
+      ],
+      "note": "A news site and a receipt. Pairs with Spline Sans Mono.",
+      "license": "OFL-1.1"
+    },
+    {
+      "id": "spline-sans-mono",
+      "family": "Spline Sans Mono",
+      "file": "files/SplineSansMono-Variable.ttf",
+      "group": "Small words",
+      "weights": [
+        100,
+        900
+      ],
+      "note": "Small words beside Schibsted Grotesk.",
+      "license": "OFL-1.1"
+    },
+    {
+      "id": "ibm-plex-sans",
+      "family": "IBM Plex Sans",
+      "file": "files/IBMPlexSans-Variable.ttf",
+      "group": "Headings",
+      "weights": [
+        100,
+        900
+      ],
+      "note": "A bank, one family. Has Russian letters. Pairs with IBM Plex Mono.",
+      "license": "OFL-1.1"
+    },
+    {
+      "id": "ibm-plex-mono",
+      "family": "IBM Plex Mono",
+      "file": "files/IBMPlexMono-Regular.ttf",
+      "group": "Small words",
+      "weights": [
+        400
+      ],
+      "note": "Small words beside IBM Plex Sans. Has Russian letters.",
+      "license": "OFL-1.1"
+    },
+    {
+      "id": "geist",
+      "family": "Geist",
+      "file": "files/Geist-Variable.ttf",
+      "group": "Headings",
+      "weights": [
+        100,
+        900
+      ],
+      "note": "Thin and even, as in a good app. Has Russian letters. Pairs with Geist Mono.",
+      "license": "OFL-1.1"
+    },
+    {
+      "id": "geist-mono",
+      "family": "Geist Mono",
+      "file": "files/GeistMono-Variable.ttf",
+      "group": "Small words",
+      "weights": [
+        100,
+        900
+      ],
+      "note": "Small words beside Geist. Has Russian letters.",
+      "license": "OFL-1.1"
+    },
+    {
+      "id": "space-grotesk",
+      "family": "Space Grotesk",
+      "file": "files/SpaceGrotesk-Variable.ttf",
+      "group": "Headings",
+      "weights": [
+        100,
+        900
+      ],
+      "note": "Slightly odd letters: new products. Pairs with Space Mono.",
+      "license": "OFL-1.1"
+    },
+    {
+      "id": "space-mono",
+      "family": "Space Mono",
+      "file": "files/SpaceMono-Regular.ttf",
+      "group": "Small words",
+      "weights": [
+        400
+      ],
+      "note": "Small words beside Space Grotesk.",
+      "license": "OFL-1.1"
+    },
+    {
+      "id": "manrope",
+      "family": "Manrope",
+      "file": "files/Manrope-Variable.ttf",
+      "group": "Headings",
+      "weights": [
+        100,
+        900
+      ],
+      "note": "Round and calm: personal finance. Has Russian letters. Pairs with JetBrains Mono.",
+      "license": "OFL-1.1"
+    },
+    {
+      "id": "jetbrains-mono",
+      "family": "JetBrains Mono",
+      "file": "files/JetBrainsMono-Variable.ttf",
+      "group": "Small words",
+      "weights": [
+        100,
+        900
+      ],
+      "note": "Small words beside Manrope. Has Russian letters.",
+      "license": "OFL-1.1"
+    },
+    {
+      "id": "golos-text",
+      "family": "Golos Text",
+      "file": "files/GolosText-Variable.ttf",
+      "group": "Headings",
+      "weights": [
+        100,
+        900
+      ],
+      "note": "Plain, good in small print. Has Russian letters. Pairs with PT Mono.",
+      "license": "OFL-1.1"
+    },
+    {
+      "id": "pt-mono",
+      "family": "PT Mono",
+      "file": "files/PTMono-Regular.ttf",
+      "group": "Small words",
+      "weights": [
+        400
+      ],
+      "note": "Small words beside Golos Text. Has Russian letters.",
+      "license": "OFL-1.1"
+    },
+    {
+      "id": "hanken-grotesk",
+      "family": "Hanken Grotesk",
+      "file": "files/HankenGrotesk-Variable.ttf",
+      "group": "Headings",
+      "weights": [
+        100,
+        900
+      ],
+      "note": "Light and neutral: advice, reviews. Pairs with DM Mono.",
+      "license": "OFL-1.1"
+    },
+    {
+      "id": "dm-mono",
+      "family": "DM Mono",
+      "file": "files/DMMono-Regular.ttf",
+      "group": "Small words",
+      "weights": [
+        400
+      ],
+      "note": "Small words beside Hanken Grotesk.",
+      "license": "OFL-1.1"
+    },
+    {
+      "id": "red-hat-display",
+      "family": "Red Hat Display",
+      "file": "files/RedHatDisplay-Variable.ttf",
+      "group": "Headings",
+      "weights": [
+        100,
+        900
+      ],
+      "note": "Wide round figures: investment. Pairs with Red Hat Mono.",
+      "license": "OFL-1.1"
+    },
+    {
+      "id": "red-hat-mono",
+      "family": "Red Hat Mono",
+      "file": "files/RedHatMono-Variable.ttf",
+      "group": "Small words",
+      "weights": [
+        100,
+        900
+      ],
+      "note": "Small words beside Red Hat Display.",
+      "license": "OFL-1.1"
+    },
+    {
+      "id": "sora",
+      "family": "Sora",
+      "file": "files/Sora-Variable.ttf",
+      "group": "Headings",
+      "weights": [
+        100,
+        900
+      ],
+      "note": "Wide and thin: startups. Pairs with Fira Mono.",
+      "license": "OFL-1.1"
+    },
+    {
+      "id": "fira-mono",
+      "family": "Fira Mono",
+      "file": "files/FiraMono-Regular.ttf",
+      "group": "Small words",
+      "weights": [
+        400
+      ],
+      "note": "Small words beside Sora. Has Russian letters.",
+      "license": "OFL-1.1"
+    },
+    {
+      "id": "commissioner",
+      "family": "Commissioner",
+      "file": "files/Commissioner-Variable.ttf",
+      "group": "Headings",
+      "weights": [
+        100,
+        900
+      ],
+      "note": "Strict text, a large typewriter face. Has Russian letters. Pairs with Martian Mono.",
+      "license": "OFL-1.1"
+    },
+    {
+      "id": "martian-mono",
+      "family": "Martian Mono",
+      "file": "files/MartianMono-Variable.ttf",
+      "group": "Small words",
+      "weights": [
+        100,
+        900
+      ],
+      "note": "Small words beside Commissioner. Has Russian letters.",
+      "license": "OFL-1.1"
+    },
+    {
+      "id": "familjen-grotesk",
+      "family": "Familjen Grotesk",
+      "file": "files/FamiljenGrotesk-Variable.ttf",
+      "group": "Headings",
+      "weights": [
+        100,
+        900
+      ],
+      "note": "Swedish, with a soft character. Pairs with Azeret Mono.",
+      "license": "OFL-1.1"
+    },
+    {
+      "id": "azeret-mono",
+      "family": "Azeret Mono",
+      "file": "files/AzeretMono-Variable.ttf",
+      "group": "Small words",
+      "weights": [
+        100,
+        900
+      ],
+      "note": "Small words beside Familjen Grotesk.",
+      "license": "OFL-1.1"
+    },
+    {
+      "id": "bricolage-grotesque",
+      "family": "Bricolage Grotesque",
+      "file": "files/BricolageGrotesque-Variable.ttf",
+      "group": "Headings",
+      "weights": [
+        100,
+        900
+      ],
+      "note": "Livelier than the rest. Pairs with Sometype Mono.",
+      "license": "OFL-1.1"
+    },
+    {
+      "id": "sometype-mono",
+      "family": "Sometype Mono",
+      "file": "files/SometypeMono-Variable.ttf",
+      "group": "Small words",
+      "weights": [
+        100,
+        900
+      ],
+      "note": "Small words beside Bricolage Grotesque.",
+      "license": "OFL-1.1"
+    }
+  ]
+}

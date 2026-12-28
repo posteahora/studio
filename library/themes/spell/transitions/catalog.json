@@ -1,0 +1,198 @@
+{
+  "id": "transitions",
+  "title": "Transitions",
+  "summary": "Eighteen transitions of the theme's own, six for each look. Each is made for one pair of pictures (the speaker, a screen of words or figures, a picture).",
+  "usage": "A plain cut is the default; a transition stands where the thought changes, two or three in 30 seconds. Choose by what is on each side of the cut (the groups) and by the look the video wears (\"variant\"): one made for another look is refused. In a footage storyboard, at the cut where a full-screen cutaway starts or ends, or at a jump cut: \"transitions\": [{\"name\": \"ink_spreads\", \"at\": 7.8, \"seconds\": 1.0}]. On a shot (the transition INTO it from the shot before): {\"transition\": {\"name\": \"candles_lit\", \"seconds\": 1.0}}. Keep each near the length it names. Shaders: transitions/theme_transitions.py.",
+  "groups": [
+    "Speaker to picture",
+    "Speaker to screen",
+    "Screen to screen",
+    "Screen to picture",
+    "Screen to speaker",
+    "Picture to screen",
+    "Picture to picture",
+    "Picture to speaker"
+  ],
+  "items": [
+    {
+      "id": "ink_spreads",
+      "name": "Ink spreads",
+      "group": "Speaker to picture",
+      "variant": "parchment",
+      "src": "clips/ink_spreads.mp4",
+      "portrait": true,
+      "seconds": 1.0,
+      "description": "A drop of ink spreads with an uneven edge, and the next picture comes out in it. The signature of the look Old parchment."
+    },
+    {
+      "id": "candles_lit",
+      "name": "Candles are lit",
+      "group": "Speaker to picture",
+      "variant": "castle",
+      "src": "clips/candles_lit.mp4",
+      "portrait": true,
+      "seconds": 1.0,
+      "description": "It gets dark, soft lights come up all over the frame, and the next picture is seen in them. The signature of the look Castle at night."
+    },
+    {
+      "id": "paper_spins",
+      "name": "Page turns round",
+      "group": "Speaker to picture",
+      "variant": "gazette",
+      "src": "clips/paper_spins.mp4",
+      "portrait": true,
+      "seconds": 0.9,
+      "description": "The picture is a page: it turns round, and the next one is on the other side. The signature of the look Living newspaper."
+    },
+    {
+      "id": "scroll_unrolls",
+      "name": "Scroll unrolls",
+      "group": "Speaker to screen",
+      "variant": "parchment",
+      "src": "clips/scroll_unrolls.mp4",
+      "portrait": true,
+      "seconds": 1.0,
+      "description": "A scroll lies across the frame and unrolls; the next picture is on the sheet. For a story, a recipe, a rule."
+    },
+    {
+      "id": "wand_light",
+      "name": "Light of a spell",
+      "group": "Speaker to screen",
+      "variant": "castle",
+      "src": "clips/wand_light.mp4",
+      "portrait": true,
+      "seconds": 1.0,
+      "description": "A line of warm light runs through the dark, and the next picture opens out of it. For a reveal, a wonder."
+    },
+    {
+      "id": "columns",
+      "name": "Columns",
+      "group": "Speaker to screen",
+      "variant": "gazette",
+      "src": "clips/columns.mp4",
+      "portrait": true,
+      "seconds": 0.8,
+      "description": "The columns of a newspaper rise one after another and become the next picture. For news, a list."
+    },
+    {
+      "id": "leaf_turned",
+      "name": "Leaf turned",
+      "group": "Screen to screen",
+      "variant": "parchment",
+      "src": "clips/leaf_turned.mp4",
+      "portrait": true,
+      "seconds": 0.8,
+      "description": "The leaf of an old book is turned, and the next one lies under it. For a new part of the story."
+    },
+    {
+      "id": "gate_opens",
+      "name": "Gate opens",
+      "group": "Screen to screen",
+      "variant": "castle",
+      "src": "clips/gate_opens.mp4",
+      "portrait": true,
+      "seconds": 0.9,
+      "description": "Two dark gates with a gold edge close over the picture and open on the next one. For another place, a new chapter."
+    },
+    {
+      "id": "next_page",
+      "name": "Next page",
+      "group": "Screen to screen",
+      "variant": "gazette",
+      "src": "clips/next_page.mp4",
+      "portrait": true,
+      "seconds": 0.7,
+      "description": "Two pages pass with the paper between them. For one thing after another."
+    },
+    {
+      "id": "oval_opens",
+      "name": "Oval opens",
+      "group": "Screen to picture",
+      "variant": "parchment",
+      "src": "clips/oval_opens.mp4",
+      "portrait": true,
+      "seconds": 0.8,
+      "description": "A round window opens from the middle, a line of ink along its edge. For a detail, a memory."
+    },
+    {
+      "id": "photo_moves",
+      "name": "Photo comes to life",
+      "group": "Screen to picture",
+      "variant": "gazette",
+      "src": "clips/photo_moves.mp4",
+      "portrait": true,
+      "seconds": 0.9,
+      "description": "A page comes, a photograph in a thin frame opens on it and grows to every edge. From words to a picture."
+    },
+    {
+      "id": "evening_paper",
+      "name": "Fresh paper",
+      "group": "Screen to speaker",
+      "variant": "gazette",
+      "src": "clips/evening_paper.mp4",
+      "portrait": true,
+      "seconds": 0.7,
+      "description": "A sheet of paper with a black edge is drawn over the picture and goes on up. For a new part."
+    },
+    {
+      "id": "gold_rings",
+      "name": "Gold rings",
+      "group": "Picture to screen",
+      "variant": "castle",
+      "src": "clips/gold_rings.mp4",
+      "portrait": true,
+      "seconds": 0.9,
+      "description": "Rings of night and gold open one inside another, and the next picture opens last. For what follows from one word."
+    },
+    {
+      "id": "torn_leaf",
+      "name": "Torn leaf",
+      "group": "Picture to picture",
+      "variant": "parchment",
+      "src": "clips/torn_leaf.mp4",
+      "portrait": true,
+      "seconds": 0.8,
+      "description": "The next picture comes as a torn leaf with a rough edge. For a break with what was said before."
+    },
+    {
+      "id": "moon_passes",
+      "name": "Moon passes",
+      "group": "Picture to picture",
+      "variant": "castle",
+      "src": "clips/moon_passes.mp4",
+      "portrait": true,
+      "seconds": 1.0,
+      "description": "A dark disc passes over the frame; the picture after it is another one. For a night that has gone, a turn."
+    },
+    {
+      "id": "corner_peeled",
+      "name": "Corner peeled",
+      "group": "Picture to picture",
+      "variant": "gazette",
+      "src": "clips/corner_peeled.mp4",
+      "portrait": true,
+      "seconds": 0.9,
+      "description": "The picture is peeled off from its corner; the next one is under it. For what is behind the news."
+    },
+    {
+      "id": "quill_line",
+      "name": "Line of a quill",
+      "group": "Picture to speaker",
+      "variant": "parchment",
+      "src": "clips/quill_line.mp4",
+      "portrait": true,
+      "seconds": 0.6,
+      "description": "A line of ink on a slight slant crosses the frame and leaves the next picture behind it. The quietest one, for every day."
+    },
+    {
+      "id": "night_falls",
+      "name": "Night falls",
+      "group": "Picture to speaker",
+      "variant": "castle",
+      "src": "clips/night_falls.mp4",
+      "portrait": true,
+      "seconds": 0.9,
+      "description": "The picture goes into the blue of night, and the next one comes out of it. For a pause, an evening line."
+    }
+  ]
+}

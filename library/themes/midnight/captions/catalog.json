@@ -1,0 +1,159 @@
+{
+  "id": "captions",
+  "title": "Captions",
+  "summary": "Fifteen caption styles, five for each look: narrow letters in the mist, a display of a camcorder, notes on a wall. Two rows at most, and one word never takes the whole width.",
+  "usage": "In a storyboard: {\"variant\": \"footage\", \"captions\": \"camcorder\"}. A style belongs to one look (\"variant\"): keep to those of the look the video wears. One style for the body of the video and at most one other for a single strong line, on the \"captionTrack\". Styles: library/themes/midnight/captions/styles.js.",
+  "groups": [
+    "Fog",
+    "Found footage",
+    "Wall of clues"
+  ],
+  "items": [
+    {
+      "id": "in-the-mist",
+      "name": "In the mist",
+      "group": "Fog",
+      "piece": "captions/in-the-mist",
+      "font": "Antonio",
+      "description": "Narrow capitals set wide on a plate that is lost in the dark. The everyday style of the look Fog.",
+      "backed": true,
+      "variant": "fog"
+    },
+    {
+      "id": "out-of-dark",
+      "name": "Out of the dark",
+      "group": "Fog",
+      "piece": "captions/out-of-dark",
+      "font": "Antonio",
+      "description": "Pale narrow capitals on the picture itself; each word comes out of the dark with the voice. For a dark background.",
+      "variant": "fog"
+    },
+    {
+      "id": "old-tale",
+      "name": "Line of an old tale",
+      "group": "Fog",
+      "piece": "captions/old-tale",
+      "font": "EB Garamond",
+      "description": "Letters of a book on a dark plate under a thin line. For telling a story, long sentences.",
+      "backed": true,
+      "variant": "fog"
+    },
+    {
+      "id": "fog-key",
+      "name": "Main word in the fog",
+      "group": "Fog",
+      "piece": "captions/fog-key",
+      "font": "Antonio",
+      "description": "The main word large and wide apart, the others small like in a book over it. For a name, a place, a turn.",
+      "variant": "fog"
+    },
+    {
+      "id": "one-in-dark",
+      "name": "One word",
+      "group": "Fog",
+      "piece": "captions/one-in-dark",
+      "font": "Antonio",
+      "description": "One word at a time on a plate that is lost in the dark. For hooks and lines before the worst.",
+      "backed": true,
+      "variant": "fog"
+    },
+    {
+      "id": "camcorder",
+      "name": "Display of a camcorder",
+      "group": "Found footage",
+      "piece": "captions/camcorder",
+      "font": "VT323",
+      "description": "Letters of an old display on the picture itself, as a date in the corner of a tape. The everyday style of the look Found footage.",
+      "variant": "footage"
+    },
+    {
+      "id": "in-finder",
+      "name": "In the finder",
+      "group": "Found footage",
+      "piece": "captions/in-finder",
+      "font": "VT323",
+      "description": "Letters of a display between four corners of a finder. For places, proofs, what is seen in the picture.",
+      "backed": true,
+      "variant": "footage"
+    },
+    {
+      "id": "tape-label",
+      "name": "Label of a tape",
+      "group": "Found footage",
+      "piece": "captions/tape-label",
+      "font": "VT323",
+      "description": "Pale letters on black, the word being said dark on the warm colour. For facts, dates, a list.",
+      "backed": true,
+      "variant": "footage"
+    },
+    {
+      "id": "footage-key",
+      "name": "Main word on the tape",
+      "group": "Found footage",
+      "piece": "captions/footage-key",
+      "font": "VT323",
+      "description": "The main word large in the warm colour of a display, the others small over it on black. For a time, a place.",
+      "backed": true,
+      "variant": "footage"
+    },
+    {
+      "id": "time-line",
+      "name": "Time of the recording",
+      "group": "Found footage",
+      "piece": "captions/time-line",
+      "font": "VT323",
+      "description": "Small letters on black beside a lit dot and the running time. For what happened hour by hour.",
+      "backed": true,
+      "variant": "footage"
+    },
+    {
+      "id": "pinned-note",
+      "name": "Pinned note",
+      "group": "Wall of clues",
+      "piece": "captions/pinned-note",
+      "font": "Covered By Your Grace",
+      "description": "Letters by hand on a pale note, a pin at its top. The everyday style of the look Wall of clues.",
+      "backed": true,
+      "variant": "clues"
+    },
+    {
+      "id": "underlined-clue",
+      "name": "Underlined clue",
+      "group": "Wall of clues",
+      "piece": "captions/underlined-clue",
+      "font": "Courier Prime",
+      "description": "Typed letters on a note, a line by pen under the word being said; it stays. For the detail that matters.",
+      "backed": true,
+      "variant": "clues"
+    },
+    {
+      "id": "two-suspects",
+      "name": "Two notes",
+      "group": "Wall of clues",
+      "piece": "captions/two-suspects",
+      "font": "Courier Prime",
+      "description": "Each row on a note of its own, laid a little askew. For versions, this and that, a question and its answer.",
+      "backed": true,
+      "variant": "clues"
+    },
+    {
+      "id": "wall-hand",
+      "name": "By hand on the picture",
+      "group": "Wall of clues",
+      "piece": "captions/wall-hand",
+      "font": "Covered By Your Grace",
+      "description": "White letters by hand on the picture itself, the word being said in the warm colour. For a dark background.",
+      "variant": "clues"
+    },
+    {
+      "id": "clue-key",
+      "name": "Main clue",
+      "group": "Wall of clues",
+      "piece": "captions/clue-key",
+      "font": "Covered By Your Grace",
+      "description": "The main word large by hand on a note, the others typed small over it. For a name, a time, an object.",
+      "backed": true,
+      "variant": "clues"
+    }
+  ]
+}

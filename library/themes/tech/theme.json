@@ -1,5 +1,6 @@
 {
   "id": "tech",
+  "retired": true,
   "title": "Tech",
   "summary": "Rounded, glowing editorial style: frosted dark glass cards with large radii, a soft accent glow that fades in, big tabular numerals with a small dim unit, tracked mono labels, and springy eased motion that settles. Colours and fonts live in this file.",
   "preview": ["effects/mosaic", "text/statement", "transitions/strip_wipe", "moments/freeze-name@1.2", "d3/versus", "overlays/fx-orbit", "transitions/mosaic_flip", "three/lookbook-strips"],

@@ -1,0 +1,126 @@
+{
+  "id": "transitions",
+  "title": "Transitions",
+  "summary": "Twelve transitions of the theme's own. Each is made for one pair of pictures (the speaker, a screen of words or figures, a picture).",
+  "usage": "A plain cut is the default; a transition stands where the thought changes, two or three in 30 seconds. Choose by what is on each side of the cut (the groups). In a footage storyboard, at the cut where a full-screen cutaway starts or ends, or at a jump cut: \"transitions\": [{\"name\": \"circle_opens\", \"at\": 7.8, \"seconds\": 0.7}]. On a shot (the transition INTO it from the shot before): {\"transition\": {\"name\": \"eclipse\", \"seconds\": 0.7}}. Keep each near the length it names. Shaders: transitions/theme_transitions.py.",
+  "groups": [
+    "Speaker to picture",
+    "Speaker to screen",
+    "Screen to screen",
+    "Screen to picture",
+    "Screen to speaker",
+    "Picture to screen",
+    "Picture to picture",
+    "Picture to speaker"
+  ],
+  "items": [
+    {
+      "id": "circle_opens",
+      "name": "Circle opens",
+      "group": "Speaker to picture",
+      "src": "clips/circle_opens.mp4",
+      "portrait": true,
+      "seconds": 0.9,
+      "description": "A circle of the colour opens from the middle, and the next picture in it. The signature of the theme."
+    },
+    {
+      "id": "dot_grows",
+      "name": "The dot grows",
+      "group": "Speaker to picture",
+      "src": "clips/dot_grows.mp4",
+      "portrait": true,
+      "seconds": 0.9,
+      "description": "The dot at the edge of the strip grows into the next picture. After a line written on the strip."
+    },
+    {
+      "id": "sunrise",
+      "name": "Sunrise",
+      "group": "Speaker to screen",
+      "src": "clips/sunrise.mp4",
+      "portrait": true,
+      "seconds": 1.0,
+      "description": "A great circle rises from below until it is the whole ground; the next picture rises after it. For a new part, hope, a start."
+    },
+    {
+      "id": "pale_field",
+      "name": "Pale field",
+      "group": "Speaker to screen",
+      "src": "clips/pale_field.mp4",
+      "portrait": true,
+      "seconds": 0.8,
+      "description": "A pale field rises over the picture and goes on up. For a new chapter."
+    },
+    {
+      "id": "full_turn",
+      "name": "Full turn",
+      "group": "Screen to screen",
+      "src": "clips/full_turn.mp4",
+      "portrait": true,
+      "seconds": 1.0,
+      "description": "A hand goes round once and the next picture comes behind it. For time, a cycle, a habit."
+    },
+    {
+      "id": "dark_field",
+      "name": "Dark field",
+      "group": "Screen to picture",
+      "src": "clips/dark_field.mp4",
+      "portrait": true,
+      "seconds": 0.8,
+      "description": "A dark field passes from the right. For what is hard to say."
+    },
+    {
+      "id": "eclipse",
+      "name": "Eclipse",
+      "group": "Screen to speaker",
+      "src": "clips/eclipse.mp4",
+      "portrait": true,
+      "seconds": 1.0,
+      "description": "A dark circle passes over the frame; the picture after it is another one. For a hard thought, a turn for the worse."
+    },
+    {
+      "id": "hairline",
+      "name": "Hairline",
+      "group": "Screen to speaker",
+      "src": "clips/hairline.mp4",
+      "portrait": true,
+      "seconds": 0.7,
+      "description": "A hairline goes up the frame and leaves the next picture behind it. The quietest one, for every day."
+    },
+    {
+      "id": "lifted",
+      "name": "Veil lifted",
+      "group": "Picture to screen",
+      "src": "clips/lifted.mp4",
+      "portrait": true,
+      "seconds": 0.9,
+      "description": "The picture is lifted off like a veil, and the next one comes up from behind. For what was hidden."
+    },
+    {
+      "id": "rings",
+      "name": "Rings on water",
+      "group": "Picture to picture",
+      "src": "clips/rings.mp4",
+      "portrait": true,
+      "seconds": 1.0,
+      "description": "Rings open one inside another from one point, and the next picture opens last. For what follows from one word."
+    },
+    {
+      "id": "aside",
+      "name": "Room between",
+      "group": "Picture to picture",
+      "src": "clips/aside.mp4",
+      "portrait": true,
+      "seconds": 0.9,
+      "description": "Two pictures pass with much room between them. For two people, two thoughts."
+    },
+    {
+      "id": "soft_breath",
+      "name": "Breath",
+      "group": "Picture to speaker",
+      "src": "clips/soft_breath.mp4",
+      "portrait": true,
+      "seconds": 1.0,
+      "description": "The picture goes soft into the colour of the page, and the next one comes out of it. For a pause, a feeling, time that passes."
+    }
+  ]
+}

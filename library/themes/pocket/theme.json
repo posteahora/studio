@@ -1,0 +1,184 @@
+{
+  "id": "pocket",
+  "title": "Pocket",
+  "summary": "The screens of a phone. Three looks: panes of frosted glass on a live picture, a locked screen with messages and widgets, white lists with the bubbles of a conversation. Twelve colour sets. For apps, habits, health, psychology, travel, food, advice.",
+  "preview": [
+    "moments/cover-page:lock@1.7",
+    "text/chat:settings",
+    "effects/frosted_window + overlays/notification:glass",
+    "transitions/unlocked",
+    "moments/gallery:glass@1.2",
+    "d3/ring:lock@1",
+    "moments/checklist:settings@1.4",
+    "three/phone:glass@1.2"
+  ],
+  "categories": [
+    "text",
+    "moments",
+    "overlays",
+    "d3",
+    "three",
+    "transitions",
+    "effects",
+    "fonts",
+    "captions"
+  ],
+  "pieceFonts": [
+    "500 20px Inter",
+    "600 20px Inter",
+    "700 20px Inter",
+    "500 20px Figtree",
+    "600 20px Figtree",
+    "600 20px \"Plus Jakarta Sans\"",
+    "500 20px \"Public Sans\"",
+    "700 20px Nunito",
+    "400 20px Rubik",
+    "600 20px \"Golos Text\"",
+    "500 20px \"Golos Text\"",
+    "600 20px \"Hanken Grotesk\"",
+    "400 20px Lexend"
+  ],
+  "look": {
+    "surface": "#F2F2F7",
+    "ink": "#0B0B0F",
+    "dim": "#5A6070",
+    "line": "#0B0B0F",
+    "accent": "#0A7BF2",
+    "accent2": "#34C15B",
+    "head": "Inter",
+    "headWeight": 600,
+    "body": "Inter",
+    "mono": "Inter",
+    "card": "flat",
+    "radius": 12
+  },
+  "colors": {
+    "paper": "#f2f2f7",
+    "card": "#ffffff",
+    "ink": "#0b0b0f",
+    "dim": "#5a6070",
+    "line": "#0b0b0f",
+    "blue": "#0a7bf2"
+  },
+  "frame": {
+    "background": "#F2F2F7",
+    "headingFont": "Inter",
+    "headingColor": "#0B0B0F",
+    "ground": "light"
+  },
+  "palettes": [
+    {
+      "id": "sky-blue",
+      "title": "Sky blue",
+      "main": "#0A7BF2",
+      "dark": "#0B0B0F",
+      "light": "#F2F2F7",
+      "second": "#34C15B"
+    },
+    {
+      "id": "orange",
+      "title": "Orange",
+      "main": "#D9590B",
+      "dark": "#120C08",
+      "light": "#F7F3F0",
+      "second": "#FFB020"
+    },
+    {
+      "id": "mint",
+      "title": "Mint",
+      "main": "#0B8763",
+      "dark": "#08100D",
+      "light": "#EFF5F2",
+      "second": "#2F8FE8"
+    },
+    {
+      "id": "violet",
+      "title": "Violet",
+      "main": "#4F55DE",
+      "dark": "#0B0B14",
+      "light": "#F2F2F9",
+      "second": "#F0568A"
+    },
+    {
+      "id": "graphite",
+      "title": "Graphite",
+      "main": "#3A4250",
+      "dark": "#0B0C0E",
+      "light": "#F1F2F4",
+      "second": "#0A84FF"
+    },
+    {
+      "id": "peony",
+      "title": "Peony",
+      "main": "#C93F80",
+      "dark": "#130A0F",
+      "light": "#F8F1F4",
+      "second": "#F5A524"
+    },
+    {
+      "id": "lagoon",
+      "title": "Lagoon",
+      "main": "#0B7C90",
+      "dark": "#071012",
+      "light": "#EEF5F6",
+      "second": "#F5A524"
+    },
+    {
+      "id": "forest",
+      "title": "Forest",
+      "main": "#2F7D3B",
+      "dark": "#0A100B",
+      "light": "#F1F5F0",
+      "second": "#E8A21A"
+    },
+    {
+      "id": "caramel",
+      "title": "Caramel",
+      "main": "#9C5B25",
+      "dark": "#110C08",
+      "light": "#F6F1EC",
+      "second": "#2F9E8F"
+    },
+    {
+      "id": "lavender",
+      "title": "Lavender",
+      "main": "#7259CF",
+      "dark": "#0D0A14",
+      "light": "#F4F2F9",
+      "second": "#F2B84B"
+    },
+    {
+      "id": "navy",
+      "title": "Navy",
+      "main": "#1E4C9A",
+      "dark": "#080B12",
+      "light": "#EFF2F7",
+      "second": "#F08A3C"
+    },
+    {
+      "id": "honey",
+      "title": "Honey",
+      "main": "#9A6A00",
+      "dark": "#12100A",
+      "light": "#F8F5EC",
+      "second": "#3C78D8"
+    }
+  ],
+  "variants": [
+    {
+      "id": "glass",
+      "title": "Liquid glass",
+      "description": "Live pictures and frosted panes on them, bright signs. For travel, food, lifestyle, apps."
+    },
+    {
+      "id": "lock",
+      "title": "Lock screen",
+      "description": "The picture out of focus, large words behind the head, messages and widgets of dark glass. For habits, health, productivity."
+    },
+    {
+      "id": "settings",
+      "title": "Settings and chat",
+      "description": "White lists, switches, bubbles of messages, a sheet from below. For psychology, advice, teaching, promoting an app."
+    }
+  ]
+}

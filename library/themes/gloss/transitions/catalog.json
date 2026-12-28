@@ -1,0 +1,198 @@
+{
+  "id": "transitions",
+  "title": "Transitions",
+  "summary": "Eighteen transitions of the theme's own, six for each look. Each is made for one pair of pictures (the speaker, a screen of words or figures, a picture).",
+  "usage": "A plain cut is the default; a transition stands where the thought changes, two or three in 30 seconds. Choose by what is on each side of the cut (the groups) and by the look the video wears (\"variant\"): one made for another look is refused. In a footage storyboard, at the cut where a full-screen cutaway starts or ends, or at a jump cut: \"transitions\": [{\"name\": \"sheet_of_gold\", \"at\": 7.8, \"seconds\": 0.8}]. On a shot (the transition INTO it from the shot before): {\"transition\": {\"name\": \"issue_opened\", \"seconds\": 0.8}}. Keep each near the length it names. Shaders: transitions/theme_transitions.py.",
+  "groups": [
+    "Speaker to picture",
+    "Speaker to screen",
+    "Screen to screen",
+    "Screen to picture",
+    "Screen to speaker",
+    "Picture to screen",
+    "Picture to picture",
+    "Picture to speaker"
+  ],
+  "items": [
+    {
+      "id": "sheet_of_gold",
+      "name": "Sheet of gold",
+      "group": "Speaker to picture",
+      "variant": "atelier",
+      "src": "clips/sheet_of_gold.mp4",
+      "portrait": true,
+      "seconds": 0.8,
+      "description": "A sheet of gold rises over the picture and goes on up. The signature of the look Atelier."
+    },
+    {
+      "id": "issue_opened",
+      "name": "Issue opened",
+      "group": "Speaker to picture",
+      "variant": "issue",
+      "src": "clips/issue_opened.mp4",
+      "portrait": true,
+      "seconds": 0.8,
+      "description": "The page of a magazine is turned, and the next picture is on the page under it. The signature of the look New issue."
+    },
+    {
+      "id": "ribbed_glass",
+      "name": "Ribbed glass",
+      "group": "Speaker to picture",
+      "variant": "vitrine",
+      "src": "clips/ribbed_glass.mp4",
+      "portrait": true,
+      "seconds": 1.0,
+      "description": "A pane of ribbed glass slides over the picture; once it has passed there is the next one. The signature of the look Glass case."
+    },
+    {
+      "id": "upright_panels",
+      "name": "Upright panels",
+      "group": "Speaker to screen",
+      "variant": "atelier",
+      "src": "clips/upright_panels.mp4",
+      "portrait": true,
+      "seconds": 0.8,
+      "description": "Three tall panels rise one after another and become the next picture. For a set, a list."
+    },
+    {
+      "id": "cover_lines",
+      "name": "Lines of a cover",
+      "group": "Speaker to screen",
+      "variant": "issue",
+      "src": "clips/cover_lines.mp4",
+      "portrait": true,
+      "seconds": 0.8,
+      "description": "Strips of black, white and the colour run in one after another and become the next picture. For news, a list."
+    },
+    {
+      "id": "case_to_case",
+      "name": "Case beside case",
+      "group": "Speaker to screen",
+      "variant": "vitrine",
+      "src": "clips/case_to_case.mp4",
+      "portrait": true,
+      "seconds": 0.9,
+      "description": "The picture steps back to a card with round corners, the next card slides in and comes up. For things of one row."
+    },
+    {
+      "id": "gold_frame",
+      "name": "Thin frame",
+      "group": "Screen to picture",
+      "variant": "atelier",
+      "src": "clips/gold_frame.mp4",
+      "portrait": true,
+      "seconds": 0.9,
+      "description": "A deep field comes, a picture in one thin line opens on it and grows over the frame. From words to a picture."
+    },
+    {
+      "id": "cut_to_shape",
+      "name": "Cut from the cover",
+      "group": "Screen to picture",
+      "variant": "issue",
+      "src": "clips/cut_to_shape.mp4",
+      "portrait": true,
+      "seconds": 1.0,
+      "description": "The bright field comes, the next picture lies on it cut out with a light edge and grows over the frame. For a person, a thing."
+    },
+    {
+      "id": "card_grows",
+      "name": "Card grows",
+      "group": "Screen to picture",
+      "variant": "vitrine",
+      "src": "clips/card_grows.mp4",
+      "portrait": true,
+      "seconds": 0.8,
+      "description": "A dark ground comes, a card with round corners opens on it and grows to every edge. From words to a picture."
+    },
+    {
+      "id": "bright_field",
+      "name": "Bright field",
+      "group": "Screen to speaker",
+      "variant": "issue",
+      "src": "clips/bright_field.mp4",
+      "portrait": true,
+      "seconds": 0.7,
+      "description": "A plain bright field passes from the right. For the main thought, a new part."
+    },
+    {
+      "id": "lamp_dimmed",
+      "name": "Light goes down",
+      "group": "Screen to speaker",
+      "variant": "vitrine",
+      "src": "clips/lamp_dimmed.mp4",
+      "portrait": true,
+      "seconds": 0.8,
+      "description": "The light goes down and comes up on the next picture. For a pause, a new part."
+    },
+    {
+      "id": "fitting_room",
+      "name": "Curtains of a fitting room",
+      "group": "Picture to screen",
+      "variant": "atelier",
+      "src": "clips/fitting_room.mp4",
+      "portrait": true,
+      "seconds": 0.9,
+      "description": "Two deep curtains with an edge of gold close and open on the next picture. For before and after, a reveal."
+    },
+    {
+      "id": "soft_spot",
+      "name": "Soft spot",
+      "group": "Picture to screen",
+      "variant": "vitrine",
+      "src": "clips/soft_spot.mp4",
+      "portrait": true,
+      "seconds": 0.8,
+      "description": "A round spot of warm light grows from behind the head, and the next picture in it. For a result, good news."
+    },
+    {
+      "id": "velvet",
+      "name": "Velvet",
+      "group": "Picture to picture",
+      "variant": "atelier",
+      "src": "clips/velvet.mp4",
+      "portrait": true,
+      "seconds": 0.9,
+      "description": "The picture goes into the deep colour of the theme, and the next one comes out of it. For a pause, a weighty turn."
+    },
+    {
+      "id": "taken_from_pile",
+      "name": "Off the pile",
+      "group": "Picture to picture",
+      "variant": "issue",
+      "src": "clips/taken_from_pile.mp4",
+      "portrait": true,
+      "seconds": 0.8,
+      "description": "The picture is the top magazine of a pile; it is taken off, and the next one is under it. For examples, looks, favourites."
+    },
+    {
+      "id": "glass_doors",
+      "name": "Glass door",
+      "group": "Picture to picture",
+      "variant": "vitrine",
+      "src": "clips/glass_doors.mp4",
+      "portrait": true,
+      "seconds": 1.0,
+      "description": "A door of wide ribs with a warm tone slides past, the next picture behind it. For another place, an example."
+    },
+    {
+      "id": "gold_line",
+      "name": "Line of gold",
+      "group": "Picture to speaker",
+      "variant": "atelier",
+      "src": "clips/gold_line.mp4",
+      "portrait": true,
+      "seconds": 0.6,
+      "description": "A thin line of gold crosses the frame and leaves the next picture behind it. The quietest one, for every day."
+    },
+    {
+      "id": "next_spread",
+      "name": "Next spread",
+      "group": "Picture to speaker",
+      "variant": "issue",
+      "src": "clips/next_spread.mp4",
+      "portrait": true,
+      "seconds": 0.6,
+      "description": "The next page pushes this one out. The quietest one, for every day."
+    }
+  ]
+}

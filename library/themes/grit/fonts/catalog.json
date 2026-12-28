@@ -1,0 +1,114 @@
+{
+  "id": "fonts",
+  "title": "Fonts",
+  "summary": "9 faces: those of the three looks and pairs to change them for. All bundled locally with open licences.",
+  "usage": "Leave \"style\" out and each look wears its own faces. Another pair for a whole video: \"style\": {\"fonts\": {\"display\": \"Oswald\", \"text\": \"Bebas Neue\"}}; its letters are fitted to the same places. Each names its partner in its note.",
+  "groups": [
+    "Headings",
+    "Small words"
+  ],
+  "items": [
+    {
+      "id": "anton",
+      "family": "Anton",
+      "file": "files/Anton-Regular.ttf",
+      "group": "Headings",
+      "weights": [
+        400
+      ],
+      "note": "The headings of the look Photocopy. Pairs with Special Elite.",
+      "license": "OFL-1.1"
+    },
+    {
+      "id": "special-elite",
+      "family": "Special Elite",
+      "file": "files/SpecialElite-Regular.ttf",
+      "group": "Small words",
+      "weights": [
+        400
+      ],
+      "note": "Small words of the look Photocopy, from an old typewriter.",
+      "license": "Apache-2.0"
+    },
+    {
+      "id": "permanent-marker",
+      "family": "Permanent Marker",
+      "file": "files/PermanentMarker-Regular.ttf",
+      "group": "Headings",
+      "weights": [
+        400
+      ],
+      "note": "The headings of the look Tape and marker. Pairs with Barlow Condensed.",
+      "license": "Apache-2.0"
+    },
+    {
+      "id": "stardos-stencil",
+      "family": "Stardos Stencil",
+      "file": "files/StardosStencil-Regular.ttf",
+      "group": "Headings",
+      "weights": [
+        700
+      ],
+      "note": "The headings of the look Torn posters. Pairs with Barlow Condensed.",
+      "license": "OFL-1.1"
+    },
+    {
+      "id": "barlow-condensed",
+      "family": "Barlow Condensed",
+      "file": "files/BarlowCondensed-Regular.ttf",
+      "group": "Small words",
+      "weights": [
+        600
+      ],
+      "note": "Small words of the looks Tape and marker and Torn posters.",
+      "license": "OFL-1.1"
+    },
+    {
+      "id": "oswald",
+      "family": "Oswald",
+      "file": "files/Oswald-Variable.ttf",
+      "group": "Headings",
+      "weights": [
+        100,
+        900
+      ],
+      "note": "Narrow and firm, one family for everything. Has Russian letters.",
+      "license": "OFL-1.1"
+    },
+    {
+      "id": "bebas-neue",
+      "family": "Bebas Neue",
+      "file": "files/BebasNeue-Regular.ttf",
+      "group": "Headings",
+      "weights": [
+        400
+      ],
+      "note": "Tall capitals. Pairs with Work Sans.",
+      "license": "OFL-1.1"
+    },
+    {
+      "id": "work-sans",
+      "family": "Work Sans",
+      "file": "files/WorkSans-Variable.ttf",
+      "group": "Small words",
+      "weights": [
+        100,
+        900
+      ],
+      "note": "Small words beside Bebas Neue.",
+      "license": "OFL-1.1"
+    },
+    {
+      "id": "rubik",
+      "family": "Rubik",
+      "file": "files/Rubik-Variable.ttf",
+      "group": "Headings",
+      "weights": [
+        100,
+        900
+      ],
+      "note": "Heavy and round, one family for everything. Has Russian letters.",
+      "license": "OFL-1.1"
+    }
+  ]
+}

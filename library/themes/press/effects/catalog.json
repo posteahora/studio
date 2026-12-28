@@ -1,0 +1,110 @@
+{
+  "id": "effects",
+  "title": "Filters",
+  "summary": "Twelve filters: three grades for a whole video, and the rest for a phrase or a moment. In a grade the face keeps its live, natural light and colour. A filter adds no things of its own.",
+  "usage": "Every video takes one grade as its look: \"footage\": {\"look\": {\"name\": \"reading_room\", \"amount\": 1}}; \"late_edition\" goes with dark rooms and evening topics. A moment has a reason in the words, one or two in a video, never two at once: {\"name\": \"press_photo\", \"at\": 2.4, \"seconds\": 2.6, \"where\": \"all\", \"amount\": 1}. They come, hold and go within their seconds: give them 2 to 4. They take their colours from the set the video wears. Any look of the theme takes any of them.",
+  "groups": [
+    "Whole video",
+    "One phrase",
+    "A moment",
+    "Frosted glass"
+  ],
+  "items": [
+    {
+      "id": "grade_clean",
+      "name": "Clean light",
+      "group": "Whole video",
+      "src": "clips/grade_clean.mp4",
+      "portrait": true,
+      "description": "The clip put right and nothing more: its cast taken out, the face brought up, a little depth."
+    },
+    {
+      "id": "reading_room",
+      "name": "Reading room",
+      "group": "Whole video",
+      "src": "clips/reading_room.mp4",
+      "portrait": true,
+      "description": "The room goes into the pale tone of the paper; the face keeps its natural light and colour."
+    },
+    {
+      "id": "late_edition",
+      "name": "Late edition",
+      "group": "Whole video",
+      "src": "clips/late_edition.mp4",
+      "portrait": true,
+      "description": "It gets dark in the room, as in an office at night; the face stays light."
+    },
+    {
+      "id": "press_photo",
+      "name": "Photograph in the paper",
+      "group": "One phrase",
+      "src": "clips/press_photo.mp4",
+      "portrait": true,
+      "description": "The picture becomes a printed photograph on salmon paper, and comes back. The signature of the theme."
+    },
+    {
+      "id": "ink_print",
+      "name": "Print in the ink",
+      "group": "One phrase",
+      "src": "clips/ink_print.mp4",
+      "portrait": true,
+      "description": "The picture becomes a print in the ink of the issue. For a quote, an opinion."
+    },
+    {
+      "id": "second_ink_print",
+      "name": "Print on the second ink",
+      "group": "One phrase",
+      "src": "clips/second_ink_print.mp4",
+      "portrait": true,
+      "description": "A dark print on the second ink. For an event, a launch."
+    },
+    {
+      "id": "ink_wall",
+      "name": "Wall of ink",
+      "group": "One phrase",
+      "src": "clips/ink_wall.mp4",
+      "portrait": true,
+      "description": "The room becomes a wall in the ink of the issue. For the main thought."
+    },
+    {
+      "id": "paper_behind",
+      "name": "Paper behind",
+      "group": "One phrase",
+      "src": "clips/paper_behind.mp4",
+      "portrait": true,
+      "description": "The room becomes salmon paper; everything looks at the person."
+    },
+    {
+      "id": "black_white",
+      "name": "Black and white",
+      "group": "One phrase",
+      "src": "clips/black_white.mp4",
+      "portrait": true,
+      "description": "A soft black and white for one phrase."
+    },
+    {
+      "id": "photo_alive",
+      "name": "Photograph comes alive",
+      "group": "A moment",
+      "src": "clips/photo_alive.mp4",
+      "portrait": true,
+      "description": "A window round the speaker stays live and in colour, and round it is a page of print."
+    },
+    {
+      "id": "fresh_print",
+      "name": "From print to life",
+      "group": "A moment",
+      "src": "clips/fresh_print.mp4",
+      "portrait": true,
+      "description": "A line of ink crosses a printed photograph, and the live colour comes after it. For: and this is how it is now."
+    },
+    {
+      "id": "glass_right",
+      "name": "Glass on the right",
+      "group": "Frosted glass",
+      "src": "clips/glass_right.mp4",
+      "portrait": true,
+      "description": "Frosted glass slides in from the right to the middle, and the person makes room for it. Words, a table or a list stand on the glass."
+    }
+  ]
+}

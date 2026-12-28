@@ -1,0 +1,171 @@
+{
+  "id": "planner",
+  "title": "Planner",
+  "summary": "Index cards with tabs in soft colours, boxes to tick. Twelve colour sets. For productivity, habits, planning, family, study, small teams.",
+  "preview": [
+    "moments/cover-page@1.7",
+    "text/number",
+    "effects/card_window",
+    "transitions/next_card",
+    "moments/checklist@1.4",
+    "d3/calendar",
+    "effects/soft_wall + overlays/checks",
+    "three/flip-cards@1.2"
+  ],
+  "categories": [
+    "text",
+    "moments",
+    "overlays",
+    "d3",
+    "three",
+    "transitions",
+    "effects",
+    "fonts",
+    "captions"
+  ],
+  "pieceFonts": [
+    "600 20px Onest",
+    "500 20px \"Onest\"",
+    "500 20px Figtree",
+    "600 20px Nunito",
+    "400 20px Outfit",
+    "500 20px \"Plus Jakarta Sans\"",
+    "400 20px Rubik",
+    "500 20px Quicksand",
+    "600 20px \"Quicksand\"",
+    "400 20px \"Albert Sans\"",
+    "500 20px \"Albert Sans\"",
+    "400 20px Lexend",
+    "400 20px Urbanist",
+    "500 20px \"Urbanist\"",
+    "500 20px \"Wix Madefor Display\"",
+    "400 20px Comfortaa",
+    "500 20px \"Comfortaa\""
+  ],
+  "look": {
+    "surface": "#DDE4EC",
+    "ink": "#22262E",
+    "dim": "#5A6070",
+    "line": "#22262E",
+    "accent": "#B7D3EE",
+    "accent2": "#F7DF8E",
+    "head": "Onest",
+    "headWeight": 600,
+    "body": "Onest",
+    "mono": "Onest",
+    "card": "outline",
+    "radius": 0
+  },
+  "colors": {
+    "paper": "#dde4ec",
+    "card": "#ffffff",
+    "ink": "#22262e",
+    "dim": "#5a6070",
+    "line": "#22262e",
+    "blue": "#b7d3ee"
+  },
+  "frame": {
+    "background": "#DDE4EC",
+    "headingFont": "Onest",
+    "headingColor": "#22262E",
+    "ground": "light"
+  },
+  "palettes": [
+    {
+      "id": "pastel",
+      "title": "Pastel",
+      "main": "#B7D3EE",
+      "dark": "#22262E",
+      "light": "#DDE4EC",
+      "second": "#F7DF8E"
+    },
+    {
+      "id": "sorbet",
+      "title": "Sorbet",
+      "main": "#F5B9A8",
+      "dark": "#2B2226",
+      "light": "#F1E9E6",
+      "second": "#FBE0A2"
+    },
+    {
+      "id": "coast",
+      "title": "Coast",
+      "main": "#9FD0DA",
+      "dark": "#17282E",
+      "light": "#DCE8EA",
+      "second": "#F3E3B2"
+    },
+    {
+      "id": "autumn",
+      "title": "Autumn",
+      "main": "#E3B27A",
+      "dark": "#2C231B",
+      "light": "#E9E2D6",
+      "second": "#F1D896"
+    },
+    {
+      "id": "grey-and-one-yellow",
+      "title": "Grey and one yellow",
+      "main": "#C9CCCF",
+      "dark": "#1F2123",
+      "light": "#E1E2E3",
+      "second": "#FFD84A"
+    },
+    {
+      "id": "garden",
+      "title": "Garden",
+      "main": "#BFD8A6",
+      "dark": "#1F2A1E",
+      "light": "#E1E8DA",
+      "second": "#F6E79A"
+    },
+    {
+      "id": "lilac-and-sky",
+      "title": "Lilac and sky",
+      "main": "#C7BDE8",
+      "dark": "#272338",
+      "light": "#E6E4EF",
+      "second": "#F6E2A8"
+    },
+    {
+      "id": "coffee-with-milk",
+      "title": "Coffee with milk",
+      "main": "#CDB199",
+      "dark": "#2A1F19",
+      "light": "#E8DFD6",
+      "second": "#F0DDBF"
+    },
+    {
+      "id": "shades-of-blue",
+      "title": "Shades of blue",
+      "main": "#A9C6EE",
+      "dark": "#14233D",
+      "light": "#DBE3EE",
+      "second": "#D7E4F7"
+    },
+    {
+      "id": "citrus",
+      "title": "Citrus",
+      "main": "#C9E07A",
+      "dark": "#25281A",
+      "light": "#EEF0DF",
+      "second": "#FFE27A"
+    },
+    {
+      "id": "rose-and-sage",
+      "title": "Rose and sage",
+      "main": "#E8B9BE",
+      "dark": "#2E2326",
+      "light": "#EDE3E1",
+      "second": "#F3E2CB"
+    },
+    {
+      "id": "dark",
+      "title": "Dark",
+      "main": "#3D5A7A",
+      "dark": "#1C1F26",
+      "light": "#F1F1EE",
+      "second": "#75602F"
+    }
+  ]
+}

@@ -1,0 +1,119 @@
+{
+  "id": "fonts",
+  "title": "Fonts",
+  "summary": "9 faces: those of the three looks and pairs to change them for. All bundled locally with open licences.",
+  "usage": "Leave \"style\" out and each look wears its own faces. Another pair for a whole video: \"style\": {\"fonts\": {\"display\": \"Rubik\", \"text\": \"Playfair Display\"}}; its letters are fitted to the same places. Each names its partner in its note.",
+  "groups": [
+    "Headings",
+    "Small words"
+  ],
+  "items": [
+    {
+      "id": "jersey-10",
+      "family": "Jersey 10",
+      "file": "files/Jersey10-Regular.ttf",
+      "group": "Headings",
+      "weights": [
+        400
+      ],
+      "note": "The large letters of the look Knitted, set in stitches. Pairs with Fredoka.",
+      "license": "OFL-1.1"
+    },
+    {
+      "id": "fredoka",
+      "family": "Fredoka",
+      "file": "files/Fredoka-Variable.ttf",
+      "group": "Headings",
+      "weights": [
+        100,
+        900
+      ],
+      "note": "The face of the look Paper winter, and the small words of Knitted.",
+      "license": "OFL-1.1"
+    },
+    {
+      "id": "cormorant",
+      "family": "Cormorant",
+      "file": "files/Cormorant-Variable.ttf",
+      "group": "Headings",
+      "weights": [
+        100,
+        900
+      ],
+      "note": "The face of the look Evening by the tree, for everything. Has Russian letters.",
+      "license": "OFL-1.1"
+    },
+    {
+      "id": "cormorant-italic",
+      "family": "Cormorant Italic",
+      "file": "files/CormorantItalic-Variable.ttf",
+      "group": "Small words",
+      "weights": [
+        100,
+        900
+      ],
+      "note": "The slanted letters of the same face, for quiet lines. Has Russian letters.",
+      "license": "OFL-1.1"
+    },
+    {
+      "id": "rubik",
+      "family": "Rubik",
+      "file": "files/Rubik-Variable.ttf",
+      "group": "Headings",
+      "weights": [
+        100,
+        900
+      ],
+      "note": "Plain and round, one family for everything. Has Russian letters.",
+      "license": "OFL-1.1"
+    },
+    {
+      "id": "playfair-display",
+      "family": "Playfair Display",
+      "file": "files/PlayfairDisplay-Variable.ttf",
+      "group": "Headings",
+      "weights": [
+        100,
+        900
+      ],
+      "note": "Bold and thin strokes. Pairs with Lora. Has Russian letters.",
+      "license": "OFL-1.1"
+    },
+    {
+      "id": "lora",
+      "family": "Lora",
+      "file": "files/Lora-Variable.ttf",
+      "group": "Small words",
+      "weights": [
+        100,
+        900
+      ],
+      "note": "Small words beside Playfair Display. Has Russian letters.",
+      "license": "OFL-1.1"
+    },
+    {
+      "id": "baloo-2",
+      "family": "Baloo 2",
+      "file": "files/Baloo2-Variable.ttf",
+      "group": "Headings",
+      "weights": [
+        100,
+        900
+      ],
+      "note": "Thick and friendly. Pairs with Nunito.",
+      "license": "OFL-1.1"
+    },
+    {
+      "id": "nunito",
+      "family": "Nunito",
+      "file": "files/Nunito-Variable.ttf",
+      "group": "Small words",
+      "weights": [
+        100,
+        900
+      ],
+      "note": "Small words beside Baloo 2. Has Russian letters.",
+      "license": "OFL-1.1"
+    }
+  ]
+}

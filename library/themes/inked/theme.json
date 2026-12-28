@@ -1,0 +1,185 @@
+{
+  "id": "inked",
+  "title": "Comic",
+  "summary": "The video itself becomes the drawing: pictures and the room go into ink and flat colours, words come in balloons, panels and thick letters. Three looks, \"variant\" in the storyboard picks one for the whole video. cover (the default): letters cut out of blocks, rays, bursts. novel: a page of panels with a narrator's boxes. half: the person stays filmed and the drawing walks into the shot. Twelve colour sets, blue, pink and yellow first. For stories, launches, sales, opinions, lessons, food and travel.",
+  "preview": [
+    "moments/cover-page@1.2",
+    "text/steps@1.4",
+    "effects/person_drawn + overlays/thinking",
+    "transitions/slant_push",
+    "moments/in-panels@2",
+    "d3/duel",
+    "moments/steps-out@1.2",
+    "three/open-book@1.6"
+  ],
+  "categories": [
+    "text",
+    "moments",
+    "overlays",
+    "d3",
+    "three",
+    "transitions",
+    "effects",
+    "fonts",
+    "captions"
+  ],
+  "pieceFonts": [
+    "400 20px \"Luckiest Guy\"",
+    "700 20px \"Comic Neue\"",
+    "400 20px \"Protest Strike\"",
+    "400 20px Bangers",
+    "700 20px \"Shantell Sans\"",
+    "800 20px \"Shantell Sans\"",
+    "400 20px Anton",
+    "900 20px \"Londrina Solid\"",
+    "400 20px \"Patrick Hand\"",
+    "400 20px \"Titan One\"",
+    "700 20px \"Balsamiq Sans\"",
+    "400 20px \"Sigmar One\"",
+    "400 20px \"Bowlby One\"",
+    "400 20px Knewave"
+  ],
+  "look": {
+    "surface": "#FBF3E2",
+    "ink": "#14131F",
+    "dim": "#5A5770",
+    "line": "#14131F",
+    "accent": "#FF3E86",
+    "accent2": "#FFD02E",
+    "head": "Luckiest Guy",
+    "headWeight": 400,
+    "body": "Comic Neue",
+    "mono": "Comic Neue",
+    "card": "outline",
+    "radius": 0
+  },
+  "colors": {
+    "paper": "#fbf3e2",
+    "card": "#ffffff",
+    "ink": "#14131f",
+    "dim": "#5a5770",
+    "line": "#14131f",
+    "blue": "#1fb5e8"
+  },
+  "frame": {
+    "background": "#FBF3E2",
+    "headingFont": "Luckiest Guy",
+    "headingColor": "#14131F",
+    "ground": "light"
+  },
+  "variants": [
+    {
+      "id": "cover",
+      "title": "Cover",
+      "description": "Thick letters cut out of blocks, rays, the person steps out of the frame. For launches, sales, loud topics."
+    },
+    {
+      "id": "novel",
+      "title": "Graphic novel",
+      "description": "A page of panels on cream paper: balloons and a narrator's boxes. For stories, personal brands, travel, property."
+    },
+    {
+      "id": "half",
+      "title": "Half drawn",
+      "description": "The person stays filmed and the drawing walks into the shot. For any expert's blog."
+    }
+  ],
+  "palettes": [
+    {
+      "id": "classic",
+      "title": "Blue, pink, yellow",
+      "main": "#1FB5E8",
+      "dark": "#14131F",
+      "light": "#FBF3E2",
+      "second": "#FFD02E"
+    },
+    {
+      "id": "orange-night",
+      "title": "Orange and blue night",
+      "main": "#2F6BFF",
+      "dark": "#12142A",
+      "light": "#FFF4E0",
+      "second": "#FFB627"
+    },
+    {
+      "id": "lime",
+      "title": "Lime and coal",
+      "main": "#4C8DF0",
+      "dark": "#15171A",
+      "light": "#F6F7EC",
+      "second": "#CDF03C"
+    },
+    {
+      "id": "pumpkin",
+      "title": "Forest and pumpkin",
+      "main": "#2FA37C",
+      "dark": "#16211C",
+      "light": "#F7F1DE",
+      "second": "#F2C230"
+    },
+    {
+      "id": "coffee",
+      "title": "Coffee house",
+      "main": "#B98A5E",
+      "dark": "#2A1810",
+      "light": "#F8EEDD",
+      "second": "#EBC27A"
+    },
+    {
+      "id": "coral",
+      "title": "Sea and coral",
+      "main": "#12A5A8",
+      "dark": "#0E2430",
+      "light": "#F2F7F2",
+      "second": "#FFD76B"
+    },
+    {
+      "id": "powder",
+      "title": "Powder and sky",
+      "main": "#6E9FDB",
+      "dark": "#33263B",
+      "light": "#FFF3EE",
+      "second": "#FFD0A0"
+    },
+    {
+      "id": "neon",
+      "title": "Neon at night",
+      "main": "#19C8FA",
+      "dark": "#0B0F1E",
+      "light": "#EAF6FF",
+      "second": "#F5FF52"
+    },
+    {
+      "id": "mustard",
+      "title": "Mustard and blue",
+      "main": "#2E5AA8",
+      "dark": "#16203C",
+      "light": "#F5ECD7",
+      "second": "#E8B923"
+    },
+    {
+      "id": "grey-yellow",
+      "title": "Grey and one yellow",
+      "main": "#8D939C",
+      "dark": "#17181B",
+      "light": "#FFFFFF",
+      "second": "#FFD400"
+    },
+    {
+      "id": "old-paper",
+      "title": "Old paper",
+      "main": "#7299AC",
+      "dark": "#26221C",
+      "light": "#F3EAD3",
+      "second": "#E3C67C"
+    },
+    {
+      "id": "peach",
+      "title": "Sky and peach",
+      "main": "#5FB4EA",
+      "dark": "#1D2C44",
+      "light": "#FFF8F0",
+      "second": "#FFC59C"
+    }
+  ]
+}

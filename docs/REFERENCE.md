@@ -171,7 +171,7 @@ effects and 16 layout changes.
    normalised to the voice level in settings. It writes `edit/clean.mp4`, `edit/words.json` and `edit/edl.json`.
 2. **Prepare.** Job kind `footage` takes `edit/clean.mp4` and `edit/words.json`,
    finds the face at every moment (`faces.json`) and writes a starter storyboard in the theme the project's
-   storyboard names in `"theme"` (`neon-coast` here). The job takes no theme input of its own.
+   storyboard names in `"theme"` (`signal` here). The job takes no theme input of its own.
 3. **Storyboard from the words.** Read the words with `contentskills_get_words {name}` and write the storyboard yourself, with
    every time taken from them. It has 14 sections, each with a job: hook, demo, proof, contrast, turn, payoff, ask.
 4. **In and out, on the words.**
@@ -180,8 +180,8 @@ effects and 16 layout changes.
      lights when they say "sirens" (`three/cop-chase` with `cop_lights`), a city of screens switching on for "posted to
      nine platforms" (`three/screen-city`).
    - **Out:** a hard cut back to plain footage, with the real thing on screen: the Claude Code terminal
-     (`"theme": "ui/claude"`), a recording of this video's own storyboard page (`ui/reel-kit`, `overlays/screen-scroll`),
-     the Instagram comment-to-DM card (`ui/instagram`).
+     (`"theme": "ui/claude"`), a page in a browser and the direct messages that answer
+     by themselves (`ui/apps`, `moments/browser` and `moments/direct`).
    - The video opens on `neon_poster`: a game-cover poster of the speaker with the hook in bold type, which snaps live.
    - `layouts` change the framing at every sentence, so no two neighbours look the same; `captions` (`panel-pop`) run
      throughout, and `captionTrack` moves them where a graphic needs the room.
@@ -256,17 +256,21 @@ giving `cut` a `words.json` of your own; it always transcribes the take. Correct
 }
 ```
 
-**Colours (`"palette"`).** A theme that lists colour sets (`palettes` in its `theme.json`; today `modern`, `nordic`, `game` and `posteahora-launch`) is drawn in the one
+**Colours (`"palette"`).** A theme that lists colour sets (`palettes` in its `theme.json`; today `modern`, `nordic`, `game`, `inked`, `manga`,
+`magazine`, `notes`, `report`, `planner`, `label`, `cover`, `signs`, `drive`, `pocket`, `spell`, `winter`, `grit`, `cutout`, `press`, `days`, `archive`, `signal`, `gloss`, `lesson`, `midnight` and `posteahora-launch`) is drawn in the one
 the storyboard names: `"palette": "blue-lemon"`, or four colours of the user's own, each as `#RRGGBB`:
 `"palette": {"name": "My brand", "main": "#824CFF", "dark": "#110D1C", "light": "#F6F2FF", "second": "#F6F2FF"}`. `main` is for titles
 and big blocks, `dark` and `light` for backgrounds and the text on each other, `second` for names and small details. Left out, the
-theme's first set is worn (`modern`: black and white; `nordic`: snow and graphite; `game`: a clear day; `posteahora-launch`: violet and lime). The pieces, the live preview, the stills and the theme's transitions all follow it;
+theme's first set is worn (`modern`: black and white; `nordic`: snow and graphite; `game`: a clear day; `inked`, `manga`, the seven restrained themes, the four mood themes, the five hand-made themes and the four genre themes: the first of their lists; `posteahora-launch`: violet and lime). The pieces, the live preview, the stills and the theme's transitions all follow it;
 so do the theme's own caption styles, while the shared ones keep their own colours. The user picks these on the video's own screen ("Colours of this video"), so
 do not change `palette` unless they ask: a storyboard saved without it keeps the colours they chose. On any other theme `palette` is a problem the check names.
 
 **The look inside a theme (`"variant"`).** A theme may draw every block in more than one way (`variants` in its `theme.json`, each
-with what it is for; today `posteahora-launch`: `talk`, `bolt`, `ui`, `cutout`; `nordic`: `line`, `window`; `game`: `platformer`, `quest`, `arcade`, `mobile`, `world`). `"variant": "bolt"` in the storyboard puts the
-whole video in that look; left out, the first one is worn. A piece of `posteahora-launch` or `game` needs nothing else: the same id and props are drawn in the look of
+with what it is for; today `posteahora-launch`: `talk`, `bolt`, `ui`, `cutout`; `nordic`: `line`, `window`; `game`: `platformer`, `quest`, `arcade`, `mobile`, `world`; `inked`: `cover`, `novel`, `half`;
+`drive`: `panel`, `nightlight`, `showroom`; `pocket`: `glass`, `lock`, `settings`; `spell`: `parchment`, `castle`, `gazette`; `winter`: `knitted`, `evening`, `paper`;
+`grit`: `zine`, `tape`, `street`; `cutout`: `scissors`, `letters`, `layers`; `press`: `front`, `dots`, `cuttings`; `days`: `prints`, `film`, `sunlit`; `archive`: `chapter`, `file`, `map`;
+`signal`: `bridge`, `terminal`, `coast`; `gloss`: `atelier`, `issue`, `vitrine`; `lesson`: `slate`, `marker`, `blueprint`; `midnight`: `fog`, `footage`, `clues`). `"variant": "bolt"` in the storyboard puts the
+whole video in that look; left out, the first one is worn. A piece of `posteahora-launch`, `game`, `inked`, a mood, a hand-made or a genre theme needs nothing else: the same id and props are drawn in the look of
 the video. In `nordic` a piece belongs to one look (`variant` in its catalog entry; without one it goes with both), and the check refuses the others. Caption styles made for one look carry its id in the catalog (`variant`), and the check refuses those of another. One look
 for a whole video, chosen by its topic and tone; do not change it after the user approved the storyboard unless they ask.
 
@@ -347,7 +351,7 @@ Each entry holds until the next one:
 - The older `text_behind_slice` footage effect still works, but it has one fixed look whatever the theme.
 
 **A second theme as an accent.** An overlay, an effect, a transition or a caption-track entry may name its own theme —
-`{"piece": "text/keyword-slam", "theme": "neon-coast", …}` — and is then checked against, and loaded from, that theme.
+`{"piece": "text/keyword-slam", "theme": "signal", …}` — and is then checked against, and loaded from, that theme.
 Everything else stays in the storyboard's theme. Use it sparingly and on purpose (see the `video-rules` playbook).
 
 **Caption styles.** The same shared set works in every theme (`library/_shared/captions/`, 42 styles in five groups:
@@ -560,6 +564,15 @@ In `posteahora-launch` there is one for each pair in each of its looks: `talk` h
 In `nordic` twelve belong to the look `line` (a hairline opens, wipes or parts the pictures, below the chin) and twelve to `window` (the
 picture becomes a window, moves on or turns); each is for two different pictures. `open_on_line` finds the chin itself.
 In `game` each of the five looks has four or five of its own (`iris`, `squares`, `tube_off`, `stripes`, `slant_cut`…), and one made for another look is refused.
+In `inked` each of the three looks has six of its own; `manga` has one look and twelve, `black_beat` and `cry_open` for the strongest cut of a video.
+The seven restrained themes (`magazine`, `notes`, `report`, `planner`, `label`, `cover`, `signs`) have one look and twelve each, most of them quiet: one opens a new part
+(`page_turned`, `marker_strokes`, `columns_rise`, `next_card`, `peeled`, `circle_opens`, `arrow_right`) and one serves every day (`thin_line`, `pen_line`,
+`bright_line`, `next_day`, `one_line`, `hairline`, `lane`).
+In the four mood themes (`drive`, `pocket`, `spell`, `winter`), the five hand-made ones (`grit`, `cutout`, `press`, `days`, `archive`) and the four genre ones (`signal`, `gloss`, `lesson`, `midnight`) each of the three looks has six of its own, and one made for another look is refused. One of the six is the
+signature of its look (`white_cards`, `light_opens`, `white_room`; `swiped_away`, `unlocked`, `sheet_from_below`; `ink_spreads`, `candles_lit`, `paper_spins`; `knitted_over`,
+`garland_lit`, `snowdrift`; `copier_light`, `taped_over`, `poster_layers`; `cut_with_scissors`, `page_of_magazine`, `torn_paper_layers`; `page_turned`, `dots_swell`, `marker_over`;
+`photo_laid`, `film_runs`, `sun_moves`; `old_projector`, `files_drawn`, `map_opens`; `screen_switches`, `typed_over`, `sun_sets`; `sheet_of_gold`, `issue_opened`, `ribbed_glass`;
+`sponge`, `marker_fills`, `drawing_unrolled`; `fog_comes`, `tape_ends`, `photo_on_wall`): keep it for a new part.
 
 They are GLSL shaders run on the GPU by the pipeline's shader engine (moderngl, offscreen):
 pixel transitions are one fragment shader; 3D mesh transitions cut the frame into tiles that a vertex
@@ -753,43 +766,17 @@ How it fits together:
 A **theme** is one unified style, so different themes make different kinds of videos while every
 graphic inside a video matches. Each theme has one category per kind of item
 (`contentskills_get_theme {slug}` lists them with how to use each; `contentskills_list_library_items {slug, category}` lists the items). The Library page switches between themes, and a storyboard
-names its theme (`"theme": "neon-coast"`).
+names its theme (`"theme": "signal"`).
 
 | Theme | Look |
 | --- | --- |
 | `modern` | Cutline: leaning plates and a slanted cut across the picture, one very bold condensed face. Black and white, or any of 12 colour sets, or the user's own colours (`palette`). The default. |
-| `neon-coast` | Neon coast at dusk: tilted panels with cut corners on a black page, layered lettering with a dark extruded edge and a sunset fill, violet-to-orange skies, palms and neon script. |
-| `editorial` | Magazine page: colours measured on the footage (daylight paper, aubergine ink, wine, blush), a condensed high-contrast serif with an italic accent word, Didone numerals, small tracked labels, hairline rules and folios; text rises behind a rule, cards glide, soft focus pulls and glides between pictures. Nothing bounces or flashes. |
-| `glass` | Polished frosted glass for fast, professional talking-head edits: milky or smoked glass cards with big rounded corners. Extends `fashion`, so it shares that theme's pieces. |
-| `fashion` | Footage-first and restrained: one white word at a time, letter-by-letter reveals, soft zoom-blur transitions, framed insets. Also the theme for fast edits: operated mock-UI cards, kinetic type, charts read from the project, hard-hitting cuts. |
-| `futuristic` | Sci-fi interface: thin glowing line-work, notched frames, corner brackets, mono readouts; cyan with magenta and amber. |
-| `comic` | Classic print comic: flat primary colours, Ben-Day dots, thick ink, bursts, balloons and caption boxes. |
-| `lifestyle` | Soft and airy: mint-cream paper, warm ink, tight grotesque with serif-italic and handwriting accents, photo frames. |
-| `historical` | Documentary: navy field, torn paper, crimson bars, condensed white capitals, maps and timelines, old-film wear. |
-| `grunge` | Soot black with worn white type, orange and lime accents, torn paper, tape, stamps, marker scribbles, stop-motion boil. |
-| `horror` | Near-black slate, bone-white condensed capitals with one rose-red letter, grain, flicker, camcorder and case-file graphics. Mood only. |
-| `lines-of-light` | Thin lines of light on near-black and deep teal haze: every line has a white core with a red and a blue echo; timelines, waveforms and wireframes drawn in light. |
-| `psychedelic` | UV blacklight poster art: AI-painted grounds (space sky with a ringed planet, moonlit mushroom forest, jellyfish, sparkles) animated by code; Poppins Bold lettering with a dark navy body, thin cyan rim and magenta glow; highlighter yellow on the one emphasised word. Extends `fashion`; also ships Borumi compositions. |
-| `chalkboard` | A maths classroom blackboard: deep green slate with eraser smudges and chalk dust; fat chalk-marker capitals and Caveat handwriting in white chalk, yellow for emphasis, sky and pink for a second and third thing; printouts taped to the board and marked up in chalk; equations and graphs that draw themselves. Extends `fashion`. |
 
-What each theme contains (overlays live in `panels/` in neon-coast, `hud/` in futuristic, `overlays/` elsewhere; the Library page calls them all Overlays). The 11 Effects (set pieces) are shared by every theme and not counted here. `contentskills_list_themes` gives the live counts per category:
+What each theme contains (the Library page calls the pieces in `overlays/` Overlays). The 11 Effects (set pieces) are shared by every theme and not counted here. `contentskills_list_themes` gives the live counts per category:
 
 | Theme | Overlays | Text animations | Filters | Transitions | Fonts | D3 | Three.js | Lottie | Total |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
 | `modern` | 18 | 28 | 8 | 8 | 12 | 10 | 24 | 12 | 120 |
-| `neon-coast` | 14 | 19 | 29 | 11 | 23 | 12 | 8 | 13 | 129 |
-| `editorial` | 32 | 19 | 26 | 14 | 17 | 18 | 6 | 13 | 145 |
-| `glass` | 33 | 19 | 34 | 18 | 12 | 16 | 7 | 12 | 151 |
-| `fashion` | 33 | 19 | 34 | 18 | 12 | 16 | 7 | 12 | 151 |
-| `futuristic` | 23 | 19 | 34 | 20 | 40 | 28 | 22 | 35 | 221 |
-| `comic` | 16 | 19 | 26 | 15 | 13 | 12 | 8 | 13 | 122 |
-| `lifestyle` | 19 | 19 | 28 | 12 | 13 | 12 | 7 | 14 | 124 |
-| `historical` | 15 | 19 | 31 | 13 | 17 | 12 | 7 | 12 | 126 |
-| `grunge` | 14 | 19 | 30 | 14 | 16 | 12 | 7 | 16 | 128 |
-| `horror` | 16 | 19 | 27 | 15 | 16 | 12 | 7 | 15 | 127 |
-| `lines-of-light` | 14 | 19 | 27 | 12 | 15 | 12 | 7 | 12 | 118 |
-| `psychedelic` | 33 | 19 | 34 | 18 | 14 | 16 | 7 | 12 | 153 |
-| `chalkboard` | 35 | 19 | 37 | 20 | 11 | 16 | 7 | 12 | 157 |
 
 - **Text animations** (category `text`) are the same 19 pieces in every theme that has them (11 full-frame title cards, 8
   footage overlays), drawn in that theme's style, so a storyboard can switch themes and keep its text.
@@ -808,7 +795,21 @@ What each theme contains (overlays live in `panels/` in neon-coast, `hud/` in fu
 - **Filters of `game`**: three for a whole video (`grade_clean`, `day_level`, `night_level`), four that turn the world behind the speaker into a game while the
   speaker stays as filmed (`world_pixels`, `world_two_tones`, `world_in_colours`, `paused_world`), and five moments (`power_light`, `boss_room`, `boost`, `all_pixels`,
   `old_tube`), in the colours of the video. They add nothing themselves.
-- **What a piece of `nordic` or `game` needs**: `images` in its catalog entry is the least number of the user's own pictures it shows (props `images`, by their
+- **Filters of `inked`**: `grade_clean`, `old_paper` and `drawn_world` (the person filmed, the room drawn) for a whole video; the others are moments that take the
+  picture into the drawing or bring it back (`world_drawn`, `person_drawn`, `all_drawn`, `pencil_first`, `cut_out`, `rush_past`, `world_in_inks`, `world_in_dots`, `ink_night`).
+- **Filters of `manga`**: `grade_clean`, `grey_world` and `page_world` for a whole video, the person in colour in each; the others are moments. In both themes
+  they add nothing themselves. What draws a frame is in `library/_shared/drawn.py`.
+- **Filters of the seven restrained themes**: three grades for a whole video, and moments that quieten the room, put a wall behind the speaker or glass over a part
+  of the picture; they add nothing themselves. The grades: `magazine` `grade_clean`, `paper_room`, `evening_room`; `notes` `grade_clean`, `daylight`, `warm_desk`;
+  `report` `grade_clean`, `calm_office`, `late_office`; `planner` `grade_clean`, `light_room`, `soft_day`; `label` `grade_clean`, `warm_kitchen`, `green_shade`;
+  `cover` `grade_clean`, `mist`, `dusk`; `signs` `grade_clean`, `clear_day`, `night_road`. What draws a frame is in `library/_shared/calm_effects.py` and `glass.py`.
+- **Filters of the four mood themes**: the same plain ways, for any look of the theme. The grades: `drive` `grade_clean`, `light_cabin`, `night_cabin`; `pocket` `grade_clean`,
+  `sunny_screen`, `evening_screen`; `spell` `grade_clean`, `candle_room`, `castle_night`, `old_page`; `winter` `grade_clean`, `frosty_day`, `by_the_tree`, `warm_home`.
+- **Filters of the five hand-made themes**: the same ways. The grades: `grit` `grade_clean`, `bare_wall`, `basement`, `garage_lamp`; `cutout` `grade_clean`, `light_studio`, `warm_table`;
+  `press` `grade_clean`, `reading_room`, `late_edition`; `days` `grade_clean`, `morning_home`, `warm_film`, `linen_room`; `archive` `grade_clean`, `documentary`, `old_study`, `museum_day`.
+- **Filters of the four genre themes**: the same ways. The grades: `signal` `grade_clean`, `screen_glow`, `dark_desk`, `sea_evening`; `gloss` `grade_clean`, `fitting_light`, `evening_salon`, `window_of_shop`;
+  `lesson` `grade_clean`, `classroom`, `workshop`, `after_school`; `midnight` `grade_clean`, `cold_house`, `deep_night`, `table_lamp`.
+- **What a piece of `nordic`, `game`, `inked`, `manga`, a restrained, a mood, a hand-made or a genre theme needs**: `images` in its catalog entry is the least number of the user's own pictures it shows (props `images`, by their
   address, `/projects/<name>/img/…`); with fewer, the check refuses it instead of showing samples.
 - **Lighting** (group "Lighting" in most themes' filters): 9 relighting setups for footage of a person,
   spotlight, flashlight, silhouette, projector, neon, golden_hour, under_light, low_key and rim (`light_<name>`). Each frame finds the face (YuNet) and
@@ -826,11 +827,13 @@ What each theme contains (overlays live in `panels/` in neon-coast, `hud/` in fu
   in the four looks. `items` are the user's own reels ({src, name, text}). The kit is `solid.js` in the theme's folder.
 - **The shot edited in front of the viewer** (`posteahora-launch`, category `moments`): `one-ask`, `three-asks`, `look-pick` and `plan-yes`, each in the
   four looks. They need the face in the shot, last 4 to 5 seconds and end on the edited shot. `title` and `lines` are the video's own words. Kit: `stage.js`.
-- **Scenes** (your video as the subject; category `moments`, the same 18 in every theme; `contentskills_list_library_items {slug: "shared", category: "moments"}`):
+- **Scenes** (your video as the subject; category `moments`, the same 42 in every theme; `contentskills_list_library_items {slug: "shared", category: "moments"}`):
   for 2.4 to 8 seconds the person's own shot becomes part of a drawn scene and goes on playing inside it: `feed`, `reel-cascade`,
   `edit-timeline`, `raw-to-edit`, `ask`, `script-boards`, `timeline-flight`, `reel-results`, `comment-word`, `three-formats`, `many-from-one` for
-  talking about videos; `word-cut`, `magazine-cover`, `works`, `many-screens`, `freeze-name`, `places`, `two-voices` for any subject. They wear the
-  theme's colours, fonts and shapes. One is an overlay entry: `{"piece": "moments/feed", "start": 4, "end": 8, "cutaway": true, "props": {…}}`,
+  talking about videos; `word-cut`, `magazine-cover`, `works`, `many-screens`, `freeze-name`, `places`, `two-voices` for any subject; `tick-list`, `yes-no`,
+  `big-step`, `tools-around`, `best-three`, `route-stops`, `week-plan` for lists and steps; `poll`, `proof-line`, `share-ring`, `review`,
+  `price-card` for figures and proof; `day-arc`, `chapter-card`, `date-board`, `letter`, `messages`, `podcast`, `live-air` for stories and
+  dates; `box-opens`, `shot-layers`, `falling-row`, `glass-breaks`, `hall` in 3D. They wear the theme's colours, fonts and shapes. One is an overlay entry: `{"piece": "moments/feed", "start": 4, "end": 8, "cutaway": true, "props": {…}}`,
   with `{"start": 4, "end": 8, "hide": true}` in `captionTrack` (the check asks for it). `props.times` puts its steps on the words. The live
   preview plays them with the clip; where the person is cut out, the preview's outline is rough and the finished video's is exact.
   In the made video each frame of the shot is taken first, after the zooms, the look and the layout (`pipeline/shots.mjs`), and kept.
@@ -838,24 +841,9 @@ What each theme contains (overlays live in `panels/` in neon-coast, `hud/` in fu
   dial) and is an entry in `effects`. The older scripted effects of the same idea (`neon_poster`, `reel_flythrough`, `feed_scroll` and the rest, in
   `library/_shared/signature.py`) are off the menu and still play in videos that name them. That file also holds two looks, `cop_lights`
   (group Lighting) and `color_grade` (group Look), listed in every theme's filters.
-- **Edit effects** (`contentskills_list_library_items {slug: "shared", category: "edit-fx"}`, code in
-  `library/_shared/edit_fx.py` with one file per effect in `library/_shared/edit-fx/`): full-frame looks that keep
-  the person's cut-out in front — `layers_3d`, `sunset_rise`, `scrapbook_cutout`, `neon_storyboard`, `title_slice`,
-  `giant_city`, `schedule_week`; and seven in real 3D (three.js objects in front of and behind the person, with
-  shadows on both; `library/_shared/edit3d.py`, one file each in `library/_shared/edit-fx/3d/`, how to write one in its
-  README) — `claw_machine`, `foil_inflate`, `gift_unbox`, `glass_shatter`, `block_castle`, `origami_flock`,
-  `domino_platforms`, plus thirteen more in the groups Screens (`inbox_bury`, `voice_wall`, `keys_spell`, `windows_snap`,
-  `focus_lens`, `route_map`, `relay_slab`) and Art (`marble_statue`, `popart_print`, `mosaic_flood`, `woodblock_print`,
-  `oil_portrait`, `stained_glass`); and thirty designed in HTML and SVG (`library/_shared/edit-fx/web/`, one file each, how to write one in
-  its README; the same browser bridge, `edit3d.py`): huge type, charts, cards and panels behind the head and under the face,
-  every piece entering with overshoot, in the groups Type (`myth_marker`, `hot_take_fire`, `unpopular_acid`, `stop_doing_tape`,
-  `secret_redacted`, `hook_bigtype`), List (`steps_numeral`, `checklist_notebook`, `cheat_sheet_chalk`, `toolkit_dock`,
-  `do_dont_cards`, `pros_cons_split`), Data (`proof_glass`, `gauge_dial`, `poll_glass`, `milestone_chrome`, `streak_grid`,
-  `top_3_podium`), Object (`launch_shipping`, `podcast_wave`, `newsletter_airmail`, `live_onair`, `bts_film`, `collab_venn`)
-  and Story (`roadmap_metro`, `routine_sunpath`, `series_part_rail`, `chapter_cinema`, `coming_soon_splitflap`,
-  `notes_app_phone`); 3.4 s each, laid out for a medium shot (the front layer slides under the chin in a closer one). Every word on screen is an option in `"props"` (see the catalog), e.g.
-  `{"name": "giant_city", "at": 2, "seconds": 3, "where": "all", "amount": 1, "props": {"word": "EDIT"}}`.
-  Ask for them in plain words ("put the city effect at 2 seconds with the word LAUNCH").
+- **Edit effects, off the menu.** The older full-frame effects (`library/_shared/edit_fx.py`, `edit3d.py` and `edit-fx/`, `element_fx.py`,
+  `overlay_fx.py`: `giant_city`, `poll_glass`, `coin_rain` and the rest) each brought a look of their own. The scenes above do their work in the
+  theme's look, so agents are no longer offered the effects (`"hidden"` in `library/quality.json`). A video that names one still plays it.
 - **Shared by all themes:** the `shared` collection (`contentskills_list_themes` lists it; its categories include
   `sfx`, `signature` and `voiceover`): the piece loader, caption engine, effects and transition engines, sample clip,
   and the models (face detector, person segmenter) run on the workers.
@@ -895,7 +883,18 @@ of its base theme. `ui/claude` is the Claude mobile app (Code tab, dark): its dr
 Tight, top bar with the Chat | Code toggle, iOS keyboard with key pop-ups, icons, the spark, and its
 `overlays` category holds the screens: `composer`, `chat`, `stamp`, `greeting`, `endcard` (see
 `contentskills_list_library_items {slug: "ui/claude", category: "overlays"}`). Use one with
-`{"piece": "overlays/composer", "theme": "ui/claude", "props": {...}}`. `ui/chatgpt` is the ChatGPT mobile app (light):
-its kit has its colours, the phone screen, the top bar with the Chat | Work toggle, the reply bar, the iOS keyboard and the
-icons, and `overlays` holds `composer` (a picture attached, a message or slash command typed) and `chat` (your message,
-then a picture being made or an answer streaming in). Its `accent` prop is the app's accent colour.
+`{"piece": "overlays/composer", "theme": "ui/claude", "props": {...}}`.
+
+`ui/apps`, **App screens**, is every other app, in one style: 29 windows over the speaker, with the head and shoulders
+always in the picture and the room out of focus behind. Claude and AI (`claude-ask`, `claude-work`, `claude-code`,
+`claude-done`, `chat-ask`, `chat-picture`, `chat-command`), a blog (`comments`, `direct`, `insights`, `profile`, `video-page`, `networks`,
+`notices`, `watch-next`), work (`search`, `mail`, `calendar`, `notes`, `table`, `browser`, `app-store`), a shop and its clients
+(`checkout`, `booking`, `map-place`, `balance`, `three-tiers`, `two-prices`, `switch-over`). They are scenes (`moments/…`), drawn from
+the shot itself: put one in `overlays` with `"theme": "ui/apps"`, `"cutaway": true`, `start`, `end` and the props its
+catalog entry names, and hide the captions while it is up. Windows that follow one another on a cut take `"joined": [before, after]`: true where
+a neighbour stands, so the window stays and only what is in it changes; such a window runs 0.8 to 20 s, and with `"captionsOnGraphics": true` the
+captions may run under it. The words, names and prices are always the video's own, never the samples. They copy no
+company's screen: the name of the app is written on the window.
+
+The kits `ui/chatgpt`, `ui/instagram`, `ui/reel-kit`, `ui/watchlist`, `ui/bad-good-great` and `ui/reaction-demo` are
+retired: videos that name them still draw, new videos use `ui/apps`.

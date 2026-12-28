@@ -1,0 +1,126 @@
+{
+  "id": "transitions",
+  "title": "Transitions",
+  "summary": "Twelve transitions of the theme's own. Each is made for one pair of pictures (the speaker, a screen of words or figures, a picture).",
+  "usage": "A plain cut is the default; a transition stands where the thought changes, two or three in 30 seconds. Choose by what is on each side of the cut (the groups). In a footage storyboard, at the cut where a full-screen cutaway starts or ends, or at a jump cut: \"transitions\": [{\"name\": \"arrow_right\", \"at\": 7.8, \"seconds\": 0.7}]. On a shot (the transition INTO it from the shot before): {\"transition\": {\"name\": \"yellow_sign\", \"seconds\": 0.7}}. Keep each near the length it names. Shaders: transitions/theme_transitions.py.",
+  "groups": [
+    "Speaker to picture",
+    "Speaker to screen",
+    "Screen to screen",
+    "Screen to picture",
+    "Screen to speaker",
+    "Picture to screen",
+    "Picture to picture",
+    "Picture to speaker"
+  ],
+  "items": [
+    {
+      "id": "chevrons",
+      "name": "Chevrons",
+      "group": "Speaker to picture",
+      "src": "clips/chevrons.mp4",
+      "portrait": true,
+      "seconds": 0.8,
+      "description": "The chevrons of a sharp bend run over the frame, the next picture after them. For a sudden turn."
+    },
+    {
+      "id": "stop_opens",
+      "name": "The stop opens",
+      "group": "Speaker to picture",
+      "src": "clips/stop_opens.mp4",
+      "portrait": true,
+      "seconds": 0.8,
+      "description": "A stop of the route opens into the next picture. For: we are here."
+    },
+    {
+      "id": "arrow_right",
+      "name": "Arrow",
+      "group": "Speaker to screen",
+      "src": "clips/arrow_right.mp4",
+      "portrait": true,
+      "seconds": 0.8,
+      "description": "The next picture comes behind the point of an arrow, yellow and black before it. The signature of the theme."
+    },
+    {
+      "id": "yellow_sign",
+      "name": "Yellow sign",
+      "group": "Speaker to screen",
+      "src": "clips/yellow_sign.mp4",
+      "portrait": true,
+      "seconds": 0.7,
+      "description": "A yellow sign rises over the picture and goes on up. For a new chapter, a rule."
+    },
+    {
+      "id": "route",
+      "name": "Next stop",
+      "group": "Screen to screen",
+      "src": "clips/route.mp4",
+      "portrait": true,
+      "seconds": 0.9,
+      "description": "The route goes on: this picture leaves upwards, a stop passes, the next one comes. For steps and plans."
+    },
+    {
+      "id": "sign_window",
+      "name": "On the sign",
+      "group": "Screen to picture",
+      "src": "clips/sign_window.mp4",
+      "portrait": true,
+      "seconds": 0.9,
+      "description": "The picture steps back to a window on a yellow sign, the next one takes its place. For examples and places."
+    },
+    {
+      "id": "lane",
+      "name": "Lane line",
+      "group": "Screen to speaker",
+      "src": "clips/lane.mp4",
+      "portrait": true,
+      "seconds": 0.6,
+      "description": "A yellow line on a slant crosses the frame and leaves the next picture behind it. The quietest one, for every day."
+    },
+    {
+      "id": "go_back",
+      "name": "Way back",
+      "group": "Screen to speaker",
+      "src": "clips/go_back.mp4",
+      "portrait": true,
+      "seconds": 0.8,
+      "description": "The arrow points back: the next picture comes from the right. For: let us go back, how it was before."
+    },
+    {
+      "id": "boards",
+      "name": "Three boards",
+      "group": "Picture to screen",
+      "src": "clips/boards.mp4",
+      "portrait": true,
+      "seconds": 0.8,
+      "description": "Three boards slide in one under another and become the next picture. For a list, a choice."
+    },
+    {
+      "id": "board_turns",
+      "name": "Board turns",
+      "group": "Picture to picture",
+      "src": "clips/board_turns.mp4",
+      "portrait": true,
+      "seconds": 0.9,
+      "description": "The picture is a board on a post: it turns round, and the next one is on the other side. For the other side of a thing."
+    },
+    {
+      "id": "along_the_road",
+      "name": "Along the road",
+      "group": "Picture to picture",
+      "src": "clips/along_the_road.mp4",
+      "portrait": true,
+      "seconds": 0.6,
+      "description": "The next picture pushes this one out along the road. For one thing after another."
+    },
+    {
+      "id": "lift_doors",
+      "name": "Doors",
+      "group": "Picture to speaker",
+      "src": "clips/lift_doors.mp4",
+      "portrait": true,
+      "seconds": 0.8,
+      "description": "Two doors close over the picture and open at the next one. For another place, another day."
+    }
+  ]
+}

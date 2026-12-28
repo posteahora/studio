@@ -1,0 +1,110 @@
+{
+  "id": "effects",
+  "title": "Filters",
+  "summary": "Twelve filters: three grades for a whole video, and the rest for a phrase or a moment. In a grade the face keeps its live, natural light and colour. A filter adds no things of its own.",
+  "usage": "Every video takes one grade as its look: \"footage\": {\"look\": {\"name\": \"light_studio\", \"amount\": 1}}; \"warm_table\" is for food and things made by hand. A moment has a reason in the words, one or two in a video, never two at once: {\"name\": \"paper_wall\", \"at\": 2.4, \"seconds\": 2.6, \"where\": \"all\", \"amount\": 1}. They come, hold and go within their seconds: give them 2 to 4. They take their colours from the set the video wears. Any look of the theme takes any of them.",
+  "groups": [
+    "Whole video",
+    "One phrase",
+    "A moment",
+    "Frosted glass"
+  ],
+  "items": [
+    {
+      "id": "grade_clean",
+      "name": "Clean light",
+      "group": "Whole video",
+      "src": "clips/grade_clean.mp4",
+      "portrait": true,
+      "description": "The clip put right and nothing more: its cast taken out, the face brought up, a little depth."
+    },
+    {
+      "id": "light_studio",
+      "name": "Light studio",
+      "group": "Whole video",
+      "src": "clips/light_studio.mp4",
+      "portrait": true,
+      "description": "The room goes light and calm, as in a studio by day; the face keeps its natural light and colour."
+    },
+    {
+      "id": "warm_table",
+      "name": "Sun on the table",
+      "group": "Whole video",
+      "src": "clips/warm_table.mp4",
+      "portrait": true,
+      "description": "Warm light from a window at one side; the face stays natural."
+    },
+    {
+      "id": "paper_wall",
+      "name": "Coloured paper behind",
+      "group": "One phrase",
+      "src": "clips/paper_wall.mp4",
+      "portrait": true,
+      "description": "The room becomes a sheet of coloured paper; the person stays as they are. The signature of the theme."
+    },
+    {
+      "id": "bright_paper",
+      "name": "Bright paper behind",
+      "group": "One phrase",
+      "src": "clips/bright_paper.mp4",
+      "portrait": true,
+      "description": "The room becomes a sheet of the bright paper. For good news, a joke, a dish."
+    },
+    {
+      "id": "white_paper",
+      "name": "Light paper behind",
+      "group": "One phrase",
+      "src": "clips/white_paper.mp4",
+      "portrait": true,
+      "description": "The room becomes a light sheet; everything looks at the person."
+    },
+    {
+      "id": "two_inks",
+      "name": "Print in one ink",
+      "group": "One phrase",
+      "src": "clips/two_inks.mp4",
+      "portrait": true,
+      "description": "The picture becomes a print in the colour of the theme on light paper, and comes back."
+    },
+    {
+      "id": "bright_print",
+      "name": "Print on bright paper",
+      "group": "One phrase",
+      "src": "clips/bright_print.mp4",
+      "portrait": true,
+      "description": "The picture becomes a dark print on bright paper. For a chapter, a memory."
+    },
+    {
+      "id": "soft_behind",
+      "name": "Soft behind",
+      "group": "One phrase",
+      "src": "clips/soft_behind.mp4",
+      "portrait": true,
+      "description": "The room goes out of focus, as behind a portrait lens; the person stays sharp."
+    },
+    {
+      "id": "cut_window",
+      "name": "Window in a print",
+      "group": "A moment",
+      "src": "clips/cut_window.mp4",
+      "portrait": true,
+      "description": "A window round the speaker stays live, and round it is a print of the picture."
+    },
+    {
+      "id": "round_hole",
+      "name": "Round hole",
+      "group": "A moment",
+      "src": "clips/round_hole.mp4",
+      "portrait": true,
+      "description": "One round hole round the speaker, and the rest is behind milky paper. For a secret, a detail."
+    },
+    {
+      "id": "glass_below",
+      "name": "Glass below",
+      "group": "Frosted glass",
+      "src": "clips/glass_below.mp4",
+      "portrait": true,
+      "description": "Frosted glass rises to the chest; the head stays clear."
+    }
+  ]
+}

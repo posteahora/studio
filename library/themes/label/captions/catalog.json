@@ -1,0 +1,120 @@
+{
+  "id": "captions",
+  "title": "Captions",
+  "summary": "Twelve caption styles: straight labels, narrow capitals, a quiet serif. Two rows at most, and one word never takes the whole width.",
+  "usage": "In a storyboard: {\"captions\": \"paper\"}. One style for the body of the video and at most one other for a single strong line, on the \"captionTrack\": those under \"One strong line\" are for that. Styles: library/themes/label/captions/styles.js.",
+  "groups": [
+    "Every day",
+    "Quiet",
+    "One strong line"
+  ],
+  "items": [
+    {
+      "id": "paper",
+      "name": "Paper label",
+      "group": "Every day",
+      "piece": "captions/paper",
+      "font": "Barlow Condensed",
+      "description": "Dark capitals on a white label with straight corners. The everyday style of the theme.",
+      "backed": true
+    },
+    {
+      "id": "framed",
+      "name": "Label in a frame",
+      "group": "Every day",
+      "piece": "captions/framed",
+      "font": "Barlow Condensed",
+      "description": "A white label with one thin line inside its edge. For names of dishes, goods, chapters.",
+      "backed": true
+    },
+    {
+      "id": "green",
+      "name": "Coloured label",
+      "group": "One strong line",
+      "piece": "captions/green",
+      "font": "Barlow Condensed",
+      "description": "Light capitals on a label in the colour, a thin line inside. For the main thought.",
+      "backed": true
+    },
+    {
+      "id": "caps-serif",
+      "name": "Capitals and serif",
+      "group": "Every day",
+      "piece": "captions/caps-serif",
+      "font": "Barlow Condensed",
+      "description": "The first row in capitals, the second in a warm serif. For a dish and how it is made, a thing and why.",
+      "backed": true
+    },
+    {
+      "id": "serif-line",
+      "name": "Warm serif",
+      "group": "Quiet",
+      "piece": "captions/serif-line",
+      "font": "Young Serif",
+      "description": "The serif on a white strip, a line in the colour under the word being said. For stories and origins.",
+      "backed": true
+    },
+    {
+      "id": "yellow",
+      "name": "Yellow label",
+      "group": "One strong line",
+      "piece": "captions/yellow",
+      "font": "Barlow Condensed",
+      "description": "Dark capitals on a field of the second colour. For prices and the call to act.",
+      "backed": true
+    },
+    {
+      "id": "shelf",
+      "name": "Shelf strips",
+      "group": "Quiet",
+      "piece": "captions/shelf",
+      "font": "Barlow Condensed",
+      "description": "Each row on a strip of its own, coloured and yellow. For lists, steps, parts.",
+      "backed": true
+    },
+    {
+      "id": "stamped",
+      "name": "Marked word",
+      "group": "One strong line",
+      "piece": "captions/stamped",
+      "font": "Barlow Condensed",
+      "description": "A white label, the word being said on a field of the colour. For ingredients and facts.",
+      "backed": true
+    },
+    {
+      "id": "open-caps",
+      "name": "Capitals on the picture",
+      "group": "Quiet",
+      "piece": "captions/open-caps",
+      "font": "Barlow Condensed",
+      "description": "White capitals on the picture itself, the word being said in yellow. For a plain background."
+    },
+    {
+      "id": "dish",
+      "name": "Main word",
+      "group": "Every day",
+      "piece": "captions/dish",
+      "font": "Barlow Condensed",
+      "description": "The main word large in capitals on a white label, the others in the serif over it. For a dish, a product, a price.",
+      "backed": true
+    },
+    {
+      "id": "one-label",
+      "name": "One word",
+      "group": "One strong line",
+      "piece": "captions/one-label",
+      "font": "Barlow Condensed",
+      "description": "One word at a time on a label with a thin line. For hooks and short lists.",
+      "backed": true
+    },
+    {
+      "id": "small-print",
+      "name": "Small print",
+      "group": "Quiet",
+      "piece": "captions/small-print",
+      "font": "Young Serif",
+      "description": "Small serif words between two thin lines on a white strip. The quietest one, for long explanations.",
+      "backed": true
+    }
+  ]
+}

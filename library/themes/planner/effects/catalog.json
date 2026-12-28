@@ -1,0 +1,110 @@
+{
+  "id": "effects",
+  "title": "Filters",
+  "summary": "Twelve filters: three grades for a whole video, and nine for a phrase or a moment. In a grade the face keeps its live, natural light and colour. A filter adds no things of its own.",
+  "usage": "Every video takes one grade as its look: \"footage\": {\"look\": {\"name\": \"grade_clean\", \"amount\": 1}}. A moment has a reason in the words, one or two in a video, never two at once: {\"name\": \"card_window\", \"at\": 2.4, \"seconds\": 2.6, \"where\": \"all\", \"amount\": 1}. They come, hold and go within their seconds: give them 2 to 4. They take their colours from the set the video wears. Words that stand on glass are overlays of their own.",
+  "groups": [
+    "Whole video",
+    "Frosted glass",
+    "One phrase",
+    "A moment"
+  ],
+  "items": [
+    {
+      "id": "grade_clean",
+      "name": "Clean light",
+      "group": "Whole video",
+      "src": "clips/grade_clean.mp4",
+      "portrait": true,
+      "description": "The clip put right and nothing more: its cast taken out, the face brought up, a little depth."
+    },
+    {
+      "id": "light_room",
+      "name": "Light room",
+      "group": "Whole video",
+      "src": "clips/light_room.mp4",
+      "portrait": true,
+      "description": "The room goes light and calm; the face keeps its natural colour."
+    },
+    {
+      "id": "soft_day",
+      "name": "Soft day",
+      "group": "Whole video",
+      "src": "clips/soft_day.mp4",
+      "portrait": true,
+      "description": "A breath of the soft colour of the theme in the room."
+    },
+    {
+      "id": "card_window",
+      "name": "Card round the speaker",
+      "group": "Frosted glass",
+      "src": "clips/card_window.mp4",
+      "portrait": true,
+      "description": "The speaker stays in a rounded card, and round it is frosted glass. The signature of the theme."
+    },
+    {
+      "id": "soft_wall",
+      "name": "Soft wall",
+      "group": "One phrase",
+      "src": "clips/soft_wall.mp4",
+      "portrait": true,
+      "description": "The room becomes a wall in the soft colour of the theme. For a new step."
+    },
+    {
+      "id": "yellow_wall",
+      "name": "Yellow wall",
+      "group": "One phrase",
+      "src": "clips/yellow_wall.mp4",
+      "portrait": true,
+      "description": "The room becomes a wall in the second colour. For a tip or a price."
+    },
+    {
+      "id": "pale_print",
+      "name": "Pale print",
+      "group": "One phrase",
+      "src": "clips/pale_print.mp4",
+      "portrait": true,
+      "description": "The picture becomes a pale print and comes back. For how it was before."
+    },
+    {
+      "id": "light_below",
+      "name": "Card below",
+      "group": "A moment",
+      "src": "clips/light_below.mp4",
+      "portrait": true,
+      "description": "Under the chin the picture goes into the light of the page: a place for a list."
+    },
+    {
+      "id": "soft_behind",
+      "name": "Soft behind",
+      "group": "One phrase",
+      "src": "clips/soft_behind.mp4",
+      "portrait": true,
+      "description": "The room goes out of focus, as behind a portrait lens; the person stays sharp."
+    },
+    {
+      "id": "glass_left",
+      "name": "Glass on the left",
+      "group": "Frosted glass",
+      "src": "clips/glass_left.mp4",
+      "portrait": true,
+      "description": "Frosted glass slides in from the left to the middle, and the person makes room for a list."
+    },
+    {
+      "id": "glass_below",
+      "name": "Glass below",
+      "group": "Frosted glass",
+      "src": "clips/glass_below.mp4",
+      "portrait": true,
+      "description": "Frosted glass rises to the chest; the head stays clear."
+    },
+    {
+      "id": "glass_all",
+      "name": "All behind glass",
+      "group": "Frosted glass",
+      "src": "clips/glass_all.mp4",
+      "portrait": true,
+      "description": "The whole frame goes behind frosted glass: a quiet ground for a title."
+    }
+  ]
+}

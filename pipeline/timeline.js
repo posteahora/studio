@@ -672,8 +672,10 @@ export const isMoment = overlay => typeof overlay?.piece === 'string' && overlay
 function momentProblems(o, name, storyboard) {
   const out = [], length = o.end - o.start, hidden = (Array.isArray(storyboard.captionTrack) ? storyboard.captionTrack : []).some(c => c?.hide && c.start <= o.start + .25 && c.end >= o.end - .25);
   if (o.cutaway !== true || o.region || o.behind || o.raise) out.push(`${name}: a moment is the whole picture: give it "cutaway": true, and no "region", "behind" or "raise".`);
-  if (length < 2.4 || length > 8) out.push(`${name}: a moment runs 2.4 to 8 seconds (4 is its own pace), this one ${+length.toFixed(2)} s.`);
-  if (storyboard.captions && !hidden) out.push(`${name}: a moment has words of its own, and the captions would lie over them. Add {"start": ${o.start}, "end": ${o.end}, "hide": true} to "captionTrack".`);
+  // Windows of App screens that follow one another on a cut ("joined") do not arrive and leave each time: one may be short, or stand long.
+  const joined = o.theme === 'ui/apps' && Array.isArray(o.props?.joined);
+  if (joined ? length < .8 || length > 20 : length < 2.4 || length > 8) out.push(joined ? `${name}: a joined app screen runs 0.8 to 20 seconds, this one ${+length.toFixed(2)} s.` : `${name}: a moment runs 2.4 to 8 seconds (4 is its own pace), this one ${+length.toFixed(2)} s.`);
+  if (storyboard.captions && !hidden && !(joined && storyboard.captionsOnGraphics === true)) out.push(`${name}: a moment has words of its own, and the captions would lie over them. Add {"start": ${o.start}, "end": ${o.end}, "hide": true} to "captionTrack".`);
   const other = (Array.isArray(storyboard.overlays) ? storyboard.overlays : []).find(p => isObject(p) && p !== o && isMoment(p) && p.start < o.end && o.start < p.end);
   if (other) out.push(`${name}: another moment ("${other.piece}") plays at the same time. Give each its own stretch.`);
   return out;

@@ -33,8 +33,9 @@ const rest = on => { resting = on; for (const v of started) on ? v.pause() : run
 let asked = null, obey = null;
 addEventListener('message', e => { asked = e.data; obey?.(asked); });
 try {
-  const props = params.has('props') ? JSON.parse(params.get('props')) : undefined, theme = params.get('theme') || undefined;
-  let piece = await loadPiece(el, id, props, theme), clips = null;
+  const props = params.has('props') ? JSON.parse(params.get('props')) : undefined, theme = params.get('theme') || undefined, look = params.get('variant');
+  const load = (into, own = props) => loadPiece(into, id, own, theme, null, null, look);
+  let piece = await load(el), clips = null;
   if (piece.meta?.wraps && params.has('clear')) {
     piece.dispose?.(); el.textContent = '';
     const add = (tag, attrs = {}) => el.appendChild(Object.assign(document.createElement(tag), attrs));
@@ -42,7 +43,7 @@ try {
     const back = add('div', {className: 'layer'});
     const person = add('video', {src: './sample/person.webm', muted: true, loop: true, playsInline: true, preload: 'auto'});
     const front = add('div', {className: 'layer'});
-    const halves = [await loadPiece(back, id, {...props, part: 'back'}, theme), await loadPiece(front, id, {...props, part: 'front'}, theme)];
+    const halves = [await load(back, {...props, part: 'back'}), await load(front, {...props, part: 'front'})];
     piece = {...halves[0], seek: t => halves.forEach(h => h.seek(t))};
     clips = {clip, person};
   }

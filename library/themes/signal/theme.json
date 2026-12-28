@@ -1,0 +1,183 @@
+{
+  "id": "signal",
+  "title": "Signal",
+  "summary": "Light on dark glass. Three looks: thin lines of an interface, a terminal at night, a coast at dusk under neon. Twelve colour sets. For technology, artificial intelligence, apps, games, music, cars, nightlife, launches.",
+  "preview": [
+    "moments/cover-page:bridge@1.7",
+    "text/number:terminal",
+    "effects/signal_wall + overlays/growth:bridge",
+    "transitions/typed_over",
+    "text/statement:coast@1.6",
+    "d3/ring:bridge@1.4",
+    "moments/cover-page:coast@1.7",
+    "three/podium:coast@1.4"
+  ],
+  "categories": [
+    "text",
+    "moments",
+    "overlays",
+    "d3",
+    "three",
+    "transitions",
+    "effects",
+    "fonts",
+    "captions"
+  ],
+  "pieceFonts": [
+    "500 20px Oxanium",
+    "400 20px \"Share Tech Mono\"",
+    "700 20px \"JetBrains Mono\"",
+    "500 20px \"JetBrains Mono\"",
+    "400 20px \"Tilt Neon\"",
+    "500 20px Saira",
+    "700 20px Orbitron",
+    "500 20px Orbitron",
+    "600 20px \"Exo 2\"",
+    "500 20px \"Exo 2\"",
+    "500 20px \"Space Grotesk\"",
+    "400 20px \"Space Mono\""
+  ],
+  "look": {
+    "surface": "#07131A",
+    "ink": "#E4F1F3",
+    "dim": "#5A6070",
+    "line": "#E4F1F3",
+    "accent": "#1C8CA8",
+    "accent2": "#F2B35A",
+    "head": "Oxanium",
+    "headWeight": 500,
+    "body": "Share Tech Mono",
+    "mono": "Share Tech Mono",
+    "card": "flat",
+    "radius": 12
+  },
+  "colors": {
+    "paper": "#07131a",
+    "card": "#ffffff",
+    "ink": "#e4f1f3",
+    "dim": "#5a6070",
+    "line": "#e4f1f3",
+    "blue": "#1c8ca8"
+  },
+  "frame": {
+    "background": "#07131A",
+    "headingFont": "Oxanium",
+    "headingColor": "#E4F1F3",
+    "ground": "dark"
+  },
+  "palettes": [
+    {
+      "id": "ice-and-amber",
+      "title": "Ice and amber",
+      "main": "#1C8CA8",
+      "dark": "#07131A",
+      "light": "#E4F1F3",
+      "second": "#F2B35A"
+    },
+    {
+      "id": "green-phosphor",
+      "title": "Green phosphor",
+      "main": "#1F8F5F",
+      "dark": "#07130E",
+      "light": "#E2F2E8",
+      "second": "#9BE86A"
+    },
+    {
+      "id": "sunset",
+      "title": "Sunset",
+      "main": "#C9517E",
+      "dark": "#17101F",
+      "light": "#F7E9E6",
+      "second": "#FFB45E"
+    },
+    {
+      "id": "deep-sea",
+      "title": "Deep sea",
+      "main": "#1F6FB8",
+      "dark": "#081220",
+      "light": "#E3EDF7",
+      "second": "#6FD8E8"
+    },
+    {
+      "id": "copper-wire",
+      "title": "Copper wire",
+      "main": "#B0632E",
+      "dark": "#15100C",
+      "light": "#F3E9DF",
+      "second": "#F0C36A"
+    },
+    {
+      "id": "lime-signal",
+      "title": "Lime signal",
+      "main": "#5E8A1C",
+      "dark": "#0D120A",
+      "light": "#EEF3E2",
+      "second": "#D3EE4E"
+    },
+    {
+      "id": "night-flight",
+      "title": "Night flight",
+      "main": "#4A63C8",
+      "dark": "#0B0F1E",
+      "light": "#E6EAF6",
+      "second": "#F5C86A"
+    },
+    {
+      "id": "rose-neon",
+      "title": "Rose neon",
+      "main": "#C24A93",
+      "dark": "#160D18",
+      "light": "#F6E6F0",
+      "second": "#7FD9F0"
+    },
+    {
+      "id": "radar",
+      "title": "Radar",
+      "main": "#2A8C7C",
+      "dark": "#071614",
+      "light": "#E1F1ED",
+      "second": "#F0A860"
+    },
+    {
+      "id": "white-light",
+      "title": "White light",
+      "main": "#5D7A8C",
+      "dark": "#0C1115",
+      "light": "#EEF2F4",
+      "second": "#CFE6F2"
+    },
+    {
+      "id": "orange-display",
+      "title": "Orange display",
+      "main": "#C2611B",
+      "dark": "#140E09",
+      "light": "#F6ECE2",
+      "second": "#FFC24D"
+    },
+    {
+      "id": "ultraviolet",
+      "title": "Ultraviolet",
+      "main": "#6C52C9",
+      "dark": "#0F0C1C",
+      "light": "#EAE6F6",
+      "second": "#F2A0C8"
+    }
+  ],
+  "variants": [
+    {
+      "id": "bridge",
+      "title": "Interface",
+      "description": "A dark ground, panels with a cut corner in thin lit lines, scales and corner marks. For technology, science, cars, artificial intelligence."
+    },
+    {
+      "id": "terminal",
+      "title": "Terminal",
+      "description": "One colour of light on black, frames of a console, words that are typed. For programmers, tools, automation, tutorials."
+    },
+    {
+      "id": "coast",
+      "title": "Neon coast",
+      "description": "A low sun over the sea, letters of neon, dark plates with a bright edge. For music, travel, games, events."
+    }
+  ]
+}
