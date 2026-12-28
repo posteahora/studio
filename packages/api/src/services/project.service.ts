@@ -27,6 +27,10 @@ export interface ProjectService {
   saveStoryboard(userId: string, name: string, input: { storyboard: JsonObject; plan?: JsonObject | null; expectedRevision?: number; source?: Source }): Promise<ProjectResult>;
   approve(userId: string, name: string, revision: number): Promise<ProjectResult>;
   revokeApproval(userId: string, name: string): Promise<ProjectResult>;
+  /** Tells the agent waiting on the project what the user pressed. False when none is waiting, null when there is no such project. */
+  press(userId: string, name: string, what: 'changes' | 'video'): Promise<boolean | null>;
+  /** What was pressed since the agent last asked, told once. The agent counts as waiting for a few seconds more. */
+  waitForPress(userId: string, name: string): Promise<{ pressed: 'changes' | 'video' | null } | null>;
   listRevisions(userId: string, name: string): Promise<{ revision: number; source: string; createdAt: string }[] | null>;
   restoreRevision(userId: string, name: string, revision: number): Promise<ProjectResult>;
   /** Freezes the current video as the final one, through `keep`, which copies the file. */
@@ -216,6 +220,9 @@ export function makeProjectService(deps: {
       const saved = await store.setApproval(userId, name, null);
       return saved ? detail(userId, saved) : { t: 'not_found' };
     },
+
+    press: (userId, name, what) => store.press(userId, name, what),
+    waitForPress: (userId, name) => store.waitForPress(userId, name),
 
     async listRevisions(userId, name) {
       const record = await store.get(userId, name);

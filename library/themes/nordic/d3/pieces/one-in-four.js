@@ -7,8 +7,8 @@ export const defaults = {title: 'Out of 100 people', value: 25, notes: ['buy', '
 
 export const mount = piece(defaults, {
   draw({paper, titled, up, ups, R, K, M, grey, wide, range, ease, part, clamp}, {title, value, notes}, t) {
-    const v = Math.round(clamp(value, 0, 100)), q = part(t, 1.5, .9), x = 24 + wide(v, 92) + 18;
-    return paper() + titled(t, title) + range(100).map(i => { const c = i % 20, r = Math.floor(i / 20), h = 30 * ease(t, .3 + (c + r * 3) * .02, .4), on = i < v * q; return R(24 + c * 15.9, 190 + r * 42 - h, on ? 3 : HAIR_THIN, h, on ? M : grey); }).join('') + up(24, 470, v, 92, K, t, 1.6) + ups(x, 444, notes[0], K, t, 1.8) + ups(x, 468, notes[1], K, t, 1.9);
+    const v = Math.round(clamp(value, 0, 100)), q = part(t, 1.5, .9), x = 24 + wide(v, 84) + 14;
+    return paper() + titled(t, title) + range(100).map(i => { const c = i % 20, r = Math.floor(i / 20), h = 30 * ease(t, .3 + (c + r * 3) * .02, .4), on = i < v * q; return R(24 + c * 13.6, 190 + r * 42 - h, on ? 3 : HAIR_THIN, h, on ? M : grey); }).join('') + up(24, 470, v, 84, K, t, 1.6) + ups(x, 444, notes[0], K, t, 1.8) + ups(x, 468, notes[1], K, t, 1.9);
   },
   beats: [.3, 1.6],
 });

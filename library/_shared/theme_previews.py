@@ -3,8 +3,8 @@
 
 A filter: a grade (the group "Whole video") comes in over the raw sample clip behind an upright line, a treatment for a
 moment runs over the clean grade, as in a video. A transition stands between the two pictures its group names: the sample
-clip, a screen of the theme (recorded by theme_preview_screens.mjs, which needs Node and Playwright's Chromium) or a drawn
-place; it runs as the pipeline runs it: A moves up to the cut, B from the cut on.
+clip, a screen of the theme (recorded by theme_preview_screens.mjs, which needs Node and Playwright's Chromium) or a
+photograph; it runs as the pipeline runs it: A moves up to the cut, B from the cut on.
 """
 import json, subprocess, sys, tempfile, threading
 from functools import partial
@@ -19,8 +19,8 @@ import shader_transitions
 from effects_engine import effect, load_theme, measured
 
 W, H, FPS = 540, 960, 30
-GROUPS = {'Speaker to picture': ('speaker', 'living-room'), 'Speaker to screen': ('speaker', 'steps'), 'Screen to screen': ('steps', 'towers'), 'Screen to picture': ('steps', 'kitchen'),
-          'Picture to screen': ('house', 'steps'), 'Picture to picture': ('kitchen', 'house'), 'Picture to speaker': ('living-room', 'speaker'), 'Screen to speaker': ('towers', 'speaker')}
+GROUPS = {'Speaker to picture': ('speaker', 'cafe'), 'Speaker to screen': ('speaker', 'steps'), 'Screen to screen': ('steps', 'towers'), 'Screen to picture': ('steps', 'bread'),
+          'Picture to screen': ('dough', 'steps'), 'Picture to picture': ('old-town', 'beach'), 'Picture to speaker': ('market', 'speaker'), 'Screen to speaker': ('towers', 'speaker')}
 SCREENS = ('steps', 'towers')                                # text/steps and d3/towers, each in the look the transition is made for
 
 

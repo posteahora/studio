@@ -32,7 +32,7 @@ beforeEach(async () => {
 afterEach(() => rm(home, { recursive: true, force: true }));
 
 const sha = (text: string) => createHash('sha256').update(text).digest('hex');
-const add = (file: string, contents: string, path = 'raw/take.mp4') => addFile.run({ name: 'demo', file, sha256: sha(contents), path }, context);
+const add = (file: string, contents: string, path = 'raw/take.mp4') => addFile.run({ name: 'demo', file, sha256: sha(contents), path }, context, { signal: new AbortController().signal, alive: null });
 
 describe('adding a file from this computer', () => {
   it('saves a file the agent can read', async () => {

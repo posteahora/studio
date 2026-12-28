@@ -4,7 +4,7 @@
 import {moment, SAMPLES, list, object, plain, land, out, span, range} from './_kit.js';
 
 export const meta = {duration: 4, live: true, opens: true};
-export const defaults = {items: [{src: SAMPLES[1], name: 'north.cafe', views: '840', likes: '12'}, {src: SAMPLES[4], name: 'south.cars', views: '1,970', likes: '48'}, {src: SAMPLES[6], name: 'clara.fit', views: '612', likes: '9'}], name: 'your.brand', value: '1.2 M', likes: '96 K', unit: 'views'};
+export const defaults = {items: [{src: SAMPLES[4], name: 'mivu.app', views: '840', likes: '12'}, {src: SAMPLES[2], name: 'posteahora', views: '1,970', likes: '48'}, {src: SAMPLES[0], name: 'mivu.app', views: '612', likes: '9'}], name: 'your.brand', value: '1.2 M', likes: '96 K', unit: 'views'};
 
 const SWIPES = [.55, 1.3, 2, 2.7];
 export const mount = moment(defaults, {beats: SWIPES, leave: 3.75}, (k, p) => {

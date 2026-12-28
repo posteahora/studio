@@ -42,14 +42,14 @@ function parchment(k) {
   return {
     size: 41, lead: 1.04, rad: 3, pad: 20, stroke: 2, ink, sheet, low, inOval, scroll,
     ground: t => sheet() + low(t),
-    title: (t, s, {size = k.size, y = 98, room = 296} = {}) => k.in(t, .04, k.head(180, y + size * .8, s, size, K, {room, a: 'middle'})),
+    title: (t, s, {size = k.size, y = 98, room = 268} = {}) => k.in(t, .04, k.head(162, y + size * .8, s, size, K, {room, a: 'middle'})),
     page(t, {title = '', photo: i = null, share = .4, size = k.size} = {}) {
-      const h0 = title ? k.tall(title, size, 296) : 0, y0 = title ? 98 + h0 + 26 : 106, py = i === null ? 0 : Math.round(640 * (1 - share)), foot = i === null ? 492 : Math.min(FOOT, py - 16), q = glide(part(t, .1, .7));
-      return {m: (i === null ? k.ground(t) : sheet() + (q > 0 ? k.g({y: 300 * (1 - q)}, torn(py, k.photo(i, 0, py - 6, 360, 646 - py, 1.08 - .08 * soft(part(t, .1, 3))) + k.fade(0, py - 6, 360, 30, [[0, k.second, .45], [1, k.second, 0]]))) : '')) + (title ? k.title(t, title, {size}) + k.in(t, .1, D([[112, y0 - 11], [170, y0 - 11]], ink, 1.2) + D([[190, y0 - 11], [248, y0 - 11]], ink, 1.2) + k.star8(180, y0 - 11, 8, ink)) : ''), x: 32, y: y0, w: 296, h: foot - y0, ax: 180, a: 'middle'};
+      const h0 = title ? k.tall(title, size, 268) : 0, y0 = title ? 98 + h0 + 26 : 106, py = i === null ? 0 : Math.round(640 * (1 - share)), foot = i === null ? 492 : Math.min(FOOT, py - 16), q = glide(part(t, .1, .7));
+      return {m: (i === null ? k.ground(t) : sheet() + (q > 0 ? k.g({y: 300 * (1 - q)}, torn(py, k.photo(i, 0, py - 6, 360, 646 - py, 1.08 - .08 * soft(part(t, .1, 3))) + k.fade(0, py - 6, 360, 30, [[0, k.second, .45], [1, k.second, 0]]))) : '')) + (title ? k.title(t, title, {size}) + k.in(t, .1, D([[94, y0 - 11], [152, y0 - 11]], ink, 1.2) + D([[172, y0 - 11], [230, y0 - 11]], ink, 1.2) + k.star8(162, y0 - 11, 8, ink)) : ''), x: 28, y: y0, w: 268, h: foot - y0, ax: 162, a: 'middle'};
     },
     stage(t, {title = '', share = .52, size = k.size} = {}) {
-      const y = Math.round(640 * (1 - share)) + 8, h = 626 - y, w = Math.min(276, h * .82), y0 = title ? 98 + k.tall(title, size, 296) + 8 : 104, q = glide(part(t, 0, .7));
-      return {m: sheet() + low(t) + (q < 1 ? k.within(k.oval(mix(-240, 180 - w / 2, q), mix(-300, y, q), mix(840, w, q), mix(1240, h, q)), k.window(180 - w / 2, y, w, h, q)) : inOval(180 - w / 2, y, w, h, k.me(180 - w / 2, y, w, h), 4) + k.star8(180 - w / 2 - 6, y + h / 2, 13, ink) + k.star8(180 + w / 2 + 6, y + h / 2, 13, ink)) + (title ? k.title(Math.max(0, t - .3), title, {size}) : ''), x: 32, y: y0, w: 296, h: y - 20 - y0, ax: 180, a: 'middle', win: [180 - w / 2, y, w, h]};
+      const y = Math.round(640 * (1 - share)) + 8, h = 626 - y, w = Math.min(276, h * .82), y0 = title ? 98 + k.tall(title, size, 268) + 8 : 104, q = glide(part(t, 0, .7));
+      return {m: sheet() + low(t) + (q < 1 ? k.within(k.oval(mix(-240, 180 - w / 2, q), mix(-300, y, q), mix(840, w, q), mix(1240, h, q)), k.window(180 - w / 2, y, w, h, q)) : inOval(180 - w / 2, y, w, h, k.me(180 - w / 2, y, w, h), 4) + k.star8(180 - w / 2 - 6, y + h / 2, 13, ink) + k.star8(180 + w / 2 + 6, y + h / 2, 13, ink)) + (title ? k.title(Math.max(0, t - .3), title, {size}) : ''), x: 28, y: y0, w: 268, h: y - 20 - y0, ax: 162, a: 'middle', win: [180 - w / 2, y, w, h]};
     },
     rule: (x, y, w, q = 1, colour = L) => R(x, y - .5, w * q, 1, colour),
     row(x, y, w, h, {n, head, sub, value, on, q = 1}) {
@@ -57,7 +57,7 @@ function parchment(k) {
       return (n === undefined ? '' : O(x + 24, y + h / 2, r, null, {stroke: ink, sw: 1.5}) + O(x + 24, y + h / 2, r - 3.4, null, {stroke: ink, sw: .7}) + T(x + 24, y + h / 2 + 7, k.roman(n), 20, K, {a: 'middle', fit: r * 1.4})) + T(l, base, head, 30, K, {fit: room}) + (sub ? M(l, base + 24, sub, 20, S, {fit: room, font: k.quill}) : '') + (value ? T(x + w, base, value, 27, on ? Q : K, {a: 'end', fit: 92}) : '') + k.rule(l, y + h - 2, w - (l - x), q);
     },
     panel: (x, y, w, h, {on = false} = {}) => R(x, y, w, h, on ? Q : W, 3, on ? 1 : .62) + k.outline(x + 3, y + 3, w - 6, h - 6, on ? blend(Q, G, .5) : ink, .8, 2),
-    tag(x, y, s, size = 18, {f = Q, c, a = 'start', room = 296} = {}) { const z = k.sized(s, size * 1.08, room - size * 1.4, k.small), w = k.wide(s, z, k.small) + size * 1.4, l = a === 'middle' ? x - w / 2 : a === 'end' ? x - w : x, h = size * 1.66; return (f === k.CARD ? scroll(l, y - size * 1.18, w, h) : R(l, y - size * 1.18, w, h, f, 3)) + M(l + w / 2, y, s, z, c ?? k.on(f), {a: 'middle', fit: w}); },
+    tag(x, y, s, size = 18, {f = Q, c, a = 'start', room = 268} = {}) { const z = k.sized(s, size * 1.08, room - size * 1.4, k.small), w = k.wide(s, z, k.small) + size * 1.4, l = a === 'middle' ? x - w / 2 : a === 'end' ? x - w : x, h = size * 1.66; return (f === k.CARD ? scroll(l, y - size * 1.18, w, h) : R(l, y - size * 1.18, w, h, f, 3)) + M(l + w / 2, y, s, z, c ?? k.on(f), {a: 'middle', fit: w}); },
     hi: (x, y, w, size, q = 1) => R(x, y + size * .16, w * q, 2, ink) + R(x, y + size * .16 + 4, w * q, 1, ink),
     ring: (x, y, r, q, {w = 20} = {}) => O(x, y, r + w * .34, null, {stroke: ink, sw: 1}) + O(x, y, r - w * .34, null, {stroke: ink, sw: 1}) + (q > 0 ? P(k.arc(x, y, r, 0, Math.min(.9999, q)), null, {stroke: Q, sw: w * .5}) : ''),
     bar: (x, y, w, h, q, {i = 0, on = false} = {}) => R(x, y, w * q, h, on ? Q : k.hues[(i + 1) % k.hues.length]) + k.outline(x, y, w, h, ink, 1, 1),
@@ -85,14 +85,14 @@ function castle(k) {
   return {
     size: 41, lead: 1.06, rad: 8, pad: 14, stroke: 2.3, night, towers, candle, moon, arched, gate, shade, glass,
     ground: t => night() + towers(t),
-    title: (t, s, {size = k.size, y = 98, room = 296} = {}) => k.in(t, .04, k.head(180, y + size * .8, s, size, Q, {room, a: 'middle'})),
+    title: (t, s, {size = k.size, y = 98, room = 268} = {}) => k.in(t, .04, k.head(162, y + size * .8, s, size, Q, {room, a: 'middle'})),
     page(t, {title = '', photo: i = null, share = .4, size = k.size} = {}) {
-      const y0 = title ? 98 + k.tall(title, size, 296) + 12 : 104, py = i === null ? 0 : Math.round(640 * (1 - share)), foot = i === null ? 498 : Math.min(FOOT, py - 20), q = glide(part(t, .1, .7));
-      return {m: (i === null ? k.ground(t) : night() + (q > 0 ? k.g({y: 320 * (1 - q)}, gate(16, py - 8, 328, k.photo(i, 16, py - 8, 328, 656 - py, 1.08 - .08 * soft(part(t, .1, 3))))) : '')) + (title ? k.title(t, title, {size}) : ''), x: 32, y: y0, w: 296, h: foot - y0, ax: 180, a: 'middle'};
+      const y0 = title ? 98 + k.tall(title, size, 268) + 12 : 104, py = i === null ? 0 : Math.round(640 * (1 - share)), foot = i === null ? 498 : Math.min(FOOT, py - 20), q = glide(part(t, .1, .7));
+      return {m: (i === null ? k.ground(t) : night() + (q > 0 ? k.g({y: 320 * (1 - q)}, gate(16, py - 8, 328, k.photo(i, 16, py - 8, 328, 656 - py, 1.08 - .08 * soft(part(t, .1, 3))))) : '')) + (title ? k.title(t, title, {size}) : ''), x: 28, y: y0, w: 268, h: foot - y0, ax: 162, a: 'middle'};
     },
     stage(t, {title = '', share = .52, size = k.size} = {}) {
-      const y = Math.round(640 * (1 - share)), y0 = title ? 98 + k.tall(title, size, 296) + 8 : 102, w = 262, q = glide(part(t, 0, .7)), x = 180 - w / 2;
-      return {m: night() + (q < 1 ? k.within(k.arch(mix(-200, x, q), mix(-420, y, q), mix(760, w, q), mix(1100, 660 - y, q)), k.window(x, y + 6, w, 634 - y, q)) : gate(x, y, w, k.me(x, y + 6, w, 634 - y))) + k.g({o: q}, candle(26, y + 120, .9, t) + candle(334, y + 160, .9, t + 2)) + (title ? k.title(Math.max(0, t - .3), title, {size}) : ''), x: 32, y: y0, w: 296, h: y - 12 - y0, ax: 180, a: 'middle', win: [x, y, w, 640 - y]};
+      const y = Math.round(640 * (1 - share)), y0 = title ? 98 + k.tall(title, size, 268) + 8 : 102, w = 262, q = glide(part(t, 0, .7)), x = 180 - w / 2;
+      return {m: night() + (q < 1 ? k.within(k.arch(mix(-200, x, q), mix(-420, y, q), mix(760, w, q), mix(1100, 660 - y, q)), k.window(x, y + 6, w, 634 - y, q)) : gate(x, y, w, k.me(x, y + 6, w, 634 - y))) + k.g({o: q}, candle(26, y + 120, .9, t) + candle(334, y + 160, .9, t + 2)) + (title ? k.title(Math.max(0, t - .3), title, {size}) : ''), x: 28, y: y0, w: 268, h: y - 12 - y0, ax: 162, a: 'middle', win: [x, y, w, 640 - y]};
     },
     rule: (x, y, w, q = 1, colour = B) => R(x, y - .6, w * q, 1.2, colour),
     row(x, y, w, h, {n, head, sub, value, on, q = 1}) {
@@ -100,13 +100,13 @@ function castle(k) {
       return (n === undefined ? '' : k.glow(P(k.arch(x + 4, y + h / 2 - v / 2, 34, v), glass), glass, 6) + T(x + 21, y + h / 2 + 11, n, 23, blend(k.second, '#000000', .3), {a: 'middle', fit: 28})) + T(l, base, head, 28, K, {fit: room}) + (sub ? M(l, base + 24, sub, 19, S, {fit: room}) : '') + (value ? T(x + w, base, value, 25, on ? Q : K, {a: 'end', fit: 92}) : '') + k.rule(l, y + h - 2, w - (l - x), q);
     },
     panel: (x, y, w, h, {on = false} = {}) => R(x, y, w, h, on ? Q : k.W, 8, on ? 1 : .8) + k.outline(x + .6, y + .6, w - 1.2, h - 1.2, on ? glass : B, 1.2, 8),
-    tag(x, y, s, size = 18, {f = Q, c, a = 'start', room = 296} = {}) { const z = k.sized(s, size * 1.05, room - size * 1.4, k.small), w = k.wide(s, z, k.small) + size * 1.4, l = a === 'middle' ? x - w / 2 : a === 'end' ? x - w : x; return R(l, y - size * 1.18, w, size * 1.68, f, size) + (f === k.CARD ? k.outline(l + .6, y - size * 1.18 + .6, w - 1.2, size * 1.68 - 1.2, Q, 1.2, size) : '') + M(l + w / 2, y, s, z, c ?? k.on(f), {a: 'middle', fit: w}); },
+    tag(x, y, s, size = 18, {f = Q, c, a = 'start', room = 268} = {}) { const z = k.sized(s, size * 1.05, room - size * 1.4, k.small), w = k.wide(s, z, k.small) + size * 1.4, l = a === 'middle' ? x - w / 2 : a === 'end' ? x - w : x; return R(l, y - size * 1.18, w, size * 1.68, f, size) + (f === k.CARD ? k.outline(l + .6, y - size * 1.18 + .6, w - 1.2, size * 1.68 - 1.2, Q, 1.2, size) : '') + M(l + w / 2, y, s, z, c ?? k.on(f), {a: 'middle', fit: w}); },
     hi: (x, y, w, size, q = 1) => q > 0 ? k.glow(R(x, y + size * .2, w * q, 2.4, glass, 1.2), glass, 6) : '',
     ring: (x, y, r, q, {w = 20} = {}) => O(x, y, r, null, {stroke: B, sw: w * .5}) + (q > 0 ? k.glow(P(k.arc(x, y, r, 0, Math.min(.9999, q)), null, {stroke: glass, sw: w * .5}), glass, 8) : ''),
     bar: (x, y, w, h, q, {i = 0, on = false} = {}) => R(x, y, w, h, B, h / 2, .55) + (on ? k.glow(R(x, y, w * q, h, glass, h / 2), glass, 5) : R(x, y, w * q, h, k.hues[(i + 1) % k.hues.length], h / 2)),
     col: (x, foot, w, h, q, {on = false} = {}) => h * q < 3 ? '' : on ? k.glow(P(k.arch(x, foot - h * q, w, h * q, Math.min(w * .6, h * q * .8)), glass), glass, 7) : P(k.arch(x, foot - h * q, w, h * q, Math.min(w * .6, h * q * .8)), B),
     pic: (i, x, y, w, h) => { const v = Math.min(w, h * 1.15); return arched(x + (w - v) / 2 + 3, y + 3, v - 6, h - 6, k.photo(i, x + (w - v) / 2, y, v, h), {sw: 2.4, o: .9}); },
-    cardOf: (x, y, w, h, t = 0) => shade(y - 40) + k.glow(R(60, y - 2, 240, 1.6, glass), glass, 5) + candle(34, y - 12, .72, t) + candle(326, y - 12, .72, t + 2),
+    cardOf: (x, y, w, h, t = 0) => shade(y - 40) + k.glow(R(x + 16, y - 2, w - 32, 1.6, glass), glass, 5) + candle(x, y - 12, .72, t) + candle(x + w, y - 12, .72, t + 2),
     arrive: (q, x, y, w, h, marks) => k.g({y: 20 * (1 - q), o: q}, marks),
   };
 }
@@ -120,19 +120,19 @@ function gazette(k) {
   const columns = (y, n = 14) => print(24, y, 148, Math.min(n, Math.ceil((640 - y) / 10))) + print(188, y, 148, Math.min(n, Math.ceil((640 - y) / 10)));
   const framed = (x, y, w, h, marks, sw = 2.2) => k.clip(x, y, w, h, marks) + k.outline(x, y, w, h, K, sw, 0);
   /** The head of the paper: two rules and a small sun between two moons. */
-  const head = (t = 9) => { const q = glide(part(t, 0, .6)); return double(92, 24, 312, q) + k.g({o: q}, R(140, 88, 80, 14, G) + k.star8(180, 95, 11, K) + [[150, 1], [210, -1]].map(([x, s]) => k.g({x, y: 95, sx: s}, P('M4 -6A6.4 6.4 0 1 0 4 6A5 5 0 1 1 4 -6Z', K))).join('')); };
+  const head = (t = 9) => { const q = glide(part(t, 0, .6)); return double(92, 24, 276, q) + k.g({o: q}, R(122, 88, 80, 14, G) + k.star8(162, 95, 11, K) + [[132, 1], [192, -1]].map(([x, s]) => k.g({x, y: 95, sx: s}, P('M4 -6A6.4 6.4 0 1 0 4 6A5 5 0 1 1 4 -6Z', K))).join('')); };
   const slip = (x, y, w, h) => k.raised(P(`M${x} ${y + 3}L${x + w} ${y - 2}L${x + w - 3} ${y + h - 1}L${x + 3} ${y + h + 2}Z`, k.CARD), {y: 5, b: 12, o: .34});
   return {
     size: 37, lead: 1.08, rad: 0, pad: 18, stroke: 2.2, paper, double, print, columns, framed, masthead: head, slip,
     ground: t => paper() + head(t) + columns(522),
-    title: (t, s, {size = k.size, y = 112, room = 308} = {}) => k.in(t, .04, k.head(180, y + size * .84, s, size, K, {room, a: 'middle'})),
+    title: (t, s, {size = k.size, y = 112, room = 268} = {}) => k.in(t, .04, k.head(162, y + size * .84, s, size, K, {room, a: 'middle'})),
     page(t, {title = '', photo: i = null, share = .4, size = k.size} = {}) {
-      const h0 = title ? k.tall(title, size, 308) : 0, y0 = title ? 112 + h0 + 22 : 116, py = i === null ? 0 : Math.round(640 * (1 - share)) - 8, foot = i === null ? 506 : Math.min(FOOT, py - 12), q = glide(part(t, .1, .7));
-      return {m: (i === null ? k.ground(t) : paper() + head(t) + (q > 0 ? framed(24, py + (590 - py) * (1 - q), 312, (590 - py) * q, k.photo(i, 24, py, 312, 590 - py, 1.08 - .08 * soft(part(t, .1, 3)))) : '') + columns(602)) + (title ? k.title(t, title, {size}) + R(24 + 156 * (1 - q), y0 - 9, 312 * q, 1, K) : ''), x: 26, y: y0, w: 308, h: foot - y0, ax: 180, a: 'middle'};
+      const h0 = title ? k.tall(title, size, 268) : 0, y0 = title ? 112 + h0 + 22 : 116, py = i === null ? 0 : Math.round(640 * (1 - share)) - 8, foot = i === null ? 506 : Math.min(FOOT, py - 12), q = glide(part(t, .1, .7));
+      return {m: (i === null ? k.ground(t) : paper() + head(t) + (q > 0 ? framed(24, py + (590 - py) * (1 - q), 312, (590 - py) * q, k.photo(i, 24, py, 312, 590 - py, 1.08 - .08 * soft(part(t, .1, 3)))) : '') + columns(602)) + (title ? k.title(t, title, {size}) + R(24 + 138 * (1 - q), y0 - 9, 276 * q, 1, K) : ''), x: 28, y: y0, w: 268, h: foot - y0, ax: 162, a: 'middle'};
     },
     stage(t, {title = '', share = .52, size = k.size} = {}) {
-      const y = Math.round(640 * (1 - share)) - 2, y0 = title ? 112 + k.tall(title, size, 308) + 8 : 114, q = glide(part(t, 0, .7));
-      return {m: paper() + head(t) + columns(606) + k.window(mix(0, 24, q), mix(0, y, q), mix(360, 312, q), mix(640, 594 - y, q), 1) + (q >= 1 ? k.outline(24, y, 312, 594 - y, K, 2.4, 0) : '') + (title ? k.title(Math.max(0, t - .3), title, {size}) : ''), x: 26, y: y0, w: 308, h: y - 14 - y0, ax: 180, a: 'middle', win: [24, y, 312, 594 - y]};
+      const y = Math.round(640 * (1 - share)) - 2, y0 = title ? 112 + k.tall(title, size, 268) + 8 : 114, q = glide(part(t, 0, .7));
+      return {m: paper() + head(t) + columns(606) + k.window(mix(0, 24, q), mix(0, y, q), mix(360, 312, q), mix(640, 594 - y, q), 1) + (q >= 1 ? k.outline(24, y, 312, 594 - y, K, 2.4, 0) : '') + (title ? k.title(Math.max(0, t - .3), title, {size}) : ''), x: 28, y: y0, w: 268, h: y - 14 - y0, ax: 162, a: 'middle', win: [24, y, 312, 594 - y]};
     },
     rule: (x, y, w, q = 1, colour = K) => R(x, y - .5, w * q, 1, colour, 0, colour === K ? .5 : 1),
     row(x, y, w, h, {n, head: s, sub, value, on, q = 1}) {
@@ -141,14 +141,14 @@ function gazette(k) {
     },
     panel: (x, y, w, h, {on = false} = {}) => R(x, y, w, h, on ? K : W, 0, on ? 1 : .7) + k.outline(x, y, w, h, K, 1.4, 0),
     inkOf: on => on ? G : K,
-    tag(x, y, s, size = 18, {f = K, c, a = 'start', room = 308} = {}) { const z = k.sized(s, size * 1.06, room - size * 1.3, k.small), w = k.wide(s, z, k.small) + size * 1.3, l = a === 'middle' ? x - w / 2 : a === 'end' ? x - w : x; return (f === k.CARD ? slip(l, y - size * 1.16, w, size * 1.62) : R(l, y - size * 1.16, w, size * 1.62, f)) + M(l + w / 2, y, s, z, c ?? k.on(f), {a: 'middle', fit: w}); },
+    tag(x, y, s, size = 18, {f = K, c, a = 'start', room = 268} = {}) { const z = k.sized(s, size * 1.06, room - size * 1.3, k.small), w = k.wide(s, z, k.small) + size * 1.3, l = a === 'middle' ? x - w / 2 : a === 'end' ? x - w : x; return (f === k.CARD ? slip(l, y - size * 1.16, w, size * 1.62) : R(l, y - size * 1.16, w, size * 1.62, f)) + M(l + w / 2, y, s, z, c ?? k.on(f), {a: 'middle', fit: w}); },
     hi: (x, y, w, size, q = 1) => R(x, y + size * .16, w * q, 2.4, K) + R(x, y + size * .16 + 4.4, w * q, 1, K),
     ring: (x, y, r, q, {w = 20} = {}) => O(x, y, r + w * .5, null, {stroke: K, sw: 1.2}) + O(x, y, r - w * .5, null, {stroke: K, sw: 1.2}) + (q > 0 ? P(k.arc(x, y, r, 0, Math.min(.9999, q)), null, {stroke: K, sw: w - 6}) : ''),
     bar: (x, y, w, h, q, {i = 0, on = false} = {}) => R(x, y, w * q, h, on ? K : k.hues[(i + 1) % k.hues.length]) + k.outline(x, y, w, h, K, 1, 0),
     col: (x, foot, w, h, q, {on = false} = {}) => R(x, foot - h * q, w, h * q, on ? K : B) + (q > 0 ? k.outline(x, foot - h * q, w, h * q, K, 1.2, 0) : ''),
     pic: (i, x, y, w, h) => framed(x, y, w, h, k.photo(i, x, y, w, h), 1.8),
     cardOf: (x, y, w, h) => slip(x, y, w, h),
-    arrive: (q, x, y, w, h, marks) => k.g({at: [180, y + h], x: -40 * (1 - q), turn: -5 * (1 - q), o: Math.min(1, q * 2)}, marks),
+    arrive: (q, x, y, w, h, marks) => k.g({at: [x + w / 2, y + h], x: -40 * (1 - q), turn: -5 * (1 - q), o: Math.min(1, q * 2)}, marks),
   };
 }
 

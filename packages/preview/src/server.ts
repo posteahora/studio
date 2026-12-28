@@ -6,6 +6,7 @@ import Fastify, { type FastifyInstance, type FastifyReply, type FastifyRequest }
 import { createHash } from 'node:crypto';
 import { createReadStream, existsSync, readFileSync, statSync } from 'node:fs';
 import { extname, join, normalize, sep } from 'node:path';
+import { makePasses, sandboxPolicy, SANDBOX_SCRIPT, withPasses } from './passes';
 
 /**
  * The live preview: the open-source draft player, served on an origin of its
@@ -24,6 +25,8 @@ export interface PreviewOptions {
   pipelineDir: string;
   /** Where this service's own embed pages are. Defaults to the package's static folder. */
   staticDir?: string;
+  /** Where the library's card stills are. Defaults to the library package's folder. */
+  coversDir?: string;
   /** Shared with the API, which signs the links. */
   secret: string;
   /** Origins allowed to show the preview in a frame: the web app. */
@@ -36,6 +39,12 @@ export interface PreviewOptions {
   localFile?: (storageKey: string) => string;
   /** Set on a person's own computer: answer only a request that names this computer, never one sent through another name. */
   localOnly?: boolean;
+  /**
+   * Set when this service answers on the web app's own address (a person's own computer, where the app may be shown in
+   * a browser that reaches one address only). Its pages then run in a sandbox with no origin, held to this service's
+   * folders, and what they may read is named by a pass in the address, never by a cookie. See `passes.ts`.
+   */
+  oneAddress?: string;
   logLevel?: string;
   isDev?: boolean;
 }
@@ -120,15 +129,30 @@ export function buildPreviewServer(options: PreviewOptions): FastifyInstance {
     });
   }
 
-  const policy = (hashes: string[] = []) => pagePolicy(hashes, options.webOrigins);
+  const { oneAddress } = options;
+  const passes = makePasses();
+  const policy = (hashes: string[] = []) => (oneAddress ? sandboxPolicy(hashes, oneAddress) : pagePolicy(hashes, options.webOrigins));
   app.addHook('onSend', async (_request, reply) => {
     // A page sets its own, with the hashes of its inline scripts; anything else gets the policy with none.
     if (!reply.hasHeader('content-security-policy')) reply.header('content-security-policy', policy());
     reply.header('x-content-type-options', 'nosniff');
     reply.header('referrer-policy', 'no-referrer');
+    // A sandboxed page has no origin, so to the browser even its own files are another's. What is private is behind a pass.
+    if (oneAddress) reply.header('access-control-allow-origin', '*');
   });
 
-  const sessionOf = (request: FastifyRequest): Session | null => verifyToken<Session & Record<string, unknown>>(cookieOf(request), options.secret);
+  /** The project a request may read: named by the browser's cookie or, on the web app's address, by the pass in the request's own address. */
+  const sessionOf = (request: FastifyRequest): Session | null => {
+    if (!oneAddress) return verifyToken<Session & Record<string, unknown>>(cookieOf(request), options.secret);
+    return passes.projects.read((request.params as { project?: string } | undefined)?.project ?? (request.query as { pass?: unknown }).pass);
+  };
+  /** Whose settings, style and music a page is drawn with: the project's owner's, or the owner's of the theme being looked at. */
+  const viewerOf = (request: FastifyRequest): { userId: string } | null => sessionOf(request) ?? (oneAddress ? passes.themes.read((request.query as { pass?: unknown }).pass) : null);
+  /** On the web app's address: a pass for each of a person's own themes, by its name. */
+  const themePasses = async (userId: string) => {
+    const own = await db.selectFrom('themes').select('slug').where('owner_id', '=', userId).execute();
+    return new Map(own.map(({ slug }) => [slug, passes.themes.issue({ userId, slug })]));
+  };
   const notFound = (reply: FastifyReply) => reply.status(404).type('text/plain').send('Not found');
 
   /** A file inside one of the public static folders, or null. Never a dotfile, never outside. */
@@ -150,7 +174,10 @@ export function buildPreviewServer(options: PreviewOptions): FastifyInstance {
   };
 
   /** One of this service's pages, allowed to run its own inline scripts and nothing else. */
-  const page = (reply: FastifyReply, html: string) => reply.type(TYPES['.html']!).header('content-security-policy', policy(inlineHashes(html))).send(html);
+  const page = (reply: FastifyReply, text: string) => {
+    const html = oneAddress ? text.replace(/<head>|<meta charset="utf-8">/i, (tag) => `${tag}\n${SANDBOX_SCRIPT}`) : text;
+    return reply.type(TYPES['.html']!).header('content-security-policy', policy(inlineHashes(html))).send(html);
+  };
 
   function send(request: FastifyRequest, reply: FastifyReply, file: string) {
     if (!existsSync(file) || !statSync(file).isFile()) return notFound(reply);
@@ -188,14 +215,16 @@ export function buildPreviewServer(options: PreviewOptions): FastifyInstance {
   app.get('/start', async (request, reply) => {
     const token = (request.query as { token?: string }).token;
     const session = verifyToken<Session & Record<string, unknown>>(token, options.secret);
-    if (!session) return reply.status(403).type('text/plain').send('This preview link has expired. Open the preview again from the project page.');
+    if (!session?.projectId) return reply.status(403).type('text/plain').send('This preview link has expired. Open the preview again from the project page.');
+    const view = VIEWS.get(String((request.query as { view?: unknown }).view)) ?? '/pipeline/draft/';
+    if (oneAddress) return reply.header('cache-control', 'no-store').redirect(`${view}?project=${passes.projects.issue({ userId: session.userId, projectId: session.projectId, project: session.project })}`);
     // The player runs in a frame of the web app, which may be another site: over https the cookie is
     // allowed there (and kept separate per embedding site); over plain http, on one machine, Lax is enough.
     const scope = request.protocol === 'https' ? 'SameSite=None; Secure; Partitioned' : 'SameSite=Lax';
     return reply
       .header('set-cookie', `${COOKIE}=${token}; Path=/; HttpOnly; ${scope}; Max-Age=3600`)
       // The storyboard page's own preview (the picture with the full sound mix), the colours screen's, or the rough-draft player.
-      .redirect(`${VIEWS.get(String((request.query as { view?: unknown }).view)) ?? '/pipeline/draft/'}?project=${encodeURIComponent(session.project)}`);
+      .redirect(`${view}?project=${encodeURIComponent(session.project)}`);
   });
 
   // --- Looking at your own themes in the Library ---------------------------------
@@ -204,6 +233,12 @@ export function buildPreviewServer(options: PreviewOptions): FastifyInstance {
     const viewer = verifyToken<{ userId: string; library?: boolean } & Record<string, unknown>>(token, options.secret);
     if (!viewer || viewer.library !== true) return reply.status(403).type('text/plain').send('This preview link has expired. Reload the Library page.');
     if (!to || !LIBRARY_PAGE.test(to)) return reply.status(400).type('text/plain').send('That is not a page of the library.');
+    if (oneAddress) {
+      const target = new URL(to, oneAddress);
+      const pass = (await themePasses(viewer.userId)).get(target.searchParams.get('theme') ?? '');
+      if (pass) target.searchParams.set('theme', pass);
+      return reply.header('cache-control', 'no-store').redirect(`${target.pathname}${target.search}`);
+    }
     const scope = request.protocol === 'https' ? 'SameSite=None; Secure; Partitioned' : 'SameSite=Lax';
     return reply.header('set-cookie', `${LIBRARY_COOKIE}=${token}; Path=/library/themes; HttpOnly; ${scope}; Max-Age=3600`).redirect(to);
   });
@@ -225,7 +260,7 @@ export function buildPreviewServer(options: PreviewOptions): FastifyInstance {
 
   // A music bed is the user's own (none ship): the storyboard names it, and the preview plays it from their storage.
   app.get('/library/_shared/music/:file', async (request, reply) => {
-    const session = sessionOf(request);
+    const session = viewerOf(request);
     const name = /^([a-z0-9][a-z0-9_-]{0,39})\.mp3$/.exec((request.params as { file: string }).file)?.[1];
     if (!session || !name) return notFound(reply);
     const bed = await db.selectFrom('music_beds').select('storage_key').where('owner_id', '=', session.userId).where('slug', '=', name).where('status', '=', 'ready').executeTakeFirst();
@@ -237,7 +272,7 @@ export function buildPreviewServer(options: PreviewOptions): FastifyInstance {
 
   // --- What the player asks the local dashboard for -----------------------------
   app.get('/api/settings', async (request) => {
-    const session = sessionOf(request);
+    const session = viewerOf(request);
     const own = session ? (await db.selectFrom('users').select('settings').where('id', '=', session.userId).executeTakeFirst())?.settings : {};
     return mergedSettings(own ?? {});
   });
@@ -247,7 +282,7 @@ export function buildPreviewServer(options: PreviewOptions): FastifyInstance {
   app.post('/api/projects/:project/shots/:shot/candidates/:index', async (request, reply) => {
     const session = sessionOf(request);
     const params = request.params as { project: string; shot: string; index: string };
-    if (!session || session.project !== params.project) return reply.status(403).send({ error: 'Open the preview again from the project page.' });
+    if (!session || (!oneAddress && session.project !== params.project)) return reply.status(403).send({ error: 'Open the preview again from the project page.' });
     let body: { status?: unknown; pick?: unknown };
     try {
       body = JSON.parse(String(request.body ?? '{}')) as typeof body;
@@ -289,7 +324,7 @@ export function buildPreviewServer(options: PreviewOptions): FastifyInstance {
 
   // The viewer's style profile, where the player looks for it when a storyboard says "style": "profile".
   app.get('/style/profile.json', async (request, reply) => {
-    const session = sessionOf(request);
+    const session = viewerOf(request);
     const style = session && (await db.selectFrom('users').select('style').where('id', '=', session.userId).executeTakeFirst())?.style;
     return style ? reply.header('cache-control', 'no-store').send(style) : notFound(reply);
   });
@@ -298,11 +333,13 @@ export function buildPreviewServer(options: PreviewOptions): FastifyInstance {
   app.get('/projects/:project/*', async (request, reply) => {
     const session = sessionOf(request);
     const params = request.params as { project: string; '*': string };
-    if (!session || session.project !== params.project) return reply.status(403).type('text/plain').send('Open the preview again from the project page.');
+    if (!session || (!oneAddress && session.project !== params.project)) return reply.status(403).type('text/plain').send('Open the preview again from the project page.');
     const path = params['*'];
     if (path === 'storyboard.json') {
       const row = await db.selectFrom('projects').select('storyboard').where('id', '=', session.projectId).where('owner_id', '=', session.userId).executeTakeFirst();
-      return row ? reply.header('cache-control', 'no-store').send(row.storyboard) : notFound(reply);
+      if (!row) return notFound(reply);
+      const names = oneAddress ? { project: { name: session.project, pass: params.project }, themes: await themePasses(session.userId) } : null;
+      return reply.header('cache-control', 'no-store').send(names ? withPasses(row.storyboard, names) : row.storyboard);
     }
     const file = await db.selectFrom('files').select('storage_key').where('project_id', '=', session.projectId).where('path', '=', path).where('status', '=', 'ready').executeTakeFirst();
     if (!file) return notFound(reply);
@@ -315,6 +352,13 @@ export function buildPreviewServer(options: PreviewOptions): FastifyInstance {
     const name = (request.params as { file: string }).file;
     if (!/^[a-z0-9][a-z0-9-]{0,39}\.jpg$/.test(name)) return notFound(reply);
     return send(request, reply, join(pipelineDir, 'docs/readme/themes', name));
+  });
+
+  // The stills of the cards on a style's page (packages/library/covers), from here on a person's own computer; a hosted service has them in its bucket.
+  app.get('/library/_covers/*', async (request, reply) => {
+    const path = (request.params as { '*': string })['*'];
+    if (!/^(ui\/)?[a-z0-9][a-z0-9-]*\/[a-z0-9]+\/[a-z0-9][a-z0-9_-]*\.webp$/.test(path)) return notFound(reply);
+    return send(request, reply, join(options.coversDir ?? join(import.meta.dirname, '../../library/covers'), path));
   });
 
   // --- The player and the library: public static files --------------------------
@@ -344,8 +388,9 @@ export function buildPreviewServer(options: PreviewOptions): FastifyInstance {
 
     // The viewer's own theme: the parent's files, with their settings, fonts and pieces laid over.
     // Whoever is looking: through a project's preview, or through the Library page.
-    const session = sessionOf(request) ?? verifyToken<{ userId: string } & Record<string, unknown>>(cookieOf(request, LIBRARY_COOKIE), options.secret);
-    const own = session && (await db.selectFrom('themes').select(['id', 'title', 'extends', 'manifest']).where('owner_id', '=', session.userId).where('slug', '=', slug).executeTakeFirst());
+    const pass = oneAddress ? passes.themes.read(slug) : null;
+    const session = oneAddress ? pass : (sessionOf(request) ?? verifyToken<{ userId: string } & Record<string, unknown>>(cookieOf(request, LIBRARY_COOKIE), options.secret));
+    const own = session && (await db.selectFrom('themes').select(['id', 'title', 'extends', 'manifest']).where('owner_id', '=', session.userId).where('slug', '=', pass?.slug ?? slug).executeTakeFirst());
     if (!own || !/^[a-z0-9-]+$/.test(own.extends) || !existsSync(join(themesDir, own.extends, 'theme.json'))) return notFound(reply);
     const parentDir = join(themesDir, own.extends);
     const readJson = (relative: string) => (existsSync(join(parentDir, relative)) ? (JSON.parse(readFileSync(join(parentDir, relative), 'utf8')) as Record<string, unknown>) : null);
@@ -378,10 +423,11 @@ export function buildPreviewServer(options: PreviewOptions): FastifyInstance {
       // Served from here, not redirected: a piece's relative imports (../../kit.js) must resolve on this origin.
       const upstream = await fetch(await storage.createDownloadUrl(ownFile.storage_key, 300)).catch(() => null);
       if (!upstream?.ok) return notFound(reply);
-      return reply
-        .type(TYPES[extname(themeFilePath(ownFile)).toLowerCase()] ?? 'application/octet-stream')
-        .header('cache-control', 'no-store')
-        .send(Buffer.from(await upstream.arrayBuffer()));
+      const type = extname(themeFilePath(ownFile)).toLowerCase();
+      let body: Buffer | string = Buffer.from(await upstream.arrayBuffer());
+      // A piece that names its own theme's folder in full: the page knows that folder by its pass.
+      if (pass && ['.js', '.mjs', '.json', '.css', '.svg'].includes(type)) body = body.toString('utf8').replaceAll(`/library/themes/${pass.slug}/`, `/library/themes/${slug}/`);
+      return reply.type(TYPES[type] ?? 'application/octet-stream').header('cache-control', 'no-store').send(body);
     }
     return send(request, reply, join(parentDir, rest));
   });

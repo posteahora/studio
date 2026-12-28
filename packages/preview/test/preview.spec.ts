@@ -8,6 +8,7 @@ import { mkdirSync, mkdtempSync, rmSync, writeFileSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import { afterAll, beforeAll, describe, expect, it } from 'vitest';
+import { makePasses } from '../src/passes';
 import { buildPreviewServer } from '../src/server';
 
 const SECRET = 'preview-secret-for-tests-only-0123456789';
@@ -83,6 +84,99 @@ describe('the preview on a person’s own computer', () => {
 
     // A hosted preview answers at whatever name it is given.
     expect((await get('/pipeline/draft/index.html', { host: 'preview.example.com' })).statusCode).toBe(200);
+  });
+});
+
+describe('the preview on the web app’s own address', () => {
+  const ADDRESS = 'http://localhost:3000';
+  let shared: FastifyInstance;
+  const ask = (url: string, headers: Record<string, string> = {}) => shared.inject({ method: 'GET', url, headers: { host: 'localhost:3000', ...headers } });
+  const start = async (claims: Record<string, unknown>) => ask(`/start?token=${signToken(claims, SECRET, 3600)}&view=storyboard`);
+  const mine = () => ({ userId: USER, projectId, project: 'video' });
+
+  beforeAll(async () => {
+    const storage = createMemoryStorage();
+    storage.put('kit-key', "import '/library/themes/my-brand/art.js';");
+    const theme = await db.selectFrom('themes').select('id').where('slug', '=', 'my-brand').executeTakeFirstOrThrow();
+    await db.insertInto('theme_files').values({ theme_id: theme.id, owner_id: USER, kind: 'piece', category: 'text', item_id: 'mine', name: 'Mine', meta: '{}', file_name: 'mine.js', storage_key: 'kit-key', status: 'ready' }).execute();
+    shared = buildPreviewServer({ db, storage, pipelineDir, secret: SECRET, webOrigins: [ADDRESS], oneAddress: ADDRESS, localOnly: true, logLevel: 'silent' });
+    await shared.ready();
+  });
+  afterAll(() => shared.close());
+
+  it('runs every page in a sandbox that cannot take the web app’s scripts or call its API', async () => {
+    for (const url of ['/library/_shared/stage.html', '/pipeline/draft/', '/embed/storyboard-player.html', '/pipeline/timeline.js']) {
+      const policy = String((await ask(url)).headers['content-security-policy']);
+      const rules = new Map(policy.split('; ').map((rule) => [rule.split(' ')[0], rule.split(' ').slice(1)]));
+      expect(rules.get('sandbox'), url).toEqual(['allow-scripts']);
+      // The whole address, or 'self', would let a piece load the scripts that carry this install's token.
+      for (const name of ['script-src', 'connect-src', 'frame-src', 'default-src']) {
+        for (const source of rules.get(name) ?? []) expect(["'self'", ADDRESS, `${ADDRESS}/`, 'http:'], `${url} ${name}`).not.toContain(source);
+        expect(rules.get(name)?.some((source) => /_next|_api/.test(source)), `${url} ${name}`).toBe(false);
+      }
+    }
+  });
+
+  it('names a project by a pass that nobody else can use, and ignores cookies', async () => {
+    const started = await start(mine());
+    expect(started.statusCode).toBe(302);
+    expect(started.headers['set-cookie']).toBeUndefined();
+    const pass = new URL(String(started.headers.location), ADDRESS).searchParams.get('project')!;
+    expect(pass).toMatch(/^project-[a-z2-7]{32}$/);
+    expect((await ask(`/projects/${pass}/storyboard.json`)).json()).toMatchObject({ title: 'Hi' });
+    expect((await ask('/projects/video/storyboard.json', { cookie: `cs_preview=${signToken(mine(), SECRET, 3600)}` })).statusCode).toBe(403);
+    expect((await ask(`/projects/${pass.slice(0, -1)}/storyboard.json`)).statusCode).toBe(403);
+    // Someone else's link names their own project only.
+    const other = new URL(String((await start({ userId: OTHER, projectId, project: 'video' })).headers.location), ADDRESS).searchParams.get('project')!;
+    expect((await ask(`/projects/${other}/storyboard.json`)).statusCode).toBe(404);
+    // A link to look at the library opens no project.
+    expect((await start({ userId: USER, library: true })).statusCode).toBe(403);
+  });
+
+  it('gives the person’s settings and style to a page that has a pass, and to no other', async () => {
+    const pass = new URL(String((await start(mine())).headers.location), ADDRESS).searchParams.get('project')!;
+    expect((await ask(`/api/settings?pass=${pass}`)).json()).toMatchObject({ me: { handle: 'ada' } });
+    expect((await ask('/api/settings')).json().me?.handle).not.toBe('ada');
+    expect((await ask(`/style/profile.json?pass=${pass}`)).statusCode).toBe(200);
+    expect((await ask('/style/profile.json')).statusCode).toBe(404);
+  });
+
+  it('names the person’s own theme by a pass wherever a storyboard or a piece names it', async () => {
+    const before = await db.selectFrom('projects').select('storyboard').where('id', '=', projectId).executeTakeFirstOrThrow();
+    const shot = { id: 'one', title: 'my-brand', candidates: [{ visual: { piece: 'text/mine', theme: 'my-brand', props: { src: '/projects/video/assets/a.jpg', art: '/library/themes/my-brand/art/b.svg' } } }] };
+    await db.updateTable('projects').set({ storyboard: JSON.stringify({ title: 'Hi', theme: 'my-brand', shots: [shot] }) }).where('id', '=', projectId).execute();
+    try {
+      const pass = new URL(String((await start(mine())).headers.location), ADDRESS).searchParams.get('project')!;
+      const told = (await ask(`/projects/${pass}/storyboard.json`)).json();
+      expect(told.theme).toMatch(/^own-[a-z2-7]{32}$/);
+      expect(told.shots[0].title).toBe('my-brand');
+      expect(told.shots[0].candidates[0].visual).toEqual({ piece: 'text/mine', theme: told.theme, props: { src: `/projects/${pass}/assets/a.jpg`, art: `/library/themes/${told.theme}/art/b.svg` } });
+      expect((await ask(`/library/themes/${told.theme}/theme.json`)).json()).toMatchObject({ title: 'Mine', colors: { ink: '#00ff00' } });
+      expect((await ask('/library/themes/my-brand/theme.json')).statusCode).toBe(404);
+    } finally {
+      await db.updateTable('projects').set({ storyboard: JSON.stringify(before.storyboard) }).where('id', '=', projectId).execute();
+    }
+  });
+
+  it('opens a library page on the person’s own theme by its pass', async () => {
+    const open = async (userId: string) => ask(`/library-start?token=${signToken({ userId, library: true }, SECRET, 3600)}&to=${encodeURIComponent('/library/_shared/stage.html?theme=my-brand&piece=text%2Fmine')}`);
+    const target = new URL(String((await open(USER)).headers.location), ADDRESS);
+    expect(target.searchParams.get('theme')).toMatch(/^own-/);
+    expect(target.searchParams.get('piece')).toBe('text/mine');
+    expect(new URL(String((await open(OTHER)).headers.location), ADDRESS).searchParams.get('theme')).toBe('my-brand');
+  });
+});
+
+describe('passes', () => {
+  it('last an hour', () => {
+    let now = 0;
+    const passes = makePasses(() => now);
+    const pass = passes.themes.issue({ userId: USER, slug: 'my-brand' });
+    now = 3599_000;
+    expect(passes.themes.read(pass)).toEqual({ userId: USER, slug: 'my-brand' });
+    expect(passes.projects.read(pass)).toBeNull();
+    now = 3600_000;
+    expect(passes.themes.read(pass)).toBeNull();
   });
 });
 
@@ -246,6 +340,16 @@ describe('the preview origin', () => {
     expect((await get(`/library-start?token=${signToken({ userId: USER, projectId, project: 'video' }, SECRET, 3600)}&to=${encodeURIComponent(page)}`)).statusCode).toBe(403);
     expect((await get(`/library-start?token=${signToken({ userId: USER, library: true }, SECRET, 3600)}&to=${encodeURIComponent('https://example.com/')}`)).statusCode).toBe(400);
     expect((await get(`/library-start?token=${signToken({ userId: USER, library: true }, SECRET, 3600)}&to=${encodeURIComponent('//example.com/library/_shared/stage.html?x=1')}`)).statusCode).toBe(400);
+  });
+
+  it('serves the stills of the library cards, and nothing else through their address', async () => {
+    const still = await get('/library/_covers/shared/overlays/stat-card.webp');
+    expect(still.statusCode).toBe(200);
+    expect(still.headers['content-type']).toBe('image/webp');
+    expect((await get('/library/_covers/shared/overlays/nothing-here.webp')).statusCode).toBe(404);
+    for (const path of ['../package.json', '..%2Fpackage.json', 'shared/overlays/..%2F..%2F..%2Fpackage.json', 'shared/overlays/stat-card.js']) {
+      expect((await get(`/library/_covers/${path}`)).statusCode, path).toBe(404);
+    }
   });
 
   it('marks a candidate as the player’s buttons do, saving a new revision', async () => {

@@ -3,7 +3,7 @@
 import {piece} from '../../kit.js';
 
 export const meta = {duration: 3.8, live: true, opens: true, shot: true, person: true, says: true};
-export const defaults = {images: [], label: 'Look at the light', x: .56, y: .36};
+export const defaults = {images: [], label: 'Look at the light', x: .7, y: .5};
 
 export const mount = piece(defaults, {beats: [1.1], draw(k, {label, x, y}, t) {
   const {is, look, art, round, O, line, K, W, A, Y, C, P, D, R, ease, mix, slam, tag, hero, big, g, dots, land, part, photo} = k, q = ease(t, .3, .8), X = mix(60, 40 + 280 * x, q), Q = mix(520, 110 + 260 * y / .6 * .6 + 20, q) - Math.sin(q * Math.PI) * 30, r = 78, z = 1.7, how = is('night', 'night', 'pale', 'screen');

@@ -26,8 +26,8 @@ How to work:
 4. Save with contentskills_create_project or contentskills_save_storyboard. Fix every problem it reports and save again.
 5. Media from the user's computer (pictures, clips, a raw take) goes in with contentskills_create_upload_url, or with contentskills_add_file where it is offered. Nothing else touches their files.
 6. To check the look before asking for approval, run contentskills_start_job with "stills" or "sketch" and look at the pictures it returns.
-7. When the storyboard is valid, send the user the review link and stop. Only the user can approve a storyboard, in the web app. Never claim it is approved unless the tool result says so.
-8. After the user has looked, read their notes with contentskills_list_notes, make each change, and answer each note with contentskills_update_note.
+7. When the storyboard is valid, send the user the review link and stop. In Claude Code, call contentskills_wait_for_user then: it ends when they press a button on that page. Only the user can approve a storyboard, in the web app. Never claim it is approved unless the tool result says so.
+8. After the user has looked, read their notes with contentskills_list_notes, make each change, and answer each note with contentskills_update_note. "Look at my changes in Studio", in any language, means this: the project is the one of this conversation, or the one with open notes. "Open my Studio" means the studio on their computer: give them its address, and if it does not answer and you can run commands in its folder, start it (npm start).
 9. Read contentskills_get_settings before the first storyboard: it holds who the user is on screen and their style.
 10. For writing (a brand brief, a post, hooks, repurposing), list the playbooks with contentskills_list_skills and follow the one that fits.
 11. Once it is approved, contentskills_start_job with "make" renders the video. Follow it with contentskills_get_job until it finishes, then send the user to the project page to watch it.
@@ -86,7 +86,7 @@ export function createMcpServer(tools: Tool[], context: ToolContext, onError: (e
     };
   });
 
-  server.setRequestHandler(CallToolRequestSchema, async (request): Promise<CallToolResult> => {
+  server.setRequestHandler(CallToolRequestSchema, async (request, extra): Promise<CallToolResult> => {
     const tool = byName.get(request.params.name);
     if (!tool) return fail(`There is no tool named "${request.params.name}".`);
 
@@ -99,7 +99,10 @@ export function createMcpServer(tools: Tool[], context: ToolContext, onError: (e
     }
 
     try {
-      const output = await tool.run(input, context);
+      const progressToken = request.params._meta?.progressToken;
+      let told = 0;
+      const alive = progressToken === undefined ? null : () => extra.sendNotification({ method: 'notifications/progress', params: { progressToken, progress: ++told } });
+      const output = await tool.run(input, context, { signal: extra.signal, alive });
       return { content: [{ type: 'text', text: JSON.stringify(output, null, 2) }] };
     } catch (error) {
       if (error instanceof ToolError) return fail(error.message);

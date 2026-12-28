@@ -6,6 +6,7 @@ import { useEffect, useState } from 'react';
 import { agentAvailableQuery, agentKeys, startAgentRun } from '@/lib/agent-run';
 import { APP_NAME, appLinks, forApp, inLanguage, onHandover, type AgentApp, type Handover } from '@/lib/hand-to-agent';
 import { Icon, V2Icon } from './icons';
+import { useInClaude } from '@/lib/in-claude';
 import { Rich, useT } from '@/lib/i18n';
 
 /** How long an app gets to come to the front before the dialog offers another way. */
@@ -26,6 +27,7 @@ export function HandDialog() {
   /** The app a link was just sent to, and whether it had its time to come to the front. */
   const [sent, setSent] = useState<{ app: AgentApp; waited: boolean } | null>(null);
   const project = handover?.project;
+  const inClaude = useInClaude();
   const run = useMutation({
     mutationFn: () => startAgentRun(project ?? '', text),
     onSuccess: (started) => {
@@ -68,6 +70,23 @@ export function HandDialog() {
   const close = () => {
     if (!run.isPending) setOpened(false);
   };
+  // Beside the chat the request goes into that chat, and its words are for Claude: the user only carries it over.
+  if (inClaude) {
+    return (
+      <Modal opened={opened} onClose={close} title={handover?.what ?? ''} size={420}>
+        <Stack gap="md" align="flex-start">
+          <Text>{t('Copy the request, then paste it into the chat with Claude and send it.')}</Text>
+          <CopyButton value={text} timeout={8000}>
+            {({ copied, copy }) => (
+              <Button size="md" leftSection={copied ? <Icon.Tick size={17} /> : <Icon.Copy size={17} />} onClick={copy}>
+                {copied ? t('Copied. Now paste it into the chat') : t('Copy for Claude')}
+              </Button>
+            )}
+          </CopyButton>
+        </Stack>
+      </Modal>
+    );
+  }
   return (
     <Modal opened={opened} onClose={close} title={forApp(handover?.what ?? '', app ?? 'claude')} size={500}>
       <Stack gap="md">

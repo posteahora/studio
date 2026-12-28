@@ -8,6 +8,7 @@
 //   k.print(x, y, w, h, colour, way)      dots of a print that grow along a way
 //   k.ransom(x, y, words, size, {a})      words whose letters were cut from different pages
 //   k.scrawl(points, colour, w, q), k.loop(x, y, rx, ry, colour, q), k.wavy(x, y, w, colour, q)      a hand with a pen
+import {X as LEFT, WIDE as ROOM} from './hand.js';
 import {contrast, glide, hash, mix, part, range, soft, PI} from '/library/_shared/sheet.js';
 
 /** A straight way from a to b as short uneven steps: `rough` is how far a step leaves the line. */
@@ -38,7 +39,7 @@ export function craft(k) {
   const loop = (x, y, rx, ry, colour, q = 1, w = 2.6, seed = 0) => scrawl(range(41).map(i => { const a = -2.3 + i / 40 * PI * 2.16, d = 1 + .05 * Math.sin(i * .35 + seed) + i * .0016; return [x + Math.cos(a) * rx * d, y + Math.sin(a) * ry * d]; }), colour, w, q);
   const wavy = (x, y, w, colour, q = 1, sw = 3, a = 2) => scrawl(range(25).map(i => [x + w * i / 24, y + Math.sin(i * 1.3) * a - i * .1]), colour, sw, q);
   /** Words whose letters were cut from different pages. `pages` are [paper, ink] pairs, `faces` other faces to cut from ([family, weight]). */
-  const ransom = (x, y, s, size, {a = 'start', fit = 304, pages = k.PAGES, faces = k.CUTS ?? [], seed = 0, q = 1} = {}) => {
+  const ransom = (x, y, s, size, {a = 'start', fit = 268, pages = k.PAGES, faces = k.CUTS ?? [], seed = 0, q = 1} = {}) => {
     const all = [...String(s).toLocaleUpperCase()], step = ch => ch === ' ' ? .34 : k.wideOf(ch, 1) + .2; let z = size, w = all.reduce((n, ch) => n + step(ch), 0) * z; if (w > fit) { z *= fit / w; w = fit; }
     let u = a === 'middle' ? x - w / 2 : a === 'end' ? x - w : x; const seen = Math.ceil(q * all.length);
     return all.map((ch, i) => { const l = step(ch) * z, at = u; u += l; if (ch === ' ' || i >= seen) return ''; const n = Math.floor(hash(seed + i * 1.31 + ch.charCodeAt(0)) * 997), [paper, ink] = pages[n % pages.length], face = faces[(n >> 2) % (faces.length + 1)], turn = (hash(seed + i * 2.7) - .5) * 9, up = (hash(seed + i * 4.1) - .5) * z * .1;
@@ -57,30 +58,30 @@ export function craft(k) {
  *   letters(x, y, s, size, colour, o)     how a title is set, when it is not plain
  *   hi(x, y, w, size, q)                  the mark at the word that matters
  *   number(x, y, n, size)                 a number of a row, its middle at x, y
- *   x: the margin (28); a: 'start' | 'middle', size, lead, up (capitals), top, slipped: true (a title lies on a slip), ink(on) the colour of words on a slip
+ *   x: the margin on the left (28); the words end at 296, where the apps' buttons begin; a: 'start' | 'middle', size, lead, up (capitals), top, slipped: true (a title lies on a slip), ink(on) the colour of words on a slip
  */
 export function bench(k, own) {
-  const {G, K, S, Q, L, W, M, O, P} = k, a = own.a ?? 'middle', X = own.x ?? 28, WIDE = 360 - 2 * X, ax = a === 'middle' ? 180 : X, top = own.top ?? 100, size0 = own.size ?? 42, lead = own.lead ?? 1, up = s => typeof own.up === 'function' ? own.up(String(s)) : own.up ? String(s).toLocaleUpperCase() : String(s);
+  const {G, K, S, Q, L, W, M, O, P} = k, a = own.a ?? 'middle', X = own.x ?? 28, WIDE = LEFT + ROOM - X, ax = a === 'middle' ? X + WIDE / 2 : X, OUT = X - 12, over = WIDE + 24, top = own.top ?? 100, size0 = own.size ?? 42, lead = own.lead ?? 1, up = s => typeof own.up === 'function' ? own.up(String(s)) : own.up ? String(s).toLocaleUpperCase() : String(s);
   const {slip, photo} = own, onSlip = own.ink ?? (() => k.CK), quiet = own.quiet ?? (() => k.CS);
   const T = (x, y, s, size, colour, o = {}) => k.words(k.big, x, y, up(s), size, colour, o), wide = (s, size, face = k.big) => k.wideOf(face === k.big ? up(s) : s, size, face), wrap = (s, size, room, most, face = k.big) => k.wrapOf(face === k.big ? up(s) : s, size, room, most, face), sized = (s, size, room, face = k.big) => k.sizedOf(face === k.big ? up(s) : s, size, room, face);
   const head = (x, y, s, size, colour = K, {room = WIDE, most = 2, q = 1, ...o} = {}) => { const w = wrap(s, size, room, most); let left = q >= 1 ? Infinity : Math.floor(q * w.rows.join('').length); return w.rows.map((row, i) => { const seen = row.slice(0, Math.max(0, left)); left -= row.length; return k.words(k.big, x, y + i * w.size * lead, seen, w.size, colour, {...o, of: row, fit: 400}); }).join(''); };
   const tall = (s, size = size0, room = WIDE, most = 2) => { const w = wrap(s, size, room, most); return w.rows.length * w.size * lead; };
   const tint = (c, n = .5) => k.blend(c, G, n);
   const stands = (t, y, q = 1, chin) => { const [dy, s] = k.stoodAt(y, q, chin); return k.g({o: q}, (own.behind ?? (() => own.ground(t)))(y, q, t)) + (own.edge && q > .5 ? k.g({o: 2 * q - 1}, k.contour(own.edge[0], own.edge[1], 0, dy, s)) : '') + k.person(0, dy, s) + (own.before && q > 0 ? own.before(y, q, t) : ''); };
-  const title = (t, s, {size = size0, y = top, room = own.room ?? (own.slipped ? 276 : WIDE)} = {}) => {
+  const title = (t, s, {size = size0, y = top, room = own.room ?? (own.slipped ? WIDE - 4 : WIDE)} = {}) => {
     const w = wrap(s, size, room, 2), z = w.size, h = w.rows.length * z * lead;
     const set = own.letters ? w.rows.map((r, i) => own.letters(ax, y + z * .8 + i * z * lead, r, z, K, {a, i, t})).join('') : head(ax, y + z * .8, s, size, own.slipped ? onSlip(false) : K, {room, a});
-    return k.in(t, .04, (own.slipped ? slip(16, y - 14, 328, h + 24, {i: 0, big: true, t}) : '') + set);
+    return k.in(t, .04, (own.slipped ? slip(OUT, y - 14, over, h + 24, {i: 0, big: true, t}) : '') + set);
   };
   return {
     size: size0, lead, rad: own.rad ?? 0, stroke: own.stroke ?? 2.6, pad: own.pad ?? 18, T, wide, wrap, sized, head, tall, stands, slip, number: own.number, held: photo, mat: (x, y, w, h) => slip(x, y, w, h, {i: 1}), TOYS: own.toys ?? [W, k.second, tint(Q, .4), tint(k.second, .4)], X0: X,
     ground: own.ground, title,
     page(t, {title: s = '', photo: i = null, share = .4, size = size0} = {}) {
-      const y0 = s ? top + tall(s, size, own.room ?? (own.slipped ? 276 : WIDE)) + (own.slipped ? 24 : 14) : top + 4, py = i === null ? 0 : Math.round(640 * (1 - share)), foot = i === null ? 494 : Math.min(490, py - 20), q = glide(part(t, .1, .7)), [px, pw] = own.wide ? [0, 360] : [22, 316];
+      const y0 = s ? top + tall(s, size, own.room ?? (own.slipped ? WIDE - 4 : WIDE)) + (own.slipped ? 24 : 14) : top + 4, py = i === null ? 0 : Math.round(640 * (1 - share)), foot = i === null ? 494 : Math.min(490, py - 20), q = glide(part(t, .1, .7)), [px, pw] = own.wide ? [0, 360] : [OUT, over];
       return {m: own.ground(t) + (i === null || q <= 0 ? '' : k.g({y: (660 - py) * (1 - q)}, photo(px, py, pw, (own.wide ? 646 : 612) - py, k.photo(i, px - 8, py - 8, pw + 16, 660 - py, 1.08 - .08 * soft(part(t, .1, 3))), {i, big: true}))) + (s ? title(t, s, {size}) : ''), x: X, y: y0, w: WIDE, h: foot - y0, ax, a};
     },
     stage(t, {title: s = '', share = .52, size = size0} = {}) {
-      const y = Math.round(640 * (1 - share)), stand = own.window?.(y), y0 = s ? top + tall(s, size, own.room ?? (own.slipped ? 276 : WIDE)) + (own.slipped ? 20 : 10) : top, q = glide(part(t, 0, .7)), end = stand?.box ?? [0, y, 360, 640 - y], box = [mix(0, end[0], q), mix(0, end[1], q), mix(360, end[2], q), mix(640, end[3], q)];
+      const y = Math.round(640 * (1 - share)), stand = own.window?.(y), y0 = s ? top + tall(s, size, own.room ?? (own.slipped ? WIDE - 4 : WIDE)) + (own.slipped ? 20 : 10) : top, q = glide(part(t, 0, .7)), end = stand?.box ?? [0, y, 360, 640 - y], box = [mix(0, end[0], q), mix(0, end[1], q), mix(360, end[2], q), mix(640, end[3], q)];
       const m = own.window ? own.ground(t) + stand.under + k.clip(...box, k.window(...box, 1), stand.r ?? 0) : k.live() + stands(t, y + 22, q);
       return {m: (q < 1 && own.window ? k.live() : '') + (own.window && q < 1 ? k.g({o: q}, m) : m) + (s ? title(Math.max(0, t - .3), s, {size}) : ''), x: X, y: y0, w: WIDE, h: y - 8 - y0, ax, a, win: end};
     },

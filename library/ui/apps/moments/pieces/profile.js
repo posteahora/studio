@@ -1,9 +1,10 @@
 // The page of a blog: the shot is its round picture, the followers count up, the videos fall into their places, and "Follow" is
 // pressed. For asking to follow, growth of a blog. Props: name, title (one line about it), value (followers), label ("followers"), text (the button), items (up to 6 pictures).
 import {app, out, span, glide, land, plain, list, object, number, figure, PLACES} from '../../app.js';
+import {STILLS} from '/library/_shared/samples.js';
 
 export const meta = {duration: 4.5, live: true, opens: true};
-export const defaults = {name: 'your.brand', title: 'Repairs without surprises', value: 48200, label: 'followers', text: 'Follow', after: 'Following', items: PLACES};
+export const defaults = {name: 'mivu.app', title: 'Yoga for ordinary days', value: 48200, label: 'followers', text: 'Follow', after: 'Following', items: STILLS};
 
 export const mount = app(defaults, {beats: [.4, 2.3]}, {name: p => p.name, icon: 'user', tone: 'day', accent: '#6A3DE8', full: true}, (a, p) => {
   const shows = list(p.items, 6, PLACES).map(e => a.show(typeof e === 'string' ? e : object(e).src ?? PLACES[0]));

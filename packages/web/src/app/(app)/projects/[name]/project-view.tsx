@@ -13,7 +13,7 @@ import { ApprovalBadge } from '@/components/approval-badge';
 import { Icon, V2Icon } from '@/components/icons';
 import { Segment } from '@/components/segment';
 import { LoadError } from '@/components/query-state';
-import { api, unwrap } from '@/lib/api';
+import { api, ApiError, unwrap } from '@/lib/api';
 import { themeHref } from '@/lib/queries/library';
 import { projectKeys, projectQuery, revisionsQuery } from '@/lib/queries/projects';
 import { Notes } from './notes';
@@ -23,7 +23,11 @@ import { ProjectFiles } from './project-files';
 import { ReviewMode } from './review-mode';
 import { useReviewFocus } from '@/lib/review-focus';
 import { StoryboardMode } from './storyboard-mode';
+import { PanelLoading, VideoReady } from './moments';
+import { StudioStopped } from '@/components/studio-stopped';
+import { useInClaude } from '@/lib/in-claude';
 import { AgentRunPanel } from './agent-run-panel';
+import { useJobs } from './use-jobs';
 import { useT } from '@/lib/i18n';
 
 function History({ name, revision }: { name: string; revision: number }) {
@@ -141,10 +145,13 @@ export function ProjectView({ name }: { name: string }) {
   const router = useRouter();
   const queryClient = useQueryClient();
   const project = useQuery(projectQuery(name));
+  const jobs = useJobs(name);
   const [confirming, confirm] = useDisclosure(false);
   const [chosen, setChosen] = useState<View | null>(null);
+  const [seenVideo, setSeenVideo] = useState<string | null>();
   const [colouring, setColouring] = useState(false);
   const focus = useReviewFocus();
+  const inClaude = useInClaude();
 
   const remove = useMutation({
     mutationFn: () => unwrap(api.projects.delete({ params: { name } })),
@@ -179,8 +186,9 @@ export function ProjectView({ name }: { name: string }) {
     onError: (error) => notifications.show({ color: 'red', message: error.message }),
   });
 
-  if (project.isPending) return <Skeleton h={300} />;
+  if (project.isPending) return inClaude ? <PanelLoading /> : <Skeleton h={300} />;
   if (project.isError) {
+    if (inClaude && project.error instanceof ApiError && project.error.status === 0) return <StudioStopped onRetry={() => void project.refetch()} />;
     return (
       <Stack align="flex-start">
         <LoadError title={t('Could not load this video')} error={project.error} onRetry={() => project.refetch()} />
@@ -193,10 +201,19 @@ export function ProjectView({ name }: { name: string }) {
 
   const data = project.data;
   const made = data.madeAt !== null;
+  // A new video has just been made beside the chat: show it, whatever was open to change it.
+  const lastVideo = jobs.loaded ? (jobs.list.find((job) => job.kind === 'make' && job.status === 'succeeded')?.id ?? null) : undefined;
+  if (lastVideo !== undefined && lastVideo !== seenVideo) {
+    setSeenVideo(lastVideo);
+    if (inClaude && seenVideo !== undefined && chosen === 'storyboard') setChosen(null);
+  }
   // Before there is a video the storyboard is the page; after, the review is.
   const view: View = chosen ?? (made ? 'review' : 'storyboard');
   const reviewing = view === 'review' && !colouring;
   const valid = data.check.problems.length === 0;
+
+  // Beside the chat, the storyboard and the finished video are screens of their own; the rest is reached from the menu.
+  const panel = inClaude && !colouring && (view === 'storyboard' || (view === 'review' && chosen === null));
 
   // What the video is: beside the title, except in the review editor, where the header is one slim row.
   const meta = (
@@ -237,6 +254,15 @@ export function ProjectView({ name }: { name: string }) {
               </Menu.Item>
             )}
             {focus?.sheet && <Menu.Divider />}
+            {panel && (
+              <>
+                {made && view !== 'review' && <Menu.Item leftSection={<Icon.Video />} onClick={() => setChosen(null)}>{t('Video')}</Menu.Item>}
+                {made && view === 'review' && <Menu.Item leftSection={<Icon.Grid />} onClick={() => setChosen('storyboard')}>{t('Storyboard')}</Menu.Item>}
+                {view === 'storyboard' && <ColoursItem project={data} onClick={() => setColouring(true)} />}
+                <Menu.Item leftSection={<Icon.Library />} onClick={() => setChosen('details')}>{t('Files and history')}</Menu.Item>
+                <Menu.Divider />
+              </>
+            )}
             {reviewing && <ColoursItem project={data} onClick={() => setColouring(true)} />}
             <Menu.Item
               leftSection={<Icon.Edit />}
@@ -285,49 +311,8 @@ export function ProjectView({ name }: { name: string }) {
     />
   );
 
-  return (
-    <Stack gap={reviewing ? 'sm' : 'lg'}>
-      {/* One header for every view: back, the title, the views, then the open view's own actions and the menu. */}
-      <header className="cs-page-head cs-project-head" data-slim={reviewing || undefined}>
-        <div className="cs-project-title">
-          <Tooltip label={t('My videos')}>
-            <ActionIcon component={Link} href="/" variant="default" size={40} radius="xl" aria-label={t('Back to my videos')}>
-              <V2Icon.ArrowLeft size={18} />
-            </ActionIcon>
-          </Tooltip>
-          <div style={{ minWidth: 0 }}>
-            <Title order={1} title={data.title ?? data.name}>
-              {data.title ?? data.name}
-            </Title>
-            {meta}
-            {!reviewing && !colouring && <ColoursButton project={data} onClick={() => setColouring(true)} />}
-          </div>
-        </div>
-        {tabs}
-        <div className="cs-project-actions">
-          <div id="cs-project-actions" />
-          {menu}
-        </div>
-      </header>
-
-      <AgentRunPanel name={name} />
-      {colouring ? (
-        <ColoursMode
-          project={data}
-          onClose={(saved) => {
-            setColouring(false);
-            // New colours are seen on the storyboard first, where the video is made again.
-            if (saved) setChosen('storyboard');
-          }}
-        />
-      ) : (
-        <>
-          {view === 'storyboard' && <StoryboardMode project={data} />}
-          {view === 'review' && <ReviewMode project={data} />}
-          {view === 'details' && <Details project={data} />}
-        </>
-      )}
-
+  const dialogs = (
+    <>
       <Modal opened={naming !== null} onClose={() => setNaming(null)} title={naming === 'copy' ? t('Make a copy of this video') : t('Rename this video')}>
         <form
           onSubmit={(event) => {
@@ -376,6 +361,60 @@ export function ProjectView({ name }: { name: string }) {
           </Group>
         </Stack>
       </Modal>
+    </>
+  );
+  if (panel) {
+    return (
+      <>
+        {view === 'storyboard' ? <StoryboardMode project={data} panel={{ menu }} /> : <VideoReady project={data} menu={menu} onChange={() => setChosen('storyboard')} />}
+        {dialogs}
+      </>
+    );
+  }
+  return (
+    <Stack gap={reviewing ? 'sm' : 'lg'}>
+      {/* One header for every view: back, the title, the views, then the open view's own actions and the menu. */}
+      <header className="cs-page-head cs-project-head" data-slim={reviewing || undefined}>
+        <div className="cs-project-title">
+          <Tooltip label={t('My videos')}>
+            <ActionIcon component={Link} href="/" variant="default" size={40} radius="xl" aria-label={t('Back to my videos')}>
+              <V2Icon.ArrowLeft size={18} />
+            </ActionIcon>
+          </Tooltip>
+          <div style={{ minWidth: 0 }}>
+            <Title order={1} title={data.title ?? data.name}>
+              {data.title ?? data.name}
+            </Title>
+            {meta}
+            {!reviewing && !colouring && <ColoursButton project={data} onClick={() => setColouring(true)} />}
+          </div>
+        </div>
+        {tabs}
+        <div className="cs-project-actions">
+          <div id="cs-project-actions" />
+          {menu}
+        </div>
+      </header>
+
+      <AgentRunPanel name={name} />
+      {colouring ? (
+        <ColoursMode
+          project={data}
+          onClose={(saved) => {
+            setColouring(false);
+            // New colours are seen on the storyboard first, where the video is made again.
+            if (saved) setChosen('storyboard');
+          }}
+        />
+      ) : (
+        <>
+          {view === 'storyboard' && <StoryboardMode project={data} />}
+          {view === 'review' && <ReviewMode project={data} />}
+          {view === 'details' && <Details project={data} />}
+        </>
+      )}
+
+      {dialogs}
     </Stack>
   );
 }

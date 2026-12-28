@@ -31,6 +31,11 @@ const METADATA_PATH = '/.well-known/oauth-protected-resource';
  * A stateless Streamable HTTP MCP server: every POST carries the user's access
  * token and gets its own short-lived MCP server, so any instance can answer.
  */
+const calledTool = (body: unknown) => {
+  const { method, params } = (body ?? {}) as { method?: unknown; params?: { name?: unknown } };
+  return method === 'tools/call' ? params?.name : undefined;
+};
+
 export function buildMcpHttpServer(options: McpHttpOptions): FastifyInstance {
   const app = Fastify({
     logger: {
@@ -108,7 +113,8 @@ export function buildMcpHttpServer(options: McpHttpOptions): FastifyInstance {
     );
     const transport = new StreamableHTTPServerTransport({
       sessionIdGenerator: undefined,
-      enableJsonResponse: true,
+      // One answer at the end, except from a tool that waits for the user: that one streams, so nobody takes it for dead.
+      enableJsonResponse: !options.tools.some((tool) => tool.waits && tool.name === calledTool(request.body)),
     });
 
     reply.hijack();

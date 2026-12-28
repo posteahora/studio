@@ -1,12 +1,13 @@
 'use client';
 
 import type { Project } from '@contentskills/api-schema';
-import { ActionIcon, Anchor, Group, Skeleton, Slider, Stack, Text } from '@/ui';
+import { ActionIcon, Anchor, Group, Loader, Skeleton, Slider, Stack, Text } from '@/ui';
 import { useQuery } from '@tanstack/react-query';
 import { useEffect, useImperativeHandle, useRef, useState, type ReactNode, type Ref } from 'react';
 import { Icon } from '@/components/icons';
 import { api, ApiError, unwrap } from '@/lib/api';
 import { env } from '@/lib/env';
+import { previewFrame } from '@/lib/preview-frame';
 import { useT, type TextKey } from '@/lib/i18n';
 
 export interface PlayerHandle {
@@ -38,6 +39,9 @@ export function StoryboardPlayer({
   cover,
   onMove,
   onTime,
+  bare,
+  onPlay,
+  still,
   ref,
 }: {
   project: Project;
@@ -47,6 +51,12 @@ export function StoryboardPlayer({
   /** The user has played the video or moved in it. */
   onMove?: () => void;
   onTime?: (seconds: number, sceneId: string | null) => void;
+  /** Only the picture, with one round button on it: beside the chat the moments under it are the way around. */
+  bare?: boolean;
+  /** What the round button does while the cover is on. */
+  onPlay?: () => void;
+  /** The moment the picture stands on when it opens, in seconds. */
+  still?: number | null;
   ref?: Ref<PlayerHandle>;
 }) {
   const t = useT();
@@ -62,11 +72,24 @@ export function StoryboardPlayer({
     queryFn: () => unwrap(api.projects.preview({ params: { name: project.name } })),
     staleTime: 50 * 60 * 1000,
     retry: false,
+    // Beside the chat the video stays in view while its next version opens.
+    placeholderData: bare ? (previous) => previous : undefined,
   });
-  const origin = env.previewUrl ? new URL(env.previewUrl).origin : '';
+  // A page for each version of the storyboard. The one before it stays on top until the new one can be seen. Beside the
+  // chat a fresh link to the same version opens nothing again.
+  const version = link.data && !link.isPlaceholderData ? (bare ? String(project.revision) : `${project.revision} ${link.data.url}`) : null;
+  const [page, setPage] = useState<{ key: string; url: string } | null>(null);
+  const [last, setLast] = useState<{ key: string; url: string } | null>(null);
+  if (version && link.data && page?.key !== version) {
+    if (bare && ready) setLast(page);
+    setPage({ key: version, url: link.data.url });
+    setReady(null);
+  }
+  const stand = useRef(still);
+  stand.current = still;
   const tell = (message: Record<string, unknown>) => {
     if ('play' in message || 'seek' in message) onMove?.();
-    frame.current?.contentWindow?.postMessage(message, origin);
+    previewFrame.tell(frame.current, message);
   };
   const notify = useRef(onTime);
   notify.current = onTime;
@@ -77,15 +100,16 @@ export function StoryboardPlayer({
     setFailed(null);
     setPlaying(false);
     const onMessage = (event: MessageEvent) => {
-      if (event.origin !== origin || event.source !== frame.current?.contentWindow) return;
+      if (!previewFrame.sent(event, frame.current)) return;
       const data = event.data as { storyboard?: boolean; ready?: boolean; duration?: number; voice?: Voice; shots?: { id: string; start: number; end: number }[]; t?: number; playing?: boolean; failed?: string } | null;
       if (!data?.storyboard) return;
       if (data.failed) setFailed(data.failed);
       if (data.ready && typeof data.duration === 'number') {
+        if (typeof stand.current === 'number') previewFrame.tell(frame.current, { seek: Math.min(stand.current, data.duration) });
         setReady({ duration: data.duration, voice: data.voice ?? 'none', shots: Array.isArray(data.shots) ? data.shots : [] });
         const remembered = globalThis.localStorage?.getItem(SAFE_KEY) === '1';
         setSafe(remembered);
-        (event.source as Window).postMessage({ safe: remembered }, origin);
+        previewFrame.tell(frame.current, { safe: remembered });
       }
       if (typeof data.t === 'number') {
         setTime(data.t);
@@ -95,7 +119,13 @@ export function StoryboardPlayer({
     };
     globalThis.addEventListener('message', onMessage);
     return () => globalThis.removeEventListener('message', onMessage);
-  }, [origin, link.data?.url]);
+  }, [page?.key]);
+  // The new page draws the moment it was told to; then the one over it goes.
+  useEffect(() => {
+    if (!last || (!ready && !failed)) return;
+    const timer = setTimeout(() => setLast(null), 250);
+    return () => clearTimeout(timer);
+  }, [last, ready, failed]);
 
   shotsNow.current = ready?.shots ?? [];
   const duration = ready?.duration ?? 0;
@@ -144,23 +174,41 @@ export function StoryboardPlayer({
     );
   }
   const current = project.sections.find((section) => time >= section.start - 0.001 && time < section.end) ?? null;
-  return (
-    <Stack gap="xs">
+  const screen = (
       <div className="cs-phone">
-        {link.isPending ? (
-          <Skeleton h="100%" />
-        ) : (
-          <iframe
-            ref={frame}
-            key={link.data.url}
-            src={`${link.data.url}&view=storyboard`}
-            title={t('Live preview of the storyboard')}
-            allow="autoplay"
-            style={{ position: 'absolute', inset: 0, width: '100%', height: '100%', border: 0 }}
-          />
+        {!page && <Skeleton h="100%" />}
+        {[last, page].map(
+          (entry) =>
+            entry && (
+              <iframe
+                ref={entry === page ? frame : undefined}
+                key={entry.key}
+                src={`${entry.url}&view=storyboard`}
+                title={t('Live preview of the storyboard')}
+                aria-hidden={entry !== page || undefined}
+                allow={previewFrame.autoplay}
+                {...previewFrame.attributes}
+                style={{ position: 'absolute', inset: 0, zIndex: entry === page ? 0 : 1, width: '100%', height: '100%', border: 0 }}
+              />
+            ),
+        )}
+        {bare && !cover && page && !ready && (
+          <span className="cs-moment-busy">
+            <Loader size={24} color="#fff" />
+          </span>
         )}
         {cover}
+        {bare && (
+          <ActionIcon size={46} radius="xl" className="cs-moment-play" aria-label={playing ? t('Pause') : t('Watch this moment')} disabled={!ready} onClick={cover && onPlay ? onPlay : toggle}>
+            {playing ? <Icon.Pause size={20} /> : <Icon.Play size={20} />}
+          </ActionIcon>
+        )}
       </div>
+  );
+  if (bare) return screen;
+  return (
+    <Stack gap="xs">
+      {screen}
       <Group gap="xs" wrap="nowrap">
         <ActionIcon size={40} radius="xl" variant="filled" color="dark" className="cs-play" aria-label={playing ? t('Pause') : t('Play')} disabled={!ready} onClick={toggle}>
           {playing ? <Icon.Pause size={18} /> : <Icon.Play size={18} />}

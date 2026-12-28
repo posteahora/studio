@@ -8,7 +8,7 @@ export const defaults = {title: 'Most seen today', images: [], names: ['Dish', '
 
 export const mount = piece(defaults, {
   draw({paper, ups, clip, ph, T, K, ease, part}, {title, names, values}, t) {
-    return paper() + ups(24, 112, title, K, t, .1) + rowsOf(names, values).map((r, i) => { const h = 278 * r.share, q = ease(t, .3 + i * .3, .8), x = 24 + i * 108; return clip(x, 462 - h * q, 96, h * q, ph(i, x, 462 - h, 96, h)) + T(x, 452 - h * q, countUp(r.said, q), i ? 30 : 44, K, {o: part(t, .4 + i * .3, .2), fit: 98}) + ups(x, 488, r.name, K, t, .6 + i * .3, 'start', {fit: 100}); }).join('');
+    return paper() + ups(24, 112, title, K, t, .1) + rowsOf(names, values).map((r, i) => { const h = 278 * r.share, q = ease(t, .3 + i * .3, .8), x = 24 + i * 90; return clip(x, 462 - h * q, 80, h * q, ph(i, x, 462 - h, 80, h)) + T(x, 452 - h * q, countUp(r.said, q), i ? 30 : 44, K, {o: part(t, .4 + i * .3, .2), fit: 82}) + ups(x, 488, r.name, K, t, .6 + i * .3, 'start', {fit: 82}); }).join('');
   },
   beats: [.3, .6, .9],
 });

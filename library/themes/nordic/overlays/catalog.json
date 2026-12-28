@@ -16,7 +16,8 @@
       "variant": "line",
       "description": "A price tag swings down on a thread beside the head; the old price is struck out and turns into the new one. Props: before, after (as they are written: \"45 €\"), note (one word). times: when the new price is said.",
       "seconds": 3.6,
-      "tall": true
+      "tall": true,
+      "over": true
     },
     {
       "id": "clock",
@@ -26,7 +27,8 @@
       "variant": "line",
       "description": "A clock drawn with one line; its hands run back to the time the thing takes now. For time saved, a deadline, \"in ten minutes\". Props: from, to (minutes, up to 720), units (two: minutes, hours), note (two or three words). times: when the new time is said.",
       "seconds": 3.6,
-      "tall": true
+      "tall": true,
+      "over": true
     },
     {
       "id": "growth",
@@ -36,7 +38,8 @@
       "variant": "line",
       "description": "A thin curve rises behind the head and its last point says by how much. Give the entry \"behind\": \"around\". Props: gain (\"+38 %\"), way (up or down). times: when the figure is said.",
       "seconds": 3.6,
-      "tall": true
+      "tall": true,
+      "over": true
     },
     {
       "id": "rating",
@@ -46,7 +49,8 @@
       "variant": "line",
       "description": "Five stars are drawn and fill up beside the rating. Props: value (up to 5: \"4.9\"), note (how many reviews). times: when the rating is said.",
       "seconds": 3.6,
-      "tall": true
+      "tall": true,
+      "over": true
     },
     {
       "id": "address",
@@ -56,7 +60,8 @@
       "variant": "line",
       "description": "Four streets are drawn and a pin comes down on the corner. For a shop, a studio, a meeting place. Props: place (street and number), note (how to find it). times: when the address is said.",
       "seconds": 3.6,
-      "tall": true
+      "tall": true,
+      "over": true
     },
     {
       "id": "date-ring",
@@ -66,7 +71,8 @@
       "variant": "line",
       "description": "Three weeks of a calendar; one day is ringed. Props: first (the date the first of the 21 days has), pick (the date that is ringed), days (how many the month has), name (the weekday), note (the hour). times: when the day is said.",
       "seconds": 3.6,
-      "tall": true
+      "tall": true,
+      "over": true
     },
     {
       "id": "callouts",
@@ -76,7 +82,8 @@
       "variant": "line",
       "description": "Two thin leaders from a point on the person or a thing to its name at the side. Props: names (two, one or two words), points (two [x, y] on a frame of 360 x 640: what each names; the first is named on the right, the second on the left). times: when each is said.",
       "seconds": 3.6,
-      "tall": true
+      "tall": true,
+      "over": true
     },
     {
       "id": "size",
@@ -86,7 +93,8 @@
       "variant": "line",
       "description": "A measuring line opens from the middle and its figure grows with it. For sizes, distances, room. Props: value (a number), unit, name (what is measured). times: when the figure is said.",
       "seconds": 3.6,
-      "tall": true
+      "tall": true,
+      "over": true
     },
     {
       "id": "checks",
@@ -96,7 +104,8 @@
       "variant": "line",
       "description": "A short list ticked off as it is said. Props: items (two or three, one or two words). times: when each is said.",
       "seconds": 3.6,
-      "tall": true
+      "tall": true,
+      "over": true
     },
     {
       "id": "stage",
@@ -106,7 +115,8 @@
       "variant": "line",
       "description": "Three stages on one line and where we are now: the thick part moves on to the second, whose name grows. For a project, a course, a recipe. Props: stages (three, one word), at (which one is reached, 1 to 3). times: when the stage is said.",
       "seconds": 3.6,
-      "tall": true
+      "tall": true,
+      "over": true
     },
     {
       "id": "chat-question",
@@ -116,7 +126,8 @@
       "variant": "line",
       "description": "What a client asks and what they are answered: two speech frames, the first drawn with a line, the second a white sheet. Props: ask, answer (three to five words). times: when each is said.",
       "seconds": 3.6,
-      "tall": true
+      "tall": true,
+      "over": true
     },
     {
       "id": "way",
@@ -126,7 +137,8 @@
       "variant": "line",
       "description": "A long arrow that keeps pointing on: where to go next. For the link in the profile, the next video, the door. Props: go (two or three words), where (where it is). times: when it is said.",
       "seconds": 3.6,
-      "tall": true
+      "tall": true,
+      "over": true
     },
     {
       "id": "button",
@@ -136,7 +148,8 @@
       "variant": "window",
       "description": "A button is pressed and answers: the cursor comes, the label turns over, a tick is drawn. For booking, ordering, signing up. Props: label (two or three words), done (one word). times: when it is pressed.",
       "seconds": 3.6,
-      "tall": true
+      "tall": true,
+      "over": true
     },
     {
       "id": "client-card",
@@ -147,7 +160,8 @@
       "images": 1,
       "description": "A client's words on a white card with their picture. Props: rows (two, up to 14 letters each), name, images (their photo). times: when they are said.",
       "seconds": 3.6,
-      "tall": true
+      "tall": true,
+      "over": true
     },
     {
       "id": "clip-views",
@@ -158,7 +172,8 @@
       "images": 1,
       "description": "A reel in a small window beside the head, its views counting up. Props: images (a frame of the reel), views (a number), unit (\"k\", \" mil\"). times: when the figure is said.",
       "seconds": 3.6,
-      "tall": true
+      "tall": true,
+      "over": true
     },
     {
       "id": "compare",
@@ -168,7 +183,8 @@
       "variant": "window",
       "description": "Two sheets side by side, as high as their numbers: there and here. The heights are true to the figures. Props: amounts (two, as they are written: \"45 €\"), names (two, one word). times: when each is said.",
       "seconds": 3.6,
-      "tall": true
+      "tall": true,
+      "over": true
     },
     {
       "id": "day-leaf",
@@ -178,7 +194,8 @@
       "variant": "window",
       "description": "A leaf of a calendar beside the head: the days turn over up to the one that is said. Props: day (1 to 31), month, note (the hour). times: when the day is said.",
       "seconds": 3.6,
-      "tall": true
+      "tall": true,
+      "over": true
     },
     {
       "id": "examples",
@@ -189,7 +206,8 @@
       "images": 4,
       "description": "Four windows with the user's work open behind the person, two on each side. Give the entry \"behind\": \"around\". Props: images (four of the user's own). times: when they start to open.",
       "seconds": 3.6,
-      "tall": true
+      "tall": true,
+      "over": true
     },
     {
       "id": "map",
@@ -199,7 +217,8 @@
       "variant": "window",
       "description": "A window with a map comes to rest on the place, its address on the sheet beside it. The blocks are drawn, not a real map. Props: place, note (opening hours, how to get there). times: when the address is said.",
       "seconds": 3.6,
-      "tall": true
+      "tall": true,
+      "over": true
     },
     {
       "id": "menu",
@@ -209,7 +228,8 @@
       "variant": "window",
       "description": "A short price list on a white sheet that gets one row longer with each thing that is said. Props: items (two or three names), prices (one for each). times: when each is said.",
       "seconds": 3.6,
-      "tall": true
+      "tall": true,
+      "over": true
     },
     {
       "id": "new-price",
@@ -219,7 +239,8 @@
       "variant": "window",
       "description": "A label whose price leafs over to the new one, and a dark tab with the condition. Props: before, after, note (two words: \"until Sunday\"). times: when the new price is said.",
       "seconds": 3.6,
-      "tall": true
+      "tall": true,
+      "over": true
     },
     {
       "id": "product",
@@ -230,7 +251,8 @@
       "images": 1,
       "description": "The thing that is being talked about, in a small window beside the head, with its price under it. Props: images (one of the user's own), price (\"2.80 €\", or a short name). times: when the thing is said, when its price is.",
       "seconds": 3.6,
-      "tall": true
+      "tall": true,
+      "over": true
     },
     {
       "id": "then-now",
@@ -241,7 +263,8 @@
       "images": 2,
       "description": "Before and after in one low window: the edge of the second picture travels over the first and stays in the middle. Props: images (two of the user's own: before, after), before, after (a word each). times: when \"after\" is said.",
       "seconds": 3.6,
-      "tall": true
+      "tall": true,
+      "over": true
     }
   ]
 }

@@ -1,10 +1,11 @@
 // The shot turns aside and three works stand in its place one after another, each with its name and a figure. For flats, repairs,
 // dishes, cases. Props: items (3 of {src, title, note}).
-import {moment, SAMPLES, list, object, plain, land, out, glide, span, mix, clamp} from './_kit.js';
+import {moment, list, object, plain, land, out, glide, span, mix, clamp} from './_kit.js';
+import {photo} from '/library/_shared/samples.js';
 import {makeSolid} from './_solid.js';
 
 export const meta = {duration: 4, live: true, opens: true};
-export const defaults = {items: [{src: SAMPLES[0], title: 'Old town', note: '$180,000'}, {src: SAMPLES[3], title: 'Centre', note: '$240,000'}, {src: SAMPLES[7], title: 'Harbour', note: '$310,000'}]};
+export const defaults = {items: [{src: photo('old-town'), title: 'Old town', note: '$180,000'}, {src: photo('flat'), title: 'Centre', note: '$240,000'}, {src: photo('living-room'), title: 'Harbour', note: '$310,000'}]};
 
 const TURNS = [.75, 1.55, 2.3];
 export const mount = moment(defaults, {beats: TURNS, leave: 3}, (k, p, s) => {

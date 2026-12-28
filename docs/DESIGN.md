@@ -20,6 +20,9 @@ The values live in the code. When this file and the code disagree on a value, th
 - **The user is not a developer.** Labels say what a thing does for them ("Make the video"), not what it is called
   in the code ("Start make job").
 - **Every text goes through `t`**, see "Texts and languages" below.
+- **Beside the chat it is a panel.** In the Claude app's own browser (`useInClaude`) a project is one screen with a header,
+  the video always in view and one bar at the bottom (`Panel` in `projects/[name]/moments.tsx`), from 420 px wide. What is
+  for Claude is a phrase a tap copies (`SayToClaude`), never a link that opens another window.
 - Keep a component beside the route that uses it; move it to `src/components/` when a second route needs it.
 
 ## A new screen or a visible redesign: design first

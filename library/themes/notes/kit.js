@@ -1,6 +1,6 @@
-// The drawing kit of the theme Notes: a sheet of squared paper with a margin, a textbook face, a pen that circles and underlines, a marker
+// The drawing kit of the theme Notes: a sheet of squared paper with its margin on the right, where the apps lay their buttons, a textbook face, a pen that circles and underlines, a marker
 // under what matters, pictures held with tape. The hand all restrained themes share: library/_shared/calm/hand.js.
-import {hand, facesFrom, blend, contrast, clamp, glide, part, soft, FOOT, TOP} from '/library/_shared/calm/hand.js';
+import {hand, facesFrom, blend, contrast, clamp, glide, part, soft, FOOT, TOP, WIDE, X} from '/library/_shared/calm/hand.js';
 
 export * from '/library/_shared/calm/hand.js';
 export const DEFAULT = {main: '#2F5BD0', dark: '#1E2A44', light: '#FBFCFE', second: '#FFE362'};
@@ -16,31 +16,31 @@ export const {make, brush, piece} = hand({fallback: DEFAULT, inks, faces: facesF
   /** The marker: a stroke with uneven ends under a word whose foot is y. */
   const hi = (x, y, w, size, q = 1) => q <= 0 ? '' : F([[x - 5, y - size * .72], [x + (w + 8) * q, y - size * .8], [x + (w + 5) * q, y + size * .26], [x - 8, y + size * .3]], Y);
   const taped = (x, y, w, h, marks, turn = -1.4) => g({at: [x + w / 2, y + h / 2], turn}, R(x + 2, y + 5, w, h, K, 2, .13) + R(x, y, w, h, k.night ? '#F4F3EE' : '#FFFFFF', 2) + marks + R(x + w / 2 - 38, y - 12, 76, 25, Y, 1, .92));
-  const squares = m => R(0, 0, 360, 640, G) + Array.from({length: 15}, (_, i) => k.line(i * 24 + 12, 0, i * 24 + 12, 640, L, 1)).join('') + Array.from({length: 27}, (_, i) => k.line(0, i * 24 + 8, 360, i * 24 + 8, L, 1)).join('') + (m ? k.line(60, 0, 60, 640, blend(G, Q, .42), 1.4) : '');
+  const squares = m => R(0, 0, 360, 640, G) + Array.from({length: 15}, (_, i) => k.line(i * 24 + 12, 0, i * 24 + 12, 640, L, 1)).join('') + Array.from({length: 27}, (_, i) => k.line(0, i * 24 + 8, 360, i * 24 + 8, L, 1)).join('') + (m ? k.line(310, 0, 310, 640, blend(G, Q, .42), 1.4) : '');
   return {
-    size: 38, lead: 1.14, rad: 2, hi, taped, squares, ground: () => squares(true), margin: 76,
-    title: (t, s, {size = k.size, y = TOP, room = 256} = {}) => k.in(t, .04, k.head(76, y + size * .78, s, size, K, {room})),
+    size: 38, lead: 1.14, rad: 2, hi, taped, squares, ground: () => squares(true),
+    title: (t, s, {size = k.size, y = TOP, room = WIDE} = {}) => k.in(t, .04, k.head(X, y + size * .78, s, size, K, {room})),
     page(t, {title = '', photo: i = null, share = .4, size = k.size} = {}) {
-      const y0 = title ? TOP + k.tall(title, size, 256) + 14 : TOP, y = i === null ? FOOT + 20 : 640 * (1 - share);
-      return {m: k.ground() + (i === null ? '' : k.in(t, .1, taped(80, y + 6, 244, 640 - y + 30, clip(90, y + 16, 224, 640 - y, photo(i, 90, y + 16, 224, 640 - y))))) + (title ? k.title(t, title, {size}) : ''), x: 76, y: y0, w: 256, h: Math.min(FOOT, y - 20) - y0, ax: 76, a: 'start'};
+      const y0 = title ? TOP + k.tall(title, size) + 14 : TOP, y = i === null ? FOOT + 20 : 640 * (1 - share);
+      return {m: k.ground() + (i === null ? '' : k.in(t, .1, taped(26, y + 6, 272, 640 - y + 30, clip(36, y + 16, 252, 640 - y, photo(i, 36, y + 16, 252, 640 - y))))) + (title ? k.title(t, title, {size}) : ''), x: X, y: y0, w: WIDE, h: Math.min(FOOT, y - 20) - y0, ax: X, a: 'start'};
     },
     stage(t, {title = '', share = .52, size = k.size} = {}) {
-      const top = 640 * (1 - share), q = glide(part(t, 0, .6)), y0 = title ? TOP + k.tall(title, size, 256) + 12 : TOP, w = 284, x = 50, h = 640 - top + 20;
-      return {m: squares(true) + (q >= 1 ? taped(x, top + 8, w, h, k.window(x + 10, top + 18, w - 20, h, 1), -1) : k.window(x * q, (top + 18) * q, 360 - (360 - w) * q, 640, q)) + (title ? k.title(Math.max(0, t - .3), title, {size}) : ''), x: 76, y: y0, w: 256, h: top - 14 - y0, ax: 76, a: 'start', win: [x, top, w, h]};
+      const top = 640 * (1 - share), q = glide(part(t, 0, .6)), y0 = title ? TOP + k.tall(title, size) + 12 : TOP, w = 288, x = 20, h = 640 - top + 20;
+      return {m: squares(true) + (q >= 1 ? taped(x, top + 8, w, h, k.window(x + 10, top + 18, w - 20, h, 1), -1) : k.window(x * q, (top + 18) * q, 360 - (360 - w) * q, 640, q)) + (title ? k.title(Math.max(0, t - .3), title, {size}) : ''), x: X, y: y0, w: WIDE, h: top - 14 - y0, ax: X, a: 'start', win: [x, top, w, h]};
     },
     panel: (x, y, w, h, {on = false} = {}) => R(x, y, w, h, on ? Y : k.W, 2) + P(`M${x} ${y}h${w}v${h}h${-w}Z`, null, {stroke: on ? Y : blend(G, Q, .42), sw: 1.4}),
     inkOf: () => K,
     row(x, y, w, h, {n, head, sub, value, on, q = 1}) {
-      const base = y + h / 2 + (sub ? -3 : 10), room = w - (value ? 92 : 0), l = n === undefined ? x : 78;
-      return (n === undefined ? '' : g({x: 34, y: base - 9}, D(LOOP, Q, 2.6, q, round)) + M(34, base - 1, n, 24, Q, {a: 'middle'})) + (on ? hi(l, base, k.wide(head, 30), 30, q) : '') + T(l, base, head, 30, K, {fit: room}) + (sub ? M(l, base + 26, sub, 20, S, {fit: room}) : '') + (value ? M(x + w, base, value, 25, Q, {a: 'end', fit: 88}) : '');
+      const base = y + h / 2 + (sub ? -3 : 10), l = n === undefined ? x : x + 50, room = w - (l - x) - (value ? 92 : 0);
+      return (n === undefined ? '' : g({x: x + 20, y: base - 9}, D(LOOP, Q, 2.6, q, round)) + M(x + 20, base - 1, n, 24, Q, {a: 'middle'})) + (on ? hi(l, base, k.wide(head, 30), 30, q) : '') + T(l, base, head, 30, K, {fit: room}) + (sub ? M(l, base + 26, sub, 20, S, {fit: room}) : '') + (value ? M(x + w, base, value, 25, Q, {a: 'end', fit: 88}) : '');
     },
-    tag(x, y, s, size = 18, {f = Y, c, a = 'start', room = 256} = {}) { const z = k.sized(s, size, room - 12, k.small), w = k.wide(s, z, k.small), l = a === 'middle' ? x - w / 2 : a === 'end' ? x - w - 6 : x + 5; return F([[l - 7, y - size * 1.02], [l + w + 9, y - size * 1.12], [l + w + 6, y + size * .42], [l - 9, y + size * .46]], f) + M(l, y, s, z, c ?? k.on(f), {fit: w + 2}); },
+    tag(x, y, s, size = 18, {f = Y, c, a = 'start', room = WIDE} = {}) { const z = k.sized(s, size, room - 12, k.small), w = k.wide(s, z, k.small), l = a === 'middle' ? x - w / 2 : a === 'end' ? x - w - 6 : x + 5; return F([[l - 7, y - size * 1.02], [l + w + 9, y - size * 1.12], [l + w + 6, y + size * .42], [l - 9, y + size * .46]], f) + M(l, y, s, z, c ?? k.on(f), {fit: w + 2}); },
     strike: (x, y, w, q) => D([[x, y + 3], [x + w * .3, y - 2], [x + w * .65, y + 2], [x + w, y - 3]], Q, 2.8, q, round),
     rule: (x, y, w, q = 1, colour = blend(G, Q, .5)) => D([[x, y], [x + w * .5, y + 1.6], [x + w, y - .6]], colour, 1.8, q, round),
     tick: (x, y, s = 22, q = 1, colour = Q) => D([[x - s * .46, y], [x - s * .14, y + s * .4], [x + s * .6, y - s * .55]], colour, 3, q, round),
     bar: (x, y, w, h, q, {i = 0, on = false} = {}) => R(x, y, w * q, h, on ? Q : k.hues[1 + i % 2], 1) + P(`M${x} ${y}h${w}v${h}h${-w}Z`, null, {stroke: Q, sw: 1.6}),
     col: (x, foot, w, h, q, {on = false} = {}) => R(x, foot - h * q, w, h * q, on ? Y : k.B, 1) + (h * q > 3 ? P(`M${x} ${foot}v${-h * q}h${w}v${h * q}`, null, {stroke: Q, sw: 2}) : ''),
-    cardOf: (x, y, w, h) => g({at: [180, y + h / 2], turn: -.8}, R(x + 2, y + 4, w, h, K, 2, .16) + R(x, y, w, h, k.CARD, 2) + Array.from({length: Math.floor(w / 24)}, (_, i) => k.line(x + 20 + i * 24, y, x + 20 + i * 24, y + h, L, 1)).join('') + Array.from({length: Math.floor((h - 6) / 24)}, (_, i) => k.line(x, y + 20 + i * 24, x + w, y + 20 + i * 24, L, 1)).join('') + R(x + w - 74, y - 9, 56, 20, Y, 1, .92)),
+    cardOf: (x, y, w, h) => g({at: [x + w / 2, y + h / 2], turn: -.8}, R(x + 2, y + 4, w, h, K, 2, .16) + R(x, y, w, h, k.CARD, 2) + Array.from({length: Math.floor(w / 24)}, (_, i) => k.line(x + 20 + i * 24, y, x + 20 + i * 24, y + h, L, 1)).join('') + Array.from({length: Math.floor((h - 6) / 24)}, (_, i) => k.line(x, y + 20 + i * 24, x + w, y + 20 + i * 24, L, 1)).join('') + R(x + w - 74, y - 9, 56, 20, Y, 1, .92)),
     CARD: G, pad: 18,
   };
 }});

@@ -43,7 +43,7 @@ function issue(k) {
   const barcode = (x, y, w = 62, h = 34) => R(x, y, w, h, W) + range(24).map(i => R(x + 5 + i * (w - 10) / 24, y + 5, [1, 2, 1.4, .8][(i * 7) % 4], h - 10, N)).join('');
   const framed = (x, y, w, h, marks) => k.clip(x, y, w, h, marks);
   return {...bench(k, {
-    x: 22, a: 'start', size: 58, lead: .92, top: 94, up: true, rowSize: 33, ground: plain, room: 316,
+    x: 24, a: 'start', size: 58, lead: .92, top: 94, up: true, rowSize: 33, ground: plain, room: 268,
     slip: (x, y, w, h, {on, plate}) => strip(x, y, w, h, Boolean(on)) + (on ? '' : plate ? R(x, y, 7, h, Q) : ''), ink: on => on ? W : N, quiet: on => on ? W : k.CS, photo: framed,
     number: (x, y, n, size, on) => T(x, y + size * .4, n, size * 1.3, on ? W : Q, {a: 'middle', fit: 34}),
     behind: () => plain(), edge: [W, 3.6], label: (x, y, w, h, f) => R(x, y, w, h, f), cut: 'plain', hi: (x, y, w, size, q = 1) => R(x, y + size * .08, w * q, 5, INK),

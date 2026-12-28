@@ -25,7 +25,7 @@ function fog(k) {
   /** A picture that sinks into the dark at its edges. */
   const sunk = (x, y, w, h, marks) => k.clip(x, y, w, h, marks + k.fade(x, y, w, h, [[0, G, .85], [.2, G, 0], [.72, G, 0], [1, G, .9]]) + k.fade(x, y, w, h, [[0, G, .7], [.18, G, 0], [.82, G, 0], [1, G, .7]], {across: true}));
   /** Letters that come out of the dark, not in their order. */
-  const risen = (x, y, s, size, colour, q, {a = 'middle', fit = 304} = {}) => { const w = k.wideOf(s, size), z = w > fit ? size * fit / w : size; let u = x - (a === 'middle' ? k.wideOf(s, z) / 2 : 0); return [...s].map((ch, i) => { const l = k.wideOf(ch, z), at = u; u += l; const o = clamp((q - hash(i * 3.3 + s.length) * .6) / .4); return ch === ' ' || o <= 0 ? '' : T(at, y, ch, z, colour, {o, fit: 200}); }).join(''); };
+  const risen = (x, y, s, size, colour, q, {a = 'middle', fit = 268} = {}) => { const w = k.wideOf(s, size), z = w > fit ? size * fit / w : size; let u = x - (a === 'middle' ? k.wideOf(s, z) / 2 : 0); return [...s].map((ch, i) => { const l = k.wideOf(ch, z), at = u; u += l; const o = clamp((q - hash(i * 3.3 + s.length) * .6) / .4); return ch === ' ' || o <= 0 ? '' : T(at, y, ch, z, colour, {o, fit: 200}); }).join(''); };
   return {...bench(k, {
     a: 'middle', size: 36, lead: 1.2, top: 104, up: true, rowSize: 23, ground: t => wood() + R(0, 0, 360, 640, G, 0, .34) + drift(t, 520, .22),
     letters: (x, y, s, size, colour, {i, t}) => risen(x, y, s, size, colour, part(t, .1 + i * .3, 1.1)),

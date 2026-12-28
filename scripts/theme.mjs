@@ -13,18 +13,23 @@
 //   npm run theme:reel -- <name ...|all> [--missing]
 //       The few seconds the Styles page plays when the pointer is on the theme's card
 //       (library/themes/<name>/reel.mp4), and the card's cover (docs/readme/themes/<name>.jpg).
+//   npm run theme:covers -- <name ...|all> [--missing] [--only <category>/<id>]
+//       The small still on every card of the theme's own page (packages/library/covers/<name>/). Run it when its pieces
+//       are done; for a changed shared piece:  npm run theme:covers -- all --only overlays/stat-card
 //
 // After any of them: npm run library:build (the catalog the app and the agents read), and npm test.
 import { spawnSync } from 'node:child_process';
-import { cpSync, existsSync, readFileSync, writeFileSync } from 'node:fs';
+import { cpSync, existsSync, mkdtempSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
+import { tmpdir } from 'node:os';
 import { join, resolve } from 'node:path';
+import { coverItems } from '../packages/library/scripts/covers.mjs';
 import { syncPipeline } from './pipeline-sync.mjs';
 
 const root = resolve(import.meta.dirname, '..');
 const themes = join(root, 'library/themes');
 const [command, ...args] = process.argv.slice(2);
 const option = (name) => (args.includes(`--${name}`) ? args[args.indexOf(`--${name}`) + 1] : undefined);
-const names = args.filter((arg, index) => !arg.startsWith('--') && !['--from', '--title', '--script'].includes(args[index - 1]));
+const names = args.filter((arg, index) => !arg.startsWith('--') && !['--from', '--title', '--script', '--only'].includes(args[index - 1]));
 const NAME = /^[a-z0-9][a-z0-9-]{1,39}$/;
 const fail = (message) => {
   console.error(message);
@@ -89,6 +94,27 @@ if (command === 'new') {
   const { target } = syncPipeline();
   if (!existsSync(join(target, '.tools'))) fail('The video pipeline is not installed yet. Run: npm run setup');
   process.exit(spawnSync(process.execPath, ['pipeline/theme-reel.mjs', ...args, '--into', root], { cwd: target, stdio: 'inherit' }).status ?? 1);
+} else if (command === 'covers') {
+  if (names.length === 0) fail('Name the theme:  npm run theme:covers -- my-theme');
+  // The catalog says what is on each page: bring it up to date first, and again after, when it lists the covers.
+  const build = () => spawnSync(process.execPath, ['scripts/build-catalog.mjs'], { cwd: join(root, 'packages/library'), stdio: ['ignore', 'ignore', 'inherit'] }).status === 0 || fail('The catalog could not be built: npm run library:build says why.');
+  build();
+  const all = coverItems(JSON.parse(readFileSync(join(root, 'packages/library/src/catalog.gen.json'), 'utf8')));
+  const unknown = names.find((name) => name !== 'all' && !all.some((item) => item.slug === name));
+  if (unknown) fail(`There is no theme "${unknown}" on the Styles page.`);
+  const only = option('only');
+  const wanted = all.filter((item) => (names.includes('all') || names.includes(item.slug)) && (!only || item.id === only))
+    .map((item) => ({ ...item, file: join(root, 'packages/library/covers', item.slug, `${item.id}.webp`) }))
+    .filter((item) => !args.includes('--missing') || !existsSync(item.file));
+  if (wanted.length === 0) fail(only ? `No page shows "${only}" as a drawn card.` : 'Every cover is there.');
+  const { target } = syncPipeline();
+  if (!existsSync(join(target, '.tools'))) fail('The video pipeline is not installed yet. Run: npm run setup');
+  const work = mkdtempSync(join(tmpdir(), 'theme-covers-'));
+  writeFileSync(join(work, 'covers.json'), JSON.stringify(wanted));
+  const status = spawnSync(process.execPath, ['pipeline/theme-covers.mjs', join(work, 'covers.json')], { cwd: target, stdio: 'inherit' }).status ?? 1;
+  rmSync(work, { recursive: true, force: true });
+  build();
+  process.exit(status);
 } else {
-  fail('Usage: npm run theme:new | theme:export | theme:check | theme:test | theme:reel -- <name>   (see the top of scripts/theme.mjs)');
+  fail('Usage: npm run theme:new | theme:export | theme:check | theme:test | theme:reel | theme:covers -- <name>   (see the top of scripts/theme.mjs)');
 }

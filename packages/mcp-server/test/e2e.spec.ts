@@ -2,7 +2,7 @@ import { createTokenVerifier } from '@contentskills/shared';
 import { Client } from '@modelcontextprotocol/sdk/client/index.js';
 import { StreamableHTTPClientTransport } from '@modelcontextprotocol/sdk/client/streamableHttp.js';
 import type { FastifyInstance } from 'fastify';
-import { afterAll, beforeAll, describe, expect, it } from 'vitest';
+import { afterAll, beforeAll, describe, expect, it, vi } from 'vitest';
 // The real API with in-memory stores: MCP client -> MCP server -> API, nothing mocked in between.
 import { AUTH_URL, SECRET, sign, startHarness, USER_A, type Harness } from '../../api/test/harness';
 import faceless from '../../engine/test/fixtures/faceless-ai-voice.storyboard.json' with { type: 'json' };
@@ -85,6 +85,19 @@ describe('projects through MCP', () => {
     expect(after).toMatchObject({ approval: 'approved' });
     expect(after.next).toContain('contentskills_start_job');
   });
+
+  it('waits for the user to press a button on the page, and says so while it waits', async () => {
+    const steps: number[] = [];
+    const waiting = client.callTool({ name: 'contentskills_wait_for_user', arguments: { name: 'demo' } }, undefined, { onprogress: ({ progress }) => steps.push(progress) });
+    const person = harness.as(await sign(USER_A));
+    // The tool has asked once by the time it reports that it is alive.
+    await vi.waitFor(() => expect(steps).toEqual([1]));
+    expect(await harness.api.projects.press({ params: { name: 'demo' }, body: { what: 'changes' } })).toMatchObject({ data: { heard: true } });
+    const [first] = (await waiting).content as { text: string }[];
+    expect(JSON.parse(first!.text)).toMatchObject({ pressed: 'changes' });
+    void person;
+  });
+
 });
 
 describe('rendering through MCP', () => {

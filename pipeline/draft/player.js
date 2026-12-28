@@ -279,3 +279,15 @@ if (!project) {
   }
 }
 }
+
+// A page that shows this one but may not reach into it (the preview's pages are sandboxed on a person's own computer)
+// drives it with messages:   in {draft: {seek: seconds} | {play: true} | {pause: true}}   out {draft: 'ready'}
+if (embed && parent !== window && window.__ready) {
+  addEventListener('message', event => {
+    const told = event.source === parent && event.data && typeof event.data === 'object' ? event.data.draft : null;
+    if (typeof told?.seek === 'number' && Number.isFinite(told.seek)) window.draft.seek(told.seek);
+    if (told?.play === true) window.draft.play?.();
+    if (told?.pause === true) window.draft.pause?.();
+  });
+  parent.postMessage({draft: 'ready'}, '*');
+}
