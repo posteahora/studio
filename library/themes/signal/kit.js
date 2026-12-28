@@ -27,7 +27,7 @@ function bridge(k) {
   const scale = (x, y, r, q = 1, n = 60, colour = Q) => k.mark(c => k.saved(c, () => { c.lineWidth = 1.6; for (let i = 0; i < n; i++) { const a = i / n * PI * 2 - PI / 2, l = i % 5 ? 5 : 10; c.globalAlpha = i / n < q ? 1 : .22; c.strokeStyle = colour; c.beginPath(); c.moveTo(x + Math.cos(a) * r, y + Math.sin(a) * r); c.lineTo(x + Math.cos(a) * (r + l), y + Math.sin(a) * (r + l)); c.stroke(); } }));
   const framed = (x, y, w, h, marks, {big} = {}) => k.clip(x, y, w, h, marks) + corners(k, x - 4, y - 4, w + 8, h + 8, Q, big ? 20 : 11, big ? 2.2 : 1.7);
   return {...bench(k, {
-    x: 30, a: 'start', size: 37, lead: 1.1, top: 104, rowSize: 24, ground: deck, room: 300,
+    x: 30, a: 'start', size: 37, lead: 1.1, top: 104, rowSize: 24, ground: deck, room: 264,
     slip: (x, y, w, h, {on, plate: over}) => plate(x, y, w, h, {on, o: over ? .92 : 1}), ink: on => on ? k.on(Q) : K, quiet: on => on ? k.on(Q) : k.S, photo: framed,
     number: (x, y, n, size, on) => k.T(x, y + size * .34, String(n).padStart(2, '0'), size * .84, on ? k.on(Q) : Q, {a: 'middle', fit: 34}),
     behind: (y, q) => deck() + k.g({o: q}, k.halo(180, y + 170, 260, Q, .42) + O(180, y + 170, 176, null, {stroke: Q, sw: 1, o: .5}) + scale(180, y + 170, 184, q, 90)),
@@ -49,9 +49,9 @@ function terminal(k) {
   const cursor = (x, y, size, t = 0) => t % 1 < .55 ? R(x, y - size * .78, size * .52, size, Q) : '';
   const framed = (x, y, w, h, marks, {big} = {}) => k.clip(x, y, w, h, marks) + k.outline(x - (big ? 5 : 3.5), y - (big ? 5 : 3.5), w + (big ? 10 : 7), h + (big ? 10 : 7), Q, 1.4, 0);
   return {...bench(k, {
-    x: 24, a: 'start', size: 33, lead: 1.16, top: 98, rowSize: 21, ground: screen, room: 312,
+    x: 26, a: 'start', size: 33, lead: 1.16, top: 98, rowSize: 21, ground: screen, room: 268,
     slip: (x, y, w, h, {on}) => box(x, y, w, h, {on}), ink: on => on ? k.on(Q) : K, quiet: on => on ? k.on(Q) : k.S, photo: framed,
-    letters: (x, y, s, size, colour, {i, t}) => { const n = Math.floor((Math.max(0, t - .04) - i * .3) * 26), seen = s.slice(0, Math.max(0, n)); return T(x, y, seen, size, colour, {of: s, fit: 312}) + (n >= 0 && n < s.length + 40 ? cursor(x + k.wideOf(seen, size) + 3, y, size, t) : ''); },
+    letters: (x, y, s, size, colour, {i, t}) => { const n = Math.floor((Math.max(0, t - .04) - i * .3) * 26), seen = s.slice(0, Math.max(0, n)); return T(x, y, seen, size, colour, {of: s, fit: 268}) + (n >= 0 && n < s.length + 40 ? cursor(x + k.wideOf(seen, size) + 3, y, size, t) : ''); },
     number: (x, y, n, size, on) => T(x, y + size * .34, `[${n}]`, size * .74, on ? k.on(Q) : Q, {a: 'middle', fit: 40}),
     behind: (y, q) => screen() + k.g({o: q * .5}, range(14).map(j => range(3).map(i => M(18 + i * 116, y - 20 + j * 34, ['> import', 'cut 00:14', '{ ok }', '# hook', 'render()', '+ sound'][(j * 5 + i * 2) % 6], 15, Q, {o: .25 + .5 * hash(j * 3 + i)})).join('')).join('')),
     edge: [Q, 2.4], label: (x, y, w, h, f) => R(x, y, w, h, f), cut: 'plain', hi: (x, y, w, size, q = 1) => R(x - 3, y - size * .8, (w + 6) * q, size * 1.06, blend(G, Q, .4)),
@@ -76,7 +76,7 @@ function coast(k) {
   const neon = (x, y, s, size, colour = Q, o = {}) => k.glow(k.T(x, y, s, size, blend(colour, WHITE, .62), o), colour, 6);
   return {...bench(k, {
     a: 'middle', size: 41, lead: 1.08, top: 100, rowSize: 25, ground: () => sky(556, 82) + R(0, 330, 360, 310, G, 0, .26), slip: (x, y, w, h, {on}) => sign(x, y, w, h, {on}), ink: on => on ? k.on(Q) : K, quiet: on => on ? k.on(Q) : k.S, photo: framed,
-    letters: (x, y, s, size, colour, {a, i}) => neon(x, y, s, size, i % 2 ? blend(main, WHITE, .3) : Q, {a, fit: 312}), rad: 10,
+    letters: (x, y, s, size, colour, {a, i}) => neon(x, y, s, size, i % 2 ? blend(main, WHITE, .3) : Q, {a, fit: 268}), rad: 10,
     number: (x, y, n, size, on) => on ? k.T(x, y + size * .34, n, size, k.on(Q), {a: 'middle', fit: 34}) : neon(x, y + size * .34, n, size, Q, {a: 'middle', fit: 34}),
     behind: (y, q) => sky(600, 100, 180) + k.g({o: q}, k.fade(0, 0, 360, 600, [[0, G], [.55, blend(G, main, .5)], [1, blend(main, second, .55)]]) + sun(180, y + 170, 172 * q, 640) + palm(16, 640, 300, 1, G) + palm(346, 640, 240, -1, G)),
     edge: [HOT, 2], label: (x, y, w, h, f) => R(x, y, w, h, f, h / 2), hi: (x, y, w, size, q = 1) => k.glow(R(x, y + size * .2, w * q, 3, blend(Q, WHITE, .5), 2), Q, 5),

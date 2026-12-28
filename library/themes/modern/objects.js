@@ -133,8 +133,9 @@ export function waiting(t, moments, times) {
   return at + t - from;
 }
 export function object(kind, moments, draw) {
-  return async function mount(el, props = {}) {
-    paint();
+  return async function mount(el, given = {}, {samples = []} = {}) {
+    // on the library's pages, which give no "life", photographs stand in for the pictures; a video without any keeps the drawn ones
+    const props = Array.isArray(given.images) && !given.images.length && !given.life ? {...given, images: samples} : given; paint();
     const st = stage(el, {mode: 'overlay'}), keys = typeof moments === 'function' ? moments(props) : moments, life = num(props.life, .5, 600, 3), id = `object-${++made}`, svg = st.root.node(), defs = svg.appendChild(node('defs', {})), sheet = svg.appendChild(node('g', {'font-family': F.head, 'font-weight': 900, 'word-spacing': `${AIR}em`}));
     // pictures are loaded once and stay in the page, so no frame is ever drawn before they are there
     const pictures = await Promise.all(list(props.images, 9).map(async (src, i) => {

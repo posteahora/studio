@@ -3,12 +3,12 @@
 // Props: items (the finished reel first; look cutout shows two more behind it), request (two lines), app (whose chat it is), done (three things
 // it did), title (look bolt), reply (the button, look talk), layers (three names, look ui), words (the reel's own title in two lines, look
 // ui), plan (three steps, look cutout). times: when the reel appears (bolt, talk), when it comes apart (ui), when the page is turned (cutout).
-import {PICTURES} from '/library/_shared/scene3d.js';
+import {POSTS} from '/library/_shared/samples.js';
 import {PI, arrive, clamp, fall, glide, ground, land, mix, part, range, solid} from '../../solid.js';
 
 export const meta = {duration: 3.8, opens: true};
 export const defaults = {
-  items: PICTURES.slice(2, 5).map((src, i) => ({src, name: ['north.cafe', 'studio.75', 'south.bags'][i], text: ['How we do it', 'Before and after', 'Made by hand'][i]})),
+  items: [POSTS[0], POSTS[2], POSTS[4]].map((src, i) => ({src, name: ['mivu.app', 'posteahora', 'mivu.app'][i]})),
   request: ['Make a reel', 'from my clip'], app: 'Claude Code', done: ['Cut the pauses', 'Wrote the titles', 'Added music'], title: 'Ready to post', reply: 'See the reel', layers: ['Graphics', 'Titles', 'Sound'], words: ['This is how', 'we do it'], plan: ['The hook', 'Three steps', 'The ending'],
 };
 

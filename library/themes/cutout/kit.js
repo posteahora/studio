@@ -43,7 +43,7 @@ function letters(k) {
   const cutting = (x, y, w, h, colour, i = 0, turn = 0) => k.sheetOf(x, y, w, h, colour, {seed: i + 9, cut: 'snip', turn, shade: .32});
   const glued = (x, y, w, h, marks, {i = 0, big, turn = big ? 1 : (hash(i + 3) - .5) * 6} = {}) => k.piece(x, y, w, h, marks, {seed: i + 21, cut: 'snip', turn, rim: big ? 5 : 3.5, shade: .34}) + (big ? k.g({at: [x + w / 2, y + h / 2], turn}, k.tape(x + w / 2, y - 2, 86, 22, -3, second, .9)) : '');
   return {...bench(k, {
-    a: 'middle', size: 45, lead: 1.24, top: 104, up: true, rowSize: 25, room: 250, ground: kraft, letters: (x, y, s, size, colour, {i = 0} = {}) => k.ransom(x, y, s, size, {a: 'middle', fit: 316, seed: i * 7 + 2}),
+    a: 'middle', size: 45, lead: 1.24, top: 104, up: true, rowSize: 25, room: 244, ground: kraft, letters: (x, y, s, size, colour, {i = 0} = {}) => k.ransom(x, y, s, size, {a: 'middle', fit: 268, seed: i * 7 + 2}),
     slip: (x, y, w, h, {i = 0, on, plate}) => cutting(x, y, w, h, on ? Q : plate ? pale : [pale, WHITE][i % 2], i, plate ? 0 : (hash(i + 3) - .5) * 1.6),
     ink: on => on ? k.on(Q) : N, quiet: on => on ? k.on(Q) : blend(N, pale, .24),
     photo: glued, number: (x, y, n, size) => k.ransom(x, y + size * .38, String(n), size * 1.05, {a: 'middle', fit: 40, seed: n * 3}),

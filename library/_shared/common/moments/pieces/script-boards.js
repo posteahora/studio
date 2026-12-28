@@ -1,10 +1,11 @@
 // The shot becomes frame 1 of a drawn plan: six frames with their lines, ticked off one by one. For scripts, shot lists, a plan
 // of anything visual. Props: title, items (6 of {src, text}; an entry without "src" shows the shot itself).
 // The shot stands narrower than its cell, so that the head and the shoulders are both in it.
-import {moment, SAMPLES, list, object, plain, out, glide, span, mixAll, FULL} from './_kit.js';
+import {moment, list, object, plain, out, glide, span, mixAll, FULL} from './_kit.js';
+import {photo} from '/library/_shared/samples.js';
 
 export const meta = {duration: 4, live: true, opens: true};
-export const defaults = {title: 'Script: 6 shots, 30 seconds', items: [{text: '"You lose clients"'}, {src: SAMPLES[0], text: 'Look at your week'}, {src: SAMPLES[2], text: 'She did this'}, {src: SAMPLES[3], text: 'One shoot'}, {src: SAMPLES[6], text: 'Your team'}, {text: 'Write to me'}]};
+export const defaults = {title: 'Script: 6 shots, 30 seconds', items: [{text: '"You lose clients"'}, {src: photo('book'), text: 'Look at your week'}, {src: photo('dough'), text: 'She did this'}, {src: photo('cake'), text: 'One shoot'}, {src: photo('cafe'), text: 'Your team'}, {text: 'Write to me'}]};
 
 const cell = i => [70 + (i % 2) * 490, 330 + Math.floor(i / 2) * 480, 450, 360];
 const inner = i => { const [x, y, w, h] = cell(i); return [x + w / 2 - h * .4, y, h * .8, h]; };

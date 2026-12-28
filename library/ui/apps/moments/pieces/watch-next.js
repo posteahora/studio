@@ -1,10 +1,11 @@
 // A video to watch, small enough to talk over: its picture and length at the left, the title, the channel and the views beside it. For lists of
 // videos, films, courses, episodes. Props: label (over it: "Watch next"), count ("2 of 5"), src (the picture, or a clip that plays), title,
 // name (the channel), avatar, value (views as they should read), note (the length).
-import {app, span, glide, plain, PLACES} from '../../app.js';
+import {app, span, glide, plain} from '../../app.js';
+import {photo, post} from '/library/_shared/samples.js';
 
 export const meta = {duration: 4.5, live: true, opens: true, person: true};
-export const defaults = {label: 'Watch next', count: '1 of 3', src: PLACES[3], title: 'How we built this house in one summer', name: 'Small houses', avatar: PLACES[1], value: '641K views', note: '18:19'};
+export const defaults = {label: 'Watch next', count: '1 of 3', src: post('viral-reel.jpg'), title: 'How to make a reel with AI, step by step', name: 'PosteAhora', avatar: photo('desk'), value: '641K views', note: '18:19'};
 
 export const mount = app(defaults, {beats: [.3]}, {name: p => p.label, note: p => p.count, icon: 'film', tone: 'day', accent: '#E8622C', h: 520}, (a, p) => {
   const film = a.show(p.src), face = p.avatar ? a.show(p.avatar) : null;

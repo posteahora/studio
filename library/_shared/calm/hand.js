@@ -26,7 +26,9 @@
 import {sheet, contrast, blend, clamp, glide, mix, part, range, soft, PI} from '/library/_shared/sheet.js';
 
 export * from '/library/_shared/sheet.js';
-export const X = 28, WIDE = 304, TOP = 104, FOOT = 490;
+/** The column of the words. The apps lay their buttons along the right edge, so the words start close to the left one and the free room is
+ *  on the right: they end at 296 of 360 (library/_shared/safe-zone.json). MID is the middle of the column, for what is set in its middle. */
+export const X = 28, WIDE = 268, MID = X + WIDE / 2, TOP = 104, FOOT = 490;
 
 const lum = c => contrast(c, '#000000') / 21;
 
@@ -61,6 +63,8 @@ function furniture(k) {
     text: (x, y, s, size, colour = k.K, o = {}) => lines(M, x, y, s, size, colour, {lead: 1.24, ...o}),
     /** How high a heading of this size stands. */
     tall: (s, size, room = WIDE, most = 2) => { const w = wrap(s, size, room, most); return w.rows.length * w.size * k.lead; },
+    /** Marks laid out over the whole width, drawn a little smaller and to the left, clear of the apps' buttons on the right. */
+    aside: marks => g({at: [0, 300], s: .885}, marks),
     in: (t, a, marks, i = 0) => { const q = soft(part(t, a, .6)); return q <= 0 ? '' : g({y: 16 * (1 - q), o: Math.min(1, q * 1.6)}, marks); },
     ground: () => R(0, 0, 360, 640, G),
     /** The place of a picture on a page: the lower part, to every edge. */
@@ -103,7 +107,7 @@ function furniture(k) {
     slice: (x, y, r, a, b, colour) => b <= a ? '' : P(`M${x} ${y}L${arc(x, y, r, a, Math.min(b, a + .9999)).slice(1)}Z`, colour),
     cardOf: (x, y, w, h) => R(x, y, w, h, k.CARD, k.rad),
     plate(t, {h = 92, w = WIDE, side = 'mid', a = .05, foot = FOOT - 4} = {}, draw) {
-      const x = side === 'left' ? X : side === 'right' ? 332 - w : 180 - w / 2, y = foot - h, q = glide(part(t, a, .55));
+      const x = side === 'left' ? X : side === 'right' ? X + WIDE - w : MID - w / 2, y = foot - h, q = glide(part(t, a, .55));
       return q <= 0 ? '' : k.arrive(q, x, y, w, h, k.cardOf(x, y, w, h, t) + draw({x: x + k.pad, y, w: w - 2 * k.pad, h, t: t - a}));
     },
     arrive: (q, x, y, w, h, marks) => clip(0, y - 60 + (h + 60) * (1 - q), 360, (h + 60) * q + 60, g({y: 24 * (1 - q)}, marks)),

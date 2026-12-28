@@ -12,6 +12,7 @@ import {dressKit, loadStyleFonts} from '/library/_shared/style.js';
 import {fillMe} from '/library/_shared/settings.js';
 import {shadesOf, wornPalette} from '/library/_shared/palette.js';
 import {variantOf} from '/library/_shared/variant.js';
+import {samplesFor} from '/library/_shared/samples.js';
 const vendor = {d3: 'd3-7.9.2.min.js', hud: 'd3-7.9.2.min.js', panels: 'd3-7.9.2.min.js', text: 'd3-7.9.2.min.js', overlays: 'd3-7.9.2.min.js', three: 'three-0.160.1.min.js', moments: 'three-0.160.1.min.js', lottie: 'lottie-5.12.2.min.js'};
 const global = {d3: 'd3', hud: 'd3', panels: 'd3', text: 'd3', overlays: 'd3', three: 'THREE', moments: 'THREE', lottie: 'lottie'};
 const scripts = {};
@@ -106,7 +107,7 @@ export async function loadPiece(el, id, props, theme = 'editorial', style = null
   }
   const module = await importPiece(theme, category, name);
   const defaults = fillMe(module.defaults);   // `{me.handle}` placeholders from the user's settings
-  const handle = await module.mount(el, props ? {...defaults, ...props} : defaults, {look: await lookOf(theme, style, palette), theme, palette, variant: variantOf(variant, (await loadTheme(theme)).variants)});
+  const handle = await module.mount(el, props ? {...defaults, ...props} : defaults, {look: await lookOf(theme, style, palette), theme, palette, variant: variantOf(variant, (await loadTheme(theme)).variants), samples: samplesFor(theme, id)});
   // A piece that opens by itself (meta.opens) but stands open beside a transition skips its opening, and is back on its own
   // clock, which the words were timed on, before its second second.
   const seek = module.meta.opens && props?.opened ? t => handle.seek(t < 1.4 ? .42 + t * .7 : t) : handle.seek;

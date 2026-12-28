@@ -1,11 +1,12 @@
 // Three things in a row, from bad to great: each is hidden until it is named, and the best one is raised and lit. For comparing
 // services, tools, places. Props: title, items (3 of {title, src, label, logo}; logo: true shows the picture whole on white), times (the
 // second each one is shown).
-import {app, span, glide, land, plain, list, object, PLACES} from '../../app.js';
+import {app, span, glide, land, plain, list, object} from '../../app.js';
+import {photo} from '/library/_shared/samples.js';
 
 const AT = [.6, 1.3, 2], TINT = ['#8A8F98', '#D9822B', '#1E9E62'];
 export const meta = {duration: 4.5, live: true, opens: true, person: true};
-export const defaults = {title: 'Where to have breakfast', items: [{label: 'Bad', title: 'At the desk', src: PLACES[5]}, {label: 'Good', title: 'At home', src: PLACES[0]}, {label: 'Great', title: 'North Cafe', src: PLACES[2]}]};
+export const defaults = {title: 'Where to have breakfast', items: [{label: 'Bad', title: 'At the desk', src: photo('desk')}, {label: 'Good', title: 'At home', src: photo('breakfast')}, {label: 'Great', title: 'North Cafe', src: photo('cafe')}]};
 
 export const mount = app(defaults, {beats: AT}, {name: p => p.title, icon: 'chart', tone: 'day', accent: '#17181A', h: 620, big: true}, (a, p) => {
   const items = list(p.items, 3, defaults.items).map(object), shows = items.map(e => a.show(e.src));

@@ -3,12 +3,12 @@
 // Props: items (the clip; look cutout shows up to six, one a day), title (the line under it, looks bolt and talk), nets (one to four names), button
 // and sent (what the button says before and after the click, look ui), days (six, short) and week (the line under them, look cutout).
 // times: when they fly out (bolt, talk), when the button is pressed (ui), when the first door opens (cutout).
-import {PICTURES} from '/library/_shared/scene3d.js';
+import {POSTS} from '/library/_shared/samples.js';
 import {networkOf} from '../../charts.js';
 import {PI, arrive, clamp, fall, glide, ground, land, mix, part, solid} from '../../solid.js';
 
 export const meta = {duration: 3.8, opens: true};
-export const defaults = {items: PICTURES.map(src => ({src})), title: 'One clip, four networks', nets: ['Instagram', 'TikTok', 'YouTube', 'Facebook'], button: 'Publish', sent: 'Published', days: ['Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat'], week: 'The week is ready'};
+export const defaults = {items: POSTS.slice(0, 6).map(src => ({src})), title: 'One clip, four networks', nets: ['Instagram', 'TikTok', 'YouTube', 'Facebook'], button: 'Publish', sent: 'Published', days: ['Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat'], week: 'The week is ready'};
 
 /** The sign of a network, or the first letter of one the theme has no sign for. */
 const sign = (k, c, name, x, y, size, fill, back) => { const i = networkOf(name); if (i >= 0) k.net(c, i, x, y, size, fill, back); else k.text(c, name.slice(0, 1).toUpperCase(), x, y + size * 15, size * 42, fill, 'center'); };

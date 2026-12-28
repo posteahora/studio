@@ -6,5 +6,5 @@ export const meta = {duration: 3.6, live: true, says: true, shot: true, person: 
 export const defaults = {title: 'It is ready', label: 'Your first reel', button: 'Save this'};
 
 export const mount = make({defaults, beats: [.2, 1.3], options: {shot: true}, draw(k, p, t) {
-  const q = glide(part(t, 0, .7)); return k.live() + k.stands(t, 204, q, 418) + k.title(Math.max(0, t - .3), p.title, {size: k.size, y: 96}) + k.in(t, .8, k.tag(180, 190, p.label, 21, {a: 'middle', f: k.CARD, c: k.CK})) + k.in(t, 1.3, k.tag(180, 486, p.button, 25, {a: 'middle'}), 1);
+  const q = glide(part(t, 0, .7)); return k.live() + k.stands(t, 204, q, 418) + k.title(Math.max(0, t - .3), p.title, {size: k.size, y: 96}) + k.in(t, .8, k.tag(162, 190, p.label, 21, {a: 'middle', f: k.CARD, c: k.CK})) + k.in(t, 1.3, k.tag(162, 486, p.button, 25, {a: 'middle'}), 1);
 }});

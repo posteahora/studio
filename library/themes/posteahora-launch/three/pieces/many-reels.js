@@ -2,11 +2,11 @@
 // of prints on pegs. For "a month of videos", "twenty from one clip", an editor's work.
 // Props: items (3 to 20 of {src, name, text}: the user's own reels, photos or clips), title (looks bolt and cutout), asks (look talk:
 // three short requests). times: when the wall splits (bolt) or when each request is written (talk).
-import {PICTURES} from '/library/_shared/scene3d.js';
+import {POSTS} from '/library/_shared/samples.js';
 import {arrive, clamp, fall, glide, ground, land, mix, part, range, solid} from '../../solid.js';
 
 export const meta = {duration: 3.8, opens: true};
-export const defaults = {title: '20 videos from one clip', asks: ['Make three reels', 'One a bit shorter', 'That is the one'], items: ['Three mistakes', 'Before and after', 'How we do it', 'Start today', 'Made by hand', 'A house recipe'].map((text, i) => ({src: PICTURES[i], name: ['north.homes', 'studio.75', 'north.cafe', 'clara.cooks', 'south.bags', 'bread.salt'][i], text}))};
+export const defaults = {title: '20 videos from one clip', asks: ['Make three reels', 'One a bit shorter', 'That is the one'], items: POSTS.slice(0, 6).map((src, i) => ({src, name: ['mivu.app', 'mivu.app', 'posteahora', 'mivu.app', 'mivu.app', 'mivu.app'][i]}))};
 
 export const mount = solid(defaults, {
   bolt: {
