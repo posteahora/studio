@@ -1,6 +1,7 @@
 {
   "id": "pocket",
   "title": "Pocket",
+  "specimen": "moments/cover-page",
   "summary": "The screens of a phone. Three looks: panes of frosted glass on a live picture, a locked screen with messages and widgets, white lists with the bubbles of a conversation. Twelve colour sets. For apps, habits, health, psychology, travel, food, advice.",
   "preview": [
     "moments/cover-page:lock@1.7",

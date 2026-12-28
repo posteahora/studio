@@ -1,6 +1,7 @@
 {
   "id": "game",
   "title": "Game",
+  "specimen": "moments/in-world",
   "summary": "A video as a game, in five looks: \"variant\" in the storyboard picks one for the whole video. platformer (the default): blocks, coins, grass. quest: dialogue windows, parchment, a map. arcade: scores, records, a tube screen. mobile: thick glossy buttons and stars. world: marks and mission lines over the real picture. The person always stays filmed, in live colours; the world round them plays. Twelve colour sets, a clear day first. For lessons, challenges, launches, apps, food, children, fitness, and any advice in steps.",
   "preview": ["moments/in-world@1", "text/word-card", "effects/world_in_colours + overlays/choice", "transitions/bricks_up", "moments/dialogue@1.6", "d3/plans", "moments/power-up@1", "three/prize-block"],
   "categories": [

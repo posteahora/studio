@@ -1,6 +1,7 @@
 {
   "id": "lesson",
   "title": "Chalkboard",
+  "specimen": "moments/cover-page",
   "summary": "Explained at the board. Three looks: chalk on a school board, markers on a white board, white lines of a blueprint. Twelve colour sets. For teaching, languages, science, how things work, building, plans.",
   "preview": [
     "moments/cover-page:slate@1.7",

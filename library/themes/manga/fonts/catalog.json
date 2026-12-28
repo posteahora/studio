@@ -17,7 +17,9 @@
         400
       ],
       "note": "The theme's own face: black, dense, decided. Has Russian letters. Pairs with M PLUS Rounded 1c.",
-      "license": "OFL-1.1"
+      "license": "OFL-1.1",
+      "label": "Brush poster",
+      "with": "M PLUS Rounded 1c"
     },
     {
       "id": "reggae-one",
@@ -28,7 +30,9 @@
         400
       ],
       "note": "Sharp strokes: adventure. Pairs with Comic Neue.",
-      "license": "OFL-1.1"
+      "license": "OFL-1.1",
+      "label": "Sharp strokes",
+      "with": "Comic Neue"
     },
     {
       "id": "potta-one",
@@ -39,7 +43,9 @@
         400
       ],
       "note": "Brush and ink, the movement of a hand. Pairs with Shantell Sans.",
-      "license": "OFL-1.1"
+      "license": "OFL-1.1",
+      "label": "Ink brush",
+      "with": "Shantell Sans"
     },
     {
       "id": "mochiy-pop-one",
@@ -50,7 +56,9 @@
         400
       ],
       "note": "Everyday life: soft and merry. Pairs with M PLUS Rounded 1c.",
-      "license": "OFL-1.1"
+      "license": "OFL-1.1",
+      "label": "Merry",
+      "with": "M PLUS Rounded 1c"
     },
     {
       "id": "m-plus-rounded-1c",

@@ -18,7 +18,13 @@
         900
       ],
       "note": "The face of the looks Liquid glass and Settings and chat, for everything. Has Russian letters.",
-      "license": "OFL-1.1"
+      "license": "OFL-1.1",
+      "label": "Phone",
+      "with": "Inter",
+      "variants": [
+        "glass",
+        "settings"
+      ]
     },
     {
       "id": "figtree",
@@ -30,7 +36,12 @@
         900
       ],
       "note": "The face of the look Lock screen, for everything.",
-      "license": "OFL-1.1"
+      "license": "OFL-1.1",
+      "label": "Simple",
+      "with": "Figtree",
+      "variants": [
+        "lock"
+      ]
     },
     {
       "id": "plus-jakarta-sans",
@@ -42,7 +53,9 @@
         900
       ],
       "note": "Round and friendly. Pairs with Public Sans.",
-      "license": "OFL-1.1"
+      "license": "OFL-1.1",
+      "label": "Modern",
+      "with": "Public Sans"
     },
     {
       "id": "public-sans",
@@ -66,7 +79,9 @@
         900
       ],
       "note": "Soft ends. Pairs with Rubik. Has Russian letters.",
-      "license": "OFL-1.1"
+      "license": "OFL-1.1",
+      "label": "Soft",
+      "with": "Rubik"
     },
     {
       "id": "rubik",
@@ -90,7 +105,9 @@
         900
       ],
       "note": "Plain, one family for everything. Has Russian letters.",
-      "license": "OFL-1.1"
+      "license": "OFL-1.1",
+      "label": "Plain",
+      "with": "Golos Text"
     },
     {
       "id": "hanken-grotesk",
@@ -102,7 +119,9 @@
         900
       ],
       "note": "Even and quiet. Pairs with Lexend.",
-      "license": "OFL-1.1"
+      "license": "OFL-1.1",
+      "label": "Warm",
+      "with": "Lexend"
     },
     {
       "id": "lexend",

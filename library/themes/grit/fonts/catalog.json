@@ -17,7 +17,12 @@
         400
       ],
       "note": "The headings of the look Photocopy. Pairs with Special Elite.",
-      "license": "OFL-1.1"
+      "license": "OFL-1.1",
+      "label": "Tall and loud",
+      "with": "Special Elite",
+      "variants": [
+        "zine"
+      ]
     },
     {
       "id": "special-elite",
@@ -39,7 +44,12 @@
         400
       ],
       "note": "The headings of the look Tape and marker. Pairs with Barlow Condensed.",
-      "license": "Apache-2.0"
+      "license": "Apache-2.0",
+      "label": "Marker",
+      "with": "Barlow Condensed",
+      "variants": [
+        "tape"
+      ]
     },
     {
       "id": "stardos-stencil",
@@ -50,7 +60,12 @@
         700
       ],
       "note": "The headings of the look Torn posters. Pairs with Barlow Condensed.",
-      "license": "OFL-1.1"
+      "license": "OFL-1.1",
+      "label": "Stencil",
+      "with": "Barlow Condensed",
+      "variants": [
+        "street"
+      ]
     },
     {
       "id": "barlow-condensed",
@@ -73,7 +88,9 @@
         900
       ],
       "note": "Narrow and firm, one family for everything. Has Russian letters.",
-      "license": "OFL-1.1"
+      "license": "OFL-1.1",
+      "label": "Narrow and firm",
+      "with": "Oswald"
     },
     {
       "id": "bebas-neue",
@@ -84,7 +101,9 @@
         400
       ],
       "note": "Tall capitals. Pairs with Work Sans.",
-      "license": "OFL-1.1"
+      "license": "OFL-1.1",
+      "label": "Shop sign",
+      "with": "Work Sans"
     },
     {
       "id": "work-sans",
@@ -108,7 +127,9 @@
         900
       ],
       "note": "Heavy and round, one family for everything. Has Russian letters.",
-      "license": "OFL-1.1"
+      "license": "OFL-1.1",
+      "label": "Round corners",
+      "with": "Rubik"
     }
   ]
 }
