@@ -17,8 +17,8 @@ const KITCHENS = 'kitchen kitchen-white dining kitchen-island kitchen-shelves li
 const ROWS = {
   // text
   'text/chapter': 'book', 'text/statement': 'plant', 'text/number': 'cafe', 'text/steps': 'book cake cafe', 'text/versus': 'dough bread', 'text/finish': 'flowers',
-  'text/recipe': 'berries cream biscuit cake', 'text/book': 'kitchen-shelves', 'text/giveaway': 'cake', 'text/app': 'breakfast dish cafe', 'text/showcase': 'citrus coffee berries herbs',
-  'text/crafting': 'berries cream biscuit cake', 'text/passport': 'flat living-room bedroom kitchen-white', 'text/route': 'breakfast museum city', 'text/workout': 'gym', 'text/before-after': CHANGE, 'text/photo-compare': CHANGE,
+  'text/recipe': 'berries butter biscuit cake', 'text/book': 'kitchen-shelves', 'text/giveaway': 'cake', 'text/app': 'breakfast dish cafe', 'text/showcase': 'citrus coffee berries herbs',
+  'text/crafting': 'berries butter biscuit cake', 'text/passport': 'flat living-room bedroom kitchen-white', 'text/route': 'breakfast museum city', 'text/workout': 'gym', 'text/before-after': CHANGE, 'text/photo-compare': CHANGE,
   // overlays
   'overlays/notification': 'cake', 'overlays/product': 'cup', 'overlays/app-card': 'dish', 'overlays/examples': 'cake bread biscuit',
   // scenes with the person

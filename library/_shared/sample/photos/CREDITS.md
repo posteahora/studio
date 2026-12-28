@@ -20,7 +20,6 @@ cropped to 9:16 and made smaller. A new photograph comes with a line here, or it
 | `citrus.jpg` | [Centerpieces](https://www.flickr.com/photos/o_hai/5905712464) | Katherine McAdoo |
 | `city.jpg` | [Tokyo Below](https://www.flickr.com/photos/jamiec2009/4042819908) | Jamie C2009 |
 | `coffee.jpg` | [Coffee](https://www.flickr.com/photos/rp72/5201213770) | rp72 |
-| `cream.jpg` | [panna e fragole](https://www.flickr.com/photos/wide73/2498943750), its green cast taken out | Raffaele fronzi |
 | `cup.jpg` | [Mini Orchids of Hawaii Mug](https://www.flickr.com/photos/aloha75/9540224680) | Sam Howzit |
 | `desk.jpg` | [Work Space.](https://www.flickr.com/photos/silverfox09/236650106) | Stuart |
 | `dining.jpg` | [atlanta-home-dining](https://www.flickr.com/photos/homestilo/14253785538) | homestilo |
