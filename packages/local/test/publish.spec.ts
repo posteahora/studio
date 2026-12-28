@@ -39,7 +39,7 @@ const call = async (method: Method, url: string, payload?: object, token: string
   return { status: response.statusCode, type: response.headers['content-type'], text: response.body, body: (/json/.test(String(response.headers['content-type'])) ? response.json() : {}) as { [key: string]: any; publication: Publication | null } };
 };
 const connect = async () => {
-  await call('POST', '/local/posteahora/connect');
+  await call('POST', '/local/posteahora/connect', { language: 'es' });
   const back = posteAhora.approve(opened.at(-1)!);
   return call('GET', `/local/posteahora/callback?${new URLSearchParams(back)}`, undefined, null);
 };
@@ -104,12 +104,18 @@ describe('connecting PosteAhora', () => {
   it('needs the person, keeps what it was given sealed, and takes only the sign-in started here, once', async () => {
     expect((await call('GET', '/local/posteahora')).body).toEqual({ connected: false });
     expect((await call('GET', '/local/publish/clip/networks')).body.code).toBe('signed_out');
-    await call('POST', '/local/posteahora/connect');
+    await call('POST', '/local/posteahora/connect', { language: 'es' });
     const back = posteAhora.approve(opened.at(-1)!);
-    expect((await call('GET', '/local/posteahora/callback?state=made-up&code=x', undefined, null)).status).toBe(400);
+    const madeUp = await call('GET', '/local/posteahora/callback?state=made-up&code=x', undefined, null);
+    expect(madeUp.status).toBe(400);
+    expect(madeUp.text).toContain('No se conectó.');
+    expect(madeUp.text).not.toMatch(/Not connected|Não conectou/);
     const done = await call('GET', `/local/posteahora/callback?${new URLSearchParams(back)}`, undefined, null);
     expect(done.status).toBe(200);
     expect(done.type).toContain('text/html');
+    expect(done.text).toContain('lang="es"');
+    expect(done.text).toContain('Conectado. Vuelve a Studio');
+    expect(done.text).not.toMatch(/Connected|Volte/);
     expect((await call('GET', `/local/posteahora/callback?${new URLSearchParams(back)}`, undefined, null)).status).toBe(400);
     expect((await call('GET', '/local/posteahora')).body).toEqual({ connected: true });
     const kept = readFileSync(file('posteahora.json'), 'utf8');
@@ -129,7 +135,7 @@ describe('connecting PosteAhora', () => {
   it('gives nothing to another address, even when PosteAhora’s own answers name it', async () => {
     const count = opened.length;
     posteAhora.state.elsewhere = { authorization_endpoint: 'https://phish.example/login' };
-    expect((await call('POST', '/local/posteahora/connect')).status).toBe(502);
+    expect((await call('POST', '/local/posteahora/connect', { language: 'es' })).status).toBe(502);
     expect(opened).toHaveLength(count);
     const refresh = [...posteAhora.state.refresh];
     posteAhora.state.elsewhere = { token_endpoint: posteAhora.mcpUrl.replace('127.0.0.1', 'localhost').replace('/mcp', '/token') };
@@ -141,7 +147,7 @@ describe('connecting PosteAhora', () => {
   });
 
   it('takes no sign-in with a made-up state, whatever its letters', async () => {
-    await call('POST', '/local/posteahora/connect');
+    await call('POST', '/local/posteahora/connect', { language: 'es' });
     expect((await call('GET', `/local/posteahora/callback?code=x&state=${encodeURIComponent('é'.repeat(32))}`, undefined, null)).status).toBe(400);
   });
 
@@ -160,7 +166,7 @@ describe('connecting PosteAhora', () => {
   it('is closed to everybody but the person at this computer', async () => {
     for (const token of [null, 'agent']) {
       for (const [method, url, body] of [
-        ['GET', '/local/posteahora'], ['POST', '/local/posteahora/connect'], ['DELETE', '/local/posteahora'], ['POST', '/local/posteahora/open', { page: 'calendar' }],
+        ['GET', '/local/posteahora'], ['POST', '/local/posteahora/connect', { language: 'es' }], ['DELETE', '/local/posteahora'], ['POST', '/local/posteahora/open', { page: 'calendar' }],
         ['GET', '/local/publish/clip/networks'], ['GET', '/local/publish/clip'], ['POST', '/local/publish/clip', POST], ['PATCH', '/local/publish/clip', { at: inAnHour(), language: 'en' }], ['DELETE', '/local/publish/clip'],
       ] as [Method, string, object?][]) expect((await call(method, url, body, token)).status, `${method} ${url} as ${token}`).toBe(401);
     }
