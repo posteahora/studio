@@ -3,7 +3,7 @@
 
 import {
   Add01Icon, AiImageIcon, AiVoiceIcon, Archive02Icon, ArrowTurnBackwardIcon, ArrowUpRight01Icon, ColorsIcon, Copy01Icon, Delete02Icon, Download01Icon, Edit02Icon,
-  Film01Icon, ClapperboardIcon, FolderLibraryIcon, MagicWand01Icon, MusicNote01Icon, PaintBoardIcon, PauseIcon, PlayIcon, PlugSocketIcon, SentIcon, SidebarLeft01Icon, SlidersHorizontalIcon, SparklesIcon,
+  Film01Icon, ClapperboardIcon, InstagramIcon, TiktokIcon, YoutubeIcon, Facebook01Icon, Linkedin01Icon, NewTwitterIcon, ThreadsIcon, BlueskyIcon, Clock01Icon, LinkSquare02Icon, ComputerIcon, FolderLibraryIcon, MagicWand01Icon, MusicNote01Icon, PaintBoardIcon, PauseIcon, PlayIcon, PlugSocketIcon, SentIcon, SidebarLeft01Icon, SlidersHorizontalIcon, SparklesIcon,
   TextFontIcon, ThumbsUpIcon, Video01Icon, VolumeHighIcon, VolumeMute01Icon, Comment01Icon, Moon02Icon, Sun03Icon, Tick02Icon, UserIcon, MaximizeScreenIcon, RepeatIcon, ScissorIcon, GridViewIcon, Globe02Icon, LeftToRightListBulletIcon, KeyboardIcon,
 } from '@hugeicons/core-free-icons';
 import { HugeiconsIcon, type IconSvgElement } from '@hugeicons/react';
@@ -123,4 +123,16 @@ export const Icon = {
   Grid: hi(GridViewIcon),
   List: hi(LeftToRightListBulletIcon),
   Keyboard: hi(KeyboardIcon),
+  Clock: hi(Clock01Icon),
+  Computer: hi(ComputerIcon),
+  /** Opens another site in the person's browser. */
+  Open: hi(LinkSquare02Icon),
+  Instagram: hi(InstagramIcon),
+  Tiktok: hi(TiktokIcon),
+  Youtube: hi(YoutubeIcon),
+  Facebook: hi(Facebook01Icon),
+  Linkedin: hi(Linkedin01Icon),
+  X: hi(NewTwitterIcon),
+  Threads: hi(ThreadsIcon),
+  Bluesky: hi(BlueskyIcon),
 };

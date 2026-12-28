@@ -6,19 +6,19 @@ import Link from 'next/link';
 import type { ReactNode } from 'react';
 import { Icon, V2Icon } from '@/components/icons';
 import { SayToClaude } from '@/components/say-to-claude';
-import { publishVideo } from './agent-request';
+import { usePublish } from './agent-request';
 import { CaptionStyles, type Captions } from './captions';
 import { Choose, type Choices, type ChoiceScene } from './scene-choices';
 import { downloadVideo } from '../projects';
 import { useT } from '@/lib/i18n';
 
 /** The panel beside the chat: a slim header that stays, what the screen is about, and one bar at the bottom. */
-export function Panel({ title, line, menu, bar, children }: { title: ReactNode; line?: ReactNode; menu?: ReactNode; bar?: ReactNode; children: ReactNode }) {
+export function Panel({ title, line, back, menu, bar, children }: { title: ReactNode; line?: ReactNode; /** Where the arrow leads; to the list of videos when it is left out. */ back?: { href: string; label: string }; menu?: ReactNode; bar?: ReactNode; children: ReactNode }) {
   const t = useT();
   return (
     <div className="cs-panel">
       <header className="cs-panel-head">
-        <ActionIcon component={Link} href="/" variant="default" size={40} radius="xl" aria-label={t('Back to my videos')}>
+        <ActionIcon component={Link} href={back?.href ?? '/'} variant="default" size={40} radius="xl" aria-label={back?.label ?? t('Back to my videos')}>
           <V2Icon.ArrowLeft size={18} />
         </ActionIcon>
         <div>
@@ -185,6 +185,7 @@ export function Moments({
 /** The video is made: watch it, then send it out. */
 export function VideoReady({ project, menu, onChange }: { project: Project; menu: ReactNode; onChange: () => void }) {
   const t = useT();
+  const publish = usePublish();
   const title = project.title ?? project.name;
   return (
     <Panel title={title} menu={menu}>
@@ -200,7 +201,7 @@ export function VideoReady({ project, menu, onChange }: { project: Project; menu
             </Text>
           </div>
           <Group gap="xs">
-            <Button size="md" className="cs-create" leftSection={<Icon.Send size={17} />} onClick={() => void publishVideo(project.name, title, t)}>
+            <Button size="md" className="cs-create" leftSection={<Icon.Send size={17} />} onClick={() => publish(project.name, title)}>
               {t('Publish')}
             </Button>
             <Button size="md" variant="default" leftSection={<Icon.Download size={17} />} onClick={() => void downloadVideo(project, t)}>
