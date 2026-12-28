@@ -1,6 +1,6 @@
 {
   "id": "moments",
-  "title": "Scenes with your video",
+  "title": "Scenes",
   "summary": "Scenes in which the shot itself is staged: it becomes a window, a card, a cover, one of many; the room behind the speaker changes; frosted glass comes down and carries a few things. The scenes every theme shares go with them.",
   "usage": "{\"piece\": \"moments/glass-offer\", \"start\": 6, \"end\": 9.4, \"cutaway\": true, \"props\": {\"images\": [\"/projects/<name>/img/1.jpg\"], \"price\": \"29 €\", \"note\": \"desayuno para dos\", \"times\": [1]}}. The face stays whole and in its own colours in all of them. Never the same one twice in a video, and never two in a row. Give a piece 3 to 4.5 seconds, and hide the captions for those seconds when it brings words of its own (captionTrack \"hide\"). times: when each thing is said, in seconds into the piece. Write every prop, in the language of the video: the words in the defaults are samples. \"variant\" says which look of the theme a piece is drawn for; no mark means both. images: the user's own pictures, and the check says how many. When none fits, take the nearest and change it, or draw one with library/themes/nordic/draw.js.",
   "groups": [

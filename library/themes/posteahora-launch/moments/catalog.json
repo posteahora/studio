@@ -1,6 +1,6 @@
 {
  "id": "moments",
- "title": "Scenes with your video",
+ "title": "Scenes",
  "summary": "Sixteen scenes that show how a video is made with an AI app: the request in the chat, the steps, a note, the finished clip, the whole way from clip to post. In four of them the shot itself is edited in front of the viewer: one request, three requests, a choice of looks, a plan that is approved. Each is drawn four times, once for each look of the theme (\"variant\"), and most play the person's own video inside. The eighteen scenes every theme shares go with them.",
  "usage": "\"variant\": \"talk\", \"overlays\": [{\"piece\": \"moments/chat-result\", \"start\": 4, \"end\": 7.2, \"cutaway\": true, \"props\": {\"chat\": \"Claude Code\", \"ask\": \"Edit my clip\", \"title\": \"Done, take a look\", \"label\": \"edited clip\", \"times\": [0.2, 1.4]}}], \"captionTrack\": [{\"start\": 4, \"end\": 7.2, \"hide\": true}]. A scene takes 2 seconds to build: give it 3 to 4.5. Keep the words short, or they get small: a request of two to four words, steps and labels of two or three. Write every word in the language of the video and say only what is true of the app shown. At most two of these scenes in a row, and never the same one twice in a video. The four scenes under \"The shot is edited\" need the person's face in the shot and 4 to 5 seconds, and end on the edited shot: cut to something else after them. Their title and captions (\"title\", \"lines\") are the video's own words.",
  "groups": [

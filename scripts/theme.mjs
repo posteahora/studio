@@ -10,6 +10,9 @@
 //       The structure check a base theme must pass (kit, rules, piece counts, previews).
 //   npm run theme:test -- <name ...|all> [--script script.txt] [--voice] [--stills] [--make]
 //       A trial video in the theme from a plain script, written to .pipeline/projects/trial-<name>/.
+//   npm run theme:reel -- <name ...|all> [--missing]
+//       The few seconds the Styles page plays when the pointer is on the theme's card
+//       (library/themes/<name>/reel.mp4), and the card's cover (docs/readme/themes/<name>.jpg).
 //
 // After any of them: npm run library:build (the catalog the app and the agents read), and npm test.
 import { spawnSync } from 'node:child_process';
@@ -38,8 +41,9 @@ Next:
      The guide is docs/BUILDING-A-THEME.md.
   2. npm run theme:check -- ${name}        what a base theme must have
   3. npm run theme:test -- ${name} --stills     a trial video's frames, to look at
-  4. npm run library:build && npm test     the catalog the app and the agents read
-  5. Open a pull request with the folder. Videos and audio go through Git LFS (.gitattributes).`;
+  4. npm run theme:reel -- ${name}         the cover and the clip of its card on the Styles page
+  5. npm run library:build && npm test     the catalog the app and the agents read
+  6. Open a pull request with the folder. Videos and audio go through Git LFS (.gitattributes).`;
 
 if (command === 'new') {
   const name = names[0];
@@ -47,9 +51,10 @@ if (command === 'new') {
   if (!name || !NAME.test(name)) fail('Give the theme a name: lowercase letters, digits and hyphens.  npm run theme:new -- my-theme [--from minimal]');
   if (existsSync(join(themes, name))) fail(`library/themes/${name} already exists.`);
   if (!existsSync(join(themes, from, 'theme.json'))) fail(`There is no theme "${from}" to start from. The themes are: ${list().join(', ')}.`);
-  cpSync(join(themes, from), join(themes, name), { recursive: true, filter: (source) => !/[\\/](__pycache__|\.DS_Store)$/.test(source) });
+  // Its card's clip shows the theme it was copied from: the new one gets its own (theme:reel).
+  cpSync(join(themes, from), join(themes, name), { recursive: true, filter: (source) => !/[\\/](__pycache__|\.DS_Store|reel\.mp4)$/.test(source) });
   const file = join(themes, name, 'theme.json');
-  const manifest = JSON.parse(readFileSync(file, 'utf8'));
+  const { retired: _retired, starter: _starter, preview: _preview, ...manifest } = JSON.parse(readFileSync(file, 'utf8'));
   const title = option('title') ?? name.replace(/(^|-)([a-z])/g, (_match, dash, letter) => (dash ? ' ' : '') + letter.toUpperCase());
   writeFileSync(file, `${JSON.stringify({ ...manifest, id: name, title, name: manifest.name === undefined ? undefined : title }, null, 2)}\n`);
   enlist(name);
@@ -79,6 +84,11 @@ if (command === 'new') {
   const status = spawnSync(process.execPath, ['pipeline/theme-test.mjs', ...args], { cwd: target, stdio: 'inherit' }).status ?? 1;
   if (status === 0) console.log(`\nThe trial projects are in ${join(target, 'projects')} (trial-<theme>/): look at stills/ and out/.`);
   process.exit(status);
+} else if (command === 'reel') {
+  if (names.length === 0) fail('Name the theme:  npm run theme:reel -- my-theme');
+  const { target } = syncPipeline();
+  if (!existsSync(join(target, '.tools'))) fail('The video pipeline is not installed yet. Run: npm run setup');
+  process.exit(spawnSync(process.execPath, ['pipeline/theme-reel.mjs', ...args, '--into', root], { cwd: target, stdio: 'inherit' }).status ?? 1);
 } else {
-  fail('Usage: npm run theme:new | theme:export | theme:check | theme:test -- <name>   (see the top of scripts/theme.mjs)');
+  fail('Usage: npm run theme:new | theme:export | theme:check | theme:test | theme:reel -- <name>   (see the top of scripts/theme.mjs)');
 }

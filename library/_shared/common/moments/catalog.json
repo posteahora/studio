@@ -1,6 +1,6 @@
 {
  "id": "moments",
- "title": "Scenes with your video",
+ "title": "Scenes",
  "summary": "For a few seconds the person's own video becomes part of a scene: a reel in a feed, a clip in an editor, a magazine cover. The video goes on playing inside it, and most end back on it. Drawn once, worn by every theme in its own colours, fonts and shapes.",
  "usage": "\"overlays\": [{\"piece\": \"moments/feed\", \"start\": 4, \"end\": 8, \"cutaway\": true, \"props\": {\"items\": [{\"src\": \"/projects/<project>/a.jpg\", \"name\": \"north.cafe\", \"views\": \"840\"}], \"name\": \"your.brand\", \"value\": \"1.2 M\"}}], \"captionTrack\": [{\"start\": 4, \"end\": 8, \"hide\": true}]",
  "groups": [

@@ -1995,6 +1995,22 @@ button.cs-choice:hover .cs-choice-pic {
   background: var(--cs-media);
 }
 
+/* The clip a style's card plays over its cover while the pointer is on it. */
+.cs-cover-box {
+  position: relative;
+}
+.cs-cover-clip {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  opacity: 0;
+}
+.cs-cover-clip[data-playing] {
+  opacity: 1;
+}
+
 /* A video's preview on its card in My videos: the phone frame it will be watched in. */
 .cs-preview {
   position: relative;

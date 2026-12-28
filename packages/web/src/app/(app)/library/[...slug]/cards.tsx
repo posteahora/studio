@@ -6,24 +6,7 @@ import { Icon } from '@/components/icons';
 import { createContext, useContext, useEffect, useRef, useState, type ReactNode } from 'react';
 import { env } from '@/lib/env';
 import { useT } from '@/lib/i18n';
-
-/**
- * True while the element is on screen (or about to be). The open-source dashboard
- * draws a card's live preview only then, and frees it when it scrolls away: a
- * page of eighty WebGL scenes would not survive otherwise.
- */
-function useInView<T extends Element>() {
-  const ref = useRef<T>(null);
-  const [inView, setInView] = useState(false);
-  useEffect(() => {
-    const element = ref.current;
-    if (!element || typeof IntersectionObserver === 'undefined') return;
-    const observer = new IntersectionObserver(([entry]) => setInView(Boolean(entry?.isIntersecting)), { rootMargin: '200px' });
-    observer.observe(element);
-    return () => observer.disconnect();
-  }, []);
-  return [ref, inView] as const;
-}
+import { canHover, useInView } from '@/lib/pointer-play';
 
 const SAMPLE = () => `${env.previewUrl}/library/_shared/sample/clip.mp4`;
 
@@ -67,8 +50,6 @@ function LoopVideo({ src, play }: { src: string; play: boolean }) {
 }
 
 /** Whether this screen has a pointer that hovers: there, clips play under it; on a phone they play while in view. */
-const canHover = () => typeof window !== 'undefined' && window.matchMedia('(hover: hover)').matches;
-
 /** A catalog name as a title: "text_behind slice" reads "Text behind slice". Names already capitalised are kept. */
 export const titleOf = (name: string) => {
   const spaced = name.replace(/_/g, ' ').replace(/\s+/g, ' ').trim();

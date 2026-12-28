@@ -5,7 +5,7 @@ storyboard and sends you a link; you watch the live preview, leave notes, and ap
 download it, or publish it to 15 social networks with [PosteAhora](https://posteahora.com).
 
 <p>
-<img src="docs/readme/themes/minimal.jpg" width="130" alt="minimal">
+<img src="docs/readme/themes/nordic.jpg" width="130" alt="nordic">
 <img src="docs/readme/themes/collage.jpg" width="130" alt="collage">
 <img src="docs/readme/themes/comic.jpg" width="130" alt="comic">
 <img src="docs/readme/themes/newsprint.jpg" width="130" alt="newsprint">
@@ -152,7 +152,6 @@ The full guide, with more prompts, is [docs/GUIDE.md](docs/GUIDE.md). The storyb
 | <img src="docs/readme/themes/collage.jpg" width="110" alt="collage"> | `collage` | Hand-made magazine collage: ransom-note letters on torn paper tiles, tape, hand-drawn arrows and circles, cream, kraft and ink with tomato, sun, sky and pink. Snappy overshoot on a stepped 12 fps clock. 44 text pieces, 20 overlays, 12 charts, 4 paper 3D scenes, 12 lottie marks, 10 transitions and 15 picture effects (incl. text behind the head). |
 | <img src="docs/readme/themes/newsprint.jpg" width="110" alt="newsprint"> | `newsprint` | Paper look, faceless or on footage: warm paper with grain, one signal red, a mono header strip and a grotesk headline with a red italic-serif key word, springy white cards (phones, receipts, calendars, polls), rubber stamps and red marker circles. 19 text pieces, 34 overlays, 14 transitions and 26 picture effects. |
 | <img src="docs/readme/themes/phosphor.jpg" width="110" alt="phosphor"> | `phosphor` | Night terminal look, faceless or on footage: near-black ground with a dot grid and scanlines, one acid-lime accent, typed headlines with a block cursor, outline line art, mono readouts, flicker-in and CRT exits. 19 text pieces, 34 overlays, 14 transitions and 26 picture effects. |
-| <img src="docs/readme/themes/minimal.jpg" width="110" alt="minimal"> | `minimal` | Quiet product-launch explainer: one object centred on a near-black canvas, one line of text. |
 | <img src="docs/readme/themes/neon-coast.jpg" width="110" alt="neon-coast"> | `neon-coast` | Neon coast at dusk: tilted panels with cut corners, layered sunset lettering, palms and neon script. |
 | <img src="docs/readme/themes/editorial.jpg" width="110" alt="editorial"> | `editorial` (default) | Merlot and cream talking-head reel look: loud grotesk stacks, one huge serif word behind the head, an italic payoff with a single gold word, tight merlot caption boxes. |
 | <img src="docs/readme/themes/glass.jpg" width="110" alt="glass"> | `glass` | Frosted glass for fast, professional edits: milky or smoked glass cards with big rounded corners. |

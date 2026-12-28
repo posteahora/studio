@@ -2,6 +2,7 @@
   "id": "lifestyle",
   "title": "Lifestyle",
   "summary": "A bright, airy lifestyle look: pale mint-cream paper, warm brown-black ink and one fresh leaf green; a heavy tight grotesque paired with wide caps, a serif italic and handwriting; square-cornered photo collages, paper mats, pill tags and brushed scribbles. Nothing slams — tracking settles, words fade up, pictures wipe open and everything keeps drifting gently. Footage is graded faded and warm.",
+  "preview": ["effects/golden_hour + overlays/photo-mat + overlays/photo-stack", "text/statement", "transitions/paper_slide", "moments/freeze-name@1.2", "d3/steps", "effects/sun_leak + overlays/title-lockup", "transitions/collage_split", "three/petal-field"],
   "categories": ["overlays", "text", "effects", "transitions", "fonts", "captions", "voiceover", "d3", "three", "lottie"],
   "pieceFonts": [
     "900 20px \"Inter Tight\"",

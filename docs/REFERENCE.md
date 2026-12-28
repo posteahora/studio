@@ -136,8 +136,8 @@ small mushroom presenter talking along at the bottom.
 
 1. **Script.** The words, with every claim checked against this reference. Short lines, one idea each.
 2. **Look.** A dark Claude-app field, an ivory middle
-   stretch, one line of caption at the top with the key word highlighted. That is the `minimal` theme (`charcoal` and
-   `claude` modes) plus the Claude app kit (theme `ui/claude`) for the terminal, the prompt and the work log.
+   stretch, one line of caption at the top with the key word highlighted. That was the `minimal` theme (`charcoal` and
+   `claude` modes; no longer offered for new videos) plus the Claude app kit (theme `ui/claude`) for the terminal, the prompt and the work log.
 3. **Voice.** One take of the whole script from a paid ElevenLabs voice at 1.1x. Job kind `voice` with `"recording"`: upload the take to
    `voice/` and the job cuts it to the script, one clip per shot, in the middle of each pause
    (`"voice": {"provider": "recorded"}`). The free route is job kind `voice` with no recording: it narrates every shot with Kokoro
@@ -383,7 +383,7 @@ when a user asks for invented figures, mark them as invented. Not available in t
 to carry that comment; say it in the plan beat that uses them and to the user when you send the link.
 
 **Sound effects and music.** The shared library holds short effects: list them with
-`contentskills_list_library_items {slug: "shared", category: "sfx"}`. Every one is
+`contentskills_list_library_items {slug: "shared", category: "sfx"}`. A theme has its own sounds under the same names, and a video in that theme plays those. Every one is
 synthesized in code, so they can be shared freely. No music ships: the user adds an mp3 (or wav, m4a) they have the
 right to use, on "Connect and settings" in the web app or through `contentskills_add_music {slug, name, fileName,
 beatAt, seconds, mood}` followed by `contentskills_complete_music` (`beatAt` is where the beat kicks in), and
@@ -754,7 +754,6 @@ names its theme (`"theme": "neon-coast"`).
 | --- | --- |
 | `modern` | Cutline: leaning plates and a slanted cut across the picture, one very bold condensed face. Black and white, or any of 12 colour sets, or the user's own colours (`palette`). The default. |
 | `neon-coast` | Neon coast at dusk: tilted panels with cut corners on a black page, layered lettering with a dark extruded edge and a sunset fill, violet-to-orange skies, palms and neon script. |
-| `minimal` | Quiet product-launch explainer: one hero object on near-black (or warm light grey), the caption is one line at the top revealed word by word (bold, italic-serif or blue-highlight emphasis), Apple-like cards, chips, gauges and ticking numbers. Full-frame `scenes/` timed to the voice. |
 | `editorial` | Magazine page: colours measured on the footage (daylight paper, aubergine ink, wine, blush), a condensed high-contrast serif with an italic accent word, Didone numerals, small tracked labels, hairline rules and folios; text rises behind a rule, cards glide, soft focus pulls and glides between pictures. Nothing bounces or flashes. |
 | `glass` | Polished frosted glass for fast, professional talking-head edits: milky or smoked glass cards with big rounded corners. Extends `fashion`, so it shares that theme's pieces. |
 | `fashion` | Footage-first and restrained: one white word at a time, letter-by-letter reveals, soft zoom-blur transitions, framed insets. Also the theme for fast edits: operated mock-UI cards, kinetic type, charts read from the project, hard-hitting cuts. |
@@ -768,13 +767,12 @@ names its theme (`"theme": "neon-coast"`).
 | `psychedelic` | UV blacklight poster art: AI-painted grounds (space sky with a ringed planet, moonlit mushroom forest, jellyfish, sparkles) animated by code; Poppins Bold lettering with a dark navy body, thin cyan rim and magenta glow; highlighter yellow on the one emphasised word. Extends `fashion`; also ships Borumi compositions. |
 | `chalkboard` | A maths classroom blackboard: deep green slate with eraser smudges and chalk dust; fat chalk-marker capitals and Caveat handwriting in white chalk, yellow for emphasis, sky and pink for a second and third thing; printouts taped to the board and marked up in chalk; equations and graphs that draw themselves. Extends `fashion`. |
 
-What each theme contains (overlays live in `panels/` in neon-coast, `scenes/` in minimal, `hud/` in futuristic, `overlays/` elsewhere; the Library page calls them all Overlays). The 11 Effects (set pieces) are shared by every theme and not counted here. `contentskills_list_themes` gives the live counts per category:
+What each theme contains (overlays live in `panels/` in neon-coast, `hud/` in futuristic, `overlays/` elsewhere; the Library page calls them all Overlays). The 11 Effects (set pieces) are shared by every theme and not counted here. `contentskills_list_themes` gives the live counts per category:
 
 | Theme | Overlays | Text animations | Filters | Transitions | Fonts | D3 | Three.js | Lottie | Total |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
 | `modern` | 18 | 28 | 8 | 8 | 12 | 10 | 24 | 12 | 120 |
 | `neon-coast` | 14 | 19 | 29 | 11 | 23 | 12 | 8 | 13 | 129 |
-| `minimal` | 18 | – | – | 4 | 4 | – | – | – | 26 |
 | `editorial` | 32 | 19 | 26 | 14 | 17 | 18 | 6 | 13 | 145 |
 | `glass` | 33 | 19 | 34 | 18 | 12 | 16 | 7 | 12 | 151 |
 | `fashion` | 33 | 19 | 34 | 18 | 12 | 16 | 7 | 12 | 151 |
@@ -823,7 +821,7 @@ What each theme contains (overlays live in `panels/` in neon-coast, `scenes/` in
   in the four looks. `items` are the user's own reels ({src, name, text}). The kit is `solid.js` in the theme's folder.
 - **The shot edited in front of the viewer** (`posteahora-launch`, category `moments`): `one-ask`, `three-asks`, `look-pick` and `plan-yes`, each in the
   four looks. They need the face in the shot, last 4 to 5 seconds and end on the edited shot. `title` and `lines` are the video's own words. Kit: `stage.js`.
-- **Scenes with your video** (category `moments`, the same 18 in every theme; `contentskills_list_library_items {slug: "shared", category: "moments"}`):
+- **Scenes** (your video as the subject; category `moments`, the same 18 in every theme; `contentskills_list_library_items {slug: "shared", category: "moments"}`):
   for 2.4 to 8 seconds the person's own shot becomes part of a drawn scene and goes on playing inside it: `feed`, `reel-cascade`,
   `edit-timeline`, `raw-to-edit`, `ask`, `script-boards`, `timeline-flight`, `reel-results`, `comment-word`, `three-formats`, `many-from-one` for
   talking about videos; `word-cut`, `magazine-cover`, `works`, `many-screens`, `freeze-name`, `places`, `two-voices` for any subject. They wear the

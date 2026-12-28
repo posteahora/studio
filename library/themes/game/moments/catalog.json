@@ -1,6 +1,6 @@
 {
   "id": "moments",
-  "title": "Scenes with your video",
+  "title": "Scenes",
   "summary": "Twenty scenes in which the shot itself is played with: it becomes a player's card, a paused game, a window on a map, one of two players; the speaker stands inside the game or lights up. The scenes every theme shares go with them.",
   "usage": "{\"piece\": \"moments/quests\", \"start\": 6, \"end\": 10.4, \"cutaway\": true, \"props\": {\"items\": [\"Escribe el gancho\", \"Graba\", \"Corta\"], \"times\": [0.8, 1.7, 2.6]}}. The face stays whole and in its own colours in all of them, and in a smaller window the head and the shoulders fit. Never the same one twice in a video, and never two in a row. Give a piece 3 to 4.5 seconds, and hide the captions for those seconds when it brings words of its own (captionTrack \"hide\"). times: when each thing is said, in seconds into the piece. Write every prop, in the language of the video: the words in the defaults are samples. Every piece is drawn in all five looks and wears the one the video wears (\"variant\" in the storyboard), so it is never chosen by look. images: the user's own pictures, and the check says how many. When none fits, take the nearest and change it, or draw one with library/themes/game/kit.js and parts.js.",
   "groups": [

@@ -2,6 +2,7 @@
  "id": "minimal",
  "title": "Launch Day",
  "summary": "Light launch explainer: one hero object centred on a warm paper stage and one line of narration at the top, revealed word by word, the key word in heavy black, an upright Redaction serif or a solid blue chip; eight more caption styles (blue chip, white pill, underline, chat bubble, search bar, serif quote, word card, key marker) in six newer faces. Heroes are product UI: flat app-icon tiles, white cards edged by a hairline, chips, a pointer that clicks, big numbers ticking up, meters and funnels filling. Akt for everything, Intel One Mono for tiny subtitles. No shadows, no glows, no gradients. Pops with a slight overshoot.",
+ "retired": true,
  "categories": [
   "scenes",
   "transitions",

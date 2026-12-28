@@ -1,6 +1,7 @@
 {
   "id": "nordic",
   "title": "Nordic",
+  "preview": ["moments/outline@1", "text/headline", "moments/glass-behind@1.4", "transitions/line_to_frame", "d3/ring", "moments/halves@.6", "moments/window-headline@1.6", "three/gallery"],
   "summary": "Scandinavian calm: thin letters, one hairline, a lot of air, live pictures in natural light. Two looks: \"variant\" in the storyboard picks one for the whole video. line (the default): the video fills the frame, and one hairline leads the words, small ones above it and large ones below. window: the video is a window on a sheet of paper, and words cross its edge and change colour. Frosted glass goes with both. Albert Sans light; twelve colour sets, snow and graphite first. For homes and interiors, design, beauty, care, food, slow travel, considered products and calm advice.",
   "categories": [
     "text",
