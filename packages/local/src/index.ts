@@ -15,10 +15,14 @@
 import { makeDeps } from '@contentskills/api/deps';
 import { buildServer } from '@contentskills/api/server';
 import { agentRunRoutes, claudeStatus } from './agent-run';
+import { askOnComputer, openInBrowser } from './computer';
+import { makePosteAhora } from './posteahora';
+import { makePublishService } from './publish';
+import { publishRoutes } from './publish-routes';
 import { API_PREFIX, buildOneAddress } from './one-address';
 import { openLocalDatabase } from '@contentskills/db/local';
 import { buildMcpHttpServer } from '@contentskills/mcp-server/server';
-import { tools } from '@contentskills/mcp-server/tools';
+import { isPosteAhoraUpload, tools } from '@contentskills/mcp-server/tools';
 import { buildPreviewServer } from '@contentskills/preview/server';
 import { createLocalLanes, RENDER_QUEUE } from '@contentskills/queue';
 import type { TokenVerifier } from '@contentskills/shared';
@@ -201,6 +205,11 @@ api.post('/local/themes/:slug/export', { onRequest: api.countRequest }, async (r
 
 // "Do it with Claude Code" on the project page: the person's own Claude Code, run headless with the studio's tools only.
 agentRunRoutes(api, { root, mcpUrl: `${url('mcp')}/mcp`, isUser: (token) => token === identity.userToken, log });
+
+// "Publish": the person's own PosteAhora account, signed in to from the page and kept sealed in .data/.
+const posteahora = makePosteAhora({ file: join(dataDir, 'posteahora.json'), secretsKey: identity.secretsKey, redirectUrl: `${url('web')}${API_PREFIX}/local/posteahora/callback` });
+const publish = makePublishService({ db, ownerId: identity.userId, posteahora, ask: askOnComputer, fileOf: storage.fileOf, file: join(dataDir, 'published.json'), mayUploadTo: isPosteAhoraUpload });
+publishRoutes(api, { posteahora, publish, isUser: (token) => token === identity.userToken, openInBrowser });
 
 await api.register(async (files) => {
   // An upload is bytes, whatever it calls itself: never parsed, streamed straight to its file.
