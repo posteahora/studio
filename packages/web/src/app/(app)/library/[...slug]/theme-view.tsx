@@ -191,9 +191,9 @@ function FontCard({ item, sample }: { item: LibraryItem; sample: string }) {
 
 /**
  * Shared pieces have no look of their own: every theme wears them. On the shared page they are drawn in the
- * pipeline's default theme (DEFAULT_THEME in the open-source timeline.js), as the stage page does when given none.
+ * plain theme that new videos start with.
  */
-const SHARED_PREVIEW_THEME = 'editorial';
+const SHARED_PREVIEW_THEME = 'modern';
 
 /** How many items of a category match the filter: the number on its tab while something is typed. */
 function MatchCount({ slug, categories, search, total }: { slug: string; categories: string[]; search: string; total: number }) {
@@ -492,7 +492,8 @@ export function ThemeView({ slug }: { slug: string }) {
     const total = data.categories.filter((candidate) => members.includes(candidate.id)).reduce((sum, candidate) => sum + candidate.count, 0);
     return [{ ...own, count: total, members }];
   });
-  const rail = railOf(tabs);
+  // A shared category whose every item is off the menu has nothing to show.
+  const rail = railOf(slug === 'shared' ? tabs.filter((tab) => tab.count > 0) : tabs);
   const ordered = rail.flatMap((section) => section.tabs);
   const wanted = asked ? (hostOf(slug, asked) ?? asked) : null;
   const category = ordered.find((candidate) => candidate.id === wanted)?.id ?? ordered[0]?.id;

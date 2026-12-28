@@ -1,11 +1,15 @@
 {
  "id": "moments",
  "title": "Scenes",
- "summary": "For a few seconds the person's own video becomes part of a scene: a reel in a feed, a clip in an editor, a magazine cover. The video goes on playing inside it, and most end back on it. Drawn once, worn by every theme in its own colours, fonts and shapes.",
+ "summary": "For a few seconds the person's own video becomes part of a scene: a reel in a feed, the picture on a price card, the last work in a hall. The video goes on playing inside it, and most end back on it. Drawn once, worn by every theme in its own colours, fonts and shapes.",
  "usage": "\"overlays\": [{\"piece\": \"moments/feed\", \"start\": 4, \"end\": 8, \"cutaway\": true, \"props\": {\"items\": [{\"src\": \"/projects/<project>/a.jpg\", \"name\": \"north.cafe\", \"views\": \"840\"}], \"name\": \"your.brand\", \"value\": \"1.2 M\"}}], \"captionTrack\": [{\"start\": 4, \"end\": 8, \"hide\": true}]",
  "groups": [
   "About making videos",
-  "Any topic"
+  "Any topic",
+  "Lists and steps",
+  "Figures and proof",
+  "Stories and dates",
+  "In 3D"
  ],
  "items": [
   {
@@ -169,6 +173,232 @@
    "description": "The frame splits: an objection above, the answer below, both said by the same person, and the one who is silent goes dim. For objections, clients' questions, a dialogue. Props: a (what the client says), b (the answer).",
    "seconds": 4,
    "cutaway": true
+  },
+  {
+   "id": "tick-list",
+   "name": "List ticked off",
+   "group": "Lists and steps",
+   "piece": "moments/tick-list",
+   "description": "A list is written on the wall over the person and ticked off line by line. For steps, conditions, \"what you need\". Props: title, items (up to 4 lines), times (the second of each tick).",
+   "seconds": 4.5,
+   "cutaway": true
+  },
+  {
+   "id": "yes-no",
+   "name": "Not like this, like this",
+   "group": "Lists and steps",
+   "piece": "moments/yes-no",
+   "description": "Two sheets over the person: how it is done wrongly and how it should be. For mistakes, advice, comparisons. Props: a, b (the two lines), labels (the two plates).",
+   "seconds": 4.5,
+   "cutaway": true
+  },
+  {
+   "id": "big-step",
+   "name": "Number behind the head",
+   "group": "Lists and steps",
+   "piece": "moments/big-step",
+   "description": "A figure as tall as the frame stands behind the person and changes with every step; the step's name stands over it. For instructions, reasons, a short list said aloud. Props: items (2 to 4 names), times (the second of each).",
+   "seconds": 5,
+   "cutaway": true
+  },
+  {
+   "id": "tools-around",
+   "name": "Things round the head",
+   "group": "Lists and steps",
+   "piece": "moments/tools-around",
+   "description": "The things one works with stand round the head on plates of their own, one after another. For tools, ingredients, services in one price. Props: title, items (3 to 6 of {src, title}).",
+   "seconds": 4.5,
+   "cutaway": true
+  },
+  {
+   "id": "best-three",
+   "name": "Podium of three",
+   "group": "Lists and steps",
+   "piece": "moments/best-three",
+   "description": "Three pictures come up behind the person on steps of a podium, the best one last and highest. For a rating, the best of the year, three favourites. Props: title, items (3 of {src, title}, from the third place to the first).",
+   "seconds": 4.5,
+   "cutaway": true
+  },
+  {
+   "id": "route-stops",
+   "name": "Along the route",
+   "group": "Lists and steps",
+   "piece": "moments/route-stops",
+   "description": "The shot shrinks to a pin and goes along a route from stop to stop. For a trip, the way of an order, stages of a deal. Props: title, items (3 to 5 stops), times (the second of each).",
+   "seconds": 5,
+   "cutaway": true
+  },
+  {
+   "id": "week-plan",
+   "name": "Plan of the week",
+   "group": "Lists and steps",
+   "piece": "moments/week-plan",
+   "description": "The shot flies into its day on a plan of the week, and the other days fill up round it. For a content plan, a schedule, a course. Props: title, items (up to 7 of {label, title, src}; \"src\" may be left out), day (the shot's own row, from 1).",
+   "seconds": 4.5,
+   "cutaway": true
+  },
+  {
+   "id": "poll",
+   "name": "Poll with two bars",
+   "group": "Figures and proof",
+   "piece": "moments/poll",
+   "description": "A question over the person and two answers whose bars fill up. For votes, choices, \"what would you take\". Props: title (the question), items (2 or 3 of {label, value}, the values in per cent).",
+   "seconds": 4.5,
+   "cutaway": true
+  },
+  {
+   "id": "proof-line",
+   "name": "Line of growth behind",
+   "group": "Figures and proof",
+   "piece": "moments/proof-line",
+   "description": "A line of growth is drawn behind the person from edge to edge and its last figure stands over it. For results of a month, sales, a cost that falls. Props: title, values (4 to 12 figures), unit (\"$\" goes in front, anything else behind), thousands.",
+   "seconds": 4.5,
+   "cutaway": true
+  },
+  {
+   "id": "share-ring",
+   "name": "Ring round the head",
+   "group": "Figures and proof",
+   "piece": "moments/share-ring",
+   "description": "A ring round the head fills up to a share, and the figure stands over it. For parts of a whole: time, clients, a budget. Props: value (per cent), label.",
+   "seconds": 4,
+   "cutaway": true
+  },
+  {
+   "id": "review",
+   "name": "Review with stars",
+   "group": "Figures and proof",
+   "piece": "moments/review",
+   "description": "The shot goes up into a small round window, and a client's words are written under it with the stars. For reviews, quotes, thanks. Props: title (the words), name, stars (1 to 5, 0 for none).",
+   "seconds": 5,
+   "cutaway": true
+  },
+  {
+   "id": "price-card",
+   "name": "Price card",
+   "group": "Figures and proof",
+   "piece": "moments/price-card",
+   "description": "The shot becomes the picture on a price card: a name, the old price struck out and the new one. For an offer, a course, a dish, a service. Props: title, was (the old price, may be left out), price, note.",
+   "seconds": 4.5,
+   "cutaway": true
+  },
+  {
+   "id": "day-arc",
+   "name": "Sun over the day",
+   "group": "Stories and dates",
+   "piece": "moments/day-arc",
+   "description": "The sun goes round behind the head from morning to evening and stops at the hours of a plan. For a routine, opening hours, a day of work. Props: items (3 or 4 of {time, title}), times (the second of each).",
+   "seconds": 5,
+   "cutaway": true
+  },
+  {
+   "id": "chapter-card",
+   "name": "Part of a story",
+   "group": "Stories and dates",
+   "piece": "moments/chapter-card",
+   "description": "The shot goes down like a curtain, and the title of a part stands over it. For parts of a long story, a series, a change of subject. Props: kicker (\"Part 2\"), title.",
+   "seconds": 4,
+   "cutaway": true
+  },
+  {
+   "id": "date-board",
+   "name": "Date on a board",
+   "group": "Stories and dates",
+   "piece": "moments/date-board",
+   "description": "A board like the one at a station turns its letters over behind the person until the date stands there. For a start of sales, an event, a deadline. Props: title (up to 8 signs), label (over it), note (under it).",
+   "seconds": 4,
+   "cutaway": true
+  },
+  {
+   "id": "letter",
+   "name": "Out of an envelope",
+   "group": "Stories and dates",
+   "piece": "moments/letter",
+   "description": "An envelope opens and the shot comes out of it as a card, with a line for the reader. For a newsletter, an invitation, a gift for subscribers. Props: title (on the envelope), note (under it).",
+   "seconds": 4.5,
+   "cutaway": true
+  },
+  {
+   "id": "messages",
+   "name": "Messages and an answer",
+   "group": "Stories and dates",
+   "piece": "moments/messages",
+   "description": "Messages come up beside the person one after another, and the last one is their answer. For clients' questions, a talk, requests. Props: items (3 or 4 lines; the last one is the answer), times (the second of each).",
+   "seconds": 4.5,
+   "cutaway": true
+  },
+  {
+   "id": "podcast",
+   "name": "Podcast player",
+   "group": "Stories and dates",
+   "piece": "moments/podcast",
+   "description": "The shot is the picture of a podcast: a wave of sound runs under it with the name and the time. For an audio talk, an interview, a strong quote. Props: title, note (who is speaking).",
+   "seconds": 4.5,
+   "cutaway": true
+  },
+  {
+   "id": "live-air",
+   "name": "On the air",
+   "group": "Stories and dates",
+   "piece": "moments/live-air",
+   "description": "The shot goes on the air: a counter of viewers climbs, questions run up from below and hearts rise. For a broadcast, a webinar, an announcement. Props: label (\"Live\"), value (viewers), items (up to 5 comments), title (on the chest).",
+   "seconds": 4.5,
+   "cutaway": true
+  },
+  {
+   "id": "box-opens",
+   "name": "Out of the box",
+   "group": "In 3D",
+   "piece": "moments/box-opens",
+   "description": "A parcel stands in the dark, its lid goes up, and the shot flies out of it to the full frame. For a present, a new product, a reveal after a pause. Solid. Props: title (on the box), note (while it is shut).",
+   "seconds": 4.5,
+   "cutaway": true
+  },
+  {
+   "id": "shot-layers",
+   "name": "The shot in layers",
+   "group": "In 3D",
+   "piece": "moments/shot-layers",
+   "description": "The shot turns aside and comes apart into its layers: the room, a word, the person, the line of captions; then it shuts again. For what a thing is made of, editing, quality. Solid. Props: title (the word), labels (4 names), sub (the line in front).",
+   "seconds": 4.5,
+   "cutaway": true
+  },
+  {
+   "id": "falling-row",
+   "name": "Falling plates",
+   "group": "In 3D",
+   "piece": "moments/falling-row",
+   "description": "A row of tall plates with words on them falls one on another, and the last one is the shot, which stands up. For causes and effects, \"one mistake and all the rest\". Solid. Props: items (3 to 5 words).",
+   "seconds": 4.5,
+   "cutaway": true
+  },
+  {
+   "id": "glass-breaks",
+   "name": "Breaking glass",
+   "group": "In 3D",
+   "piece": "moments/glass-breaks",
+   "description": "A pane with an old belief on it stands before the shot; on the word it breaks, and the pieces fall. For myths, habits, \"forget it\". Solid. Props: title (up to 14 letters), label (over it), times ([the second it breaks]).",
+   "seconds": 4,
+   "cutaway": true
+  },
+  {
+   "id": "hall",
+   "name": "Hall of works",
+   "group": "In 3D",
+   "piece": "moments/hall",
+   "description": "The camera goes back through a hall where the user's pictures hang on both sides, and the shot is the last of them. For a portfolio, rooms of a house, a collection. Solid. Props: items (4 to 8 of {src, title}), title (at the end).",
+   "seconds": 5,
+   "cutaway": true
   }
+ ],
+ "preview": [
+  "gloss moments/letter@1.3",
+  "cutout moments/feed@1.6",
+  "signal moments/share-ring@1.5",
+  "modern moments/shot-layers@.6",
+  "days moments/price-card@1.4",
+  "midnight moments/glass-breaks@1.2",
+  "report moments/tools-around@1.6",
+  "winter moments/hall@1.2"
  ]
 }
