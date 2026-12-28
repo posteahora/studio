@@ -247,6 +247,21 @@ describe('projects', () => {
     h.as(userA);
   });
 
+  it('keeps the text to publish under the video, without touching the storyboard, and only for its owner', async () => {
+    h.as(userA);
+    await api.projects.create({ body: { name: 'with-post', storyboard } });
+    const params = { name: 'with-post' };
+    expect(await api.projects.get({ params })).toMatchObject({ ok: true, data: { postText: null, revision: 1 } });
+    expect(await api.projects.update({ params, body: { postText: 'Three things I stopped doing 🎬' } })).toMatchObject({ ok: true, data: { postText: 'Three things I stopped doing 🎬', revision: 1 } });
+    expect((await api.projects.update({ params, body: { postText: 'a'.repeat(5001) } })).status).toBe(400);
+
+    h.as(userB);
+    expect((await api.projects.update({ params, body: { postText: 'mine now' } })).status).toBe(404);
+    h.as(userA);
+    expect(await api.projects.get({ params })).toMatchObject({ ok: true, data: { postText: 'Three things I stopped doing 🎬' } });
+    expect(await api.projects.update({ params, body: { postText: null } })).toMatchObject({ ok: true, data: { postText: null } });
+  });
+
   it('saves a storyboard whose candidate is not an object, and says which one instead of failing', async () => {
     h.as(userA);
     const malformed = structuredClone(faceless) as unknown as { shots: { id: string; candidates: unknown[] }[] };

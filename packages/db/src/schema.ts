@@ -52,6 +52,8 @@ export interface ProjectsTable {
   agent_waiting_until: ColumnType<Date | null, Date | string | null | undefined, Date | string | null>;
   pressed: 'changes' | 'video' | null;
   pressed_at: ColumnType<Date | null, Date | string | null | undefined, Date | string | null>;
+  /** What people read under the video when it is published. */
+  post_text: string | null;
   created_at: Timestamp;
   updated_at: Timestamp;
 }

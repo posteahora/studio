@@ -127,6 +127,20 @@ cannot be served them. The local token file is written owner-only. "Do it with C
 (`packages/local/src/agent-run.ts`) runs with the person's token, no shell or file tools, a strict MCP
 config and a tool allowlist, under a time cap.
 
+**Publishing from the one-computer install** (`packages/local/src/publish.ts`, `posteahora.ts`) puts a video on the
+person's real social accounts, so an agent must never be able to do it alone:
+
+- The final yes is asked in a window of the computer itself (`computer.ts`), outside any browser an agent can click
+  in. It names the accounts, the moment and the text; no answer means no, and a computer that cannot show it cannot
+  publish. Never add a way around it, and no tool of the MCP server publishes.
+- What is published is what was asked. The window says what will happen first, then shows every word that goes out,
+  on one line and without invisible characters; a long text takes several windows. A video made anew since the person
+  watched it, or while the window is open, is refused. Text reaches the window as an argument or a variable, never inside a script.
+- The routes take the person's token only; an agent's is refused.
+- The sign-in is PosteAhora's own page, opened in the person's browser: OAuth with PKCE and a one-time `state`. The
+  access is sealed in `.data/posteahora.json` (owner-only) with the install's key, and is never sent to a page,
+  logged or given to an agent. Whatever PosteAhora's answers name, requests and pages go to its own https addresses only.
+
 ## Accepted risks and assumptions
 
 - **On a person's own computer, their agent can run code on their machine by design.** It can save a Python
