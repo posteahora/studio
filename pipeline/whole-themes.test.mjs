@@ -5,7 +5,7 @@ import {existsSync, readdirSync, readFileSync} from 'node:fs';
 import {join} from 'node:path';
 import {problemsOf} from './check.mjs';
 
-const THEMES = ['game', 'inked', 'manga', 'magazine', 'notes', 'report', 'planner', 'label', 'cover', 'signs', 'drive', 'pocket', 'spell', 'winter'];
+const THEMES = ['game', 'inked', 'manga', 'magazine', 'notes', 'report', 'planner', 'label', 'cover', 'signs', 'drive', 'pocket', 'spell', 'winter', 'grit', 'cutout', 'press', 'days', 'archive'];
 
 for (const theme of THEMES) {
   const dir = join(import.meta.dirname, '../library/themes', theme), text = file => readFileSync(join(dir, file), 'utf8'), read = file => JSON.parse(text(file));

@@ -257,18 +257,19 @@ giving `cut` a `words.json` of your own; it always transcribes the take. Correct
 ```
 
 **Colours (`"palette"`).** A theme that lists colour sets (`palettes` in its `theme.json`; today `modern`, `nordic`, `game`, `inked`, `manga`,
-`magazine`, `notes`, `report`, `planner`, `label`, `cover`, `signs`, `drive`, `pocket`, `spell`, `winter` and `posteahora-launch`) is drawn in the one
+`magazine`, `notes`, `report`, `planner`, `label`, `cover`, `signs`, `drive`, `pocket`, `spell`, `winter`, `grit`, `cutout`, `press`, `days`, `archive` and `posteahora-launch`) is drawn in the one
 the storyboard names: `"palette": "blue-lemon"`, or four colours of the user's own, each as `#RRGGBB`:
 `"palette": {"name": "My brand", "main": "#824CFF", "dark": "#110D1C", "light": "#F6F2FF", "second": "#F6F2FF"}`. `main` is for titles
 and big blocks, `dark` and `light` for backgrounds and the text on each other, `second` for names and small details. Left out, the
-theme's first set is worn (`modern`: black and white; `nordic`: snow and graphite; `game`: a clear day; `inked`, `manga`, the seven restrained themes and the four mood themes: the first of their lists; `posteahora-launch`: violet and lime). The pieces, the live preview, the stills and the theme's transitions all follow it;
+theme's first set is worn (`modern`: black and white; `nordic`: snow and graphite; `game`: a clear day; `inked`, `manga`, the seven restrained themes the four mood themes and the five hand-made themes: the first of their lists; `posteahora-launch`: violet and lime). The pieces, the live preview, the stills and the theme's transitions all follow it;
 so do the theme's own caption styles, while the shared ones keep their own colours. The user picks these on the video's own screen ("Colours of this video"), so
 do not change `palette` unless they ask: a storyboard saved without it keeps the colours they chose. On any other theme `palette` is a problem the check names.
 
 **The look inside a theme (`"variant"`).** A theme may draw every block in more than one way (`variants` in its `theme.json`, each
 with what it is for; today `posteahora-launch`: `talk`, `bolt`, `ui`, `cutout`; `nordic`: `line`, `window`; `game`: `platformer`, `quest`, `arcade`, `mobile`, `world`; `inked`: `cover`, `novel`, `half`;
-`drive`: `panel`, `nightlight`, `showroom`; `pocket`: `glass`, `lock`, `settings`; `spell`: `parchment`, `castle`, `gazette`; `winter`: `knitted`, `evening`, `paper`). `"variant": "bolt"` in the storyboard puts the
-whole video in that look; left out, the first one is worn. A piece of `posteahora-launch`, `game`, `inked` or a mood theme needs nothing else: the same id and props are drawn in the look of
+`drive`: `panel`, `nightlight`, `showroom`; `pocket`: `glass`, `lock`, `settings`; `spell`: `parchment`, `castle`, `gazette`; `winter`: `knitted`, `evening`, `paper`;
+`grit`: `zine`, `tape`, `street`; `cutout`: `scissors`, `letters`, `layers`; `press`: `front`, `dots`, `cuttings`; `days`: `prints`, `film`, `sunlit`; `archive`: `chapter`, `file`, `map`). `"variant": "bolt"` in the storyboard puts the
+whole video in that look; left out, the first one is worn. A piece of `posteahora-launch`, `game`, `inked`, a mood or a hand-made theme needs nothing else: the same id and props are drawn in the look of
 the video. In `nordic` a piece belongs to one look (`variant` in its catalog entry; without one it goes with both), and the check refuses the others. Caption styles made for one look carry its id in the catalog (`variant`), and the check refuses those of another. One look
 for a whole video, chosen by its topic and tone; do not change it after the user approved the storyboard unless they ask.
 
@@ -561,9 +562,10 @@ In `inked` each of the three looks has six of its own; `manga` has one look and 
 The seven restrained themes (`magazine`, `notes`, `report`, `planner`, `label`, `cover`, `signs`) have one look and twelve each, most of them quiet: one opens a new part
 (`page_turned`, `marker_strokes`, `columns_rise`, `next_card`, `peeled`, `circle_opens`, `arrow_right`) and one serves every day (`thin_line`, `pen_line`,
 `bright_line`, `next_day`, `one_line`, `hairline`, `lane`).
-In the four mood themes (`drive`, `pocket`, `spell`, `winter`) each of the three looks has six of its own, and one made for another look is refused. One of the six is the
+In the four mood themes (`drive`, `pocket`, `spell`, `winter`) and the five hand-made ones (`grit`, `cutout`, `press`, `days`, `archive`) each of the three looks has six of its own, and one made for another look is refused. One of the six is the
 signature of its look (`white_cards`, `light_opens`, `white_room`; `swiped_away`, `unlocked`, `sheet_from_below`; `ink_spreads`, `candles_lit`, `paper_spins`; `knitted_over`,
-`garland_lit`, `snowdrift`): keep it for a new part.
+`garland_lit`, `snowdrift`; `copier_light`, `taped_over`, `poster_layers`; `cut_with_scissors`, `page_of_magazine`, `torn_paper_layers`; `page_turned`, `dots_swell`, `marker_over`;
+`photo_laid`, `film_runs`, `sun_moves`; `old_projector`, `files_drawn`, `map_opens`): keep it for a new part.
 
 They are GLSL shaders run on the GPU by the pipeline's shader engine (moderngl, offscreen):
 pixel transitions are one fragment shader; 3D mesh transitions cut the frame into tiles that a vertex
@@ -768,9 +770,6 @@ names its theme (`"theme": "neon-coast"`).
 | `fashion` | Footage-first and restrained: one white word at a time, letter-by-letter reveals, soft zoom-blur transitions, framed insets. Also the theme for fast edits: operated mock-UI cards, kinetic type, charts read from the project, hard-hitting cuts. |
 | `futuristic` | Sci-fi interface: thin glowing line-work, notched frames, corner brackets, mono readouts; cyan with magenta and amber. |
 | `comic` | Classic print comic: flat primary colours, Ben-Day dots, thick ink, bursts, balloons and caption boxes. |
-| `lifestyle` | Soft and airy: mint-cream paper, warm ink, tight grotesque with serif-italic and handwriting accents, photo frames. |
-| `historical` | Documentary: navy field, torn paper, crimson bars, condensed white capitals, maps and timelines, old-film wear. |
-| `grunge` | Soot black with worn white type, orange and lime accents, torn paper, tape, stamps, marker scribbles, stop-motion boil. |
 | `horror` | Near-black slate, bone-white condensed capitals with one rose-red letter, grain, flicker, camcorder and case-file graphics. Mood only. |
 | `chalkboard` | A maths classroom blackboard: deep green slate with eraser smudges and chalk dust; fat chalk-marker capitals and Caveat handwriting in white chalk, yellow for emphasis, sky and pink for a second and third thing; printouts taped to the board and marked up in chalk; equations and graphs that draw themselves. Extends `fashion`. |
 
@@ -785,9 +784,6 @@ What each theme contains (overlays live in `panels/` in neon-coast, `hud/` in fu
 | `fashion` | 33 | 19 | 34 | 18 | 12 | 16 | 7 | 12 | 151 |
 | `futuristic` | 23 | 19 | 34 | 20 | 40 | 28 | 22 | 35 | 221 |
 | `comic` | 16 | 19 | 26 | 15 | 13 | 12 | 8 | 13 | 122 |
-| `lifestyle` | 19 | 19 | 28 | 12 | 13 | 12 | 7 | 14 | 124 |
-| `historical` | 15 | 19 | 31 | 13 | 17 | 12 | 7 | 12 | 126 |
-| `grunge` | 14 | 19 | 30 | 14 | 16 | 12 | 7 | 16 | 128 |
 | `horror` | 16 | 19 | 27 | 15 | 16 | 12 | 7 | 15 | 127 |
 | `chalkboard` | 35 | 19 | 37 | 20 | 11 | 16 | 7 | 12 | 157 |
 
@@ -818,7 +814,9 @@ What each theme contains (overlays live in `panels/` in neon-coast, `hud/` in fu
   `cover` `grade_clean`, `mist`, `dusk`; `signs` `grade_clean`, `clear_day`, `night_road`. What draws a frame is in `library/_shared/calm_effects.py` and `glass.py`.
 - **Filters of the four mood themes**: the same plain ways, for any look of the theme. The grades: `drive` `grade_clean`, `light_cabin`, `night_cabin`; `pocket` `grade_clean`,
   `sunny_screen`, `evening_screen`; `spell` `grade_clean`, `candle_room`, `castle_night`, `old_page`; `winter` `grade_clean`, `frosty_day`, `by_the_tree`, `warm_home`.
-- **What a piece of `nordic`, `game`, `inked`, `manga`, a restrained or a mood theme needs**: `images` in its catalog entry is the least number of the user's own pictures it shows (props `images`, by their
+- **Filters of the five hand-made themes**: the same ways. The grades: `grit` `grade_clean`, `bare_wall`, `basement`, `garage_lamp`; `cutout` `grade_clean`, `light_studio`, `warm_table`;
+  `press` `grade_clean`, `reading_room`, `late_edition`; `days` `grade_clean`, `morning_home`, `warm_film`, `linen_room`; `archive` `grade_clean`, `documentary`, `old_study`, `museum_day`.
+- **What a piece of `nordic`, `game`, `inked`, `manga`, a restrained, a mood or a hand-made theme needs**: `images` in its catalog entry is the least number of the user's own pictures it shows (props `images`, by their
   address, `/projects/<name>/img/…`); with fewer, the check refuses it instead of showing samples.
 - **Lighting** (group "Lighting" in most themes' filters): 9 relighting setups for footage of a person,
   spotlight, flashlight, silhouette, projector, neon, golden_hour, under_light, low_key and rim (`light_<name>`). Each frame finds the face (YuNet) and

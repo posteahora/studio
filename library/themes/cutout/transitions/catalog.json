@@ -1,0 +1,198 @@
+{
+  "id": "transitions",
+  "title": "Transitions",
+  "summary": "Eighteen transitions of the theme's own, six for each look. Each is made for one pair of pictures (the speaker, a screen of words or figures, a picture).",
+  "usage": "A plain cut is the default; a transition stands where the thought changes, two or three in 30 seconds. Choose by what is on each side of the cut (the groups) and by the look the video wears (\"variant\"): one made for another look is refused. In a footage storyboard, at the cut where a full-screen cutaway starts or ends, or at a jump cut: \"transitions\": [{\"name\": \"cut_with_scissors\", \"at\": 7.8, \"seconds\": 1.0}]. On a shot (the transition INTO it from the shot before): {\"transition\": {\"name\": \"page_of_magazine\", \"seconds\": 0.8}}. Keep each near the length it names. Shaders: transitions/theme_transitions.py.",
+  "groups": [
+    "Speaker to picture",
+    "Speaker to screen",
+    "Screen to screen",
+    "Screen to picture",
+    "Screen to speaker",
+    "Picture to screen",
+    "Picture to picture",
+    "Picture to speaker"
+  ],
+  "items": [
+    {
+      "id": "cut_with_scissors",
+      "name": "Cut with scissors",
+      "group": "Speaker to picture",
+      "variant": "scissors",
+      "src": "clips/cut_with_scissors.mp4",
+      "portrait": true,
+      "seconds": 1.0,
+      "description": "Bright paper comes, the next picture lies on it as a shape cut with scissors and grows over the frame. The signature of the look Coloured paper."
+    },
+    {
+      "id": "page_of_magazine",
+      "name": "Page of a magazine",
+      "group": "Speaker to picture",
+      "variant": "letters",
+      "src": "clips/page_of_magazine.mp4",
+      "portrait": true,
+      "seconds": 0.8,
+      "description": "The page of a magazine is turned, and the next picture is on the page under it. The signature of the look Letters from magazines."
+    },
+    {
+      "id": "torn_paper_layers",
+      "name": "Torn layers",
+      "group": "Speaker to picture",
+      "variant": "layers",
+      "src": "clips/torn_paper_layers.mp4",
+      "portrait": true,
+      "seconds": 1.0,
+      "description": "Torn sheets of two colours come one behind another, and the next picture on the last one. The signature of the look Torn layers."
+    },
+    {
+      "id": "paper_shapes",
+      "name": "Paper shapes",
+      "group": "Speaker to screen",
+      "variant": "scissors",
+      "src": "clips/paper_shapes.mp4",
+      "portrait": true,
+      "seconds": 1.0,
+      "description": "Three sheets with soft cut edges rise one behind another, and the next picture after them. For a new part."
+    },
+    {
+      "id": "glued_strips",
+      "name": "Glued strips",
+      "group": "Speaker to screen",
+      "variant": "letters",
+      "src": "clips/glued_strips.mp4",
+      "portrait": true,
+      "seconds": 1.0,
+      "description": "Strips cut from magazines cover the picture from both sides and come off the next one. For a list, a story in parts."
+    },
+    {
+      "id": "layers_rise",
+      "name": "Layers rise",
+      "group": "Speaker to screen",
+      "variant": "layers",
+      "src": "clips/layers_rise.mp4",
+      "portrait": true,
+      "seconds": 1.1,
+      "description": "Three torn sheets rise one behind another and bring the next picture. For a new chapter."
+    },
+    {
+      "id": "paper_squares",
+      "name": "Pieces of paper",
+      "group": "Screen to screen",
+      "variant": "scissors",
+      "src": "clips/paper_squares.mp4",
+      "portrait": true,
+      "seconds": 0.9,
+      "description": "Pieces of three colours cover the picture one after another and turn into the next one. For a set of things."
+    },
+    {
+      "id": "paper_window",
+      "name": "Window in paper",
+      "group": "Screen to picture",
+      "variant": "scissors",
+      "src": "clips/paper_window.mp4",
+      "portrait": true,
+      "seconds": 0.9,
+      "description": "Coloured paper comes, a picture opens on it with a light edge and grows to every edge. From words to a picture."
+    },
+    {
+      "id": "glued_picture",
+      "name": "Picture glued on",
+      "group": "Screen to picture",
+      "variant": "letters",
+      "src": "clips/glued_picture.mp4",
+      "portrait": true,
+      "seconds": 0.9,
+      "description": "The next picture is laid over this one with a white edge, straightens and fills the frame. For an example, a memory."
+    },
+    {
+      "id": "band_of_paper",
+      "name": "Strip opens",
+      "group": "Screen to picture",
+      "variant": "layers",
+      "src": "clips/band_of_paper.mp4",
+      "portrait": true,
+      "seconds": 0.8,
+      "description": "The strip of paper under the face opens up and down into the next picture. After a title or a name."
+    },
+    {
+      "id": "kraft_field",
+      "name": "Plain sheet",
+      "group": "Screen to speaker",
+      "variant": "letters",
+      "src": "clips/kraft_field.mp4",
+      "portrait": true,
+      "seconds": 0.7,
+      "description": "A plain sheet passes from the left. For a turn, a new part."
+    },
+    {
+      "id": "coloured_sheet",
+      "name": "Coloured sheet",
+      "group": "Screen to speaker",
+      "variant": "layers",
+      "src": "clips/coloured_sheet.mp4",
+      "portrait": true,
+      "seconds": 0.7,
+      "description": "A sheet in the colour rises over the picture and goes on up. For the main thought."
+    },
+    {
+      "id": "paper_round",
+      "name": "Round pieces",
+      "group": "Picture to screen",
+      "variant": "scissors",
+      "src": "clips/paper_round.mp4",
+      "portrait": true,
+      "seconds": 0.9,
+      "description": "Rounds of coloured paper open one inside another, and the next picture opens last. For a surprise, a result."
+    },
+    {
+      "id": "sheet_lifted",
+      "name": "Sheet lifted",
+      "group": "Picture to screen",
+      "variant": "layers",
+      "src": "clips/sheet_lifted.mp4",
+      "portrait": true,
+      "seconds": 0.9,
+      "description": "The picture is a sheet that lies on the next one; it is lifted off. For what is under it."
+    },
+    {
+      "id": "cutting_turned",
+      "name": "Other side of a cutting",
+      "group": "Picture to picture",
+      "variant": "letters",
+      "src": "clips/cutting_turned.mp4",
+      "portrait": true,
+      "seconds": 0.9,
+      "description": "The picture is a cutting: it is turned round, and the next one is on the other side. For the other side of a thing."
+    },
+    {
+      "id": "one_torn_sheet",
+      "name": "One torn sheet",
+      "group": "Picture to picture",
+      "variant": "layers",
+      "src": "clips/one_torn_sheet.mp4",
+      "portrait": true,
+      "seconds": 0.8,
+      "description": "The next picture comes as a torn sheet with a rough white edge. For a break with what was said before."
+    },
+    {
+      "id": "paper_slides",
+      "name": "Next sheet",
+      "group": "Picture to speaker",
+      "variant": "scissors",
+      "src": "clips/paper_slides.mp4",
+      "portrait": true,
+      "seconds": 0.6,
+      "description": "The next sheet pushes this one out. The quietest one, for every day."
+    },
+    {
+      "id": "cutting_line",
+      "name": "Cut",
+      "group": "Picture to speaker",
+      "variant": "letters",
+      "src": "clips/cutting_line.mp4",
+      "portrait": true,
+      "seconds": 0.6,
+      "description": "A line in the colour crosses the frame on a slight slant and leaves the next picture behind it. The quietest one, for every day."
+    }
+  ]
+}

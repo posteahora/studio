@@ -177,6 +177,11 @@ THEMES = {
     'pocket': theme('air', 'soft', 'glass', 'fm', 622.25, ('Swipe', 'Quiet vibration', 'Tap on the glass', 'Message tone'), MAJOR, None, (520, 4400), heft=(1.2, 1.15)),
     'spell': theme('shimmer', 'wood', 'chalk', 'bell', 349.23, ('Sparks of a spell', 'Old book shut', 'Quill tap', 'Tower bell'), MINOR, ('hall', .35), (420, 5000), heft=(0.75, 0.9)),
     'winter': theme('shimmer', 'soft', 'wood', 'glass', 783.99, ('Snow and sleigh bells', 'Step in the snow', 'Nutcracker tap', 'Little glass bell'), MAJOR, ('room', .28), (900, 7000), heft=(1.1, 1.2)),
+    'grit': theme('chalk', 'gate', 'snap', 'saw', 146.83, ('Marker stroke', 'Backstage drum', 'Tape cut off', 'Bass guitar'), (0, 3, 5, 12), ('room', .16), (700, 5400), heft=(0.9, 0.7)),
+    'cutout': theme('paper', 'wood', 'snap', 'pluck', 392, ('Paper torn slowly', 'Glue pot set down', 'Snip of scissors', 'Little guitar'), MAJOR, None, (520, 6000), heft=(1.1, 1.2)),
+    'press': theme('paper', 'gate', 'typewriter', 'wood', 440, ('Sheet off the press', 'Printing press', 'Typesetter', 'Newsroom chime'), OPEN, ('room', .14), (380, 3400), heft=(0.85, 1)),
+    'days': theme('gliss', 'soft', 'relay', 'felt', 349.23, ('Strum by the window', 'Album shut', 'Camera button', 'Home piano'), MAJOR, ('room', .22), (330, 3600), heft=(0.95, 0.85)),
+    'archive': theme('reel', 'drum', 'paper', 'felt', 293.66, ('Projector starts', 'Drum of a march', 'Page of a file', 'Piano in a hall'), MINOR, ('hall', .3), (280, 2600), heft=(0.85, 0.85)),
 }
 
 def build(p, seed):

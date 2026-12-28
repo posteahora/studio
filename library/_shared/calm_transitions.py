@@ -1,5 +1,5 @@
 """The ways one picture gives place to the next in the restrained themes (magazine, notes, report, planner, label, cover, signs) and
-in the mood themes (drive, pocket, spell, winter).
+in the mood themes (drive, pocket, spell, winter). The hand-made themes (grit, cutout, press, days, archive) add craft_transitions.py.
 A theme's theme_transitions.py names its own and says what they are made of:
 
     from calm_transitions import field, push
@@ -104,7 +104,7 @@ def strokes(colour='SECOND', n=6):
 def torn(paper='LIGHT', way='up'):
     """The next picture comes over the old one as a torn sheet, with a rough white edge."""
     at, size, to = WAYS[way]; along = 'P.y' if way in ('left', 'right') else 'P.x'
-    return _look(f'float S = {size}, r = 16. * rough({along} * .035) + 7. * rough({along} * .16) + 2.4 * rough({along} * .7), u = {at} * S, o = (S + 60.) * glide(k) - 20., d = u - o + r, e = u - o + 16. + 22. * rough({along} * .05 + 9.) + 3. * rough({along} * .5); if (d > 0.) return shadow(A(P), d, .42); return e > 0. ? {paper} * (.985 - .03 * rough({along} * .9)) : B(P + {to} * 40. * (1. - glide(k)));')
+    return _look(f'float S = {size}, r = 16. * rough({along} * .035) + 7. * rough({along} * .16) + 2.4 * rough({along} * .7), u = ({at}) * S, o = (S + 60.) * glide(k) - 20., d = u - o + r, e = u - o + 16. + 22. * rough({along} * .05 + 9.) + 3. * rough({along} * .5); if (d > 0.) return shadow(A(P), d, .42); return e > 0. ? {paper} * (.985 - .03 * rough({along} * .9)) : B(P + {to} * 40. * (1. - glide(k)));')
 
 
 def grid(nx=4, ny=7, colours=('MAIN',), order='read', lead=.16):

@@ -1,0 +1,182 @@
+{
+  "id": "grit",
+  "title": "Grunge",
+  "summary": "Rough and by hand. Three looks: a photocopied zine with strips of black, strips of tape written on with a marker, torn posters on a wall with stencil letters. Twelve colour sets. For strong opinions, music, sport, streetwear, barbers, tattoo, cafes with character.",
+  "preview": [
+    "moments/cover-page:zine@1.7",
+    "text/number:tape",
+    "effects/painted_wall + overlays/growth:street",
+    "transitions/taped_over",
+    "text/statement:street@1.6",
+    "d3/towers:tape@1.4",
+    "moments/gallery:zine@1.4",
+    "three/flip-cards:tape@1.4"
+  ],
+  "categories": [
+    "text",
+    "moments",
+    "overlays",
+    "d3",
+    "three",
+    "transitions",
+    "effects",
+    "fonts",
+    "captions"
+  ],
+  "pieceFonts": [
+    "400 20px Anton",
+    "400 20px \"Special Elite\"",
+    "400 20px \"Permanent Marker\"",
+    "700 20px \"Stardos Stencil\"",
+    "600 20px \"Barlow Condensed\"",
+    "600 20px Oswald",
+    "400 20px Oswald",
+    "400 20px \"Bebas Neue\"",
+    "500 20px \"Work Sans\"",
+    "700 20px Rubik",
+    "500 20px Rubik"
+  ],
+  "look": {
+    "surface": "#EDE8DC",
+    "ink": "#161513",
+    "dim": "#5A6070",
+    "line": "#161513",
+    "accent": "#E8641B",
+    "accent2": "#C6DB3E",
+    "head": "Anton",
+    "headWeight": 400,
+    "body": "Barlow Condensed",
+    "mono": "Barlow Condensed",
+    "card": "flat",
+    "radius": 12
+  },
+  "colors": {
+    "paper": "#ede8dc",
+    "card": "#ffffff",
+    "ink": "#161513",
+    "dim": "#5a6070",
+    "line": "#161513",
+    "blue": "#e8641b"
+  },
+  "frame": {
+    "background": "#EDE8DC",
+    "headingFont": "Anton",
+    "headingColor": "#161513",
+    "ground": "light"
+  },
+  "palettes": [
+    {
+      "id": "orange-and-lime",
+      "title": "Orange and lime",
+      "main": "#E8641B",
+      "dark": "#161513",
+      "light": "#EDE8DC",
+      "second": "#C6DB3E"
+    },
+    {
+      "id": "yellow-tape",
+      "title": "Yellow tape",
+      "main": "#D9A400",
+      "dark": "#141413",
+      "light": "#EFEBDF",
+      "second": "#F4F1E6"
+    },
+    {
+      "id": "electric-blue",
+      "title": "Electric blue",
+      "main": "#2C5BE0",
+      "dark": "#121318",
+      "light": "#E9E8E2",
+      "second": "#F0D43A"
+    },
+    {
+      "id": "acid-green",
+      "title": "Acid green",
+      "main": "#4E8A1E",
+      "dark": "#121510",
+      "light": "#ECECDD",
+      "second": "#E9F04A"
+    },
+    {
+      "id": "bone-and-coal",
+      "title": "Bone and coal",
+      "main": "#6A655B",
+      "dark": "#141312",
+      "light": "#ECE6D8",
+      "second": "#D9CDB2"
+    },
+    {
+      "id": "bubble-gum",
+      "title": "Bubble gum",
+      "main": "#C9407F",
+      "dark": "#171216",
+      "light": "#F0E7E4",
+      "second": "#F6D34C"
+    },
+    {
+      "id": "petrol-wall",
+      "title": "Petrol wall",
+      "main": "#14707A",
+      "dark": "#0F1516",
+      "light": "#E6E9E3",
+      "second": "#F2A03D"
+    },
+    {
+      "id": "rust",
+      "title": "Rust",
+      "main": "#A5491F",
+      "dark": "#17110E",
+      "light": "#EDE3D5",
+      "second": "#8FB8B5"
+    },
+    {
+      "id": "denim",
+      "title": "Denim",
+      "main": "#3B5C86",
+      "dark": "#11151B",
+      "light": "#E8E6DE",
+      "second": "#E9B44C"
+    },
+    {
+      "id": "night-violet",
+      "title": "Night violet",
+      "main": "#5B4AB5",
+      "dark": "#13111A",
+      "light": "#E9E6E6",
+      "second": "#E7E34B"
+    },
+    {
+      "id": "army",
+      "title": "Army",
+      "main": "#5A6432",
+      "dark": "#13140D",
+      "light": "#E9E6D4",
+      "second": "#E58A2B"
+    },
+    {
+      "id": "concrete",
+      "title": "Concrete",
+      "main": "#4F565C",
+      "dark": "#121416",
+      "light": "#E6E6E2",
+      "second": "#F07F3C"
+    }
+  ],
+  "variants": [
+    {
+      "id": "zine",
+      "title": "Photocopy",
+      "description": "White paper with the dirt of a copier, words on black strips, pictures torn out. For strong opinions, music, small brands."
+    },
+    {
+      "id": "tape",
+      "title": "Tape and marker",
+      "description": "A black wall, strips of tape in the colours of the set, words written with a marker. For sport, backstage, crafts, sales."
+    },
+    {
+      "id": "street",
+      "title": "Torn posters",
+      "description": "A wall with posters torn off layer by layer, stencil letters. For events, the city, streetwear, food in the street."
+    }
+  ]
+}

@@ -1,0 +1,181 @@
+{
+  "id": "press",
+  "title": "Newsprint",
+  "summary": "Fresh from the press. Three looks: a front page on salmon paper, a poster of printed dots, cuttings with a marker and a pen. Twelve colour sets. For news, reviews, business, opinions, culture, study.",
+  "preview": [
+    "moments/cover-page:front@1.7",
+    "text/number:dots",
+    "effects/photo_alive + overlays/name:front",
+    "transitions/dots_swell",
+    "text/statement:cuttings@1.6",
+    "d3/climb:front@1.4",
+    "moments/cover-page:dots@1.7",
+    "three/open-book:front@1.4"
+  ],
+  "categories": [
+    "text",
+    "moments",
+    "overlays",
+    "d3",
+    "three",
+    "transitions",
+    "effects",
+    "fonts",
+    "captions"
+  ],
+  "pieceFonts": [
+    "400 20px \"DM Serif Display\"",
+    "500 20px \"Source Serif 4\"",
+    "400 20px \"League Gothic\"",
+    "600 20px Archivo",
+    "700 20px \"Libre Caslon Text\"",
+    "700 20px Caveat",
+    "800 20px \"Playfair Display\"",
+    "400 20px \"PT Serif\"",
+    "600 20px Oswald",
+    "400 20px Oswald"
+  ],
+  "look": {
+    "surface": "#F5E3D6",
+    "ink": "#17161B",
+    "dim": "#5A6070",
+    "line": "#17161B",
+    "accent": "#2348B0",
+    "accent2": "#F2A99B",
+    "head": "DM Serif Display",
+    "headWeight": 400,
+    "body": "Source Serif 4",
+    "mono": "Source Serif 4",
+    "card": "flat",
+    "radius": 12
+  },
+  "colors": {
+    "paper": "#f5e3d6",
+    "card": "#ffffff",
+    "ink": "#17161b",
+    "dim": "#5a6070",
+    "line": "#17161b",
+    "blue": "#2348b0"
+  },
+  "frame": {
+    "background": "#F5E3D6",
+    "headingFont": "DM Serif Display",
+    "headingColor": "#17161B",
+    "ground": "light"
+  },
+  "palettes": [
+    {
+      "id": "cobalt-and-salmon",
+      "title": "Cobalt and salmon",
+      "main": "#2348B0",
+      "dark": "#17161B",
+      "light": "#F5E3D6",
+      "second": "#F2A99B"
+    },
+    {
+      "id": "green-ink",
+      "title": "Green ink",
+      "main": "#1F6B4A",
+      "dark": "#141A17",
+      "light": "#EFE9DA",
+      "second": "#F0C75E"
+    },
+    {
+      "id": "black-and-yellow",
+      "title": "Black and yellow",
+      "main": "#4A473F",
+      "dark": "#151412",
+      "light": "#F1ECDC",
+      "second": "#F5CE3E"
+    },
+    {
+      "id": "bordeaux-ink",
+      "title": "Bordeaux ink",
+      "main": "#7C2744",
+      "dark": "#1B1216",
+      "light": "#F4E6DD",
+      "second": "#E9B7A2"
+    },
+    {
+      "id": "teal-and-peach",
+      "title": "Teal and peach",
+      "main": "#0F6E78",
+      "dark": "#121A1B",
+      "light": "#F3E8DC",
+      "second": "#F5B78A"
+    },
+    {
+      "id": "violet-ink",
+      "title": "Violet ink",
+      "main": "#5445A8",
+      "dark": "#15131E",
+      "light": "#F0E9E6",
+      "second": "#F3B8C6"
+    },
+    {
+      "id": "brown-ink",
+      "title": "Brown ink",
+      "main": "#7A4A24",
+      "dark": "#1B1510",
+      "light": "#F2E6D3",
+      "second": "#9DBFB6"
+    },
+    {
+      "id": "navy-and-mint",
+      "title": "Navy and mint",
+      "main": "#22406E",
+      "dark": "#12161E",
+      "light": "#ECEBE1",
+      "second": "#9FD6BD"
+    },
+    {
+      "id": "orange-press",
+      "title": "Orange press",
+      "main": "#B9530F",
+      "dark": "#1C1510",
+      "light": "#F5E9DA",
+      "second": "#F7C873"
+    },
+    {
+      "id": "olive-press",
+      "title": "Olive press",
+      "main": "#5E6620",
+      "dark": "#17180F",
+      "light": "#F0ECD9",
+      "second": "#F0A860"
+    },
+    {
+      "id": "raspberry",
+      "title": "Raspberry",
+      "main": "#B03A6E",
+      "dark": "#1C1218",
+      "light": "#F6E8E3",
+      "second": "#F6CB62"
+    },
+    {
+      "id": "grey-ink",
+      "title": "Grey ink",
+      "main": "#48525C",
+      "dark": "#14171A",
+      "light": "#ECEAE4",
+      "second": "#F1B24A"
+    }
+  ],
+  "variants": [
+    {
+      "id": "front",
+      "title": "Front page",
+      "description": "Salmon paper, a heading between rules, a large picture and columns. For news, business, finance, reviews."
+    },
+    {
+      "id": "dots",
+      "title": "Printed dots",
+      "description": "Two inks and large dots of a print, tall narrow letters. For events, music, sport, launches."
+    },
+    {
+      "id": "cuttings",
+      "title": "Cuttings",
+      "description": "Cut articles on a desk, a marker over the word that matters, circles and notes by pen. For study, advice, history, analysis."
+    }
+  ]
+}

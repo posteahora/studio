@@ -56,7 +56,7 @@ function furniture(k) {
   const on = c => { const all = [...(k.ON ?? []), k.K, k.W, k.CK, k.CARD, k.G, '#111111', '#FFFFFF']; return all.find(x => contrast(c, x) >= 4) ?? all.reduce((m, x) => contrast(c, x) > contrast(c, m) ? x : m); };
   const line = (x, y, x2, y2, c = L, w = 1.4, q = 1) => D([[x, y], [x2, y2]], c, w, q);
   return {
-    arc, on, line, inkOf: lit => lit ? on(Q) : K, size: 38, lead: 1.1, rad: 0, pen: Q, pad: 18, stroke: 2.4,
+    arc, on, line, inkOf: lit => lit ? on(Q) : K, quietOf: lit => lit ? on(Q) : k.S, size: 38, lead: 1.1, rad: 0, pen: Q, pad: 18, stroke: 2.4,
     head: (x, y, s, size, colour = k.K, o = {}) => lines(T, x, y, s, size, colour, {lead: k.lead, ...o}),
     text: (x, y, s, size, colour = k.K, o = {}) => lines(M, x, y, s, size, colour, {lead: 1.24, ...o}),
     /** How high a heading of this size stands. */
@@ -111,7 +111,9 @@ function furniture(k) {
     window: (x, y, w, h, q = 1) => me(mix(0, x, q), mix(0, y, q), mix(360, w, q), mix(640, h, q), q, k.rad * q),
     /** The speaker without the room, on the way to standing lower: their head begins at y, and head and shoulders fit under it. `chin` is
      *  how low the face may reach, where a button lies under it. */
-    stood(y, q = 1, chin = 500) { const f = k.film.face ?? {y: .27, h: .26}, head = Math.max(0, k.headTop), s = Math.min(1, (640 - y) / (1216 * f.h), (chin - y) / Math.max(1, 640 * (f.y + f.h) - head)), top = 640 - (640 - head) * s; return k.person(0, Math.max(0, y - top) * q, mix(1, s, q)); },
+stood(y, q = 1, chin = 500) { const [dy, s] = k.stoodAt(y, q, chin); return k.person(0, dy, s); },
+    /** Where that is: how far down and how large, for an edge or a shadow of the same shape. */
+    stoodAt(y, q = 1, chin = 500) { const f = k.film.face ?? {y: .27, h: .26}, head = Math.max(0, k.headTop), s = Math.min(1, (640 - y) / (1216 * f.h), (chin - y) / Math.max(1, 640 * (f.y + f.h) - head)), top = 640 - (640 - head) * s; return [Math.max(0, y - top) * q, mix(1, s, q)]; },
     leave: (left, q) => left < .5 ? q * glide(clamp((left - .04) / .42)) : q,
   };
 }

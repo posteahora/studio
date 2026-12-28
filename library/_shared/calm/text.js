@@ -32,7 +32,7 @@ export const fill_gap = {defaults: {title: 'Which word fits?', text: 'She ___ co
   lay(); while (rows.length > 2 && z > 24) { z -= 2; lay(); }
   const y0 = b.y + 44, said = rows.map((r, j) => { const l = r.at(-1)[1] + r.at(-1)[2], dx = b.a === 'middle' ? b.ax - l / 2 : b.x; return r.map(([s, u, w]) => { if (s === null) { spot = [dx + u + w / 2, y0 + j * z * 1.35]; return k.line(dx + u, y0 + j * z * 1.35 + 7, dx + u + w, y0 + j * z * 1.35 + 7, k.K, 2); } return k.T(dx + u, y0 + j * z * 1.35, s, z, k.K, {fit: 320}); }).join(''); }).join('');
   const y1 = y0 + rows.length * z * 1.35 + 22, h = Math.min(58, (b.y + b.h - y1) / p.items.length);
-  return b.m + k.in(t, .4, said) + p.items.slice(0, 3).map((s, i) => { const mine = i === p.right - 1, y = y1 + i * h; return k.in(t, .9 + i * .2, k.panel(b.x, y, b.w, h - 8, {i}) + (mine && q > 0 ? '' : k.T(b.x + 20, y + (h - 8) / 2 + 8, s, 24, k.K, {fit: b.w - 40})), i); }).join('')
+  return b.m + k.in(t, .4, said) + p.items.slice(0, 3).map((s, i) => { const mine = i === p.right - 1, y = y1 + i * h; return k.in(t, .9 + i * .2, k.panel(b.x, y, b.w, h - 8, {i}) + (mine && q > 0 ? '' : k.T(b.x + 20, y + (h - 8) / 2 + 8, s, 24, k.inkOf(false), {fit: b.w - 40})), i); }).join('')
     + (q > 0 ? (() => { const y = y1 + (p.right - 1) * h + (h - 8) / 2 + 8, w = k.wide(right, z); return k.T(mix(b.x + 20, spot[0] - w / 2, q), mix(y, spot[1], q), right, mix(24, z, q), k.K, {fit: 300}) + (q >= 1 ? k.hi(spot[0] - w / 2, spot[1], w, z, 1) + k.T(spot[0] - w / 2, spot[1], right, z, k.K, {fit: 300}) : ''); })() : '');
 }};
 
@@ -43,7 +43,7 @@ export const recipe = {defaults: {images: [], title: 'Three things and a dessert
 
 export const fork = {defaults: {question: 'They ask for a discount', items: [{label: 'Say yes', value: 'They ask again next time'}, {label: 'Offer less for less', value: 'The price keeps its worth'}], good: 2}, beats: [.5, 1.4, 2.6], options: {exact: ['items']}, draw(k, p, t) {
   const b = k.page(t, {title: p.question}), h = Math.min(126, b.h / 2 - 8), q = glide(part(t, 2.6, .4));
-  return b.m + p.items.map((o, i) => { const lit = q > 0 && p.good === i + 1, y = b.y + i * (h + 14); return k.in(t, .5 + i * .9, k.panel(b.x, y, b.w, h, {on: lit, i}) + k.head(b.x + 20, y + 40, o.label, 27, k.inkOf(lit), {room: b.w - 74, most: 1}) + k.text(b.x + 20, y + 70, o.value, 19, k.inkOf(lit), {room: b.w - 60}) + (q > 0 && p.good ? lit ? k.tick(b.x + b.w - 28, y + 31, 22, q, k.inkOf(true)) : k.cross(b.x + b.w - 28, y + 31, 20, q, k.S) : ''), i); }).join('');
+  return b.m + p.items.map((o, i) => { const lit = q > 0 && p.good === i + 1, y = b.y + i * (h + 14); return k.in(t, .5 + i * .9, k.panel(b.x, y, b.w, h, {on: lit, i}) + k.head(b.x + 20, y + 40, o.label, 27, k.inkOf(lit), {room: b.w - 74, most: 1}) + k.text(b.x + 20, y + 70, o.value, 19, k.inkOf(lit), {room: b.w - 60}) + (q > 0 && p.good ? lit ? k.tick(b.x + b.w - 28, y + 31, 22, q, k.inkOf(true)) : k.cross(b.x + b.w - 28, y + 31, 20, q, k.quietOf(false)) : ''), i); }).join('');
 }};
 
 export const book = {defaults: {images: [], title: 'The quiet kitchen', author: 'Ana Rey', items: ['Cook the same dish ten times', 'Write down every mistake', 'Taste before you add salt']}, beats: [1, 1.8, 2.6], draw(k, p, t) {
@@ -52,8 +52,8 @@ export const book = {defaults: {images: [], title: 'The quiet kitchen', author: 
 }};
 
 export const coupon = {defaults: {value: '-20%', label: 'on your first order', code: 'HOLA20', note: 'until Sunday'}, beats: [.3, 1.3], draw(k, p, t) {
-  const b = k.page(t), h = Math.min(330, b.h); return b.m + k.in(t, .05, k.panel(b.x, b.y, b.w, h) + k.T(180, b.y + 108, p.value, 82, k.K, {a: 'middle', fit: 236}) + k.M(180, b.y + 146, p.label, 22, k.S, {a: 'middle', fit: b.w - 40}))
-    + k.D([[b.x + 14, b.y + 182], [b.x + b.w - 14, b.y + 182]], k.S, 1.6, glide(part(t, .8, .5)), {dash: [5, 6]}) + k.in(t, 1.3, k.tag(180, b.y + 246, p.code, 34, {a: 'middle', room: b.w - 40}) + k.M(180, b.y + 298, p.note, 20, k.S, {a: 'middle', fit: b.w - 40}), 1);
+  const b = k.page(t), h = Math.min(330, b.h); return b.m + k.in(t, .05, k.panel(b.x, b.y, b.w, h) + k.T(180, b.y + 108, p.value, 82, k.inkOf(false), {a: 'middle', fit: 236}) + k.M(180, b.y + 146, p.label, 22, k.quietOf(false), {a: 'middle', fit: b.w - 40}))
+    + k.D([[b.x + 14, b.y + 182], [b.x + b.w - 14, b.y + 182]], k.quietOf(false), 1.6, glide(part(t, .8, .5)), {dash: [5, 6]}) + k.in(t, 1.3, k.tag(180, b.y + 246, p.code, 34, {a: 'middle', room: b.w - 40}) + k.M(180, b.y + 298, p.note, 20, k.quietOf(false), {a: 'middle', fit: b.w - 40}), 1);
 }};
 
 export const giveaway = {defaults: {images: [], title: 'We give one away', items: ['Follow the page', 'Tag a friend', 'Save this reel'], note: 'winner on Friday'}, beats: [.8, 1.4, 2], draw(k, p, t) {

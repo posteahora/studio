@@ -40,10 +40,13 @@ export const lit = (c, q = .5) => { const [h, s, l] = hsl(c); return fromHsl(h, 
 export const farther = (a, b) => { const d = Math.abs(a - b) % 360; return Math.min(d, 360 - d); };
 
 let ruler = null;
-const measured = new Map();
+const measured = new Map(), optical = new Map();
+const rule = (words, px, font, weight) => { ruler ??= document.createElement('canvas').getContext('2d'); ruler.font = `${weight} ${px}px "${font}"`; return ruler.measureText(words).width / px; };
+/** Some faces (DM Sans, Source Serif 4) draw small letters wider than large ones, so their words are measured at the size they are set in. */
+const sizeFor = (size, font, weight) => { const key = `${weight}|${font}`; let own = optical.get(key); if (own === undefined) optical.set(key, own = Math.abs(rule('hamburgefonstiv', 14, font, weight) / rule('hamburgefonstiv', 100, font, weight) - 1) > .01); return own ? Math.min(100, Math.max(8, Math.round(size))) : 100; };
 export function widthOf(words, size, font, weight, ls = 0) {
-  const key = `${weight}|${font}|${words}`; let w = measured.get(key);
-  if (w === undefined) { ruler ??= document.createElement('canvas').getContext('2d'); ruler.font = `${weight} 100px "${font}"`; w = ruler.measureText(words).width / 100; if (measured.size > 2000) measured.clear(); measured.set(key, w); }
+  const px = sizeFor(size, font, weight), key = `${weight}|${font}|${px}|${words}`; let w = measured.get(key);
+  if (w === undefined) { w = rule(words, px, font, weight); if (measured.size > 2000) measured.clear(); measured.set(key, w); }
   return (w + ls * words.length) * size;
 }/** The faces of a theme's looks, {look: [[family, weight, spacing], [family, weight, spacing]]}: the first for titles and figures, the second for
  *  the rest. A video that names faces of its own ("style") gets those, set so that they fill the same places. `own` is the pair named in theme.json.
