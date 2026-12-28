@@ -48,3 +48,19 @@ const FEEDS = {'posteahora-launch:overlays/examples': STILLS, 'posteahora-launch
 
 /** The sample pictures of a piece ("text/recipe") in a theme, as addresses. */
 export const samplesFor = (theme, id) => FEEDS[`${theme}:${id}`] ?? (ROWS[`${theme}:${id}`] ?? ROWS[id])?.split(' ').map(photo) ?? (theme === 'posteahora-launch' ? STILLS : PHOTOS);
+
+const page = name => `/library/_shared/sample/pages/${name}.jpg`;
+const named = (names, words) => names.split(' ').map((name, i) => ({src: photo(name), label: words[i]}));
+/** Shared pieces that are an empty window until they are given a file: what stands in them on the library's own pages. */
+const PROPS = {
+  'overlays/picture': {src: photo('old-town')}, 'overlays/picture-pop': {src: photo('cake')}, 'overlays/media-clip': {src: post('morning-coffee.mp4'), from: .7, loop: true},
+  'overlays/source-clip': {src: page('article'), y: 1060}, 'overlays/screen-pan': {src: page('site'), url: 'bakery.example'},
+  'overlays/file-drop': {files: ['dough', 'bread', 'cafe', 'cake', 'coffee'].map(name => ({src: photo(name), name: `${name}.mp4`}))},
+  'overlays/contact-sheet': {items: named('dough bread cafe cake coffee berries butter biscuit breakfast dish citrus herbs', [])},
+  'overlays/film-strip': {items: named('dough bread cafe cake coffee biscuit breakfast', [])},
+  'overlays/polaroid-pile': {items: named('beach old-town market cafe', ['Beach', 'Old town', 'Market', 'Cafe'])},
+  'overlays/clip-cards': {cols: 1, rows: 1, frames: 1, clips: [STILLS[0], STILLS[1], STILLS[3]].map((src, i) => ({src, x: [70, 390, 710][i], y: [1040, 1120, 1040][i], width: 300, at: .15 + i * .25, tilt: [-4, 0, 4][i]}))},
+  'overlays/graphic-wall': {images: STILLS, label: 'POSTS THIS YEAR', value: 240}, 'overlays/graphic-fly': {images: STILLS},
+};
+/** The sample props of a piece. Only for a page that shows the piece itself: a video tells its pieces how long they live (`life`) and gets none. */
+export const propsFor = (id, props) => (props && 'life' in props ? undefined : PROPS[id]);

@@ -16,7 +16,8 @@
       "piece": "overlays/score",
       "description": "A figure that counts up over the head. Props: value, label (one to three words). times: when it is said.",
       "seconds": 3,
-      "tall": true
+      "tall": true,
+      "over": true
     },
     {
       "id": "award",
@@ -25,7 +26,8 @@
       "piece": "overlays/award",
       "description": "Something reached, as a badge over the head. Props: title (one to three words), label (a word), sign.",
       "seconds": 3,
-      "tall": true
+      "tall": true,
+      "over": true
     },
     {
       "id": "rating",
@@ -34,7 +36,8 @@
       "piece": "overlays/rating",
       "description": "What clients give: stars and how many of them, over the head. Props: value, of, label.",
       "seconds": 3.2,
-      "tall": true
+      "tall": true,
+      "over": true
     },
     {
       "id": "tries",
@@ -43,7 +46,8 @@
       "piece": "overlays/tries",
       "description": "How few chances there are: some of the hearts break. Over the head. Props: count (up to five), lost, label. times: when they go.",
       "seconds": 3.2,
-      "tall": true
+      "tall": true,
+      "over": true
     },
     {
       "id": "next-step",
@@ -52,7 +56,8 @@
       "piece": "overlays/next-step",
       "description": "Which step this is and what it is, over the head. Props: number, of, text (two to four words).",
       "seconds": 3,
-      "tall": true
+      "tall": true,
+      "over": true
     },
     {
       "id": "countdown",
@@ -61,7 +66,8 @@
       "piece": "overlays/countdown",
       "description": "How much time is left, over the head. Props: value, unit, label. times: the figure.",
       "seconds": 3.2,
-      "tall": true
+      "tall": true,
+      "over": true
     },
     {
       "id": "villain",
@@ -70,7 +76,8 @@
       "piece": "overlays/villain",
       "description": "The thing in the way as a villain with its strength running out. Over the head. Props: name, left (how much of it is left, 0 to 1). times: when it is hit.",
       "seconds": 3.4,
-      "tall": true
+      "tall": true,
+      "over": true
     },
     {
       "id": "thinking",
@@ -79,7 +86,8 @@
       "piece": "overlays/thinking",
       "description": "What the speaker thinks but does not say, in a cloud over the shoulder. Props: text (two to six words). times: when it is thought.",
       "seconds": 3,
-      "tall": true
+      "tall": true,
+      "over": true
     },
     {
       "id": "sound-word",
@@ -88,7 +96,8 @@
       "piece": "overlays/sound-word",
       "description": "A loud word drawn beside the head: Boom, Click, Ta-da. A short accent on something said. Props: word, side (left or right). times: when it sounds.",
       "seconds": 1.6,
-      "tall": true
+      "tall": true,
+      "over": true
     },
     {
       "id": "day-count",
@@ -97,7 +106,8 @@
       "piece": "overlays/day-count",
       "description": "Which day of how many, over the head. Props: label, value, of, note.",
       "seconds": 3,
-      "tall": true
+      "tall": true,
+      "over": true
     },
     {
       "id": "notification",
@@ -106,7 +116,8 @@
       "piece": "overlays/notification",
       "description": "A message that has just come, over the head. Props: images (one, may be left out), name, text.",
       "seconds": 3.2,
-      "tall": true
+      "tall": true,
+      "over": true
     },
     {
       "id": "timer",
@@ -115,7 +126,8 @@
       "piece": "overlays/timer",
       "description": "Seconds that run: a bomb with a burning fuse, over the head. For exercises and quick tasks. Props: value (seconds, counted in real time), label.",
       "seconds": 5,
-      "tall": true
+      "tall": true,
+      "over": true
     },
     {
       "id": "name",
@@ -124,7 +136,8 @@
       "piece": "overlays/name",
       "description": "Who is speaking: the name and the trade, under the face. Props: name, role (what they do), sign (one of the kit's signs, may be left out).",
       "seconds": 3.2,
-      "tall": true
+      "tall": true,
+      "over": true
     },
     {
       "id": "price",
@@ -133,7 +146,8 @@
       "piece": "overlays/price",
       "description": "A price that drops: the old one is struck out. Under the face. Props: name, old (may be left out), price. times: the new price.",
       "seconds": 3.4,
-      "tall": true
+      "tall": true,
+      "over": true
     },
     {
       "id": "product",
@@ -143,7 +157,8 @@
       "images": 1,
       "description": "The thing you sell: its picture, name and price. Under the face. Props: images (one), name, price, kind (a word, may be left out).",
       "seconds": 3.4,
-      "tall": true
+      "tall": true,
+      "over": true
     },
     {
       "id": "button",
@@ -152,7 +167,8 @@
       "piece": "overlays/button",
       "description": "What to do now, as a button that is pressed. Under the face. Props: text (one to three words), note, sign. times: when it is said.",
       "seconds": 3.2,
-      "tall": true
+      "tall": true,
+      "over": true
     },
     {
       "id": "choice",
@@ -161,7 +177,8 @@
       "piece": "overlays/choice",
       "description": "A question with two answers for the viewers. Under the face. Props: question, answers (two).",
       "seconds": 3.6,
-      "tall": true
+      "tall": true,
+      "over": true
     },
     {
       "id": "versus-small",
@@ -170,7 +187,8 @@
       "piece": "overlays/versus-small",
       "description": "Two things against each other; the one you pick wins. Under the face. Props: names (two), pick (1 or 2, 0 for neither). times: the pick.",
       "seconds": 3.2,
-      "tall": true
+      "tall": true,
+      "over": true
     },
     {
       "id": "client",
@@ -179,7 +197,8 @@
       "piece": "overlays/client",
       "description": "What a client said, in their own balloon. Under the face. Props: name, text (three to eight words), stars (0 for none).",
       "seconds": 3.6,
-      "tall": true
+      "tall": true,
+      "over": true
     },
     {
       "id": "tip",
@@ -188,7 +207,8 @@
       "piece": "overlays/tip",
       "description": "A piece of advice in the box of the narrator. Under the face. Props: title (a word), text (four to eight words).",
       "seconds": 3.6,
-      "tall": true
+      "tall": true,
+      "over": true
     },
     {
       "id": "warning",
@@ -197,7 +217,8 @@
       "piece": "overlays/warning",
       "description": "What not to do, in a burst that shakes. Under the face. Props: title (a word), text (three to seven words).",
       "seconds": 3.4,
-      "tall": true
+      "tall": true,
+      "over": true
     },
     {
       "id": "checks",
@@ -206,7 +227,8 @@
       "piece": "overlays/checks",
       "description": "Two or three short things that are true, ticked one by one. Under the face. Props: items (one to three words each). times: each of them.",
       "seconds": 3.4,
-      "tall": true
+      "tall": true,
+      "over": true
     },
     {
       "id": "goal",
@@ -215,7 +237,8 @@
       "piece": "overlays/goal",
       "description": "How close a goal is, as a bar with its marks. Under the face. Props: label, value, of.",
       "seconds": 3.4,
-      "tall": true
+      "tall": true,
+      "over": true
     },
     {
       "id": "growth",
@@ -224,7 +247,8 @@
       "piece": "overlays/growth",
       "description": "From one figure to another with an arrow that climbs. Under the face. Props: from, to, label. times: the second figure.",
       "seconds": 3.4,
-      "tall": true
+      "tall": true,
+      "over": true
     },
     {
       "id": "time-saved",
@@ -233,7 +257,8 @@
       "piece": "overlays/time-saved",
       "description": "What used to take long now takes little. Under the face. Props: from, to, label. times: the second time.",
       "seconds": 3.4,
-      "tall": true
+      "tall": true,
+      "over": true
     },
     {
       "id": "saved",
@@ -242,7 +267,8 @@
       "piece": "overlays/saved",
       "description": "Save this one: a flag that is pressed into the corner. Under the face. Props: text, note. times: when it is said.",
       "seconds": 3.2,
-      "tall": true
+      "tall": true,
+      "over": true
     },
     {
       "id": "place",
@@ -251,7 +277,8 @@
       "piece": "overlays/place",
       "description": "Where it is: a pin that drops, the name and the address. Under the face, or over the head with top: true. Props: name, address, top.",
       "seconds": 3.2,
-      "tall": true
+      "tall": true,
+      "over": true
     },
     {
       "id": "examples",
@@ -261,7 +288,8 @@
       "images": 2,
       "description": "Two or three pictures of the user's, thrown on the shot like cards. Under the face. Props: images (two or three), labels (one for each, may be left out). times: each picture.",
       "seconds": 3.6,
-      "tall": true
+      "tall": true,
+      "over": true
     },
     {
       "id": "translation",
@@ -270,7 +298,8 @@
       "piece": "overlays/translation",
       "description": "A phrase in its own language and what it means, in two balloons. Under the face. Props: text, meaning. times: the phrase, the meaning.",
       "seconds": 3.6,
-      "tall": true
+      "tall": true,
+      "over": true
     },
     {
       "id": "promo-code",
@@ -279,7 +308,8 @@
       "piece": "overlays/promo-code",
       "description": "A code to type in and what it gives. Under the face. Props: value, code, note. times: the code.",
       "seconds": 3.4,
-      "tall": true
+      "tall": true,
+      "over": true
     },
     {
       "id": "app-card",
@@ -289,7 +319,8 @@
       "images": 1,
       "description": "A program with its picture, stars and a button. Under the face. Props: images (one: its icon), name, text, stars, button.",
       "seconds": 3.6,
-      "tall": true
+      "tall": true,
+      "over": true
     },
     {
       "id": "facts",
@@ -298,7 +329,8 @@
       "piece": "overlays/facts",
       "description": "Two or three facts side by side. Under the face. Props: items ({label, value}). times: each fact.",
       "seconds": 3.4,
-      "tall": true
+      "tall": true,
+      "over": true
     },
     {
       "id": "poll",
@@ -307,7 +339,8 @@
       "piece": "overlays/poll",
       "description": "How people answered, as two bars that fill. Under the face. Props: question, items (two {label, value}, in per cent).",
       "seconds": 3.6,
-      "tall": true
+      "tall": true,
+      "over": true
     },
     {
       "id": "amounts",
@@ -316,7 +349,8 @@
       "piece": "overlays/amounts",
       "description": "How much of what: a short table for a recipe or an estimate. Under the face. Props: items (up to four {label, value}). times: each row.",
       "seconds": 3.6,
-      "tall": true
+      "tall": true,
+      "over": true
     },
     {
       "id": "distance",
@@ -325,7 +359,8 @@
       "piece": "overlays/distance",
       "description": "How far it is from one place to another. Under the face. Props: from, to, value. times: the figure.",
       "seconds": 3.4,
-      "tall": true
+      "tall": true,
+      "over": true
     },
     {
       "id": "benefits",
@@ -334,7 +369,8 @@
       "piece": "overlays/benefits",
       "description": "What you get, as signs in bursts that stand round the speaker, behind the back. Props: signs (three to five of the kit's signs).",
       "seconds": 3.4,
-      "tall": true
+      "tall": true,
+      "over": true
     },
     {
       "id": "around-words",
@@ -343,7 +379,8 @@
       "piece": "overlays/around-words",
       "description": "Short words in balloons that pop up round the head: doubts, questions, what people say. Behind the back. Props: items (three to five, one or two words each). times: each of them.",
       "seconds": 3.4,
-      "tall": true
+      "tall": true,
+      "over": true
     }
   ]
 }

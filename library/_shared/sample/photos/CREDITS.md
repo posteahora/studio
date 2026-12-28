@@ -43,3 +43,5 @@ cropped to 9:16 and made smaller. A new photograph comes with a line here, or it
 | `old-town.jpg` | [Trip to Puerto Rico 288.jpg](https://www.flickr.com/photos/hectoralejandro/7191199794) | Hector Alejandro |
 | `plant.jpg` | [Noname-Vanda mit Blütentrieb](https://www.flickr.com/photos/blumenbiene/15130341592) | Maja Dumat |
 | `wardrobe.jpg` | [swedish-closet-1](https://www.flickr.com/photos/lovemaegan/4622889360) | Maegan Tintari |
+
+The two sample pages in `../pages` (a bakery's site and an article, both made up) hold `bread.jpg`, `cake.jpg`, `coffee.jpg` and `dough.jpg` from this list.
