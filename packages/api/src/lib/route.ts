@@ -28,6 +28,7 @@ export function route<R extends RouteSpec>(
   app.route({
     method: spec.method,
     url: spec.path,
+    config: { polled: spec.polled === true },
     schema: {
       summary: spec.summary,
       tags: [...spec.tags],

@@ -98,6 +98,21 @@ describe('projects', () => {
     expect(await api.projects.press({ params, body: { what: 'changes' } })).toMatchObject({ data: { heard: false } });
   });
 
+  it('tells a waiting agent of an approval only when it was given', async () => {
+    const agent = await sign(USER_A, { clientId: 'mcp-client' });
+    const press = async () => {
+      h.as(agent);
+      await api.projects.waitForPress({ params });
+      h.as(userA);
+      return api.projects.press({ params, body: { what: 'video' } });
+    };
+    h.as(userA);
+    await api.projects.revokeApproval({ params });
+    expect(await press()).toMatchObject({ data: { heard: false } });
+    await api.projects.approve({ params, body: { revision: 3 } });
+    expect(await press()).toMatchObject({ data: { heard: true } });
+  });
+
   it('needs a new approval once the storyboard changes before any video exists', async () => {
     h.as(userA);
     const edited = await api.projects.saveStoryboard({ params, body: { storyboard: { ...storyboard, title: 'A new title' } } });

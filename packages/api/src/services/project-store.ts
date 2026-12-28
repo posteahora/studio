@@ -198,12 +198,19 @@ export function makeProjectStore(db: Db): ProjectStore {
       return row ? toRecord(row) : null;
     },
     async press(ownerId, name, what) {
-      const row = await db.selectFrom('projects').select(['id', 'agent_waiting_until']).where('owner_id', '=', ownerId).where('name', '=', name).executeTakeFirst();
-      if (!row) return null;
       // Kept only for an agent that is there to be told: one that comes later would take an old press for a new one.
-      if (!row.agent_waiting_until || row.agent_waiting_until.getTime() < Date.now()) return false;
-      await db.updateTable('projects').set({ pressed: what, pressed_at: new Date() }).where('id', '=', row.id).execute();
-      return true;
+      // And "video" is the user's approval, so it is passed on only when the storyboard as it stands has it.
+      const told = await db
+        .updateTable('projects')
+        .set({ pressed: what, pressed_at: new Date() })
+        .where('owner_id', '=', ownerId)
+        .where('name', '=', name)
+        .where('agent_waiting_until', '>', new Date())
+        .$if(what === 'video', (query) => query.where((eb) => eb.or([eb('approved_revision', '=', eb.ref('revision')), eb.and([eb('approved_revision', 'is not', null), eb('made_at', 'is not', null)])])))
+        .returning('id')
+        .executeTakeFirst();
+      if (told) return true;
+      return (await db.selectFrom('projects').select('id').where('owner_id', '=', ownerId).where('name', '=', name).executeTakeFirst()) ? false : null;
     },
     async waitForPress(ownerId, name) {
       return db.transaction().execute(async (trx) => {

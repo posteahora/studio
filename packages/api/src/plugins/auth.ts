@@ -23,11 +23,16 @@ declare module 'fastify' {
     requireSession: (request: FastifyRequest, reply: FastifyReply) => Promise<void>;
     /** Counts a request against its caller's limit, and refuses it with 429 once that is used up. */
     countRequest: onRequestAsyncHookHandler;
+    /** Counts a waiting agent's questions (`polled` in the route's spec), apart from everything else its user does. */
+    countPoll: ReturnType<FastifyInstance['createRateLimit']>;
     /** Counts the API keys an address sent that turned out not to exist. */
     wrongKeys: ReturnType<FastifyInstance['createRateLimit']>;
   }
   interface FastifyRequest {
     user: AuthUser | undefined;
+  }
+  interface FastifyContextConfig {
+    polled?: boolean;
   }
 }
 
@@ -82,7 +87,10 @@ export const authPlugin = fp<{ verifier: TokenVerifier; apiKeys: ApiKeyService }
       await identify(request);
     } finally {
       // Refused callers are counted too, by address; past the limit they get 429 in place of 401.
-      await app.countRequest(request, reply);
+      if (request.user && request.routeOptions.config.polled) {
+        const polls = await app.countPoll(request);
+        if (!polls.isAllowed && polls.isExceeded) throw new ClientError(429, 'rate_limited', 'Too many agents are waiting at once. One is enough: end the others.');
+      } else await app.countRequest(request, reply);
     }
   };
 

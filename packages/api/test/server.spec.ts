@@ -121,6 +121,16 @@ describe('the request limit', () => {
     expect([await me(agent), await me(web), await me(agent), await me(web)]).toEqual([200, 200, 200, 429]);
   });
 
+  it('counts an agent that waits apart, so its user can still use the page', async () => {
+    const agent = await sign(USER_A, { clientId: 'an-mcp-client' });
+    const wait = async () => (await limited.app.inject({ method: 'POST', url: '/v1/projects/none/press/wait', headers: { authorization: `Bearer ${agent}` } })).statusCode;
+    const answers = [];
+    for (let i = 0; i < 71; i++) answers.push(await wait());
+    expect(answers.slice(0, 70).every((status) => status === 404)).toBe(true);
+    expect(answers[70]).toBe(429);
+    expect(await me(await sign(USER_A))).toBe(200);
+  });
+
   it('counts refused tokens by address, however many are made up, and never against a real person', async () => {
     const guesses = [];
     for (let i = 0; i < 4; i++) guesses.push(await me(`csk_made-up-${i}`));

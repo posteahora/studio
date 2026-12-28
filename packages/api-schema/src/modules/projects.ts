@@ -180,6 +180,7 @@ export const projects = {
     method: 'POST',
     path: '/v1/projects/:name/press/wait',
     auth: 'user',
+    polled: true,
     summary: 'As a waiting agent: what the user has pressed, if anything. Counts as waiting for a few seconds more, so ask again within them',
     tags: ['projects'],
     params: Params,
