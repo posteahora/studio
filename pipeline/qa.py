@@ -18,6 +18,7 @@ ROOT = str(Path(__file__).resolve().parents[1])
 WARN, FAIL = 'WARN', 'FAIL'
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from settings import settings, safe_zone
+from speech_words import fillers, plain
 def zone_of(storyboard=None):
     """The app safe zone this video is held to (settings.safe_zone: the apps its storyboard is for), 1080x1920."""
     z = safe_zone(storyboard)
@@ -243,14 +244,13 @@ def check_layout(layout, issues, info):
 
 
 # ---------- captions against the words ----------
-FILLERS = {'um', 'uh', 'uhm', 'erm', 'er', 'ah', 'hmm', 'mm', 'mhm', 'okay', 'ok'}
 # A number can be said one way and written another ("eight" in the caption, "8" from the listener): compare them as the same word.
 NUMBER_WORDS = {w: str(i) for i, w in enumerate('zero one two three four five six seven eight nine ten eleven twelve thirteen fourteen fifteen sixteen seventeen eighteen nineteen twenty'.split())}
 NUMBER_WORDS.update(thirty='30', forty='40', fifty='50', sixty='60', seventy='70', eighty='80', ninety='90', hundred='100', thousand='1000')
 
 
 def norm(w):
-    w = re.sub(r"[^a-z0-9']", '', w.lower()).strip("'")
+    w = plain(w, accents=False).strip("'")          # an accent heard one time and not the other is the same word
     return NUMBER_WORDS.get(w, w)
 def tokens(text): return [x for x in (norm(w) for w in text.split()) if x]
 def similar(a, b): return a == b or (min(len(a), len(b)) >= 4 and difflib.SequenceMatcher(None, a, b).ratio() >= .8)
@@ -287,21 +287,21 @@ def check_sync(lay, issues, info):
 
 
 def transcribe(video, folder):
-    """What is actually heard in the finished video (local faster-whisper, cached in out/heard.json). None if the transcriber is not installed."""
+    """What is actually heard in the finished video, {language, words} (local faster-whisper, cached in out/heard.json). None if the transcriber is not installed."""
     cache, stamp_file = os.path.join(folder, 'heard.json'), os.path.join(folder, 'heard-audio.txt')
-    if os.path.isfile(cache) and os.path.getmtime(cache) >= os.path.getmtime(video): return json.load(open(cache))['words']
+    if os.path.isfile(cache) and os.path.getmtime(cache) >= os.path.getmtime(video): return json.load(open(cache))
     # a re-make that changed only the picture keeps the very same sound: what was heard last time still holds
     # (a fingerprint of the decoded audio, a second or two, against a minute or more of listening again)
     r = run('ffmpeg', '-v', 'error', '-i', video, '-map', '0:a:0', '-f', 'md5', '-')
     audio = r.stdout.strip() if r.returncode == 0 else None
     if audio and os.path.isfile(cache) and os.path.isfile(stamp_file) and open(stamp_file).read().strip() == audio:
-        os.utime(cache); return json.load(open(cache))['words']
+        os.utime(cache); return json.load(open(cache))
     py = os.path.join(ROOT, '.tools/venv-transcribe', 'Scripts/python.exe' if os.name == 'nt' else 'bin/python')
     if not os.path.isfile(py): return None
     r = subprocess.run([py, os.path.join(ROOT, 'pipeline/transcribe.py'), video, cache, os.path.join(ROOT, '.tools/transcribe-models'), '--clean'], capture_output=True, text=True)
     if r.returncode != 0 or not os.path.isfile(cache): return None
     if audio: open(stamp_file, 'w').write(audio + '\n')
-    return json.load(open(cache))['words']
+    return json.load(open(cache))
 
 
 def spoken_forms(folder):
@@ -328,8 +328,9 @@ def check_heard(video, folder, lay, issues, info):
         # stretch is not counted, even mid-phrase (often you don't want captions on screen).
         if any(f.get('hidden') for f in fs): return None
         return {y for f in fs if f.get('caption') for x in tokens(f['caption']['text']) for y in [x, *forms.get(x, [])]}
-    said = [(norm(w['text']), (w['start'] + w['end']) / 2) for w in heard if norm(w['text']) and norm(w['text']) not in FILLERS]
-    cap = [(norm(w), (a + b) / 2) for w, a, b in lay['words'] if norm(w) and norm(w) not in FILLERS]
+    thinking = {norm(w) for w in fillers(heard.get('language') or 'en')} | {'okay', 'ok'}
+    said = [(norm(w['text']), (w['start'] + w['end']) / 2) for w in heard['words'] if norm(w['text']) and norm(w['text']) not in thinking]
+    cap = [(norm(w), (a + b) / 2) for w, a, b in lay['words'] if norm(w) and norm(w) not in thinking]
     unshown = [(w, t) for w, t in said if (s := shown(t)) is not None and not any(similar(w, x) for x in s)]
     unheard = [(w, t) for w, t in cap if (s := shown(t)) is not None and not any(similar(x, h) for x in [w, *forms.get(w, [])] for h, ht in said if abs(ht - t) <= .6)]
     rate = max(len(unshown) / max(1, len(said)), len(unheard) / max(1, len(cap)))
