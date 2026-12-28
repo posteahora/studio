@@ -1,7 +1,7 @@
 {
   "id": "fonts",
   "title": "Fonts",
-  "summary": "Fourteen pairs: pixel letters, signs and buttons, instruments. Each look has its own pair; the others are choices for a whole video. All bundled locally with open licences.",
+  "summary": "Fifteen pairs: pixel letters, signs and buttons, instruments. Each look has its own pair; the others are choices for a whole video. All bundled locally with open licences.",
   "usage": "Leave \"style\" out and each look wears its own pair: Press Start 2P (platformer, arcade), Jersey 10 (quest), Rubik (mobile), Saira Condensed with Chakra Petch (world). Another pair for a whole video: \"style\": {\"fonts\": {\"display\": \"Lilita One\", \"text\": \"Nunito\"}}; its letters are fitted to the same places. Each names its partner in its note. Never two pixel headings together.",
   "groups": [
     "Pixels",
@@ -74,6 +74,17 @@
         900
       ],
       "note": "Letters made of dots, in every weight, with Cyrillic. Gadgets, news.",
+      "license": "OFL-1.1"
+    },
+    {
+      "id": "jacquard-12",
+      "family": "Jacquard 12",
+      "file": "files/Jacquard12-Regular.ttf",
+      "group": "Pixels",
+      "weights": [
+        400
+      ],
+      "note": "Pixel blackletter: castles, quests, tales. For the quest look. A title of one to three words in small letters: whole words in capitals are hard to read. With Jersey 10.",
       "license": "OFL-1.1"
     },
     {
