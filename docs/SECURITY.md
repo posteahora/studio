@@ -114,6 +114,8 @@ things, all needed (`packages/preview/src/passes.ts`):
   the same address and carry this install's token.
 - What is private is named by a pass, 160 random bits that last an hour and stand in the address where the
   project's or the theme's name would. Cookies are not read. Anything new that is private needs a pass too.
+  A pass stands only in texts that name no other site, and a storyboard that brings markup gets a page that
+  reaches this address only (`reachOf`).
 - `/_next` is refused to any request the browser marks as coming from another site, a sandboxed page included.
   Stored files are answered with a sandbox of their own, so an uploaded file never runs as the app.
 
