@@ -1,0 +1,118 @@
+{
+  "id": "captions",
+  "title": "Captions",
+  "summary": "Twelve caption styles: a marker, a taped note, handwriting, a pen that circles. Two rows at most, and one word never takes the whole width.",
+  "usage": "In a storyboard: {\"captions\": \"marker\"}. One style for the body of the video and at most one other for a single strong line, on the \"captionTrack\": those under \"One strong line\" are for that. Styles: library/themes/notes/captions/styles.js.",
+  "groups": [
+    "Every day",
+    "Quiet",
+    "One strong line"
+  ],
+  "items": [
+    {
+      "id": "marker",
+      "name": "Marker",
+      "group": "Every day",
+      "piece": "captions/marker",
+      "font": "Literata",
+      "description": "Every row on its own stroke of a marker, drawn as it is said. The everyday style of the theme.",
+      "backed": true
+    },
+    {
+      "id": "taped",
+      "name": "Taped slip",
+      "group": "Quiet",
+      "piece": "captions/taped",
+      "font": "Literata",
+      "description": "A slip of squared paper held by a piece of tape; the marker runs behind the word being said. For lessons.",
+      "backed": true
+    },
+    {
+      "id": "handwriting",
+      "name": "By hand",
+      "group": "Every day",
+      "piece": "captions/handwriting",
+      "font": "Shantell Sans",
+      "description": "White handwriting on the picture itself, written word by word. For remarks, jokes, a friendly voice."
+    },
+    {
+      "id": "blue-pen",
+      "name": "Blue pen",
+      "group": "Every day",
+      "piece": "captions/blue-pen",
+      "font": "Shantell Sans",
+      "description": "Handwriting in the colour of the pen on a white slip, the said word underlined. For steps and reminders.",
+      "backed": true
+    },
+    {
+      "id": "circled",
+      "name": "Circled word",
+      "group": "One strong line",
+      "piece": "captions/circled",
+      "font": "Literata",
+      "description": "The word being said is circled with the pen. For terms, numbers, the word to remember.",
+      "backed": true
+    },
+    {
+      "id": "margin-note",
+      "name": "Margin note",
+      "group": "Quiet",
+      "piece": "captions/margin-note",
+      "font": "Literata",
+      "description": "Words to the right of the margin line of an exercise book. For definitions and longer thoughts.",
+      "backed": true
+    },
+    {
+      "id": "hand-key",
+      "name": "Heading and remark",
+      "group": "Every day",
+      "piece": "captions/hand-key",
+      "font": "Literata",
+      "description": "The main word large in the book face over a stroke of the marker, the others small by hand. For the point of a lesson."
+    },
+    {
+      "id": "sticky",
+      "name": "Sticky note",
+      "group": "One strong line",
+      "piece": "captions/sticky",
+      "font": "Shantell Sans",
+      "description": "Handwriting on a yellow note. For tips and things to do.",
+      "backed": true
+    },
+    {
+      "id": "underline",
+      "name": "Underlined as said",
+      "group": "Quiet",
+      "piece": "captions/underline",
+      "font": "Literata",
+      "description": "White letters on the picture; the pen underlines what has been said. For a calm explanation."
+    },
+    {
+      "id": "kept-marker",
+      "name": "Marker that stays",
+      "group": "One strong line",
+      "piece": "captions/kept-marker",
+      "font": "Literata",
+      "description": "A white slip where the marker goes over the words after the voice. For reading a rule aloud.",
+      "backed": true
+    },
+    {
+      "id": "one-by-hand",
+      "name": "One word",
+      "group": "One strong line",
+      "piece": "captions/one-by-hand",
+      "font": "Literata",
+      "description": "One word at a time on a stroke of the marker. For hooks and short lists.",
+      "backed": true
+    },
+    {
+      "id": "pencil",
+      "name": "Pencil lines",
+      "group": "Quiet",
+      "piece": "captions/pencil",
+      "font": "Shantell Sans",
+      "description": "Quiet dark handwriting on a white strip with a pen line that runs with the voice.",
+      "backed": true
+    }
+  ]
+}

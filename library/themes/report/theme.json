@@ -1,0 +1,178 @@
+{
+  "id": "report",
+  "title": "Report",
+  "summary": "A clear bank statement: figures in a typewriter face, rules, a dark card with a warm dash. Twelve colour sets. For personal finance, business, property, comparisons, anything with numbers.",
+  "preview": [
+    "moments/cover-page@1.7",
+    "text/number",
+    "effects/light_down + overlays/growth",
+    "transitions/columns_rise",
+    "moments/numbers-beside@1.2",
+    "d3/savings",
+    "effects/bright_wall + overlays/price",
+    "three/podium@1.2"
+  ],
+  "categories": [
+    "text",
+    "moments",
+    "overlays",
+    "d3",
+    "three",
+    "transitions",
+    "effects",
+    "fonts",
+    "captions"
+  ],
+  "pieceFonts": [
+    "600 20px \"Schibsted Grotesk\"",
+    "400 20px \"Spline Sans Mono\"",
+    "500 20px \"IBM Plex Sans\"",
+    "400 20px \"IBM Plex Mono\"",
+    "400 20px Geist",
+    "400 20px \"Geist Mono\"",
+    "500 20px \"Space Grotesk\"",
+    "400 20px \"Space Mono\"",
+    "500 20px Manrope",
+    "400 20px \"JetBrains Mono\"",
+    "500 20px \"Golos Text\"",
+    "400 20px \"PT Mono\"",
+    "400 20px \"Hanken Grotesk\"",
+    "400 20px \"DM Mono\"",
+    "500 20px \"Red Hat Display\"",
+    "400 20px \"Red Hat Mono\"",
+    "300 20px Sora",
+    "400 20px \"Fira Mono\"",
+    "500 20px Commissioner",
+    "300 20px \"Martian Mono\"",
+    "500 20px \"Familjen Grotesk\"",
+    "300 20px \"Azeret Mono\"",
+    "500 20px \"Bricolage Grotesque\"",
+    "400 20px \"Sometype Mono\""
+  ],
+  "look": {
+    "surface": "#DFE9E3",
+    "ink": "#103E34",
+    "dim": "#5A6070",
+    "line": "#103E34",
+    "accent": "#F2A65A",
+    "accent2": "#8FAFA3",
+    "head": "Schibsted Grotesk",
+    "headWeight": 600,
+    "body": "Spline Sans Mono",
+    "mono": "Spline Sans Mono",
+    "card": "outline",
+    "radius": 0
+  },
+  "colors": {
+    "paper": "#dfe9e3",
+    "card": "#ffffff",
+    "ink": "#103e34",
+    "dim": "#5a6070",
+    "line": "#103e34",
+    "blue": "#f2a65a"
+  },
+  "frame": {
+    "background": "#DFE9E3",
+    "headingFont": "Schibsted Grotesk",
+    "headingColor": "#103E34",
+    "ground": "light"
+  },
+  "palettes": [
+    {
+      "id": "pine-and-tangerine",
+      "title": "Pine and tangerine",
+      "main": "#F2A65A",
+      "dark": "#103E34",
+      "light": "#DFE9E3",
+      "second": "#8FAFA3"
+    },
+    {
+      "id": "blue-and-amber",
+      "title": "Blue and amber",
+      "main": "#F2A94A",
+      "dark": "#14305A",
+      "light": "#E3EAF2",
+      "second": "#93A9C6"
+    },
+    {
+      "id": "graphite-and-lime",
+      "title": "Graphite and lime",
+      "main": "#BFD943",
+      "dark": "#23282B",
+      "light": "#E8EAE6",
+      "second": "#A3AAA6"
+    },
+    {
+      "id": "sand-and-turquoise",
+      "title": "Sand and turquoise",
+      "main": "#56B8AB",
+      "dark": "#1F3B3A",
+      "light": "#F0E9DC",
+      "second": "#B3B39E"
+    },
+    {
+      "id": "plum-and-peach",
+      "title": "Plum and peach",
+      "main": "#F3B08A",
+      "dark": "#45203A",
+      "light": "#F1E7EA",
+      "second": "#BFA0B1"
+    },
+    {
+      "id": "black-and-yellow",
+      "title": "Black and yellow",
+      "main": "#FFCF33",
+      "dark": "#161616",
+      "light": "#F4F4F1",
+      "second": "#ABABA6"
+    },
+    {
+      "id": "sky-and-corn",
+      "title": "Sky and corn",
+      "main": "#F0C94A",
+      "dark": "#123A52",
+      "light": "#DDEBF5",
+      "second": "#8DB4CC"
+    },
+    {
+      "id": "olive-and-clay",
+      "title": "Olive and clay",
+      "main": "#E09A6C",
+      "dark": "#33381F",
+      "light": "#ECEBDD",
+      "second": "#A9AB86"
+    },
+    {
+      "id": "indigo-and-light-blue",
+      "title": "Indigo and light blue",
+      "main": "#7CC0E8",
+      "dark": "#2A2B63",
+      "light": "#E7E8F4",
+      "second": "#A3A5CF"
+    },
+    {
+      "id": "cocoa-and-cream",
+      "title": "Cocoa and cream",
+      "main": "#E3B37A",
+      "dark": "#3B261C",
+      "light": "#F1EAE3",
+      "second": "#BCA491"
+    },
+    {
+      "id": "sage-and-lemon",
+      "title": "Sage and lemon",
+      "main": "#E6D95A",
+      "dark": "#2B3D30",
+      "light": "#E6ECE3",
+      "second": "#A2B5A3"
+    },
+    {
+      "id": "mist-and-pink",
+      "title": "Mist and pink",
+      "main": "#F0A3B5",
+      "dark": "#2B343D",
+      "light": "#E9ECEF",
+      "second": "#A7B1BA"
+    }
+  ]
+}

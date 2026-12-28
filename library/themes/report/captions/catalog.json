@@ -1,0 +1,120 @@
+{
+  "id": "captions",
+  "title": "Captions",
+  "summary": "Twelve caption styles: plates, rows of a table, a figure, a receipt. Two rows at most, and one word never takes the whole width.",
+  "usage": "In a storyboard: {\"captions\": \"plate\"}. One style for the body of the video and at most one other for a single strong line, on the \"captionTrack\": those under \"One strong line\" are for that. Styles: library/themes/report/captions/styles.js.",
+  "groups": [
+    "Every day",
+    "Quiet",
+    "One strong line"
+  ],
+  "items": [
+    {
+      "id": "plate",
+      "name": "Dark plate",
+      "group": "Every day",
+      "piece": "captions/plate",
+      "font": "Schibsted Grotesk",
+      "description": "A dark plate with a short bright tick on its edge. The everyday style of the theme.",
+      "backed": true
+    },
+    {
+      "id": "typed",
+      "name": "Typed",
+      "group": "Quiet",
+      "piece": "captions/typed",
+      "font": "Spline Sans Mono",
+      "description": "The typewriter face on a pale plate, word after word, with a cursor. For figures, terms, instructions.",
+      "backed": true
+    },
+    {
+      "id": "accent-word",
+      "name": "Bright word",
+      "group": "Every day",
+      "piece": "captions/accent-word",
+      "font": "Schibsted Grotesk",
+      "description": "A dark plate, the word being said in the colour. For arguments and comparisons.",
+      "backed": true
+    },
+    {
+      "id": "share",
+      "name": "Filling bar",
+      "group": "Every day",
+      "piece": "captions/share",
+      "font": "Schibsted Grotesk",
+      "description": "A pale plate with a bar under the words that fills with the voice. For results, savings, plans.",
+      "backed": true
+    },
+    {
+      "id": "rows",
+      "name": "Table rows",
+      "group": "Every day",
+      "piece": "captions/rows",
+      "font": "Schibsted Grotesk",
+      "description": "Two rows of a table, dark and pale, each coming with the voice. For before and after, plus and minus.",
+      "backed": true
+    },
+    {
+      "id": "ochre",
+      "name": "Bright field",
+      "group": "One strong line",
+      "piece": "captions/ochre",
+      "font": "Schibsted Grotesk",
+      "description": "Dark words on a field of the colour. For the main figure and the call to act.",
+      "backed": true
+    },
+    {
+      "id": "figure",
+      "name": "Main figure",
+      "group": "One strong line",
+      "piece": "captions/figure",
+      "font": "Schibsted Grotesk",
+      "description": "The main word or number large, the others small in the typewriter face over it. For sums and percentages.",
+      "backed": true
+    },
+    {
+      "id": "open-sans",
+      "name": "Words on the picture",
+      "group": "Quiet",
+      "piece": "captions/open-sans",
+      "font": "Schibsted Grotesk",
+      "description": "White letters on the picture itself, the word being said in the colour. For a plain background."
+    },
+    {
+      "id": "receipt",
+      "name": "Receipt",
+      "group": "One strong line",
+      "piece": "captions/receipt",
+      "font": "Spline Sans Mono",
+      "description": "The typewriter face on a pale slip with a torn foot. For prices, costs, lists.",
+      "backed": true
+    },
+    {
+      "id": "cell",
+      "name": "Lit cell",
+      "group": "Quiet",
+      "piece": "captions/cell",
+      "font": "Schibsted Grotesk",
+      "description": "A pale plate, the word being said in a bright cell of its own. For steps and parts.",
+      "backed": true
+    },
+    {
+      "id": "one-figure",
+      "name": "One word",
+      "group": "One strong line",
+      "piece": "captions/one-figure",
+      "font": "Schibsted Grotesk",
+      "description": "One word at a time on a dark plate with a bright foot. For hooks and quick lists.",
+      "backed": true
+    },
+    {
+      "id": "footnote",
+      "name": "Footnote",
+      "group": "Quiet",
+      "piece": "captions/footnote",
+      "font": "Spline Sans Mono",
+      "description": "Small typed words on a dark strip, the said ones bright. The quietest one, for long explanations.",
+      "backed": true
+    }
+  ]
+}

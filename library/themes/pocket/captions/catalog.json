@@ -1,0 +1,160 @@
+{
+  "id": "captions",
+  "title": "Captions",
+  "summary": "Fifteen caption styles, five for each look: panes of frosted glass, notices, bubbles of messages, a switch. Two rows at most, and one word never takes the whole width.",
+  "usage": "In a storyboard: {\"variant\": \"lock\", \"captions\": \"notice\"}. A style belongs to one look (\"variant\"): keep to those of the look the video wears. One style for the body of the video and at most one other for a single strong line, on the \"captionTrack\". Styles: library/themes/pocket/captions/styles.js.",
+  "groups": [
+    "Liquid glass",
+    "Lock screen",
+    "Settings and chat"
+  ],
+  "items": [
+    {
+      "id": "frosted",
+      "name": "Frosted pane",
+      "group": "Liquid glass",
+      "piece": "captions/frosted",
+      "font": "Inter",
+      "description": "White letters on a pane of frosted glass with a lit rim. The everyday style of the look Liquid glass.",
+      "backed": true,
+      "variant": "glass"
+    },
+    {
+      "id": "voice-note",
+      "name": "Voice note",
+      "group": "Liquid glass",
+      "piece": "captions/voice-note",
+      "font": "Inter",
+      "description": "A pane of glass with a row of small bars that move with the voice. For a story told in person.",
+      "backed": true,
+      "variant": "glass"
+    },
+    {
+      "id": "two-panes",
+      "name": "Two panes",
+      "group": "Liquid glass",
+      "piece": "captions/two-panes",
+      "font": "Inter",
+      "description": "Each row on a pane of its own, the second one in the colour. For a list, this and that.",
+      "backed": true,
+      "variant": "glass"
+    },
+    {
+      "id": "bright-word",
+      "name": "Word on a bright sign",
+      "group": "Liquid glass",
+      "piece": "captions/bright-word",
+      "font": "Inter",
+      "description": "White letters on the picture, the word being said on a rounded field of the colour. For lists and lessons.",
+      "variant": "glass"
+    },
+    {
+      "id": "glass-key",
+      "name": "Main word on glass",
+      "group": "Liquid glass",
+      "piece": "captions/glass-key",
+      "font": "Inter",
+      "description": "The main word large on a pane of glass, the others small over it. For the point, a number, a price.",
+      "backed": true,
+      "variant": "glass"
+    },
+    {
+      "id": "notice",
+      "name": "Notice",
+      "group": "Lock screen",
+      "piece": "captions/notice",
+      "font": "Figtree",
+      "description": "A message on dark glass: a square of the colour at its left. The everyday style of the look Lock screen.",
+      "backed": true,
+      "variant": "lock"
+    },
+    {
+      "id": "open-lock",
+      "name": "Words on the screen",
+      "group": "Lock screen",
+      "piece": "captions/open-lock",
+      "font": "Figtree",
+      "description": "White letters on the picture itself, from pale to full with the voice. For a calm background.",
+      "variant": "lock"
+    },
+    {
+      "id": "slider",
+      "name": "Slide to open",
+      "group": "Lock screen",
+      "piece": "captions/slider",
+      "font": "Figtree",
+      "description": "A dark track under the words, its round knob slides with the voice. For a promise, a line that leads on.",
+      "backed": true,
+      "variant": "lock"
+    },
+    {
+      "id": "clock-word",
+      "name": "Word as large as the clock",
+      "group": "Lock screen",
+      "piece": "captions/clock-word",
+      "font": "Figtree",
+      "description": "The main word large as the time on a locked screen, the others small over it. For a name, a number.",
+      "variant": "lock"
+    },
+    {
+      "id": "one-notice",
+      "name": "One word",
+      "group": "Lock screen",
+      "piece": "captions/one-notice",
+      "font": "Figtree",
+      "description": "One word at a time on dark glass. For hooks and quick lists.",
+      "backed": true,
+      "variant": "lock"
+    },
+    {
+      "id": "bubble",
+      "name": "Message",
+      "group": "Settings and chat",
+      "piece": "captions/bubble",
+      "font": "Inter",
+      "description": "A bubble of a message in the colour, its words come as they are said. The everyday style of the look Settings and chat.",
+      "backed": true,
+      "variant": "settings"
+    },
+    {
+      "id": "talk",
+      "name": "Two messages",
+      "group": "Settings and chat",
+      "piece": "captions/talk",
+      "font": "Inter",
+      "description": "The first row as a message received, the second as the answer. For questions and answers, doubts.",
+      "backed": true,
+      "variant": "settings"
+    },
+    {
+      "id": "switched-on",
+      "name": "Switched on",
+      "group": "Settings and chat",
+      "piece": "captions/switched-on",
+      "font": "Inter",
+      "description": "A line of a white list with a switch that turns on at the end. For rules, habits, decisions.",
+      "backed": true,
+      "variant": "settings"
+    },
+    {
+      "id": "chosen-part",
+      "name": "Chosen part",
+      "group": "Settings and chat",
+      "piece": "captions/chosen-part",
+      "font": "Inter",
+      "description": "A grey field, the word being said on a white one. For explaining and comparing.",
+      "backed": true,
+      "variant": "settings"
+    },
+    {
+      "id": "one-bubble",
+      "name": "One word",
+      "group": "Settings and chat",
+      "piece": "captions/one-bubble",
+      "font": "Inter",
+      "description": "One word at a time in a bubble of the colour. For hooks and short answers.",
+      "backed": true,
+      "variant": "settings"
+    }
+  ]
+}

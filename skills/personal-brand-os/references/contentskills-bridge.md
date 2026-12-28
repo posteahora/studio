@@ -16,19 +16,15 @@ A video is a **project** (`contentskills_create_project`), separate from the bra
 
 | Theme | Look & Vibe | Best Carousel Pairing |
 | :--- | :--- | :--- |
-| `editorial` | Magazine page: daylight paper, serif + italic accent, hairline rules | `editorial-paper` |
+| `magazine` | Magazine page: calm paper, a serif heading, photographs in columns | `editorial-paper` |
 | `modern` | Fast charcoal opener, bold type, high-energy default | `dark-neon` / `bold-creator` |
-| `glass` | Frosted glass cards, rounded UI overlays, clean modern look | `dark-neon` |
-| `futuristic` | Sci-fi cyan line-work, corner brackets, mono readouts | `dark-neon` |
-| `comic` | Print comic: primary colors, halftone dots, thick ink borders | `bold-creator` |
-| `neon-coast` | Neon coast at dusk: tilted panels with cut corners, layered sunset lettering, neon | `bold-creator` |
-| `fashion` | Footage carries everything, one short crisp white word at a time | `editorial-paper` |
-| `lifestyle` | Warm natural tones, relaxed creator storytelling | `editorial-paper` |
-| `lines-of-light` | Dark cinematic glow streaks and light leaks | `dark-neon` |
-| `historical` | Documentary storytelling with warm vintage texture | `editorial-paper` |
-| `horror` | High-tension dark thriller cuts and dramatic grade | `dark-neon` |
-| `grunge` | Raw textured paper grain, torn-edge accents, contrarian hot takes | `bold-creator` |
-| `psychedelic` | UV blacklight poster look, neon cyan rimmed type, magenta glow | `dark-neon` / `bold-creator` |
+| `gloss` | A deep field with gold, a fashion cover, cards of smoked glass | `dark-neon` |
+| `signal` | Light on a dark screen: an interface, a terminal, a neon coast | `dark-neon` |
+| `inked` | Comic: the shot itself becomes the drawing, thick ink, print dots | `bold-creator` |
+| `days` | Warm natural tones, relaxed creator storytelling | `editorial-paper` |
+| `archive` | Documentary storytelling with warm vintage texture | `editorial-paper` |
+| `midnight` | Stories for the dark: fog, found footage, a wall of clues | `dark-neon` |
+| `grit` | Raw textured paper grain, torn-edge accents, contrarian hot takes | `bold-creator` |
 
 The themes the service really has are those `contentskills_list_themes` returns; the Video styles tab lists exactly those, each with a **See it in the library** link to its page (`/library/<theme>`).
 

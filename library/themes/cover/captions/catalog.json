@@ -1,0 +1,117 @@
+{
+  "id": "captions",
+  "title": "Captions",
+  "summary": "Twelve caption styles: thin letters, a strip with a dot, a hairline. Two rows at most, and one word never takes the whole width.",
+  "usage": "In a storyboard: {\"captions\": \"dot-strip\"}. One style for the body of the video and at most one other for a single strong line, on the \"captionTrack\": those under \"One strong line\" are for that. Styles: library/themes/cover/captions/styles.js.",
+  "groups": [
+    "Every day",
+    "Quiet",
+    "One strong line"
+  ],
+  "items": [
+    {
+      "id": "dot-strip",
+      "name": "Strip with a dot",
+      "group": "Every day",
+      "piece": "captions/dot-strip",
+      "font": "Jost",
+      "description": "A pale strip from edge to edge; the dot travels along its edge with the voice. The everyday style of the theme.",
+      "backed": true
+    },
+    {
+      "id": "open-thin",
+      "name": "Thin words on the picture",
+      "group": "Quiet",
+      "piece": "captions/open-thin",
+      "font": "Jost",
+      "description": "Light white letters on the picture itself, from pale to full with the voice. For a plain background."
+    },
+    {
+      "id": "under-dot",
+      "name": "Dot under the word",
+      "group": "Every day",
+      "piece": "captions/under-dot",
+      "font": "Jost",
+      "description": "A pale plate, one dot under the word being said. For explaining calmly.",
+      "backed": true
+    },
+    {
+      "id": "thin-key",
+      "name": "Main word",
+      "group": "Quiet",
+      "piece": "captions/thin-key",
+      "font": "Jost",
+      "description": "The main word large and light, a dot at its end, the others small over it. For the point of a thought."
+    },
+    {
+      "id": "dark-field",
+      "name": "Dark field",
+      "group": "One strong line",
+      "piece": "captions/dark-field",
+      "font": "Jost",
+      "description": "Pale letters on a dark plate, the word being said in the colour. For serious thoughts.",
+      "backed": true
+    },
+    {
+      "id": "ring",
+      "name": "Filling circle",
+      "group": "Every day",
+      "piece": "captions/ring",
+      "font": "Jost",
+      "description": "A circle beside the words fills with the voice. For steps, breath, time.",
+      "backed": true
+    },
+    {
+      "id": "sun",
+      "name": "Warm field",
+      "group": "One strong line",
+      "piece": "captions/sun",
+      "font": "Jost",
+      "description": "Dark letters on a field of the colour. For the main thought and the call to act.",
+      "backed": true
+    },
+    {
+      "id": "hairline",
+      "name": "Hairline",
+      "group": "Quiet",
+      "piece": "captions/hairline",
+      "font": "Jost",
+      "description": "White letters over a thin line that grows with the voice. For quotes and slow lines."
+    },
+    {
+      "id": "two-fields",
+      "name": "Two fields",
+      "group": "One strong line",
+      "piece": "captions/two-fields",
+      "font": "Jost",
+      "description": "Each row on a field of its own, pale and dark. For before and after, two sides.",
+      "backed": true
+    },
+    {
+      "id": "one-thin",
+      "name": "One word",
+      "group": "One strong line",
+      "piece": "captions/one-thin",
+      "font": "Jost",
+      "description": "One light word at a time with a dot. For hooks and slow, weighty lines."
+    },
+    {
+      "id": "frosted",
+      "name": "Frosted glass",
+      "group": "Every day",
+      "piece": "captions/frosted",
+      "font": "Jost",
+      "description": "White letters on a plate of frosted glass. For any picture.",
+      "backed": true
+    },
+    {
+      "id": "whisper",
+      "name": "Whisper",
+      "group": "Quiet",
+      "piece": "captions/whisper",
+      "font": "Jost",
+      "description": "Small letters on a pale strip. The quietest one, for long explanations.",
+      "backed": true
+    }
+  ]
+}

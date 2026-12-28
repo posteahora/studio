@@ -1,0 +1,119 @@
+{
+  "id": "fonts",
+  "title": "Fonts",
+  "summary": "9 faces: those of the three looks and pairs to change them for. All bundled locally with open licences.",
+  "usage": "Leave \"style\" out and each look wears its own faces. Another pair for a whole video: \"style\": {\"fonts\": {\"display\": \"Playfair Display\", \"text\": \"Cormorant Garamond\"}}; its letters are fitted to the same places. Each names its partner in its note.",
+  "groups": [
+    "Headings",
+    "Small words"
+  ],
+  "items": [
+    {
+      "id": "prata",
+      "family": "Prata",
+      "file": "files/Prata-Regular.ttf",
+      "group": "Headings",
+      "weights": [
+        400
+      ],
+      "note": "The headings of the look Atelier. Pairs with Jost. Has Russian letters.",
+      "license": "OFL-1.1"
+    },
+    {
+      "id": "jost",
+      "family": "Jost",
+      "file": "files/Jost-Variable.ttf",
+      "group": "Small words",
+      "weights": [
+        100,
+        900
+      ],
+      "note": "Small words of the look Atelier. Has Russian letters.",
+      "license": "OFL-1.1"
+    },
+    {
+      "id": "big-shoulders",
+      "family": "Big Shoulders",
+      "file": "files/BigShoulders-Variable.ttf",
+      "group": "Headings",
+      "weights": [
+        100,
+        900
+      ],
+      "note": "The headings of the look New issue. Pairs with Hanken Grotesk.",
+      "license": "OFL-1.1"
+    },
+    {
+      "id": "hanken-grotesk",
+      "family": "Hanken Grotesk",
+      "file": "files/HankenGrotesk-Variable.ttf",
+      "group": "Small words",
+      "weights": [
+        100,
+        900
+      ],
+      "note": "Small words of the look New issue.",
+      "license": "OFL-1.1"
+    },
+    {
+      "id": "red-hat-display",
+      "family": "Red Hat Display",
+      "file": "files/RedHatDisplay-Variable.ttf",
+      "group": "Headings",
+      "weights": [
+        100,
+        900
+      ],
+      "note": "Both the headings and the small words of the look Glass case.",
+      "license": "OFL-1.1"
+    },
+    {
+      "id": "playfair-display",
+      "family": "Playfair Display",
+      "file": "files/PlayfairDisplay-Variable.ttf",
+      "group": "Headings",
+      "weights": [
+        100,
+        900
+      ],
+      "note": "Bold and thin strokes, one family for everything. Has Russian letters.",
+      "license": "OFL-1.1"
+    },
+    {
+      "id": "cormorant-garamond",
+      "family": "Cormorant Garamond",
+      "file": "files/CormorantGaramond-Variable.ttf",
+      "group": "Headings",
+      "weights": [
+        100,
+        900
+      ],
+      "note": "Tall and fine. Pairs with Manrope. Has Russian letters.",
+      "license": "OFL-1.1"
+    },
+    {
+      "id": "manrope",
+      "family": "Manrope",
+      "file": "files/Manrope-Variable.ttf",
+      "group": "Small words",
+      "weights": [
+        100,
+        900
+      ],
+      "note": "Small words beside Cormorant Garamond. Has Russian letters.",
+      "license": "OFL-1.1"
+    },
+    {
+      "id": "montserrat",
+      "family": "Montserrat",
+      "file": "files/Montserrat-Variable.ttf",
+      "group": "Headings",
+      "weights": [
+        100,
+        900
+      ],
+      "note": "Wide and calm, one family for everything. Has Russian letters.",
+      "license": "OFL-1.1"
+    }
+  ]
+}

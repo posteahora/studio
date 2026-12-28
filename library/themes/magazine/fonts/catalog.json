@@ -1,0 +1,283 @@
+{
+  "id": "fonts",
+  "title": "Fonts",
+  "summary": "23 faces in twelve pairs, made for this theme. All bundled locally with open licences.",
+  "usage": "Leave \"style\" out and the theme wears Newsreader with Newsreader Italic. Another pair for a whole video: \"style\": {\"fonts\": {\"display\": \"Fraunces\", \"text\": \"Fraunces Italic\"}}; its letters are fitted to the same places. Each names its partner in its note.",
+  "groups": [
+    "Headings",
+    "Small words"
+  ],
+  "items": [
+    {
+      "id": "newsreader",
+      "family": "Newsreader",
+      "file": "files/Newsreader-Variable.ttf",
+      "group": "Headings",
+      "weights": [
+        100,
+        900
+      ],
+      "note": "A calm newspaper face. Pairs with Newsreader Italic.",
+      "license": "OFL-1.1"
+    },
+    {
+      "id": "newsreader-italic",
+      "family": "Newsreader Italic",
+      "file": "files/NewsreaderItalic-Variable.ttf",
+      "group": "Small words",
+      "weights": [
+        100,
+        900
+      ],
+      "note": "The italic that goes with Newsreader: second rows and small words.",
+      "license": "OFL-1.1"
+    },
+    {
+      "id": "fraunces",
+      "family": "Fraunces",
+      "file": "files/Fraunces-Variable.ttf",
+      "group": "Headings",
+      "weights": [
+        100,
+        900
+      ],
+      "note": "Thin, with soft curls: baking, home. Pairs with Fraunces Italic.",
+      "license": "OFL-1.1"
+    },
+    {
+      "id": "fraunces-italic",
+      "family": "Fraunces Italic",
+      "file": "files/FrauncesItalic-Variable.ttf",
+      "group": "Small words",
+      "weights": [
+        100,
+        900
+      ],
+      "note": "The italic that goes with Fraunces: second rows and small words.",
+      "license": "OFL-1.1"
+    },
+    {
+      "id": "cormorant-garamond",
+      "family": "Cormorant Garamond",
+      "file": "files/CormorantGaramond-Variable.ttf",
+      "group": "Headings",
+      "weights": [
+        100,
+        900
+      ],
+      "note": "The lightest: beauty, style, wine. Has Russian letters. Pairs with Cormorant Garamond Italic.",
+      "license": "OFL-1.1"
+    },
+    {
+      "id": "cormorant-garamond-italic",
+      "family": "Cormorant Garamond Italic",
+      "file": "files/CormorantGaramondItalic-Variable.ttf",
+      "group": "Small words",
+      "weights": [
+        100,
+        900
+      ],
+      "note": "The italic that goes with Cormorant Garamond: second rows and small words. Has Russian letters.",
+      "license": "OFL-1.1"
+    },
+    {
+      "id": "playfair-display",
+      "family": "Playfair Display",
+      "file": "files/PlayfairDisplay-Variable.ttf",
+      "group": "Headings",
+      "weights": [
+        100,
+        900
+      ],
+      "note": "High contrast, made for covers: restaurants, fashion, travel. Has Russian letters. Pairs with Playfair Display Italic.",
+      "license": "OFL-1.1"
+    },
+    {
+      "id": "playfair-display-italic",
+      "family": "Playfair Display Italic",
+      "file": "files/PlayfairDisplayItalic-Variable.ttf",
+      "group": "Small words",
+      "weights": [
+        100,
+        900
+      ],
+      "note": "The italic that goes with Playfair Display: second rows and small words. Has Russian letters.",
+      "license": "OFL-1.1"
+    },
+    {
+      "id": "instrument-serif",
+      "family": "Instrument Serif",
+      "file": "files/InstrumentSerif-Regular.ttf",
+      "group": "Headings",
+      "weights": [
+        400
+      ],
+      "note": "Narrow and modern: more words fit in a row. Pairs with Instrument Serif Italic.",
+      "license": "OFL-1.1"
+    },
+    {
+      "id": "instrument-serif-italic",
+      "family": "Instrument Serif Italic",
+      "file": "files/InstrumentSerifItalic-Regular.ttf",
+      "group": "Small words",
+      "weights": [
+        400
+      ],
+      "note": "The italic that goes with Instrument Serif: second rows and small words.",
+      "license": "OFL-1.1"
+    },
+    {
+      "id": "bodoni-moda",
+      "family": "Bodoni Moda",
+      "file": "files/BodoniModa-Variable.ttf",
+      "group": "Headings",
+      "weights": [
+        100,
+        900
+      ],
+      "note": "A fashion magazine, thin and thick strokes side by side. Pairs with Bodoni Moda Italic.",
+      "license": "OFL-1.1"
+    },
+    {
+      "id": "bodoni-moda-italic",
+      "family": "Bodoni Moda Italic",
+      "file": "files/BodoniModaItalic-Variable.ttf",
+      "group": "Small words",
+      "weights": [
+        100,
+        900
+      ],
+      "note": "The italic that goes with Bodoni Moda: second rows and small words.",
+      "license": "OFL-1.1"
+    },
+    {
+      "id": "libre-caslon-text",
+      "family": "Libre Caslon Text",
+      "file": "files/LibreCaslonText-Variable.ttf",
+      "group": "Headings",
+      "weights": [
+        100,
+        900
+      ],
+      "note": "An old book, wide and solid: stories, tradition. Pairs with Libre Caslon Text Italic.",
+      "license": "OFL-1.1"
+    },
+    {
+      "id": "libre-caslon-text-italic",
+      "family": "Libre Caslon Text Italic",
+      "file": "files/LibreCaslonTextItalic-Variable.ttf",
+      "group": "Small words",
+      "weights": [
+        100,
+        900
+      ],
+      "note": "The italic that goes with Libre Caslon Text: second rows and small words.",
+      "license": "OFL-1.1"
+    },
+    {
+      "id": "eb-garamond",
+      "family": "EB Garamond",
+      "file": "files/EBGaramond-Variable.ttf",
+      "group": "Headings",
+      "weights": [
+        100,
+        900
+      ],
+      "note": "A book classic with a very even row. Has Russian letters. Pairs with EB Garamond Italic.",
+      "license": "OFL-1.1"
+    },
+    {
+      "id": "eb-garamond-italic",
+      "family": "EB Garamond Italic",
+      "file": "files/EBGaramondItalic-Variable.ttf",
+      "group": "Small words",
+      "weights": [
+        100,
+        900
+      ],
+      "note": "The italic that goes with EB Garamond: second rows and small words. Has Russian letters.",
+      "license": "OFL-1.1"
+    },
+    {
+      "id": "source-serif-4",
+      "family": "Source Serif 4",
+      "file": "files/SourceSerif4-Variable.ttf",
+      "group": "Headings",
+      "weights": [
+        100,
+        900
+      ],
+      "note": "Thin and exact, no ornament: teaching, health. Has Russian letters. Pairs with Source Serif 4 Italic.",
+      "license": "OFL-1.1"
+    },
+    {
+      "id": "source-serif-4-italic",
+      "family": "Source Serif 4 Italic",
+      "file": "files/SourceSerif4Italic-Variable.ttf",
+      "group": "Small words",
+      "weights": [
+        100,
+        900
+      ],
+      "note": "The italic that goes with Source Serif 4: second rows and small words. Has Russian letters.",
+      "license": "OFL-1.1"
+    },
+    {
+      "id": "lora",
+      "family": "Lora",
+      "file": "files/Lora-Variable.ttf",
+      "group": "Headings",
+      "weights": [
+        100,
+        900
+      ],
+      "note": "Flowing, reads well when small: personal blogs. Has Russian letters. Pairs with Lora Italic.",
+      "license": "OFL-1.1"
+    },
+    {
+      "id": "lora-italic",
+      "family": "Lora Italic",
+      "file": "files/LoraItalic-Variable.ttf",
+      "group": "Small words",
+      "weights": [
+        100,
+        900
+      ],
+      "note": "The italic that goes with Lora: second rows and small words. Has Russian letters.",
+      "license": "OFL-1.1"
+    },
+    {
+      "id": "dm-serif-display",
+      "family": "DM Serif Display",
+      "file": "files/DMSerifDisplay-Regular.ttf",
+      "group": "Headings",
+      "weights": [
+        400
+      ],
+      "note": "Denser than the rest: holds on a bright video. Pairs with DM Serif Display Italic.",
+      "license": "OFL-1.1"
+    },
+    {
+      "id": "dm-serif-display-italic",
+      "family": "DM Serif Display Italic",
+      "file": "files/DMSerifDisplayItalic-Regular.ttf",
+      "group": "Small words",
+      "weights": [
+        400
+      ],
+      "note": "The italic that goes with DM Serif Display: second rows and small words.",
+      "license": "OFL-1.1"
+    },
+    {
+      "id": "prata",
+      "family": "Prata",
+      "file": "files/Prata-Regular.ttf",
+      "group": "Headings",
+      "weights": [
+        400
+      ],
+      "note": "A graceful heading, italic of another family: desserts, weddings. Has Russian letters. Pairs with Playfair Display Italic.",
+      "license": "OFL-1.1"
+    }
+  ]
+}

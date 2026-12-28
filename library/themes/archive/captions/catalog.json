@@ -1,0 +1,161 @@
+{
+  "id": "captions",
+  "title": "Captions",
+  "summary": "Fifteen caption styles, five for each look: titles of a film, a typed sheet, words blacked out, a dotted route. Two rows at most, and one word never takes the whole width.",
+  "usage": "In a storyboard: {\"variant\": \"file\", \"captions\": \"typed-sheet\"}. A style belongs to one look (\"variant\"): keep to those of the look the video wears. One style for the body of the video and at most one other for a single strong line, on the \"captionTrack\". Styles: library/themes/archive/captions/styles.js.",
+  "groups": [
+    "Documentary",
+    "The file",
+    "Old map"
+  ],
+  "items": [
+    {
+      "id": "chapter-title",
+      "name": "Title of a chapter",
+      "group": "Documentary",
+      "piece": "captions/chapter-title",
+      "font": "Oswald",
+      "description": "Tall capitals on deep blue inside a thin frame. The everyday style of the look Documentary.",
+      "backed": true,
+      "variant": "chapter"
+    },
+    {
+      "id": "narrator",
+      "name": "Voice of the narrator",
+      "group": "Documentary",
+      "piece": "captions/narrator",
+      "font": "Source Serif 4",
+      "description": "White letters on the picture itself, as in a documentary film. For long stories.",
+      "variant": "chapter"
+    },
+    {
+      "id": "brass-line",
+      "name": "Line of brass",
+      "group": "Documentary",
+      "piece": "captions/brass-line",
+      "font": "Oswald",
+      "description": "Capitals on the picture, a thin line of brass grows under them with the voice. For names, places, turns.",
+      "variant": "chapter"
+    },
+    {
+      "id": "torn-page",
+      "name": "Torn page",
+      "group": "Documentary",
+      "piece": "captions/torn-page",
+      "font": "Source Serif 4",
+      "description": "Dark letters on a torn page of an old book. For quotes, letters, facts.",
+      "backed": true,
+      "variant": "chapter"
+    },
+    {
+      "id": "chapter-key",
+      "name": "Main word of a chapter",
+      "group": "Documentary",
+      "piece": "captions/chapter-key",
+      "font": "Oswald",
+      "description": "The main word large in brass, the others small over it. For a year, a name, a city.",
+      "backed": true,
+      "variant": "chapter"
+    },
+    {
+      "id": "typed-sheet",
+      "name": "Typed sheet",
+      "group": "The file",
+      "piece": "captions/typed-sheet",
+      "font": "Special Elite",
+      "description": "Letters of an old typewriter come word by word on a sheet of a file. The everyday style of the look The file.",
+      "backed": true,
+      "variant": "file"
+    },
+    {
+      "id": "blacked-out",
+      "name": "Blacked out",
+      "group": "The file",
+      "piece": "captions/blacked-out",
+      "font": "Courier Prime",
+      "description": "The words to come are blacked out and open as they are said. For secrets, investigations, a turn.",
+      "backed": true,
+      "variant": "file"
+    },
+    {
+      "id": "file-tab",
+      "name": "Tab of a file",
+      "group": "The file",
+      "piece": "captions/file-tab",
+      "font": "Courier Prime",
+      "description": "A sheet with a coloured tab above it. For cases, facts, lists in order.",
+      "backed": true,
+      "variant": "file"
+    },
+    {
+      "id": "stamped",
+      "name": "Stamped",
+      "group": "The file",
+      "piece": "captions/stamped",
+      "font": "Special Elite",
+      "description": "The main word large in a frame like a stamp, the others typed small. For a verdict, a date, a place.",
+      "backed": true,
+      "variant": "file"
+    },
+    {
+      "id": "one-typed",
+      "name": "One word",
+      "group": "The file",
+      "piece": "captions/one-typed",
+      "font": "Special Elite",
+      "description": "One typed word at a time on a sheet. For hooks and quick facts.",
+      "backed": true,
+      "variant": "file"
+    },
+    {
+      "id": "map-legend",
+      "name": "Legend of a map",
+      "group": "Old map",
+      "piece": "captions/map-legend",
+      "font": "Cinzel",
+      "description": "Capitals cut in stone on old paper inside a double line. The everyday style of the look Old map.",
+      "backed": true,
+      "variant": "map"
+    },
+    {
+      "id": "dotted-route",
+      "name": "Dotted route",
+      "group": "Old map",
+      "piece": "captions/dotted-route",
+      "font": "Alegreya",
+      "description": "Old paper with a dotted route under the words; it is walked as they are said. For trips, steps, stories in order.",
+      "backed": true,
+      "variant": "map"
+    },
+    {
+      "id": "map-note",
+      "name": "Note on a map",
+      "group": "Old map",
+      "piece": "captions/map-note",
+      "font": "Alegreya",
+      "description": "Small letters on a pale strip of old paper. The quietest one, for long explanations.",
+      "backed": true,
+      "variant": "map"
+    },
+    {
+      "id": "two-lands",
+      "name": "Two lands",
+      "group": "Old map",
+      "piece": "captions/two-lands",
+      "font": "Alegreya",
+      "description": "Each row on a field of its own colour, as countries on a map. For this and that, from and to.",
+      "backed": true,
+      "variant": "map"
+    },
+    {
+      "id": "map-key",
+      "name": "Main word on a map",
+      "group": "Old map",
+      "piece": "captions/map-key",
+      "font": "Cinzel",
+      "description": "The main word large in capitals on old paper, the others small over it. For a town, a wine, a year.",
+      "backed": true,
+      "variant": "map"
+    }
+  ]
+}

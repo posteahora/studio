@@ -2,6 +2,7 @@
   "drawnWithoutPicture": ["d3/cut-tally"],
   "id": "newsprint",
   "title": "Newsprint",
+  "retired": true,
   "summary": "Warm off-white paper ground, near-black ink, ONE red accent. Grotesk headline that builds word by word with the key word in red italic serif, tiny mono header strip with a live metric, springy custom objects with red stamps.",
   "preview": ["effects/vignette_soft + overlays/frame-lines + captions/newspaper", "text/statement", "transitions/rule_wipe", "moments/freeze-name@1.2", "d3/bar-chart", "effects/siren_glow + overlays/masthead", "transitions/page_turn", "three/cover-carousel"],
   "categories": [

@@ -13,6 +13,8 @@ import {
   LAYOUT_PRESETS,
   objectsOf,
   pickOf,
+  sizeProblems,
+  firstProblems,
   soundCues,
   type LibrarySets,
   type Storyboard,
@@ -432,7 +434,10 @@ function overuseProblems(input: CheckInput, ctx: Context): string[] {
     const pick = candidates.find((c: any) => c?.status !== 'rejected') ?? candidates[0];
     for (const spec of [pick?.background, pick?.visual, pick?.overlay].flat()) {
       const piece = spec?.theme ? null : spec?.piece;
-      if (piece) used.set(piece, [...(used.get(piece) ?? []), shot.id]);
+      if (!piece) continue;
+      const shotIds = used.get(piece);
+      if (shotIds) shotIds.push(shot.id);
+      else used.set(piece, [shot.id]);
     }
   }
   return [...used]
@@ -511,6 +516,8 @@ export function checkProject(input: CheckInput): CheckResult {
   if (!storyboard || typeof storyboard !== 'object' || Array.isArray(storyboard)) {
     return { problems: ['A storyboard is a JSON object.'], summary: null };
   }
+  const size = [...sizeProblems(storyboard), ...sizeProblems(input.plan, 'plan')];
+  if (size.length) return { problems: firstProblems(size), summary: null };
   try {
     const ctx = context(input);
     ctx.sets(); // An unknown theme is reported once, before anything else.
@@ -528,12 +535,14 @@ export function checkProject(input: CheckInput): CheckResult {
     if (!problems.length) {
       problems.push(
         ...checkIdeas(storyboard, (tried, full) => {
+          const size = sizeProblems(tried);
+          if (size.length) return size;
           const next = { ...input, storyboard: tried };
           return [...captionProblems(next, ctx), ...storyboardProblems(next, ctx), ...(!full || input.made ? [] : talkingHeadProblems(next, ctx, []))];
         }, (list, entry) => ['overlays', 'effects', 'transitions', 'captionTrack'].includes(list) && isHidden(list, entry, ctx.theme(entry.theme || undefined), input.shared)),
       );
     }
-    if (problems.length) return { problems, summary: null };
+    if (problems.length) return { problems: firstProblems(problems), summary: null };
     return { problems: [], summary: summarise(input) };
   } catch (error) {
     if (error instanceof UnknownTheme) return { problems: [error.message], summary: null };

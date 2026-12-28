@@ -1,0 +1,109 @@
+{
+  "id": "effects",
+  "title": "Filters",
+  "summary": "Twelve filters: three grades for a whole video, and nine in which the shot turns into a drawing, the room, the person or both. In a grade the person keeps their live colours. A filter adds no things of its own.",
+  "usage": "Every video takes one grade as its look: \"footage\": {\"look\": {\"name\": \"grade_clean\", \"amount\": 1}}. A moment has a reason in the words, one or two in a video, never two at once: {\"name\": \"world_drawn\", \"at\": 2.4, \"seconds\": 2.6, \"where\": \"all\", \"amount\": 1}. They come, hold and go within their seconds: give them 2 to 4, those of \"A moment\" about 1. They take their colours from the set the video wears.",
+  "groups": [
+    "Whole video",
+    "One phrase",
+    "A moment"
+  ],
+  "items": [
+    {
+      "id": "grade_clean",
+      "name": "Daylight",
+      "group": "Whole video",
+      "src": "clips/grade_clean.mp4",
+      "portrait": true,
+      "description": "The one to start with, for any video: brings the face up to a good level and takes out the camera's cast, leaves skin alone."
+    },
+    {
+      "id": "drawn_world",
+      "name": "Drawn room",
+      "group": "Whole video",
+      "src": "clips/drawn_world.mp4",
+      "portrait": true,
+      "description": "The room is a drawing in its own colours from the first second to the last, the person stays filmed. For the look \"half\", and for a room that is worth looking at."
+    },
+    {
+      "id": "old_paper",
+      "name": "Old paper",
+      "group": "Whole video",
+      "src": "clips/old_paper.mp4",
+      "portrait": true,
+      "description": "Warm paper under the picture: soft whites, clear colours in the room, the face almost as filmed. For stories and travel."
+    },
+    {
+      "id": "world_drawn",
+      "name": "The room is drawn",
+      "group": "One phrase",
+      "src": "clips/world_drawn.mp4",
+      "portrait": true,
+      "description": "The room turns into a drawing round the person, from the middle to the edges, and back. For \"imagine\", \"picture this\"."
+    },
+    {
+      "id": "person_drawn",
+      "name": "You are drawn",
+      "group": "One phrase",
+      "src": "clips/person_drawn.mp4",
+      "portrait": true,
+      "description": "The person turns into a drawing with an ink edge while the room stays filmed. For a story about yourself."
+    },
+    {
+      "id": "all_drawn",
+      "name": "All of it is drawn",
+      "group": "One phrase",
+      "src": "clips/all_drawn.mp4",
+      "portrait": true,
+      "description": "The whole picture becomes a drawing, the person too. For a memory, an example, a \"one day\"."
+    },
+    {
+      "id": "world_in_inks",
+      "name": "Three inks",
+      "group": "One phrase",
+      "src": "clips/world_in_inks.mp4",
+      "portrait": true,
+      "description": "The room is printed in the inks of the set: dark, main and light. The person stays live. For a strong statement."
+    },
+    {
+      "id": "world_in_dots",
+      "name": "Large dots",
+      "group": "One phrase",
+      "src": "clips/world_in_dots.mp4",
+      "portrait": true,
+      "description": "The room turns into large printed dots of the main colour on paper. For a cheerful point, a sale, a result."
+    },
+    {
+      "id": "ink_night",
+      "name": "Night of ink",
+      "group": "One phrase",
+      "src": "clips/ink_night.mp4",
+      "portrait": true,
+      "description": "The room falls into deep ink and the person stands out in their own light. For a mistake, a fear, a serious turn."
+    },
+    {
+      "id": "pencil_first",
+      "name": "Pencil first",
+      "group": "One phrase",
+      "src": "clips/pencil_first.mp4",
+      "portrait": true,
+      "description": "The picture is a pencil sketch on paper, and the living picture rises in it from below. For the first seconds or \"we started from nothing\"."
+    },
+    {
+      "id": "cut_out",
+      "name": "Cut out",
+      "group": "One phrase",
+      "src": "clips/cut_out.mp4",
+      "portrait": true,
+      "description": "An ink line and a broad band of paper round the person, the room a little darker. For \"I\", for a promise, for one name."
+    },
+    {
+      "id": "rush_past",
+      "name": "Rushes past",
+      "group": "A moment",
+      "src": "clips/rush_past.mp4",
+      "portrait": true,
+      "description": "The room, in the inks of the set, rushes past behind the person's head. For speed, growth, and then it took off."
+    }
+  ]
+}

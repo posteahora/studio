@@ -139,7 +139,7 @@ video before sending the page, and again after a change. The strip (`mode: "stri
 "Your video at a glance" further down the page) is optional.
 
 Effects that change the picture itself are rendered in Python (cut-outs, relighting,
-edit effects, 3D behind the person, grades). They cost minutes, and they belong to the `make` job, after the user
+3D behind the person, grades). They cost minutes, and they belong to the `make` job, after the user
 approves. The project page plays the clip with the browser-drawn graphics live; say which scenes have a picture
 effect the page cannot play live.
 
@@ -181,7 +181,7 @@ Also stop for things that cost money or publish something (paid voices, posting)
 1. Write the visual plan first ("The visual plan" below; it is the `plan` input of `contentskills_create_project` and
    `contentskills_save_storyboard`, with `"plan": "plan.json"` in the
    storyboard), then the storyboard: one shot per spoken line, 2–3 candidate pieces per shot,
-   all from one theme (`"theme": "editorial"` unless told otherwise). **Lots of visuals is the default**: most shots
+   all from one theme (`"theme": "modern"` unless told otherwise). **Lots of visuals is the default**: most shots
    show a picture that explains the line (a d3 chart, a three.js scene, lottie, a drawing, a UI), not the line set in
    type. When the theme has no piece that draws the subject, build one in the theme ("Themes", below). The check fails a shot
    storyboard where fewer than half the shots show a picture or three words-only shots run in a row (a video that
@@ -504,8 +504,8 @@ against them before the user sees anything.
 - **One fill per frame.** A full-screen scene fills the whole frame (the theme background, or the brand's dark colour
   in a brand moment). Never a dark box floating on a light frame, or a light one on a dark frame: either the whole frame
   is filled, or the elements sit on the picture with no plate under them.
-- **Effects wear the theme's colours.** Shared effects (edit effects, moments, element effects) bring their own
-  palette. Use one only when its colours are the theme's: render a still of it in the video and look. An effect in
+- **Effects wear the theme's colours.** The older shared effects (off the menu, still in some videos) bring their own
+  palette; the shared scenes wear the theme's. Use one only when its colours are the theme's: render a still of it in the video and look. An effect in
   off-theme colours (orange and brown in a violet and black brand) is never used, however well it moves.
 - **A brand's logo keeps its colours.** Never recolour a logo or its tile, and never put it on a background of its
   own colour. A brand theme says which background the logo sits on (PosteAhora: the violet tile on the brand black).
@@ -535,8 +535,8 @@ so it draws with the child's kit. Its catalogs still list every piece. The user'
 a kit or caption styles of its own with `contentskills_save_theme_kit`, a Lottie animation with `contentskills_save_lottie`).
 
 **Where a new piece goes (one question each, in order):**
-1. A real product the viewer recognises (Claude Code, Instagram DMs, iMessage, a YouTube screen)? → a UI kit, `ui/<app>`.
-   It looks exactly like the real app in every theme (named with `"theme": "ui/<app>"`). Never a made-up "some app" mockup.
+1. A screen of an app (messages, comments, a search, an order, a booking, a map)? → `ui/apps` (App screens), named with
+   `"theme": "ui/apps"`: one style for every app, the app's name on the window. The Claude app itself is `ui/claude`.
 2. The theme's signature look (the neon poster, a minimal card)? → that theme. Other videos borrow it by name.
 3. Anything else (stat card, arrows and circles, diagrams, charts, tier lists, 3D explainers)? → the `shared` collection's common pieces.
    Drawn once with the shared kit and the theme's `look`, so it wears every theme. Never hard-code a colour or font.

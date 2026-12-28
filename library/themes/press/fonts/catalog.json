@@ -1,0 +1,117 @@
+{
+  "id": "fonts",
+  "title": "Fonts",
+  "summary": "9 faces: those of the three looks and pairs to change them for. All bundled locally with open licences.",
+  "usage": "Leave \"style\" out and each look wears its own faces. Another pair for a whole video: \"style\": {\"fonts\": {\"display\": \"Playfair Display\", \"text\": \"PT Serif\"}}; its letters are fitted to the same places. Each names its partner in its note.",
+  "groups": [
+    "Headings",
+    "Small words"
+  ],
+  "items": [
+    {
+      "id": "dm-serif-display",
+      "family": "DM Serif Display",
+      "file": "files/DMSerifDisplay-Regular.ttf",
+      "group": "Headings",
+      "weights": [
+        400
+      ],
+      "note": "The headings of the look Front page. Pairs with Source Serif 4.",
+      "license": "OFL-1.1"
+    },
+    {
+      "id": "source-serif-4",
+      "family": "Source Serif 4",
+      "file": "files/SourceSerif4-Variable.ttf",
+      "group": "Small words",
+      "weights": [
+        100,
+        900
+      ],
+      "note": "Small words of the looks Front page and Cuttings. Has Russian letters.",
+      "license": "OFL-1.1"
+    },
+    {
+      "id": "league-gothic",
+      "family": "League Gothic",
+      "file": "files/LeagueGothic-Regular.ttf",
+      "group": "Headings",
+      "weights": [
+        400
+      ],
+      "note": "The headings of the look Printed dots. Pairs with Archivo.",
+      "license": "OFL-1.1"
+    },
+    {
+      "id": "archivo",
+      "family": "Archivo",
+      "file": "files/Archivo-Variable.ttf",
+      "group": "Small words",
+      "weights": [
+        100,
+        900
+      ],
+      "note": "Small words of the look Printed dots.",
+      "license": "OFL-1.1"
+    },
+    {
+      "id": "libre-caslon-text",
+      "family": "Libre Caslon Text",
+      "file": "files/LibreCaslonText-Variable.ttf",
+      "group": "Headings",
+      "weights": [
+        100,
+        900
+      ],
+      "note": "The headings of the look Cuttings. Pairs with Source Serif 4.",
+      "license": "OFL-1.1"
+    },
+    {
+      "id": "caveat",
+      "family": "Caveat",
+      "file": "files/Caveat-Variable.ttf",
+      "group": "Small words",
+      "weights": [
+        100,
+        900
+      ],
+      "note": "Notes by pen in the look Cuttings. Has Russian letters.",
+      "license": "OFL-1.1"
+    },
+    {
+      "id": "playfair-display",
+      "family": "Playfair Display",
+      "file": "files/PlayfairDisplay-Variable.ttf",
+      "group": "Headings",
+      "weights": [
+        100,
+        900
+      ],
+      "note": "Bold and thin strokes. Pairs with PT Serif. Has Russian letters.",
+      "license": "OFL-1.1"
+    },
+    {
+      "id": "pt-serif",
+      "family": "PT Serif",
+      "file": "files/PTSerif-Regular.ttf",
+      "group": "Small words",
+      "weights": [
+        400
+      ],
+      "note": "Small words beside Playfair Display. Has Russian letters.",
+      "license": "OFL-1.1"
+    },
+    {
+      "id": "oswald",
+      "family": "Oswald",
+      "file": "files/Oswald-Variable.ttf",
+      "group": "Headings",
+      "weights": [
+        100,
+        900
+      ],
+      "note": "Narrow and firm, one family for everything. Has Russian letters.",
+      "license": "OFL-1.1"
+    }
+  ]
+}

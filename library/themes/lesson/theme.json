@@ -1,0 +1,182 @@
+{
+  "id": "lesson",
+  "title": "Chalkboard",
+  "summary": "Explained at the board. Three looks: chalk on a school board, markers on a white board, white lines of a blueprint. Twelve colour sets. For teaching, languages, science, how things work, building, plans.",
+  "preview": [
+    "moments/cover-page:slate@1.7",
+    "text/steps:marker",
+    "effects/board_behind + overlays/tip:slate",
+    "transitions/marker_fills",
+    "text/number:blueprint",
+    "d3/climb:slate@1.4",
+    "moments/gallery:marker@1.4",
+    "three/podium:slate@1.4"
+  ],
+  "categories": [
+    "text",
+    "moments",
+    "overlays",
+    "d3",
+    "three",
+    "transitions",
+    "effects",
+    "fonts",
+    "captions"
+  ],
+  "pieceFonts": [
+    "700 20px \"Cabin Sketch\"",
+    "400 20px \"Patrick Hand\"",
+    "700 20px \"Shantell Sans\"",
+    "500 20px \"Shantell Sans\"",
+    "400 20px \"Architects Daughter\"",
+    "400 20px \"Share Tech Mono\"",
+    "400 20px Neucha",
+    "600 20px Nunito",
+    "400 20px Pangolin",
+    "700 20px Kalam",
+    "400 20px Kalam"
+  ],
+  "look": {
+    "surface": "#23443A",
+    "ink": "#F5F4EC",
+    "dim": "#5A6070",
+    "line": "#F5F4EC",
+    "accent": "#2A62B0",
+    "accent2": "#F4D35E",
+    "head": "Cabin Sketch",
+    "headWeight": 700,
+    "body": "Patrick Hand",
+    "mono": "Patrick Hand",
+    "card": "flat",
+    "radius": 12
+  },
+  "colors": {
+    "paper": "#23443a",
+    "card": "#ffffff",
+    "ink": "#f5f4ec",
+    "dim": "#5a6070",
+    "line": "#f5f4ec",
+    "blue": "#2a62b0"
+  },
+  "frame": {
+    "background": "#23443A",
+    "headingFont": "Cabin Sketch",
+    "headingColor": "#F5F4EC",
+    "ground": "dark"
+  },
+  "palettes": [
+    {
+      "id": "school-green",
+      "title": "School green",
+      "main": "#2A62B0",
+      "dark": "#23443A",
+      "light": "#F5F4EC",
+      "second": "#F4D35E"
+    },
+    {
+      "id": "night-slate",
+      "title": "Night slate",
+      "main": "#2F6FA8",
+      "dark": "#2A3138",
+      "light": "#F3F3EE",
+      "second": "#F2B84B"
+    },
+    {
+      "id": "drawing-blue",
+      "title": "Drawing blue",
+      "main": "#1F4E9C",
+      "dark": "#1B3350",
+      "light": "#F1F4F7",
+      "second": "#FFD166"
+    },
+    {
+      "id": "pine-and-peach",
+      "title": "Pine and peach",
+      "main": "#1E6B52",
+      "dark": "#1F3B33",
+      "light": "#F6F2E8",
+      "second": "#F6B48A"
+    },
+    {
+      "id": "plum-board",
+      "title": "Plum board",
+      "main": "#7A3F78",
+      "dark": "#3A2A3E",
+      "light": "#F6F0F2",
+      "second": "#F3D07A"
+    },
+    {
+      "id": "brown-board",
+      "title": "Brown board",
+      "main": "#8A4B24",
+      "dark": "#3A2D25",
+      "light": "#F7F1E6",
+      "second": "#EFC46A"
+    },
+    {
+      "id": "teal-board",
+      "title": "Teal board",
+      "main": "#0F6E78",
+      "dark": "#1C3F44",
+      "light": "#EFF5F2",
+      "second": "#F9C784"
+    },
+    {
+      "id": "ink-and-lime",
+      "title": "Ink and lime",
+      "main": "#33539E",
+      "dark": "#232B3E",
+      "light": "#F2F4EC",
+      "second": "#CFE36A"
+    },
+    {
+      "id": "orange-marker",
+      "title": "Orange marker",
+      "main": "#C2551A",
+      "dark": "#33363A",
+      "light": "#F7F4EE",
+      "second": "#FFB84D"
+    },
+    {
+      "id": "indigo",
+      "title": "Indigo",
+      "main": "#4B4FB0",
+      "dark": "#292C4C",
+      "light": "#F2F1F7",
+      "second": "#F5CF6B"
+    },
+    {
+      "id": "olive-board",
+      "title": "Olive board",
+      "main": "#5B6B1F",
+      "dark": "#343A22",
+      "light": "#F5F4E6",
+      "second": "#EBC558"
+    },
+    {
+      "id": "graphite",
+      "title": "Graphite",
+      "main": "#4B5560",
+      "dark": "#2B2E31",
+      "light": "#F4F4F1",
+      "second": "#A9D3E8"
+    }
+  ],
+  "variants": [
+    {
+      "id": "slate",
+      "title": "Chalk",
+      "description": "A school board with chalk dust, frames and words drawn by hand. For school subjects, languages, simple explaining."
+    },
+    {
+      "id": "marker",
+      "title": "White board",
+      "description": "A clean white board, frames and arrows by marker, pictures under round magnets. For business, plans, workshops, ideas."
+    },
+    {
+      "id": "blueprint",
+      "title": "Blueprint",
+      "description": "White lines on blue, corners that run over, dimensions with arrows. For building, repair, products, how a thing works."
+    }
+  ]
+}

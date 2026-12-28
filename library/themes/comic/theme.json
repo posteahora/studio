@@ -1,6 +1,7 @@
 {
   "id": "comic",
   "title": "Comic Book",
+  "retired": true,
   "summary": "A printed comic page: flat primary-colour panels in wobbly ink boxes on cream paper gutters, Ben-Day halftone dots, thick black outlines with hard drop shadows, shouted Bangers lettering, caption boxes, speech balloons and jagged bursts that pop, boil and whip. All original artwork drawn in code.",
   "preview": ["effects/inked_print + overlays/panel-frame + overlays/sound-burst", "text/statement", "transitions/burst_iris", "effects/benday_dots + captions/burst", "d3/steps", "overlays/speed-lines + overlays/face-marks", "moments/freeze-name@1.2", "three/city-block"],
   "categories": ["overlays", "text", "effects", "transitions", "fonts", "captions", "voiceover", "d3", "three", "lottie"],

@@ -1,0 +1,211 @@
+{
+  "id": "moments",
+  "title": "Scenes",
+  "summary": "Nineteen scenes in which the shot itself is played with: it turns into a drawing, stands on a cover, in panels, on a poster; words stand behind the speaker. The scenes every theme shares go with them.",
+  "usage": "{\"piece\": \"moments/dialogue\", \"start\": 6, \"end\": 10.4, \"cutaway\": true, \"props\": {\"who\": \"Cliente\", \"question\": \"¿Y si no tengo tiempo?\", \"answer\": \"Diez minutos alcanzan\", \"times\": [0.4, 1.9]}}. The head is whole in all of them, and in a panel the head and the shoulders fit. Never the same one twice in a video, and never two in a row. Give a piece 3 to 4.5 seconds, and hide the captions for those seconds when it brings words of its own (captionTrack \"hide\"). times: when each thing is said, in seconds into the piece. Write every prop, in the language of the video: the words in the defaults are samples. The pieces are drawn by the kit of the theme Comic, in black, white and the one colour of the set. images: the user's own pictures, and the check says how many. When none fits, take the nearest and change it, or draw one with library/themes/inked/kit.js.",
+  "groups": [
+    "The speaker drawn",
+    "The speaker in a panel",
+    "With your pictures"
+  ],
+  "items": [
+    {
+      "id": "turns-drawn",
+      "name": "Turns into a drawing",
+      "group": "The speaker drawn",
+      "piece": "moments/turns-drawn",
+      "description": "The shot turns into a drawing along a slanted edge, holds with one loud word and turns back. The speaker keeps talking. Props: word (one or two words). times: when the word is said.",
+      "seconds": 3.4,
+      "tall": true,
+      "cutaway": true
+    },
+    {
+      "id": "speed-in",
+      "name": "Everything rushes in",
+      "group": "The speaker drawn",
+      "piece": "moments/speed-in",
+      "description": "Ink lines rush at the speaker's face from every side and a row of words lands. The shot stays filmed. Props: words (two to four words). times: when they are said.",
+      "seconds": 2.4,
+      "tall": true,
+      "cutaway": true
+    },
+    {
+      "id": "word-behind",
+      "name": "A word behind you",
+      "group": "The speaker drawn",
+      "piece": "moments/word-behind",
+      "description": "One large word stands behind the drawn speaker, letter by letter. A full screen. Props: word (one short word), note. times: the word.",
+      "seconds": 3.2,
+      "tall": true,
+      "cutaway": true
+    },
+    {
+      "id": "to-be-continued",
+      "name": "To be continued",
+      "group": "The speaker drawn",
+      "piece": "moments/to-be-continued",
+      "description": "The drawing freezes on the speaker and the arrow of the next issue comes in. For the end or a cut to the next part. Props: title (the words on the arrow), note. times: the arrow.",
+      "seconds": 2.8,
+      "tall": true,
+      "cutaway": true
+    },
+    {
+      "id": "power-up",
+      "name": "The strong moment",
+      "group": "The speaker drawn",
+      "piece": "moments/power-up",
+      "description": "The speaker drawn with a storm of rays behind the back: the turn of the story, the strong moment. The world is ink, a word lands. Props: word (one or two words), note. times: the word.",
+      "seconds": 3,
+      "tall": true,
+      "cutaway": true
+    },
+    {
+      "id": "poster",
+      "name": "A poster",
+      "group": "The speaker drawn",
+      "piece": "moments/poster",
+      "description": "A poster with the drawn speaker, pasted on a wall: Wanted, Today, On stage. A full screen. Props: title (a word), name, value (a sum or a date). times: the title, the sum.",
+      "seconds": 3.6,
+      "tall": true,
+      "cutaway": true
+    },
+    {
+      "id": "reaction",
+      "name": "Three looks",
+      "group": "The speaker in a panel",
+      "piece": "moments/reaction",
+      "description": "Three slanted panels with the speaker, each larger than the last, for a surprise or a doubt; the head is whole in every one. Props: items (up to three words or short lines, one for a panel). times: each panel.",
+      "seconds": 3,
+      "tall": true,
+      "cutaway": true
+    },
+    {
+      "id": "hero-card",
+      "name": "Card of the hero",
+      "group": "The speaker in a panel",
+      "piece": "moments/hero-card",
+      "description": "The speaker as a hero of the story: the window, the name and what they are good at. A full screen. Props: name, role, items (two or three {label, value}, out of ten). times: the name, then each mark.",
+      "seconds": 4.2,
+      "tall": true,
+      "cutaway": true
+    },
+    {
+      "id": "dialogue",
+      "name": "Question and answer",
+      "group": "The speaker in a panel",
+      "piece": "moments/dialogue",
+      "description": "Someone asks, the speaker answers: the speaker in a panel, the two lines in balloons. A full screen. Props: who (who asks), question, answer. times: the question, the answer.",
+      "seconds": 4.6,
+      "tall": true,
+      "cutaway": true
+    },
+    {
+      "id": "checklist",
+      "name": "You and the list",
+      "group": "The speaker in a panel",
+      "piece": "moments/checklist",
+      "description": "The speaker in a panel and the list growing below, line by line. A full screen. Props: items (two to four, two to four words each). times: each line.",
+      "seconds": 4.2,
+      "tall": true,
+      "cutaway": true
+    },
+    {
+      "id": "two-voices",
+      "name": "Two voices",
+      "group": "The speaker in a panel",
+      "piece": "moments/two-voices",
+      "description": "The speaker argues with themselves: the same face twice, one side each, a balloon for both. A full screen. Props: one, two (short lines). times: each line.",
+      "seconds": 4,
+      "tall": true,
+      "cutaway": true
+    },
+    {
+      "id": "cover-page",
+      "name": "The cover",
+      "group": "With your pictures",
+      "piece": "moments/cover-page",
+      "images": 1,
+      "description": "The title of the video with the speaker on the cover: drawn in ink before a drawn place, or half of the frame drawn and half filmed. Props: images (one: the place behind the speaker), title (two to four words), second (the second row, may be left out). times: when the title is said.",
+      "seconds": 3.6,
+      "tall": true,
+      "cutaway": true
+    },
+    {
+      "id": "in-panels",
+      "name": "A page of the story",
+      "group": "With your pictures",
+      "piece": "moments/in-panels",
+      "images": 2,
+      "description": "A page of the story: the speaker in the large panel, two pictures of the user's in the small ones, a line of the narrator in each. A full screen. Props: images (two), items (two or three short lines: the speaker's, then one for each picture). times: each panel.",
+      "seconds": 4.4,
+      "tall": true,
+      "cutaway": true
+    },
+    {
+      "id": "steps-out",
+      "name": "Out of the frame",
+      "group": "With your pictures",
+      "piece": "moments/steps-out",
+      "images": 1,
+      "description": "The speaker steps out of the frame: the drawn cut-out grows past the edge of a panel with a picture behind. A full screen. Props: images (one: the place behind), title (one to three words), note. times: the title.",
+      "seconds": 3.6,
+      "tall": true,
+      "cutaway": true
+    },
+    {
+      "id": "half-and-picture",
+      "name": "You and the picture",
+      "group": "With your pictures",
+      "piece": "moments/half-and-picture",
+      "images": 1,
+      "description": "The speaker above, a picture of the user's below, split by a slanted gutter; a line on each. A full screen. Props: images (one), one (about the speaker), two (about the picture). times: the picture.",
+      "seconds": 3.8,
+      "tall": true,
+      "cutaway": true
+    },
+    {
+      "id": "place",
+      "name": "Where it happens",
+      "group": "With your pictures",
+      "piece": "moments/place",
+      "images": 1,
+      "description": "Where it happens: the place drawn over the whole frame, the speaker in a round window. A full screen. Props: images (one: the place), place, note. times: the place is named.",
+      "seconds": 3.4,
+      "tall": true,
+      "cutaway": true
+    },
+    {
+      "id": "page-turn",
+      "name": "Pages turn",
+      "group": "With your pictures",
+      "piece": "moments/page-turn",
+      "images": 3,
+      "description": "Pages of a comic turn one after the other, a picture of the user's on each, the speaker below in a corner. A full screen. Props: images (three or four), title, items (a line for each page, may be left out). times: each page.",
+      "seconds": 4.4,
+      "tall": true,
+      "cutaway": true
+    },
+    {
+      "id": "gallery",
+      "name": "Pictures round you",
+      "group": "With your pictures",
+      "piece": "moments/gallery",
+      "images": 4,
+      "description": "The user's pictures fly in and stand round the drawn speaker like panels torn from a page. A full screen. Props: images (four to six), title. times: the title.",
+      "seconds": 3.8,
+      "tall": true,
+      "cutaway": true
+    },
+    {
+      "id": "look-closer",
+      "name": "Look closer",
+      "group": "With your pictures",
+      "piece": "moments/look-closer",
+      "images": 1,
+      "description": "A lens runs over a drawing of the user's picture and shows it in colour under the glass; the speaker is in the corner. A full screen. Props: images (one), label (what to notice), x, y (where the lens stops, 0 to 1). times: the lens stops.",
+      "seconds": 3.8,
+      "tall": true,
+      "cutaway": true
+    }
+  ]
+}

@@ -1,0 +1,198 @@
+{
+  "id": "transitions",
+  "title": "Transitions",
+  "summary": "Eighteen transitions of the theme's own, six for each look. Each is made for one pair of pictures (the speaker, a screen of words or figures, a picture).",
+  "usage": "A plain cut is the default; a transition stands where the thought changes, two or three in 30 seconds. Choose by what is on each side of the cut (the groups) and by the look the video wears (\"variant\"): one made for another look is refused. In a footage storyboard, at the cut where a full-screen cutaway starts or ends, or at a jump cut: \"transitions\": [{\"name\": \"swiped_away\", \"at\": 7.8, \"seconds\": 0.8}]. On a shot (the transition INTO it from the shot before): {\"transition\": {\"name\": \"unlocked\", \"seconds\": 0.8}}. Keep each near the length it names. Shaders: transitions/theme_transitions.py.",
+  "groups": [
+    "Speaker to picture",
+    "Speaker to screen",
+    "Screen to screen",
+    "Screen to picture",
+    "Screen to speaker",
+    "Picture to screen",
+    "Picture to picture",
+    "Picture to speaker"
+  ],
+  "items": [
+    {
+      "id": "swiped_away",
+      "name": "Swiped away",
+      "group": "Speaker to picture",
+      "variant": "glass",
+      "src": "clips/swiped_away.mp4",
+      "portrait": true,
+      "seconds": 0.8,
+      "description": "The picture is a card of a pack and is swiped away; the next one is under it. The signature of the look Liquid glass."
+    },
+    {
+      "id": "unlocked",
+      "name": "Unlocked",
+      "group": "Speaker to picture",
+      "variant": "lock",
+      "src": "clips/unlocked.mp4",
+      "portrait": true,
+      "seconds": 0.8,
+      "description": "The picture is pushed up like a locked screen, and the next one comes forward from under it. The signature of the look Lock screen."
+    },
+    {
+      "id": "bubble_grows",
+      "name": "Bubble grows",
+      "group": "Speaker to picture",
+      "variant": "settings",
+      "src": "clips/bubble_grows.mp4",
+      "portrait": true,
+      "seconds": 0.8,
+      "description": "A bubble under the face opens and grows into the next picture. After a message or a question."
+    },
+    {
+      "id": "bright_panes",
+      "name": "Bright panes",
+      "group": "Speaker to screen",
+      "variant": "glass",
+      "src": "clips/bright_panes.mp4",
+      "portrait": true,
+      "seconds": 0.8,
+      "description": "Four bright panes rise one after another and become the next picture. For a list, a set of things."
+    },
+    {
+      "id": "notices",
+      "name": "Notices",
+      "group": "Speaker to screen",
+      "variant": "lock",
+      "src": "clips/notices.mp4",
+      "portrait": true,
+      "seconds": 0.9,
+      "description": "Dark panes rise one after another, and the last one becomes the next screen. For news, a list, many things at once."
+    },
+    {
+      "id": "sheet_from_below",
+      "name": "Sheet from below",
+      "group": "Speaker to screen",
+      "variant": "settings",
+      "src": "clips/sheet_from_below.mp4",
+      "portrait": true,
+      "seconds": 0.8,
+      "description": "A white sheet with round corners rises from below and becomes the next screen. The signature of the look Settings and chat."
+    },
+    {
+      "id": "ring_of_day",
+      "name": "Ring of the day",
+      "group": "Screen to screen",
+      "variant": "lock",
+      "src": "clips/ring_of_day.mp4",
+      "portrait": true,
+      "seconds": 0.9,
+      "description": "A hand goes round once, the colour behind it and then the next picture. For time, habits, a full day."
+    },
+    {
+      "id": "list_rows",
+      "name": "Rows of the list",
+      "group": "Screen to screen",
+      "variant": "settings",
+      "src": "clips/list_rows.mp4",
+      "portrait": true,
+      "seconds": 0.8,
+      "description": "The rows of a list run in one after another and become the next picture. Before a list or a choice."
+    },
+    {
+      "id": "app_opens",
+      "name": "App opens",
+      "group": "Screen to picture",
+      "variant": "glass",
+      "src": "clips/app_opens.mp4",
+      "portrait": true,
+      "seconds": 0.7,
+      "description": "A small rounded picture grows out of its place to every edge. For: open it and see."
+    },
+    {
+      "id": "flash_on",
+      "name": "Screen lights up",
+      "group": "Screen to picture",
+      "variant": "lock",
+      "src": "clips/flash_on.mp4",
+      "portrait": true,
+      "seconds": 0.9,
+      "description": "It gets dark, a line of light runs across, and the next picture opens out of it. For a reveal."
+    },
+    {
+      "id": "down_the_shade",
+      "name": "Shade comes down",
+      "group": "Screen to speaker",
+      "variant": "lock",
+      "src": "clips/down_the_shade.mp4",
+      "portrait": true,
+      "seconds": 0.7,
+      "description": "A dark shade comes down over the picture and goes on. For a new part."
+    },
+    {
+      "id": "blue_field",
+      "name": "Bright field",
+      "group": "Screen to speaker",
+      "variant": "settings",
+      "src": "clips/blue_field.mp4",
+      "portrait": true,
+      "seconds": 0.7,
+      "description": "A field of the colour passes from the right. For the main thought and the call to act."
+    },
+    {
+      "id": "to_widgets",
+      "name": "Between windows",
+      "group": "Picture to screen",
+      "variant": "glass",
+      "src": "clips/to_widgets.mp4",
+      "portrait": true,
+      "seconds": 0.9,
+      "description": "The picture steps back to a rounded window, the next window slides in and comes up. For examples and options."
+    },
+    {
+      "id": "switched",
+      "name": "Switched on",
+      "group": "Picture to screen",
+      "variant": "settings",
+      "src": "clips/switched.mp4",
+      "portrait": true,
+      "seconds": 0.8,
+      "description": "From the place of a switch the colour opens, and the next picture in it. For a decision, a change."
+    },
+    {
+      "id": "drop_of_glass",
+      "name": "Drop",
+      "group": "Picture to picture",
+      "variant": "glass",
+      "src": "clips/drop_of_glass.mp4",
+      "portrait": true,
+      "seconds": 0.8,
+      "description": "A drop of the bright colour opens from below, and the next picture in it. After a button or a tip."
+    },
+    {
+      "id": "back_a_page",
+      "name": "Back a page",
+      "group": "Picture to picture",
+      "variant": "settings",
+      "src": "clips/back_a_page.mp4",
+      "portrait": true,
+      "seconds": 0.6,
+      "description": "The next picture comes from the left over this one, as when we go back. For: how it was before."
+    },
+    {
+      "id": "two_screens",
+      "name": "Next screen",
+      "group": "Picture to speaker",
+      "variant": "glass",
+      "src": "clips/two_screens.mp4",
+      "portrait": true,
+      "seconds": 0.6,
+      "description": "The next picture pushes this one out, as a finger moves a screen. The quietest one, for every day."
+    },
+    {
+      "id": "sleep",
+      "name": "Screen goes dark",
+      "group": "Picture to speaker",
+      "variant": "lock",
+      "src": "clips/sleep.mp4",
+      "portrait": true,
+      "seconds": 0.8,
+      "description": "The screen goes dark and lights up with the next picture. For a pause, the next day."
+    }
+  ]
+}

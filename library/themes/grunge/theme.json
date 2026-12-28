@@ -1,6 +1,7 @@
 {
   "id": "grunge",
   "title": "Grunge",
+  "retired": true,
   "summary": "A photocopied, hand-torn street-poster look: soot black and bone paper with one hot red-orange and a highlighter lime, heavy grotesque capitals worn like bad print, torn paper, tape, stamps and marker scribbles, all boiling frame by frame like stop-motion. Every texture is generated in code.",
   "preview": ["effects/photocopy + overlays/paper-frame + overlays/ransom", "text/statement", "transitions/stutter_cut", "moments/freeze-name@1.2", "d3/tally", "effects/red_wash + overlays/torn-strip", "transitions/xerox_dissolve", "three/ransom-cubes"],
   "categories": ["overlays", "text", "effects", "transitions", "fonts", "captions", "voiceover", "d3", "three", "lottie"],

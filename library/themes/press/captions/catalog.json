@@ -1,0 +1,163 @@
+{
+  "id": "captions",
+  "title": "Captions",
+  "summary": "Fifteen caption styles, five for each look: a front page, printed dots, a marker that stays on the words. Two rows at most, and one word never takes the whole width.",
+  "usage": "In a storyboard: {\"variant\": \"dots\", \"captions\": \"dotted-plate\"}. A style belongs to one look (\"variant\"): keep to those of the look the video wears. One style for the body of the video and at most one other for a single strong line, on the \"captionTrack\". Styles: library/themes/press/captions/styles.js.",
+  "groups": [
+    "Front page",
+    "Printed dots",
+    "Cuttings"
+  ],
+  "items": [
+    {
+      "id": "first-page",
+      "name": "First page",
+      "group": "Front page",
+      "piece": "captions/first-page",
+      "font": "DM Serif Display",
+      "description": "Serif letters on salmon paper under one firm rule. The everyday style of the look Front page.",
+      "backed": true,
+      "variant": "front"
+    },
+    {
+      "id": "ink-line",
+      "name": "Line in ink",
+      "group": "Front page",
+      "piece": "captions/ink-line",
+      "font": "DM Serif Display",
+      "description": "Salmon paper, a line in the ink of the issue under the word being said. For reviews and reasons.",
+      "backed": true,
+      "variant": "front"
+    },
+    {
+      "id": "leader",
+      "name": "Leading article",
+      "group": "Front page",
+      "piece": "captions/leader",
+      "font": "Source Serif 4",
+      "description": "Small serif letters beside a rule in the colour. The quietest one, for long explanations.",
+      "backed": true,
+      "variant": "front"
+    },
+    {
+      "id": "two-columns",
+      "name": "Two headings",
+      "group": "Front page",
+      "piece": "captions/two-columns",
+      "font": "DM Serif Display",
+      "description": "The first row on paper, the second in white on the ink. For news and what it means.",
+      "backed": true,
+      "variant": "front"
+    },
+    {
+      "id": "page-key",
+      "name": "Main word of the page",
+      "group": "Front page",
+      "piece": "captions/page-key",
+      "font": "DM Serif Display",
+      "description": "The main word large on paper, the others small on the ink over it. For a figure, a name, news.",
+      "backed": true,
+      "variant": "front"
+    },
+    {
+      "id": "dotted-plate",
+      "name": "Plate with dots",
+      "group": "Printed dots",
+      "piece": "captions/dotted-plate",
+      "font": "League Gothic",
+      "description": "Tall letters on a plate of ink, printed dots come up from below. The everyday style of the look Printed dots.",
+      "backed": true,
+      "variant": "dots"
+    },
+    {
+      "id": "second-ink",
+      "name": "Second ink",
+      "group": "Printed dots",
+      "piece": "captions/second-ink",
+      "font": "League Gothic",
+      "description": "White paper, the word being said in a block of the second ink. For lists, lines of a song, launches.",
+      "backed": true,
+      "variant": "dots"
+    },
+    {
+      "id": "dots-rows",
+      "name": "Rows of a poster",
+      "group": "Printed dots",
+      "piece": "captions/dots-rows",
+      "font": "League Gothic",
+      "description": "Each row on a plate of its own ink. For dates, names, this and that.",
+      "backed": true,
+      "variant": "dots"
+    },
+    {
+      "id": "dots-key",
+      "name": "Main word of a poster",
+      "group": "Printed dots",
+      "piece": "captions/dots-key",
+      "font": "League Gothic",
+      "description": "The main word tall and large on the ink, the others small and plain. For an event, a number, a price.",
+      "backed": true,
+      "variant": "dots"
+    },
+    {
+      "id": "one-poster",
+      "name": "One word",
+      "group": "Printed dots",
+      "piece": "captions/one-poster",
+      "font": "League Gothic",
+      "description": "One tall word at a time on the second ink. For hooks and quick lists.",
+      "backed": true,
+      "variant": "dots"
+    },
+    {
+      "id": "marked-word",
+      "name": "Under a marker",
+      "group": "Cuttings",
+      "piece": "captions/marked-word",
+      "font": "Libre Caslon Text",
+      "description": "A cut article; a marker goes over the words as they are said and stays. The everyday style of the look Cuttings.",
+      "backed": true,
+      "variant": "cuttings"
+    },
+    {
+      "id": "circled",
+      "name": "Circled by pen",
+      "group": "Cuttings",
+      "piece": "captions/circled",
+      "font": "Libre Caslon Text",
+      "description": "A cut article; a pen draws a ring round the word being said. For the detail that matters.",
+      "backed": true,
+      "variant": "cuttings"
+    },
+    {
+      "id": "pen-note",
+      "name": "Note by pen",
+      "group": "Cuttings",
+      "piece": "captions/pen-note",
+      "font": "Caveat",
+      "description": "Letters by pen on a strip of paper. For asides, advice, doubts.",
+      "backed": true,
+      "variant": "cuttings"
+    },
+    {
+      "id": "two-cuttings",
+      "name": "Two cuttings",
+      "group": "Cuttings",
+      "piece": "captions/two-cuttings",
+      "font": "Libre Caslon Text",
+      "description": "Each row is a cutting of its own, laid a little askew. For news, facts, this and that.",
+      "backed": true,
+      "variant": "cuttings"
+    },
+    {
+      "id": "cutting-key",
+      "name": "Main word under a marker",
+      "group": "Cuttings",
+      "piece": "captions/cutting-key",
+      "font": "Libre Caslon Text",
+      "description": "The main word large on a cutting with a marker over it, the others by pen. For a name, a date, the point.",
+      "backed": true,
+      "variant": "cuttings"
+    }
+  ]
+}

@@ -1,0 +1,126 @@
+{
+  "id": "transitions",
+  "title": "Transitions",
+  "summary": "Twelve transitions of the theme's own. Each is made for one pair of pictures (the speaker, a screen of words or figures, a picture).",
+  "usage": "A plain cut is the default; a transition stands where the thought changes, two or three in 30 seconds. Choose by what is on each side of the cut (the groups). In a footage storyboard, at the cut where a full-screen cutaway starts or ends, or at a jump cut: \"transitions\": [{\"name\": \"panel_over\", \"at\": 7.8, \"seconds\": 0.7}]. On a shot (the transition INTO it from the shot before): {\"transition\": {\"name\": \"right_to_left\", \"seconds\": 0.7}}. Keep each near the length it names. Shaders: transitions/theme_transitions.py.",
+  "groups": [
+    "Speaker to picture",
+    "Speaker to screen",
+    "Screen to screen",
+    "Screen to picture",
+    "Screen to speaker",
+    "Picture to screen",
+    "Picture to picture",
+    "Picture to speaker"
+  ],
+  "items": [
+    {
+      "id": "speed_lines",
+      "name": "Speed lines",
+      "group": "Speaker to picture",
+      "src": "clips/speed_lines.mp4",
+      "portrait": true,
+      "seconds": 0.7,
+      "description": "The picture shoots off sideways in lines of speed, and the next one stops dead in its place. For \"straight to\"."
+    },
+    {
+      "id": "cry_open",
+      "name": "A cry",
+      "group": "Speaker to picture",
+      "src": "clips/cry_open.mp4",
+      "portrait": true,
+      "seconds": 0.9,
+      "description": "A jagged white burst jumps out and the next picture opens inside it. For a surprise."
+    },
+    {
+      "id": "through_page",
+      "name": "Through the page",
+      "group": "Speaker to picture",
+      "src": "clips/through_page.mp4",
+      "portrait": true,
+      "seconds": 1.1,
+      "description": "The filmed picture is printed as a page, the page changes, and the next one comes into colour. The idea of the theme."
+    },
+    {
+      "id": "screen",
+      "name": "Screen of dots",
+      "group": "Speaker to screen",
+      "src": "clips/screen.mp4",
+      "portrait": true,
+      "seconds": 0.9,
+      "description": "A screen of black dots thickens until the page is black, and thins out over the next picture."
+    },
+    {
+      "id": "attention",
+      "name": "Attention",
+      "group": "Speaker to screen",
+      "src": "clips/attention.mp4",
+      "portrait": true,
+      "seconds": 0.8,
+      "description": "Lines of attention rush in from the edges and out again: what comes next matters."
+    },
+    {
+      "id": "three_slabs",
+      "name": "Three slabs",
+      "group": "Screen to screen",
+      "src": "clips/three_slabs.mp4",
+      "portrait": true,
+      "seconds": 0.8,
+      "description": "Three slabs, black, white and the colour, cross on a slant with the next picture behind them."
+    },
+    {
+      "id": "black_beat",
+      "name": "Black beat",
+      "group": "Screen to picture",
+      "src": "clips/black_beat.mp4",
+      "portrait": true,
+      "seconds": 0.8,
+      "description": "A black shutter falls on a slant, holds for a breath and goes on down. For a serious turn."
+    },
+    {
+      "id": "panel_over",
+      "name": "A panel slides over",
+      "group": "Screen to speaker",
+      "src": "clips/panel_over.mp4",
+      "portrait": true,
+      "seconds": 0.7,
+      "description": "A slanted panel with a white gutter slides over the picture and becomes the whole page. The everyday one."
+    },
+    {
+      "id": "struck",
+      "name": "Struck",
+      "group": "Screen to speaker",
+      "src": "clips/struck.mp4",
+      "portrait": true,
+      "seconds": 0.6,
+      "description": "For one beat the picture is ink on the colour of the set, then the next one stands there. For a blow or a punch line."
+    },
+    {
+      "id": "narrow_panel",
+      "name": "A narrow panel",
+      "group": "Picture to screen",
+      "src": "clips/narrow_panel.mp4",
+      "portrait": true,
+      "seconds": 1.0,
+      "description": "A narrow panel opens across the middle, holds as if someone looked up, and grows to the whole page."
+    },
+    {
+      "id": "slash",
+      "name": "One stroke",
+      "group": "Picture to picture",
+      "src": "clips/slash.mp4",
+      "portrait": true,
+      "seconds": 0.7,
+      "description": "One stroke of light across the picture, and it opens into the next one. For a decision."
+    },
+    {
+      "id": "right_to_left",
+      "name": "Right to left",
+      "group": "Picture to picture",
+      "src": "clips/right_to_left.mp4",
+      "portrait": true,
+      "seconds": 0.8,
+      "description": "The eye goes over the page the way a manga is read, from right to left."
+    }
+  ]
+}

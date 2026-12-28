@@ -1,0 +1,161 @@
+{
+  "id": "captions",
+  "title": "Captions",
+  "summary": "Fifteen caption styles, five for each look: black strips, tape with a marker on it, torn posters. Two rows at most, and one word never takes the whole width.",
+  "usage": "In a storyboard: {\"variant\": \"tape\", \"captions\": \"taped-line\"}. A style belongs to one look (\"variant\"): keep to those of the look the video wears. One style for the body of the video and at most one other for a single strong line, on the \"captionTrack\". Styles: library/themes/grit/captions/styles.js.",
+  "groups": [
+    "Photocopy",
+    "Tape and marker",
+    "Torn posters"
+  ],
+  "items": [
+    {
+      "id": "copied-strips",
+      "name": "Black strips",
+      "group": "Photocopy",
+      "piece": "captions/copied-strips",
+      "font": "Anton",
+      "description": "Each row on a black strip from a copier, a little askew. The everyday style of the look Photocopy.",
+      "backed": true,
+      "variant": "zine"
+    },
+    {
+      "id": "typed-scrap",
+      "name": "Typed scrap",
+      "group": "Photocopy",
+      "piece": "captions/typed-scrap",
+      "font": "Special Elite",
+      "description": "Typewriter letters on a torn piece of white paper. For long explanations and quotes.",
+      "backed": true,
+      "variant": "zine"
+    },
+    {
+      "id": "blacked-in",
+      "name": "Black block",
+      "group": "Photocopy",
+      "piece": "captions/blacked-in",
+      "font": "Anton",
+      "description": "White paper, the word being said turned to white on black. For arguments and lists.",
+      "backed": true,
+      "variant": "zine"
+    },
+    {
+      "id": "copied-key",
+      "name": "Main word on a strip",
+      "group": "Photocopy",
+      "piece": "captions/copied-key",
+      "font": "Anton",
+      "description": "The main word large on a black strip, the others typed small on paper. For the point, a name, a number.",
+      "backed": true,
+      "variant": "zine"
+    },
+    {
+      "id": "one-strip",
+      "name": "One word",
+      "group": "Photocopy",
+      "piece": "captions/one-strip",
+      "font": "Anton",
+      "description": "One word at a time on a black strip. For hooks and quick lists.",
+      "backed": true,
+      "variant": "zine"
+    },
+    {
+      "id": "taped-line",
+      "name": "Strip of tape",
+      "group": "Tape and marker",
+      "piece": "captions/taped-line",
+      "font": "Permanent Marker",
+      "description": "A marker on a strip of bright tape with toothed ends. The everyday style of the look Tape and marker.",
+      "backed": true,
+      "variant": "tape"
+    },
+    {
+      "id": "two-tapes",
+      "name": "Two strips of tape",
+      "group": "Tape and marker",
+      "piece": "captions/two-tapes",
+      "font": "Permanent Marker",
+      "description": "Each row on tape of its own colour, laid askew. For this and that, lists, before and after.",
+      "backed": true,
+      "variant": "tape"
+    },
+    {
+      "id": "marker-line",
+      "name": "Underlined with a marker",
+      "group": "Tape and marker",
+      "piece": "captions/marker-line",
+      "font": "Permanent Marker",
+      "description": "White marker on the picture itself, a bright stroke under the word being said. For a plain background.",
+      "variant": "tape"
+    },
+    {
+      "id": "road-case",
+      "name": "Label on a case",
+      "group": "Tape and marker",
+      "piece": "captions/road-case",
+      "font": "Barlow Condensed",
+      "description": "Narrow letters on black, the word being said on tape. For sport, work, explaining.",
+      "backed": true,
+      "variant": "tape"
+    },
+    {
+      "id": "taped-key",
+      "name": "Main word on tape",
+      "group": "Tape and marker",
+      "piece": "captions/taped-key",
+      "font": "Permanent Marker",
+      "description": "The main word large on tape, the others small over it. For the point, a price, an exercise.",
+      "backed": true,
+      "variant": "tape"
+    },
+    {
+      "id": "torn-poster",
+      "name": "Torn poster",
+      "group": "Torn posters",
+      "piece": "captions/torn-poster",
+      "font": "Stardos Stencil",
+      "description": "Stencil letters on a torn sheet of a poster. The everyday style of the look Torn posters.",
+      "backed": true,
+      "variant": "street"
+    },
+    {
+      "id": "pasted-over",
+      "name": "Pasted one over another",
+      "group": "Torn posters",
+      "piece": "captions/pasted-over",
+      "font": "Stardos Stencil",
+      "description": "Each row on a poster of its own, the second one in the colour. For news, dates, this and that.",
+      "backed": true,
+      "variant": "street"
+    },
+    {
+      "id": "through-stencil",
+      "name": "Through a stencil",
+      "group": "Torn posters",
+      "piece": "captions/through-stencil",
+      "font": "Stardos Stencil",
+      "description": "White stencil letters on the picture itself, the word being said in the bright colour. For a plain background.",
+      "variant": "street"
+    },
+    {
+      "id": "street-key",
+      "name": "Main word on a poster",
+      "group": "Torn posters",
+      "piece": "captions/street-key",
+      "font": "Stardos Stencil",
+      "description": "The main word large on a torn poster in the colour, the others small over it. For an event, a place, a price.",
+      "backed": true,
+      "variant": "street"
+    },
+    {
+      "id": "wall-notice",
+      "name": "Notice on a wall",
+      "group": "Torn posters",
+      "piece": "captions/wall-notice",
+      "font": "Barlow Condensed",
+      "description": "Narrow letters on a dark torn strip. The quietest one, for long explanations.",
+      "backed": true,
+      "variant": "street"
+    }
+  ]
+}

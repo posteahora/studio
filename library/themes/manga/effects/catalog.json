@@ -1,0 +1,93 @@
+{
+  "id": "effects",
+  "title": "Filters",
+  "summary": "Ten filters: three grades for a whole video, and seven in which the world goes to ink and dots while the person stays in colour. A filter adds no things of its own.",
+  "usage": "Every video takes one grade as its look: \"footage\": {\"look\": {\"name\": \"grey_world\", \"amount\": 1}}. A moment has a reason in the words, one or two in a video, never two at once: {\"name\": \"world_to_page\", \"at\": 2.4, \"seconds\": 2.6, \"where\": \"all\", \"amount\": 1}. They come, hold and go within their seconds: give them 2 to 4, those of \"A moment\" about 1. They take their colours from the set the video wears.",
+  "groups": [
+    "Whole video",
+    "One phrase",
+    "A moment"
+  ],
+  "items": [
+    {
+      "id": "grade_clean",
+      "name": "Daylight",
+      "group": "Whole video",
+      "src": "clips/grade_clean.mp4",
+      "portrait": true,
+      "description": "The one to start with, for any video: brings the face up to a good level and takes out the camera's cast, leaves skin alone."
+    },
+    {
+      "id": "grey_world",
+      "name": "Grey world",
+      "group": "Whole video",
+      "src": "clips/grey_world.mp4",
+      "portrait": true,
+      "description": "The room is black and white, light and even, the person in colour, as filmed. The look of the theme, also for a cluttered room."
+    },
+    {
+      "id": "page_world",
+      "name": "The room is a page",
+      "group": "Whole video",
+      "src": "clips/page_world.mp4",
+      "portrait": true,
+      "description": "The room is a manga page, ink and dots, from the first second to the last; the person stays filmed, in colour. For short, loud videos."
+    },
+    {
+      "id": "world_to_page",
+      "name": "The world turns to ink",
+      "group": "One phrase",
+      "src": "clips/world_to_page.mp4",
+      "portrait": true,
+      "description": "Ink and dots run over the room from the middle to the edges; the person stays in colour. For the main thought."
+    },
+    {
+      "id": "hero_in_colour",
+      "name": "Hero in colour",
+      "group": "One phrase",
+      "src": "clips/hero_in_colour.mp4",
+      "portrait": true,
+      "description": "The person becomes a drawing in full colour on a black and white page. For the turn of the story."
+    },
+    {
+      "id": "one_colour",
+      "name": "One colour",
+      "group": "One phrase",
+      "src": "clips/one_colour.mp4",
+      "portrait": true,
+      "description": "The room is printed in dots of the one colour of the set on white. For a cheerful point or a result."
+    },
+    {
+      "id": "black_page",
+      "name": "Black page",
+      "group": "One phrase",
+      "src": "clips/black_page.mp4",
+      "portrait": true,
+      "description": "The page turns black and the room is left in fine white lines. For a mistake, a doubt, a dark thought."
+    },
+    {
+      "id": "pencil_room",
+      "name": "Not drawn yet",
+      "group": "One phrase",
+      "src": "clips/pencil_room.mp4",
+      "portrait": true,
+      "description": "The room is left as a pencil sketch on white. For a plan, an idea, a beginning."
+    },
+    {
+      "id": "rush_past",
+      "name": "Rushes past",
+      "group": "A moment",
+      "src": "clips/rush_past.mp4",
+      "portrait": true,
+      "description": "The black and white room rushes past behind the person's head. For speed, a race, a sudden decision."
+    },
+    {
+      "id": "whole_page",
+      "name": "The whole page",
+      "group": "A moment",
+      "src": "clips/whole_page.mp4",
+      "portrait": true,
+      "description": "Everything is a printed page for a moment, the person too. For a shock or a punch line; give it a second."
+    }
+  ]
+}

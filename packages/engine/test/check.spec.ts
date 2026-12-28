@@ -419,3 +419,77 @@ describe('custom themes', () => {
     expect(check({ ...faceless, ads: 'yes' }).problems).toEqual([expect.stringMatching(/"ads" is true/)]);
   });
 });
+
+describe('a storyboard that is too large', () => {
+  const video = (more: object) => ({ ...copy(talkingHead), sections: undefined, ...more }) as unknown as Storyboard;
+  const moments = (n: number) => Array.from({ length: n }, (_, i) => ({ piece: 'moments/feed', start: i * 3, end: i * 3 + 3, cutaway: true }));
+
+  it('is refused by its size, before the checks that compare every entry with every other', () => {
+    const started = performance.now();
+    const { problems } = check(video({ footage: { file: 'footage.mp4', duration: 7000 }, overlays: moments(10_000) }));
+    expect(problems).toEqual([expect.stringContaining('"overlays" has 10000 entries')]);
+    expect(performance.now() - started).toBeLessThan(500);
+  });
+
+  it('is refused for a clip length no video has, whatever type it is written in', () => {
+    const lasting = (duration: unknown) => check(video({ footage: { file: 'footage.mp4', duration } })).problems;
+    expect(lasting(1e9)).toEqual([expect.stringContaining('a clip is at most 7200 s')]);
+    for (const duration of ['1000000000', [3_000_000], null]) expect(lasting(duration)).toEqual([expect.stringContaining('as a number')]);
+  });
+
+  it('is refused for its shots, with footage or without, and for the beats of its plan', () => {
+    const shots = Array.from({ length: 301 }, () => ({}));
+    expect(check(video({ shots })).problems).toEqual([expect.stringContaining('"shots" has 301 entries')]);
+    expect(check({ ...copy(faceless), shots } as unknown as Storyboard).problems).toEqual([expect.stringContaining('"shots" has 301 entries')]);
+    expect(check(video({ plan: 'plan.json' }), { plan: { beats: shots } }).problems).toEqual([expect.stringContaining('"beats" has 301 entries: a plan')]);
+  });
+
+  it('is refused for long names, long texts and too many values, however deep', () => {
+    expect(check(video({ overlays: [{ piece: 'x'.repeat(201), start: 1, end: 2 }] })).problems).toEqual([expect.stringContaining('"piece" holds 201 characters')]);
+    expect(check(video({ title: 'x'.repeat(10_001) })).problems).toEqual([expect.stringContaining('"title" holds 10001 characters')]);
+    const deep = Array.from({ length: 300 }, () => Array.from({ length: 101 }, () => 1));
+    expect(check(video({ props: { deep } })).problems).toEqual([expect.stringContaining('more than 30000 values')]);
+  });
+
+  it('is refused for a list where a name goes, which every message would repeat', () => {
+    const shot = { id: ['a', 'b'], candidates: Array(3).fill(null) };
+    expect(check({ ...copy(faceless), shots: [shot] } as unknown as Storyboard).problems).toEqual(['"id" is a text, not a list.']);
+    expect(check({ ...copy(faceless), shots: [{ id: 'a', candidates: Array(301).fill(null) }] } as unknown as Storyboard).problems).toEqual([expect.stringContaining('"candidates" has 301 entries')]);
+  });
+
+  it('is refused for a time that is not a number, and for too much text in all', () => {
+    const captionTrack = (start: unknown) => check(video({ captionTrack: [{ start, end: 5, hide: true }] })).problems;
+    for (const start of ['1', `${' '.repeat(9000)}1`, [1]]) expect(captionTrack(start)).toEqual([expect.stringContaining('"start" is a number, not')]);
+    expect(check({ ...copy(faceless), lead: '0.1' } as unknown as Storyboard).problems).toEqual(['"lead" is a number, not the text "0.1".']);
+    expect(check(video({ notes: Array(31).fill('x'.repeat(10_000)) })).problems).toEqual([expect.stringContaining('more than 300000 characters')]);
+  });
+
+  it('is read quickly when its narration is a long run of punctuation', () => {
+    const shot = copy(faceless).shots[0]!;
+    const shots = Array.from({ length: 27 }, (_, i) => ({ ...shot, id: `s${i}`, narration: `${','.repeat(9_900)}a` }));
+    const started = performance.now();
+    check({ ...copy(faceless), plan: undefined, sections: undefined, shots } as unknown as Storyboard);
+    expect(performance.now() - started).toBeLessThan(1000);
+  });
+
+  it('is not refused for the lists that go word by word, which a long talk fills', () => {
+    const { problems } = check(video({ captionBreaks: Array.from({ length: 400 }, (_, i) => i + 1) }));
+    expect(problems.join()).not.toMatch(/entries/);
+  });
+
+  it('gets the first problems, not a page of thousands', () => {
+    const overlays = Array.from({ length: 300 }, () => ({ piece: 'moments/none', start: 1, end: 5 }));
+    const { problems } = check(video({ overlays }));
+    expect(problems.length).toBeLessThanOrEqual(201);
+    expect(problems.join('').length).toBeLessThan(101_000);
+    expect(problems.at(-1)).toMatch(/^And \d+ more problems/);
+  });
+
+  it('refuses an idea that would take a list over the limit, as the pipeline does', () => {
+    const sections = [{ id: 'one', title: 'One', start: 0, end: 400 }, { id: 'two', title: 'Two', start: 400, end: 900 }];
+    const zooms = (n: number, from: number) => Array.from({ length: n }, (_, i) => ({ start: from + i, end: from + i + 1, scale: 1.05 }));
+    const idea = { section: 'one', id: 'more', title: 'More', why: 'More.', change: { zooms: zooms(1, 5) } };
+    const { problems } = check(video({ footage: { file: 'footage.mp4', duration: 900, uncut: true }, overlays: [], layouts: undefined, transitions: [], captionTrack: undefined, sections, zooms: zooms(300, 401), ideas: [idea] }), { made: true });
+    expect(problems).toEqual([expect.stringContaining('once chosen: "zooms" has 301 entries')]);
+  });
+});

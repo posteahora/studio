@@ -1,0 +1,198 @@
+{
+  "id": "transitions",
+  "title": "Transitions",
+  "summary": "Eighteen transitions of the theme's own, six for each look. Each is made for one pair of pictures (the speaker, a screen of words or figures, a picture).",
+  "usage": "A plain cut is the default; a transition stands where the thought changes, two or three in 30 seconds. Choose by what is on each side of the cut (the groups) and by the look the video wears (\"variant\"): one made for another look is refused. In a footage storyboard, at the cut where a full-screen cutaway starts or ends, or at a jump cut: \"transitions\": [{\"name\": \"photo_laid\", \"at\": 7.8, \"seconds\": 0.9}]. On a shot (the transition INTO it from the shot before): {\"transition\": {\"name\": \"film_runs\", \"seconds\": 1.0}}. Keep each near the length it names. Shaders: transitions/theme_transitions.py.",
+  "groups": [
+    "Speaker to picture",
+    "Speaker to screen",
+    "Screen to screen",
+    "Screen to picture",
+    "Screen to speaker",
+    "Picture to screen",
+    "Picture to picture",
+    "Picture to speaker"
+  ],
+  "items": [
+    {
+      "id": "photo_laid",
+      "name": "Photograph laid down",
+      "group": "Speaker to picture",
+      "variant": "prints",
+      "src": "clips/photo_laid.mp4",
+      "portrait": true,
+      "seconds": 0.9,
+      "description": "The next picture is an instant photograph: it is laid over this one, straightens and fills the frame. The signature of the look Instant photographs."
+    },
+    {
+      "id": "film_runs",
+      "name": "Film runs on",
+      "group": "Speaker to picture",
+      "variant": "film",
+      "src": "clips/film_runs.mp4",
+      "portrait": true,
+      "seconds": 1.0,
+      "description": "The picture is a frame on a strip of film: the strip runs on by one, and the next frame fills the screen. The signature of the look Film strip."
+    },
+    {
+      "id": "sun_moves",
+      "name": "Sun moves over",
+      "group": "Speaker to picture",
+      "variant": "sunlit",
+      "src": "clips/sun_moves.mp4",
+      "portrait": true,
+      "seconds": 1.1,
+      "description": "Light from a window moves over the frame, and where it has passed there is the next picture. The signature of the look Sunlit wall."
+    },
+    {
+      "id": "album_page",
+      "name": "Page of an album",
+      "group": "Speaker to screen",
+      "variant": "prints",
+      "src": "clips/album_page.mp4",
+      "portrait": true,
+      "seconds": 0.8,
+      "description": "The page of an album is turned. For a new part of the story."
+    },
+    {
+      "id": "light_leak",
+      "name": "Light on the film",
+      "group": "Speaker to screen",
+      "variant": "film",
+      "src": "clips/light_leak.mp4",
+      "portrait": true,
+      "seconds": 0.9,
+      "description": "Warm light runs over the film, and the next picture is behind it. For a new part, a change of place."
+    },
+    {
+      "id": "soft_hills",
+      "name": "Soft shadow",
+      "group": "Speaker to screen",
+      "variant": "sunlit",
+      "src": "clips/soft_hills.mp4",
+      "portrait": true,
+      "seconds": 1.0,
+      "description": "Two soft shapes in warm tones rise over the picture, and the next one after them. For evening, home, care."
+    },
+    {
+      "id": "shutter_closes",
+      "name": "Shutter",
+      "group": "Screen to screen",
+      "variant": "film",
+      "src": "clips/shutter_closes.mp4",
+      "portrait": true,
+      "seconds": 0.7,
+      "description": "A dark shutter closes over the picture and opens on the next one. For another place, another day."
+    },
+    {
+      "id": "from_the_album",
+      "name": "Out of the album",
+      "group": "Screen to picture",
+      "variant": "prints",
+      "src": "clips/from_the_album.mp4",
+      "portrait": true,
+      "seconds": 0.9,
+      "description": "Linen comes, a photograph opens on it and grows to every edge. From words to a picture."
+    },
+    {
+      "id": "sun_disc",
+      "name": "Disc of the sun",
+      "group": "Screen to picture",
+      "variant": "sunlit",
+      "src": "clips/sun_disc.mp4",
+      "portrait": true,
+      "seconds": 0.8,
+      "description": "A warm disc grows from behind the head, and the next picture in it. For a good turn, a result."
+    },
+    {
+      "id": "soft_linen",
+      "name": "Linen",
+      "group": "Screen to speaker",
+      "variant": "prints",
+      "src": "clips/soft_linen.mp4",
+      "portrait": true,
+      "seconds": 0.8,
+      "description": "The picture goes into the pale tone of linen, and the next one comes out of it. For a pause, a memory."
+    },
+    {
+      "id": "plaster_wall",
+      "name": "Plaster wall",
+      "group": "Screen to speaker",
+      "variant": "sunlit",
+      "src": "clips/plaster_wall.mp4",
+      "portrait": true,
+      "seconds": 0.8,
+      "description": "A pale wall rises over the picture and goes on up. For a new part."
+    },
+    {
+      "id": "frames_beside",
+      "name": "Contact sheet",
+      "group": "Picture to screen",
+      "variant": "film",
+      "src": "clips/frames_beside.mp4",
+      "portrait": true,
+      "seconds": 0.9,
+      "description": "The picture steps back to a small frame, the next one slides in beside it and comes up. For choices and examples."
+    },
+    {
+      "id": "curtain",
+      "name": "Curtain",
+      "group": "Picture to screen",
+      "variant": "sunlit",
+      "src": "clips/curtain.mp4",
+      "portrait": true,
+      "seconds": 0.8,
+      "description": "Two pale curtains close over the picture and open on the next one. For: and here is how it looks."
+    },
+    {
+      "id": "pile_of_photos",
+      "name": "Pile of photographs",
+      "group": "Picture to picture",
+      "variant": "prints",
+      "src": "clips/pile_of_photos.mp4",
+      "portrait": true,
+      "seconds": 0.8,
+      "description": "The picture is the top one of a pile; it is taken off, and the next one is under it. For a set of memories, examples."
+    },
+    {
+      "id": "frame_by_frame",
+      "name": "Frame by frame",
+      "group": "Picture to picture",
+      "variant": "film",
+      "src": "clips/frame_by_frame.mp4",
+      "portrait": true,
+      "seconds": 0.7,
+      "description": "Two frames pass with the dark edge of the film between them. For one thing after another."
+    },
+    {
+      "id": "bright_day",
+      "name": "Bright day",
+      "group": "Picture to picture",
+      "variant": "sunlit",
+      "src": "clips/bright_day.mp4",
+      "portrait": true,
+      "seconds": 0.8,
+      "description": "The picture goes into warm light, and the next one comes out of it. For a pause, a wish."
+    },
+    {
+      "id": "next_photo",
+      "name": "Next photograph",
+      "group": "Picture to speaker",
+      "variant": "prints",
+      "src": "clips/next_photo.mp4",
+      "portrait": true,
+      "seconds": 0.6,
+      "description": "The next photograph pushes this one out. The quietest one, for every day."
+    },
+    {
+      "id": "film_line",
+      "name": "Edge of a frame",
+      "group": "Picture to speaker",
+      "variant": "film",
+      "src": "clips/film_line.mp4",
+      "portrait": true,
+      "seconds": 0.6,
+      "description": "A thin line goes up the frame and leaves the next picture behind it. The quietest one, for every day."
+    }
+  ]
+}

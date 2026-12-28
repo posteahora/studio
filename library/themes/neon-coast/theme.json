@@ -1,6 +1,7 @@
 {
   "id": "neon-coast",
   "title": "Neon Coast",
+  "retired": true,
   "summary": "A neon coast at dusk: tilted panels with cut corners on a black page, each framed by a dark edge and a thin light rim; tall layered lettering with a dark extruded edge, a light rim and a sunset fill; violet-to-orange skies, palm silhouettes, lit skylines and neon script. All original artwork drawn in code.",
   "preview": ["effects/comic_ink + panels/split", "text/big-number", "transitions/sunset_blinds", "moments/freeze-name@1.2", "d3/speedo", "effects/pop_flash + panels/heat", "transitions/sun_burn", "three/coast-skyline"],
   "categories": [
