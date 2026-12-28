@@ -30,7 +30,7 @@ describe('built-in catalog', () => {
     expect(catalog.get('shared')?.categories.find((c) => c.id === 'sfx')?.items).toHaveLength(29);
     expect(catalog.get('ui/claude')?.kind).toBe('kit');
     // Only some themes read their palette from theme.json; the catalog says which.
-    expect(themes.filter((collection) => collection.recolorable).map((collection) => collection.slug).sort()).toEqual(['blank', 'editorial', 'phosphor']);
+    expect(themes.filter((collection) => collection.recolorable).map((collection) => collection.slug).sort()).toEqual(['blank']);
   });
 
   it('gives every theme on the page a cover and a clip for its card (npm run theme:reel)', () => {
@@ -62,7 +62,7 @@ describe('built-in catalog', () => {
   });
 
   it('keeps a retired theme for the videos made in it, and offers it to nobody', () => {
-    for (const slug of ['minimal', 'cobalt', 'lines-of-light', 'psychedelic', 'tech', 'grunge', 'collage', 'newsprint', 'lifestyle', 'historical']) {
+    for (const slug of ['minimal', 'cobalt', 'lines-of-light', 'psychedelic', 'tech', 'grunge', 'collage', 'newsprint', 'lifestyle', 'historical', 'futuristic', 'phosphor', 'neon-coast', 'editorial', 'fashion', 'glass', 'chalkboard', 'horror']) {
       expect(catalog.all().some((collection) => collection.slug === slug), slug).toBe(false);
       expect(catalog.get(slug)?.categories.length, slug).toBeGreaterThan(0);
     }
@@ -124,7 +124,7 @@ describe('skills', () => {
   it('names only playbooks that are served, in each theme\'s rules', () => {
     const served = new Set(builtinCatalog.skills.map((skill) => skill.id));
     let named = 0;
-    for (const collection of catalog.all().filter((entry) => entry.kind === 'theme' && entry.rules)) {
+    for (const collection of builtinCatalog.collections.filter((entry) => entry.kind === 'theme' && entry.rules)) {
       for (const mention of collection.rules!.matchAll(/(?:playbooks?|skills?) ((?:`[a-z-]+`(?:,? and |, )?)+)|`([a-z-]+)` (?:playbook|skill)\b/g)) {
         for (const id of [...(mention[1] ?? '').matchAll(/`([a-z-]+)`/g)].map((name) => name[1]!).concat(mention[2] ?? [])) {
           named += 1;

@@ -1,6 +1,7 @@
 {
   "id": "futuristic",
   "title": "Futuristic",
+  "retired": true,
   "summary": "A sci-fi interface look: thin glowing line-work, notched frames, corner brackets and small mono readouts in cyan with magenta and amber accents.",
   "preview": ["effects/hologram + hud/face-lock + hud/progress", "text/ring-statement", "transitions/luma_melt", "effects/edge_hud + captions/cells", "d3/spectrum", "effects/cyber_poster + hud/viewfinder", "transitions/cube_spin", "three/neon-terrain"],
   "categories": [

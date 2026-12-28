@@ -182,6 +182,10 @@ THEMES = {
     'press': theme('paper', 'gate', 'typewriter', 'wood', 440, ('Sheet off the press', 'Printing press', 'Typesetter', 'Newsroom chime'), OPEN, ('room', .14), (380, 3400), heft=(0.85, 1)),
     'days': theme('gliss', 'soft', 'relay', 'felt', 349.23, ('Strum by the window', 'Album shut', 'Camera button', 'Home piano'), MAJOR, ('room', .22), (330, 3600), heft=(0.95, 0.85)),
     'archive': theme('reel', 'drum', 'paper', 'felt', 293.66, ('Projector starts', 'Drum of a march', 'Page of a file', 'Piano in a hall'), MINOR, ('hall', .3), (280, 2600), heft=(0.85, 0.85)),
+    'signal': theme('beam', 'pulse', 'key', 'fm', 554.37, ('Beam of a scanner', 'Machine wakes', 'Key of a terminal', 'Radar note'), OPEN, ('echo', .2), (420, 4200), heft=(1.05, 0.9)),
+    'gloss': theme('air', 'soft', 'glass', 'felt', 415.3, ('Silk drawn aside', 'Jewel case shut', 'Ring on glass', 'Grand piano'), MINOR, ('hall', .24), (300, 4000), heft=(0.9, 0.9)),
+    'lesson': theme('chalk', 'wood', 'wood', 'bell', 523.25, ('Chalk on the board', 'Desk lid', 'Pointer tap', 'School bell'), MAJOR, ('room', .22), (850, 5200), heft=(0.95, 1.05)),
+    'midnight': theme('backwards', 'deep', 'relay', 'ghost', 233.08, ('Wind drawn in', 'Door in the cellar', 'Light switch', 'Voice in the fog'), (0, 1, 6, 12), ('hall', .45), (170, 2100), heft=(0.85, 0.65)),
 }
 
 def build(p, seed):

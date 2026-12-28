@@ -1,0 +1,110 @@
+{
+  "id": "effects",
+  "title": "Filters",
+  "summary": "Twelve filters: four grades for a whole video, and the rest for a phrase or a moment. In a grade the face keeps its live, natural light and colour. A filter adds no things of its own.",
+  "usage": "Every video takes one grade as its look: \"footage\": {\"look\": {\"name\": \"screen_glow\", \"amount\": 1}}; \"sea_evening\" goes with the look \"coast\". A moment has a reason in the words, one or two in a video, never two at once: {\"name\": \"on_a_display\", \"at\": 2.4, \"seconds\": 2.6, \"where\": \"all\", \"amount\": 1}. They come, hold and go within their seconds: give them 2 to 4. They take their colours from the set the video wears. Any look of the theme takes any of them.",
+  "groups": [
+    "Whole video",
+    "One phrase",
+    "A moment",
+    "Frosted glass"
+  ],
+  "items": [
+    {
+      "id": "grade_clean",
+      "name": "Clean light",
+      "group": "Whole video",
+      "src": "clips/grade_clean.mp4",
+      "portrait": true,
+      "description": "The clip put right and nothing more: its cast taken out, the face brought up, a little depth."
+    },
+    {
+      "id": "screen_glow",
+      "name": "Light of a screen",
+      "group": "Whole video",
+      "src": "clips/screen_glow.mp4",
+      "portrait": true,
+      "description": "The room steps back into the cool light of a screen; the face keeps its natural light and colour."
+    },
+    {
+      "id": "dark_desk",
+      "name": "Desk at night",
+      "group": "Whole video",
+      "src": "clips/dark_desk.mp4",
+      "portrait": true,
+      "description": "It gets dark in the room, as at a desk at night; the face stays light."
+    },
+    {
+      "id": "sea_evening",
+      "name": "Evening by the sea",
+      "group": "Whole video",
+      "src": "clips/sea_evening.mp4",
+      "portrait": true,
+      "description": "Warm low light from one side and a quiet room; the face stays natural."
+    },
+    {
+      "id": "on_a_display",
+      "name": "On a display",
+      "group": "One phrase",
+      "src": "clips/on_a_display.mp4",
+      "portrait": true,
+      "description": "The picture turns into one cool colour, as on a display, and comes back. The signature of the theme."
+    },
+    {
+      "id": "amber_display",
+      "name": "Warm display",
+      "group": "One phrase",
+      "src": "clips/amber_display.mp4",
+      "portrait": true,
+      "description": "The picture turns into one warm colour, as on an old display. For the past, a note, a joke."
+    },
+    {
+      "id": "screen_wall",
+      "name": "Dark screen behind",
+      "group": "One phrase",
+      "src": "clips/screen_wall.mp4",
+      "portrait": true,
+      "description": "The room becomes a dark screen behind the person. For figures, a serious line."
+    },
+    {
+      "id": "signal_wall",
+      "name": "Lit wall behind",
+      "group": "One phrase",
+      "src": "clips/signal_wall.mp4",
+      "portrait": true,
+      "description": "The room becomes a wall in the colour of the theme. For the main thought."
+    },
+    {
+      "id": "scanned",
+      "name": "Scanned",
+      "group": "A moment",
+      "src": "clips/scanned.mp4",
+      "portrait": true,
+      "description": "A lit line passes over a one-colour picture, and the live colour comes after it. For a check, a proof."
+    },
+    {
+      "id": "camera_window",
+      "name": "Window of a camera",
+      "group": "A moment",
+      "src": "clips/camera_window.mp4",
+      "portrait": true,
+      "description": "The speaker stays bright in a window, and it gets dark round it."
+    },
+    {
+      "id": "glass_right",
+      "name": "Glass on the right",
+      "group": "Frosted glass",
+      "src": "clips/glass_right.mp4",
+      "portrait": true,
+      "description": "Frosted glass slides in from the right to the middle, and the person makes room for it. Words, a table or a list stand on the glass."
+    },
+    {
+      "id": "glass_below",
+      "name": "Glass below",
+      "group": "Frosted glass",
+      "src": "clips/glass_below.mp4",
+      "portrait": true,
+      "description": "Frosted glass rises to the chest; the head stays clear."
+    }
+  ]
+}

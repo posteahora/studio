@@ -1,0 +1,198 @@
+{
+  "id": "transitions",
+  "title": "Transitions",
+  "summary": "Eighteen transitions of the theme's own, six for each look. Each is made for one pair of pictures (the speaker, a screen of words or figures, a picture).",
+  "usage": "A plain cut is the default; a transition stands where the thought changes, two or three in 30 seconds. Choose by what is on each side of the cut (the groups) and by the look the video wears (\"variant\"): one made for another look is refused. In a footage storyboard, at the cut where a full-screen cutaway starts or ends, or at a jump cut: \"transitions\": [{\"name\": \"fog_comes\", \"at\": 7.8, \"seconds\": 1.1}]. On a shot (the transition INTO it from the shot before): {\"transition\": {\"name\": \"tape_ends\", \"seconds\": 0.8}}. Keep each near the length it names. Shaders: transitions/theme_transitions.py.",
+  "groups": [
+    "Speaker to picture",
+    "Speaker to screen",
+    "Screen to screen",
+    "Screen to picture",
+    "Screen to speaker",
+    "Picture to screen",
+    "Picture to picture",
+    "Picture to speaker"
+  ],
+  "items": [
+    {
+      "id": "fog_comes",
+      "name": "Fog comes in",
+      "group": "Speaker to picture",
+      "variant": "fog",
+      "src": "clips/fog_comes.mp4",
+      "portrait": true,
+      "seconds": 1.1,
+      "description": "Fog drifts in from both sides until nothing is seen, and the next picture comes out of it. The signature of the look Fog."
+    },
+    {
+      "id": "tape_ends",
+      "name": "Tape runs out",
+      "group": "Speaker to picture",
+      "variant": "footage",
+      "src": "clips/tape_ends.mp4",
+      "portrait": true,
+      "seconds": 0.8,
+      "description": "Bands of grey noise roll up over the picture, and the next recording stands behind them. The signature of the look Found footage."
+    },
+    {
+      "id": "photo_on_wall",
+      "name": "Photograph on the wall",
+      "group": "Speaker to picture",
+      "variant": "clues",
+      "src": "clips/photo_on_wall.mp4",
+      "portrait": true,
+      "seconds": 0.9,
+      "description": "It gets dark, a photograph is laid on the wall, straightens and fills the frame. The signature of the look Wall of clues."
+    },
+    {
+      "id": "trees_close",
+      "name": "Hills of the night",
+      "group": "Speaker to screen",
+      "variant": "fog",
+      "src": "clips/trees_close.mp4",
+      "portrait": true,
+      "seconds": 1.0,
+      "description": "Dark hills rise one behind another, and the next picture after them. For a new chapter, another place."
+    },
+    {
+      "id": "rewound",
+      "name": "Wound back",
+      "group": "Speaker to screen",
+      "variant": "footage",
+      "src": "clips/rewound.mp4",
+      "portrait": true,
+      "seconds": 0.7,
+      "description": "The recording is wound back: the picture goes down, and another one comes from above. For: an hour before that."
+    },
+    {
+      "id": "evidence_cards",
+      "name": "Cards of a case",
+      "group": "Speaker to screen",
+      "variant": "clues",
+      "src": "clips/evidence_cards.mp4",
+      "portrait": true,
+      "seconds": 0.9,
+      "description": "Cards of a case come up one after another, and the last one becomes the next screen. For facts in order."
+    },
+    {
+      "id": "names_hidden",
+      "name": "Names hidden",
+      "group": "Screen to screen",
+      "variant": "clues",
+      "src": "clips/names_hidden.mp4",
+      "portrait": true,
+      "seconds": 0.9,
+      "description": "The lines of a page are blacked out one after another and open on the next picture. For a secret, a suspect."
+    },
+    {
+      "id": "moonlit_window",
+      "name": "Moon opens",
+      "group": "Screen to picture",
+      "variant": "fog",
+      "src": "clips/moonlit_window.mp4",
+      "portrait": true,
+      "seconds": 0.9,
+      "description": "A pale ring opens in the dark, and the next picture grows in it. For a detail, a face, a place."
+    },
+    {
+      "id": "finder_finds",
+      "name": "Finder finds it",
+      "group": "Screen to picture",
+      "variant": "footage",
+      "src": "clips/finder_finds.mp4",
+      "portrait": true,
+      "seconds": 0.9,
+      "description": "The dark, then a thin frame in it; the picture in the frame grows over the screen. For: look there."
+    },
+    {
+      "id": "lamp_on",
+      "name": "Lamp is lit",
+      "group": "Screen to picture",
+      "variant": "clues",
+      "src": "clips/lamp_on.mp4",
+      "portrait": true,
+      "seconds": 0.9,
+      "description": "It gets dark, a line of warm light runs across, and the next picture opens out of it. For a find, an answer."
+    },
+    {
+      "id": "black_breath",
+      "name": "Into the black",
+      "group": "Screen to speaker",
+      "variant": "fog",
+      "src": "clips/black_breath.mp4",
+      "portrait": true,
+      "seconds": 1.0,
+      "description": "The picture goes into the black and the next one comes out of it. For a pause before the worst."
+    },
+    {
+      "id": "finder_dark",
+      "name": "Finder goes dark",
+      "group": "Screen to speaker",
+      "variant": "footage",
+      "src": "clips/finder_dark.mp4",
+      "portrait": true,
+      "seconds": 0.7,
+      "description": "The finder goes dark from both sides and opens on the next picture. For another place, another night."
+    },
+    {
+      "id": "moon_over",
+      "name": "Dark moon",
+      "group": "Picture to picture",
+      "variant": "fog",
+      "src": "clips/moon_over.mp4",
+      "portrait": true,
+      "seconds": 1.0,
+      "description": "A dark disc passes over the frame; the picture after it is another one. For a night that has gone, a turn."
+    },
+    {
+      "id": "recording_breaks",
+      "name": "Recording breaks up",
+      "group": "Picture to picture",
+      "variant": "footage",
+      "src": "clips/recording_breaks.mp4",
+      "portrait": true,
+      "seconds": 0.7,
+      "description": "The picture falls apart into squares, and the next one gathers out of them. For a break in the story."
+    },
+    {
+      "id": "note_torn",
+      "name": "Torn note",
+      "group": "Picture to picture",
+      "variant": "clues",
+      "src": "clips/note_torn.mp4",
+      "portrait": true,
+      "seconds": 0.8,
+      "description": "The next picture comes as a torn note with a rough edge. For a break with what was believed before."
+    },
+    {
+      "id": "pale_line",
+      "name": "Pale line",
+      "group": "Picture to speaker",
+      "variant": "fog",
+      "src": "clips/pale_line.mp4",
+      "portrait": true,
+      "seconds": 0.7,
+      "description": "A thin pale line goes up the frame and leaves the next picture behind it. The quietest one, for every day."
+    },
+    {
+      "id": "next_take",
+      "name": "Next recording",
+      "group": "Picture to speaker",
+      "variant": "footage",
+      "src": "clips/next_take.mp4",
+      "portrait": true,
+      "seconds": 0.6,
+      "description": "A thin warm line crosses the frame and leaves the next picture behind it. The quietest one, for every day."
+    },
+    {
+      "id": "thread_pulled",
+      "name": "Thread pulled",
+      "group": "Picture to speaker",
+      "variant": "clues",
+      "src": "clips/thread_pulled.mp4",
+      "portrait": true,
+      "seconds": 0.6,
+      "description": "A thread is pulled over the frame on a slant and leaves the next picture behind it. The quietest one, for every day."
+    }
+  ]
+}

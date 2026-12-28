@@ -1,6 +1,7 @@
 {
   "id": "horror",
   "title": "Horror",
+  "retired": true,
   "summary": "A minimal horror title-sequence look for scary stories and true crime: near-black slate, bone-white condensed capitals set small and wide with a single rose-red letter, grain, film scratches, fog and a failing lamp. Letters switch on in random order and leave as vertical streaks. Atmosphere only: no gore.",
   "preview": ["effects/night_tint + overlays/vignette-fog + overlays/title-flicker", "text/quote-card", "transitions/flicker_cut", "effects/cold_grade + captions/film", "d3/map-search", "effects/film_damage + overlays/camcorder", "transitions/crt_collapse", "three/hanging-bulb"],
   "categories": [

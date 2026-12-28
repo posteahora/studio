@@ -1,0 +1,158 @@
+{
+  "id": "captions",
+  "title": "Captions",
+  "summary": "Fifteen caption styles, five for each look: plates with cut corners, lines of a terminal, letters of neon. Two rows at most, and one word never takes the whole width.",
+  "usage": "In a storyboard: {\"variant\": \"terminal\", \"captions\": \"command-line\"}. A style belongs to one look (\"variant\"): keep to those of the look the video wears. One style for the body of the video and at most one other for a single strong line, on the \"captionTrack\". Styles: library/themes/signal/captions/styles.js.",
+  "groups": [
+    "Interface",
+    "Terminal",
+    "Neon coast"
+  ],
+  "items": [
+    {
+      "id": "cut-corners",
+      "name": "Plate with cut corners",
+      "group": "Interface",
+      "piece": "captions/cut-corners",
+      "font": "Oxanium",
+      "description": "Light letters on a dark plate with two corners cut off, the word being said in the colour. The everyday style of the look Interface.",
+      "backed": true,
+      "variant": "bridge"
+    },
+    {
+      "id": "loading-line",
+      "name": "Line that fills",
+      "group": "Interface",
+      "piece": "captions/loading-line",
+      "font": "Oxanium",
+      "description": "A dark plate, and a line under the words that fills with the voice. For steps, processes, explaining.",
+      "backed": true,
+      "variant": "bridge"
+    },
+    {
+      "id": "marked-target",
+      "name": "Marked",
+      "group": "Interface",
+      "piece": "captions/marked-target",
+      "font": "Oxanium",
+      "description": "White letters on the picture, corners of a finder round the word being said. For details, figures, choices.",
+      "variant": "bridge"
+    },
+    {
+      "id": "system-note",
+      "name": "Note of the system",
+      "group": "Interface",
+      "piece": "captions/system-note",
+      "font": "Share Tech Mono",
+      "description": "Small even letters on a dark plate with one lit square. The quietest one, for long explanations.",
+      "backed": true,
+      "variant": "bridge"
+    },
+    {
+      "id": "signal-key",
+      "name": "Main word on the screen",
+      "group": "Interface",
+      "piece": "captions/signal-key",
+      "font": "Oxanium",
+      "description": "The main word large on a field of the colour, the others small and even over it. For a figure, a name, the point.",
+      "backed": true,
+      "variant": "bridge"
+    },
+    {
+      "id": "command-line",
+      "name": "Command line",
+      "group": "Terminal",
+      "piece": "captions/command-line",
+      "font": "JetBrains Mono",
+      "description": "Even letters come word by word on black, a cell blinks at the end. The everyday style of the look Terminal.",
+      "backed": true,
+      "variant": "terminal"
+    },
+    {
+      "id": "chosen-line",
+      "name": "Chosen word",
+      "group": "Terminal",
+      "piece": "captions/chosen-line",
+      "font": "JetBrains Mono",
+      "description": "Black ground, the word being said on a lit field, as a chosen line in a list. For lists and commands.",
+      "backed": true,
+      "variant": "terminal"
+    },
+    {
+      "id": "typed-open",
+      "name": "Typed on the picture",
+      "group": "Terminal",
+      "piece": "captions/typed-open",
+      "font": "JetBrains Mono",
+      "description": "White even letters on the picture itself, they come with the voice. For a calm background.",
+      "variant": "terminal"
+    },
+    {
+      "id": "two-streams",
+      "name": "Two lines of a program",
+      "group": "Terminal",
+      "piece": "captions/two-streams",
+      "font": "JetBrains Mono",
+      "description": "The first row on black, the second dark on the lit colour. For a question and its answer, wrong and right.",
+      "backed": true,
+      "variant": "terminal"
+    },
+    {
+      "id": "one-command",
+      "name": "One word",
+      "group": "Terminal",
+      "piece": "captions/one-command",
+      "font": "JetBrains Mono",
+      "description": "One word at a time on black behind a prompt. For hooks and quick lists.",
+      "backed": true,
+      "variant": "terminal"
+    },
+    {
+      "id": "neon-letters",
+      "name": "Letters of neon",
+      "group": "Neon coast",
+      "piece": "captions/neon-letters",
+      "font": "Tilt Neon",
+      "description": "Letters of warm light on the picture itself; they light up with the voice. The everyday style of the look Coast at night.",
+      "variant": "coast"
+    },
+    {
+      "id": "two-tubes",
+      "name": "Two colours of neon",
+      "group": "Neon coast",
+      "piece": "captions/two-tubes",
+      "font": "Tilt Neon",
+      "description": "The first row in warm light, the second in cool. For a name and a place, this and that.",
+      "variant": "coast"
+    },
+    {
+      "id": "night-sign",
+      "name": "Sign at night",
+      "group": "Neon coast",
+      "piece": "captions/night-sign",
+      "font": "Saira",
+      "description": "White letters on a dark sign in a lit line. For places, times, prices, any picture.",
+      "backed": true,
+      "variant": "coast"
+    },
+    {
+      "id": "neon-key",
+      "name": "Main word in neon",
+      "group": "Neon coast",
+      "piece": "captions/neon-key",
+      "font": "Tilt Neon",
+      "description": "The main word large in warm light, the others small and white over it. For the point, a place, an evening.",
+      "variant": "coast"
+    },
+    {
+      "id": "shore-note",
+      "name": "Quiet line by the sea",
+      "group": "Neon coast",
+      "piece": "captions/shore-note",
+      "font": "Saira",
+      "description": "Small white letters on a soft dark plate. The quietest one, for telling and explaining.",
+      "backed": true,
+      "variant": "coast"
+    }
+  ]
+}

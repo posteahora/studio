@@ -1,0 +1,182 @@
+{
+  "id": "gloss",
+  "title": "Gloss",
+  "summary": "Well dressed. Three looks: a deep field with gold and fine tall letters, the cover of a fashion magazine, smoked glass with soft light. Twelve colour sets. For fashion, beauty, jewellery, interiors, personal brands, premium services.",
+  "preview": [
+    "moments/cover-page:atelier@1.7",
+    "text/statement:issue@1.6",
+    "effects/velvet_wall + overlays/name:atelier",
+    "transitions/ribbed_glass",
+    "moments/hero-card:vitrine@1.6",
+    "d3/jar:vitrine@1.4",
+    "moments/cover-page:issue@1.7",
+    "three/flip-cards:vitrine@1.4"
+  ],
+  "categories": [
+    "text",
+    "moments",
+    "overlays",
+    "d3",
+    "three",
+    "transitions",
+    "effects",
+    "fonts",
+    "captions"
+  ],
+  "pieceFonts": [
+    "400 20px Prata",
+    "400 20px Jost",
+    "800 20px \"Big Shoulders\"",
+    "600 20px \"Hanken Grotesk\"",
+    "500 20px \"Red Hat Display\"",
+    "600 20px \"Playfair Display\"",
+    "500 20px \"Playfair Display\"",
+    "600 20px \"Cormorant Garamond\"",
+    "500 20px Manrope",
+    "700 20px Montserrat",
+    "500 20px Montserrat"
+  ],
+  "look": {
+    "surface": "#F3EADF",
+    "ink": "#1C1014",
+    "dim": "#5A6070",
+    "line": "#1C1014",
+    "accent": "#6E1F36",
+    "accent2": "#D9B45A",
+    "head": "Prata",
+    "headWeight": 400,
+    "body": "Jost",
+    "mono": "Jost",
+    "card": "flat",
+    "radius": 12
+  },
+  "colors": {
+    "paper": "#f3eadf",
+    "card": "#ffffff",
+    "ink": "#1c1014",
+    "dim": "#5a6070",
+    "line": "#1c1014",
+    "blue": "#6e1f36"
+  },
+  "frame": {
+    "background": "#F3EADF",
+    "headingFont": "Prata",
+    "headingColor": "#1C1014",
+    "ground": "light"
+  },
+  "palettes": [
+    {
+      "id": "merlot-and-gold",
+      "title": "Merlot and gold",
+      "main": "#6E1F36",
+      "dark": "#1C1014",
+      "light": "#F3EADF",
+      "second": "#D9B45A"
+    },
+    {
+      "id": "emerald-and-champagne",
+      "title": "Emerald and champagne",
+      "main": "#0F5A48",
+      "dark": "#0E1A16",
+      "light": "#F2EEE2",
+      "second": "#DCC27E"
+    },
+    {
+      "id": "sapphire-and-pearl",
+      "title": "Sapphire and pearl",
+      "main": "#1F3F7A",
+      "dark": "#0F1524",
+      "light": "#F0EFEB",
+      "second": "#C9D3E6"
+    },
+    {
+      "id": "black-tie",
+      "title": "Black tie",
+      "main": "#2B2A2E",
+      "dark": "#121114",
+      "light": "#F4F2EE",
+      "second": "#D8C6A0"
+    },
+    {
+      "id": "rose-gold",
+      "title": "Rose gold",
+      "main": "#A3546A",
+      "dark": "#23151A",
+      "light": "#F8EEEB",
+      "second": "#E9B99C"
+    },
+    {
+      "id": "tangerine",
+      "title": "Tangerine",
+      "main": "#C24E17",
+      "dark": "#1D120C",
+      "light": "#F8EFE6",
+      "second": "#F4B65A"
+    },
+    {
+      "id": "olive-silk",
+      "title": "Olive silk",
+      "main": "#555B25",
+      "dark": "#17180D",
+      "light": "#F2EFE0",
+      "second": "#D9C36B"
+    },
+    {
+      "id": "plum-and-blush",
+      "title": "Plum and blush",
+      "main": "#5B2A56",
+      "dark": "#1B1019",
+      "light": "#F5ECEF",
+      "second": "#EBB6BE"
+    },
+    {
+      "id": "teal-velvet",
+      "title": "Teal velvet",
+      "main": "#0E5C6B",
+      "dark": "#0B1A1E",
+      "light": "#EDF1EF",
+      "second": "#E3B98A"
+    },
+    {
+      "id": "cognac",
+      "title": "Cognac",
+      "main": "#8A4A1F",
+      "dark": "#1E140D",
+      "light": "#F6EDE1",
+      "second": "#E2BE84"
+    },
+    {
+      "id": "lilac-haze",
+      "title": "Lilac haze",
+      "main": "#6A5AA8",
+      "dark": "#17142A",
+      "light": "#F1EEF6",
+      "second": "#E4C7E6"
+    },
+    {
+      "id": "porcelain-blue",
+      "title": "Porcelain blue",
+      "main": "#3C6E9E",
+      "dark": "#121C26",
+      "light": "#EFF3F5",
+      "second": "#F0CDA6"
+    }
+  ],
+  "variants": [
+    {
+      "id": "atelier",
+      "title": "Atelier",
+      "description": "A deep field, one thin line of gold, tall fine letters, the speaker before a sheet of gold. For beauty, jewellery, lawyers, premium services."
+    },
+    {
+      "id": "issue",
+      "title": "New issue",
+      "description": "The cover of a fashion magazine: a bright plain field, huge capitals behind the head, strips of black and white. For fashion, launches, lists, personal brands."
+    },
+    {
+      "id": "vitrine",
+      "title": "Glass case",
+      "description": "Cards of smoked glass with wide round corners over soft light. For products, apps, interiors, consultants."
+    }
+  ]
+}

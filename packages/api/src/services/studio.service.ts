@@ -111,7 +111,7 @@ export function makeStudioService(deps: { db: Db; storage: ObjectStorage; catalo
     const [space, user] = await Promise.all([workspace(userId), db.selectFrom('users').select('brand_brief').where('id', '=', userId).executeTakeFirst()]);
     const brief = parseBrandBrief(user?.brand_brief ?? '');
     const activeJson = (await space.object('style/active.json')) ?? {};
-    const active = { carousel: typeof activeJson.carousel === 'string' ? activeJson.carousel : 'editorial-paper', video: typeof activeJson.video === 'string' ? activeJson.video : 'editorial' };
+    const active = { carousel: typeof activeJson.carousel === 'string' ? activeJson.carousel : 'editorial-paper', video: typeof activeJson.video === 'string' ? activeJson.video : 'modern' };
     const avatarFile = space.filesIn('style/assets').find((name) => IMAGE.test(name));
 
     // --- Weeks: weeks/<monday>/calendar.md and one folder per post
@@ -177,6 +177,8 @@ export function makeStudioService(deps: { db: Db; storage: ObjectStorage; catalo
     // styles of the brand's own (style/videos/<anything else>/), such as one cloned from a reference reel.
     const builtin = catalog.all().filter((collection) => collection.kind === 'theme' && collection.manifest.starter !== true);
     const themeIds = new Set(builtin.map((theme) => theme.slug));
+    // A theme that is no longer offered still draws the styles made on it.
+    const exists = (slug: string) => catalog.get(slug)?.kind === 'theme';
     const overrides = new Map<string, VideoStyle>();
     const customVideos: VideoStyle[] = [];
     const styles = new Map<string, Loose>();
@@ -185,11 +187,11 @@ export function makeStudioService(deps: { db: Db; storage: ObjectStorage; catalo
       const dir = `style/videos/${id}`;
       const [style, instructions, files] = [(await space.object(`${dir}/style.json`)) ?? {}, (await space.text(`${dir}/instructions.md`)).trim(), space.filesIn(dir)];
       const [video, image] = [files.find((name) => VIDEO.test(name)), files.find((name) => IMAGE.test(name))];
-      const base = String(style.video?.baseTheme ?? style.baseTheme ?? (themeIds.has(id) ? id : 'editorial'));
+      const base = String(style.video?.baseTheme ?? style.baseTheme ?? (exists(id) ? id : 'modern'));
       const record: VideoStyle = {
         id,
         label: typeof style.name === 'string' ? style.name : humanize(id),
-        baseTheme: themeIds.has(base) ? base : 'editorial',
+        baseTheme: exists(base) ? base : 'modern',
         desc: typeof style.description === 'string' ? style.description : 'Custom video style saved in style/videos/',
         colors: { paper: plain(COLOR, style.colors?.paper, '#141414'), ink: plain(COLOR, style.colors?.ink, '#F5EFEA'), accent: plain(COLOR, style.colors?.accent, accent), accent2: plain(COLOR, style.colors?.accent2, accent) },
         fonts: { display: plain(FONT, style.fonts?.display, 'Montserrat'), text: plain(FONT, style.fonts?.text, 'Inter') },

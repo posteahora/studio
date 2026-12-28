@@ -1,0 +1,117 @@
+{
+  "id": "fonts",
+  "title": "Fonts",
+  "summary": "9 faces: those of the three looks and pairs to change them for. All bundled locally with open licences.",
+  "usage": "Leave \"style\" out and each look wears its own faces. Another pair for a whole video: \"style\": {\"fonts\": {\"display\": \"Orbitron\", \"text\": \"Exo 2\"}}; its letters are fitted to the same places. Each names its partner in its note.",
+  "groups": [
+    "Headings",
+    "Small words"
+  ],
+  "items": [
+    {
+      "id": "oxanium",
+      "family": "Oxanium",
+      "file": "files/Oxanium-Variable.ttf",
+      "group": "Headings",
+      "weights": [
+        100,
+        900
+      ],
+      "note": "The headings of the look Interface. Pairs with Share Tech Mono.",
+      "license": "OFL-1.1"
+    },
+    {
+      "id": "share-tech-mono",
+      "family": "Share Tech Mono",
+      "file": "files/ShareTechMono-Regular.ttf",
+      "group": "Small words",
+      "weights": [
+        400
+      ],
+      "note": "Small words of the look Interface.",
+      "license": "OFL-1.1"
+    },
+    {
+      "id": "jetbrains-mono",
+      "family": "JetBrains Mono",
+      "file": "files/JetBrainsMono-Variable.ttf",
+      "group": "Headings",
+      "weights": [
+        100,
+        900
+      ],
+      "note": "Both the headings and the small words of the look Terminal. Has Russian letters.",
+      "license": "OFL-1.1"
+    },
+    {
+      "id": "tilt-neon",
+      "family": "Tilt Neon",
+      "file": "files/TiltNeon-Regular.ttf",
+      "group": "Headings",
+      "weights": [
+        400
+      ],
+      "note": "The headings of the look Neon coast, drawn like tubes. Pairs with Saira.",
+      "license": "OFL-1.1"
+    },
+    {
+      "id": "saira",
+      "family": "Saira",
+      "file": "files/Saira-Variable.ttf",
+      "group": "Small words",
+      "weights": [
+        100,
+        900
+      ],
+      "note": "Small words of the look Neon coast.",
+      "license": "OFL-1.1"
+    },
+    {
+      "id": "orbitron",
+      "family": "Orbitron",
+      "file": "files/Orbitron-Variable.ttf",
+      "group": "Headings",
+      "weights": [
+        100,
+        900
+      ],
+      "note": "Wide and square, one family for everything.",
+      "license": "OFL-1.1"
+    },
+    {
+      "id": "exo-2",
+      "family": "Exo 2",
+      "file": "files/Exo2-Variable.ttf",
+      "group": "Headings",
+      "weights": [
+        100,
+        900
+      ],
+      "note": "Quick and clear, one family for everything. Has Russian letters.",
+      "license": "OFL-1.1"
+    },
+    {
+      "id": "space-grotesk",
+      "family": "Space Grotesk",
+      "file": "files/SpaceGrotesk-Variable.ttf",
+      "group": "Headings",
+      "weights": [
+        100,
+        900
+      ],
+      "note": "Plain with a character. Pairs with Space Mono.",
+      "license": "OFL-1.1"
+    },
+    {
+      "id": "space-mono",
+      "family": "Space Mono",
+      "file": "files/SpaceMono-Regular.ttf",
+      "group": "Small words",
+      "weights": [
+        400
+      ],
+      "note": "Small words beside Space Grotesk.",
+      "license": "OFL-1.1"
+    }
+  ]
+}
