@@ -24,6 +24,8 @@ export interface PreviewOptions {
   pipelineDir: string;
   /** Where this service's own embed pages are. Defaults to the package's static folder. */
   staticDir?: string;
+  /** Where the library's card stills are. Defaults to the library package's folder. */
+  coversDir?: string;
   /** Shared with the API, which signs the links. */
   secret: string;
   /** Origins allowed to show the preview in a frame: the web app. */
@@ -315,6 +317,13 @@ export function buildPreviewServer(options: PreviewOptions): FastifyInstance {
     const name = (request.params as { file: string }).file;
     if (!/^[a-z0-9][a-z0-9-]{0,39}\.jpg$/.test(name)) return notFound(reply);
     return send(request, reply, join(pipelineDir, 'docs/readme/themes', name));
+  });
+
+  // The stills of the cards on a style's page (packages/library/covers), from here on a person's own computer; a hosted service has them in its bucket.
+  app.get('/library/_covers/*', async (request, reply) => {
+    const path = (request.params as { '*': string })['*'];
+    if (!/^(ui\/)?[a-z0-9][a-z0-9-]*\/[a-z0-9]+\/[a-z0-9][a-z0-9_-]*\.webp$/.test(path)) return notFound(reply);
+    return send(request, reply, join(options.coversDir ?? join(import.meta.dirname, '../../library/covers'), path));
   });
 
   // --- The player and the library: public static files --------------------------

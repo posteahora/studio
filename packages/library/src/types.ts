@@ -49,6 +49,8 @@ export interface Collection {
   thumb: string | null;
   /** A few seconds of the theme at work with no sound (its reel.mp4, made by `npm run theme:reel`), relative to the library root; null when it has none. */
   clip: string | null;
+  /** The cards of its page that have a still to show before they are played (packages/library/covers/<slug>/<id>.webp, made by `npm run theme:covers`): `<category>/<id>`. */
+  covers: string[];
   /** The theme's own guidance for whoever is composing with it. */
   rules: string | null;
   categories: LibraryCategory[];

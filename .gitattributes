@@ -4,5 +4,6 @@
 *.webm binary
 *.m4v binary
 *.mkv binary
+*.webp binary
 *.mp3 binary
 *.onnx binary

@@ -5,7 +5,7 @@
 //   npm run library:upload
 import { createClient } from '@supabase/supabase-js';
 import { existsSync, readFileSync } from 'node:fs';
-import { readFile, stat } from 'node:fs/promises';
+import { lstat, readFile } from 'node:fs/promises';
 import { extname, join, resolve } from 'node:path';
 
 const here = import.meta.dirname;
@@ -33,6 +33,11 @@ const assets = [...new Set(
 // Theme pictures come from the README's folder and are kept under _thumbs/.
 const thumbs = new Map(catalog.collections.filter((c) => c.thumb).map((c) => [c.thumb, join(libraryDir, '../docs/readme/themes', c.thumb.replace('_thumbs/', ''))]));
 assets.push(...thumbs.keys());
+// The stills of the cards on a style's page, kept under _covers/.
+for (const { slug, covers } of catalog.collections) {
+  for (const id of covers) thumbs.set(`_covers/${slug}/${id}.webp`, join(here, '../covers', slug, `${id}.webp`));
+}
+assets.push(...[...thumbs.keys()].filter((path) => path.startsWith('_covers/')));
 
 const bucket = createClient(SUPABASE_DB_URL, SUPABASE_DB_SECRET_KEY, { auth: { persistSession: false } }).storage.from('library');
 
@@ -60,7 +65,10 @@ async function worker() {
   for (let asset = queue.pop(); asset; asset = queue.pop()) {
     const file = thumbs.get(asset) ?? join(libraryDir, asset);
     try {
-      const { size } = await stat(file);
+      const found = await lstat(file);
+      // The bucket is public: a link could put any file of this computer in it.
+      if (!found.isFile()) throw new Error('This is not a regular file, so it is not uploaded.');
+      const { size } = found;
       if (have.get(asset) === size) {
         skipped += 1;
         continue;

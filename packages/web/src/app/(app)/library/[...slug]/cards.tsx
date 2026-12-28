@@ -90,20 +90,68 @@ const Clickable = ({ onOpen, children, innerRef }: { onOpen?: () => void; childr
  * A page of the preview service that draws one item. It shows its cover, a still, and does no work until `play`; then
  * it plays from the start, and goes back to the cover after (`still=1`: the page takes {play} and {rest} messages).
  */
-function LiveFrame({ src, title, play }: { src: string; title: string; play: boolean }) {
+function LiveFrame({ src, title, play, onReady }: { src: string; title: string; play: boolean; onReady?: () => void }) {
   const frame = useRef<HTMLIFrameElement>(null);
-  const [loaded, setLoaded] = useState(false);
+  // Told only once the page says it is ready: what is sent while it loads can be lost.
+  const [ready, setReady] = useState(false);
   useEffect(() => {
-    if (loaded) frame.current?.contentWindow?.postMessage(play ? { play: true } : { rest: true }, new URL(src).origin);
-  }, [loaded, play, src]);
-  return <iframe ref={frame} src={src} title={title} tabIndex={-1} style={framed} onLoad={() => setLoaded(true)} />;
+    const onMessage = (event: MessageEvent) => {
+      if (event.source !== frame.current?.contentWindow || event.origin !== new URL(src).origin || !(event.data as { ready?: boolean } | null)?.ready) return;
+      setReady(true);
+      onReady?.();
+    };
+    globalThis.addEventListener('message', onMessage);
+    return () => globalThis.removeEventListener('message', onMessage);
+  }, [onReady, src]);
+  useEffect(() => {
+    if (ready) frame.current?.contentWindow?.postMessage(play ? { play: true } : { rest: true }, new URL(src).origin);
+  }, [ready, play, src]);
+  return <iframe ref={frame} src={src} title={title} tabIndex={-1} style={framed} />;
+}
+
+/** How long the pointer rests on a card before its page is opened: a pointer on its way across the grid opens none. */
+const REST_MS = 120;
+
+/**
+ * What an item drawn live shows: its cover, a small picture made beforehand, with the live page opened over it only
+ * while it plays. An item with no cover (one of the user's own theme) has the live page draw one, near the screen only.
+ */
+function Drawn({ cover, src, title, over, play, near }: { cover: string | null; src: string; title: string; over?: boolean; play: boolean; near: boolean }) {
+  const [broken, setBroken] = useState(false);
+  const [open, setOpen] = useState(false);
+  const [ready, setReady] = useState(false);
+  const still = broken ? null : cover;
+  useEffect(() => {
+    if (!play) return;
+    const timer = setTimeout(() => setOpen(true), REST_MS);
+    return () => {
+      clearTimeout(timer);
+      setOpen(false);
+      setReady(false);
+    };
+  }, [play]);
+  const [onReady] = useState(() => () => setReady(true));
+  const live = (
+    <>
+      {over && <LoopVideo src={SAMPLE()} play={play} />}
+      <LiveFrame src={src} title={title} play={play} onReady={onReady} />
+    </>
+  );
+  if (!still) return near ? live : null;
+  return (
+    <>
+      {/* eslint-disable-next-line @next/next/no-img-element */}
+      <img src={still} alt="" loading="lazy" decoding="async" style={fill} onError={() => setBroken(true)} />
+      {open && <div style={{ ...fill, opacity: ready ? 1 : 0 }}>{live}</div>}
+    </>
+  );
 }
 
 /**
  * A card with something that moves: its cover, which plays while the pointer or the keyboard is on the card. A grid of
- * them all moving at once is noise, and more than a computer can draw. `media` is drawn only while the card is on screen.
+ * them all moving at once is noise, and more than a computer can draw. `media` hears whether it plays, and whether the card is on screen.
  */
-function PlayCard({ item, tag, dark, onOpen, media }: { item: LibraryItem; tag?: string | null; dark?: boolean; onOpen: () => void; media: ((playing: boolean) => ReactNode) | null }) {
+function PlayCard({ item, tag, dark, onOpen, media }: { item: LibraryItem; tag?: string | null; dark?: boolean; onOpen: () => void; media: ((playing: boolean, inView: boolean) => ReactNode) | null }) {
   const [ref, inView] = useInView<HTMLButtonElement & HTMLDivElement>();
   const [pointed, pointing] = usePointed();
   const playing = inView && pointed;
@@ -112,7 +160,7 @@ function PlayCard({ item, tag, dark, onOpen, media }: { item: LibraryItem; tag?:
       <Clickable onOpen={onOpen} innerRef={ref}>
         {media && (
           <Frame ratio="9 / 16" dark={dark}>
-            {inView && media(playing)}
+            {media(playing, inView)}
             <span className="cs-clip-badge" data-playing={playing ? '' : undefined} aria-hidden="true">
               {playing ? <Icon.Pause size={12} /> : <Icon.Play size={12} />}
             </span>
@@ -128,7 +176,7 @@ function PlayCard({ item, tag, dark, onOpen, media }: { item: LibraryItem; tag?:
 export function ClipCard({ item, onOpen }: { item: LibraryItem; onOpen: () => void }) {
   const t = useT();
   const src = item.previewUrl;
-  if (src) return <PlayCard item={item} dark onOpen={onOpen} media={(playing) => <LoopVideo src={src} play={playing} />} />;
+  if (src) return <PlayCard item={item} dark onOpen={onOpen} media={(playing, inView) => inView && <LoopVideo src={src} play={playing} />} />;
   return (
     <Clickable onOpen={onOpen}>
       <Frame ratio="9 / 16" dark>
@@ -165,12 +213,7 @@ export function PieceCard({ theme, item, onOpen }: { theme: string; item: Librar
       onOpen={onOpen}
       media={
         src
-          ? (playing) => (
-              <>
-                {over && <LoopVideo src={SAMPLE()} play={playing} />}
-                <LiveFrame src={src} title={t('{name} preview', { name: item.name })} play={playing} />
-              </>
-            )
+          ? (playing, inView) => <Drawn cover={item.coverUrl} src={src} title={t('{name} preview', { name: item.name })} over={over} play={playing} near={inView} />
           : null
       }
     />
@@ -182,7 +225,7 @@ export function CaptionCard({ theme, item, onOpen }: { theme: string; item: Libr
   const t = useT();
   const page = useLivePage();
   const src = env.previewUrl ? page(`/embed/caption.html?theme=${encodeURIComponent(theme)}&style=${encodeURIComponent(item.id)}&still=1`) : null;
-  return <PlayCard item={item} dark onOpen={onOpen} media={src ? (playing) => <LiveFrame src={src} title={t('{name} caption style', { name: item.name })} play={playing} /> : null} />;
+  return <PlayCard item={item} dark onOpen={onOpen} media={src ? (playing, inView) => <Drawn cover={item.coverUrl} src={src} title={t('{name} caption style', { name: item.name })} play={playing} near={inView} /> : null} />;
 }
 
 const clock = (seconds: number) => `${Math.floor(seconds / 60)}:${String(Math.floor(seconds % 60)).padStart(2, '0')}`;

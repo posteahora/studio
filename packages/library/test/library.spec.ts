@@ -3,6 +3,8 @@ import { join } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { describe, expect, it } from 'vitest';
 import { builtinCatalog, indexCatalog, resolveCustomTheme, validateCustomTheme, type CustomTheme } from '../src';
+// @ts-expect-error a build script, plain JavaScript
+import { coverItems } from '../scripts/covers.mjs';
 
 const catalog = indexCatalog(builtinCatalog);
 const theme = (changes: Partial<CustomTheme> = {}): CustomTheme => ({
@@ -49,6 +51,12 @@ describe('built-in catalog', () => {
         }
       }
     }
+  });
+
+  it('gives every card that draws itself a small still, and keeps none for a card that is gone (npm run theme:covers)', () => {
+    const wanted = new Map<string, string[]>(builtinCatalog.collections.map(({ slug }) => [slug, []]));
+    for (const { slug, id } of coverItems(builtinCatalog)) wanted.get(slug)!.push(id);
+    for (const { slug, covers } of builtinCatalog.collections) expect(covers, slug).toEqual(wanted.get(slug)!.sort());
   });
 
   it('gives every theme its own sounds, under the names a storyboard already uses', () => {

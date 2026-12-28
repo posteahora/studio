@@ -126,6 +126,31 @@ describe('library: built-in', () => {
     const missing = await api.library.listItems({ params: { slug: 'modern', category: 'nope' }, query: {} });
     expect(missing.status).toBe(404);
   });
+
+  it('gives each card its still: a shared piece in the colours of the theme it is shown in, and none in a theme with colours of its own', async () => {
+    h.as(userA);
+    const made = await api.library.createTheme({ body: { slug: 'my-nordic', extends: 'nordic', title: 'My Nordic', manifest: { colors: { ink: '#123456' } } } });
+    if (!made.ok) throw new Error(made.error.message);
+    const cover = async (slug: string, category: string, id: string) => {
+      const list = await api.library.listItems({ params: { slug, category }, query: {} });
+      if (!list.ok) throw new Error(list.error.message);
+      const item = list.data.items.find((entry) => entry.id === id);
+      if (!item) throw new Error(`${slug} has no ${id}`);
+      return item.coverUrl;
+    };
+    const at = 'https://assets.test/library/_covers';
+    expect(await cover('nordic', 'overlays', 'price-tag')).toBe(`${at}/nordic/overlays/price-tag.webp`);
+    expect(await cover('nordic', 'overlays', 'stat-card')).toBe(`${at}/nordic/overlays/stat-card.webp`);
+    expect(await cover('my-nordic', 'overlays', 'stat-card')).toBeNull();
+    // The shared captions look the same in every theme.
+    expect(await cover('nordic', 'captions', 'magazine')).toBe(`${at}/shared/captions/magazine.webp`);
+    expect(await cover('my-nordic', 'captions', 'magazine')).toBe(`${at}/shared/captions/magazine.webp`);
+    // An effect has a clip.
+    const effects = await api.library.listItems({ params: { slug: 'nordic', category: 'effects' }, query: {} });
+    if (!effects.ok) throw new Error(effects.error.message);
+    expect(effects.data.items[0]).toMatchObject({ coverUrl: null, previewUrl: expect.stringMatching(/\.mp4$/) });
+    expect((await api.library.deleteTheme({ params: { slug: 'my-nordic' } })).ok).toBe(true);
+  });
 });
 
 describe('library: custom themes', () => {
