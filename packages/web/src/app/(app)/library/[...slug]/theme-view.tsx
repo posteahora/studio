@@ -419,10 +419,10 @@ const railOf = <T extends { id: string }>(tabs: T[]): { title: TextKey; tabs: T[
   ].filter((section) => section.tabs.length > 0);
 };
 
-/** The style's own cover: the same clip or picture as its card on the Styles page. */
+/** The style's own cover: the same clip or picture as its card on the Styles page. A clip plays under the pointer, as there. */
 function Cover({ url, colors }: { url: string | null; colors: Record<string, string> }) {
   const path = (url ?? '').split('?')[0]!;
-  if (url && /\.(mp4|webm)$/i.test(path)) return <video src={`${url}#t=0.5`} muted loop autoPlay playsInline className="cs-style-cover" aria-hidden="true" />;
+  if (url && /\.(mp4|webm)$/i.test(path)) return <video src={`${url}#t=0.5`} muted loop playsInline preload="metadata" className="cs-style-cover" aria-hidden="true" onMouseEnter={(event) => void event.currentTarget.play().catch(() => undefined)} onMouseLeave={(event) => event.currentTarget.pause()} />;
   // eslint-disable-next-line @next/next/no-img-element
   if (url) return <img src={url} alt="" className="cs-style-cover" />;
   const tones = Object.values(colors);

@@ -396,7 +396,8 @@ The values are the user's (`contentskills_get_settings`).
 
 Not available in the hosted service: opening one piece on its own in a headless browser
 (`stage.html`), at a window size and time of your choosing. An agent checks a piece by drawing it in a
-project; the user sees a custom theme's pieces playing live on the theme's page in the Library.
+project; the user sees a custom theme's pieces on the theme's page in the Library, each a still of its middle
+moment that plays under the pointer.
 
 - Put the piece in a storyboard whose `"theme"` is the custom theme and save it
   (`contentskills_save_storyboard`, which runs the check and returns its problems). Then
