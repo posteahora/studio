@@ -1,6 +1,7 @@
 {
   "id": "drive",
   "title": "Drive",
+  "specimen": "moments/cover-page",
   "summary": "The calm screens of a new car. Three looks: a light map with white cards, a dark cabin where a line of light opens the picture, a showroom with the picture in the whole frame. Twelve colour sets. For services, finance, productivity, technology, property, cars, travel.",
   "preview": [
     "moments/cover-page:panel@1.7",

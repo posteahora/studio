@@ -17,7 +17,12 @@
         400
       ],
       "note": "The headings of the look Atelier. Pairs with Jost. Has Russian letters.",
-      "license": "OFL-1.1"
+      "license": "OFL-1.1",
+      "label": "Graceful",
+      "with": "Jost",
+      "variants": [
+        "atelier"
+      ]
     },
     {
       "id": "jost",
@@ -41,7 +46,12 @@
         900
       ],
       "note": "The headings of the look New issue. Pairs with Hanken Grotesk.",
-      "license": "OFL-1.1"
+      "license": "OFL-1.1",
+      "label": "Tall and square",
+      "with": "Hanken Grotesk",
+      "variants": [
+        "issue"
+      ]
     },
     {
       "id": "hanken-grotesk",
@@ -65,7 +75,12 @@
         900
       ],
       "note": "Both the headings and the small words of the look Glass case.",
-      "license": "OFL-1.1"
+      "license": "OFL-1.1",
+      "label": "Wide and clear",
+      "with": "Red Hat Display",
+      "variants": [
+        "vitrine"
+      ]
     },
     {
       "id": "playfair-display",
@@ -77,7 +92,9 @@
         900
       ],
       "note": "Bold and thin strokes, one family for everything. Has Russian letters.",
-      "license": "OFL-1.1"
+      "license": "OFL-1.1",
+      "label": "Bold and thin",
+      "with": "Playfair Display"
     },
     {
       "id": "cormorant-garamond",
@@ -89,7 +106,9 @@
         900
       ],
       "note": "Tall and fine. Pairs with Manrope. Has Russian letters.",
-      "license": "OFL-1.1"
+      "license": "OFL-1.1",
+      "label": "Tall and fine",
+      "with": "Manrope"
     },
     {
       "id": "manrope",
@@ -113,7 +132,9 @@
         900
       ],
       "note": "Wide and calm, one family for everything. Has Russian letters.",
-      "license": "OFL-1.1"
+      "license": "OFL-1.1",
+      "label": "Wide and calm",
+      "with": "Montserrat"
     }
   ]
 }

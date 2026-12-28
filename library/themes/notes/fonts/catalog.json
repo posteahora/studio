@@ -18,7 +18,9 @@
         900
       ],
       "note": "A textbook and an even hand. Has Russian letters. Pairs with Shantell Sans.",
-      "license": "OFL-1.1"
+      "license": "OFL-1.1",
+      "label": "Even and clear",
+      "with": "Shantell Sans"
     },
     {
       "id": "shantell-sans",
@@ -42,7 +44,9 @@
         900
       ],
       "note": "Softer, the hand is quick: psychology, diaries. Has Russian letters. Pairs with Caveat.",
-      "license": "OFL-1.1"
+      "license": "OFL-1.1",
+      "label": "Flowing",
+      "with": "Caveat"
     },
     {
       "id": "caveat",
@@ -66,7 +70,9 @@
         900
       ],
       "note": "Thin letters and a ballpoint pen: languages, books. Has Russian letters. Pairs with Kalam.",
-      "license": "OFL-1.1"
+      "license": "OFL-1.1",
+      "label": "Thin and exact",
+      "with": "Kalam"
     },
     {
       "id": "kalam",
@@ -89,7 +95,9 @@
         900
       ],
       "note": "Wide, for small print: school subjects. Has Russian letters. Pairs with Patrick Hand.",
-      "license": "OFL-1.1"
+      "license": "OFL-1.1",
+      "label": "Wide book",
+      "with": "Patrick Hand"
     },
     {
       "id": "patrick-hand",
@@ -111,7 +119,9 @@
         400
       ],
       "note": "A school notebook: children and parents. Has Russian letters. Pairs with Pangolin.",
-      "license": "OFL-1.1"
+      "license": "OFL-1.1",
+      "label": "School notebook",
+      "with": "Pangolin"
     },
     {
       "id": "pangolin",
@@ -134,7 +144,9 @@
         900
       ],
       "note": "Square serifs, clear: science. Has Russian letters. Pairs with Shantell Sans.",
-      "license": "OFL-1.1"
+      "license": "OFL-1.1",
+      "label": "Textbook",
+      "with": "Shantell Sans"
     },
     {
       "id": "zilla-slab",
@@ -145,7 +157,9 @@
         500
       ],
       "note": "A typewriter without the age: writing, journalism. Pairs with Kalam.",
-      "license": "OFL-1.1"
+      "license": "OFL-1.1",
+      "label": "Journalist",
+      "with": "Kalam"
     },
     {
       "id": "kalam-300",
@@ -168,7 +182,9 @@
         900
       ],
       "note": "Even and thin: software, tables. Has Russian letters. Pairs with Caveat.",
-      "license": "Apache-2.0"
+      "license": "Apache-2.0",
+      "label": "Square ends",
+      "with": "Caveat"
     },
     {
       "id": "ibm-plex-serif",
@@ -179,7 +195,9 @@
         400
       ],
       "note": "An engineering textbook with live remarks. Has Russian letters. Pairs with Handlee.",
-      "license": "OFL-1.1"
+      "license": "OFL-1.1",
+      "label": "Engineer",
+      "with": "Handlee"
     },
     {
       "id": "handlee",
@@ -201,7 +219,9 @@
         400
       ],
       "note": "The lightest of the book faces: history, philosophy. Has Russian letters. Pairs with Caveat.",
-      "license": "OFL-1.1"
+      "license": "OFL-1.1",
+      "label": "Lightest book",
+      "with": "Caveat"
     },
     {
       "id": "piazzolla",
@@ -213,7 +233,9 @@
         900
       ],
       "note": "Dense, takes little room. Has Russian letters. Pairs with Patrick Hand.",
-      "license": "OFL-1.1"
+      "license": "OFL-1.1",
+      "label": "Compact book",
+      "with": "Patrick Hand"
     },
     {
       "id": "alegreya",
@@ -225,7 +247,9 @@
         900
       ],
       "note": "A book face with the move of a brush: reading, art. Has Russian letters. Pairs with Handlee.",
-      "license": "OFL-1.1"
+      "license": "OFL-1.1",
+      "label": "Storybook",
+      "with": "Handlee"
     }
   ]
 }

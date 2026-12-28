@@ -21,7 +21,9 @@
         900
       ],
       "note": "The main heading face of the theme, at 800; at 900 with tight letters it is louder. The face of PosteAhora's site and of the Studio. Small text: Manrope. For a calmer, more expensive look set the one word that matters in Instrument Serif Italic. No Cyrillic.",
-      "license": "OFL-1.1"
+      "license": "OFL-1.1",
+      "label": "Round and clean",
+      "with": "Manrope"
     },
     {
       "id": "manrope",
@@ -56,7 +58,9 @@
         900
       ],
       "note": "Geometric, a little sharper than Outfit, at 900. Sets its own small text at 700.",
-      "license": "OFL-1.1"
+      "license": "OFL-1.1",
+      "label": "Thin and modern",
+      "with": "Urbanist"
     },
     {
       "id": "sora",
@@ -68,7 +72,9 @@
         800
       ],
       "note": "Wide and technical, holds figures well, at 800. Small text: Manrope.",
-      "license": "OFL-1.1"
+      "license": "OFL-1.1",
+      "label": "Startup",
+      "with": "Manrope"
     },
     {
       "id": "lexend",
@@ -80,7 +86,9 @@
         900
       ],
       "note": "The easiest to read on the move: plain open letters, at 800. Sets its own small text at 500.",
-      "license": "OFL-1.1"
+      "license": "OFL-1.1",
+      "label": "Easy to read",
+      "with": "Lexend"
     },
     {
       "id": "bricolage-grotesque",
@@ -92,7 +100,9 @@
         800
       ],
       "note": "Lively, with unusual cuts in the letters, at 800. Small text: Manrope.",
-      "license": "OFL-1.1"
+      "license": "OFL-1.1",
+      "label": "Lively",
+      "with": "Manrope"
     },
     {
       "id": "gabarito",
@@ -104,7 +114,9 @@
         900
       ],
       "note": "Dense and friendly, large even with a short word, at 900. Small text: Manrope.",
-      "license": "OFL-1.1"
+      "license": "OFL-1.1",
+      "label": "Dense and friendly",
+      "with": "Manrope"
     },
     {
       "id": "rubik",
@@ -116,7 +128,9 @@
         900
       ],
       "note": "Rounded corners, like the tile of the sign, at 800. Sets its own small text at 600. Has Cyrillic.",
-      "license": "OFL-1.1"
+      "license": "OFL-1.1",
+      "label": "Round corners",
+      "with": "Rubik"
     },
     {
       "id": "unbounded",
@@ -128,7 +142,9 @@
         900
       ],
       "note": "Round and wide, the most festive one: a launch, a new feature. At 800. Small text: Onest. Has Cyrillic.",
-      "license": "OFL-1.1"
+      "license": "OFL-1.1",
+      "label": "Round and wide",
+      "with": "Onest"
     },
     {
       "id": "onest",
@@ -152,7 +168,9 @@
         1000
       ],
       "note": "Round ends of the letters, the softest one, at 900. Sets its own small text at 800. Has Cyrillic.",
-      "license": "OFL-1.1"
+      "license": "OFL-1.1",
+      "label": "Soft",
+      "with": "Nunito"
     },
     {
       "id": "akt",

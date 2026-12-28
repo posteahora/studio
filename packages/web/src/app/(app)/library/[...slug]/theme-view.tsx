@@ -10,7 +10,6 @@ import Link from 'next/link';
 import { useRouter, useSearchParams } from 'next/navigation';
 import { Fragment, useEffect, useRef, useState } from 'react';
 import { Icon, V2Icon } from '@/components/icons';
-import { NewVideoDialog } from '@/components/new-video';
 import { LoadError } from '@/components/query-state';
 import { Swatches } from '@/components/swatches';
 import { api, unwrap } from '@/lib/api';
@@ -446,7 +445,6 @@ export function ThemeView({ slug }: { slug: string }) {
   const asked = useSearchParams().get('category');
   const [editing, edit] = useDisclosure(false);
   const [confirming, confirm] = useDisclosure(false);
-  const [creating, create] = useDisclosure(false);
   const [briefOpen, setBriefOpen] = useState(false);
 
   const [search, setSearch] = useState('');
@@ -540,12 +538,11 @@ export function ThemeView({ slug }: { slug: string }) {
               )}
               {/* App screens and the shared things go into a video of any style; they are not a style themselves. */}
               {data.kind === 'theme' && (
-                <Button className="cs-create" leftSection={<Icon.Plus size={16} />} onClick={create.open}>
+                <Button component={Link} href={`/new?style=${encodeURIComponent(data.slug)}`} className="cs-create" leftSection={<Icon.Plus size={16} />}>
                   {t('New video in this style')}
                 </Button>
               )}
             </Group>
-            <NewVideoDialog opened={creating} onClose={create.close} style={data.slug} />
           </div>
           <div className="cs-style-title">
             <Title order={1}>{data.title}</Title>

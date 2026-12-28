@@ -12,7 +12,7 @@
 <div id="stage"></div><pre id="error"></pre>
 <script type="module">
 // Plays one library piece on its own, looping.
-//   /library/_shared/stage.html?theme=<theme>&piece=<category>/<name>[&t=<seconds>][&props=<json>]
+//   /library/_shared/stage.html?theme=<theme>&piece=<category>/<name>[&t=<seconds>][&props=<json>][&variant=<look>][&display=<family>&text=<family>]
 // With ?t= it shows that single moment and stays still. The parent page can also
 // post {seek: seconds} or {play: true} to scrub it.
 // With ?still it opens on its cover, one telling moment, and draws nothing more until told: {play: true} plays it from
@@ -34,7 +34,10 @@ let asked = null, obey = null;
 addEventListener('message', e => { asked = e.data; obey?.(asked); });
 try {
   const props = params.has('props') ? JSON.parse(params.get('props')) : undefined, theme = params.get('theme') || undefined, look = params.get('variant');
-  const load = (into, own = props) => loadPiece(into, id, own, theme, null, null, look);
+  // &display= and &text= draw it in another pair of the theme's letters, as "style": {"fonts": …} does in a storyboard.
+  const family = name => /^[\w -]{1,60}$/.test(params.get(name) ?? '') ? params.get(name) : null, display = family('display');
+  const letters = display ? {fonts: {display, text: family('text') ?? display}} : null;
+  const load = (into, own = props) => loadPiece(into, id, own, theme, letters, null, look);
   let piece = await load(el), clips = null;
   if (piece.meta?.wraps && params.has('clear')) {
     piece.dispose?.(); el.textContent = '';

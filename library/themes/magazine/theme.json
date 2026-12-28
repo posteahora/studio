@@ -1,6 +1,7 @@
 {
   "id": "magazine",
   "title": "Magazine",
+  "specimen": "moments/cover-page",
   "summary": "A page of a quiet magazine: an upright row and an italic one, pictures down to the edge, one mustard dash. Twelve colour sets. For food, restaurants, travel, beauty, books, a calm personal blog.",
   "preview": [
     "moments/cover-page@1.7",

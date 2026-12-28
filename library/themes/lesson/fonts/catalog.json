@@ -17,7 +17,12 @@
         700
       ],
       "note": "The headings of the look Chalk. Pairs with Patrick Hand.",
-      "license": "OFL-1.1"
+      "license": "OFL-1.1",
+      "label": "Chalk",
+      "with": "Patrick Hand",
+      "variants": [
+        "slate"
+      ]
     },
     {
       "id": "patrick-hand",
@@ -39,7 +44,12 @@
         700
       ],
       "note": "Both the headings and the small words of the look White board. Has Russian letters.",
-      "license": "OFL-1.1"
+      "license": "OFL-1.1",
+      "label": "Board marker",
+      "with": "Shantell Sans",
+      "variants": [
+        "marker"
+      ]
     },
     {
       "id": "architects-daughter",
@@ -50,7 +60,12 @@
         400
       ],
       "note": "The headings of the look Blueprint, as on a drawing. Pairs with Share Tech Mono.",
-      "license": "OFL-1.1"
+      "license": "OFL-1.1",
+      "label": "Drawn plan",
+      "with": "Share Tech Mono",
+      "variants": [
+        "blueprint"
+      ]
     },
     {
       "id": "share-tech-mono",
@@ -72,7 +87,9 @@
         400
       ],
       "note": "Quick letters by hand. Pairs with Nunito. Has Russian letters.",
-      "license": "OFL-1.1"
+      "license": "OFL-1.1",
+      "label": "Quick hand",
+      "with": "Nunito"
     },
     {
       "id": "nunito",
@@ -95,7 +112,9 @@
         400
       ],
       "note": "Friendly letters by hand, one family for everything. Has Russian letters.",
-      "license": "OFL-1.1"
+      "license": "OFL-1.1",
+      "label": "Friendly hand",
+      "with": "Pangolin"
     },
     {
       "id": "kalam",
@@ -106,7 +125,9 @@
         700
       ],
       "note": "A pen that writes fast, one family for everything.",
-      "license": "OFL-1.1"
+      "license": "OFL-1.1",
+      "label": "Fast pen",
+      "with": "Kalam"
     }
   ]
 }

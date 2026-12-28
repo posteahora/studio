@@ -17,7 +17,12 @@
         400
       ],
       "note": "The headings of the look Coloured paper. Pairs with DM Sans.",
-      "license": "OFL-1.1"
+      "license": "OFL-1.1",
+      "label": "Hand cut",
+      "with": "DM Sans",
+      "variants": [
+        "scissors"
+      ]
     },
     {
       "id": "dm-sans",
@@ -62,7 +67,12 @@
         400
       ],
       "note": "The headings of the look Torn layers. Pairs with Zilla Slab.",
-      "license": "OFL-1.1"
+      "license": "OFL-1.1",
+      "label": "Heavy",
+      "with": "Zilla Slab",
+      "variants": [
+        "layers"
+      ]
     },
     {
       "id": "zilla-slab",
@@ -85,7 +95,9 @@
         900
       ],
       "note": "Heavy and round, one family for everything. Has Russian letters.",
-      "license": "OFL-1.1"
+      "license": "OFL-1.1",
+      "label": "Round corners",
+      "with": "Rubik"
     },
     {
       "id": "bricolage-grotesque",
@@ -97,7 +109,9 @@
         900
       ],
       "note": "Lively and firm. Pairs with Work Sans.",
-      "license": "OFL-1.1"
+      "license": "OFL-1.1",
+      "label": "Lively",
+      "with": "Work Sans"
     },
     {
       "id": "work-sans",
@@ -121,7 +135,9 @@
         900
       ],
       "note": "A plain slab, one family for everything. Has Russian letters.",
-      "license": "OFL-1.1"
+      "license": "OFL-1.1",
+      "label": "Square ends",
+      "with": "Roboto Slab"
     }
   ]
 }

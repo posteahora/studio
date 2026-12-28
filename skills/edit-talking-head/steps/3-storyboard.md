@@ -3,7 +3,8 @@
 Read the project again first (`contentskills_get_project`) and pass its `revision` as `expectedRevision` when you save.
 The fields are in `reference`, section "Footage projects": fetch that section once, now.
 
-**One theme, one caption style.** Choose the theme that fits the speaker (`contentskills_list_themes`), and find pieces
+**One theme, one caption style.** If the project already names a `theme`, `variant`, `captions` or `style`, the
+user chose them: keep every one. Otherwise choose the theme that fits the speaker (`contentskills_list_themes`). Find pieces
 with `contentskills_list_library_items`. Where one marked `"status": "passed"` does the job, take it: it has been judged
 on real clips. The hue that marks an important word is the same all the way through.
 

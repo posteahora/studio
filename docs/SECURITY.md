@@ -135,14 +135,14 @@ else (`packages/mcp-server/src/tools/media.tools.ts`). A storage provider's doma
 can rent space on it. The studio does not know whose PosteAhora account an upload address belongs to: PosteAhora
 issues it, and it works for a few minutes.
 
-"Fix with Claude Code" (`packages/local/src/agent-run.ts`) runs with the person's token, no shell or file tools, a strict MCP
+"Do it with Claude Code" (`packages/local/src/agent-run.ts`) runs with the person's token, no shell or file tools, a strict MCP
 config and a tool allowlist, under a time cap.
 
 ## Accepted risks and assumptions
 
 - **On a person's own computer, their agent can run code on their machine by design.** It can save a Python
   effect to a theme and render a job, and a storyboard it reads can carry instructions. This is the same
-  trust a person already gives an agent they run locally. It is not available to the limited "Fix with
+  trust a person already gives an agent they run locally. It is not available to the limited "Do it with
   Claude Code" run.
 - **Running code users' agents wrote is only as safe as where it runs.** On a hosted service, pieces and
   shaders need `ALLOW_CUSTOM_CODE`, and Python effects need `ALLOW_THEME_PYTHON` *and* a container per job

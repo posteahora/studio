@@ -1,4 +1,4 @@
-import { notifications } from '@/ui';
+import { notifications, useLocalStorage } from '@/ui';
 import { env } from './env';
 import type { Locale } from './i18n';
 
@@ -62,6 +62,8 @@ export const claudeCliLink = (request: string) => (request.length > 5000 ? null 
 export const codexAppLink = (request: string) => (request.length > LONGEST ? null : `codex://new?${query({ prompt: request, path: env.studioDir })}`);
 
 export type AgentApp = 'claude' | 'codex' | 'terminal';
+/** The app the person last chose for their requests, kept in this browser. */
+export const useAgentApp = () => useLocalStorage<AgentApp>({ key: 'cs-agent-app', defaultValue: 'claude' });
 export const APP_NAME: Record<AgentApp, string> = { claude: 'Claude', codex: 'Codex', terminal: 'Claude Code' };
 
 /** Where this request can be opened, in the menu's order. A request too long for an app's link is left out. */

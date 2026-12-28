@@ -1,6 +1,7 @@
 {
   "id": "press",
   "title": "Newsprint",
+  "specimen": "moments/cover-page",
   "summary": "Fresh from the press. Three looks: a front page on salmon paper, a poster of printed dots, cuttings with a marker and a pen. Twelve colour sets. For news, reviews, business, opinions, culture, study.",
   "preview": [
     "moments/cover-page:front@1.7",

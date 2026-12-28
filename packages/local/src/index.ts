@@ -200,7 +200,7 @@ api.post('/local/themes/:slug/export', { onRequest: api.countRequest }, async (r
   return { folder: `library/themes/${slug}`, parent: row.extends };
 });
 
-// "Fix with Claude Code" on the project page: the person's own Claude Code, run headless with the studio's tools only.
+// "Do it with Claude Code" on the project page: the person's own Claude Code, run headless with the studio's tools only.
 agentRunRoutes(api, { root, mcpUrl: `${url('mcp')}/mcp`, isUser: (token) => token === identity.userToken, log });
 
 await api.register(async (files) => {
@@ -347,7 +347,7 @@ PosteAhora Studio is running.
   Open            ${url('web')}
   Fix in studio   ${
         status === 'ready'
-          ? 'Claude Code is signed in: notes are fixed from the page ("Fix with Claude Code").'
+          ? 'Claude Code is signed in: notes are fixed from the page ("Do it with Claude Code").'
           : status === 'signed-out'
             ? 'Claude Code is signed out. Run "claude auth login" once to fix notes from the page.'
             : 'Install Claude Code (https://claude.com/claude-code) to fix notes from the page.'

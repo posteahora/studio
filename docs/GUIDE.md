@@ -22,22 +22,36 @@ paste it to your agent. The key is shown only once. A key cannot approve storybo
 
 Never give your agent your password. It does not need it.
 
+## Your first video, step by step
+
+You need a clip of yourself talking to the camera. In the web app press **Start** (later, **New video**) and answer one
+question on each screen, by tapping the picture you like most:
+
+1. **Style**: how the video should feel. Not sure? Press **Choose for me**.
+2. **Kind**, only for a style that has several: the same style in another mood.
+3. **Your video**: drop your clip in, or press **Choose a video**.
+4. **Letters** and **Captions**: only those that go with the style you chose.
+
+Then press **Make my first version**. Claude cuts the clip and puts the video together with your choices. You can leave
+halfway: what you chose is kept on that computer, and **Continue** takes you back to it. With no clip yet, press
+**Start from a topic** on the third screen.
+
 ## How it works
 
-Every video takes four steps.
+You can also ask in the chat. Every video takes four steps.
 
 1. **Ask.** Tell your agent what you want (examples below).
 2. **Approve the plan.** Your agent sends a link to the video's page, which opens on the **Storyboard** tab: a
    phone-size live preview, and one card per scene with its picture and its words. Press **👍** on the scenes you like.
    On the ones you don't, type in the box that says **Type what should change…** and press **Add note**. If you left
-   notes, press **Send notes to Claude**, then **Fix with Claude Code**: your Claude Code on this computer applies them
-   and you watch each step on the page (with another agent, press **Copy for another agent** and paste it into its
-   chat). When
+   notes, press **Send notes to Claude**, then **Do it with Claude Code**: your Claude Code on this computer applies them
+   and you watch each step on the page (for Codex, press the arrow beside that button, then **Open in Codex**; for
+   another agent, press **Copy** and paste it into its chat). When
    every scene looks right, press **Approve and make the video**. Only you can approve; your agent cannot do it for you.
    **Quick draft** makes a half-size video first, which is quicker, for a first look.
 3. **Fix.** Watch the video on the **Review the video** tab. Pause anywhere, type what's wrong (*"captions smaller"*)
    and press **Add note**. When you have left your notes, press **Make a new version**: it copies a request for all
-   your open notes: press **Fix with Claude Code** (or copy it for another agent). To change one thing straight away, press **Fix now**
+   your open notes: press **Do it with Claude Code** (or copy it for another agent). To change one thing straight away, press **Fix now**
    instead of **Add note**. To cut a bit out of a talking video, pause there, press **✂ Cut start → here** or
    **✂ Cut here → end**, then **Make the cut**.
 4. **Finish.** Press **Finish video ✓**, then **Download** under the video.
@@ -135,7 +149,7 @@ video then gets that look. Without a reference your agent uses the default theme
   drag on the timeline's ruler. **Whole section** goes back.
 - Next to **Add note**, choose what kind of note it is: **Change**, **Cut**, **Keep** or **Question**.
   **Add screenshot** attaches a picture of the moment on screen.
-- **Fix now** saves the note and opens a request for just that part: **Fix with Claude Code** runs it from the page
+- **Fix now** saves the note and opens a request for just that part: **Do it with Claude Code** runs it from the page
   while you keep reviewing. **Apply now** on a saved note does the same. **Make a new version** covers all your open notes at once.
 - When your agent is done with a note it replies on the note. Press **Not right yet: reopen** if it is not, or
   **Mark as done** to close one yourself.

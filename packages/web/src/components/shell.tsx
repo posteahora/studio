@@ -13,9 +13,9 @@ import { authClient } from '@/lib/supabase/browser';
 import { useReviewFocus } from '@/lib/review-focus';
 import { BrandLogo } from './brand-logo';
 import { HandDialog } from './hand-dialog';
+import { dropDraft, isBegun, loadDraft } from '@/app/(app)/new/start-plan';
 import { Icon, V2Icon } from './icons';
 import { PosteAhoraBanner } from './posteahora-banner';
-import { NewVideoDialog } from './new-video';
 import { LanguageButton } from './language-button';
 import { useT } from '@/lib/i18n';
 
@@ -50,7 +50,6 @@ function ThemeButton() {
 export function Shell({ children }: { children: ReactNode }) {
   const t = useT();
   const [opened, { toggle, close }] = useDisclosure();
-  const [creating, create] = useDisclosure(false);
   // On a wide screen the sidebar can be put away, and stays away until it is brought back.
   const [hiddenElsewhere, setHiddenElsewhere] = useLocalStorage({ key: 'cs-sidebar-hidden', defaultValue: false });
   // The review editor needs the width: there the sidebar starts put away, and that choice is remembered on its own.
@@ -67,11 +66,14 @@ export function Shell({ children }: { children: ReactNode }) {
   async function signOut() {
     await authClient().auth.signOut();
     queryClient.clear();
+    dropDraft();
     router.replace('/login');
     router.refresh();
   }
 
-  const mine = projects.data?.filter((project) => !project.archivedAt).slice(0, 8) ?? [];
+  // A video begun in the guided start is no video yet: My videos offers to go on with it.
+  const begun = projects.data && loadDraft();
+  const mine = projects.data?.filter((project) => !project.archivedAt && !isBegun(project, begun)).slice(0, 8) ?? [];
   const active = (href: string) => (href === '/' ? pathname === '/' || pathname.startsWith('/projects') : pathname.startsWith(href));
   const menu = (links: typeof MAKE | typeof SETUP, label: string) => (
     <nav className="cs-nav" aria-label={label}>
@@ -91,9 +93,9 @@ export function Shell({ children }: { children: ReactNode }) {
             <BrandLogo />
           </Link>
           <Group gap={6} wrap="nowrap">
-            <button type="button" className="cs-new" aria-label={t('New video')} onClick={create.open}>
+            <Link href="/new" className="cs-new" aria-label={t('New video')} onClick={close}>
               <Icon.Plus size={18} />
-            </button>
+            </Link>
             <button type="button" className="ui-burger" data-opened={opened || undefined} aria-label={t('Menu')} aria-expanded={opened} onClick={toggle}>
               <span />
             </button>
@@ -108,9 +110,9 @@ export function Shell({ children }: { children: ReactNode }) {
               <BrandLogo />
             </Link>
             <Tooltip label={t('New video')}>
-              <button type="button" className="cs-new" aria-label={t('New video')} onClick={create.open}>
+              <Link href="/new" className="cs-new" aria-label={t('New video')} onClick={close}>
                 <Icon.Plus size={18} />
-              </button>
+              </Link>
             </Tooltip>
           </Group>
 
@@ -194,7 +196,6 @@ export function Shell({ children }: { children: ReactNode }) {
         {children}
       </main>
       <HandDialog />
-      <NewVideoDialog opened={creating} onClose={create.close} />
     </div>
   );
 }

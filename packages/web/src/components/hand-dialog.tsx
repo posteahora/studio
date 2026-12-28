@@ -1,10 +1,10 @@
 'use client';
 
-import { Alert, Button, CopyButton, Group, Menu, Modal, Stack, Text, Textarea, Tooltip, useLocalStorage } from '@/ui';
+import { Alert, Button, CopyButton, Group, Menu, Modal, Stack, Text, Textarea, Tooltip } from '@/ui';
 import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query';
 import { useEffect, useState } from 'react';
 import { agentAvailableQuery, agentKeys, startAgentRun } from '@/lib/agent-run';
-import { APP_NAME, appLinks, forApp, inLanguage, onHandover, type AgentApp, type Handover } from '@/lib/hand-to-agent';
+import { APP_NAME, appLinks, forApp, inLanguage, onHandover, useAgentApp, type AgentApp, type Handover } from '@/lib/hand-to-agent';
 import { Icon, V2Icon } from './icons';
 import { useInClaude } from '@/lib/in-claude';
 import { Rich, useT } from '@/lib/i18n';
@@ -23,7 +23,7 @@ export function HandDialog() {
   const [handover, setHandover] = useState<Handover | null>(null);
   const [opened, setOpened] = useState(false);
   const [text, setText] = useState('');
-  const [chosen, setChosen] = useLocalStorage<AgentApp>({ key: 'cs-agent-app', defaultValue: 'claude' });
+  const [chosen, setChosen] = useAgentApp();
   /** The app a link was just sent to, and whether it had its time to come to the front. */
   const [sent, setSent] = useState<{ app: AgentApp; waited: boolean } | null>(null);
   const project = handover?.project;
@@ -66,7 +66,7 @@ export function HandDialog() {
   const signedOut = fixHere && !available.data?.signedIn;
   const opening = sent !== null && !sent.waited;
   const label = (each: AgentApp) =>
-    runHere && each === 'claude' ? t('Fix with Claude Code') : each === 'terminal' ? t('Claude Code in a terminal') : t('Open in {app}', { app: APP_NAME[each] });
+    runHere && each === 'claude' ? t('Do it with Claude Code') : each === 'terminal' ? t('Claude Code in a terminal') : t('Open in {app}', { app: APP_NAME[each] });
   const close = () => {
     if (!run.isPending) setOpened(false);
   };
@@ -125,7 +125,7 @@ export function HandDialog() {
             <span className="cs-split">
               {fixHere ? (
                 <Button className="cs-split-do" leftSection={<Icon.Sparkles size={16} />} loading={run.isPending} disabled={!text.trim()} onClick={() => (signedOut ? void available.refetch().then((next) => next.data?.signedIn && run.mutate()) : run.mutate())}>
-                  {t('Fix with Claude Code')}
+                  {t('Do it with Claude Code')}
                 </Button>
               ) : (
                 <Button

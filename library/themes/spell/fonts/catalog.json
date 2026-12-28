@@ -17,7 +17,12 @@
         400
       ],
       "note": "The face of the look Old parchment, for everything.",
-      "license": "OFL-1.1"
+      "license": "OFL-1.1",
+      "label": "Old print",
+      "with": "IM Fell English",
+      "variants": [
+        "parchment"
+      ]
     },
     {
       "id": "im-fell-english-italic",
@@ -39,7 +44,12 @@
         700
       ],
       "note": "The face of the look Castle at night, for everything.",
-      "license": "OFL-1.1"
+      "license": "OFL-1.1",
+      "label": "Old castle",
+      "with": "Almendra",
+      "variants": [
+        "castle"
+      ]
     },
     {
       "id": "abril-fatface",
@@ -50,7 +60,12 @@
         400
       ],
       "note": "The headings of the look Living newspaper. Pairs with Old Standard TT.",
-      "license": "OFL-1.1"
+      "license": "OFL-1.1",
+      "label": "Old poster",
+      "with": "Old Standard TT",
+      "variants": [
+        "gazette"
+      ]
     },
     {
       "id": "old-standard-tt",
@@ -84,7 +99,9 @@
         900
       ],
       "note": "Tall and fine. Pairs with EB Garamond. Has Russian letters.",
-      "license": "OFL-1.1"
+      "license": "OFL-1.1",
+      "label": "Tall and fine",
+      "with": "EB Garamond"
     },
     {
       "id": "eb-garamond",
@@ -108,7 +125,9 @@
         900
       ],
       "note": "Bold and thin strokes, one family for everything. Has Russian letters.",
-      "license": "OFL-1.1"
+      "license": "OFL-1.1",
+      "label": "Bold and thin",
+      "with": "Playfair Display"
     }
   ]
 }

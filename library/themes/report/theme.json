@@ -1,6 +1,7 @@
 {
   "id": "report",
   "title": "Report",
+  "specimen": "moments/cover-page",
   "summary": "A clear bank statement: figures in a typewriter face, rules, a dark card with a warm dash. Twelve colour sets. For personal finance, business, property, comparisons, anything with numbers.",
   "preview": [
     "moments/cover-page@1.7",
