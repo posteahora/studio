@@ -33,7 +33,10 @@ describe('library: built-in', () => {
     const result = await api.library.listThemes();
     if (!result.ok) throw new Error(result.error.message);
     const themes = result.data.themes;
-    expect(themes.filter((theme) => theme.kind === 'theme')).toHaveLength(23);
+    expect(themes.filter((theme) => theme.kind === 'theme')).toHaveLength(22);
+    // A retired theme is offered to nobody, and still opens for the videos made in it.
+    expect(themes.some((theme) => theme.slug === 'minimal')).toBe(false);
+    expect((await api.library.getTheme({ params: { slug: 'minimal' } })).ok).toBe(true);
     expect(themes.map((theme) => theme.slug)).toEqual(expect.arrayContaining(['glass', 'blank', 'ui/claude', 'shared']));
     expect(themes.every((theme) => theme.source === 'builtin')).toBe(true);
   });
@@ -112,6 +115,12 @@ describe('library: built-in', () => {
     const sounds = await api.library.listItems({ params: { slug: 'shared', category: 'sfx' }, query: { search: 'whoosh' } });
     if (!sounds.ok) throw new Error(sounds.error.message);
     expect(sounds.data.items.map((item) => item.id).sort()).toEqual(['whoosh', 'whoosh_fast', 'whoosh_low']);
+
+    // In a theme: its own sound in place of the shared one of that name, then the shared ones it has no sound for.
+    const own = await api.library.listItems({ params: { slug: 'game', category: 'sfx' }, query: {} });
+    if (!own.ok) throw new Error(own.error.message);
+    expect(own.data.items.filter((item) => item.id === 'whoosh').map((item) => item.previewUrl)).toEqual(['https://assets.test/library/themes/game/sfx/whoosh.wav']);
+    expect(own.data.items.find((item) => item.id === 'explosion')).toMatchObject({ extra: { shared: true }, previewUrl: 'https://assets.test/library/_shared/sfx/explosion.wav' });
 
     const missing = await api.library.listItems({ params: { slug: 'modern', category: 'nope' }, query: {} });
     expect(missing.status).toBe(404);

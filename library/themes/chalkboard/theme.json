@@ -3,6 +3,7 @@
   "title": "Chalkboard",
   "extends": "fashion",
   "summary": "A maths classroom blackboard for fast explainers: a deep green slate with eraser smudges and chalk dust, everything written by hand in white chalk (fat marker capitals for the word, quick Caveat handwriting for the rest) with yellow, sky and pink chalk for emphasis; printouts of articles and posts taped to the board and marked up with chalk highlights, circles, ticks and arrows; equations, graphs and number lines that draw themselves; numbers that count up as they are written. Original work in the genre of classroom chalk talks.",
+  "preview": ["effects/board_pin + captions/blackboard", "text/statement", "transitions/chalk_dust", "moments/freeze-name@1.2", "d3/slope", "effects/chalk_sketch + captions/marker-paper", "transitions/eraser_wipe", "three/floating-card"],
   "categories": [
     "overlays",
     "text",

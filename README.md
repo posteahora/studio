@@ -5,7 +5,7 @@ storyboard and sends you a link; you watch the live preview, leave notes, and ap
 download it, or publish it to 15 social networks with [PosteAhora](https://posteahora.com).
 
 <p>
-<img src="docs/readme/themes/minimal.jpg" width="130" alt="minimal">
+<img src="docs/readme/themes/nordic.jpg" width="130" alt="nordic">
 <img src="docs/readme/themes/collage.jpg" width="130" alt="collage">
 <img src="docs/readme/themes/comic.jpg" width="130" alt="comic">
 <img src="docs/readme/themes/newsprint.jpg" width="130" alt="newsprint">
@@ -145,13 +145,13 @@ The full guide, with more prompts, is [docs/GUIDE.md](docs/GUIDE.md). The storyb
 | Preview | Theme | Look |
 | --- | --- | --- |
 | <img src="docs/readme/themes/modern.jpg" width="110" alt="modern"> | `modern` | Leaning plates and a slanted cut across the picture, one very bold condensed face. 12 colour sets, or your own colours. |
+| <img src="docs/readme/themes/game.jpg" width="110" alt="game"> | `game` | A video as a game, in five looks: platformer, quest, arcade, mobile game, open world. The person stays as filmed and the world round them plays. 24 text scenes, 34 overlays, 24 charts, 13 scenes in 3D, 20 scenes with your video, 24 transitions, 12 filters, 15 caption styles, 12 colour sets. |
 | <img src="docs/readme/themes/nordic.jpg" width="110" alt="nordic"> | `nordic` | Quiet and light, thin letters, two looks: one hairline that does everything, or the video as a window on a white wall whose edge the words cross. Frosted glass as a filter. 21 text scenes, 23 overlays, 23 charts, 22 scenes in 3D, 37 scenes with your video, 24 transitions, 18 filters, 12 caption styles, 12 colour sets. |
 | <img src="docs/readme/themes/posteahora-launch.jpg" width="110" alt="posteahora-launch"> | `posteahora-launch` | One theme in four looks: speech bubbles, a bolt, a large interface, cut paper. Scenes that show a video being made from a chat with an AI app, 16 caption styles, 11 colour sets, or your own colours. |
 | <img src="docs/readme/themes/tech.jpg" width="110" alt="tech"> | `tech` | Rounded, glowing editorial style: frosted dark glass cards with large radii, a soft accent glow that fades in, big tabular numerals with a small dim unit, tracked mono labels, and springy eased motion that settles. Colours and fonts live in this file. |
 | <img src="docs/readme/themes/collage.jpg" width="110" alt="collage"> | `collage` | Hand-made magazine collage: ransom-note letters on torn paper tiles, tape, hand-drawn arrows and circles, cream, kraft and ink with tomato, sun, sky and pink. Snappy overshoot on a stepped 12 fps clock. 44 text pieces, 20 overlays, 12 charts, 4 paper 3D scenes, 12 lottie marks, 10 transitions and 15 picture effects (incl. text behind the head). |
 | <img src="docs/readme/themes/newsprint.jpg" width="110" alt="newsprint"> | `newsprint` | Paper look, faceless or on footage: warm paper with grain, one signal red, a mono header strip and a grotesk headline with a red italic-serif key word, springy white cards (phones, receipts, calendars, polls), rubber stamps and red marker circles. 19 text pieces, 34 overlays, 14 transitions and 26 picture effects. |
 | <img src="docs/readme/themes/phosphor.jpg" width="110" alt="phosphor"> | `phosphor` | Night terminal look, faceless or on footage: near-black ground with a dot grid and scanlines, one acid-lime accent, typed headlines with a block cursor, outline line art, mono readouts, flicker-in and CRT exits. 19 text pieces, 34 overlays, 14 transitions and 26 picture effects. |
-| <img src="docs/readme/themes/minimal.jpg" width="110" alt="minimal"> | `minimal` | Quiet product-launch explainer: one object centred on a near-black canvas, one line of text. |
 | <img src="docs/readme/themes/neon-coast.jpg" width="110" alt="neon-coast"> | `neon-coast` | Neon coast at dusk: tilted panels with cut corners, layered sunset lettering, palms and neon script. |
 | <img src="docs/readme/themes/editorial.jpg" width="110" alt="editorial"> | `editorial` (default) | Merlot and cream talking-head reel look: loud grotesk stacks, one huge serif word behind the head, an italic payoff with a single gold word, tight merlot caption boxes. |
 | <img src="docs/readme/themes/glass.jpg" width="110" alt="glass"> | `glass` | Frosted glass for fast, professional edits: milky or smoked glass cards with big rounded corners. |

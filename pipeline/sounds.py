@@ -1,6 +1,6 @@
 """Stage 3 helper: lay timed sound effects under the voice of a finished video.
   python pipeline/sounds.py <in.mp4> <out.mp4> <plan.json>
-plan = {sfxDir, sounds: [{name, at, gain?}], music?, voiceLufs?, report?}
+plan = {sfxDir, themeSfxDir?, sounds: [{name, at, gain?}], music?, voiceLufs?, report?}
   voiceLufs  optional target (e.g. -14, the user's audio.voiceLufs): the voice is first loudness-normalised to it (EBU R128 two-pass, true peak
           -1.5 dBTP), then everything else is laid under it. Without it the voice is left exactly as it is.
   music   optional bed {dir, name, gain?, duck?, start?, offset?, at? (seconds into the video it comes in), parts?, drops?}
@@ -10,6 +10,7 @@ plan = {sfxDir, sounds: [{name, at, gain?}], music?, voiceLufs?, report?}
           set `gain` LU (default -15, never above -10) against the voice's loudness (LUFS, as heard), and dipped `duck` dB
           (default 6) during speech, so it sits about 21 LU under the words; short fade in, 1.2 s fade out at the end.
   sfxDir  folder with the effect wavs and their catalog.json (library/_shared/sfx)
+  themeSfxDir  optional folder of the theme's own sounds, same layout and same ids: each one it has plays in place of the shared one
   name    an effect id from that catalog; at = seconds into the video; gain = the storyboard's dB (default -14).
           LEVELS ARE RELATIVE TO THE VOICE, never to the file: each effect's loudest 100 ms is set to the speaking level
           + (gain + 6) dB, so the default -14 lands 8 dB under the voice, and no effect is ever set above voice -4 dB.
@@ -181,12 +182,16 @@ def music_bed(m, voice, rate, voice_lufs, env, cap=MUSIC_MAX):
     x[:fi] *= np.linspace(0, 1, fi); x[-fo:] *= np.linspace(1, 0, min(fo, len(x)))[-len(x[-fo:]):]
     return x.astype(np.float32)
 
+def sound_files(shared, own=None):
+    """{effect id: its wav}: every shared sound, with the theme's own file wherever the theme has that sound."""
+    return {item['id']: Path(folder) / item['file'] for folder in (shared, own) if folder for item in json.loads((Path(folder) / 'catalog.json').read_text())['items']}
+
 def main():
     source, output, plan = sys.argv[1], sys.argv[2], json.loads(Path(sys.argv[3]).read_text())
-    sounds, sfx, music = plan.get('sounds') or [], Path(plan['sfxDir']), plan.get('music')
+    sounds, music = plan.get('sounds') or [], plan.get('music')
     if not sounds and not music and plan.get('voiceLufs') is None:
         run(['ffmpeg', '-v', 'error', '-y', '-i', source, '-c', 'copy', '-movflags', '+faststart', output]); print('No sound effects: copied.'); return
-    known = {item['id']: item['file'] for item in json.loads((sfx / 'catalog.json').read_text())['items']}
+    known = sound_files(plan['sfxDir'], plan.get('themeSfxDir'))
     unknown = sorted({s.get('name') for s in sounds if s.get('name') not in known}, key=str)
     if unknown: sys.exit(f'Unknown sound effect(s): {", ".join(map(str, unknown))}. Options: {", ".join(known)}.')
     probe = json.loads(run(['ffprobe', '-v', 'error', '-select_streams', 'a:0', '-show_entries', 'stream=sample_rate,channels', '-of', 'json', source]).stdout)['streams']
@@ -203,7 +208,7 @@ def main():
     cache, placed = {}, []                                            # placed: [first sample, samples, gain dB, sound]
     for s in sounds:
         x = cache.get(s['name'])
-        if x is None: x = cache[s['name']] = read_wav(sfx / known[s['name']], rate)
+        if x is None: x = cache[s['name']] = read_wav(known[s['name']], rate)
         at = int(round(float(s['at']) * rate))
         if at < 0:                                                    # a section preview: an effect that began before the section is heard from where the section starts
             x, at = x[-at:], 0

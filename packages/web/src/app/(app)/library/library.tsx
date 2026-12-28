@@ -5,27 +5,42 @@ import { Button, Card, Group, SimpleGrid, Skeleton, Stack, Text, Title } from '@
 import { useDisclosure } from '@/ui';
 import { useQuery } from '@tanstack/react-query';
 import Link from 'next/link';
+import { useState } from 'react';
 import { Icon } from '@/components/icons';
 import { LoadError } from '@/components/query-state';
 import { Swatches } from '@/components/swatches';
 import { themeHref, themesQuery } from '@/lib/queries/library';
 import { ThemeFormModal } from './theme-form';
 import { useT } from '@/lib/i18n';
+import { canHover, useInView } from '@/lib/pointer-play';
+
+/** The clip of a style at work, over its cover: fetched only when it is wanted, and seen only once it is playing. */
+function CoverClip({ src }: { src: string }) {
+  const [playing, setPlaying] = useState(false);
+  return <video src={src} muted loop autoPlay playsInline aria-hidden="true" className="cs-cover-clip" data-playing={playing ? '' : undefined} onPlaying={() => setPlaying(true)} />;
+}
 
 function ThemeCard({ theme }: { theme: ThemeSummary }) {
   const t = useT();
+  const [ref, inView] = useInView<HTMLDivElement>();
+  const [pointed, setPointed] = useState(false);
+  const [hover] = useState(canHover);
+  // A card plays while the pointer or the keyboard is on it; on a touch screen, while it is in view.
+  const playing = inView && (hover ? pointed : !matchMedia('(prefers-reduced-motion: reduce)').matches);
   return (
-    <Card component={Link} href={themeHref(theme.slug)} h="100%" p={0} style={{ overflow: 'hidden' }}>
-      {theme.previewUrl && /\.(mp4|webm)$/i.test(theme.previewUrl.split('?')[0]!) ? (
-        // Plays while the pointer is on the card.
-        <video src={`${theme.previewUrl}#t=0.5`} muted loop playsInline preload="metadata" className="cs-cover" onMouseEnter={(event) => void event.currentTarget.play().catch(() => undefined)} onMouseLeave={(event) => event.currentTarget.pause()} />
-      ) : theme.previewUrl ? (
-        // eslint-disable-next-line @next/next/no-img-element
-        <img src={theme.previewUrl} alt="" loading="lazy" className="cs-cover" />
-      ) : (
-        // No picture of its own (a kit of app screens): its palette stands in.
-        <div className="cs-cover" style={{ background: Object.values(theme.colors).length > 1 ? `linear-gradient(135deg, ${Object.values(theme.colors).slice(0, 4).join(', ')})` : 'var(--cs-media)' }} />
-      )}
+    <Card component={Link} href={themeHref(theme.slug)} h="100%" p={0} style={{ overflow: 'hidden' }} onMouseEnter={() => setPointed(true)} onMouseLeave={() => setPointed(false)} onFocus={() => setPointed(true)} onBlur={() => setPointed(false)}>
+      <div ref={ref} className="cs-cover-box">
+        {theme.previewUrl && /\.(mp4|webm)$/i.test(theme.previewUrl.split('?')[0]!) ? (
+          <video src={`${theme.previewUrl}#t=0.5`} muted loop playsInline preload="metadata" className="cs-cover" onMouseEnter={(event) => void event.currentTarget.play().catch(() => undefined)} onMouseLeave={(event) => event.currentTarget.pause()} />
+        ) : theme.previewUrl ? (
+          // eslint-disable-next-line @next/next/no-img-element
+          <img src={theme.previewUrl} alt="" loading="lazy" className="cs-cover" />
+        ) : (
+          // No picture of its own (a kit of app screens): its palette stands in.
+          <div className="cs-cover" style={{ background: Object.values(theme.colors).length > 1 ? `linear-gradient(135deg, ${Object.values(theme.colors).slice(0, 4).join(', ')})` : 'var(--cs-media)' }} />
+        )}
+        {playing && theme.clipUrl && <CoverClip src={theme.clipUrl} />}
+      </div>
       <Stack gap="xs" p="md" style={{ flex: 1 }}>
         <Group justify="space-between" wrap="nowrap" align="flex-start">
           <Text fw={700} truncate title={theme.summary ?? undefined}>

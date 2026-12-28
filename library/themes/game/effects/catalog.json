@@ -1,0 +1,109 @@
+{
+  "id": "effects",
+  "title": "Filters",
+  "summary": "Twelve filters: three grades for a whole video, four in which the world behind the speaker turns into a game while the person stays as filmed, and five for a moment. A filter adds no things of its own.",
+  "usage": "Every video takes one grade as its look: \"footage\": {\"look\": {\"name\": \"grade_clean\", \"amount\": 1}}. A moment has a reason in the words, one or two in a video, never two at once: {\"name\": \"world_pixels\", \"at\": 2.4, \"seconds\": 2.6, \"where\": \"all\", \"amount\": 1}. They come, hold and go within their seconds: give them 2 to 4, all_pixels about 1. They take their colours from the set the video wears.",
+  "groups": [
+    "Whole video",
+    "One phrase",
+    "A moment"
+  ],
+  "items": [
+    {
+      "id": "grade_clean",
+      "name": "Daylight",
+      "group": "Whole video",
+      "src": "clips/grade_clean.mp4",
+      "portrait": true,
+      "description": "The one to start with, for any video: brings the face up to a good level and takes out the camera's cast, leaves skin alone."
+    },
+    {
+      "id": "day_level",
+      "name": "Day level",
+      "group": "Whole video",
+      "src": "clips/day_level.mp4",
+      "portrait": true,
+      "description": "The room gets clear, full colours with a breath of the sky of the colour set; the person only a good light. For a grey room and cheerful topics."
+    },
+    {
+      "id": "night_level",
+      "name": "Night level",
+      "group": "Whole video",
+      "src": "clips/night_level.mp4",
+      "portrait": true,
+      "description": "Night falls in the room, in the dark colour of the set, and the person stays in their own light. For serious topics, gadgets, evening stories."
+    },
+    {
+      "id": "world_pixels",
+      "name": "World of squares",
+      "group": "One phrase",
+      "src": "clips/world_pixels.mp4",
+      "portrait": true,
+      "description": "The room falls into larger and larger squares behind the person and comes back. For \"imagine\", for entering the game."
+    },
+    {
+      "id": "world_two_tones",
+      "name": "Pocket console",
+      "group": "One phrase",
+      "src": "clips/world_two_tones.mp4",
+      "portrait": true,
+      "description": "The room is drawn in two colours of the set, in dots, as on the first pocket consoles; the person stays filmed. For memories, \"ten years ago\"."
+    },
+    {
+      "id": "world_in_colours",
+      "name": "World in the colours",
+      "group": "One phrase",
+      "src": "clips/world_in_colours.mp4",
+      "portrait": true,
+      "description": "The room goes into the colours of the set, dark to light. For one strong statement; livens up a dull room."
+    },
+    {
+      "id": "paused_world",
+      "name": "Paused",
+      "group": "One phrase",
+      "src": "clips/paused_world.mp4",
+      "portrait": true,
+      "description": "The room goes soft and dark, as behind the window of a pause; the person stays clear. Good under an overlay or a long caption."
+    },
+    {
+      "id": "power_light",
+      "name": "Light of strength",
+      "group": "A moment",
+      "src": "clips/power_light.mp4",
+      "portrait": true,
+      "description": "The person's edge lights up in the signal colour and the room goes a little darker. The moment the advice starts to work."
+    },
+    {
+      "id": "boss_room",
+      "name": "The serious part",
+      "group": "A moment",
+      "src": "clips/boss_room.mp4",
+      "portrait": true,
+      "description": "The light goes from the room towards the person and the picture comes slowly nearer. For a warning, a price, a hard truth."
+    },
+    {
+      "id": "boost",
+      "name": "Speed",
+      "group": "A moment",
+      "src": "clips/boost.mp4",
+      "portrait": true,
+      "description": "The room rushes past from behind the person's head. For \"fast\", \"in ten minutes\", \"let us go\". Shows best in a room with things in it."
+    },
+    {
+      "id": "all_pixels",
+      "name": "All in squares",
+      "group": "A moment",
+      "src": "clips/all_pixels.mp4",
+      "portrait": true,
+      "description": "The whole picture goes to large squares and comes back. About a second, for a joke, a secret, a change of subject."
+    },
+    {
+      "id": "old_tube",
+      "name": "Old tube",
+      "group": "A moment",
+      "src": "clips/old_tube.mp4",
+      "portrait": true,
+      "description": "The picture as an old tube shows it: a little round, in fine rows. For a quotation, a memory, a voice from outside."
+    }
+  ]
+}

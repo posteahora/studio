@@ -48,15 +48,18 @@ const categorySummary = (category: LibraryCategory): CategorySummary => ({
   count: category.items.length,
 });
 
+const hosted = (asset: string, assetsUrl: string) => `${assetsUrl.replace(/\/+$/, '')}/${asset.split('/').map(encodeURIComponent).join('/')}`;
+
 /** A picture of the theme at work; for a kit or the shared pieces, the first clip or picture they have. */
 const previewOf = (collection: Collection, assetsUrl: string | null | undefined): string | null => {
   if (!assetsUrl) return null;
   const asset = collection.thumb ?? collection.categories.flatMap((category) => category.items).find((item) => item.asset && /\.(mp4|webm|jpe?g|png|webp)$/i.test(item.asset))?.asset;
-  return asset ? `${assetsUrl.replace(/\/+$/, '')}/${asset.split('/').map(encodeURIComponent).join('/')}` : null;
+  return asset ? hosted(asset, assetsUrl) : null;
 };
 
 const summary = (collection: Collection, source: ThemeSummary['source'], assetsUrl?: string | null): ThemeSummary => ({
   previewUrl: previewOf(collection, assetsUrl),
+  clipUrl: collection.clip && assetsUrl ? hosted(collection.clip, assetsUrl) : null,
   slug: collection.slug,
   kind: collection.kind,
   source,
@@ -150,6 +153,14 @@ export function makeLibraryService(deps: {
       };
       categories = at >= 0 ? [...categories.slice(0, at), entry, ...categories.slice(at)] : [entry, ...categories];
     }
+    // The theme's own sounds answer to the shared names, so each one stands in place of the shared sound it replaces.
+    const sounds = sharedCategory('sfx');
+    if (sounds) {
+      const own = categories.find((category) => category.id === 'sfx');
+      const extra = sounds.items.filter((item) => !own?.items.some((mine) => mine.id === item.id)).map((item) => ({ ...item, extra: { ...item.extra, shared: true } }));
+      const entry = { ...sounds, ...own, usage: own?.usage ?? sounds.usage, groups: [...new Set([...(own?.groups ?? []), ...sounds.groups])], items: [...(own?.items ?? []), ...extra] };
+      categories = [...categories.filter((category) => category !== own), entry];
+    }
     const voices = sharedCategory('voiceover');
     if (voices) categories = [...categories, voices];
     // A category whose every item has left the menu has nothing to show.
@@ -197,7 +208,7 @@ export function makeLibraryService(deps: {
         .filter((item) => !needle || [item.id, item.name, item.group, item.description].some((text) => text?.toLowerCase().includes(needle)))
         .map(({ asset, ...item }) => ({
           ...item,
-          previewUrl: asset && assetsUrl ? `${assetsUrl}/${asset.split('/').map(encodeURIComponent).join('/')}` : null,
+          previewUrl: asset && assetsUrl ? hosted(asset, assetsUrl) : null,
         }));
       return { category: categorySummary(category), items };
     },

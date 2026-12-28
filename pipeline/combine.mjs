@@ -22,7 +22,7 @@ import {cpus} from 'node:os';
 import {fileURLToPath} from 'node:url';
 import {DEFAULT_THEME, buildTimeline, effectPlan, transitionPlan, pickOf, buildFootageTimeline, zoomAt, windowsAt, shutterStates, voiceRuns} from './timeline.js';
 import {sectionsOf, resolveRange, secs} from './sections.js';
-import {root, problemsOf, projectFile, readStoryboard, readVoice, readProjectJson, sfxDir} from './check.mjs';
+import {root, problemsOf, projectFile, readStoryboard, readVoice, readProjectJson, soundDirs} from './check.mjs';
 import {effectsPython, browserBinary} from './tools.mjs';
 import {openDraft} from './browser.mjs';
 import {checkMedia} from './inputs.mjs';
@@ -211,8 +211,8 @@ export async function combineFootage(project, storyboard, scale, {only = null, s
   const voiceLufs = timeline.voiceLufs ?? houseLufs();   // house mix: the voice at the user's level (settings audio.voiceLufs), always the loudest thing (pipeline/sounds.py)
   // everything the mixer is given, and nothing else: the stamp below hashes this same object, so a field added to the mix
   // (music, voiceEq, ...) can never be left out of the "nothing changed" test
-  const mixPlan = {sfxDir: sfxDir(), sounds: timeline.sounds, ...(timeline.music ? {music: {...timeline.music, dir: join(root, 'library/_shared/music')}} : {}), voiceLufs, voiceEq: timeline.voiceEq ?? null, ...(timeline.voiceGains?.length ? {voiceGains: timeline.voiceGains} : {})};
-  const soundStamp = sha([transitionStamp, {...mixPlan, sfxDir: null, music: mixPlan.music && {...mixPlan.music, dir: null}}, fingerprint(['library/_shared/sfx', 'library/_shared/music', 'pipeline/sounds.py']), settings().audio ?? null]);   // the mixer reads settings audio.* itself (ducking, peak ceiling, default levels): part of the key
+  const mixPlan = {...soundDirs(storyboard.theme), sounds: timeline.sounds, ...(timeline.music ? {music: {...timeline.music, dir: join(root, 'library/_shared/music')}} : {}), voiceLufs, voiceEq: timeline.voiceEq ?? null, ...(timeline.voiceGains?.length ? {voiceGains: timeline.voiceGains} : {})};
+  const soundStamp = sha([transitionStamp, {...mixPlan, sfxDir: null, themeSfxDir: null, music: mixPlan.music && {...mixPlan.music, dir: null}}, fingerprint(['library/_shared/sfx', `library/${themePath(storyboard.theme ?? DEFAULT_THEME)}/sfx`, 'library/_shared/music', 'pipeline/sounds.py']), settings().audio ?? null]);   // the mixer reads settings audio.* itself (ducking, peak ceiling, default levels): part of the key
   if (!range && !noCache && !patch) {
     const last = stampOf('final'); let stat = null; try { stat = statSync(output); } catch {}
     if (stat && last.stamp === soundStamp && last.size === stat.size && last.mtimeMs === Math.round(stat.mtimeMs)) {
@@ -312,7 +312,7 @@ export async function combineFootage(project, storyboard, scale, {only = null, s
       if (sounds.length || voiceLufs !== null) {
         const next = tmp(3), soundPlan = join(folder, `.${range.id}-${process.pid}-sounds.json`); scratch.push(next);
         const voiceGains = (timeline.voiceGains ?? []).map(g => ({...g, start: g.start - from / fps, end: g.end - from / fps})).filter(g => g.end > 0);
-        writeFileSync(soundPlan, JSON.stringify({sfxDir: sfxDir(), sounds, voiceLufs, voiceEq: timeline.voiceEq ?? null, voiceGains}));
+        writeFileSync(soundPlan, JSON.stringify({...soundDirs(storyboard.theme), sounds, voiceLufs, voiceEq: timeline.voiceEq ?? null, voiceGains}));
         try { timed('sound effects', () => run(effectsPython(), [join(root, 'pipeline/sounds.py'), picture, next, soundPlan], 'The sound-effects mix')); } finally { rmSync(soundPlan, {force: true}); }
         picture = next;
       }
@@ -424,7 +424,7 @@ export async function combine(project, {all = false, partial = false, scale = .5
     const voiceLufs = timeline.voiceLufs ?? houseLufs();
     if (sounds.length || music || voiceLufs !== null) {
       const mixedFile = join(outDir, `.sfx-${tag}.mp4`), soundPlan = join(outDir, `.sounds-${tag}.json`); scratch.push(mixedFile);
-      writeFileSync(soundPlan, JSON.stringify({sfxDir: sfxDir(), sounds, ...(music ? {music} : {}), ...(voiceLufs !== null ? {voiceLufs} : {}), voiceEq: timeline.voiceEq ?? null, ...(range ? {} : {report: join(outDir, 'sound-report.json')})}));
+      writeFileSync(soundPlan, JSON.stringify({...soundDirs(storyboard.theme), sounds, ...(music ? {music} : {}), ...(voiceLufs !== null ? {voiceLufs} : {}), voiceEq: timeline.voiceEq ?? null, ...(range ? {} : {report: join(outDir, 'sound-report.json')})}));
       try { run(effectsPython(), [join(root, 'pipeline/sounds.py'), picture, mixedFile, soundPlan], 'The sound-effects mix'); } finally { rmSync(soundPlan, {force: true}); }
       picture = mixedFile;
     }

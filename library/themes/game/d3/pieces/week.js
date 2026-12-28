@@ -1,0 +1,11 @@
+// The days of a week, each with its figure as a height, and the best one marked. A full screen.
+// Props: title, items [{label, value}] (up to seven days), best (the number of the day, from 1), note (what to do then). times: when the best day is said.
+import {shared} from '../../parts.js';
+
+export const meta = {duration: 4, live: true, opens: true, says: true};
+export const defaults = {title: 'When they watch', items: [{label: 'M', value: 30}, {label: 'T', value: 45}, {label: 'W', value: 52}, {label: 'T', value: 88}, {label: 'F', value: 61}, {label: 'S', value: 24}, {label: 'S', value: 20}], best: 4, note: 'post on Thursday at 19:00'};
+
+export const mount = shared(defaults, {beats: [2], draw(k, {title, items, best, note: say}, t) {
+  const {scene, over, heading, plate, block, orb, R, F, Y, S, Q, N, N2, N3, W, X, T, note, fs, ss, part, soft, range, low, pop, prize, is, look, lines, ink, M, slide, column, on, land, g} = k, list = items.slice(0, 7), n = list.length, step = 304 / n, w = step - 12, most = Math.max(...list.map(e => Number(e.value) || 0), .001), foot = 392, top = low(title) + 72, own = Number(best) - 1;
+  return scene(t, {calm: true}) + heading(t, title) + list.map((e, i) => { const x = 28 + step * i + 6, a = .3 + i * .16, q = soft(part(t, a, .5)), h = Math.max(8, (foot - 40 - top) * (Number(e.value) || 0) / most), hot = i === own && t > 2; return column(x, foot - 42, w, h, q, hot ? Y : S) + g({at: [x + w / 2, foot - 18], s: hot ? 1 + .15 * Math.sin(Math.PI * part(t, 2, .3)) : 1}, is(() => block(x, foot - 34, w, 30, hot ? Y : k.S3, 3), () => block(x, foot - 34, w, 30, hot ? Y : k.L, 3), () => R(x, foot - 34, w, 30, hot ? Y : N3), () => R(x - 3, foot - 37, w + 6, 38, N, 10) + R(x, foot - 34, w, 30, hot ? Y : W, 8), () => R(x, foot - 34, w, 30, hot ? Y : N2))() + T(x + w / 2 + (k.pixels ? 1 : 0), foot - 19 + fs(19) * is(.5, .3, .5, .36, .35), e.label, fs(19), look === 'arcade' && !hot || look === 'world' && !hot ? W : on(hot ? Y : W), {a: 'middle', fit: w})); }).join('') + pop(t, 2.1, 28 + step * (own + .5), top - 26, prize(28 + step * (own + .5), top - 26, 1.3, t)) + (say ? k.enter(t, 2.3, plate(28, 416, 304, 60) + lines(M, 180, 446 + ss(19) * is(-.1, .3, -.1, .36, .36), say, ss(19), ink.ink, {a: 'middle', room: 272, most: 2}), {y: 446}) : '') + over();
+}});

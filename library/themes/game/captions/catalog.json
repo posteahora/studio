@@ -1,0 +1,166 @@
+{
+  "id": "captions",
+  "title": "Captions",
+  "summary": "Fifteen caption styles, three for each of the theme's looks: bricks, coins, a dialogue window, a menu with a cursor, glossy buttons, a mission line. Two rows at most, and one word never takes the whole width.",
+  "usage": "In a storyboard: {\"variant\": \"quest\", \"captions\": \"speech\"}. A style belongs to one look (\"variant\"): keep to those of the look the video wears. One style for the body of the video and at most one other for a single strong line, on the \"captionTrack\". Styles: library/themes/game/captions/styles.js.",
+  "groups": [
+    "Platformer",
+    "Quest",
+    "Arcade",
+    "Mobile game",
+    "Open world"
+  ],
+  "items": [
+    {
+      "id": "bricks",
+      "name": "Bricks",
+      "group": "Platformer",
+      "piece": "captions/bricks",
+      "font": "Press Start 2P",
+      "description": "Each word is a brick of the level and drops into its place as it is said.",
+      "backed": true,
+      "variant": "platformer"
+    },
+    {
+      "id": "coin-words",
+      "name": "Coin over the word",
+      "group": "Platformer",
+      "piece": "captions/coin-words",
+      "font": "Press Start 2P",
+      "description": "White letters with a dark edge; a coin jumps out over the word being said. For money, results, lists of good things.",
+      "backed": true,
+      "variant": "platformer"
+    },
+    {
+      "id": "on-turf",
+      "name": "On the turf",
+      "group": "Platformer",
+      "piece": "captions/on-turf",
+      "font": "Press Start 2P",
+      "description": "The row stands on a strip of grass and earth, and each word hops up as it is said.",
+      "backed": true,
+      "variant": "platformer"
+    },
+    {
+      "id": "speech",
+      "name": "Dialogue window",
+      "group": "Quest",
+      "piece": "captions/speech",
+      "font": "Jersey 10",
+      "description": "The window of a dialogue: words are typed into it as they are said. Easy to read; for stories and explanations.",
+      "backed": true,
+      "variant": "quest"
+    },
+    {
+      "id": "scroll",
+      "name": "Parchment",
+      "group": "Quest",
+      "piece": "captions/scroll",
+      "font": "Jersey 10",
+      "description": "Dark letters on a sheet of parchment, as wide as the words that are said now. For stories, recipes, places.",
+      "backed": true,
+      "variant": "quest"
+    },
+    {
+      "id": "treasure",
+      "name": "The word found",
+      "group": "Quest",
+      "piece": "captions/treasure",
+      "font": "Jersey 10",
+      "description": "White pixel letters, and the word that matters turns to gold. For one find in each phrase.",
+      "backed": true,
+      "variant": "quest"
+    },
+    {
+      "id": "cursor",
+      "name": "Cursor",
+      "group": "Arcade",
+      "piece": "captions/cursor",
+      "font": "Press Start 2P",
+      "description": "A menu line with a cursor that moves from word to word. For choices and instructions.",
+      "backed": true,
+      "variant": "arcade"
+    },
+    {
+      "id": "select-word",
+      "name": "Chosen word",
+      "group": "Arcade",
+      "piece": "captions/select-word",
+      "font": "Press Start 2P",
+      "description": "The word being said is chosen in the menu: it stands on a bar of the signal colour.",
+      "backed": true,
+      "variant": "arcade"
+    },
+    {
+      "id": "high-score",
+      "name": "High score",
+      "group": "Arcade",
+      "piece": "captions/high-score",
+      "font": "Press Start 2P",
+      "description": "The word comes in large and steps back to its place, as a new record does. For short, strong phrases.",
+      "backed": true,
+      "variant": "arcade"
+    },
+    {
+      "id": "bounce",
+      "name": "Bounce",
+      "group": "Mobile game",
+      "piece": "captions/bounce",
+      "font": "Rubik",
+      "description": "Thick round letters with a dark edge that spring up one by one. For cheerful, quick speech.",
+      "backed": true,
+      "variant": "mobile"
+    },
+    {
+      "id": "big-button",
+      "name": "Button",
+      "group": "Mobile game",
+      "piece": "captions/big-button",
+      "font": "Rubik",
+      "description": "The row stands on a glossy button that gives a little with every word.",
+      "backed": true,
+      "variant": "mobile"
+    },
+    {
+      "id": "banner",
+      "name": "Banner",
+      "group": "Mobile game",
+      "piece": "captions/banner",
+      "font": "Rubik",
+      "description": "A ribbon with folded ends carries the row, as on the screen of a finished level.",
+      "backed": true,
+      "variant": "mobile"
+    },
+    {
+      "id": "radio",
+      "name": "Radio",
+      "group": "Open world",
+      "piece": "captions/radio",
+      "font": "Saira Condensed",
+      "description": "Quiet letters on a dark strip: the voice in the hero's ear. The calmest of the fifteen, for long explanations.",
+      "backed": true,
+      "variant": "world"
+    },
+    {
+      "id": "mission",
+      "name": "Mission",
+      "group": "Open world",
+      "piece": "captions/mission",
+      "font": "Saira Condensed",
+      "description": "Tall narrow capitals beside an upright line, as the name of a mission. For places, facts, serious topics.",
+      "shade": true,
+      "backed": true,
+      "variant": "world"
+    },
+    {
+      "id": "waypoint",
+      "name": "Mark over the word",
+      "group": "Open world",
+      "piece": "captions/waypoint",
+      "font": "Saira Condensed",
+      "description": "The mark of a goal stands over the word that is being said and moves on with the voice.",
+      "backed": true,
+      "variant": "world"
+    }
+  ]
+}

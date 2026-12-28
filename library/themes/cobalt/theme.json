@@ -2,6 +2,7 @@
  "id": "cobalt",
  "title": "Cobalt Grid",
  "summary": "Swiss product explainer on a cobalt stage ruled by three hairline columns: one hero object under a caption line set flush left, revealed word by word, the key word heavy white, lime, or black on a square lime block. Heroes are product UI with every corner square: flat app tiles, white panels with no edge, rectangular tags, a pointer that clicks, big numbers ticking up, segmented meters and bars. SN Pro for the pieces, Cascadia Mono for tiny labels and counters, and nine caption styles in six newer faces. Lime is the only accent: a good state is lime, a bad one ink. No shadows, no glows, no gradients. Pops with a slight overshoot.",
+ "retired": true,
  "categories": [
   "scenes",
   "transitions",

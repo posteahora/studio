@@ -2,6 +2,7 @@
   "id": "editorial",
   "title": "Editorial",
   "summary": "A deep merlot (maroon) and cream talking-head reel look, NOT a recoloured magazine: no rules, folios, running heads or issue numbers. Loud heavy grotesk stacks (Archivo 900), one huge Instrument Serif word behind the head, an italic payoff with a single gold word, tight merlot caption boxes at ~70% down, rounded merlot panels with a thin cream border, a typing prompt bar, grade wipes, overshoot pop cards, defocus/zoom-blur transitions. Titles flip merlot/cream over bright and dark footage. Captions use the `box` style at ONE fixed place (captionPlacement fixed, dy 222). Laws and the dense-scene recipe (the d-* overlay pieces): RULES.md.",
+  "preview": ["moments/freeze-name@1.2", "text/statement", "transitions/rule_wipe", "effects/moody_grade + captions/magazine", "d3/steps", "moments/magazine-cover@1.6", "transitions/page_turn", "three/cover-carousel"],
   "categories": [
     "overlays",
     "text",

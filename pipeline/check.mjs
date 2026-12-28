@@ -67,6 +67,11 @@ const libraries = {};
 /** readLibrary, remembered per theme (a storyboard may borrow single pieces from a second theme). */
 export const libraryOf = theme => libraries[theme] ??= readLibrary(theme);
 export const sfxDir = () => join(root, 'library', '_shared', 'sfx');
+/** The sounds a video plays, for pipeline/sounds.py: the shared ones, and the theme's own set, which answers to the same names. */
+export const soundDirs = theme => {
+  const own = join(root, 'library', themePath(theme ?? DEFAULT_THEME), 'sfx');
+  return {sfxDir: sfxDir(), ...(existsSync(join(own, 'catalog.json')) ? {themeSfxDir: own} : {})};
+};
 /** Names of the sound effects in library/_shared/sfx (empty if they have not been generated). */
 function readSounds() {
   const file = join(sfxDir(), 'catalog.json');

@@ -17,7 +17,6 @@ A video is a **project** (`contentskills_create_project`), separate from the bra
 | Theme | Look & Vibe | Best Carousel Pairing |
 | :--- | :--- | :--- |
 | `editorial` | Magazine page: daylight paper, serif + italic accent, hairline rules | `editorial-paper` |
-| `minimal` | Quiet near-black canvas, one object, one crisp line | `editorial-paper` / `dark-neon` |
 | `modern` | Fast charcoal opener, bold type, high-energy default | `dark-neon` / `bold-creator` |
 | `glass` | Frosted glass cards, rounded UI overlays, clean modern look | `dark-neon` |
 | `futuristic` | Sci-fi cyan line-work, corner brackets, mono readouts | `dark-neon` |

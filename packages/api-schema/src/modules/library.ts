@@ -37,6 +37,8 @@ export const ThemeSummary = Type.Object({
   colors: Type.Record(Type.String(), Type.String()),
   /** A picture or clip of the theme at work, for its card; null when it has none. */
   previewUrl: Nullable(Type.String()),
+  /** A few seconds of the theme at work, to play while the pointer is on its card; null when it has none. */
+  clipUrl: Nullable(Type.String()),
   /** Whether a custom theme built on this one repaints its pieces. When false, only shared pieces, fonts and the frame change. */
   recolorable: Type.Boolean(),
   categories: Type.Array(Type.Object({ id: Type.String(), title: Type.String(), count: Type.Integer() })),

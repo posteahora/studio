@@ -16,7 +16,8 @@ register('data:text/javascript,' + encodeURIComponent(`export const resolve = (s
 const {styles: cutline} = await import('../library/themes/modern/captions/styles.js');
 const {styles: launch} = await import('../library/themes/posteahora-launch/captions/styles.js');
 const {styles: nordic} = await import('../library/themes/nordic/captions/styles.js');
-const own = [...cutline, ...launch, ...nordic].filter(style => style.palette);
+const {styles: game} = await import('../library/themes/game/captions/styles.js');
+const own = [...cutline, ...launch, ...nordic, ...game].filter(style => style.palette);
 const WORDS = ['One', 'extraordinary', 'price', 'is', '<b>'].map((text, i) => ({text, start: i * .4, end: i * .4 + .35, emph: 0, i}));
 
 test('the catalog lists the styles that exist, with the right font', () => {
@@ -49,7 +50,7 @@ test('every style draws a phrase at every moment of it, whatever the words', () 
 });
 
 test('the styles in the colours of the video name only shades there are', () => {
-  assert.equal(own.length, 14 + 16 + 12);
+  assert.equal(own.length, 14 + 16 + 12 + 15);
   const words = WORDS.slice(0, 3).map(word => ({...word, label: '<script>'}));
   for (const style of own) {
     const drawn = style.css + [0, .5, 1.4].map(t => style.render({words, start: 0, end: 1.2}, t)).join('');
@@ -59,7 +60,7 @@ test('the styles in the colours of the video name only shades there are', () => 
 });
 
 test('a theme with several looks has captions for each, and the catalog says whose they are', () => {
-  for (const [theme, styles, each] of [['posteahora-launch', launch, 4], ['nordic', nordic, 6]]) {
+  for (const [theme, styles, each] of [['posteahora-launch', launch, 4], ['nordic', nordic, 6], ['game', game, 3]]) {
     const read = file => JSON.parse(readFileSync(join(library, 'themes', theme, file), 'utf8'));
     const {variants} = read('theme.json'), {items} = read('captions/catalog.json');
     for (const {id} of variants) assert.equal(items.filter(item => item.variant === id).length, each, `${theme}: ${id}`);
