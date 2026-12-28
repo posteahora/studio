@@ -10,6 +10,7 @@ const listen = (server: Server) => new Promise<number>((done) => server.listen(0
 
 beforeAll(async () => {
   pages = createServer((request, response) => {
+    if (request.headers['x-studio-front'] !== 'front-key') return void response.writeHead(404).end();
     let sent = 0;
     request.on('data', (chunk: Buffer) => (sent += chunk.length));
     request.on('end', () => response.writeHead(200, { 'x-host': request.headers.host ?? '' }).end(`page ${request.url} ${sent}`));
@@ -20,6 +21,7 @@ beforeAll(async () => {
     preview: (request, response) => response.end(`preview ${request.url}`),
     pagesPort: await listen(pages),
     host: '127.0.0.1',
+    frontKey: 'front-key',
   });
   port = await listen(front);
 });
@@ -59,7 +61,11 @@ describe('one address', () => {
   it('gives the app’s scripts, which carry this install’s token, to the app’s own pages only', async () => {
     const script = '/_next/static/chunks/app.js';
     expect((await get(script, { 'sec-fetch-site': 'same-origin' })).status).toBe(200);
-    expect((await get(script)).status).toBe(200);
+    // A browser that does not say where from: the page it names decides.
+    expect((await get(script, { referer: 'http://localhost:3000/settings' })).status).toBe(200);
+    expect((await get(script, { referer: 'https://evil.example/' })).status).toBe(403);
+    expect((await get(script, { referer: 'http://localhost:9977/' })).status).toBe(403);
+    expect((await get(script)).status).toBe(403);
     for (const path of [script, '/%5fnext/static/chunks/app.js', '/x/..%2f_next/static/chunks/app.js']) {
       for (const from of ['cross-site', 'same-site']) expect((await get(path, { 'sec-fetch-site': from })).status, `${path} ${from}`).toBe(403);
     }
@@ -79,6 +85,7 @@ describe('one address', () => {
       });
     expect(await connect('http://localhost:3000')).toBe('hello');
     expect(await connect('https://evil.example')).toBe('refused');
+    expect(await connect('http://localhost:9977')).toBe('refused');
     expect(await connect('null')).toBe('refused');
   });
 });

@@ -288,7 +288,9 @@ const listen = async (app: { listen(options: { port: number; host: string }): Pr
 await listen(api, 'api');
 await listen(mcp, 'mcp');
 await preview.ready();
-const front = buildOneAddress({ api: (request, response) => api.routing(request, response), preview: (request, response) => preview.routing(request, response), pagesPort: PORTS.pages, host: HOST });
+// New at every start: the web app's own port answers only what comes through this address.
+const frontKey = randomBytes(24).toString('hex');
+const front = buildOneAddress({ api: (request, response) => api.routing(request, response), preview: (request, response) => preview.routing(request, response), pagesPort: PORTS.pages, host: HOST, frontKey });
 const onPort = (server: Server, number: number, host: string) => new Promise<string>((ok, no) => server.once('error', no).listen(number, host, () => ok(host)));
 await listen({ listen: ({ port: number, host }) => onPort(front, number, host) }, 'web');
 // The web app itself listens behind it. Tried first: one left over from before would answer in this one's place.
@@ -308,6 +310,7 @@ const web = spawn(process.platform === 'win32' ? 'npx.cmd' : 'npx', ['next', pro
     MCP_URL: url('mcp'),
     // Where a request that names another host is sent (next.config.ts): the pages are this computer's only.
     WEB_URL: url('web'),
+    STUDIO_FRONT_KEY: frontKey,
     NEXT_PUBLIC_LOCAL_TOKEN: identity.userToken,
     // Where "Open in Claude" starts a chat: this folder carries the connection (.mcp.json).
     NEXT_PUBLIC_STUDIO_DIR: root,

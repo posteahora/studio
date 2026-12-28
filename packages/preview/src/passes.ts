@@ -30,7 +30,19 @@ export function makePasses(now: () => number = Date.now) {
     const known = new Map<string, { value: T; until: number }>();
     return {
       issue(value: T): string {
-        for (const [key, entry] of known) if (entry.until <= now() || known.size >= MOST) known.delete(key);
+        // The same thing again is the same pass, for longer: a page that asks over and over pushes nobody's out.
+        const what = JSON.stringify(value);
+        for (const [key, entry] of known) {
+          if (entry.until <= now()) known.delete(key);
+          else if (JSON.stringify(entry.value) === what) {
+            entry.until = now() + LIFE;
+            return key;
+          }
+        }
+        for (const key of known.keys()) {
+          if (known.size < MOST) break;
+          known.delete(key);
+        }
         const pass = name(prefix);
         known.set(pass, { value, until: now() + LIFE });
         return pass;

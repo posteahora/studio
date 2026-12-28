@@ -12,12 +12,27 @@ const NAMES_THIS_COMPUTER = [
   { type: 'host' as const, value: '127\\.0\\.0\\.1' },
 ];
 
+/** On a person's own computer, what the one address (packages/local/src/one-address.ts) adds to a request it passes on. */
+const THROUGH_THE_ONE_ADDRESS = process.env.STUDIO_FRONT_KEY ? [{ type: 'header' as const, key: 'x-studio-front', value: process.env.STUDIO_FRONT_KEY }] : null;
+
 const config: NextConfig = {
   reactStrictMode: true,
   // Next's development badge sits on top of the sidebar's last control.
   devIndicators: false,
   // Workspace packages ship as TypeScript source.
   transpilePackages: ['@contentskills/api-schema'],
+  // The pages are shown on their own, never inside a page of another site.
+  async headers() {
+    return [
+      {
+        source: '/:path*',
+        headers: [
+          { key: 'Content-Security-Policy', value: "frame-ancestors 'self'" },
+          { key: 'X-Frame-Options', value: 'SAMEORIGIN' },
+        ],
+      },
+    ];
+  },
   // On a person's own computer (npm start) the scripts carry the token the browser calls the API with, and there
   // is no sign-in in front of them. A page on any website can point a name of its own at 127.0.0.1 and would then
   // be served these files as its own. So a request that names anything but this computer gets none of them: a page
@@ -26,11 +41,11 @@ const config: NextConfig = {
   async redirects() {
     if (!process.env.NEXT_PUBLIC_LOCAL_TOKEN) return [];
     const home = (process.env.WEB_URL ?? 'http://localhost:3000').replace(/\/+$/, '');
-    return [{ source: '/:path*', missing: NAMES_THIS_COMPUTER, destination: `${home}/:path*`, permanent: false }];
+    return [NAMES_THIS_COMPUTER, THROUGH_THE_ONE_ADDRESS].flatMap((missing) => (missing ? [{ source: '/:path*', missing, destination: `${home}/:path*`, permanent: false }] : []));
   },
   async rewrites() {
     if (!process.env.NEXT_PUBLIC_LOCAL_TOKEN) return { beforeFiles: [] };
-    return { beforeFiles: [{ source: '/_next/:path*', missing: NAMES_THIS_COMPUTER, destination: '/not-this-computer' }] };
+    return { beforeFiles: [NAMES_THIS_COMPUTER, THROUGH_THE_ONE_ADDRESS].flatMap((missing) => (missing ? [{ source: '/_next/:path*', missing, destination: '/not-this-computer' }] : [])) };
   },
 };
 
