@@ -8,6 +8,7 @@ import { tmpdir } from 'node:os';
 import { dirname, join, posix, resolve } from 'node:path';
 import { pathToFileURL } from 'node:url';
 import { qualityName, qualityProblems, readQuality, statusOf } from '../../../pipeline/quality.mjs';
+import { coversOf } from './covers.mjs';
 import { sampleKeys } from '../../../pipeline/sample-keys.mjs';
 
 const here = import.meta.dirname;
@@ -143,6 +144,7 @@ function readCollection(path, slug, kind) {
     // A picture of the theme at work (the README's own), uploaded with the library's preview files.
     thumb: existsSync(join(sourceDir, 'docs/readme/themes', `${slug.replace('/', '-')}.jpg`)) ? `_thumbs/${slug.replace('/', '-')}.jpg` : null,
     clip: existsSync(join(dir, 'reel.mp4')) ? posix.join(path, 'reel.mp4') : null,
+    covers: coversOf(slug),
     recolorable: ['kit.js', 'hud.js'].some((file) => existsSync(join(dir, file)) && /theme\.json/.test(readFileSync(join(dir, file), 'utf8'))),
     manifest: rest,
     rules: existsSync(rulesFile) ? readFileSync(rulesFile, 'utf8') : null,
@@ -196,6 +198,7 @@ const shared = {
   reel: false,
   thumb: existsSync(join(sourceDir, 'docs/readme/themes/shared.jpg')) ? '_thumbs/shared.jpg' : null,
   clip: existsSync(join(libraryDir, '_shared/reel.mp4')) ? '_shared/reel.mp4' : null,
+  covers: coversOf('shared'),
   recolorable: false,
   manifest: {},
   rules: null,

@@ -159,6 +159,7 @@ Then make it its own. `docs/BUILDING-A-THEME.md` is the guide; the short version
 npm run theme:check -- my-theme                 # what a base theme must have (kit, rules, piece counts, previews)
 npm run theme:test -- my-theme --stills         # a trial video from a five-line script: look at its frames
 npm run theme:reel -- my-theme                  # its card on the Styles page: a cover, and a clip that plays on hover
+npm run theme:covers -- my-theme                # the small still on every card of its own page (packages/library/covers)
 npm run library:build && npm test               # the catalog, and the fixture tests
 npm start                                       # see it on the Library page and make a real video in it
 ```
@@ -167,6 +168,9 @@ npm start                                       # see it on the Library page and
 its screens, transitions, effects, captions and 3D. Look at the clip; to choose yourself, list four to ten beats in
 `theme.json`, such as `"preview": ["effects/warm + overlays/score", "text/level", "transitions/iris"]`, and run it again.
 A theme with looks names one after a colon: `"text/level:arcade"`.
+`theme:covers` draws each piece at the middle of its time, so it should be built up by then and not yet gone. Run it again for what you
+change: `npm run theme:covers -- my-theme --only overlays/score`, and `-- all --only overlays/stat-card` for a shared piece. A card
+without a still draws itself on the page, which is slow.
 The cover has to tell this theme from the others in a small card, so start with a scene (`moments/magazine-cover@1.6`, from 1.6 s in) or an
 effect with one or two graphics over it.
 

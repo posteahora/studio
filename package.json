@@ -30,6 +30,7 @@
     "theme:check": "node scripts/theme.mjs check",
     "theme:test": "node scripts/theme.mjs test",
     "theme:reel": "node scripts/theme.mjs reel",
+    "theme:covers": "node scripts/theme.mjs covers",
     "effect:bench": "node scripts/effect-bench.mjs",
     "engine:sync": "npm run sync -w @contentskills/engine",
     "db:stop": "supabase stop",
