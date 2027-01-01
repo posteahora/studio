@@ -18,11 +18,9 @@ import { env } from '@/lib/env';
 import { authClient } from '@/lib/supabase/browser';
 import { CodeSignIn } from './code-sign-in';
 import { useT } from '@/lib/i18n';
+import { safeNext } from '@/lib/safe-next';
 
 type Mode = 'sign-in' | 'sign-up';
-
-/** Only follow same-site paths, so a crafted link cannot redirect elsewhere. */
-const safeNext = (next: string | null) => (next && /^\/(?![/\\])[^\\]*$/.test(next) ? next : '/');
 
 export function LoginForm() {
   const next = safeNext(useSearchParams().get('next'));

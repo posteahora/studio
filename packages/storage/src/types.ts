@@ -5,6 +5,9 @@ export interface UploadTarget {
   headers: Record<string, string>;
 }
 
+/** The largest object read whole into memory as text. */
+export const MAX_TEXT_BYTES = 10 * 1024 * 1024;
+
 /**
  * Object storage for project files. The API signs links; the workers read and
  * write the objects themselves.
@@ -15,7 +18,7 @@ export interface ObjectStorage {
   createDownloadUrl(key: string, expiresInSeconds: number): Promise<string>;
   /** The object's size in bytes, or null when it does not exist. */
   size(key: string): Promise<number | null>;
-  /** The object's contents as text, or null when it does not exist. For small JSON files. */
+  /** The object's contents as text, or null when it does not exist or is larger than `MAX_TEXT_BYTES`. For small JSON files. */
   readText(key: string): Promise<string | null>;
   /** Writes the object to a local file. */
   downloadTo(key: string, file: string): Promise<void>;

@@ -1,6 +1,6 @@
 import type { ProjectFile } from '@contentskills/api-schema';
 import { iso, type Db, type FilesTable } from '@contentskills/db';
-import { storageKey, type ObjectStorage, type UploadTarget } from '@contentskills/storage';
+import { MAX_TEXT_BYTES, storageKey, type ObjectStorage, type UploadTarget } from '@contentskills/storage';
 import type { Selectable } from 'kysely';
 
 export const MAX_FILES_PER_PROJECT = 400;
@@ -13,8 +13,8 @@ export type UploadResult =
 
 export interface FileService {
   createUpload(userId: string, project: string, input: { path: string; contentType: string }): Promise<UploadResult>;
-  /** Marks an upload ready once its bytes are in storage. `not_uploaded` when they are not. */
-  complete(userId: string, project: string, id: string): Promise<ProjectFile | 'not_found' | 'not_uploaded'>;
+  /** Marks an upload ready once its bytes are in storage. `not_uploaded` when they are not; `too_large`, and gone, for a data file over `MAX_TEXT_BYTES`. */
+  complete(userId: string, project: string, id: string): Promise<ProjectFile | 'not_found' | 'not_uploaded' | 'too_large'>;
   list(userId: string, project: string, prefix?: string): Promise<ProjectFile[] | null>;
   delete(userId: string, project: string, id: string): Promise<'ok' | 'not_found' | 'not_an_upload'>;
   /** The given paths of a project as files with links, for a job's outputs. */
@@ -81,6 +81,11 @@ export function makeFileService(deps: { db: Db; storage: ObjectStorage }): FileS
       if (!row) return 'not_found';
       const bytes = await storage.size(row.storage_key);
       if (bytes === null) return 'not_uploaded';
+      if (row.role === 'upload' && bytes > MAX_TEXT_BYTES && row.path.endsWith('.json')) {
+        await storage.remove([row.storage_key]);
+        await db.deleteFrom('files').where('id', '=', row.id).execute();
+        return 'too_large';
+      }
       const saved = await db.updateTable('files').set({ status: 'ready', bytes }).where('id', '=', row.id).returningAll().executeTakeFirstOrThrow();
       return toFile(saved);
     },

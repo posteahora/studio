@@ -1,3 +1,4 @@
+import { MAX_TEXT_BYTES } from '@contentskills/storage';
 import { afterAll, beforeAll, describe, expect, it } from 'vitest';
 import faceless from '../../engine/test/fixtures/faceless-ai-voice.storyboard.json' with { type: 'json' };
 import talkingHead from '../../engine/test/fixtures/talking-head.storyboard.json' with { type: 'json' };
@@ -37,6 +38,29 @@ describe('uploads', () => {
     const ready = await api.files.completeUpload({ params: { ...params, id: fileId } });
     expect(ready).toMatchObject({ ok: true, data: { status: 'ready', bytes: 10 } });
     expect(ready.ok && ready.data.url).toContain('memory://download/');
+  });
+
+  it('refuses a data file too large to read whole, and never reads one that grew after it was checked', async () => {
+    const send = async (bytes: Buffer | string) => {
+      const created = await api.files.createUpload({ params, body: { path: 'voice/voice.json', contentType: 'application/json' } });
+      if (!created.ok) throw new Error(created.error.message);
+      const key = keyOf(created.data.upload.url);
+      h.storage.put(key, bytes);
+      return { key, done: await api.files.completeUpload({ params: { ...params, id: created.data.file.id } }) };
+    };
+    const large = Buffer.alloc(MAX_TEXT_BYTES + 1, 32);
+    const refused = await send(large);
+    expect(refused.done).toMatchObject({ status: 413, error: { code: 'file_too_large' } });
+    expect(h.storage.keys()).not.toContain(refused.key);
+
+    // The upload link still works after the check, so the size is checked again when the file is read.
+    const { key, done } = await send('{}');
+    expect(done).toMatchObject({ ok: true, data: { status: 'ready' } });
+    expect(await h.storage.readText(key)).toBe('{}');
+    h.storage.put(key, large);
+    expect(await h.storage.readText(key)).toBeNull();
+    expect(await api.projects.get({ params })).toMatchObject({ ok: true });
+    if (done.ok) await api.files.delete({ params: { ...params, id: done.data.id } });
   });
 
   it('refuses paths outside the upload folders, and files that are not media', async () => {
