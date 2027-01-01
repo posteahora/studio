@@ -4,7 +4,7 @@ import { mkdir } from 'node:fs/promises';
 import { dirname } from 'node:path';
 import { Readable } from 'node:stream';
 import { pipeline } from 'node:stream/promises';
-import type { ObjectStorage } from './types';
+import { MAX_TEXT_BYTES, type ObjectStorage } from './types';
 
 /** Storage of the database Supabase project, in one private bucket. */
 export function createSupabaseStorage(options: { url: string; secretKey: string; bucket?: string }): ObjectStorage {
@@ -60,8 +60,21 @@ export function createSupabaseStorage(options: { url: string; secretKey: string;
       return data.size ?? null;
     },
     async readText(key) {
-      const { data, error } = await bucket.download(key);
-      return error || !data ? null : data.text();
+      // Counted as it arrives: an upload link outlives the check of its size, so the recorded size proves nothing.
+      const { data, error } = await bucket.download(key).asStream();
+      if (error || !data) return null;
+      const chunks: Uint8Array[] = [];
+      let size = 0;
+      const reader = (data as import('node:stream/web').ReadableStream<Uint8Array>).getReader();
+      for (let part = await reader.read(); !part.done; part = await reader.read()) {
+        size += part.value.byteLength;
+        if (size > MAX_TEXT_BYTES) {
+          await reader.cancel();
+          return null;
+        }
+        chunks.push(part.value);
+      }
+      return new TextDecoder().decode(Buffer.concat(chunks));
     },
     async downloadTo(key, file) {
       // Streamed, so a long video never has to fit in memory.

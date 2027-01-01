@@ -20,6 +20,7 @@ export function fileRoutes(app: FastifyInstance, options: { files: FileService }
     const result = await files.complete(user.userId, params.name, params.id);
     if (result === 'not_found') throw notFound('That file');
     if (result === 'not_uploaded') throw new ClientError(409, 'file_not_uploaded', 'The file has not arrived yet. Send its bytes to the upload link first.');
+    if (result === 'too_large') throw new ClientError(413, 'file_too_large', 'That file is too large: a JSON data file can be up to 10 MB.');
     return result;
   });
 

@@ -5,7 +5,7 @@ import type { ObjectStorage } from '@contentskills/storage';
 import Fastify, { type FastifyInstance, type FastifyReply, type FastifyRequest } from 'fastify';
 import { createHash } from 'node:crypto';
 import { createReadStream, existsSync, readFileSync, statSync } from 'node:fs';
-import { extname, join, normalize, sep } from 'node:path';
+import { extname, join, normalize, relative, sep } from 'node:path';
 import { carriesPass, makePasses, reachOf, sandboxPolicy, SANDBOX_SCRIPT, withPasses } from './passes';
 
 /**
@@ -157,10 +157,10 @@ export function buildPreviewServer(options: PreviewOptions): FastifyInstance {
 
   /** A file inside one of the public static folders, or null. Never a dotfile, never outside. */
   function staticFile(urlPath: string): string | null {
-    const relative = normalize(decodeURIComponent(urlPath)).replace(/^[/\\]+/, '');
-    const parts = relative.split(sep);
+    const wanted = normalize(decodeURIComponent(urlPath)).replace(/^[/\\]+/, '');
+    const parts = wanted.split(sep);
     if (!STATIC_ROOTS.includes(parts[0] ?? '') || parts.some((part) => part.startsWith('.') || part === '')) return null;
-    const file = join(pipelineDir, relative);
+    const file = join(pipelineDir, wanted);
     return file.startsWith(join(pipelineDir, parts[0]!) + sep) ? file : null;
   }
 
@@ -391,7 +391,8 @@ export function buildPreviewServer(options: PreviewOptions): FastifyInstance {
     if (!file) return notFound(reply);
     if (existsSync(file)) return send(request, reply, file);
 
-    const theme = /^\/library\/themes\/([a-z0-9][a-z0-9-]{1,39})\/(.+)$/.exec(path);
+    // Matched on the checked address, never on the one that was sent: what was checked is what is read.
+    const theme = /^library\/themes\/([a-z0-9][a-z0-9-]{1,39})\/(.+)$/.exec(relative(pipelineDir, file).split(sep).join('/'));
     if (!theme) return notFound(reply);
     const [, slug, rest] = theme as unknown as [string, string, string];
     const themesDir = join(pipelineDir, 'library/themes');
@@ -415,7 +416,7 @@ export function buildPreviewServer(options: PreviewOptions): FastifyInstance {
     const own = session && (await db.selectFrom('themes').select(['id', 'title', 'extends', 'manifest']).where('owner_id', '=', session.userId).where('slug', '=', pass?.slug ?? slug).executeTakeFirst());
     if (!own || !/^[a-z0-9-]+$/.test(own.extends) || !existsSync(join(themesDir, own.extends, 'theme.json'))) return notFound(reply);
     const parentDir = join(themesDir, own.extends);
-    const readJson = (relative: string) => (existsSync(join(parentDir, relative)) ? (JSON.parse(readFileSync(join(parentDir, relative), 'utf8')) as Record<string, unknown>) : null);
+    const readJson = (name: string) => (existsSync(join(parentDir, name)) ? (JSON.parse(readFileSync(join(parentDir, name), 'utf8')) as Record<string, unknown>) : null);
 
     if (rest === 'theme.json') {
       const base = readJson('theme.json') ?? {};

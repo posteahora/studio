@@ -5,6 +5,7 @@ import { createMemoryStorage, storageKey } from '@contentskills/storage';
 import type { FastifyInstance } from 'fastify';
 import { createHash } from 'node:crypto';
 import { mkdirSync, mkdtempSync, rmSync, writeFileSync } from 'node:fs';
+import { connect } from 'node:net';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import { afterAll, beforeAll, describe, expect, it } from 'vitest';
@@ -275,6 +276,44 @@ describe('the preview origin', () => {
     const caption = await get('/embed/caption.html?theme=fashion&style=box');
     const inline = /<script\b(?![^>]*\bsrc\s*=)[^>]*>([\s\S]*?)<\/script>/i.exec(caption.body)?.[1] ?? '';
     expect(String(caption.headers['content-security-policy'])).toContain(`'sha256-${createHash('sha256').update(inline, 'utf8').digest('base64')}'`);
+  });
+
+  it('reads the viewer’s own theme only from its parent’s folder, whatever address is sent', async () => {
+    // Sent over a plain socket: a browser, curl and app.inject all tidy an address before it leaves.
+    const library = `cs_library=${signToken({ userId: USER, library: true }, SECRET, 3600)}`;
+    const raw = (port: number, path: string, headers = '') =>
+      new Promise<string>((resolve, reject) => {
+        const socket = connect(port, '127.0.0.1', () => socket.write(`GET ${path} HTTP/1.1\r\nhost: localhost\r\n${headers}connection: close\r\n\r\n`));
+        let text = '';
+        socket.on('data', (chunk) => (text += chunk.toString('latin1'))).on('end', () => resolve(text)).on('error', reject);
+      });
+    const shared = buildPreviewServer({ db, storage: createMemoryStorage(), pipelineDir, secret: SECRET, webOrigins: ['http://localhost:3000'], oneAddress: 'http://localhost:3000', localOnly: true, logLevel: 'silent' });
+    const hosted = buildPreviewServer({ db, storage: createMemoryStorage(), pipelineDir, secret: SECRET, webOrigins: ['http://localhost:3000'], logLevel: 'silent' });
+    try {
+      const opened = await shared.inject({ url: `/library-start?token=${signToken({ userId: USER, library: true }, SECRET, 3600)}&to=${encodeURIComponent('/library/_shared/stage.html?theme=my-brand')}`, headers: { host: 'localhost:3000' } });
+      const pass = new URL(String(opened.headers.location), 'http://localhost:3000').searchParams.get('theme')!;
+      expect(pass).toMatch(/^own-/);
+      for (const [server, slug, headers] of [
+        [hosted, 'my-brand', `cookie: ${library}\r\n`],
+        [shared, pass, ''],
+      ] as const) {
+        const port = Number(new URL(await server.listen({ port: 0, host: '127.0.0.1' })).port);
+        const own = `/library/themes/${slug}`;
+        // The address is taken, so a 404 below is a refusal and not a wrong name.
+        expect(await raw(port, `${own}/overlays/pieces/card.js`, headers)).toContain('export const from = "fashion";');
+        const pad = Array.from({ length: 20 }, () => 'a').join('%2f');
+        const up = (levels: number) => '../'.repeat(levels);
+        for (const path of [`${pad}/${up(4)}.env`, `${pad}/${up(4)}settings/user.json`, `${pad}/${up(20)}proc/self/environ`, `${pad}/${up(4)}pipeline/make.mjs`, `${up(4)}.env`, '%2e%2e/%2e%2e/%2e%2e/%2e%2e/.env', '..%2f..%2f..%2f..%2f.env']) {
+          const answer = await raw(port, `${own}/${path}`, headers);
+          expect(answer.split('\r\n')[0], path).toMatch(/ 40[04] /);
+          expect(answer, path).not.toMatch(/SECRET=1|PATH=|secret build script/);
+        }
+        expect(await raw(port, `${own}/overlays%2fpieces/card.js`, headers)).toContain('export const from = "fashion";');
+      }
+    } finally {
+      await shared.close();
+      await hosted.close();
+    }
   });
 
   it('gives a built-in theme its parent’s piece at its own address', async () => {

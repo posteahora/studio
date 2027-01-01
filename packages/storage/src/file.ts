@@ -1,7 +1,7 @@
 import { createHmac, timingSafeEqual } from 'node:crypto';
 import { copyFile, mkdir, readFile, rm, stat, writeFile } from 'node:fs/promises';
 import { dirname, join, normalize, sep } from 'node:path';
-import type { ObjectStorage } from './types';
+import { MAX_TEXT_BYTES, type ObjectStorage } from './types';
 
 export interface FileStorage extends ObjectStorage {
   /** The file an object is kept in. Throws for a key that would leave the folder. */
@@ -58,6 +58,7 @@ export function createFileStorage(options: { dir: string; baseUrl: string; secre
     },
     async readText(key) {
       try {
+        if ((await stat(fileOf(key))).size > MAX_TEXT_BYTES) return null;
         return await readFile(fileOf(key), 'utf8');
       } catch {
         return null;
