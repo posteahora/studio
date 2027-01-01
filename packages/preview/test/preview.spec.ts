@@ -416,6 +416,23 @@ describe('the preview origin', () => {
     expect((await get('/library/themes/my-brand/theme.json')).statusCode).toBe(404);
   });
 
+  it('serves a file of the viewer’s own theme, and none larger than a theme’s file may be', async () => {
+    const answers: Record<string, () => Response> = { k1: () => new Response('font bytes') };
+    const real = globalThis.fetch;
+    globalThis.fetch = (async (url: string) => answers[new URL(url).pathname.split('/').pop()!]!()) as typeof fetch;
+    try {
+      const font = '/library/themes/my-brand/fonts/files/Sora.ttf';
+      expect((await get(font, signedIn())).body).toBe('font bytes');
+      // The upload link still works after the size was checked, so a larger file can take its place.
+      let sent = 0;
+      answers.k1 = () => new Response(new ReadableStream({ pull: (to) => (sent++ < 100 ? to.enqueue(new Uint8Array(1_000_000)) : to.close()) }));
+      expect((await get(font, signedIn())).statusCode).toBe(404);
+      expect(sent).toBeLessThan(20);
+    } finally {
+      globalThis.fetch = real;
+    }
+  });
+
   it('lets the Library page show a user their own theme, with no project open, and nobody else', async () => {
     const page = '/library/_shared/stage.html?theme=my-brand&piece=overlays%2Fcard';
     const started = await get(`/library-start?token=${signToken({ userId: USER, library: true }, SECRET, 3600)}&to=${encodeURIComponent(page)}`);

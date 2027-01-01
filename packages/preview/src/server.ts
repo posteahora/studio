@@ -8,6 +8,21 @@ import { createReadStream, existsSync, readFileSync, statSync } from 'node:fs';
 import { extname, join, normalize, relative, sep } from 'node:path';
 import { carriesPass, makePasses, reachOf, sandboxPolicy, SANDBOX_SCRIPT, withPasses } from './passes';
 
+/** More than any file of a theme may be (a font, up to 8 MB). */
+const MAX_THEME_FILE_BYTES = 10 * 1024 * 1024;
+
+/** The answer whole, or null once it proves larger than `max`: an upload link outlives the check of a file's size. */
+async function readCapped(response: Response, max: number): Promise<Buffer | null> {
+  const chunks: Uint8Array[] = [];
+  let size = 0;
+  for await (const chunk of response.body ?? []) {
+    size += chunk.byteLength;
+    if (size > max) return null;
+    chunks.push(chunk);
+  }
+  return Buffer.concat(chunks);
+}
+
 /**
  * The live preview: the open-source draft player, served on an origin of its
  * own. The player's code and the built-in library are public static files; a
@@ -445,9 +460,10 @@ export function buildPreviewServer(options: PreviewOptions): FastifyInstance {
     if (ownFile) {
       // Served from here, not redirected: a piece's relative imports (../../kit.js) must resolve on this origin.
       const upstream = await fetch(await storage.createDownloadUrl(ownFile.storage_key, 300)).catch(() => null);
-      if (!upstream?.ok) return notFound(reply);
+      const bytes = upstream?.ok ? await readCapped(upstream, MAX_THEME_FILE_BYTES) : null;
+      if (!bytes) return notFound(reply);
       const type = extname(themeFilePath(ownFile)).toLowerCase();
-      let body: Buffer | string = Buffer.from(await upstream.arrayBuffer());
+      let body: Buffer | string = bytes;
       // A piece that names its own theme's folder in full: the page knows that folder by its pass.
       if (pass && ['.js', '.mjs', '.json', '.css', '.svg'].includes(type)) body = body.toString('utf8').replaceAll(`/library/themes/${pass.slug}/`, `/library/themes/${slug}/`);
       return reply.type(TYPES[type] ?? 'application/octet-stream').header('cache-control', 'no-store').send(body);
