@@ -25,6 +25,7 @@ const Start = Type.Object(
   { additionalProperties: false },
 );
 const Move = Type.Object({ at: At, language: Language }, { additionalProperties: false });
+const Connect = Type.Object({ language: Language }, { additionalProperties: false });
 const Networks = Type.Object({ workspace: Type.Optional(Id) }, { additionalProperties: false });
 const Open = Type.Object({ page: Type.Union([Type.Literal('connections'), Type.Literal('calendar')]) }, { additionalProperties: false });
 const Back = Type.Object({ state: Type.Optional(Type.String({ maxLength: 200 })), code: Type.Optional(Type.String({ maxLength: 4000 })) }, { additionalProperties: true });
@@ -32,15 +33,19 @@ const Back = Type.Object({ state: Type.Optional(Type.String({ maxLength: 200 }))
 const PAGES = { connections: 'https://posteahora.com/connections', calendar: 'https://posteahora.com/calendar' };
 
 /** What the person's browser shows when PosteAhora sends it back. The studio itself may be open somewhere else. */
-const page = (ok: boolean) => `<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width"><title>PosteAhora Studio</title>
-<style>:root{color-scheme:light dark}body{display:grid;place-content:center;min-height:90vh;margin:0;padding:24px;font:500 17px/1.5 system-ui,sans-serif;text-align:center}h1{font-size:26px;margin:0 0 8px}p{margin:4px 0}</style>
-<h1>${ok ? 'PosteAhora ✓' : 'PosteAhora ✕'}</h1>${(ok
-    ? ['Connected. Go back to Studio, you can close this page.', 'Conectado. Vuelve a Studio, puedes cerrar esta página.', 'Conectado. Volte ao Studio, pode fechar esta página.']
-    : ['Not connected. Go back to Studio and press “Connect” again.', 'No se conectó. Vuelve a Studio y toca “Conectar” otra vez.', 'Não conectou. Volte ao Studio e toque em “Conectar” de novo.']
-  ).map((line, index) => `<p lang="${['en', 'es', 'pt'][index]}">${line}</p>`).join('')}</html>`;
+const BACK = {
+  en: { yes: 'Connected. Go back to Studio, you can close this page.', no: 'Not connected. Go back to Studio and press “Connect PosteAhora” again.' },
+  es: { yes: 'Conectado. Vuelve a Studio, puedes cerrar esta página.', no: 'No se conectó. Vuelve a Studio y toca “Conectar PosteAhora” otra vez.' },
+  pt: { yes: 'Conectado. Volte ao Studio, pode fechar esta página.', no: 'Não conectou. Volte ao Studio e toque em “Conectar o PosteAhora” de novo.' },
+};
+const page = (ok: boolean, language: Static<typeof Language>) => `<!doctype html><html lang="${language}"><meta charset="utf-8"><meta name="viewport" content="width=device-width"><title>PosteAhora Studio</title>
+<style>:root{color-scheme:light dark}body{display:grid;place-content:center;min-height:90vh;margin:0;padding:24px;font:500 17px/1.5 system-ui,sans-serif;text-align:center;text-wrap:balance}h1{font-size:26px;margin:0 0 8px}p{margin:4px 0}</style>
+<h1>${ok ? 'PosteAhora ✓' : 'PosteAhora ✕'}</h1><p>${BACK[language][ok ? 'yes' : 'no']}</p></html>`;
 
 export function publishRoutes(api: FastifyInstance, options: { posteahora: PosteAhora; publish: PublishService; isUser: (token: string | undefined) => boolean; openInBrowser: (address: string) => void }) {
   const { posteahora, publish } = options;
+  /** The studio's language when the sign-in began: the browser it ends in may never have opened the studio. */
+  let language: Static<typeof Language> = 'en';
 
   // Only the person at this computer (the web app's token) may use these: never an agent, never another page.
   const onRequest = async (request: FastifyRequest, reply: FastifyReply) => {
@@ -69,7 +74,8 @@ export function publishRoutes(api: FastifyInstance, options: { posteahora: Poste
   };
 
   get('/local/posteahora', {}, async () => ({ connected: posteahora.connected() }));
-  send('POST', '/local/posteahora/connect', {}, async (_input, reply) => {
+  send('POST', '/local/posteahora/connect', { body: Connect }, async ({ body }, reply) => {
+    language = body.language;
     try {
       options.openInBrowser(await posteahora.signIn());
       return { opened: true };
@@ -96,7 +102,7 @@ export function publishRoutes(api: FastifyInstance, options: { posteahora: Poste
     return reply
       .status(ok ? 200 : 400)
       .headers({ 'content-type': 'text/html; charset=utf-8', 'cache-control': 'no-store', 'referrer-policy': 'no-referrer', 'content-security-policy': "default-src 'none'; style-src 'unsafe-inline'; frame-ancestors 'none'" })
-      .send(page(ok));
+      .send(page(ok, language));
   });
 
   get('/local/publish/:project/networks', { params: Project, querystring: Networks }, async ({ params, query }, reply) => {

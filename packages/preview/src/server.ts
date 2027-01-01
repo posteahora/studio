@@ -5,8 +5,23 @@ import type { ObjectStorage } from '@contentskills/storage';
 import Fastify, { type FastifyInstance, type FastifyReply, type FastifyRequest } from 'fastify';
 import { createHash } from 'node:crypto';
 import { createReadStream, existsSync, readFileSync, statSync } from 'node:fs';
-import { extname, join, normalize, sep } from 'node:path';
+import { extname, join, normalize, relative, sep } from 'node:path';
 import { carriesPass, makePasses, reachOf, sandboxPolicy, SANDBOX_SCRIPT, withPasses } from './passes';
+
+/** More than any file of a theme may be (a font, up to 8 MB). */
+const MAX_THEME_FILE_BYTES = 10 * 1024 * 1024;
+
+/** The answer whole, or null once it proves larger than `max`: an upload link outlives the check of a file's size. */
+async function readCapped(response: Response, max: number): Promise<Buffer | null> {
+  const chunks: Uint8Array[] = [];
+  let size = 0;
+  for await (const chunk of response.body ?? []) {
+    size += chunk.byteLength;
+    if (size > max) return null;
+    chunks.push(chunk);
+  }
+  return Buffer.concat(chunks);
+}
 
 /**
  * The live preview: the open-source draft player, served on an origin of its
@@ -157,10 +172,10 @@ export function buildPreviewServer(options: PreviewOptions): FastifyInstance {
 
   /** A file inside one of the public static folders, or null. Never a dotfile, never outside. */
   function staticFile(urlPath: string): string | null {
-    const relative = normalize(decodeURIComponent(urlPath)).replace(/^[/\\]+/, '');
-    const parts = relative.split(sep);
+    const wanted = normalize(decodeURIComponent(urlPath)).replace(/^[/\\]+/, '');
+    const parts = wanted.split(sep);
     if (!STATIC_ROOTS.includes(parts[0] ?? '') || parts.some((part) => part.startsWith('.') || part === '')) return null;
-    const file = join(pipelineDir, relative);
+    const file = join(pipelineDir, wanted);
     return file.startsWith(join(pipelineDir, parts[0]!) + sep) ? file : null;
   }
 
@@ -391,7 +406,8 @@ export function buildPreviewServer(options: PreviewOptions): FastifyInstance {
     if (!file) return notFound(reply);
     if (existsSync(file)) return send(request, reply, file);
 
-    const theme = /^\/library\/themes\/([a-z0-9][a-z0-9-]{1,39})\/(.+)$/.exec(path);
+    // Matched on the checked address, never on the one that was sent: what was checked is what is read.
+    const theme = /^library\/themes\/([a-z0-9][a-z0-9-]{1,39})\/(.+)$/.exec(relative(pipelineDir, file).split(sep).join('/'));
     if (!theme) return notFound(reply);
     const [, slug, rest] = theme as unknown as [string, string, string];
     const themesDir = join(pipelineDir, 'library/themes');
@@ -415,7 +431,7 @@ export function buildPreviewServer(options: PreviewOptions): FastifyInstance {
     const own = session && (await db.selectFrom('themes').select(['id', 'title', 'extends', 'manifest']).where('owner_id', '=', session.userId).where('slug', '=', pass?.slug ?? slug).executeTakeFirst());
     if (!own || !/^[a-z0-9-]+$/.test(own.extends) || !existsSync(join(themesDir, own.extends, 'theme.json'))) return notFound(reply);
     const parentDir = join(themesDir, own.extends);
-    const readJson = (relative: string) => (existsSync(join(parentDir, relative)) ? (JSON.parse(readFileSync(join(parentDir, relative), 'utf8')) as Record<string, unknown>) : null);
+    const readJson = (name: string) => (existsSync(join(parentDir, name)) ? (JSON.parse(readFileSync(join(parentDir, name), 'utf8')) as Record<string, unknown>) : null);
 
     if (rest === 'theme.json') {
       const base = readJson('theme.json') ?? {};
@@ -444,9 +460,10 @@ export function buildPreviewServer(options: PreviewOptions): FastifyInstance {
     if (ownFile) {
       // Served from here, not redirected: a piece's relative imports (../../kit.js) must resolve on this origin.
       const upstream = await fetch(await storage.createDownloadUrl(ownFile.storage_key, 300)).catch(() => null);
-      if (!upstream?.ok) return notFound(reply);
+      const bytes = upstream?.ok ? await readCapped(upstream, MAX_THEME_FILE_BYTES) : null;
+      if (!bytes) return notFound(reply);
       const type = extname(themeFilePath(ownFile)).toLowerCase();
-      let body: Buffer | string = Buffer.from(await upstream.arrayBuffer());
+      let body: Buffer | string = bytes;
       // A piece that names its own theme's folder in full: the page knows that folder by its pass.
       if (pass && ['.js', '.mjs', '.json', '.css', '.svg'].includes(type)) body = body.toString('utf8').replaceAll(`/library/themes/${pass.slug}/`, `/library/themes/${slug}/`);
       return reply.type(TYPES[type] ?? 'application/octet-stream').header('cache-control', 'no-store').send(body);

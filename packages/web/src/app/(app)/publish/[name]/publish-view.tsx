@@ -90,7 +90,7 @@ export function PublishView({ name }: { name: string }) {
   const draft = useRef<Draft | null>(null);
 
   const connect = useMutation({
-    mutationFn: connectPosteAhora,
+    mutationFn: () => connectPosteAhora(t.locale),
     onSuccess: () => setAway(true),
     onError: (error) => notifications.show({ color: 'red', message: t.server(error.message) }),
   });
@@ -377,7 +377,7 @@ function Steps({ project, found, menu, back, only, draft, onAdd, onStarted }: { 
               on={!account.signInAgain && picked.includes(account.id)}
               icon={<NetworkIcon platform={account.platform} />}
               name={account.name}
-              line={account.signInAgain ? t('Sign in again') : account.handle}
+              line={account.signInAgain ? [account.handle, t('Sign in again')].filter(Boolean).join(' · ') : account.handle}
               alarm={account.signInAgain}
               onClick={() => (account.signInAgain ? onAdd() : setPicked(picked.includes(account.id) ? picked.filter((id) => id !== account.id) : [...picked, account.id]))}
             />

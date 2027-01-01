@@ -1,6 +1,6 @@
 import { mkdir, readFile, writeFile } from 'node:fs/promises';
 import { dirname } from 'node:path';
-import type { ObjectStorage } from './types';
+import { MAX_TEXT_BYTES, type ObjectStorage } from './types';
 
 export interface MemoryStorage extends ObjectStorage {
   /** Test helper: what a client's PUT to an upload target would have stored. */
@@ -26,7 +26,8 @@ export function createMemoryStorage(): MemoryStorage {
       return objects.get(key)?.byteLength ?? null;
     },
     async readText(key) {
-      return objects.get(key)?.toString('utf8') ?? null;
+      const bytes = objects.get(key);
+      return bytes && bytes.byteLength <= MAX_TEXT_BYTES ? bytes.toString('utf8') : null;
     },
     async downloadTo(key, file) {
       const bytes = objects.get(key);

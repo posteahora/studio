@@ -132,10 +132,10 @@ this computer's disk whose SHA-256 the agent can give, which it gets by reading 
 (`packages/mcp-server/src/tools/local.tools.ts`; a hosted service never lists the tool). For the same reason the
 file storage does not follow symbolic links or junctions inside its folder (`packages/storage/src/file.ts`).
 
-**Finished files are sent to one address only.** `contentskills_send_to_posteahora` sends to `api.posteahora.com` and nowhere
-else (`packages/mcp-server/src/tools/media.tools.ts`). A storage provider's domain is not accepted, because anyone
-can rent space on it. The studio does not know whose PosteAhora account an upload address belongs to: PosteAhora
-issues it, and it works for a few minutes.
+**Finished files are sent to PosteAhora only.** `contentskills_send_to_posteahora` sends to `api.posteahora.com` or to
+PosteAhora's own storage host, compared whole (`packages/mcp-server/src/tools/media.tools.ts`): anyone can rent space
+at the same storage provider. The studio does not know whose PosteAhora account an upload address belongs to:
+PosteAhora issues it, and it works for a few minutes.
 
 "Do it with Claude Code" (`packages/local/src/agent-run.ts`) runs with the person's token, no shell or file tools, a strict MCP
 config and a tool allowlist, under a time cap.

@@ -100,7 +100,7 @@ export const publicationQuery = (project: string) =>
   });
 
 /** Opens PosteAhora's sign-in in the person's own browser. */
-export const connectPosteAhora = () => call<{ opened: true }>('POST', 'posteahora/connect');
+export const connectPosteAhora = (language: Locale) => call<{ opened: true }>('POST', 'posteahora/connect', { language });
 export const disconnectPosteAhora = () => call<{ connected: false }>('DELETE', 'posteahora');
 export const openPosteAhora = (page: 'connections' | 'calendar') => call<{ opened: true }>('POST', 'posteahora/open', { page });
 
