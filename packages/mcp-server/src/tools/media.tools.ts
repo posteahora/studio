@@ -1,4 +1,10 @@
 import { isPublicUrl } from '@contentskills/shared';
+import { createHash } from 'node:crypto';
+import { createReadStream, createWriteStream } from 'node:fs';
+import { mkdtemp, rm } from 'node:fs/promises';
+import { tmpdir } from 'node:os';
+import { join } from 'node:path';
+import { pipeline } from 'node:stream/promises';
 import { Type } from 'typebox';
 import { defineTool, ToolError, unwrap, type ToolContext } from './tool';
 
@@ -15,8 +21,14 @@ const TYPES: Record<string, string> = {
 
 const extensionOf = (path: string) => /\.([a-z0-9]+)$/i.exec(path)?.[1]?.toLowerCase() ?? '';
 
+/**
+ * The SHA-256 of the host of PosteAhora's storage, as `directUploadUrl` names it. Anyone can have a host that ends the
+ * same way, so it is compared whole; kept as a hash because the host carries an account's id.
+ */
+const STORAGE_HOST_SHA256 = '97688719297eb9040cdd48a790a2655035113d747eec1298135510810c404dd7';
+
 /** Where PosteAhora takes a file: its own API, or its storage for a very large one. Nothing is ever sent anywhere else. */
-export function isPosteAhoraUpload(raw: string): boolean {
+export function isPosteAhoraUpload(raw: string, storageHostSha256 = STORAGE_HOST_SHA256): boolean {
   let url: URL;
   try {
     url = new URL(raw);
@@ -24,7 +36,7 @@ export function isPosteAhoraUpload(raw: string): boolean {
     return false;
   }
   if (url.protocol !== 'https:' || url.username || url.password || url.port) return false;
-  return url.hostname === 'api.posteahora.com' || url.hostname.endsWith('.r2.cloudflarestorage.com');
+  return url.hostname === 'api.posteahora.com' || createHash('sha256').update(url.hostname).digest('hex') === storageHostSha256;
 }
 
 /** Opens a public address, checking every step of the way: a public link must not lead to a private one. */
@@ -40,21 +52,27 @@ async function openPublic(address: string, context: ToolContext, allowed: (url: 
   throw new ToolError('The link redirects too many times.');
 }
 
-async function readWhole(response: Response): Promise<Uint8Array<ArrayBuffer>> {
-  const chunks: Uint8Array[] = [];
-  let size = 0;
-  for await (const chunk of response.body ?? []) {
-    size += chunk.byteLength;
-    if (size > MAX_BYTES) throw new ToolError('The file is larger than 512 MB.');
-    chunks.push(chunk);
+/**
+ * Keeps a download in a file of its own while `use` works with it, so a long video is never whole in memory: how long
+ * it is may not be known until it has all arrived.
+ */
+async function withDownload<T>(response: Response, use: (file: { path: string; size: number }) => Promise<T>): Promise<T> {
+  const folder = await mkdtemp(join(tmpdir(), 'import-'));
+  try {
+    const path = join(folder, 'file');
+    let size = 0;
+    const counted = async function* () {
+      for await (const chunk of response.body ?? []) {
+        size += chunk.byteLength;
+        if (size > MAX_BYTES) throw new ToolError('The file is larger than 512 MB.');
+        yield chunk;
+      }
+    };
+    await pipeline(counted, createWriteStream(path));
+    return await use({ path, size });
+  } finally {
+    await rm(folder, { recursive: true, force: true });
   }
-  const whole = new Uint8Array(size);
-  let at = 0;
-  for (const chunk of chunks) {
-    whole.set(chunk, at);
-    at += chunk.byteLength;
-  }
-  return whole;
 }
 
 export const makeImportMedia = (allowed: (url: string) => Promise<boolean> = isPublicUrl) =>
@@ -80,14 +98,15 @@ export const makeImportMedia = (allowed: (url: string) => Promise<boolean> = isP
       if (!response.ok) throw new ToolError(`The link answered ${response.status}. Ask the service for a fresh link and try again.`);
       const served = response.headers.get('content-type') ?? '';
       if (/^text\/|json|xml/i.test(served)) throw new ToolError('The link leads to a page, not to a file. Ask the service for the link to the file itself.');
-      const bytes = await readWhole(response);
-      if (!bytes.byteLength) throw new ToolError('The link gave an empty file.');
-
-      const { file, upload } = unwrap(await context.api.files.createUpload({ params: { name }, body: { path, contentType } }));
-      const stored = await context.fetch(upload.url, { method: 'PUT', headers: upload.headers, body: bytes });
-      if (!stored.ok) throw new ToolError(`The file could not be saved (${stored.status}).`);
-      const saved = unwrap(await context.api.files.completeUpload({ params: { name, id: file.id } }));
-      return { path: saved.path, bytes: saved.bytes, src: `/projects/${name}/${saved.path}`, next: 'Look at it before using it: open its link from contentskills_list_files.' };
+      return withDownload(response, async (download) => {
+        if (!download.size) throw new ToolError('The link gave an empty file.');
+        const { file, upload } = unwrap(await context.api.files.createUpload({ params: { name }, body: { path, contentType } }));
+        // `redirect: 'error'`: to be able to follow one, fetch would keep a copy of everything it has sent.
+        const stored = await context.fetch(upload.url, { method: 'PUT', headers: { ...upload.headers, 'content-length': String(download.size) }, body: ReadableStream.from(createReadStream(download.path)), duplex: 'half', redirect: 'error' } as RequestInit);
+        if (!stored.ok) throw new ToolError(`The file could not be saved (${stored.status}).`);
+        const saved = unwrap(await context.api.files.completeUpload({ params: { name, id: file.id } }));
+        return { path: saved.path, bytes: saved.bytes, src: `/projects/${name}/${saved.path}`, next: 'Look at it before using it: open its link from contentskills_list_files.' };
+      });
     },
   });
 
@@ -116,15 +135,21 @@ export const sendToPosteAhora = defineTool({
     if (!file) throw new ToolError(`There is no "${path}" ${project ? `in the project "${project}"` : 'in the brand workspace'}.`);
     if (!file.url) throw new ToolError(`"${path}" has not finished arriving yet. Try again in a moment.`);
 
-    const read = await fetch(file.url);
-    if (!read.ok) throw new ToolError(`"${path}" could not be read (${read.status}).`);
-    const bytes = new Uint8Array(await read.arrayBuffer());
-    const sent = await fetch(uploadUrl, { method: 'PUT', headers: { 'content-type': TYPES[extensionOf(path)] ?? 'application/octet-stream' }, body: bytes, redirect: 'error' });
+    // Passed on as it is read, never whole in memory. The size is said first: PosteAhora's storage takes nothing without it.
+    const read = await fetch(file.url, { headers: { 'accept-encoding': 'identity' } });
+    if (!read.ok || !read.body) throw new ToolError(`"${path}" could not be read (${read.status}).`);
+    const size = Number(read.headers.get('content-length') ?? file.bytes);
+    if (!size) {
+      await read.body.cancel();
+      throw new ToolError(`"${path}" is empty, or its size is not known. Look at it with contentskills_list_files.`);
+    }
+    const sent = await fetch(uploadUrl, { method: 'PUT', headers: { 'content-type': TYPES[extensionOf(path)] ?? 'application/octet-stream', 'content-length': String(size) }, body: read.body, duplex: 'half', redirect: 'error' } as RequestInit).catch(() => null);
+    if (!sent) throw new ToolError(`"${path}" did not arrive at PosteAhora: the connection broke off. Call create_upload_url again with its exact size and retry once.`);
     if (!sent.ok) {
       const why = (await sent.text().catch(() => '')).slice(0, 300);
-      throw new ToolError(`PosteAhora answered ${sent.status}${why ? `: ${why}` : ''}. The file is ${bytes.byteLength} bytes. Call create_upload_url again with exactly that size and retry once.`);
+      throw new ToolError(`PosteAhora answered ${sent.status}${why ? `: ${why}` : ''}. The file is ${size} bytes. Call create_upload_url again with exactly that size and retry once.`);
     }
-    return { path, bytes: bytes.byteLength, uploaded: true, next: 'Put the publicUrl from create_upload_url into mediaUrls of schedule_post or create_post on the PosteAhora connector.' };
+    return { path, bytes: size, uploaded: true, next: 'Put the publicUrl from create_upload_url into mediaUrls of schedule_post or create_post on the PosteAhora connector.' };
   },
 });
 
