@@ -45,8 +45,8 @@ You can also ask in the chat. Every video takes four steps.
    phone-size live preview, and one card per scene with its picture and its words. Press **👍** on the scenes you like.
    On the ones you don't, type in the box that says **Type what should change…** and press **Add note**. If you left
    notes, press **Send notes to Claude**, then **Do it with Claude Code**: your Claude Code on this computer applies them
-   and you watch each step on the page (with another agent, press **Copy for another agent** and paste it into its
-   chat). When
+   and you watch each step on the page (for Codex, press the arrow beside that button, then **Open in Codex**; for
+   another agent, press **Copy** and paste it into its chat). When
    every scene looks right, press **Approve and make the video**. Only you can approve; your agent cannot do it for you.
    **Quick draft** makes a half-size video first, which is quicker, for a first look.
 3. **Fix.** Watch the video on the **Review the video** tab. Pause anywhere, type what's wrong (*"captions smaller"*)

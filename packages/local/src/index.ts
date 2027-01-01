@@ -22,7 +22,7 @@ import { publishRoutes } from './publish-routes';
 import { API_PREFIX, buildOneAddress } from './one-address';
 import { openLocalDatabase } from '@contentskills/db/local';
 import { buildMcpHttpServer } from '@contentskills/mcp-server/server';
-import { isPosteAhoraUpload, tools } from '@contentskills/mcp-server/tools';
+import { isPosteAhoraUpload, localTools, tools } from '@contentskills/mcp-server/tools';
 import { buildPreviewServer } from '@contentskills/preview/server';
 import { createLocalLanes, RENDER_QUEUE } from '@contentskills/queue';
 import type { TokenVerifier } from '@contentskills/shared';
@@ -35,7 +35,7 @@ import { builtinThemesOf, writeThemeFolder } from '@contentskills/worker-render/
 import { spawn } from 'node:child_process';
 import { randomBytes, randomUUID } from 'node:crypto';
 import { createReadStream, createWriteStream, existsSync, lstatSync, mkdirSync, readdirSync, readFileSync, statSync, symlinkSync, writeFileSync } from 'node:fs';
-import { mkdir, rename } from 'node:fs/promises';
+import { mkdir, rename, rm } from 'node:fs/promises';
 import { createServer, type Server } from 'node:http';
 import { dirname, extname, join, resolve } from 'node:path';
 import { pipeline } from 'node:stream/promises';
@@ -111,7 +111,8 @@ say('Starting PosteAhora Studio on this computer…');
 const database = await openLocalDatabase(join(dataDir, 'db'));
 const { db } = database;
 if (database.applied.length > 0) say(`  database brought up to date (${database.applied.length} change${database.applied.length === 1 ? '' : 's'})`);
-const storage = createFileStorage({ dir: join(dataDir, 'storage'), baseUrl: `${url('web')}${API_PREFIX}/local-storage`, secret: identity.storageSecret });
+const filesAddress = `${url('web')}${API_PREFIX}/local-storage`;
+const storage = createFileStorage({ dir: join(dataDir, 'storage'), baseUrl: filesAddress, secret: identity.storageSecret });
 
 // --- The render worker: jobs run here as the queue hands them over, long ones in one line and short ones in another
 const egress = await startEgressProxy();
@@ -225,9 +226,14 @@ await api.register(async (files) => {
     const file = storage.fileOf(key);
     await mkdir(dirname(file), { recursive: true });
     // Written beside itself first, so a broken upload never looks like a finished file.
-    const partial = `${file}.uploading`;
-    await pipeline(request.body as NodeJS.ReadableStream, createWriteStream(partial));
-    await rename(partial, file);
+    const partial = `${file}.${randomUUID()}.uploading`;
+    try {
+      await pipeline(request.body as NodeJS.ReadableStream, createWriteStream(partial, { flags: 'wx' }));
+      await rename(partial, file);
+    } catch (error) {
+      await rm(partial, { force: true });
+      throw error;
+    }
     return reply.status(200).send({ stored: true });
   });
 
@@ -269,16 +275,29 @@ await api.register(async (files) => {
 });
 
 // --- The preview service and the agent server
+// An agent whose shell may not reach these addresses (Codex keeps its commands off the network, this computer included)
+// works through the disk: it names the file to add, and opens what a job made where it is stored.
+const linksStart = `${filesAddress}/`;
+const storedFileOf = (link: string) => {
+  if (!link.startsWith(linksStart)) return null;
+  try {
+    return storage.fileOf(decodeURIComponent(new URL(link).pathname.slice(new URL(linksStart).pathname.length)));
+  } catch {
+    // Not a file of this storage: the rest of the list is still worth having.
+    return null;
+  }
+};
 const preview = buildPreviewServer({ db, storage, pipelineDir, secret: identity.previewSecret, webOrigins: [url('web')], oneAddress: url('web'), localFile: (key) => storage.fileOf(key), localOnly: true, logLevel: log.level, isDev: true });
 const mcp = buildMcpHttpServer({
   verifier,
-  tools,
+  tools: [...tools, ...localTools],
   apiUrl: url('api'),
   publicUrl: url('mcp'),
   webUrl: url('web'),
   authorizationServer: url('api'),
   // An agent on this computer needs no key: it is this install's agent.
   localToken: identity.agentToken,
+  thisComputer: { fileOf: storedFileOf },
   logLevel: log.level,
   isDev: true,
 });

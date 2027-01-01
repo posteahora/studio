@@ -1,4 +1,5 @@
 import { Type } from 'typebox';
+import { headingsOf, part, pickPart, textParts } from './parts';
 import { defineTool, ToolError, unwrap } from './tool';
 
 const WRITING = `How to follow this playbook in PosteAhora Studio:
@@ -48,16 +49,6 @@ const BRAND = `How to follow this playbook with PosteAhora Studio (hosted). Ther
 /** Prepended to every skill: where the local version's commands, files and sibling skills are found here. */
 export const prefaceFor = (kind: 'writing' | 'video' | 'local', id?: string, ported = false) => (ported ? '' : id === 'personal-brand-os' ? BRAND : kind === 'writing' ? WRITING : kind === 'video' ? VIDEO : LOCAL);
 
-/** The headings of a playbook, outside its code blocks. */
-function headingsOf(body: string) {
-  let fenced = false;
-  return body.split('\n').flatMap((text, line) => {
-    if (text.startsWith('```')) fenced = !fenced;
-    const heading = fenced ? null : /^(#{2,4})\s+(.+?)\s*$/.exec(text);
-    return heading ? [{ line, level: heading[1]!.length, title: heading[2]! }] : [];
-  });
-}
-
 /** One section with everything under it, by its heading ("Footage projects"; "5. Footage edit" is also found without its number). */
 function sectionOf(body: string, wanted: string): string | null {
   const plain = (title: string) => title.toLowerCase().replace(/^\d+\.\s*/, '').trim();
@@ -86,10 +77,11 @@ const getSkill = defineTool({
   title: 'Get a skill',
   description:
     'Returns one playbook, and the names of any step, recipe or script files it comes with. Follow it step by step, and fetch a step page when you reach that step, not before. ' +
-    'For a long one ("reference", "video-rules", "make-video") give "section" to get only the part you need.',
+    'A long one ("reference", "video-rules") comes in parts: read them all with "part", or give "section" to get only the section you need.',
   input: Type.Object({
     id: Type.String({ description: 'Skill id from contentskills_list_skills, for example "post-writer".' }),
-    section: Type.Optional(Type.String({ maxLength: 120, description: 'One heading of the playbook, for example "Footage projects". Returns that part alone.' })),
+    section: Type.Optional(Type.String({ maxLength: 120, description: 'One heading of the playbook, for example "Footage projects". Returns that section alone.' })),
+    part,
   }, { additionalProperties: false }),
   readOnly: true,
   run: async (input, { api }) => {
@@ -102,11 +94,13 @@ const getSkill = defineTool({
     }
     const skill = unwrap(found);
     if (input.section !== undefined) {
-      const part = sectionOf(skill.body, input.section);
-      if (part === null) throw new ToolError(`"${input.section}" is not a section of "${skill.id}". Its sections are: ${headingsOf(skill.body).map((heading) => `"${heading.title}"`).join(', ')}.`);
-      return { id: skill.id, section: input.section, playbook: part };
+      const section = sectionOf(skill.body, input.section);
+      if (section === null) throw new ToolError(`"${input.section}" is not a section of "${skill.id}". Its sections are: ${headingsOf(skill.body).map((heading) => `"${heading.title}"`).join(', ')}.`);
+      const { found, about } = pickPart(textParts(section), input.part, `Section "${input.section}" of "${skill.id}"`);
+      return { id: skill.id, section: input.section, ...about, playbook: found };
     }
-    return { id: skill.id, playbook: prefaceFor(skill.kind, skill.id, skill.ported) + skill.body, files: skill.files.map((file) => file.path) };
+    const { found: playbook, about } = pickPart(textParts(prefaceFor(skill.kind, skill.id, skill.ported) + skill.body), input.part, `"${skill.id}"`);
+    return { id: skill.id, ...about, playbook, files: skill.files.map((file) => file.path) };
   },
 });
 
@@ -132,9 +126,13 @@ const getSkillFile = defineTool({
   name: 'contentskills_get_skill_file',
   title: 'Get a file a skill refers to',
   description: 'Returns one of the files a playbook comes with: a model recipe, a preset, a script, a reference page.',
-  input: Type.Object({ id: Type.String({ description: 'Skill id.' }), path: Type.String({ description: 'A path from the "files" list of contentskills_get_skill, for example "models/nano-banana-2.md".' }) }, { additionalProperties: false }),
+  input: Type.Object({ id: Type.String({ description: 'Skill id.' }), path: Type.String({ description: 'A path from the "files" list of contentskills_get_skill, for example "models/nano-banana-2.md".' }), part }, { additionalProperties: false }),
   readOnly: true,
-  run: async (input, { api }) => unwrap(await api.library.getSkillFile({ params: { id: input.id }, query: { path: input.path } })),
+  run: async (input, { api }) => {
+    const file = unwrap(await api.library.getSkillFile({ params: { id: input.id }, query: { path: input.path } }));
+    const { found: text, about } = pickPart(textParts(file.text), input.part, `"${input.path}"`);
+    return { ...file, ...about, text };
+  },
 });
 
 export const skillTools = [listSkills, getSkill, getSkillFile, getBrandBrief, saveBrandBrief];

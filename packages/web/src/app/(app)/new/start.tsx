@@ -12,7 +12,7 @@ import { LoadError } from '@/components/query-state';
 import { agentAvailableQuery, agentKeys, canRunHere, startAgentRun } from '@/lib/agent-run';
 import { api, unwrap } from '@/lib/api';
 import { env } from '@/lib/env';
-import { handToAgent, inLanguage } from '@/lib/hand-to-agent';
+import { handToAgent, inLanguage, useAgentApp } from '@/lib/hand-to-agent';
 import { Rich, useT, type TextKey } from '@/lib/i18n';
 import { useInView, usePointed } from '@/lib/pointer-play';
 import { itemsQuery, previewLinkQuery, themeQuery, themesQuery } from '@/lib/queries/library';
@@ -263,6 +263,7 @@ function Questions({ first }: { first: Draft }) {
   const link = useQuery({ ...previewLinkQuery, enabled: theme?.source === 'custom' });
   const inClaude = useInClaude();
   const agent = useQuery(agentAvailableQuery);
+  const [agentApp] = useAgentApp();
   const parts = [about, fonts, captionStyles];
   const loading = slug !== '' && parts.some((part) => part.isPending);
   const failed = parts.find((part) => part.isError);
@@ -311,7 +312,8 @@ function Questions({ first }: { first: Draft }) {
       queryClient.setQueryData(projectKeys.one(project), saved);
       const request = firstVersionRequest(project, path, chosen);
       // Beside the chat the work goes on in that chat, where the person sees it and can answer.
-      if (agent.data?.signedIn && !inClaude) queryClient.setQueryData(agentKeys.run(project), await startAgentRun(project, inLanguage(request, t.locale)));
+      // Whoever last chose Codex is offered it again, not given Claude Code unasked.
+      if (agent.data?.signedIn && !inClaude && agentApp !== 'codex') queryClient.setQueryData(agentKeys.run(project), await startAgentRun(project, inLanguage(request, t.locale)));
       else await handToAgent(request, t('Make my first version'), t('Claude makes the first version from your choices. It opens with the request typed in: press Enter there to start.'), project);
       made.current = true;
       dropDraft();

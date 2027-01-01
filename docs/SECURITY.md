@@ -123,8 +123,21 @@ things, all needed (`packages/preview/src/passes.ts`):
 (`packages/shared/src/local-host.ts`, the `localOnly` host check on the API and preview), and the MCP server
 additionally checks the request's `Origin`. The web app refuses to serve its scripts to any host name but
 this computer's (`packages/web/next.config.ts`), so a page elsewhere that points a name at `127.0.0.1`
-cannot be served them. The local token file is written owner-only. "Do it with Claude Code"
-(`packages/local/src/agent-run.ts`) runs with the person's token, no shell or file tools, a strict MCP
+cannot be served them. The local token file is written owner-only.
+
+An agent whose shell is kept off the network (Codex) is not given a way onto it, because any address of this
+computer would let it act as the person. It names a file to `contentskills_add_file` instead, together with the
+SHA-256 of its contents. The studio may read more of the disk than the agent's sandbox, so it takes only a file on
+this computer's disk whose SHA-256 the agent can give, which it gets by reading the file itself
+(`packages/mcp-server/src/tools/local.tools.ts`; a hosted service never lists the tool). For the same reason the
+file storage does not follow symbolic links or junctions inside its folder (`packages/storage/src/file.ts`).
+
+**Finished files are sent to PosteAhora only.** `contentskills_send_to_posteahora` sends to `api.posteahora.com` or to
+PosteAhora's own storage host, compared whole (`packages/mcp-server/src/tools/media.tools.ts`): anyone can rent space
+at the same storage provider. The studio does not know whose PosteAhora account an upload address belongs to:
+PosteAhora issues it, and it works for a few minutes.
+
+"Do it with Claude Code" (`packages/local/src/agent-run.ts`) runs with the person's token, no shell or file tools, a strict MCP
 config and a tool allowlist, under a time cap.
 
 **Publishing from the one-computer install** (`packages/local/src/publish.ts`, `posteahora.ts`) puts a video on the

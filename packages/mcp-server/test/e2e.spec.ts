@@ -125,6 +125,61 @@ describe('rendering through MCP', () => {
   });
 });
 
+describe('what fits in a client', () => {
+  const bytes = (value: unknown) => Buffer.byteLength(JSON.stringify(value));
+
+  it('keeps every tool within what Claude Code and Codex show their model', async () => {
+    const { tools: listed } = await client.listTools();
+    // Claude Code cuts a description at 2,048 characters; Codex drops the parameters' descriptions from a schema over 5,000 bytes.
+    expect(listed.filter((tool) => tool.description!.length > 2_048).map((tool) => tool.name)).toEqual([]);
+    expect(listed.filter((tool) => bytes(tool.inputSchema) > 5_000).map((tool) => tool.name)).toEqual([]);
+  });
+
+  it('gives a long playbook in parts that are the whole text together', async () => {
+    const skills = (await call('contentskills_list_skills')).json() as { id: string }[];
+    let long = 0;
+    for (const { id } of skills) {
+      const read: string[] = [];
+      for (let part = 1, parts = 1; part <= parts; part++) {
+        const result = await client.callTool({ name: 'contentskills_get_skill', arguments: { id, part } });
+        // Codex cuts the middle out of a result over 40,000 bytes.
+        expect(bytes(result), `${id}, part ${part}`).toBeLessThan(40_000);
+        const page = JSON.parse((result.content as { text: string }[])[0]!.text);
+        parts = page.parts ?? 1;
+        if (part < parts) expect(page.next).toContain(`"part": ${part + 1}`);
+        read.push(page.playbook);
+      }
+      const { messages } = await client.getPrompt({ name: id });
+      expect(read.join('\n')).toBe((messages[0]!.content as { text: string }).text);
+      if (read.length > 1) long++;
+    }
+    expect(long).toBeGreaterThan(0);
+    expect((await call('contentskills_get_skill', { id: 'video-rules', part: 99 })).text).toContain('there is no part 99');
+  });
+
+  it('gives a long category in parts that miss nothing', async () => {
+    for (const slug of ['editorial', 'tech', 'modern']) {
+      const used: string[] = [];
+      let count = 0;
+      for (let part = 1, parts = 1; part <= parts; part++) {
+        const result = await client.callTool({ name: 'contentskills_list_library_items', arguments: { slug, category: 'overlays', part } });
+        expect(bytes(result), `${slug}, part ${part}`).toBeLessThan(40_000);
+        const page = JSON.parse((result.content as { text: string }[])[0]!.text);
+        parts = page.parts ?? 1;
+        count = page.category.count;
+        used.push(...page.items.map((item: { use: string }) => item.use));
+      }
+      expect(new Set(used).size, slug).toBe(count);
+    }
+  });
+
+  it('still refuses a job kind that does not exist', async () => {
+    const refused = await call('contentskills_start_job', { name: 'demo', kind: 'explode' });
+    expect(refused.isError).toBe(true);
+    expect(refused.text).toContain('/kind');
+  });
+});
+
 describe('writing skills through MCP', () => {
   it('offers the playbooks as prompts and as tools, adapted to the hosted app', async () => {
     const { prompts } = await client.listPrompts();

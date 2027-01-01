@@ -8,6 +8,13 @@ export interface ToolContext {
   webUrl: string;
   /** For the files themselves: reading one of the user’s, or one a connected service made. */
   fetch: typeof fetch;
+  /** Set only when the studio runs on the person's own computer, where an agent and the studio share a disk. */
+  thisComputer?: ThisComputer;
+}
+
+export interface ThisComputer {
+  /** Where the file behind one of this install's own signed links is on the disk; null for any other link. */
+  fileOf(url: string): string | null;
 }
 
 /** The call a tool is answering, for one that takes long. */

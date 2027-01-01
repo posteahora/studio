@@ -1,5 +1,6 @@
 import { ThemeManifest } from '@contentskills/api-schema';
 import { Type } from 'typebox';
+import { listParts, part, pickPart } from './parts';
 import { defineTool, unwrap } from './tool';
 
 const slug = Type.String({
@@ -53,12 +54,13 @@ const listItems = defineTool({
   title: 'List the items in a theme category',
   description:
     'Lists the items in one category of a theme (overlays, moments, text, effects, transitions, fonts, captions, d3, three, lottie, scenes, panels, hud, sfx, voiceover …; "moments" are scenes that play the person’s own video inside them): ' +
-    'each with the name a storyboard uses for it, what it does and the props it takes. An item with "status": "passed" in its extra has been judged on real clips of people talking: prefer it where it does the job. Use search to narrow a long category.',
+    'each with the name a storyboard uses for it, what it does and the props it takes. An item with "status": "passed" in its extra has been judged on real clips of people talking: prefer it where it does the job. A long category comes in parts: read them all with "part", or narrow it with search.',
   input: Type.Object(
     {
       slug,
       category: Type.String({ description: 'Category id from contentskills_get_theme, for example "overlays" or "sfx".' }),
       search: Type.Optional(Type.String({ description: 'Only items whose name, group or description contains this text.' })),
+      part,
     },
     { additionalProperties: false },
   ),
@@ -70,17 +72,16 @@ const listItems = defineTool({
         query: input.search ? { search: input.search } : {},
       }),
     );
-    return {
-      category: { id: category.id, usage: category.usage, groups: category.groups, count: category.count },
+    const listed = items.map((item) => ({
       // The name a storyboard uses: the piece ref where there is one, otherwise the id.
-      items: items.map((item) => ({
-        use: item.ref ?? item.id,
-        name: item.name,
-        group: item.group,
-        description: item.description,
-        ...(item.extra ? { extra: item.extra } : {}),
-      })),
-    };
+      use: item.ref ?? item.id,
+      name: item.name,
+      group: item.group,
+      description: item.description,
+      ...(item.extra ? { extra: item.extra } : {}),
+    }));
+    const { found, about } = pickPart(listParts(listed), input.part, `"${input.category}" of "${input.slug}"`);
+    return { category: { id: category.id, usage: category.usage, groups: category.groups, count: category.count }, ...about, items: found };
   },
 });
 

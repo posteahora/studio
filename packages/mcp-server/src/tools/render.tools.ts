@@ -6,6 +6,15 @@ import { defineTool, unwrap, type ToolContext } from './tool';
 
 const name = Type.String({ description: 'Project name.' });
 
+/** One of a few words, as a JSON Schema "enum": a third of the size of a union of literals. */
+const oneOf = <const T extends string>(values: readonly T[], description?: string) => Type.Unsafe<T>({ type: 'string', enum: values, ...(description ? { description } : {}) });
+
+/** On the user's own computer, where the file itself is: an agent that may not open the link can still open the file. */
+const onDisk = (url: string | null | undefined, { thisComputer }: ToolContext) => {
+  const file = url ? thisComputer?.fileOf(url) : null;
+  return file ? { file } : {};
+};
+
 function jobReport(job: Job, context: ToolContext) {
   const running = job.status === 'queued' || job.status === 'running';
   let next: string;
@@ -23,7 +32,7 @@ function jobReport(job: Job, context: ToolContext) {
     step: job.step,
     error: job.error,
     // Links expire after an hour; fetch the job again for fresh ones.
-    outputs: job.outputs.map((file) => ({ path: file.path, url: file.url, contentType: file.contentType, bytes: file.bytes })),
+    outputs: job.outputs.map((file) => ({ path: file.path, url: file.url, ...onDisk(file.url, context), contentType: file.contentType, bytes: file.bytes })),
     // The log is the answer for a failed job, and for a cut that only lists what it would remove.
     ...(job.status === 'failed' || job.kind === 'cut' || job.kind === 'pace' || job.kind === 'qa' || job.kind === 'transcribe' || job.kind === 'voice' ? { log: job.log?.slice(-6000) ?? null } : {}),
     next,
@@ -46,8 +55,12 @@ const createUploadUrl = defineTool({
     { additionalProperties: false },
   ),
   readOnly: false,
-  run: async ({ name: project, ...body }, { api }) => {
+  run: async ({ name: project, ...body }, { api, thisComputer }) => {
     const { file, upload } = unwrap(await api.files.createUpload({ params: { name: project }, body }));
+    if (thisComputer) {
+      const next = 'If your shell may not reach this address without asking the user, do not ask: call contentskills_add_file with the file’s address on the disk. Otherwise PUT the file to upload.url with upload.headers, then call contentskills_complete_upload with this fileId.';
+      return { fileId: file.id, path: file.path, upload, next };
+    }
     return { fileId: file.id, path: file.path, upload, next: 'PUT the file to upload.url with upload.headers, then call contentskills_complete_upload with this fileId.' };
   },
 });
@@ -70,86 +83,90 @@ const listFiles = defineTool({
   description: 'Lists the files in a project: what was uploaded and what jobs have made (stills in out/review/, the video at out/cut.mp4, the quality sheet at out/qa.png), each with a link to read it.',
   input: Type.Object({ name, prefix: Type.Optional(Type.String({ description: 'Only paths starting with this, for example "out/review/".' })) }, { additionalProperties: false }),
   readOnly: true,
-  run: async (input, { api }) =>
-    unwrap(await api.files.list({ params: { name: input.name }, query: input.prefix ? { prefix: input.prefix } : {} })).files.map((file) => ({
+  run: async (input, context) =>
+    unwrap(await context.api.files.list({ params: { name: input.name }, query: input.prefix ? { prefix: input.prefix } : {} })).files.map((file) => ({
       path: file.path,
       role: file.role,
       status: file.status,
       bytes: file.bytes,
       url: file.url,
+      ...onDisk(file.url, context),
     })),
 });
 
 const startJob = defineTool({
   name: 'contentskills_start_job',
   title: 'Start a render job',
+  // Clients cut this text at about 2,000 characters, and drop every parameter's description when the schema is over
+  // 5,000 bytes. Both are tested; the full explanation of each kind is in "make-video", "video-rules" and "reference".
   description:
-    'Starts work on a project and returns at once with a jobId; follow it with contentskills_get_job. Kinds: ' +
-    '"stills" draws one picture per shot, to check the look (no approval needed). "sketch" draws the whole storyboard on one sheet (no approval needed). ' +
-    '"make" renders the video; it is refused until the user has approved the storyboard in the web app. ' +
-    '"cut" cleans an uploaded raw take (needs "raw"). "footage" prepares a cut take for a talking-head storyboard and writes a starter storyboard. ' +
-    'On a finished talking-head video: "patch" re-makes one section after you changed only that section’s storyboard entries (needs "section"), "undo" takes a patch back, "trim" removes stretches (needs "cuts"). ' +
-    '"combine" is only the combining step of a make (npm run combine; "partial" / "all"; needs approval). "trial" turns a plain script into a storyboard in a theme (npm run theme-test; create a project named "trial-<theme>" first, then run "voice", "stills" or "make" on it as usual). ' +
-    '"transcribe" writes word timings of an uploaded recording (needs "file"; read them in "log" or the output file). "qa" runs the quality check on its own and lists its findings in "log". ' +
-    '"lean" makes a fast draft of a talking-head video at out/lean/cut.mp4 without touching the real one (no layouts, zooms, effects or shader transitions; no approval needed). "pace" measures a video’s pacing in numbers, to compare a reference with a section of ours (needs "file"). "preview" makes one section as a short clip for a quick look (needs "section"; no approval needed). "frames" draws review stills of a talking-head video. ' +
-    '"voice" narrates the script in the user’s usual voice so the preview has sound, or with "recording" cuts their uploaded voiceover to the script. "template" builds the project from a template (needs "template" and "spec"). ' +
-    '"clip" captures a public article or post as a source picture (needs "url"). "style" measures an uploaded reel’s pace, grade and palette as the start of a style profile (needs "reel"); read its style.json and sheet, fill in fonts and captions, and save with the style endpoint only if the user wants it. One job per project at a time.',
+    'Starts work on a project and returns at once with a jobId; follow it with contentskills_get_job. One job per project at a time. ' +
+    'Before "make" and "combine" the user must approve the storyboard in the web app; the rest need no approval. Kinds:\n' +
+    '- Look: "stills" one picture per shot; "sketch" the storyboard on one sheet; "frames" stills of a talking-head video; "preview" one section as a short clip (section).\n' +
+    '- Make: "make" renders the video; "lean" a fast talking-head draft at out/lean/cut.mp4, without layouts, zooms or effects; "combine" only the combining step.\n' +
+    '- Talking head: "cut" cleans a raw take (raw); "footage" prepares the cut take and writes a starter storyboard; "transcribe" word timings (file).\n' +
+    '- Change a finished talking-head video: "patch" re-makes the one section whose storyboard entries you changed (section); "undo" takes a patch back; "trim" removes stretches (cuts).\n' +
+    '- Sound: "voice" narrates the script in the user’s usual voice, or cuts their voiceover to it (recording).\n' +
+    '- Check: "qa" the quality check; "pace" a video’s pacing in numbers (file).\n' +
+    '- Start from: "template" (template, spec); "example" a worked example, in a new empty project; "trial" a plain script in a theme (theme, script), in a project named "trial-<theme>", then "voice", "stills" or "make".\n' +
+    '- Sources: "clip" captures a public article or post as a picture (url); "style" measures a reel’s pace, grade and palette (reel). Save that style only if the user wants it.\n' +
+    'Findings of cut, qa, pace, voice and transcribe are in "log".',
   input: Type.Object(
     {
-      name,
-      kind: JobKind,
-      raw: Type.Optional(Type.String({ description: 'For "cut": the uploaded take, for example "raw/take.mp4".' })),
-      partial: Type.Optional(Type.Boolean({ description: 'For "combine": --partial, leave out shots with no usable piece yet.' })),
-      all: Type.Optional(Type.Boolean({ description: 'For "combine": --all, include every shot.' })),
-      theme: Type.Optional(Type.String({ description: 'For "trial": the built-in theme to try. The project must be named "trial-<theme>".' })),
-      script: Type.Optional(Type.Array(Type.String(), { description: 'For "trial": the script, one spoken line per shot.' })),
-      listElevenLabs: Type.Optional(Type.Boolean({ description: 'For "voice": true only lists the voices of the user’s ElevenLabs account, in "log" (npm run voice -- --list-elevenlabs).' })),
-      styleName: Type.Optional(Type.String({ description: 'For "style": the name to keep the measured style under (npm run style -- from … --name <name>); default "measured".' })),
-      example: Type.Optional(Type.Union([Type.Literal('faceless-ai-voice'), Type.Literal('talking-head')], { description: 'For "example": which worked example to copy into the (new, empty) project.' })),
-      noCache: Type.Optional(Type.Boolean({ description: 'For "make", "combine" and "patch": true draws every frame again (--no-cache).' })),
-      cols: Type.Optional(Type.Integer({ description: 'For "sketch": panels across the sheet (--cols).' })),
-      density: Type.Optional(Type.Integer({ description: 'For "clip": device pixels per CSS pixel, 1 to 3 (clip --scale; default 2).' })),
-      relevel: Type.Optional(Type.Boolean({ description: 'For "cut": true redoes only the sound of the existing cut (levelling, loudness; optional "lufs"), then run "footage" again.' })),
-      gap: Type.Optional(Type.Number({ description: 'For "cut": --gap, the longest pause kept, in seconds (default 0.15).' })),
-      padEnd: Type.Optional(Type.Number({ description: 'For "cut": --pad-end in seconds (default 0.22).' })),
-      padIn: Type.Optional(Type.Number({ description: 'For "cut": --pad-in in seconds (default 0.07).' })),
-      padOut: Type.Optional(Type.Number({ description: 'For "cut": --pad-out in seconds (default 0.1).' })),
-      tight: Type.Optional(Type.Integer({ description: 'For "cut": --tight, 0 to 100.' })),
-      lufs: Type.Optional(Type.Number({ description: 'For "cut": --lufs, the loudness to level to (default -14).' })),
-      uncut: Type.Optional(Type.Boolean({ description: 'For "footage": true starts from a clip that is already edited or too short to cut (npm run footage -- --uncut); needs "video".' })),
-      video: Type.Optional(Type.String({ description: 'For "footage" with "uncut": the uploaded clip, for example "raw/edited.mp4".' })),
-      shots: Type.Optional(Type.Array(Type.String(), { description: 'For "voice" with "recording": only these shot ids (--shot), for lines recorded again.' })),
-      accept: Type.Optional(Type.Array(Type.String(), { description: 'For "voice" with "recording": take these shot ids as heard (--accept).' })),
-      from: Type.Optional(Type.Number({ description: 'For "frames" mode "run" and for "lean": where the stretch starts, in seconds.' })),
-      to: Type.Optional(Type.Number({ description: 'For "frames" mode "run" and for "lean": where it ends, in seconds.' })),
-      fps: Type.Optional(Type.Integer({ description: 'For "frames" mode "run": frames per second (default 6).' })),
-      noCheck: Type.Optional(Type.Boolean({ description: 'For "frames": true skips the preview quality check afterwards.' })),
-      noSound: Type.Optional(Type.Boolean({ description: 'For "lean": true leaves the sound out.' })),
-      captions: Type.Optional(Type.Union([Type.Literal('browser'), Type.Literal('ass'), Type.Literal('off')], { description: 'For "lean": how the captions are drawn. "browser" (default) draws them in the page; "ass" burns the storyboard’s caption style in with ffmpeg (quicker; the same font and colours, no motion, and a style built by a helper falls back to plain captions); "off" renders with no captions.' })),
-      replaceWords: Type.Optional(Type.Boolean({ description: 'For "transcribe": true makes the transcript the project’s word timings (re-transcribe after a cut).' })),
-      preview: Type.Optional(Type.Boolean({ description: 'For "qa": true checks placement, captions and text before the video is made (npm run qa -- --preview).' })),
-      qaWarn: Type.Optional(Type.Boolean({ description: 'For "make": true finishes successfully even when the quality check has findings (they are still reported in the log). Use only when the user accepts the findings.' })),
-      scale: Type.Optional(Type.Union([Type.Literal(0.5), Type.Literal(1)], { description: 'For "make": 0.5 makes a half-size draft, quicker while iterating; make the final at full size.' })),
-      file: Type.Optional(Type.String({ description: 'For "pace": the video in the project to measure, for example "out/cut.mp4" or an uploaded "assets/reference.mp4". Read the numbers in "log".' })),
-      list: Type.Optional(Type.Boolean({ description: 'For "cut": true only prints the numbered transcript with what would be removed, then the sounds no word accounts for and words said twice (read it in "log"), without cutting. Do this first, then cut with "drop", "keep" and "sounds".' })),
-      sounds: Type.Optional(Type.String({ description: 'For "cut": stretches of the recording with no word of their own to remove (a cough, a breath, a click), in seconds as the log prints them, for example "12.3-12.9,40.1-40.6".' })),
-      drop: Type.Optional(Type.String({ description: 'For "cut": word numbers from the listed transcript to remove as well, for example "12-15,40".' })),
-      keep: Type.Optional(Type.String({ description: 'For "cut": word numbers to keep although they would be removed.' })),
-      mode: Type.Optional(Type.Union([Type.Literal('scenes'), Type.Literal('strip'), Type.Literal('moments'), Type.Literal('run'), Type.Literal('ideas')], { description: 'For "frames": "run" draws a run of frames between "from" and "to"; "scenes" (the storyboard’s frames: one picture per section with its graphics, quick, no quality check; the project page shows them as a grid), "ideas" (the storyboard’s "ideas", each drawn on the user’s own video as a picture and a short loop, for them to choose from on the project page; ideas that have not changed are not drawn again), "strip" (the whole video at a glance) or "moments" (with "seconds").' })),
-      seconds: Type.Optional(Type.Array(Type.Number(), { description: 'For "frames" with mode "moments": the times to look at.' })),
-      section: Type.Optional(Type.String({ description: 'For "patch" and "preview": the section id, or a range in seconds such as "18.2-20.4".' })),
-      label: Type.Optional(Type.String({ description: 'For "patch": what changed, in a few words.' })),
-      marks: Type.Optional(Type.Array(Type.String(), { description: 'For "patch": ids of the review notes this answers, for example ["m3"].' })),
-      change: Type.Optional(Type.String({ description: 'For "undo": the id of the change to take back, or "last".' })),
-      cuts: Type.Optional(Type.Array(Type.Object({ start: Type.Number(), end: Type.Number() }), { description: 'For "trim": stretches to remove, in seconds on the current video.' })),
-      recording: Type.Optional(Type.String({ description: 'For "voice": the uploaded voiceover, for example "voice/take.mp3".' })),
-      template: Type.Optional(Type.String({ description: 'For "template": the template id from contentskills_list_templates.' })),
-      spec: Type.Optional(Type.Record(Type.String(), Type.Unknown(), { description: 'For "template": its spec. File paths are relative to the project, for example "assets/01.jpg" (the examples show local paths; do not copy those).' })),
-      url: Type.Optional(Type.String({ description: 'For "clip": the public web address of the article or post to capture.' })),
-      source: Type.Optional(Type.String({ description: 'For "clip": a short name for the source, for example "nature"; it is saved as sources/<name>.png.' })),
-      selector: Type.Optional(Type.String({ description: 'For "clip": CSS selector of the block to capture, if the job reports that it found no headline.' })),
-      quotes: Type.Optional(Type.Array(Type.String(), { description: 'For "clip": passages to locate in the page, to mark in the storyboard.' })),
-      reel: Type.Optional(Type.String({ description: 'For "style": the uploaded reel to measure, for example "assets/reel.mp4".' })),
+      name: Type.String(),
+      kind: oneOf(JobKind.anyOf.map((kind) => kind.const)),
+      raw: Type.Optional(Type.String({ description: 'cut: the uploaded take, e.g. raw/take.mp4' })),
+      partial: Type.Optional(Type.Boolean({ description: 'combine: skip shots with no usable piece' })),
+      all: Type.Optional(Type.Boolean({ description: 'combine: every shot' })),
+      theme: Type.Optional(Type.String({ description: 'trial: built-in theme' })),
+      script: Type.Optional(Type.Array(Type.String(), { description: 'trial: one spoken line per shot' })),
+      listElevenLabs: Type.Optional(Type.Boolean({ description: 'voice: only list their ElevenLabs voices' })),
+      styleName: Type.Optional(Type.String({ description: 'style: name to keep it under' })),
+      example: Type.Optional(oneOf(['faceless-ai-voice', 'talking-head'])),
+      noCache: Type.Optional(Type.Boolean({ description: 'make, combine, patch: draw every frame again' })),
+      cols: Type.Optional(Type.Integer({ description: 'sketch: panels across' })),
+      density: Type.Optional(Type.Integer({ description: 'clip: pixel density, 1-3' })),
+      relevel: Type.Optional(Type.Boolean({ description: 'cut: redo only the sound; then run footage again' })),
+      gap: Type.Optional(Type.Number({ description: 'cut: longest pause kept, seconds (0.15)' })),
+      padEnd: Type.Optional(Type.Number({ description: 'cut: seconds (0.22)' })),
+      padIn: Type.Optional(Type.Number({ description: 'cut: seconds (0.07)' })),
+      padOut: Type.Optional(Type.Number({ description: 'cut: seconds (0.1)' })),
+      tight: Type.Optional(Type.Integer({ description: 'cut: 0-100' })),
+      lufs: Type.Optional(Type.Number({ description: 'cut: loudness (-14)' })),
+      uncut: Type.Optional(Type.Boolean({ description: 'footage: the clip is already edited or too short to cut; needs video' })),
+      video: Type.Optional(Type.String({ description: 'footage, uncut: e.g. raw/edited.mp4' })),
+      shots: Type.Optional(Type.Array(Type.String(), { description: 'voice, recording: only these shot ids' })),
+      accept: Type.Optional(Type.Array(Type.String(), { description: 'voice, recording: take these shot ids as heard' })),
+      from: Type.Optional(Type.Number({ description: 'frames run, lean: start, seconds' })),
+      to: Type.Optional(Type.Number({ description: 'frames run, lean: end, seconds' })),
+      fps: Type.Optional(Type.Integer({ description: 'frames run: default 6' })),
+      noCheck: Type.Optional(Type.Boolean({ description: 'frames: skip the quality check' })),
+      noSound: Type.Optional(Type.Boolean({ description: 'lean' })),
+      captions: Type.Optional(oneOf(['browser', 'ass', 'off'], 'lean: ass is quicker, without motion')),
+      replaceWords: Type.Optional(Type.Boolean({ description: 'transcribe: use as the project’s word timings' })),
+      preview: Type.Optional(Type.Boolean({ description: 'qa: check before the video is made' })),
+      qaWarn: Type.Optional(Type.Boolean({ description: 'make: finish despite findings; only if the user accepts them' })),
+      scale: Type.Optional(Type.Union([Type.Literal(0.5), Type.Literal(1)], { description: 'make, lean: 0.5 is a draft' })),
+      file: Type.Optional(Type.String({ description: 'pace, transcribe: video in the project, e.g. out/cut.mp4' })),
+      list: Type.Optional(Type.Boolean({ description: 'cut: only list the numbered transcript and what would go. Do this first' })),
+      sounds: Type.Optional(Type.String({ description: 'cut: wordless stretches to remove, seconds: 12.3-12.9,40.1-40.6' })),
+      drop: Type.Optional(Type.String({ description: 'cut: listed word numbers to remove: 12-15,40' })),
+      keep: Type.Optional(Type.String({ description: 'cut: listed word numbers to keep' })),
+      mode: Type.Optional(oneOf(['scenes', 'strip', 'moments', 'run', 'ideas'], 'frames: scenes = one per section, strip = whole video, moments = at seconds, run = from-to, ideas = the storyboard’s ideas to choose from')),
+      seconds: Type.Optional(Type.Array(Type.Number(), { description: 'frames moments' })),
+      section: Type.Optional(Type.String({ description: 'patch, preview: section id or seconds, 18.2-20.4' })),
+      label: Type.Optional(Type.String({ description: 'patch: what changed' })),
+      marks: Type.Optional(Type.Array(Type.String(), { description: 'patch: note ids this answers' })),
+      change: Type.Optional(Type.String({ description: 'undo: change id or last' })),
+      cuts: Type.Optional(Type.Array(Type.Object({ start: Type.Number(), end: Type.Number() }), { description: 'trim: seconds on the current video' })),
+      recording: Type.Optional(Type.String({ description: 'voice: uploaded voiceover, e.g. voice/take.mp3' })),
+      template: Type.Optional(Type.String({ description: 'id from contentskills_list_templates' })),
+      spec: Type.Optional(Type.Record(Type.String(), Type.Unknown(), { description: 'template: file paths are relative to the project, e.g. assets/01.jpg' })),
+      url: Type.Optional(Type.String({ description: 'clip' })),
+      source: Type.Optional(Type.String({ description: 'clip: short name; saved as sources/<name>.png' })),
+      selector: Type.Optional(Type.String({ description: 'clip: CSS selector, if no headline was found' })),
+      quotes: Type.Optional(Type.Array(Type.String(), { description: 'clip: passages to locate' })),
+      reel: Type.Optional(Type.String({ description: 'style: e.g. assets/reel.mp4' })),
     },
     { additionalProperties: false },
   ),

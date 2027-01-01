@@ -88,7 +88,11 @@ you leave notes in the studio and press **Do it with Claude Code**. The studio r
 computer, on your own Claude plan, and shows each step on the video's page while it works. No key or token is kept in
 the studio. That run gets the studio's tools only: no shell and no files. It cannot approve, delete or post anything.
 
-For ChatGPT, Codex or another agent, the same dialog has **Copy for another agent**: paste the request into its chat.
+**From Codex:** start the studio, then open a new Codex chat in this folder and mark the folder as trusted when it asks:
+only then does Codex read the connection that comes with it (`.codex/config.toml`).
+
+In the same dialog, the arrow beside the button offers **Open in Codex**, and the studio remembers your choice. For
+another agent, press **Copy** and paste the request into its chat.
 
 ## How to use it
 
