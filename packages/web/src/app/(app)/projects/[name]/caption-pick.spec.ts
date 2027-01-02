@@ -31,16 +31,10 @@ describe('the styles on offer', () => {
     expect(canDraw(item('outline', 'Loud'), 'Как я публикую')).toBe(true);
   });
 
-  it('are the theme’s own, of the look the video wears', () => {
-    const items = [item('quest-a', 'Quest', { variant: 'quest' }), item('arcade-a', 'Arcade', { variant: 'arcade' }), item('any', 'Every look'), item('clean', 'Calm', { shared: true })];
+  it('are of the look the video wears', () => {
+    const items = [item('quest-a', 'Quest', { variant: 'quest' }), item('arcade-a', 'Arcade', { variant: 'arcade' }), item('any', 'Every look')];
     expect(stylesFor(items, 'quest', 'Hola').map(({ id }) => id)).toEqual(['quest-a', 'any']);
     expect(stylesFor(items, null, 'Hola').map(({ id }) => id)).toEqual(['quest-a', 'arcade-a', 'any']);
-  });
-
-  it('are the shared ones only where the theme has none that can draw the words', () => {
-    const shared = item('outline', 'Loud', { shared: true });
-    expect(stylesFor([shared], null, 'Hola')).toEqual([shared]);
-    expect(stylesFor([item('old', 'Quiet', { latinOnly: true }), shared], null, 'Привет')).toEqual([shared]);
   });
 
   it('starts with the one the video wears, then one of each group', () => {

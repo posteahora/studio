@@ -68,42 +68,70 @@ describe('library: built-in', () => {
     }
   });
 
-  it('shows a theme as the dashboard does: with the shared overlays, the scenes with the user’s video and the voices', async () => {
+  it('lists in a theme only what is its own, in every theme and every category', async () => {
     h.as(userA);
-    const comic = await api.library.getTheme({ params: { slug: 'comic' } });
-    if (!comic.ok) throw new Error(comic.error.message);
-    const ids = comic.data.categories.map((category) => category.id);
-    expect(ids.indexOf('moments')).toBe(ids.indexOf('effects') - 1);
-    expect(ids).toContain('voiceover');
-    const overlays = await api.library.listItems({ params: { slug: 'comic', category: 'overlays' }, query: {} });
-    expect(overlays.ok && overlays.data.items.some((item) => item.extra?.shared === true)).toBe(true);
-    expect(overlays.ok && overlays.data.items[0]?.extra?.shared).toBeUndefined();
-    const moments = await api.library.listItems({ params: { slug: 'modern', category: 'moments' }, query: { search: 'swiped away' } });
-    expect(moments.ok && moments.data.items.map((item) => item.ref)).toEqual(['moments/feed']);
-    // A theme with such scenes of its own lists them first, in one category, and shows none that is empty.
-    const own = await api.library.getTheme({ params: { slug: 'posteahora-launch' } });
-    const names = own.ok ? own.data.categories.map((category) => category.id) : [];
-    expect(names.filter((id) => id === 'moments')).toHaveLength(1);
-    expect(names).not.toContain('scenes');
-    const scenes = await api.library.listItems({ params: { slug: 'posteahora-launch', category: 'moments' }, query: {} });
-    const refs = scenes.ok ? scenes.data.items.map((item) => item.ref) : [];
-    expect(refs[0]).toBe('moments/chat-phone');
-    expect(refs).toContain('moments/feed');
-    // The older scripted effects of the same idea are off the menu.
+    const made = await api.library.createTheme({ body: { slug: 'my-cut', title: 'My cut', summary: null, extends: 'modern', manifest: {} } });
+    if (!made.ok) throw new Error(made.error.message);
+    const ownOf = (slug: string) => builtinCatalog.collections.find((collection) => collection.slug === slug)!;
+    for (const [slug, source] of [...builtinCatalog.collections.filter(({ kind }) => kind === 'theme').map(({ slug }) => [slug, slug] as const), ['my-cut', 'modern'] as const]) {
+      const theme = await api.library.getTheme({ params: { slug } });
+      if (!theme.ok) throw new Error(theme.error.message);
+      const own = ownOf(source).categories;
+      for (const category of theme.data.categories) {
+        const list = await api.library.listItems({ params: { slug, category: category.id }, query: {} });
+        if (!list.ok) throw new Error(list.error.message);
+        expect(list.data.items.map(({ id }) => id), `${slug}/${category.id}`).toEqual(own.find(({ id }) => id === category.id)?.items.map(({ id }) => id));
+        expect(category.count, `${slug}/${category.id}`).toBe(list.data.items.length);
+      }
+      // What is left out is only what has nothing to show.
+      expect(own.filter(({ id, items }) => items.length > 0 && !theme.data.categories.some((category) => category.id === id)), slug).toEqual([]);
+    }
+    expect((await api.library.deleteTheme({ params: { slug: 'my-cut' } })).ok).toBe(true);
+    // What goes with every theme is on a page of its own.
+    const shared = await api.library.getTheme({ params: { slug: 'shared' } });
+    expect(shared.ok && shared.data.categories.filter(({ count }) => count > 0).map(({ id }) => id)).toEqual(expect.arrayContaining(['captions', 'moments', 'overlays', 'sfx', 'voiceover']));
+    // The older scripted effects are off the menu there too.
     const old = await api.library.listItems({ params: { slug: 'shared', category: 'signature' }, query: {} });
     expect(old.ok && old.data.items).toEqual([]);
   });
 
-  it('offers no shared overlays beside a set that stands alone, in the theme and in one built on it', async () => {
+  it('lists one look of a theme: what is made for it or for all of them, with the stills in it', async () => {
     h.as(userA);
-    const made = await api.library.createTheme({ body: { slug: 'my-cut', title: 'My cut', summary: null, extends: 'modern', manifest: {} } });
-    if (!made.ok) throw new Error(made.error.message);
-    for (const slug of ['modern', 'my-cut']) {
-      const overlays = await api.library.listItems({ params: { slug, category: 'overlays' }, query: {} });
-      if (!overlays.ok) throw new Error(overlays.error.message);
-      expect(overlays.data.items.some((item) => item.ref === 'overlays/price-tag')).toBe(true);
-      expect(overlays.data.items.filter((item) => item.extra?.shared === true)).toEqual([]);
+    const list = async (slug: string, category: string, look?: string) => {
+      const found = await api.library.listItems({ params: { slug, category }, query: look ? { look } : {} });
+      if (!found.ok) throw new Error(found.error.message);
+      return found.data;
+    };
+    const novel = await list('inked', 'captions', 'novel');
+    expect(novel.items).toHaveLength(5);
+    expect(novel.items.every((item) => item.extra?.variant === 'novel')).toBe(true);
+    expect(novel.category).toMatchObject({ count: 5, groups: ['Graphic novel'] });
+    // A font may suit several looks, or all of them.
+    const fonts = (await list('inked', 'fonts', 'half')).items;
+    expect(fonts.some((item) => Array.isArray(item.extra?.variants))).toBe(true);
+    expect(fonts.every((item) => !Array.isArray(item.extra?.variants) || item.extra.variants.includes('half'))).toBe(true);
+    // A piece drawn in every look is in each of them, with a still of its own.
+    const all = (await list('inked', 'overlays')).items;
+    const half = (await list('inked', 'overlays', 'half')).items;
+    expect(half.map(({ id }) => id)).toEqual(all.map(({ id }) => id));
+    expect(half[0]!.coverUrl).toBe(all[0]!.coverUrl!.replace('.webp', '%40half.webp'));
+    expect((await list('inked', 'overlays', 'cover')).items[0]!.coverUrl).toBe(all[0]!.coverUrl);
+
+    // The theme says what each look has, as its list does, and shows its picture.
+    const inked = await api.library.getTheme({ params: { slug: 'inked' } });
+    if (!inked.ok) throw new Error(inked.error.message);
+    expect(inked.data.looks.map(({ id }) => id)).toEqual(['cover', 'novel', 'half']);
+    for (const look of inked.data.looks) {
+      for (const { id } of inked.data.categories) expect(look.counts[id], `${look.id}/${id}`).toBe((await list('inked', id, look.id)).items.length);
+      expect(look.coverUrl).toContain(look.id === 'cover' ? 'cover-page.webp' : `cover-page%40${look.id}.webp`);
     }
+    const manga = await api.library.getTheme({ params: { slug: 'manga' } });
+    expect(manga.ok && manga.data.looks).toEqual([]);
+
+    const wrong = await api.library.listItems({ params: { slug: 'inked', category: 'captions' }, query: { look: 'quest' } });
+    expect(wrong).toMatchObject({ ok: false, status: 422 });
+    expect(!wrong.ok && wrong.error.message).toContain('cover, novel, half');
+    expect((await api.library.listItems({ params: { slug: 'modern', category: 'captions' }, query: { look: 'quest' } })).status).toBe(422);
   });
 
   it('lists and searches the items of a category, with hosted preview links', async () => {
@@ -117,17 +145,17 @@ describe('library: built-in', () => {
     if (!sounds.ok) throw new Error(sounds.error.message);
     expect(sounds.data.items.map((item) => item.id).sort()).toEqual(['whoosh', 'whoosh_fast', 'whoosh_low']);
 
-    // In a theme: its own sound in place of the shared one of that name, then the shared ones it has no sound for.
+    // A theme lists its own sounds and no shared one.
     const own = await api.library.listItems({ params: { slug: 'game', category: 'sfx' }, query: {} });
     if (!own.ok) throw new Error(own.error.message);
     expect(own.data.items.filter((item) => item.id === 'whoosh').map((item) => item.previewUrl)).toEqual(['https://assets.test/library/themes/game/sfx/whoosh.wav']);
-    expect(own.data.items.find((item) => item.id === 'explosion')).toMatchObject({ extra: { shared: true }, previewUrl: 'https://assets.test/library/_shared/sfx/explosion.wav' });
+    expect(own.data.items.some((item) => item.id === 'explosion')).toBe(false);
 
     const missing = await api.library.listItems({ params: { slug: 'modern', category: 'nope' }, query: {} });
     expect(missing.status).toBe(404);
   });
 
-  it('gives each card its still: a shared piece in the colours of the theme it is shown in, and none in a theme with colours of its own', async () => {
+  it('gives each card its still, and none in a theme with colours of its own', async () => {
     h.as(userA);
     const made = await api.library.createTheme({ body: { slug: 'my-nordic', extends: 'nordic', title: 'My Nordic', manifest: { colors: { ink: '#123456' } } } });
     if (!made.ok) throw new Error(made.error.message);
@@ -140,11 +168,8 @@ describe('library: built-in', () => {
     };
     const at = 'https://assets.test/library/_covers';
     expect(await cover('nordic', 'overlays', 'price-tag')).toBe(`${at}/nordic/overlays/price-tag.webp`);
-    expect(await cover('nordic', 'overlays', 'stat-card')).toBe(`${at}/nordic/overlays/stat-card.webp`);
-    expect(await cover('my-nordic', 'overlays', 'stat-card')).toBeNull();
-    // The shared captions look the same in every theme.
-    expect(await cover('nordic', 'captions', 'magazine')).toBe(`${at}/shared/captions/magazine.webp`);
-    expect(await cover('my-nordic', 'captions', 'magazine')).toBe(`${at}/shared/captions/magazine.webp`);
+    expect(await cover('my-nordic', 'overlays', 'price-tag')).toBeNull();
+    expect(await cover('shared', 'captions', 'magazine')).toBe(`${at}/shared/captions/magazine.webp`);
     // An effect has a clip.
     const effects = await api.library.listItems({ params: { slug: 'nordic', category: 'effects' }, query: {} });
     if (!effects.ok) throw new Error(effects.error.message);
@@ -188,6 +213,8 @@ describe('library: custom themes', () => {
     if (!listed.ok) throw new Error(listed.error.message);
     expect(listed.data.themes.some((theme) => theme.slug === 'my-brand')).toBe(false);
     expect((await api.library.getTheme({ params: { slug: 'my-brand' } })).status).toBe(404);
+    expect((await api.library.listItems({ params: { slug: 'my-brand', category: 'captions' }, query: {} })).status).toBe(404);
+    expect((await api.library.listItems({ params: { slug: 'my-brand', category: 'captions' }, query: { look: 'cover' } })).status).toBe(404);
     expect((await api.library.updateTheme({ params: { slug: 'my-brand' }, body: { title: 'Mine now' } })).status).toBe(404);
     expect((await api.library.deleteTheme({ params: { slug: 'my-brand' } })).status).toBe(404);
     // The same id is free for the other user.

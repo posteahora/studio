@@ -1,14 +1,14 @@
 'use client';
 
-import type { LibraryItem } from '@contentskills/api-schema';
+import type { LibraryItem, ThemeDetail } from '@contentskills/api-schema';
 import { Tabs as BaseTabs } from '@base-ui/react/tabs';
-import { Anchor, Button, Code, CopyButton, Group, Modal, ScrollArea, SegmentedControl, Skeleton, Slider, Stack, Text, TextInput, Title } from '@/ui';
+import { Anchor, Button, Code, CopyButton, Group, Modal, ScrollArea, SegmentedControl, Skeleton, Slider, Stack, Text, TextInput, Title, Tooltip } from '@/ui';
 import { useDebouncedValue, useDisclosure } from '@/ui';
 import { notifications } from '@/ui';
 import { useMutation, useQueries, useQuery, useQueryClient } from '@tanstack/react-query';
 import Link from 'next/link';
 import { useRouter, useSearchParams } from 'next/navigation';
-import { Fragment, useEffect, useRef, useState } from 'react';
+import { Fragment, useEffect, useRef, useState, type ReactNode } from 'react';
 import { Icon, V2Icon } from '@/components/icons';
 import { LoadError } from '@/components/query-state';
 import { Swatches } from '@/components/swatches';
@@ -17,7 +17,8 @@ import { env } from '@/lib/env';
 import { previewFrame } from '@/lib/preview-frame';
 import { itemsQuery, libraryKeys, previewLinkQuery, themeHref, themeQuery, themesQuery } from '@/lib/queries/library';
 import { ThemeFormModal } from '../theme-form';
-import { CaptionCard, ClipCard, kindOf, PictureCard, PieceCard, PreviewStart, SoundCard, titleOf, useLivePage, VoiceCard } from './cards';
+import { CaptionCard, ClipCard, kindOf, LookPicture, PictureCard, PieceCard, PreviewStart, SoundCard, titleOf, useLivePage, VoiceCard } from './cards';
+import { useInView, usePointed } from '@/lib/pointer-play';
 import { ThemeFiles } from './theme-files';
 import { Rich, useT, type TextKey } from '@/lib/i18n';
 
@@ -44,7 +45,7 @@ function Preview({ url, name }: { url: string; name: string }) {
  * A piece drawn live by the open-source stage page on the preview origin, with the dashboard's own controls:
  * play or pause, and a slider to look at any moment (the stage page takes {seek} and {play} messages).
  */
-function LivePiece({ theme, item }: { theme: string; item: LibraryItem }) {
+function LivePiece({ theme, look, item }: { theme: string; look: string | null; item: LibraryItem }) {
   const t = useT();
   const frame = useRef<HTMLIFrameElement>(null);
   const page = useLivePage();
@@ -73,7 +74,7 @@ function LivePiece({ theme, item }: { theme: string; item: LibraryItem }) {
         <iframe
           {...previewFrame.attributes}
           ref={frame}
-          src={page(`/library/_shared/stage.html?theme=${encodeURIComponent(theme)}&piece=${encodeURIComponent(item.ref)}${over ? '&clear=1' : ''}`)}
+          src={page(`/library/_shared/stage.html?theme=${encodeURIComponent(theme)}&piece=${encodeURIComponent(item.ref)}${look ? `&variant=${encodeURIComponent(look)}` : ''}${over ? '&clear=1' : ''}`)}
           title={t('{name} preview', { name: item.name })}
           tabIndex={-1}
           style={{ position: 'absolute', inset: 0, width: '100%', height: '100%', border: 0, pointerEvents: 'none' }}
@@ -197,8 +198,8 @@ function FontCard({ item, sample }: { item: LibraryItem; sample: string }) {
 const SHARED_PREVIEW_THEME = 'modern';
 
 /** How many items of a category match the filter: the number on its tab while something is typed. */
-function MatchCount({ slug, categories, search, total }: { slug: string; categories: string[]; search: string; total: number }) {
-  const items = useQueries({ queries: categories.map((category) => ({ ...itemsQuery(slug, category, search), enabled: search !== '' })) });
+function MatchCount({ slug, categories, search, look, total }: { slug: string; categories: string[]; search: string; look: string | null; total: number }) {
+  const items = useQueries({ queries: categories.map((category) => ({ ...itemsQuery(slug, category, search, look), enabled: search !== '' })) });
   // When the count cannot be had, the total is truer than a "…" that never ends.
   const count =
     search === '' || items.some((one) => one.isError)
@@ -225,14 +226,16 @@ const hostOf = (slug: string, category: string) =>
 /** The filter's own value for no filter: a group can be called anything except this. */
 const ALL = '\u0000all';
 
-function Items({ slug, title, previewTheme, category, search }: { slug: string; title: string; previewTheme: string; category: string; search: string }) {
+type Look = ThemeDetail['looks'][number];
+
+function Items({ slug, title, previewTheme, category, search, look, onAllLooks }: { slug: string; title: string; previewTheme: string; category: string; search: string; look: Look | null; onAllLooks: () => void }) {
   const t = useT();
   const page = useLivePage();
   const [group, setGroup] = useState<string>(ALL);
   const [open, setOpen] = useState<LibraryItem | null>(null);
   const [usage, showUsage] = useDisclosure(false);
   const [sample, setSample] = useState<string>(() => t('The quick brown fox'));
-  const items = useQuery(itemsQuery(slug, category, search));
+  const items = useQuery(itemsQuery(slug, category, search, look?.id));
   // The merged categories are all clips with the same storyboard snippet, so they are drawn as the host's items.
   const guests = useQueries({ queries: (MERGED[slug]?.[category] ?? []).map((guest) => itemsQuery(slug, guest, search)) });
   const all = [...(items.data?.items ?? []), ...guests.flatMap((guest) => guest.data?.items ?? [])];
@@ -260,7 +263,7 @@ function Items({ slug, title, previewTheme, category, search }: { slug: string; 
           case 'clip':
             return <ClipCard key={item.id} item={item} onOpen={open} />;
           case 'piece':
-            return <PieceCard key={item.id} theme={previewTheme} item={item} onOpen={open} />;
+            return <PieceCard key={item.id} theme={previewTheme} look={look?.id ?? null} item={item} onOpen={open} />;
         }
       })}
     </div>
@@ -308,6 +311,15 @@ function Items({ slug, title, previewTheme, category, search }: { slug: string; 
             for (const guest of guests) void guest.refetch();
           }}
         />
+      ) : shown.length === 0 && search && look ? (
+        <Stack align="flex-start" gap="sm">
+          <Text size="sm" fw={700}>
+            {t('Nothing in {look} matches "{search}".', { look: look.title, search })}
+          </Text>
+          <Button variant="default" onClick={onAllLooks}>
+            {t('Search all looks')}
+          </Button>
+        </Stack>
       ) : shown.length === 0 ? (
         <Text c="dimmed" size="sm">
           {search ? t('Nothing here matches "{search}".', { search }) : t('Nothing in this category yet.')}
@@ -372,7 +384,7 @@ function Items({ slug, title, previewTheme, category, search }: { slug: string; 
               </div>
             ) : (
               (open.ref || open.previewUrl) && (
-                <div style={{ width: 240, flex: 'none' }}>{open.previewUrl ? <Preview url={open.previewUrl} name={titleOf(open.name)} /> : <LivePiece theme={previewTheme} item={open} />}</div>
+                <div style={{ width: 240, flex: 'none' }}>{open.previewUrl ? <Preview url={open.previewUrl} name={titleOf(open.name)} /> : <LivePiece theme={previewTheme} look={look?.id ?? null} item={open} />}</div>
               )
             )}
             <Stack gap="sm" style={{ flex: 1, minWidth: 220 }}>
@@ -431,6 +443,72 @@ function Cover({ url, colors }: { url: string | null; colors: Record<string, str
   return <div className="cs-style-cover" aria-hidden="true" style={{ background: tones.length > 1 ? `linear-gradient(135deg, ${tones.slice(0, 4).join(', ')})` : undefined }} />;
 }
 
+/** The cover while one look is picked: its own picture, which plays under the pointer. */
+function LookCover({ theme, look, near }: { theme: string; look: Look; near: boolean }) {
+  const [pointed, pointing] = usePointed();
+  if (!look.specimen) return null;
+  return (
+    <div className="cs-style-cover" aria-hidden="true" {...pointing}>
+      <LookPicture theme={theme} piece={look.specimen} look={look.id} cover={look.coverUrl} play={near && pointed} near={near} />
+    </div>
+  );
+}
+
+/** What a look is, in a few words: its description up to the first stop. The whole of it is in the tooltip and, once picked, in the header. */
+const shortOf = (description: string | null) => description?.split(/[.:;]/)[0] ?? '';
+
+/** One choice in the row of looks: pictures, a name, a few words. */
+function LookCard({ name, line, about, chosen, onPick, pictures }: { name: string; line: string; about: string | null; chosen: boolean; onPick: () => void; pictures: (play: boolean, near: boolean) => ReactNode[] }) {
+  const [ref, near] = useInView<HTMLButtonElement>();
+  const [pointed, pointing] = usePointed();
+  const shown = pictures(near && pointed, near);
+  const card = (
+    <button ref={ref} type="button" className="cs-look" aria-pressed={chosen} onClick={onPick} {...pointing}>
+      <span className="cs-look-pictures" data-fan={shown.length > 1 ? '' : undefined}>
+        {shown.map((picture, index) => (
+          <span key={index}>{picture}</span>
+        ))}
+      </span>
+      <span className="cs-look-text">
+        <b>{name}</b>
+        <small>{line}</small>
+      </span>
+      {chosen && (
+        <i aria-hidden="true">
+          <Icon.Tick size={14} />
+        </i>
+      )}
+    </button>
+  );
+  return about ? (
+    <Tooltip label={about} multiline w={260} openDelay={500}>
+      {card}
+    </Tooltip>
+  ) : (
+    card
+  );
+}
+
+/** The looks a style is drawn in, and all of them together: what is picked here narrows the whole page below. */
+function Looks({ theme, looks, picked, ready, fan, onPick }: { theme: string; looks: Look[]; picked: Look | null; ready: boolean; /** Pictures on "All looks". */ fan: number; onPick: (look: string | null) => void }) {
+  const t = useT();
+  const row = useRef<HTMLDivElement>(null);
+  // On a phone the row scrolls sideways: the one picked is brought into it, without moving the page.
+  useEffect(() => {
+    const card = row.current?.querySelector<HTMLElement>('[aria-pressed="true"]');
+    if (row.current && card) row.current.scrollTo({ left: card.offsetLeft - (row.current.clientWidth - card.offsetWidth) / 2 });
+  }, [picked?.id]);
+  const picture = (look: Look, play: boolean, near: boolean) => look.specimen && <LookPicture theme={theme} piece={look.specimen} look={look.id} cover={look.coverUrl} play={play} near={ready && near} />;
+  return (
+    <div ref={row} className="cs-looks" data-count={looks.length + 1} role="group" aria-label={t('Looks of this style')}>
+      <LookCard name={t('All looks')} line={t('Everything together')} about={null} chosen={picked === null} onPick={() => onPick(null)} pictures={(_, near) => looks.slice(0, fan).map((look) => picture(look, false, near))} />
+      {looks.map((look) => (
+        <LookCard key={look.id} name={look.title} line={shortOf(look.description)} about={look.description} chosen={picked?.id === look.id} onPick={() => onPick(look.id)} pictures={(play, near) => [picture(look, play, near)]} />
+      ))}
+    </div>
+  );
+}
+
 /** A brief longer than this opens with "Read the full brief"; shorter ones are shown whole. */
 const LONG_BRIEF = 220;
 
@@ -442,7 +520,8 @@ export function ThemeView({ slug }: { slug: string }) {
   const themes = useQuery(themesQuery);
   // Only a theme of the user's own needs it: built-in themes are public on the preview service.
   const link = useQuery({ ...previewLinkQuery, enabled: theme.data?.source === 'custom' });
-  const asked = useSearchParams().get('category');
+  const params = useSearchParams();
+  const asked = params.get('category');
   const [editing, edit] = useDisclosure(false);
   const [confirming, confirm] = useDisclosure(false);
   const [briefOpen, setBriefOpen] = useState(false);
@@ -480,13 +559,14 @@ export function ThemeView({ slug }: { slug: string }) {
   }
 
   const data = theme.data;
+  const look = data.looks.find((entry) => entry.id === params.get('look')) ?? null;
   // One tab per category, except those shown inside another's tab (MERGED): that tab takes the place of the first of
   // them and counts all their items.
   const merged = MERGED[slug] ?? {};
   const present = (id: string) => data.categories.some((candidate) => candidate.id === id);
   const tabs = data.categories.flatMap((entry) => {
     const host = hostOf(slug, entry.id) ?? (merged[entry.id] ? entry.id : undefined);
-    if (!host || !present(host)) return [{ ...entry, members: [entry.id] }];
+    if (!host || !present(host)) return [{ ...entry, count: look?.counts[entry.id] ?? entry.count, members: [entry.id] }];
     const members = [host, ...(merged[host] ?? []).filter(present)];
     if (data.categories.find((candidate) => members.includes(candidate.id))?.id !== entry.id) return [];
     const own = data.categories.find((candidate) => candidate.id === host)!;
@@ -512,13 +592,23 @@ export function ThemeView({ slug }: { slug: string }) {
       [countOf('voiceover'), '{n} voices'],
     ] satisfies [number | undefined, TextKey][]
   ).filter((fact) => fact[0] !== undefined);
-  const long = (data.summary ?? '').length > LONG_BRIEF;
-  const open = (value: string) => router.replace(`${themeHref(slug)}?category=${encodeURIComponent(value)}`, { scroll: false });
+  const brief = look?.description ?? data.summary;
+  const long = (brief ?? '').length > LONG_BRIEF;
+  const show = (next: { category?: string | undefined; look: string | null }) => {
+    const query = new URLSearchParams({ ...(next.category ? { category: next.category } : {}), ...(next.look ? { look: next.look } : {}) });
+    router.replace(`${themeHref(slug)}?${query.toString()}`, { scroll: false });
+  };
+  const pick = (next: string | null) => show({ category, look: next });
+  // A theme of your own is drawn as itself (its colours, fonts and pieces) once the preview service knows who is
+  // looking; if that link cannot be had, as its parent, which at least shows the shared pieces.
+  const previewTheme = custom ? (link.data ? slug : (data.extends ?? slug)) : slug === 'shared' ? SHARED_PREVIEW_THEME : slug;
+  const drawable = !custom || !link.isPending;
 
   return (
+    <PreviewStart.Provider value={custom ? (link.data?.url ?? null) : null}>
     <Stack gap={20}>
       <section className="cs-style-head">
-        <Cover url={summary?.previewUrl ?? null} colors={colors} />
+        {look?.specimen ? <LookCover key={look.id} theme={previewTheme} look={look} near={drawable} /> : <Cover url={summary?.previewUrl ?? null} colors={colors} />}
         <div className="cs-style-head-body">
           <div className="cs-style-head-top">
             <Link href="/library" className="cs-style-back">
@@ -538,8 +628,8 @@ export function ThemeView({ slug }: { slug: string }) {
               )}
               {/* App screens and the shared things go into a video of any style; they are not a style themselves. */}
               {data.kind === 'theme' && (
-                <Button component={Link} href={`/new?style=${encodeURIComponent(data.slug)}`} className="cs-create" leftSection={<Icon.Plus size={16} />}>
-                  {t('New video in this style')}
+                <Button component={Link} href={`/new?style=${encodeURIComponent(data.slug)}${look ? `&look=${encodeURIComponent(look.id)}` : ''}`} className="cs-create" leftSection={<Icon.Plus size={16} />}>
+                  {look ? t('New video in this look') : t('New video in this style')}
                 </Button>
               )}
             </Group>
@@ -562,9 +652,9 @@ export function ThemeView({ slug }: { slug: string }) {
               </Text>
             )}
           </div>
-          {data.summary && (
+          {brief && (
             <p className="cs-style-brief" data-open={briefOpen || !long ? '' : undefined}>
-              {data.summary}
+              {brief}
             </p>
           )}
           <div className="cs-style-meta">
@@ -586,10 +676,12 @@ export function ThemeView({ slug }: { slug: string }) {
         </div>
       </section>
 
+      {data.looks.length > 1 && <Looks theme={previewTheme} looks={data.looks} picked={look} ready={drawable} fan={custom ? 1 : 3} onPick={pick} />}
+
       {custom && <ThemeFiles slug={slug} />}
 
       {category ? (
-        <BaseTabs.Root orientation="vertical" value={category} onValueChange={(value) => value && open(String(value))} className="cs-style-browse">
+        <BaseTabs.Root orientation="vertical" value={category} onValueChange={(value) => value && show({ category: String(value), look: look?.id ?? null })} className="cs-style-browse">
           <aside className="cs-style-rail" aria-label={t('Sections of this style')}>
             <label className="cs-style-search">
               <V2Icon.Search size={16} />
@@ -605,7 +697,7 @@ export function ThemeView({ slug }: { slug: string }) {
                   {section.tabs.map((entry) => (
                     <BaseTabs.Tab key={entry.id} value={entry.id} className="cs-rail-tab">
                       <span>{t.server(entry.title)}</span>
-                      <MatchCount slug={slug} categories={entry.members} search={debounced} total={entry.count} />
+                      <MatchCount slug={slug} categories={entry.members} search={debounced} look={look?.id ?? null} total={entry.count} />
                     </BaseTabs.Tab>
                   ))}
                 </Fragment>
@@ -616,20 +708,10 @@ export function ThemeView({ slug }: { slug: string }) {
           </aside>
           {ordered.map((entry) => (
             <BaseTabs.Panel key={entry.id} value={entry.id} className="cs-style-panel">
-              {entry.id !== category ? null : custom && link.isPending ? (
+              {entry.id !== category ? null : !drawable ? (
                 <Skeleton h={220} radius="md" />
               ) : (
-                // A theme of your own is drawn as itself (its colours, fonts and pieces) once the preview service knows
-                // who is looking; if that link cannot be had, as its parent, which at least shows the shared pieces.
-                <PreviewStart.Provider value={custom ? (link.data?.url ?? null) : null}>
-                  <Items
-                    slug={slug}
-                    title={t.server(entry.title)}
-                    previewTheme={custom ? (link.data ? slug : (data.extends ?? slug)) : slug === 'shared' ? SHARED_PREVIEW_THEME : slug}
-                    category={entry.id}
-                    search={debounced}
-                  />
-                </PreviewStart.Provider>
+                <Items slug={slug} title={t.server(entry.title)} previewTheme={previewTheme} category={entry.id} search={debounced} look={look} onAllLooks={() => pick(null)} />
               )}
             </BaseTabs.Panel>
           ))}
@@ -653,5 +735,6 @@ export function ThemeView({ slug }: { slug: string }) {
         </Stack>
       </Modal>
     </Stack>
+    </PreviewStart.Provider>
   );
 }

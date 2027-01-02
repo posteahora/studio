@@ -19,8 +19,9 @@ import { itemsQuery, previewLinkQuery, themeQuery, themesQuery } from '@/lib/que
 import { useInClaude } from '@/lib/in-claude';
 import { projectKeys } from '@/lib/queries/projects';
 import { CoverClip } from '../library/library';
-import { Drawn, PreviewStart, titleOf, useLivePage } from '../library/[...slug]/cards';
-import { firstStyles, stylesFor } from '../projects/[name]/caption-pick';
+import { Drawn, LookPicture, PreviewStart, titleOf, useLivePage } from '../library/[...slug]/cards';
+import { useCaptionList } from '../projects/[name]/caption-list';
+import { firstStyles } from '../projects/[name]/caption-pick';
 import { dropDraft, EMPTY, firstVersionRequest, keepDraft, labelOf, lettersFor, loadDraft, lookOfVideo, stepsOf, type Draft, type Look, type Step, type Take } from './start-plan';
 import { ACCEPT, takeStands, useTake, type TakeProblem } from './use-take';
 
@@ -94,18 +95,6 @@ function StylePicture({ theme, play }: { theme: ThemeSummary; play: boolean }) {
       {play && theme.clipUrl && <CoverClip src={theme.clipUrl} />}
     </>
   );
-}
-
-/** The theme's own piece that shows it best, in one of its looks and in the letters chosen. */
-function LookPicture({ theme, piece, look, font, play, near }: { theme: string; piece: string; look: string | null; font: LibraryItem | null; play: boolean; near: boolean }) {
-  const t = useT();
-  const page = useLivePage();
-  // A text piece lies over the video: without the sample clip under it there would be only words on a dark ground.
-  const over = piece.startsWith('text/');
-  const query = new URLSearchParams({ theme, piece, still: '1', ...(look ? { variant: look } : {}), ...(font ? { display: font.name, text: String(font.extra?.with) } : {}), ...(over ? { clear: '1' } : {}) });
-  if (!env.previewUrl) return null;
-  const src = page(`/library/_shared/stage.html?${query.toString()}`);
-  return <Drawn key={src} cover={null} src={src} title={t('Preview')} over={over} play={play} near={near} />;
 }
 
 function CaptionPicture({ theme, item, play, near }: { theme: string; item: LibraryItem; play: boolean; near: boolean }) {
@@ -219,12 +208,15 @@ function AddVideo({ draft, take, onTopic }: { draft: Draft; take: ReturnType<typ
 }
 
 /** A new video, one question on a screen: its style, the kind of it, the recording, the letters and the captions. Then Claude makes the first version. */
-export function Start({ style }: { /** The style already chosen, when the page is opened from one. */ style: string | null }) {
+export function Start({ style, look }: { /** The style already chosen, when the page is opened from one. */ style: string | null; /** And its look. */ look: string | null }) {
   // The draft lives in this browser: the page is drawn once it has been read.
   const [kept, setKept] = useState<Draft | null>(null);
   useEffect(() => {
     const found = loadDraft();
-    const open = (take: Take | null) => setKept(style && style !== found.theme ? { ...EMPTY, take, theme: style, step: 'kind' } : { ...found, take });
+    const open = (take: Take | null) => {
+      const other = style !== null && (style !== found.theme || (look !== null && look !== found.look));
+      setKept(other ? { ...EMPTY, take, theme: style, look, step: look ? 'video' : 'kind' } : { ...found, take });
+    };
     if (!found.take) return open(null);
     let gone = false;
     // If that cannot be asked now, it is asked again before anything is saved.
@@ -234,8 +226,8 @@ export function Start({ style }: { /** The style already chosen, when the page i
     return () => {
       gone = true;
     };
-  }, [style]);
-  return kept ? <Questions key={style} first={kept} /> : null;
+  }, [style, look]);
+  return kept ? <Questions key={`${style} ${look}`} first={kept} /> : null;
 }
 
 function Questions({ first }: { first: Draft }) {
@@ -259,14 +251,10 @@ function Questions({ first }: { first: Draft }) {
   const slug = theme?.slug ?? '';
   const about = useQuery({ ...themeQuery(slug), enabled: slug !== '' });
   const fonts = useQuery({ ...itemsQuery(slug, 'fonts', ''), placeholderData: undefined, enabled: slug !== '' });
-  const captionStyles = useQuery({ ...itemsQuery(slug, 'captions', ''), placeholderData: undefined, enabled: slug !== '' });
   const link = useQuery({ ...previewLinkQuery, enabled: theme?.source === 'custom' });
   const inClaude = useInClaude();
   const agent = useQuery(agentAvailableQuery);
   const [agentApp] = useAgentApp();
-  const parts = [about, fonts, captionStyles];
-  const loading = slug !== '' && parts.some((part) => part.isPending);
-  const failed = parts.find((part) => part.isError);
 
   // What is offered follows from the choices before it, and a choice counts only while it is among what is offered.
   const manifest = (about.data?.manifest ?? {}) as { variants?: Look[]; specimen?: string };
@@ -274,8 +262,12 @@ function Questions({ first }: { first: Draft }) {
   const look = looks.length > 1 ? (looks.find((entry) => entry.id === draft.look) ?? null) : (looks[0] ?? null);
   const letters = lettersFor(fonts.data?.items ?? [], look?.id ?? null);
   const font = letters.find((item) => item.id === draft.letters) ?? null;
-  const captions = stylesFor(captionStyles.data?.items ?? [], look?.id ?? null, '');
+  const captionList = useCaptionList({ theme: about.data, look: look?.id ?? null, words: '', worn: null });
+  const captions = captionList.items;
   const caption = captions.find((item) => item.id === draft.captions) ?? null;
+  const parts = [about, fonts, captionList];
+  const loading = slug !== '' && parts.some((part) => part.isPending);
+  const failed = parts.find((part) => part.isError);
   const specimen = look?.specimen ?? manifest.specimen ?? 'moments/cover-page';
 
   const order = stepsOf(about.data && fonts.data ? { looks: looks.length, letters: letters.length } : { looks: 2, letters: 2 });

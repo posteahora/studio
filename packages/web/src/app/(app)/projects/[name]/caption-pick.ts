@@ -33,14 +33,9 @@ export function wearCaptions(storyboard: Loose, id: string, look: Loose | null):
 /** Whether a style can draw these words: some fonts have Latin letters only. */
 export const canDraw = (item: LibraryItem, words: string) => !item.extra?.latinOnly || !/[^\P{L}\p{Script=Latin}]/u.test(words);
 
-/**
- * The styles offered for a video: its theme's own, and of a theme with several looks only those of the look it wears.
- * The shared styles stand in where the theme has none that can draw these words.
- */
+/** The styles that can draw these words, and of a theme with several looks only those of the look the video wears. */
 export function stylesFor(items: LibraryItem[], look: string | null, words: string): LibraryItem[] {
-  const drawn = items.filter((item) => canDraw(item, words));
-  const own = drawn.filter((item) => !item.extra?.shared && (!look || !item.extra?.variant || item.extra.variant === look));
-  return own.length > 0 ? own : drawn.filter((item) => item.extra?.shared);
+  return items.filter((item) => canDraw(item, words) && (!look || !item.extra?.variant || item.extra.variant === look));
 }
 
 /** The few shown before "All": the one the video wears, then one of each group in turn, so that they differ from one another. */

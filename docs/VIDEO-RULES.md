@@ -425,11 +425,10 @@ y 288 or lower, never at the top edge; in a full layout keep the face (forehead 
 
 ## Choosing captions
 
-Every theme can wear the shared caption styles (`contentskills_list_library_items {slug: "shared", category: "captions"}`).
-They come in five groups, and each item's `topics` says what it suits. A theme may have styles of its own
-(`{slug: "<theme>", category: "captions"}`), as `modern` does: take one of those first, because they are drawn in the
-theme's shapes and in the colours of the video. `two-plates` is its main one; its groups are Calm, Everyday (the body of
-most videos), Loud and By topic. Choose in this order:
+Take the theme's own (`contentskills_list_library_items {slug: "<theme>", category: "captions"}`): they are drawn in its
+shapes and in the colours of the video. In `modern`, `two-plates` is the main one; its groups are Calm, Everyday (the body of
+most videos), Loud and By topic. The shared styles (`{slug: "shared", category: "captions"}`, five groups, each item's `topics`
+says what it suits) are for a theme that lists none, or whose fonts cannot write the language spoken. Choose in this order:
 
 1. **The picture behind the words.** Calm and dark enough: plain text, a **Calm** style. Bright or busy (a patterned
    top, a crowd, foliage): letters with an outline or a box of their own, from **Clear**, **Business** or **Loud**.

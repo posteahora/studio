@@ -3,7 +3,7 @@
 //
 //   npm run theme:covers -- <name ...|all> [--missing] [--only <category>/<id>]
 //
-// scripts/theme.mjs says what to draw, in a file: [{theme, id, over, caption, style, file}]. A piece is drawn by the library's stage
+// scripts/theme.mjs says what to draw, in a file: [{theme, id, piece, look, over, caption, style, file}]. A piece is drawn by the library's stage
 // page at its cover (?still), a see-through one over the sample clip, as the page itself shows it.
 import {spawnSync} from 'node:child_process';
 import {mkdirSync, readFileSync, writeFileSync} from 'node:fs';
@@ -23,7 +23,7 @@ const sampleAt = seconds => {
   return `data:image/png;base64,${stdout.toString('base64')}`;
 };
 
-const stagePage = ({theme, id, over}) => `/library/_shared/stage.html?theme=${encodeURIComponent(theme)}&piece=${encodeURIComponent(id)}&still=1${over ? '&clear=1' : ''}`;
+const stagePage = ({theme, piece, over, look}) => `/library/_shared/stage.html?theme=${encodeURIComponent(theme)}&piece=${encodeURIComponent(piece)}&still=1${look ? `&variant=${encodeURIComponent(look)}` : ''}${over ? '&clear=1' : ''}`;
 
 /** Puts a picture under everything on the page, and waits until it and the page are drawn. */
 const lay = `async under => {

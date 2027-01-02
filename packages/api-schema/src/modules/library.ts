@@ -45,6 +45,19 @@ export const ThemeSummary = Type.Object({
 });
 export type ThemeSummary = Static<typeof ThemeSummary>;
 
+/** One of the looks a theme is drawn in (manifest "variants"). */
+export const ThemeLook = Type.Object({
+  id: Type.String(),
+  title: Type.String(),
+  description: Nullable(Type.String()),
+  /** The piece that shows the look best, and its still; no still for a theme of the user's own, which draws itself. */
+  specimen: Nullable(Type.String()),
+  coverUrl: Nullable(Type.String()),
+  /** How many items of each category go with this look, by category id. */
+  counts: Type.Record(Type.String(), Type.Integer()),
+});
+export type ThemeLook = Static<typeof ThemeLook>;
+
 export const ThemeDetail = Type.Object({
   slug: Type.String(),
   kind: ThemeSummary.properties.kind,
@@ -59,6 +72,8 @@ export const ThemeDetail = Type.Object({
   /** The theme's guidance for composing with it. */
   rules: Nullable(Type.String()),
   categories: Type.Array(CategorySummary),
+  /** Empty for a theme with one look. */
+  looks: Type.Array(ThemeLook),
 });
 export type ThemeDetail = Static<typeof ThemeDetail>;
 
@@ -151,6 +166,8 @@ export const library = {
     querystring: Type.Object({
       /** Matches name, id, group and description. */
       search: Type.Optional(Type.String({ maxLength: 80 })),
+      /** One of the theme's looks (manifest "variants"): leaves out what is made for the others. */
+      look: Type.Optional(Type.String({ pattern: '^[a-z0-9][a-z0-9-]{0,39}$' })),
     }),
     response: Type.Object({ category: CategorySummary, items: Type.Array(LibraryItem) }),
   }),

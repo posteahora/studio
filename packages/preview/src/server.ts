@@ -394,7 +394,7 @@ export function buildPreviewServer(options: PreviewOptions): FastifyInstance {
   // The stills of the cards on a style's page (packages/library/covers), from here on a person's own computer; a hosted service has them in its bucket.
   app.get('/library/_covers/*', async (request, reply) => {
     const path = (request.params as { '*': string })['*'];
-    if (!/^(ui\/)?[a-z0-9][a-z0-9-]*\/[a-z0-9]+\/[a-z0-9][a-z0-9_-]*\.webp$/.test(path)) return notFound(reply);
+    if (!/^(ui\/)?[a-z0-9][a-z0-9-]*\/[a-z0-9]+\/[a-z0-9][a-z0-9_-]*(@[a-z0-9][a-z0-9-]*)?\.webp$/.test(path)) return notFound(reply);
     return send(request, reply, join(options.coversDir ?? join(import.meta.dirname, '../../library/covers'), path));
   });
 
