@@ -201,11 +201,11 @@ export function useLivePage() {
 }
 
 /** A piece drawn by the open-source stage page, in the short's own 9:16 frame; an overlay is shown over the sample footage, as it would be used. */
-export function PieceCard({ theme, item, onOpen }: { theme: string; item: LibraryItem; onOpen: () => void }) {
+export function PieceCard({ theme, look, item, onOpen }: { theme: string; look: string | null; item: LibraryItem; onOpen: () => void }) {
   const t = useT();
   const page = useLivePage();
   const over = item.extra?.over === true;
-  const src = env.previewUrl && item.ref ? page(`/library/_shared/stage.html?theme=${encodeURIComponent(theme)}&piece=${encodeURIComponent(item.ref)}&still=1${over ? '&clear=1' : ''}`) : null;
+  const src = env.previewUrl && item.ref ? page(`/library/_shared/stage.html?theme=${encodeURIComponent(theme)}&piece=${encodeURIComponent(item.ref)}&still=1${look ? `&variant=${encodeURIComponent(look)}` : ''}${over ? '&clear=1' : ''}`) : null;
   return (
     <PlayCard
       item={item}
@@ -213,11 +213,23 @@ export function PieceCard({ theme, item, onOpen }: { theme: string; item: Librar
       onOpen={onOpen}
       media={
         src
-          ? (playing, inView) => <Drawn cover={item.coverUrl} src={src} title={t('{name} preview', { name: item.name })} over={over} play={playing} near={inView} />
+          ? (playing, inView) => <Drawn key={src} cover={item.coverUrl} src={src} title={t('{name} preview', { name: item.name })} over={over} play={playing} near={inView} />
           : null
       }
     />
   );
+}
+
+/** The theme's own piece that shows it best, in one of its looks and in the letters chosen. */
+export function LookPicture({ theme, piece, look, font = null, cover = null, play, near }: { theme: string; piece: string; look: string | null; font?: LibraryItem | null; cover?: string | null; play: boolean; near: boolean }) {
+  const t = useT();
+  const page = useLivePage();
+  // A text piece lies over the video: without the sample clip under it, as on its still, there would be only words on a dark ground.
+  const over = piece.startsWith('text/');
+  const query = new URLSearchParams({ theme, piece, still: '1', ...(look ? { variant: look } : {}), ...(font ? { display: font.name, text: String(font.extra?.with) } : {}), ...(over ? { clear: '1' } : {}) });
+  if (!env.previewUrl) return null;
+  const src = page(`/library/_shared/stage.html?${query.toString()}`);
+  return <Drawn key={src} cover={over ? null : cover} src={src} title={t('Preview')} over={over} play={play} near={near} />;
 }
 
 /** A caption style over the whole vertical sample video (9:16), as it sits in a finished short. */

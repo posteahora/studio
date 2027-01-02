@@ -117,6 +117,17 @@ describe('library: built-in', () => {
     expect(half[0]!.coverUrl).toBe(all[0]!.coverUrl!.replace('.webp', '%40half.webp'));
     expect((await list('inked', 'overlays', 'cover')).items[0]!.coverUrl).toBe(all[0]!.coverUrl);
 
+    // The theme says what each look has, as its list does, and shows its picture.
+    const inked = await api.library.getTheme({ params: { slug: 'inked' } });
+    if (!inked.ok) throw new Error(inked.error.message);
+    expect(inked.data.looks.map(({ id }) => id)).toEqual(['cover', 'novel', 'half']);
+    for (const look of inked.data.looks) {
+      for (const { id } of inked.data.categories) expect(look.counts[id], `${look.id}/${id}`).toBe((await list('inked', id, look.id)).items.length);
+      expect(look.coverUrl).toContain(look.id === 'cover' ? 'cover-page.webp' : `cover-page%40${look.id}.webp`);
+    }
+    const manga = await api.library.getTheme({ params: { slug: 'manga' } });
+    expect(manga.ok && manga.data.looks).toEqual([]);
+
     const wrong = await api.library.listItems({ params: { slug: 'inked', category: 'captions' }, query: { look: 'quest' } });
     expect(wrong).toMatchObject({ ok: false, status: 422 });
     expect(!wrong.ok && wrong.error.message).toContain('cover, novel, half');

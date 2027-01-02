@@ -46,7 +46,11 @@ const getTheme = defineTool({
     'Read this before writing a storyboard in the theme.',
   input: Type.Object({ slug }, { additionalProperties: false }),
   readOnly: true,
-  run: async (input, { api }) => unwrap(await api.library.getTheme({ params: { slug: input.slug } })),
+  run: async (input, { api }) => {
+    // The looks are in the manifest already ("variants"); this list of them is for the page that shows their stills.
+    const { looks: _looks, ...theme } = unwrap(await api.library.getTheme({ params: { slug: input.slug } }));
+    return theme;
+  },
 });
 
 const listItems = defineTool({

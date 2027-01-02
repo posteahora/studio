@@ -51,8 +51,9 @@ const categorySummary = (category: LibraryCategory): CategorySummary => ({
 
 const hosted = (asset: string, assetsUrl: string) => `${assetsUrl.replace(/\/+$/, '')}/${asset.split('/').map(encodeURIComponent).join('/')}`;
 
-/** The looks a theme is drawn in (theme.json "variants"), by id; none for a theme with one look. */
-const looksOf = (collection: Collection): string[] => (Array.isArray(collection.manifest.variants) ? (collection.manifest.variants as { id: string }[]).map(({ id }) => id) : []);
+/** The looks a theme is drawn in (theme.json "variants"), the one it starts with first; none for a theme with one look. */
+type Look = { id: string; title: string; description?: string; specimen?: string };
+const looksOf = (collection: Collection): Look[] => (Array.isArray(collection.manifest.variants) ? (collection.manifest.variants as Look[]) : []);
 
 /** Whether an item goes with a look: one made for a single look says which ("variant"), a font may suit several ("variants"). */
 const inLook = ({ extra }: { extra?: Record<string, unknown> }, look: string): boolean =>
@@ -79,7 +80,7 @@ const summary = (collection: Collection, source: ThemeSummary['source'], assetsU
   categories: collection.categories.map(({ id, title, items }) => ({ id, title, count: items.length })),
 });
 
-const detail = (collection: Collection, own: CustomTheme | null): ThemeDetail => ({
+const detail = (collection: Collection, own: CustomTheme | null, looks: ThemeDetail['looks']): ThemeDetail => ({
   slug: collection.slug,
   kind: collection.kind,
   source: own ? 'custom' : 'builtin',
@@ -90,6 +91,7 @@ const detail = (collection: Collection, own: CustomTheme | null): ThemeDetail =>
   overrides: own ? own.manifest : null,
   rules: collection.rules,
   categories: collection.categories.map(categorySummary),
+  looks,
 });
 
 /**
@@ -131,6 +133,23 @@ export function makeLibraryService(deps: {
     return assetsUrl && still ? hosted(`_covers/${collection.slug}/${still}.webp`, assetsUrl) : null;
   };
 
+  const shown = (collection: Collection, own: CustomTheme | null): ThemeDetail =>
+    detail(
+      collection,
+      own,
+      looksOf(collection).map(({ id, title, description, specimen: piece }) => {
+        const specimen = piece ?? (typeof collection.manifest.specimen === 'string' ? collection.manifest.specimen : null);
+        return {
+          id,
+          title,
+          description: description ?? null,
+          specimen,
+          coverUrl: specimen ? coverOf({ collection, own }, specimen.split('/')[0]!, { id: specimen, ref: specimen }, id) : null,
+          counts: Object.fromEntries(collection.categories.map((category) => [category.id, category.items.filter((item) => inLook(item, id)).length])),
+        };
+      }),
+    );
+
   const find = async (userId: string, slug: string): Promise<{ collection: Collection; own: CustomTheme | null } | null> => {
     const builtin = catalog.get(slug);
     if (builtin) return { collection: asShown(builtin), own: null };
@@ -160,14 +179,14 @@ export function makeLibraryService(deps: {
 
     async getTheme(userId, slug) {
       const found = await find(userId, slug);
-      return found ? detail(found.collection, found.own) : null;
+      return found ? shown(found.collection, found.own) : null;
     },
 
     async listItems(userId, slug, categoryId, { search, look } = {}) {
       const found = await find(userId, slug);
       const whole = found?.collection.categories.find((candidate) => candidate.id === categoryId);
       if (!found || !whole) return { t: 'not_found' };
-      const looks = looksOf(found.collection);
+      const looks = looksOf(found.collection).map(({ id }) => id);
       if (look && !looks.includes(look)) return { t: 'no_look', looks };
       const worn = look ? whole.items.filter((item) => inLook(item, look)) : whole.items;
       const category = look ? { ...whole, items: worn, groups: whole.groups.filter((group) => worn.some((item) => item.group === group)) } : whole;
@@ -194,7 +213,7 @@ export function makeLibraryService(deps: {
       if (issues.length > 0) return { t: 'invalid', issues };
       if ((await store.list(userId)).length >= MAX_CUSTOM_THEMES) return { t: 'limit_reached' };
       if (!(await store.insert(userId, theme))) return { t: 'slug_taken' };
-      return { t: 'ok', theme: detail(resolveCustomTheme(theme, catalog.get(theme.extends)!), theme) };
+      return { t: 'ok', theme: shown(resolveCustomTheme(theme, catalog.get(theme.extends)!), theme) };
     },
 
     async updateTheme(userId, slug, changes) {
@@ -211,7 +230,7 @@ export function makeLibraryService(deps: {
       if (issues.length > 0) return { t: 'invalid', issues };
       const saved = await store.update(userId, slug, { title: next.title, summary: next.summary, manifest: next.manifest });
       if (!saved) return { t: 'not_found' };
-      return { t: 'ok', theme: detail(resolveCustomTheme(saved, catalog.get(saved.extends)!), saved) };
+      return { t: 'ok', theme: shown(resolveCustomTheme(saved, catalog.get(saved.extends)!), saved) };
     },
 
     async deleteTheme(userId, slug) {

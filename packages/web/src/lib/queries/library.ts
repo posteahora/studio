@@ -5,7 +5,7 @@ export const libraryKeys = {
   all: ['library'] as const,
   themes: ['library', 'themes'] as const,
   theme: (slug: string) => ['library', 'theme', slug] as const,
-  items: (slug: string, category: string, search: string) => ['library', 'theme', slug, 'items', category, search] as const,
+  items: (slug: string, category: string, search: string, look: string | null) => ['library', 'theme', slug, 'items', category, search, look] as const,
 };
 
 export const themesQuery = queryOptions({
@@ -19,11 +19,11 @@ export const themeQuery = (slug: string) =>
     queryFn: () => unwrap(api.library.getTheme({ params: { slug } })),
   });
 
-export const itemsQuery = (slug: string, category: string, search: string) =>
+export const itemsQuery = (slug: string, category: string, search: string, look: string | null = null) =>
   queryOptions({
-    queryKey: libraryKeys.items(slug, category, search),
+    queryKey: libraryKeys.items(slug, category, search, look),
     queryFn: () =>
-      unwrap(api.library.listItems({ params: { slug, category }, query: search ? { search } : {} })),
+      unwrap(api.library.listItems({ params: { slug, category }, query: { ...(search ? { search } : {}), ...(look ? { look } : {}) } })),
     placeholderData: (previous) => previous,
   });
 
