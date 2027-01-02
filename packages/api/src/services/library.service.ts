@@ -31,7 +31,8 @@ export interface LibraryService {
   getSkill(id: string): (SkillSummary & { body: string; files: { path: string; bytes: number }[] }) | null;
   getSkillFile(id: string, path: string): { path: string; text: string } | null;
   getTheme(userId: string, slug: string): Promise<ThemeDetail | null>;
-  listItems(userId: string, slug: string, category: string, search?: string): Promise<{ category: CategorySummary; items: LibraryItem[] } | null>;
+  /** `look` (one of the theme's "variants") leaves out what is made for its other looks, and gives the stills in that one. */
+  listItems(userId: string, slug: string, category: string, filter?: { search?: string; look?: string }): Promise<{ t: 'ok'; category: CategorySummary; items: LibraryItem[] } | { t: 'not_found' } | { t: 'no_look'; looks: string[] }>;
   createTheme(userId: string, input: { slug: string; extends: string; title: string; summary?: string | null; manifest?: ThemeManifest }): Promise<ThemeWriteResult>;
   updateTheme(userId: string, slug: string, changes: { title?: string; summary?: string | null; manifest?: ThemeManifest }): Promise<ThemeWriteResult>;
   deleteTheme(userId: string, slug: string): Promise<'ok' | 'not_found' | 'builtin'>;
@@ -49,6 +50,13 @@ const categorySummary = (category: LibraryCategory): CategorySummary => ({
 });
 
 const hosted = (asset: string, assetsUrl: string) => `${assetsUrl.replace(/\/+$/, '')}/${asset.split('/').map(encodeURIComponent).join('/')}`;
+
+/** The looks a theme is drawn in (theme.json "variants"), by id; none for a theme with one look. */
+const looksOf = (collection: Collection): string[] => (Array.isArray(collection.manifest.variants) ? (collection.manifest.variants as { id: string }[]).map(({ id }) => id) : []);
+
+/** Whether an item goes with a look: one made for a single look says which ("variant"), a font may suit several ("variants"). */
+const inLook = ({ extra }: { extra?: Record<string, unknown> }, look: string): boolean =>
+  (!extra?.variant || extra.variant === look) && (!Array.isArray(extra?.variants) || extra.variants.includes(look));
 
 /** A picture of the theme at work; for a kit or the shared pieces, the first clip or picture they have. */
 const previewOf = (collection: Collection, assetsUrl: string | null | undefined): string | null => {
@@ -104,78 +112,23 @@ export function makeLibraryService(deps: {
   };
 
   /**
-   * A theme as the dashboard shows it: its own categories, with the shared overlays every theme wears listed in its
-   * overlays (marked shared; the theme's own piece of the same name wins), the shared scenes that play the user's own video (after
-   * the theme's own) before its filters, and the voices, which are the same for every theme.
+   * A theme as it is offered: what is its own (and its parent's, for a theme built on another), and nothing else. What goes
+   * with every theme is the "shared" collection's, on a page of its own; a storyboard in any theme may still name it.
    */
-  const shared = catalog.get('shared');
-  const sharedCategory = (id: string) => shared?.categories.find((category) => category.id === id);
-  const asShown = (collection: Collection): Collection => {
-    if (collection.kind !== 'theme' || !shared) return collection;
-    // A theme whose overlays are a whole set in one look ("standsAlone" in its theme.json) is not offered the shared ones beside
-    // them, and neither is a theme built on it. A storyboard that already names one still plays.
-    const alone = [collection, ...(collection.extends ? [catalog.get(collection.extends)] : [])].some((theme) => Array.isArray(theme?.manifest.standsAlone) && theme.manifest.standsAlone.includes('overlays'));
-    const worn = alone ? undefined : sharedCategory('overlays');
-    let categories = collection.categories.map((category) => {
-      if (category.id !== 'overlays' || !worn) return category;
-      const have = new Set(category.items.map((item) => item.ref));
-      const extra = worn.items.filter((item) => !have.has(item.ref)).map((item) => ({ ...item, extra: { ...item.extra, shared: true } }));
-      return { ...category, groups: [...new Set([...category.groups, ...worn.groups])], items: [...category.items, ...extra] };
-    });
-    if (worn && !categories.some((category) => category.id === 'overlays')) {
-      categories = [...categories, { ...worn, items: worn.items.map((item) => ({ ...item, extra: { ...item.extra, shared: true } })) }];
-    }
-    const captions = sharedCategory('captions');
-    if (captions) {
-      const own = categories.find((category) => category.id === 'captions');
-      const extra = captions.items.filter((item) => !own?.items.some((mine) => mine.id === item.id)).map((item) => ({ ...item, extra: { ...item.extra, shared: true } }));
-      const all = {
-        ...captions,
-        usage: [own?.items.length ? own.usage : null, captions.usage].filter(Boolean).join('\n\n'),
-        groups: [...new Set([...(own?.items.length ? own.groups : []), ...captions.groups])],
-        items: [...(own?.items ?? []), ...extra],
-      };
-      categories = own ? categories.map((category) => (category === own ? all : category)) : [...categories, all];
-    }
-    const moments = sharedCategory('moments');
-    if (moments) {
-      // A theme's own scenes come first, in the same category: two of one name would hide the second.
-      const own = categories.find((category) => category.id === 'moments');
-      categories = categories.filter((category) => category !== own);
-      const at = categories.findIndex((category) => category.id === 'effects');
-      const extra = moments.items.filter((item) => !own?.items.some((mine) => mine.ref === item.ref)).map((item) => ({ ...item, extra: { ...item.extra, shared: true } }));
-      const entry = {
-        ...moments,
-        usage: [own?.usage, moments.usage].filter(Boolean).join('\n\n') || null,
-        groups: [...new Set([...(own?.groups ?? []), ...moments.groups])],
-        items: [...(own?.items ?? []), ...extra],
-        retired: [...(own?.retired ?? []), ...moments.retired],
-      };
-      categories = at >= 0 ? [...categories.slice(0, at), entry, ...categories.slice(at)] : [entry, ...categories];
-    }
-    // The theme's own sounds answer to the shared names, so each one stands in place of the shared sound it replaces.
-    const sounds = sharedCategory('sfx');
-    if (sounds) {
-      const own = categories.find((category) => category.id === 'sfx');
-      const extra = sounds.items.filter((item) => !own?.items.some((mine) => mine.id === item.id)).map((item) => ({ ...item, extra: { ...item.extra, shared: true } }));
-      const entry = { ...sounds, ...own, usage: own?.usage ?? sounds.usage, groups: [...new Set([...(own?.groups ?? []), ...sounds.groups])], items: [...(own?.items ?? []), ...extra] };
-      categories = [...categories.filter((category) => category !== own), entry];
-    }
-    const voices = sharedCategory('voiceover');
-    if (voices) categories = [...categories, voices];
+  const asShown = (collection: Collection): Collection =>
     // A category whose every item has left the menu has nothing to show.
-    return { ...collection, categories: categories.filter((category) => category.items.length > 0 || category.retired.length === 0) };
-  };
+    collection.kind === 'theme' ? { ...collection, categories: collection.categories.filter((category) => category.items.length > 0 || category.retired.length === 0) } : collection;
 
   /**
-   * The still of a card. A theme of the user's own has other colours than the theme it extends, so its cards draw
-   * themselves; the shared captions look the same in every theme and have one still.
+   * The still of a card, in the look asked for when it has one in that look (`<category>/<id>@<look>`). A theme of the
+   * user's own has other colours than the theme it extends, so its cards draw themselves.
    */
   const covers = new Map(catalog.all().map(({ slug, covers: ids }) => [slug, new Set(ids)]));
-  const coverOf = ({ collection, own }: { collection: Collection; own: CustomTheme | null }, category: string, item: { id: string; ref: string | null; extra?: Record<string, unknown> }): string | null => {
+  const coverOf = ({ collection, own }: { collection: Collection; own: CustomTheme | null }, category: string, item: { id: string; ref: string | null }, look?: string): string | null => {
     const id = category === 'captions' ? `captions/${item.id}` : item.ref;
-    const from = category === 'captions' && item.extra?.shared === true ? 'shared' : own ? null : collection.slug;
-    return assetsUrl && id && from && covers.get(from)?.has(id) ? hosted(`_covers/${from}/${id}.webp`, assetsUrl) : null;
+    const has = own ? undefined : covers.get(collection.slug);
+    const still = id && [`${id}@${look}`, id].find((name) => has?.has(name));
+    return assetsUrl && still ? hosted(`_covers/${collection.slug}/${still}.webp`, assetsUrl) : null;
   };
 
   const find = async (userId: string, slug: string): Promise<{ collection: Collection; own: CustomTheme | null } | null> => {
@@ -210,19 +163,23 @@ export function makeLibraryService(deps: {
       return found ? detail(found.collection, found.own) : null;
     },
 
-    async listItems(userId, slug, categoryId, search) {
+    async listItems(userId, slug, categoryId, { search, look } = {}) {
       const found = await find(userId, slug);
-      const category = found?.collection.categories.find((candidate) => candidate.id === categoryId);
-      if (!category) return null;
+      const whole = found?.collection.categories.find((candidate) => candidate.id === categoryId);
+      if (!found || !whole) return { t: 'not_found' };
+      const looks = looksOf(found.collection);
+      if (look && !looks.includes(look)) return { t: 'no_look', looks };
+      const worn = look ? whole.items.filter((item) => inLook(item, look)) : whole.items;
+      const category = look ? { ...whole, items: worn, groups: whole.groups.filter((group) => worn.some((item) => item.group === group)) } : whole;
       const needle = search?.trim().toLowerCase();
       const items = category.items
         .filter((item) => !needle || [item.id, item.name, item.group, item.description].some((text) => text?.toLowerCase().includes(needle)))
         .map(({ asset, ...item }) => ({
           ...item,
           previewUrl: asset && assetsUrl ? hosted(asset, assetsUrl) : null,
-          coverUrl: asset ? null : coverOf(found!, categoryId, item),
+          coverUrl: asset ? null : coverOf(found, categoryId, item, look),
         }));
-      return { category: categorySummary(category), items };
+      return { t: 'ok', category: categorySummary(category), items };
     },
 
     async createTheme(userId, input) {

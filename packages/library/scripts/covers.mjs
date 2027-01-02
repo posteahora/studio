@@ -8,23 +8,22 @@ const dir = resolve(import.meta.dirname, '../covers');
 const SHARED_IN = 'modern';
 
 /**
- * Every cover there should be: {slug, id, theme, over, caption}. A theme's page shows its own pieces and the shared ones in the
- * theme's colours, so both have covers of its own. The shared captions look the same everywhere, and have one, in "shared".
+ * Every cover there should be: {slug, id, theme, over, caption, look}. A page shows what is the collection's own. In a theme with
+ * several looks a piece that is drawn in all of them has its cover in the first, and one more in each other look, `<id>@<look>`.
  */
 export function coverItems(catalog) {
-  const shared = catalog.collections.find((collection) => collection.slug === 'shared');
-  return catalog.collections.filter((collection) => collection.manifest.retired !== true && !(collection.manifest.starter === true)).flatMap((collection) => {
-    const { slug, kind, manifest } = collection;
-    const alone = Array.isArray(manifest.standsAlone) && manifest.standsAlone.includes('overlays');
-    const worn = kind === 'theme' ? shared.categories.filter(({ id }) => id === 'moments' || (id === 'overlays' && !alone)) : [];
+  return catalog.collections.filter((collection) => collection.manifest.retired !== true && !(collection.manifest.starter === true)).flatMap(({ slug, manifest, categories }) => {
+    const looks = (Array.isArray(manifest.variants) ? manifest.variants : []).map((variant) => variant.id).slice(1);
     const found = new Map();
-    for (const category of [...collection.categories, ...worn]) {
+    for (const category of categories) {
       for (const item of category.items) {
         const caption = category.id === 'captions';
         const id = caption ? `captions/${item.id}` : item.ref;
         // A piece with a clip or a picture of its own shows that.
         if (!id || (!caption && (item.asset || !/^[a-z0-9]+\/[a-z0-9-]+$/.test(id))) || found.has(id)) continue;
-        found.set(id, { slug, id, theme: slug === 'shared' ? SHARED_IN : slug, over: item.extra?.over === true, caption, ...(caption ? { id, style: item.id } : {}) });
+        const cover = { slug, id, theme: slug === 'shared' ? SHARED_IN : slug, over: item.extra?.over === true, caption, ...(caption ? { style: item.id } : { piece: id }) };
+        found.set(id, cover);
+        if (!caption && !item.extra?.variant) for (const look of looks) found.set(`${id}@${look}`, { ...cover, id: `${id}@${look}`, look });
       }
     }
     return [...found.values()];

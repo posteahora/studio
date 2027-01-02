@@ -19,7 +19,7 @@ const listThemes = defineTool({
   name: 'contentskills_list_themes',
   title: 'List themes',
   description:
-    'Lists every theme a video can use: built-in themes, UI kits (ui/…), the "shared" collection of pieces, effects and sounds every theme can use, and the user’s own themes. ' +
+    'Lists every theme a video can use: built-in themes, UI kits (ui/…), the "shared" collection (captions, scenes, overlays, sounds and voices made for no theme in particular), and the user’s own themes. ' +
     'Each entry gives its id, a summary of the look and how many items each category holds. Call this before choosing a theme.',
   input: Type.Object({}, { additionalProperties: false }),
   readOnly: true,
@@ -53,13 +53,14 @@ const listItems = defineTool({
   name: 'contentskills_list_library_items',
   title: 'List the items in a theme category',
   description:
-    'Lists the items in one category of a theme (overlays, moments, text, effects, transitions, fonts, captions, d3, three, lottie, scenes, panels, hud, sfx, voiceover …; "moments" are scenes that play the person’s own video inside them): ' +
-    'each with the name a storyboard uses for it, what it does and the props it takes. An item with "status": "passed" in its extra has been judged on real clips of people talking: prefer it where it does the job. A long category comes in parts: read them all with "part", or narrow it with search.',
+    'Lists the items in one category of a theme (overlays, moments, text, effects, transitions, fonts, captions, d3, three, lottie, scenes, panels, hud, sfx, voiceover …; "moments" are scenes that play the person’s own video inside them). A theme lists only what is its own; what is made for no theme in particular is under the slug "shared" (the voices are there). Of each, ' +
+    'the name a storyboard uses for it, what it does and the props it takes. An item with "status": "passed" in its extra has been judged on real clips of people talking: prefer it where it does the job. A long category comes in parts: read them all with "part", or narrow it with search.',
   input: Type.Object(
     {
       slug,
       category: Type.String({ description: 'Category id from contentskills_get_theme, for example "overlays" or "sfx".' }),
       search: Type.Optional(Type.String({ description: 'Only items whose name, group or description contains this text.' })),
+      look: Type.Optional(Type.String({ description: 'For a theme with several looks ("variants" in its manifest): the one the storyboard names in "variant". Leaves out what is made for the others.', pattern: '^[a-z0-9][a-z0-9-]{0,39}$' })),
       part,
     },
     { additionalProperties: false },
@@ -69,7 +70,7 @@ const listItems = defineTool({
     const { category, items } = unwrap(
       await api.library.listItems({
         params: { slug: input.slug, category: input.category },
-        query: input.search ? { search: input.search } : {},
+        query: { ...(input.search ? { search: input.search } : {}), ...(input.look ? { look: input.look } : {}) },
       }),
     );
     const listed = items.map((item) => ({

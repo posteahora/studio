@@ -5,8 +5,8 @@ The fields are in `reference`, section "Footage projects": fetch that section on
 
 **One theme, one caption style.** If the project already names a `theme`, `variant`, `captions` or `style`, the
 user chose them: keep every one. Otherwise choose the theme that fits the speaker (`contentskills_list_themes`). Find pieces
-with `contentskills_list_library_items`. Where one marked `"status": "passed"` does the job, take it: it has been judged
-on real clips. The hue that marks an important word is the same all the way through.
+with `contentskills_list_library_items`, only under that theme's `slug` (plus `"look": "<variant>"` if it has looks).
+Prefer those marked `"status": "passed"`: judged on real clips. The hue that marks an important word is the same all the way through.
 
 **Timing.** Take times from the words. A graphic lands on its word, not before it: a picture that arrives early gives
 the line away. Its slot holds the entrance plus time to read it twice, about 1.2 s at the least.
@@ -15,8 +15,8 @@ the line away. Its slot holds the entrance plus time to read it twice, about 1.2
 `palette` out: the ones they chose are kept. Set it only when they ask you for a colour.
 
 **Captions.** List them with `contentskills_list_library_items` `{"slug": "<theme>", "category": "captions"}` and choose by
-the picture first, then by the topic. When the theme lists styles of its own (`modern` has fourteen, `two-plates` first), take
-one of those: they wear its shapes and the colours of the video. Otherwise use the shared ones (`"slug": "shared"`). Calm picture behind the words: the group Calm (`clean` is the safe one). A patterned
+the picture first, then by the topic. Take the theme's own (in `modern`, `two-plates` first). Only if it has
+none that can write the language, use `"slug": "shared"`. There, calm picture behind the words: the group Calm (`clean` is the safe one). A patterned
 or bright top: an outline or a box, such as `card-marker`, `outline` or, for a serious topic, `business-bar`. Money, law,
 health and news stay in Calm or Business; Loud is for the hook, Character only where its idea fits the subject. One style
 for the body, at most one louder one for the hook (`captionTrack`). `"emphasis"` only on the words you marked in step 2. Hide or move

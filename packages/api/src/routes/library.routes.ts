@@ -127,9 +127,15 @@ export function libraryRoutes(app: FastifyInstance, options: { library: LibraryS
   });
 
   route(app, ApiSpec.library.listItems, async ({ user, params, query }) => {
-    const result = await library.listItems(user.userId, params.slug, params.category, query.search);
-    if (!result) throw notFound('That theme or category');
-    return result;
+    const result = await library.listItems(user.userId, params.slug, params.category, query);
+    switch (result.t) {
+      case 'ok':
+        return { category: result.category, items: result.items };
+      case 'not_found':
+        throw notFound('That theme or category');
+      case 'no_look':
+        throw new ClientError(422, 'theme_look_unknown', result.looks.length > 0 ? `"${query.look}" is not a look of ${params.slug}. Its looks: ${result.looks.join(', ')}.` : `${params.slug} has one look. Leave "look" out.`);
+    }
   });
 
   route(app, ApiSpec.library.createTheme, async ({ user, body }) => {

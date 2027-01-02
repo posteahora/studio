@@ -356,9 +356,9 @@ Each entry holds until the next one:
 `{"piece": "text/keyword-slam", "theme": "signal", …}` — and is then checked against, and loaded from, that theme.
 Everything else stays in the storyboard's theme. Use it sparingly and on purpose (see the `video-rules` playbook).
 
-**Caption styles.** The same shared set works in every theme (`library/_shared/captions/`, 42 styles in five groups:
-Calm, Business, Clear, Loud, Character); how to choose is in the `video-rules` playbook, "Choosing captions". A custom theme
-may add its own, and its own style wins over a shared one with the same id. `modern` has fourteen, in the colours of the video. The Calm styles draw a soft dark shade behind
+**Caption styles.** Every theme has its own, drawn in its look, and its page lists only those. The shared set
+(`library/_shared/captions/`, 42 styles in five groups: Calm, Business, Clear, Loud, Character) is listed under `shared` and stands in
+where a theme has none that can write the words; how to choose is in the `video-rules` playbook, "Choosing captions". A theme's own style wins over a shared one with the same id. The Calm styles draw a soft dark shade behind
 themselves when the picture there is bright or busy. The styles that used to belong to each theme still work in the storyboards
 that name them, but they are no longer listed.
 
@@ -829,7 +829,7 @@ What each theme contains (the Library page calls the pieces in `overlays/` Overl
   in the four looks. `items` are the user's own reels ({src, name, text}). The kit is `solid.js` in the theme's folder.
 - **The shot edited in front of the viewer** (`posteahora-launch`, category `moments`): `one-ask`, `three-asks`, `look-pick` and `plan-yes`, each in the
   four looks. They need the face in the shot, last 4 to 5 seconds and end on the edited shot. `title` and `lines` are the video's own words. Kit: `stage.js`.
-- **Scenes** (your video as the subject; category `moments`, the same 42 in every theme; `contentskills_list_library_items {slug: "shared", category: "moments"}`):
+- **Scenes** (your video as the subject; category `moments`). Most themes have their own, listed under the theme. The 42 that belong to no theme are in `contentskills_list_library_items {slug: "shared", category: "moments"}`, for a theme without scenes:
   for 2.4 to 8 seconds the person's own shot becomes part of a drawn scene and goes on playing inside it: `feed`, `reel-cascade`,
   `edit-timeline`, `raw-to-edit`, `ask`, `script-boards`, `timeline-flight`, `reel-results`, `comment-word`, `three-formats`, `many-from-one` for
   talking about videos; `word-cut`, `magazine-cover`, `works`, `many-screens`, `freeze-name`, `places`, `two-voices` for any subject; `tick-list`, `yes-no`,
@@ -846,7 +846,8 @@ What each theme contains (the Library page calls the pieces in `overlays/` Overl
 - **Edit effects, off the menu.** The older full-frame effects (`library/_shared/edit_fx.py`, `edit3d.py` and `edit-fx/`, `element_fx.py`,
   `overlay_fx.py`: `giant_city`, `poll_glass`, `coin_rain` and the rest) each brought a look of their own. The scenes above do their work in the
   theme's look, so agents are no longer offered the effects (`"hidden"` in `library/quality.json`). A video that names one still plays it.
-- **Shared by all themes:** the `shared` collection (`contentskills_list_themes` lists it; its categories include
+- **For every style:** the `shared` collection, a page of its own. What is in it is never listed inside a theme, and a storyboard in any
+  theme may name it (`contentskills_list_themes` lists it; its categories include
   `sfx`, `signature` and `voiceover`): the piece loader, caption engine, effects and transition engines, sample clip,
   and the models (face detector, person segmenter) run on the workers.
 

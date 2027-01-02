@@ -103,7 +103,7 @@ ships, so that is what a custom theme starts with.
 
 | Path | Contents | Minimum | In a custom theme |
 | --- | --- | --- | --- |
-| `theme.json` | THE single source of truth. `id`, `title`, `summary`, `categories` (in the order below), `pieceFonts`, `colors` (roles, never hexes in pieces), `fonts` (roles), optional `series`, `radius`, `glow`, `ease`, plus `look` and `frame` (the few values the app reads; keep them in step with `colors`; `look.lean`, 0 to 1, is how much the shared scenes lean their plates and edges in this theme: 0 is straight), and `standsAlone: ["overlays"]` when the theme's overlays are a whole set in one look and the shared ones should not be offered beside them. `specimen` is the piece that shows a look and its letters best (`"moments/cover-page"`); a look in `variants` may name its own. `kit.js` and the python effects read this one file | | `title` and `summary`, and in `manifest`: `colors`, `look`, `frame`, `fonts`, `pieceFonts` (see "Settings"). Everything else is the parent's |
+| `theme.json` | THE single source of truth. `id`, `title`, `summary`, `categories` (in the order below), `pieceFonts`, `colors` (roles, never hexes in pieces), `fonts` (roles), optional `series`, `radius`, `glow`, `ease`, plus `look` and `frame` (the few values the app reads; keep them in step with `colors`; `look.lean`, 0 to 1, is how much the shared scenes lean their plates and edges in this theme: 0 is straight). `specimen` is the piece that shows a look and its letters best (`"moments/cover-page"`); a look in `variants` may name its own. `kit.js` and the python effects read this one file | | `title` and `summary`, and in `manifest`: `colors`, `look`, `frame`, `fonts`, `pieceFonts` (see "Settings"). Everything else is the parent's |
 | `kit.js` | the drawing kit | | The parent's, until you save your own (`contentskills_save_theme_kit`, kind `"kit"`). Your pieces may import it |
 | `overlays/` | see-through graphics for footage, 1080×1920, `"over": true` in the catalog. Positions are props; defaults keep the middle of the frame (the face) clear; `props.life` makes them animate out before their time ends | 12 | Add your own pieces |
 | `text/` | text effects — the same set in every theme so storyboards can switch themes. Title cards (`"tall": true`, must work from 1000×1000 square to 1080×1920): `headline-slam`, `split-stack`, `marquee-wall`, `statement`, `big-number`, `quote-card`, `agenda`, `versus`, `chapter`, `countdown`, `end-card`. Overlays (`"over": true`): `keyword-slam`, `highlight-swipe`, `lower-third`, `side-text`, `marquee-band`, `corner-labels`, `pip-frame`, `sticker` | all 19 | Add your own pieces. A piece saved under one of these ids replaces the parent's in this theme: keep its props |
@@ -112,7 +112,7 @@ ships, so that is what a custom theme starts with.
 | `transitions/` | the theme's own transitions plus a selection from the shared shader transitions that suits the theme | 8 | Add your own shader transitions (pixel GLSL) |
 | `transitions/theme_transitions.py` | `PALETTE` (the theme's backdrop, edge and glow colours for the shared transitions, plus its own colour names), and `PIXEL = {name: fragment GLSL}` / `VERTEX = {name: mesh spec}` for transitions only this theme has, written with the shared engine's helpers. Deterministic: hashes of cell ids and `seed` only | 6 own | Your shaders join `PIXEL`. `PALETTE` and `VERTEX` are the parent's |
 | `fonts/` | `files/*.ttf` with licence texts, `catalog.json`. Open licences only. A face offered for the headings has `with` (the family of its small words: its own name when it sets both), `label` (two or three plain words a person picks it by) and, when it belongs to some looks only, `variants` | 10 | Add your own font files |
-| `captions/` | caption styles in the theme's own look | optional | The 42 shared styles work in every theme. Save your own `captions/styles.js` (`contentskills_save_theme_kit`, kind `"captions"`) to add styles that only fit this theme |
+| `captions/` | caption styles in the theme's own look | optional | The parent's. Save your own `captions/styles.js` (`contentskills_save_theme_kit`, kind `"captions"`) to add styles that only fit this theme |
 | `d3/` | diagrams on 1000×1000 cards; support `clear: true` | 10 | Add your own pieces |
 | `three/` | 3D scenes | 6 | Add your own pieces |
 | `lottie/` | Lottie animations | 10 | Add your own (`contentskills_save_lottie`) |
@@ -284,7 +284,7 @@ JavaScript module, up to 300 KB. Saving again replaces it; until one is saved th
   also on `futuristic`, whose own pieces draw with `hud.js`.
 - `kind: "captions"` is `captions/styles.js`. It must `export const styles = [{id, name, font,
   description, css, …}]`. A storyboard picks a style by its id: `"captions": "<id>"`. It takes the place of
-  the parent's list, never of the shared set (`library/_shared/captions/`), which stays available beside it; a style of yours
+  the parent's list, never of the shared set (`library/_shared/captions/`), which is listed on its own page and never inside a theme; a style of yours
   with a shared id wins over the shared one. The styles
   a parent once listed are kept for the storyboards that name them: `import {styles as parent}
   from "/library/themes/<parent>/captions/styles.js"` and `[...parent, {…}]` keeps them all. The ids are

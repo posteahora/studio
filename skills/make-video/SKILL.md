@@ -192,7 +192,8 @@ the edit is few moves with a reason each, not many pictures. Sections 1 to 4 her
 6 to 10 hold for both, as something to look things up in.
 
 **Scenes** turn the person's own shot into part of a picture for a few seconds, in the theme's look (`moments/poll`, `moments/price-card`,
-`moments/tick-list` and the rest: `contentskills_list_library_items` `{"slug": "shared", "category": "moments"}`). Use one when the words
+`moments/tick-list` and the rest). Take the theme's own (`contentskills_list_library_items` `{"slug": "<theme>", "category": "moments"}`); only if the
+theme has no such category, those of `"slug": "shared"`. Use one when the words
 call for it or the user asks in plain words ("put a poll at 4 seconds"): one overlay entry over the moment, every word on screen in `"props"`:
 `{"piece": "moments/poll", "start": 4, "end": 8.5, "cutaway": true, "props": {...}}`, with the captions hidden meanwhile.
 

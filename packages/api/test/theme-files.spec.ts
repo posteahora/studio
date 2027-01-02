@@ -306,8 +306,8 @@ describe('a theme’s own caption styles', () => {
     // One kept from when the service did allow them: the video is made with the parent's, so the parent's are checked.
     const theme = await h.db.selectFrom('themes').select('id').where('slug', '=', 'my-brand').executeTakeFirstOrThrow();
     await h.db.insertInto('theme_files').values({ theme_id: theme.id, owner_id: USER_A, kind: 'captions', category: 'captions', item_id: 'styles', name: 'Captions', meta: JSON.stringify({ items: [{ id: 'mine' }] }), file_name: 'styles.js', storage_key: 'old', status: 'ready' }).execute();
-    const captions = await h.api.library.listItems({ params: { slug: 'my-brand', category: 'captions' }, query: {} });
-    expect(captions.ok && captions.data.items.map((item) => item.id)).toEqual(SHARED_CAPTIONS);
+    // The parent here has none of its own, so the theme lists none, and the shared ones still draw its words.
+    expect((await h.api.library.listItems({ params: { slug: 'my-brand', category: 'captions' }, query: {} })).status).toBe(404);
     expect(await h.api.projects.create({ body: { name: 'parents', storyboard: { ...structuredClone(faceless), theme: 'my-brand', captions: 'top-line' } as Record<string, unknown> } })).toMatchObject({ ok: true, data: { check: { problems: [] } } });
     // The kit runs only in the browser that draws the pieces.
     expect(await h.api.library.saveThemeCode({ params, body: { kind: 'kit', itemId: 'kit', name: 'Kit', code: 'export const C = {ink: "#111"};' } })).toMatchObject({ ok: true });

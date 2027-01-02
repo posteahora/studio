@@ -151,6 +151,8 @@ export const library = {
     querystring: Type.Object({
       /** Matches name, id, group and description. */
       search: Type.Optional(Type.String({ maxLength: 80 })),
+      /** One of the theme's looks (manifest "variants"): leaves out what is made for the others. */
+      look: Type.Optional(Type.String({ pattern: '^[a-z0-9][a-z0-9-]{0,39}$' })),
     }),
     response: Type.Object({ category: CategorySummary, items: Type.Array(LibraryItem) }),
   }),

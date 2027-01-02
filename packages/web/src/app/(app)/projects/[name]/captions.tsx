@@ -10,10 +10,11 @@ import { api, unwrap } from '@/lib/api';
 import { env } from '@/lib/env';
 import { useT } from '@/lib/i18n';
 import { useInView, usePointed } from '@/lib/pointer-play';
-import { itemsQuery, previewLinkQuery, themeQuery } from '@/lib/queries/library';
+import { previewLinkQuery, themeQuery } from '@/lib/queries/library';
 import { projectKeys } from '@/lib/queries/projects';
 import { Drawn, PreviewStart, titleOf, useLivePage } from '../../library/[...slug]/cards';
-import { captionParts, firstStyles, stylesFor, wearCaptions, withCaptionParts, type CaptionParts } from './caption-pick';
+import { useCaptionList } from './caption-list';
+import { captionParts, firstStyles, wearCaptions, withCaptionParts, type CaptionParts } from './caption-pick';
 
 type Loose = Record<string, unknown>;
 
@@ -30,12 +31,12 @@ export function useCaptions(project: Project, words: string, enabled: boolean) {
   const t = useT();
   const queryClient = useQueryClient();
   const theme = project.theme ?? '';
-  const list = useQuery({ ...itemsQuery(theme, 'captions', ''), placeholderData: undefined, enabled: enabled && theme !== '' });
   // A theme with several looks has captions for each; without "variant" the video wears the first.
   const about = useQuery({ ...themeQuery(theme), enabled: enabled && theme !== '' });
   const looks = ((about.data?.manifest as Loose | undefined)?.variants ?? []) as { id: string }[];
   const look = (looks.find(({ id }) => id === project.storyboard.variant) ?? looks[0])?.id ?? null;
-  const items = about.data ? stylesFor(list.data?.items ?? [], look, words) : [];
+  const worn = typeof project.storyboard.captions === 'string' ? project.storyboard.captions : null;
+  const list = useCaptionList({ theme: about.data, look, words, worn, enabled });
   const [before, setBefore] = useState<CaptionParts | null>(null);
 
   const save = useMutation({
@@ -62,21 +63,20 @@ export function useCaptions(project: Project, words: string, enabled: boolean) {
     onError: (error) => notifications.show({ color: 'red', message: t.server(error.message) }),
   });
 
-  const worn = typeof project.storyboard.captions === 'string' ? project.storyboard.captions : null;
   const asked = save.isPending && save.variables && 'id' in save.variables ? save.variables.id : null;
   const current = asked ?? worn;
-  const named = list.data?.items.find((item) => item.id === current);
+  const named = list.named(current);
   return {
     theme,
     /** The user's own theme, which the preview shows only to them. */
     own: about.data?.source === 'custom',
-    items,
+    items: list.items,
     current,
     name: named ? titleOf(named.name) : null,
     loading: (list.isPending || about.isPending) && !list.isError && !about.isError,
     failed: list.isError || about.isError,
     retry: () => {
-      if (list.isError) void list.refetch();
+      list.refetch();
       if (about.isError) void about.refetch();
     },
     saving: save.isPending,

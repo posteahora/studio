@@ -10,7 +10,7 @@ description: For contributors changing this repository. What to run after changi
 ```sh
 npm run pipeline:sync     # library/, pipeline/, templates/ … → .pipeline/ (npm start and npm run dev do this themselves)
 npm run library:build     # themes, pieces, effects, templates and skills → catalog.gen.json
-npm run theme:covers -- <theme|all> --only <category>/<id>   # the still on the card of a piece or caption style that looks different now
+npm run theme:covers -- <theme|shared|all> --only <category>/<id>   # the stills on the card of a piece or caption style that looks different now, one per look
 npm run engine:sync       # pipeline/timeline.js, sections.js, settings defaults, example storyboards → vendor/
 npm run library:upload    # preview clips and sounds → the public library bucket (the hosted service only)
 ```

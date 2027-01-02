@@ -7,7 +7,7 @@ itself; the face comes back after it. About three or four in 30 seconds, with tw
 explain, prove or sell (`video-rules`, "A full screen earns its place"). Set `times` from the transcript so each word or item
 lands as it is said, and hide the captions for those seconds. Prices, results and client's words only as the user gave them.
 
-**Scenes with the person's own video** (category `moments`, the same in every theme): for a few seconds the shot is a reel in a
+**Scenes with the person's own video** (category `moments` of the theme; only if the theme has no such category, those of `"slug": "shared"`, which wear its colours and fonts): for a few seconds the shot is a reel in a
 feed, a clip in an editor, one of sixteen videos, a magazine cover, two people arguing. Two or three in 30 seconds, where the words
 are about that. The entry takes `"cutaway": true`, 3 to 5 seconds, and a `captionTrack` entry with `"hide": true` for the same
 seconds; no transition on its edges.

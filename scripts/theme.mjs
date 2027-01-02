@@ -15,7 +15,7 @@
 //       (library/themes/<name>/reel.mp4), and the card's cover (docs/readme/themes/<name>.jpg).
 //   npm run theme:covers -- <name ...|all> [--missing] [--only <category>/<id>]
 //       The small still on every card of the theme's own page (packages/library/covers/<name>/). Run it when its pieces
-//       are done; for a changed shared piece:  npm run theme:covers -- all --only overlays/stat-card
+//       are done; for a changed shared piece:  npm run theme:covers -- shared --only overlays/stat-card
 //
 // After any of them: npm run library:build (the catalog the app and the agents read), and npm test.
 import { spawnSync } from 'node:child_process';
@@ -103,7 +103,7 @@ if (command === 'new') {
   const unknown = names.find((name) => name !== 'all' && !all.some((item) => item.slug === name));
   if (unknown) fail(`There is no theme "${unknown}" on the Styles page.`);
   const only = option('only');
-  const wanted = all.filter((item) => (names.includes('all') || names.includes(item.slug)) && (!only || item.id === only))
+  const wanted = all.filter((item) => (names.includes('all') || names.includes(item.slug)) && (!only || item.id === only || item.piece === only))
     .map((item) => ({ ...item, file: join(root, 'packages/library/covers', item.slug, `${item.id}.webp`) }))
     .filter((item) => !args.includes('--missing') || !existsSync(item.file));
   if (wanted.length === 0) fail(only ? `No page shows "${only}" as a drawn card.` : 'Every cover is there.');

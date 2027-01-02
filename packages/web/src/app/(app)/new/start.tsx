@@ -20,7 +20,8 @@ import { useInClaude } from '@/lib/in-claude';
 import { projectKeys } from '@/lib/queries/projects';
 import { CoverClip } from '../library/library';
 import { Drawn, PreviewStart, titleOf, useLivePage } from '../library/[...slug]/cards';
-import { firstStyles, stylesFor } from '../projects/[name]/caption-pick';
+import { useCaptionList } from '../projects/[name]/caption-list';
+import { firstStyles } from '../projects/[name]/caption-pick';
 import { dropDraft, EMPTY, firstVersionRequest, keepDraft, labelOf, lettersFor, loadDraft, lookOfVideo, stepsOf, type Draft, type Look, type Step, type Take } from './start-plan';
 import { ACCEPT, takeStands, useTake, type TakeProblem } from './use-take';
 
@@ -259,14 +260,10 @@ function Questions({ first }: { first: Draft }) {
   const slug = theme?.slug ?? '';
   const about = useQuery({ ...themeQuery(slug), enabled: slug !== '' });
   const fonts = useQuery({ ...itemsQuery(slug, 'fonts', ''), placeholderData: undefined, enabled: slug !== '' });
-  const captionStyles = useQuery({ ...itemsQuery(slug, 'captions', ''), placeholderData: undefined, enabled: slug !== '' });
   const link = useQuery({ ...previewLinkQuery, enabled: theme?.source === 'custom' });
   const inClaude = useInClaude();
   const agent = useQuery(agentAvailableQuery);
   const [agentApp] = useAgentApp();
-  const parts = [about, fonts, captionStyles];
-  const loading = slug !== '' && parts.some((part) => part.isPending);
-  const failed = parts.find((part) => part.isError);
 
   // What is offered follows from the choices before it, and a choice counts only while it is among what is offered.
   const manifest = (about.data?.manifest ?? {}) as { variants?: Look[]; specimen?: string };
@@ -274,8 +271,12 @@ function Questions({ first }: { first: Draft }) {
   const look = looks.length > 1 ? (looks.find((entry) => entry.id === draft.look) ?? null) : (looks[0] ?? null);
   const letters = lettersFor(fonts.data?.items ?? [], look?.id ?? null);
   const font = letters.find((item) => item.id === draft.letters) ?? null;
-  const captions = stylesFor(captionStyles.data?.items ?? [], look?.id ?? null, '');
+  const captionList = useCaptionList({ theme: about.data, look: look?.id ?? null, words: '', worn: null });
+  const captions = captionList.items;
   const caption = captions.find((item) => item.id === draft.captions) ?? null;
+  const parts = [about, fonts, captionList];
+  const loading = slug !== '' && parts.some((part) => part.isPending);
+  const failed = parts.find((part) => part.isError);
   const specimen = look?.specimen ?? manifest.specimen ?? 'moments/cover-page';
 
   const order = stepsOf(about.data && fonts.data ? { looks: looks.length, letters: letters.length } : { looks: 2, letters: 2 });

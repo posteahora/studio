@@ -63,8 +63,8 @@ export const titleOf = (name: string) => {
   return /^[a-z]/.test(spaced) ? spaced[0]!.toUpperCase() + spaced.slice(1) : spaced;
 };
 
-function Body({ item, tag }: { item: LibraryItem; tag?: string | null }) {
-  const label = tag ?? item.group;
+function Body({ item }: { item: LibraryItem }) {
+  const label = item.group;
   return (
     <div className="cs-item-body">
       {label && <span className="cs-item-kind">{label}</span>}
@@ -152,7 +152,7 @@ export function Drawn({ cover, src, title, over, play, near }: { cover: string |
  * A card with something that moves: its cover, which plays while the pointer or the keyboard is on the card. A grid of
  * them all moving at once is noise, and more than a computer can draw. `media` hears whether it plays, and whether the card is on screen.
  */
-function PlayCard({ item, tag, dark, onOpen, media }: { item: LibraryItem; tag?: string | null; dark?: boolean; onOpen: () => void; media: ((playing: boolean, inView: boolean) => ReactNode) | null }) {
+function PlayCard({ item, dark, onOpen, media }: { item: LibraryItem; dark?: boolean; onOpen: () => void; media: ((playing: boolean, inView: boolean) => ReactNode) | null }) {
   const [ref, inView] = useInView<HTMLButtonElement & HTMLDivElement>();
   const [pointed, pointing] = usePointed();
   const playing = inView && pointed;
@@ -167,7 +167,7 @@ function PlayCard({ item, tag, dark, onOpen, media }: { item: LibraryItem; tag?:
             </span>
           </Frame>
         )}
-        <Body item={item} tag={tag} />
+        <Body item={item} />
       </Clickable>
     </div>
   );
@@ -209,7 +209,6 @@ export function PieceCard({ theme, item, onOpen }: { theme: string; item: Librar
   return (
     <PlayCard
       item={item}
-      tag={item.extra?.shared ? `${item.group ?? 'Shared'} · shared` : null}
       dark={over}
       onOpen={onOpen}
       media={
